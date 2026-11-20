@@ -97,6 +97,11 @@ ALLOWED_EMAIL_DOMAINS = {
     # address is published on the BSCC contact page; appears in outbound
     # correspondence under assets/public-records/bscc/.
     "bscc.ca.gov",
+    # City of Daly City, the lead grantee on BSCC grant agreement 1150-23. Staff work
+    # addresses printed in the BSCC's released grant email and on the grant
+    # application the BSCC posts on its website; both are attached as exhibits to
+    # the outbound letter under assets/public-records/bscc/1150-23/.
+    "dalycity.org",
     # Axon Enterprise — vendor sales-rep, privacy@ and aceip@ contact addresses
     # printed in Axon quotes and terms attached to other agencies' council
     # records under assets/public-records/denver/ and cloquet-mn/.
@@ -199,6 +204,11 @@ ALLOWED_PHONES = {
     # appear in emails/ source 69, the SMCSO response on the Grand Jury PRA.
     "6503634527",
     "6503659884",
+    # City of San Mateo letterhead telephone and fax lines on the City's response
+    # letter to the Civil Grand Jury (Council agenda packet, 2026-10-05), attached
+    # as an exhibit to the outbound letter under assets/public-records/bscc/1150-23/.
+    "6505227620",
+    "6505227601",
 }
 
 # ── Patterns ──
