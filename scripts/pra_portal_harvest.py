@@ -323,6 +323,23 @@ class NextRequest:
             if seen >= (d.get("total_count") or 0):
                 return
 
+    def _documents(self, host: str, q: str, max_pages: int = 200) -> dict:
+        """A request's whole document list. /client/request_documents returns 25 per page
+        (Berkeley 26-679 lists 627), so page until total_documents_count is reached."""
+        docs: list[dict] = []
+        seen: set = set()
+        total = None
+        for page in range(1, max_pages + 1):
+            d = self.http.json(f"https://{host}/client/request_documents?request_id={q}&page_number={page}") or {}
+            total = d.get("total_documents_count", total)
+            batch = [x for x in d.get("documents") or [] if x.get("id") not in seen]
+            seen.update(x.get("id") for x in batch)
+            docs += batch
+            # An empty or all-repeat page also ends it, in case page_number is ever ignored.
+            if not batch or (total is not None and len(docs) >= total):
+                break
+        return {"documents": docs, "total_documents_count": total, "pages_read": page}
+
     def search(self, host: str, rdir_for) -> list[dict]:
         # Relevance is decided from the hit itself (request text / doc title) so
         # only relevant requests cost the three detail calls.
@@ -348,7 +365,7 @@ class NextRequest:
                 continue
             q = urllib.parse.quote(rid)
             detail = self.http.json(f"https://{host}/client/requests/{q}") or {}
-            docs = self.http.json(f"https://{host}/client/request_documents?request_id={q}") or {}
+            docs = self._documents(host, q)
             tl = self.http.json(f"https://{host}/client/requests/{q}/timeline") or {}
             rdir = rdir_for(rid)
             (rdir / "request.json").write_text(json.dumps(detail, indent=1))
@@ -391,8 +408,27 @@ class GovQA:
 
     @staticmethod
     def _hidden(page: str) -> dict:
-        return {k: html.unescape(v) for k, v in
-                re.findall(r'<input[^>]+type="hidden"[^>]+name="([^"]+)"[^>]*value="([^"]*)"', page)}
+        """Every hidden input, whatever order its attributes come in. San Mateo's
+        __RequestVerificationToken puts name before type; missing it makes every search
+        return 0 items, which reads as "no ALPR requests"."""
+        out = {}
+        for tag in re.findall(r"<input\b[^>]*>", page):
+            if not re.search(r'\btype="hidden"', tag, re.I):
+                continue
+            n = re.search(r'\bname="([^"]+)"', tag)
+            v = re.search(r'\bvalue="([^"]*)"', tag)
+            if n:
+                out[n.group(1)] = html.unescape(v.group(1)) if v else ""
+        return out
+
+    @classmethod
+    def search_form(cls, page: str, term: str) -> dict:
+        form = cls._hidden(page)
+        form.update({"txtSearch": term, "filterButton": "Search"})
+        if "__RequestVerificationToken" in form:
+            # Archives that carry the anti-forgery token also want the postback target set.
+            form["__EVENTTARGET"] = form.get("__EVENTTARGET") or "Operation"
+        return form
 
     @staticmethod
     def grid_callback_param(command: str, arg: str) -> str:
@@ -432,9 +468,7 @@ class GovQA:
             return []
         hits: dict[str, dict] = {}
         for term in SEARCH_TERMS:
-            form = self._hidden(start)
-            form.update({"txtSearch": term, "filterButton": "Search"})
-            page = self._post(http_, summary_url, form)
+            page = self._post(http_, summary_url, self.search_form(start, term))
             m = re.search(r"Page \d+ of (\d+) \((\d+) items?\)", page)
             n_pages = int(m.group(1)) if m else 1
             rows = self._rows(page)

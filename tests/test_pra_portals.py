@@ -246,3 +246,53 @@ def test_fetch_stops_on_undated_layout(tmp_path):
                           "max_gb": None, "max_file_mb": None})()
     with pytest.raises(SystemExit):
         harv.cmd_fetch(args)
+
+
+class _FakeNRHttp:
+    """NextRequest's /client API for one Flock request with 60 documents, 25 per page."""
+
+    def __init__(self, n_docs=60, per_page=25):
+        self.docs = [{"id": i, "title": f"audit_{i}.csv", "file_extension": "csv"} for i in range(n_docs)]
+        self.per_page = per_page
+
+    def json(self, url, payload=None):
+        from urllib.parse import parse_qs, urlsplit
+        u = urlsplit(url)
+        q = {k: v[0] for k, v in parse_qs(u.query).items()}
+        if u.path == "/client/requests":
+            hit = q.get("search_term") == "flock" and q.get("page_number") == "1"
+            return {"requests": [{"id": "26-1", "request_text": "Flock audit logs"}], "total_count": 1} if hit else {}
+        if u.path == "/client/request_documents":
+            page = int(q.get("page_number", 1))
+            batch = self.docs[(page - 1) * self.per_page: page * self.per_page]
+            return {"documents": batch, "total_documents_count": len(self.docs)}
+        if u.path == "/client/requests/26-1":
+            return {"request_text": "Flock audit logs", "request_date": "2026-11-01"}
+        return {}
+
+
+def test_nextrequest_search_pages_the_document_list(tmp_path):
+    # The document list is paged at 25; reading only page 1 truncated every larger production.
+    nr = harv.NextRequest()
+    nr.http = _FakeNRHttp()
+
+    def rdir_for(rid):
+        (tmp_path / rid).mkdir(exist_ok=True)
+        return tmp_path / rid
+
+    [req] = nr.search("x.nextrequest.com", rdir_for)
+    assert [d["id"] for d in req["documents"]] == list(range(60))
+    saved = json.loads((tmp_path / "26-1" / "documents.json").read_text())
+    assert len(saved["documents"]) == saved["total_documents_count"] == 60
+
+
+def test_govqa_hidden_inputs_in_any_attribute_order():
+    # San Mateo's archive: the anti-forgery token has name before type. Dropping it makes
+    # every search return 0 items.
+    page = ('<input type="hidden" name="__VIEWSTATE" id="__VIEWSTATE" value="vs&amp;1" />'
+            '<input name="__RequestVerificationToken" type="hidden" value="tok" />'
+            '<input type="text" name="txtSearch" value="" />')
+    assert harv.GovQA._hidden(page) == {"__VIEWSTATE": "vs&1", "__RequestVerificationToken": "tok"}
+    form = harv.GovQA.search_form(page, "flock")
+    assert form["__EVENTTARGET"] == "Operation" and form["txtSearch"] == "flock"
+    assert "__EVENTTARGET" not in harv.GovQA.search_form('<input type="hidden" name="__VIEWSTATE" value="" />', "x")
