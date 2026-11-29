@@ -221,6 +221,16 @@ KNOWN_BENIGN_STYLE_SHA256 = frozenset({
     # changes the hash and flags again, and the text-side passes that catch
     # hidden-text injection are independent of this whitelist.
     "d4eaa7e50591d8e097e3e142330c81259eac4b5c369a29c3ab1f5caecea14a8d",
+    # Same stylesheet after the 2026-11-21 rollout (23 portals in the
+    # 2026-11-21..23 scrapes, refresh PR #1082). It is the block above plus
+    # two pure insertions and nothing else: a .tpNewsFeedHubLink button style
+    # and `> header {position:sticky; top:0}`. No deletions or replacements,
+    # 99.2% similar. The 9 hiding rules are unchanged, and there are still
+    # zero true `content:` declarations, no non-ASCII, and no
+    # url()/@import/expression(). Hidden-element text in these pages hashes
+    # the same as in the 57 old-template pages, and the only string reaching
+    # the .txt is still the literal "Transparency Portal".
+    "ae3567b4578222d5f488d06ea3f6a6713170afa6f91f8b989f0180a0490f8a6b",
 })
 
 HTML_COMMENT = re.compile(r"<!--(.*?)-->", re.DOTALL)
