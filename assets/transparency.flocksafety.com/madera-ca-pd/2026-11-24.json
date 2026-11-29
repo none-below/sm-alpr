@@ -1,0 +1,715 @@
+{
+  "crawled_slug": "madera-ca-pd",
+  "crawled_name": "Madera CA PD",
+  "archived_date": "2026-11-24",
+  "whats_detected": "License Plates, Vehicles",
+  "whats_not_detected": "Facial recognition, People, Gender, Race",
+  "acceptable_use_policy": "Data is used for law enforcement purposes only. Data is owned by Madera CA PD and is never sold to 3rd parties.",
+  "prohibited_uses": "Immigration enforcement, traffic enforcement, harassment or intimidation, usage based solely on a protected class (i.e. race, sex, religion), Personal use.",
+  "access_policy": "All system access requires a valid reason and is stored indefinitely.",
+  "hotlist_policy": "Hotlist hits are required to be human verified prior to action.",
+  "sharing_with_partners": "",
+  "sharing_restrictions": "",
+  "data_retention_days": 30,
+  "camera_count": 8,
+  "hotlists_alerted_on": "California SVS, NCMEC Amber Alert",
+  "vehicles_detected_30d": 100697,
+  "hotlist_hits_30d": 237,
+  "searches_30d": 77,
+  "sharing_outbound": [
+    "Amador County CA Sheriff's Office",
+    "Anderson CA PD",
+    "Angels Camp CA PD",
+    "Antioch CA PD",
+    "Arcadia CA PD",
+    "Barstow CA PD",
+    "Bear Valley Springs CA PD",
+    "Beaumont CA PD",
+    "Bell CA PD",
+    "Belvedere CA PD",
+    "Benicia CA PD",
+    "Blythe CA PD",
+    "Brawley CA PD",
+    "Buena Park CA PD",
+    "Burbank CA PD",
+    "Cal Fire",
+    "California Department of Corrections",
+    "California Department of Fish & Wildlife (CA)",
+    "California Highway Patrol",
+    "California State Parks",
+    "Calistoga CA PD",
+    "Carmel CA PD",
+    "Cathedral City CA PD",
+    "Cerritos College CA PD",
+    "Citrus Heights CA PD",
+    "City of Lemoore CA",
+    "Claremont CA PD",
+    "Cloverdale CA PD",
+    "Colma CA PD",
+    "Colusa CA PD",
+    "Concord CA PD",
+    "Contra Costa County CA SO",
+    "Corcoran CA PD",
+    "Corona CA PD",
+    "Cotati CA PD",
+    "Cypress CA PD",
+    "Daly City CA PD",
+    "Danville CA PD",
+    "Del Norte County CA SO",
+    "Delano CA PD",
+    "Desert Hot Springs CA PD",
+    "Dinuba CA PD",
+    "Dixon CA PD",
+    "Dublin CA PD (ACSO)",
+    "East Bay Parks CA PD",
+    "East Palo Alto CA PD",
+    "El Cajon CA PD",
+    "El Centro CA PD",
+    "El Dorado County CA SO",
+    "El Monte CA PD",
+    "El Segundo CA PD",
+    "Elk Grove CA PD",
+    "Escalon CA PD",
+    "Fairfield CA PD",
+    "Folsom CA PD",
+    "Fontana CA PD",
+    "Fort Bragg CA PD",
+    "Fowler CA PD",
+    "Fresno CA PD",
+    "Fullerton CA PD",
+    "Galt CA PD",
+    "Gilroy CA PD",
+    "Glendora (CA) PD",
+    "Greenfield CA PD",
+    "Grover Beach CA PD",
+    "Hayward CA PD",
+    "Hercules CA PD",
+    "Hillsborough CA PD",
+    "Hollister CA PD",
+    "Huntington Beach CA PD",
+    "Imperial County CA SO",
+    "Kerman CA PD",
+    "Kern County CA SO",
+    "Kings County Sheriff's Office CA",
+    "Kingsburg CA PD",
+    "La Habra CA PD",
+    "La Mesa CA PD",
+    "La Verne CA PD",
+    "Lakeport CA PD",
+    "Lancaster CA PD",
+    "Lathrop CA PD",
+    "Livermore CA PD",
+    "Lompoc CA PD",
+    "Los Alamitos PD CA",
+    "Los Angeles County CA SD",
+    "Los Angeles Port Police CA",
+    "Los Gatos CA",
+    "Madera County SO CA",
+    "Marin County CA SO",
+    "Marina CA PD",
+    "McFarland CA PD",
+    "Mendocino County SO-CA",
+    "Mendota CA PD",
+    "Menlo Park CA PD",
+    "Merced County CA SO",
+    "Monterey CA PD",
+    "Monterey County District Attorney's Office",
+    "Moraga CA PD",
+    "Murrieta CA PD",
+    "Napa CA PD",
+    "Napa County CA SO",
+    "NCRIC",
+    "Nevada City CA PD",
+    "Newark CA PD",
+    "Newport Beach PD CA",
+    "Novato CA PD",
+    "Ontario CA PD",
+    "Orange CA PD",
+    "Orange County Fire Authority (CA)",
+    "Orange County SO CA",
+    "Oroville CA PD",
+    "Pasadena CA PD",
+    "Petaluma CA PD",
+    "Placer County CA SO",
+    "Pleasant Hill CA PD",
+    "Pleasanton CA PD",
+    "Port of Stockton CA PD",
+    "Redding PD - CA",
+    "Redwood City CA PD",
+    "Reedley CA PD",
+    "Ridgecrest CA PD",
+    "Rio Hondo College PD CA",
+    "Riverside County CA District Attorney",
+    "Riverside County CA SO",
+    "Rocklin CA PD",
+    "Rohnert Park Department of Public Safety (CA)",
+    "Sacramento CA DA",
+    "Sacramento County Parks Department CA",
+    "Salinas CA PD",
+    "San Benito County SO CA",
+    "San Bernardino CA PD",
+    "San Bernardino County CA FD",
+    "San Bernardino County CA Human Services [Law Enforcement]",
+    "San Bernardino County CA SD",
+    "San Bruno CA PD",
+    "San Diego County District Attorney",
+    "San Diego Harbor CA PD",
+    "San Fernando CA PD",
+    "San Joaquin CA DA",
+    "San Joaquin County CA SO",
+    "San Joaquin Delta College PD (CA)",
+    "San Jose - Evergreen Community College Campus PD CA",
+    "San Jose CA PD",
+    "San Jose State University CA",
+    "San Leandro CA PD",
+    "San Luis Obispo CA PD",
+    "San Luis Obispo County (CA) Sheriff",
+    "San Pablo CA PD",
+    "San Pasqual CA PD",
+    "Sanger CA PD",
+    "Santa Ana CA PD",
+    "Santa Clara CA PD",
+    "Santa Clara County CA SO",
+    "Santa Rosa CA PD",
+    "Sausalito CA PD",
+    "Seal Beach CA PD",
+    "Seaside CA PD",
+    "Selma CA PD",
+    "Sequoias Community College District CA PD",
+    "Shasta County SO",
+    "Simi Valley CA PD",
+    "Solano County DA CA",
+    "Soledad CA PD",
+    "Sonoma County CA SO",
+    "Stockton CA PD",
+    "Sutter County CA SO",
+    "Taft CA PD",
+    "Tehama County CA SO",
+    "Tiburon CA PD",
+    "Tracy CA PD",
+    "Trinity County SO CA",
+    "Tulare CA PD",
+    "Tulare County CA SO",
+    "Turlock CA PD",
+    "Tustin CA PD",
+    "Union City CA PD",
+    "University of CA - Santa Barbara CA PD",
+    "University of San Francisco CA PD",
+    "Upland CA PD",
+    "Vacaville CA PD",
+    "Vallejo CA PD",
+    "Ventura County District Attorney's Office CA",
+    "Visalia CA PD",
+    "Walnut Creek CA PD",
+    "Watsonville CA PD",
+    "West Covina CA PD",
+    "West Sacramento CA PD",
+    "Whittier CA PD",
+    "Williams CA PD",
+    "Willits CA PD",
+    "Winters CA PD",
+    "Woodlake CA PD",
+    "Woodland CA PD",
+    "Yolo County CA SO",
+    "Yuba City CA PD",
+    "Yuba County Sheriffs Office"
+  ],
+  "sharing_inbound": [],
+  "sharing_outbound_section_present": true,
+  "sharing_inbound_section_present": false,
+  "sharing_outbound_declared_none": false,
+  "overview": "Madera CA PD uses Flock Safety technology to capture objective evidence without compromising on individual privacy. Madera CA PD utilizes retroactive search to solve crimes after they've occurred. Additionally, Madera CA PD utilizes real time alerting of hotlist vehicles to capture wanted criminals. In an effort to ensure proper usage and guardrails are in place, they have made the below policies and usage statistics available to the public.\n\nCommunity Impact",
+  "policy_info": "",
+  "alpr_policy": "",
+  "alpr_sop": "",
+  "additional_info": "",
+  "download_csv": "",
+  "search_audit": "Download to view searches performed over the last 30 days.",
+  "delivery_address": "",
+  "sharing_info": "",
+  "success_stories": "Data & Usage Summary",
+  "disclaimer": "",
+  "california_svs": "",
+  "sb54": "",
+  "last_updated": "",
+  "restrictions_on_deployment": "",
+  "crawled_at": "2026-11-24T05:15:58.609429+00:00",
+  "search_audit_csv": [
+    {
+      "id": "0437dd63-f932-4fa8-8175-2f348a88a6ce",
+      "userId": "***",
+      "searchDate": "2026-10-25T23:44:21.482Z",
+      "networkCount": "1"
+    },
+    {
+      "id": "20869696-631f-4665-98f2-033c97a7542b",
+      "userId": "***",
+      "searchDate": "2026-10-26T19:07:42.619Z",
+      "networkCount": "1"
+    },
+    {
+      "id": "4eed365e-724e-4a63-8576-6e39458a6343",
+      "userId": "***",
+      "searchDate": "2026-10-27T05:00:42.586Z",
+      "networkCount": "1"
+    },
+    {
+      "id": "39b68df6-d451-4858-9ef2-4c219481529c",
+      "userId": "***",
+      "searchDate": "2026-10-27T11:15:03.958Z",
+      "networkCount": "1"
+    },
+    {
+      "id": "92a66299-2ce4-4cf0-9377-bea08923a4bb",
+      "userId": "***",
+      "searchDate": "2026-10-27T19:55:40.304Z",
+      "networkCount": "345"
+    },
+    {
+      "id": "75b3eb73-5120-4c4b-82df-db870fc4dcf9",
+      "userId": "***",
+      "searchDate": "2026-10-28T20:03:30.643Z",
+      "networkCount": "345"
+    },
+    {
+      "id": "27465910-2a7c-4bc5-a878-971e03c6018d",
+      "userId": "***",
+      "searchDate": "2026-10-28T21:12:25.735Z",
+      "networkCount": "2"
+    },
+    {
+      "id": "adc90b1e-802f-4f05-bcf9-6eee42fdab8b",
+      "userId": "***",
+      "searchDate": "2026-10-28T21:26:02.374Z",
+      "networkCount": "786"
+    },
+    {
+      "id": "ac190d24-16cd-4f73-812f-ffc23d746a74",
+      "userId": "***",
+      "searchDate": "2026-10-29T21:04:07.021Z",
+      "networkCount": "1"
+    },
+    {
+      "id": "36e35880-fc4a-4cb5-a064-279b8353d0f4",
+      "userId": "***",
+      "searchDate": "2026-11-02T18:26:06.362Z",
+      "networkCount": "376"
+    },
+    {
+      "id": "213ef29b-3dbb-46f9-9157-f2e472f01344",
+      "userId": "***",
+      "searchDate": "2026-11-02T22:34:23.550Z",
+      "networkCount": "376"
+    },
+    {
+      "id": "7564606b-7fb4-4a7c-949f-2f761e401a8a",
+      "userId": "***",
+      "searchDate": "2026-11-02T23:03:17.702Z",
+      "networkCount": "47"
+    },
+    {
+      "id": "47e60bbd-e3cc-4a13-a5ef-cd213b07c65f",
+      "userId": "***",
+      "searchDate": "2026-11-03T15:34:12.908Z",
+      "networkCount": "2"
+    },
+    {
+      "id": "2a551570-b3da-4dd3-ab2c-4cca0e53d61f",
+      "userId": "***",
+      "searchDate": "2026-11-04T19:22:09.197Z",
+      "networkCount": "376"
+    },
+    {
+      "id": "3910e04a-7bb4-4029-942f-66c652e4bda4",
+      "userId": "***",
+      "searchDate": "2026-11-04T21:18:34.633Z",
+      "networkCount": "376"
+    },
+    {
+      "id": "614268e7-4e73-4b8a-8e93-81e5094b5979",
+      "userId": "***",
+      "searchDate": "2026-11-04T23:32:11.951Z",
+      "networkCount": "1"
+    },
+    {
+      "id": "041cb560-b477-4635-a9da-ffab7fe3c380",
+      "userId": "***",
+      "searchDate": "2026-11-05T02:55:20.776Z",
+      "networkCount": "1"
+    },
+    {
+      "id": "f2496196-3889-4b7b-9cbc-8b2e1223a6df",
+      "userId": "***",
+      "searchDate": "2026-11-05T16:25:01.921Z",
+      "networkCount": "376"
+    },
+    {
+      "id": "6c7514aa-7cdc-4de2-89c0-15a0b57f6d22",
+      "userId": "***",
+      "searchDate": "2026-11-06T00:15:38.672Z",
+      "networkCount": "1"
+    },
+    {
+      "id": "90b6c6d5-18e5-4dfb-9b4c-18cfad92eeea",
+      "userId": "***",
+      "searchDate": "2026-11-06T00:34:37.808Z",
+      "networkCount": "1"
+    },
+    {
+      "id": "bf3e4543-6462-4644-8e11-49c4fdd04669",
+      "userId": "***",
+      "searchDate": "2026-11-07T19:29:21.248Z",
+      "networkCount": "345"
+    },
+    {
+      "id": "770d0bb0-04bb-4e90-ba01-91582f6f12dd",
+      "userId": "***",
+      "searchDate": "2026-11-09T21:43:15.776Z",
+      "networkCount": "1"
+    },
+    {
+      "id": "ad223c3e-bf56-4548-b664-166140a502f3",
+      "userId": "***",
+      "searchDate": "2026-11-10T09:22:17.265Z",
+      "networkCount": "1"
+    },
+    {
+      "id": "19fcade5-e2df-48ea-985f-cec86c894c54",
+      "userId": "***",
+      "searchDate": "2026-11-10T10:55:26.000Z",
+      "networkCount": "1"
+    },
+    {
+      "id": "4d06d73a-68c4-4af7-8bb5-92ccb9fc160a",
+      "userId": "***",
+      "searchDate": "2026-11-10T23:11:09.001Z",
+      "networkCount": "1"
+    },
+    {
+      "id": "c64c5ed0-3fc2-4545-9b00-e68978212e23",
+      "userId": "***",
+      "searchDate": "2026-11-11T01:08:23.289Z",
+      "networkCount": "1"
+    },
+    {
+      "id": "40f58151-f06c-485a-8df8-ad40fac2feb5",
+      "userId": "***",
+      "searchDate": "2026-11-11T16:47:04.242Z",
+      "networkCount": "1"
+    },
+    {
+      "id": "a10280c9-b172-4dfe-bb54-8127c8e82339",
+      "userId": "***",
+      "searchDate": "2026-11-11T17:02:38.360Z",
+      "networkCount": "1"
+    },
+    {
+      "id": "58209a0f-88f5-4688-92b6-2524f24a98a5",
+      "userId": "***",
+      "searchDate": "2026-11-11T20:46:39.337Z",
+      "networkCount": "1"
+    },
+    {
+      "id": "65e906a8-1ebb-4fd0-b0f8-1be63df2aa42",
+      "userId": "***",
+      "searchDate": "2026-11-11T22:51:40.338Z",
+      "networkCount": "1"
+    },
+    {
+      "id": "35eba7cb-443a-4270-ac66-0bab1caaa5dd",
+      "userId": "***",
+      "searchDate": "2026-11-12T19:35:35.414Z",
+      "networkCount": "1"
+    },
+    {
+      "id": "5e30e800-8a92-4b2e-aff2-9ce99453611a",
+      "userId": "***",
+      "searchDate": "2026-11-12T20:12:15.655Z",
+      "networkCount": "1"
+    },
+    {
+      "id": "1086eb9c-51fc-4c60-abe7-5136c31d05f0",
+      "userId": "***",
+      "searchDate": "2026-11-12T21:03:26.015Z",
+      "networkCount": "1"
+    },
+    {
+      "id": "f42372fd-1ac0-4590-95b9-d1a7940e8899",
+      "userId": "***",
+      "searchDate": "2026-11-12T22:42:31.694Z",
+      "networkCount": "1"
+    },
+    {
+      "id": "21f27dc0-d7bc-4bb7-a14b-429233081613",
+      "userId": "***",
+      "searchDate": "2026-11-12T23:27:09.360Z",
+      "networkCount": "2"
+    },
+    {
+      "id": "43461bbc-4a53-481b-83e5-5c647841de28",
+      "userId": "***",
+      "searchDate": "2026-11-13T01:36:05.642Z",
+      "networkCount": "1"
+    },
+    {
+      "id": "1441186c-cdfa-46e6-99ab-0b4591e30a31",
+      "userId": "***",
+      "searchDate": "2026-11-13T07:39:45.647Z",
+      "networkCount": "345"
+    },
+    {
+      "id": "a36f4cdd-971d-4a75-89c0-bb7123885a24",
+      "userId": "***",
+      "searchDate": "2026-11-13T09:56:33.986Z",
+      "networkCount": "2"
+    },
+    {
+      "id": "c4f39b92-4762-4622-967e-b98ad7415616",
+      "userId": "***",
+      "searchDate": "2026-11-13T17:38:05.870Z",
+      "networkCount": "1"
+    },
+    {
+      "id": "108c4342-c0f4-4d56-b0e4-882d994133db",
+      "userId": "***",
+      "searchDate": "2026-11-13T18:30:05.271Z",
+      "networkCount": "345"
+    },
+    {
+      "id": "3c4c3418-8e6d-4a9a-9c30-95ac872b746e",
+      "userId": "***",
+      "searchDate": "2026-11-13T18:31:17.407Z",
+      "networkCount": "345"
+    },
+    {
+      "id": "43146730-bb80-4218-a549-f7cf803e0964",
+      "userId": "***",
+      "searchDate": "2026-11-14T18:29:04.926Z",
+      "networkCount": "1"
+    },
+    {
+      "id": "7fac60c1-fee4-446f-8560-077bc9e339d2",
+      "userId": "***",
+      "searchDate": "2026-11-15T02:57:30.357Z",
+      "networkCount": "1"
+    },
+    {
+      "id": "ada01775-9fb0-47c4-832b-45760caf7fc7",
+      "userId": "***",
+      "searchDate": "2026-11-15T20:45:24.580Z",
+      "networkCount": "1"
+    },
+    {
+      "id": "c129df11-bebd-4d82-b5e9-8a0277feca64",
+      "userId": "***",
+      "searchDate": "2026-11-17T08:04:57.822Z",
+      "networkCount": "2"
+    },
+    {
+      "id": "ff53e3dd-208f-4f91-b33e-1aeb0bef56d9",
+      "userId": "***",
+      "searchDate": "2026-11-17T23:34:13.524Z",
+      "networkCount": "1"
+    },
+    {
+      "id": "e79e9027-f988-4078-8f86-dabbf1d8122d",
+      "userId": "***",
+      "searchDate": "2026-11-18T17:31:27.708Z",
+      "networkCount": "376"
+    },
+    {
+      "id": "6cfcc492-2fd8-4ca1-9ada-784cb9af3673",
+      "userId": "***",
+      "searchDate": "2026-11-18T18:20:59.876Z",
+      "networkCount": "345"
+    },
+    {
+      "id": "71994c60-6336-403f-8909-138adce0f8a4",
+      "userId": "***",
+      "searchDate": "2026-11-18T18:22:05.773Z",
+      "networkCount": "345"
+    },
+    {
+      "id": "ebbdca25-0e9e-4a24-a0c2-e39f6995902d",
+      "userId": "***",
+      "searchDate": "2026-11-18T18:29:40.478Z",
+      "networkCount": "376"
+    },
+    {
+      "id": "e6538a8b-7505-4c98-98ac-3f509778026f",
+      "userId": "***",
+      "searchDate": "2026-11-19T05:49:48.066Z",
+      "networkCount": "2"
+    },
+    {
+      "id": "50eb813e-4a4c-4528-8584-40e80e39cd43",
+      "userId": "***",
+      "searchDate": "2026-11-19T06:00:54.583Z",
+      "networkCount": "345"
+    },
+    {
+      "id": "4527e3a7-e5f7-4be9-9f65-d724363ffa53",
+      "userId": "***",
+      "searchDate": "2026-11-19T06:03:56.193Z",
+      "networkCount": "1"
+    },
+    {
+      "id": "ac9ff795-60fe-4c6a-94f0-8d7e4d65f87a",
+      "userId": "***",
+      "searchDate": "2026-11-19T15:24:58.354Z",
+      "networkCount": "345"
+    },
+    {
+      "id": "5d9bb687-30e2-4372-8f5b-94dd24e16af6",
+      "userId": "***",
+      "searchDate": "2026-11-19T15:42:50.141Z",
+      "networkCount": "2"
+    },
+    {
+      "id": "482905f7-a660-4bae-ad4b-078ef685c41b",
+      "userId": "***",
+      "searchDate": "2026-11-19T16:02:20.766Z",
+      "networkCount": "1"
+    },
+    {
+      "id": "87f7b504-186c-48c7-9f5a-0b31d8c2ecfd",
+      "userId": "***",
+      "searchDate": "2026-11-19T16:51:49.932Z",
+      "networkCount": "1"
+    },
+    {
+      "id": "2e7e5b96-2f0c-4783-98c7-fc39f231bc27",
+      "userId": "***",
+      "searchDate": "2026-11-19T17:55:36.916Z",
+      "networkCount": "1"
+    },
+    {
+      "id": "a0b7eafe-dcdb-46f7-8e3e-33eb2c6dc686",
+      "userId": "***",
+      "searchDate": "2026-11-19T17:59:03.236Z",
+      "networkCount": "1"
+    },
+    {
+      "id": "06dba27b-fc6b-470c-b14d-69589796ff7f",
+      "userId": "***",
+      "searchDate": "2026-11-19T18:02:05.700Z",
+      "networkCount": "787"
+    },
+    {
+      "id": "46de5048-ff68-4df6-9d62-18c72a38aebf",
+      "userId": "***",
+      "searchDate": "2026-11-19T18:25:01.272Z",
+      "networkCount": "1"
+    },
+    {
+      "id": "dea7f9f7-b3af-4c7b-930b-4ad7ae02888d",
+      "userId": "***",
+      "searchDate": "2026-11-19T20:59:14.769Z",
+      "networkCount": "1"
+    },
+    {
+      "id": "411b9122-320f-49ec-8367-503990a5d01e",
+      "userId": "***",
+      "searchDate": "2026-11-19T21:05:07.510Z",
+      "networkCount": "1"
+    },
+    {
+      "id": "8bb831c2-893e-4308-a932-d69f93e858dd",
+      "userId": "***",
+      "searchDate": "2026-11-19T21:28:23.917Z",
+      "networkCount": "1"
+    },
+    {
+      "id": "66dca483-712c-4b46-915e-d7158fed1294",
+      "userId": "***",
+      "searchDate": "2026-11-19T22:15:39.008Z",
+      "networkCount": "1"
+    },
+    {
+      "id": "062f6887-3228-4352-b106-4b441c43a6c1",
+      "userId": "***",
+      "searchDate": "2026-11-19T23:04:44.563Z",
+      "networkCount": "376"
+    },
+    {
+      "id": "3f49e62f-aca7-4c2b-bd24-56232cd69800",
+      "userId": "***",
+      "searchDate": "2026-11-19T23:10:38.723Z",
+      "networkCount": "1"
+    },
+    {
+      "id": "ee08f8dd-1aff-4fa5-8653-d740e5f817a9",
+      "userId": "***",
+      "searchDate": "2026-11-20T01:48:51.517Z",
+      "networkCount": "1"
+    },
+    {
+      "id": "45ba3ff0-22e9-45fa-9009-d76fb679d715",
+      "userId": "***",
+      "searchDate": "2026-11-20T16:22:38.752Z",
+      "networkCount": "786"
+    },
+    {
+      "id": "c83d3039-f7f7-4cc5-928d-366b1ab0686d",
+      "userId": "***",
+      "searchDate": "2026-11-20T21:33:16.649Z",
+      "networkCount": "376"
+    },
+    {
+      "id": "8748b646-b37d-4486-adde-d0035698f7b6",
+      "userId": "***",
+      "searchDate": "2026-11-22T05:11:12.948Z",
+      "networkCount": "1"
+    },
+    {
+      "id": "3c1c93ca-d865-4573-b781-bd1c25fb0e70",
+      "userId": "***",
+      "searchDate": "2026-11-22T05:27:33.466Z",
+      "networkCount": "345"
+    },
+    {
+      "id": "96188ac3-4451-4195-8574-689f38f2f5e3",
+      "userId": "***",
+      "searchDate": "2026-11-22T07:06:35.286Z",
+      "networkCount": "1"
+    },
+    {
+      "id": "ccc728bf-48f8-435f-982b-f89ff4cbbf2e",
+      "userId": "***",
+      "searchDate": "2026-11-22T07:28:30.421Z",
+      "networkCount": "345"
+    },
+    {
+      "id": "1da6d83d-d17a-4d86-93dc-623df0906eaa",
+      "userId": "***",
+      "searchDate": "2026-11-22T08:45:37.837Z",
+      "networkCount": "1"
+    },
+    {
+      "id": "6ca20018-e262-4813-bef5-db01a518c0aa",
+      "userId": "***",
+      "searchDate": "2026-11-23T12:25:57.472Z",
+      "networkCount": "345"
+    },
+    {
+      "id": "caa56a95-9866-4bed-ab70-66dd3c095360",
+      "userId": "***",
+      "searchDate": "2026-11-23T19:31:39.612Z",
+      "networkCount": "1"
+    }
+  ],
+  "integrity": {
+    "search_audit_csv": {
+      "row_count": 77,
+      "date_resets": 0,
+      "date_ordering": "ascending",
+      "duplicate_ids": 0,
+      "date_span": {
+        "first": "2026-10-25T23:44:21.482000+00:00",
+        "last": "2026-11-23T19:31:39.612000+00:00",
+        "min": "2026-10-25T23:44:21.482000+00:00",
+        "max": "2026-11-23T19:31:39.612000+00:00"
+      }
+    }
+  }
+}
