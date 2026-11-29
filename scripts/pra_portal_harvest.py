@@ -73,8 +73,8 @@ def _primary_checkout() -> Path:
     except (OSError, subprocess.CalledProcessError):
         return REPO
 
-UA = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
-      "(KHTML, like Gecko) Chrome/128.0 Safari/537.36")
+# A plain research label, never a browser string.
+UA = "public-records-research/1.0 (California public records portal research)"
 DEFAULT_OUT = _primary_checkout() / ".claude" / "local_evidence" / "pra-portals-ca"
 DEFAULT_PORTALS = REPO / "assets" / "pra_portals.json"
 
