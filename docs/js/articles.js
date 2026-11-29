@@ -1,13 +1,31 @@
-// Article viewer: list + tag filter (include/exclude/off cycle).
+// Article viewer: list + tag filter (include/exclude/off cycle) + date range.
 
 var STATE = {
   data: null,
   filters: {},          // tag -> 'include' | 'exclude'
   agencyFilter: null,   // agency_id when narrowed by city/agency
   agencyIndex: [],      // [{ agency_id, slug, name, state, count, _lower }]
+  datePreset: null,     // DATE_PRESETS key, e.g. '1m'
+  dateFrom: '',         // custom range, 'YYYY-MM-DD' (inclusive)
+  dateTo: '',           // custom range, 'YYYY-MM-DD' (inclusive)
   map: null,
   markerLayer: null
 };
+
+// Rolling windows ending now. Month-based presets step the calendar
+// month rather than a fixed day count so "Past month" on Oct 16 means
+// "since Sep 16".
+var DATE_PRESETS = [
+  { key: '7d', label: 'Past week', days: 7 },
+  { key: '1m', label: 'Past month', months: 1 },
+  { key: '3m', label: 'Past 3 months', months: 3 },
+  { key: '6m', label: 'Past 6 months', months: 6 },
+  { key: '1y', label: 'Past year', months: 12 }
+];
+
+// Pages publishes only docs/, so archived files under assets/ link to
+// GitHub's file viewer (renders PDFs inline) rather than a relative path.
+var REPO_BLOB = 'https://github.com/none-below/sm-alpr/blob/main/';
 
 
 function cycleFilter(tag) {
@@ -15,12 +33,16 @@ function cycleFilter(tag) {
   if (!cur) STATE.filters[tag] = 'include';
   else if (cur === 'include') STATE.filters[tag] = 'exclude';
   else delete STATE.filters[tag];
+  syncUrl();
   render();
 }
 
 function clearFilters() {
   STATE.filters = {};
   STATE.agencyFilter = null;
+  STATE.datePreset = null;
+  STATE.dateFrom = '';
+  STATE.dateTo = '';
   syncUrl();
   render();
 }
@@ -31,10 +53,30 @@ function setAgencyFilter(agencyId) {
   render();
 }
 
-// Reflect the active agency filter in the URL so the page is shareable
-// and the sharing_map / report pages can deep-link in. Use replaceState
-// (not pushState) so the browser back button doesn't trap users in a
-// chain of intermediate filter states.
+// A preset and a custom range are mutually exclusive: picking one
+// clears the other, so the active bar never has to explain which won.
+function setDatePreset(key) {
+  STATE.datePreset = findDatePreset(key) ? key : null;
+  STATE.dateFrom = '';
+  STATE.dateTo = '';
+  syncUrl();
+  render();
+}
+
+function setDateRange(from, to) {
+  STATE.datePreset = null;
+  STATE.dateFrom = dayStartTs(from) !== null ? from : '';
+  STATE.dateTo = dayStartTs(to) !== null ? to : '';
+  syncUrl();
+  render();
+}
+
+// Reflect the agency, date and tag filters in the URL so the page is
+// shareable and the sharing_map / report pages can deep-link in. Use
+// replaceState (not pushState) so the browser back button doesn't trap
+// users in a chain of intermediate filter states. Tags go in as sorted
+// comma lists (?tag=a,b&exclude=c) so the same view always yields the
+// same link.
 function syncUrl() {
   var url = new URL(window.location.href);
   if (STATE.agencyFilter) {
@@ -44,7 +86,83 @@ function syncUrl() {
   } else {
     url.searchParams.delete('agency');
   }
+  url.searchParams.delete('range');
+  url.searchParams.delete('from');
+  url.searchParams.delete('to');
+  if (STATE.datePreset) url.searchParams.set('range', STATE.datePreset);
+  if (STATE.dateFrom) url.searchParams.set('from', STATE.dateFrom);
+  if (STATE.dateTo) url.searchParams.set('to', STATE.dateTo);
+  var includes = [], excludes = [];
+  for (var t in STATE.filters) {
+    (STATE.filters[t] === 'include' ? includes : excludes).push(t);
+  }
+  url.searchParams.delete('tag');
+  url.searchParams.delete('exclude');
+  if (includes.length) url.searchParams.set('tag', includes.sort().join(','));
+  if (excludes.length) url.searchParams.set('exclude', excludes.sort().join(','));
+  // ':' and ',' are legal in a query string; leaving them unescaped keeps
+  // a pasted link readable (?tag=legal:ballot-measure, not %3A).
+  url.search = url.searchParams.toString().replace(/%3A/gi, ':').replace(/%2C/gi, ',');
   history.replaceState(null, '', url.toString());
+}
+
+// Split a ?tag= / ?exclude= value into known tags. Unknown tags are
+// dropped (the caller rewrites the URL) rather than silently matching
+// nothing.
+function parseTagParam(data, value) {
+  var out = [];
+  if (!value) return out;
+  var parts = value.split(',');
+  for (var i = 0; i < parts.length; i++) {
+    var t = parts[i].trim();
+    if (t && data.tags && data.tags[t]) out.push(t);
+  }
+  return out;
+}
+
+function findDatePreset(key) {
+  for (var i = 0; i < DATE_PRESETS.length; i++) {
+    if (DATE_PRESETS[i].key === key) return DATE_PRESETS[i];
+  }
+  return null;
+}
+
+// 'YYYY-MM-DD' -> epoch seconds at 00:00 UTC, or null if malformed.
+// UTC because published_ts is UTC and formatArticleDate renders in UTC,
+// so a card dated "Oct 1" is inside a range that starts on Oct 1.
+function dayStartTs(iso) {
+  var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || '');
+  if (!m) return null;
+  return Date.UTC(+m[1], +m[2] - 1, +m[3]) / 1000;
+}
+
+function presetCutoff(preset) {
+  var d = new Date();
+  if (preset.days) d.setDate(d.getDate() - preset.days);
+  else d.setMonth(d.getMonth() - preset.months);
+  return d.getTime() / 1000;
+}
+
+// Active date window as { min, max } epoch seconds (min inclusive,
+// max exclusive, either may be null), or null when no date filter is on.
+function dateBounds() {
+  var preset = findDatePreset(STATE.datePreset);
+  if (preset) return { min: presetCutoff(preset), max: null };
+  if (!STATE.dateFrom && !STATE.dateTo) return null;
+  var min = dayStartTs(STATE.dateFrom);
+  var toStart = dayStartTs(STATE.dateTo);
+  return { min: min, max: toStart === null ? null : toStart + 86400 };
+}
+
+// Undated articles never match an active date filter: there's no
+// honest way to place them inside or outside the window.
+function inDateBounds(article, bounds) {
+  if (!bounds) return true;
+  var ts = articleTimestamp(article);
+  if (ts === null) return false;
+  if (bounds.min !== null && ts < bounds.min) return false;
+  if (bounds.max !== null && ts >= bounds.max) return false;
+  return true;
 }
 
 function resolveAgencyParam(data, param) {
@@ -93,7 +211,8 @@ function tagNamespace(tag) {
 // Filter semantics: OR within a namespace (selecting outcome:terminated and
 // outcome:rejected widens the result), AND across namespaces. Excludes always
 // drop matching articles regardless of grouping.
-function articleMatches(article) {
+function articleMatches(article, bounds) {
+  if (!inDateBounds(article, bounds)) return false;
   // Match the agency filter against primary_subject_agencies only,
   // not the broader agencies[] mentions list. The mentions list is
   // noisy — name-checks, list asides, and curator slip-ups (e.g. an
@@ -116,16 +235,11 @@ function articleMatches(article) {
   var tags = article.tags || [];
   var tagSet = {};
   for (var i = 0; i < tags.length; i++) tagSet[tags[i]] = true;
-  var srcKey = 'source:' + (article.source_domain || '');
-
-  function tagPresent(t) {
-    return t.indexOf('source:') === 0 ? (t === srcKey) : !!tagSet[t];
-  }
 
   var includesByNs = {};
   for (var t in STATE.filters) {
     var mode = STATE.filters[t];
-    if (mode === 'exclude' && tagPresent(t)) return false;
+    if (mode === 'exclude' && tagSet[t]) return false;
     if (mode === 'include') {
       var ns = tagNamespace(t);
       if (!includesByNs[ns]) includesByNs[ns] = [];
@@ -137,7 +251,7 @@ function articleMatches(article) {
     var group = includesByNs[ns2];
     var anyMatch = false;
     for (var k = 0; k < group.length; k++) {
-      if (tagPresent(group[k])) { anyMatch = true; break; }
+      if (tagSet[group[k]]) { anyMatch = true; break; }
     }
     if (!anyMatch) return false;
   }
@@ -153,16 +267,6 @@ function renderTagGroups() {
     var ns = info.namespace || 'other';
     if (!byNs[ns]) byNs[ns] = [];
     byNs[ns].push({ tag: tag, info: info });
-  }
-
-  var sources = data.sources || [];
-  if (sources.length) {
-    byNs['source'] = sources.map(function (s) {
-      return {
-        tag: 'source:' + s.domain,
-        info: { count: s.count, description: s.domain }
-      };
-    });
   }
 
   // Append any namespaces not in nsOrder.
@@ -207,6 +311,66 @@ function renderTagGroups() {
   }
 }
 
+// Preset chips are single-select (the active one wears the "include"
+// style); counts are library-wide, like the tag chips, not narrowed by
+// the other active filters.
+function renderDateFilter() {
+  var articles = STATE.data.articles;
+  var undated = 0;
+  for (var i = 0; i < articles.length; i++) {
+    if (articleTimestamp(articles[i]) === null) undated++;
+  }
+
+  var anyActive = !!(STATE.datePreset || STATE.dateFrom || STATE.dateTo);
+  var html = '<span class="chip' + (anyActive ? '' : ' include')
+    + '" data-preset="">Any time</span>';
+  for (var p = 0; p < DATE_PRESETS.length; p++) {
+    var preset = DATE_PRESETS[p];
+    var bounds = { min: presetCutoff(preset), max: null };
+    var count = 0;
+    for (var j = 0; j < articles.length; j++) {
+      if (inDateBounds(articles[j], bounds)) count++;
+    }
+    var cls = 'chip' + (STATE.datePreset === preset.key ? ' include' : '');
+    html += '<span class="' + cls + '" data-preset="' + preset.key + '">'
+      + escapeHtml(preset.label)
+      + '<span class="count">' + count + '</span>'
+      + '</span>';
+  }
+  var presetsEl = document.getElementById('date-presets');
+  presetsEl.innerHTML = html;
+  var chips = presetsEl.querySelectorAll('.chip');
+  for (var k = 0; k < chips.length; k++) {
+    chips[k].addEventListener('click', function (ev) {
+      setDatePreset(ev.currentTarget.getAttribute('data-preset'));
+    });
+  }
+
+  document.getElementById('date-from').value = STATE.dateFrom;
+  document.getElementById('date-to').value = STATE.dateTo;
+  document.getElementById('date-note').textContent = anyActive && undated
+    ? 'Hides the ' + undated + ' article' + (undated !== 1 ? 's' : '')
+      + ' with no publication date.'
+    : '';
+}
+
+function wireDateInputs() {
+  var fromEl = document.getElementById('date-from');
+  var toEl = document.getElementById('date-to');
+  function onChange() { setDateRange(fromEl.value, toEl.value); }
+  fromEl.addEventListener('change', onChange);
+  toEl.addEventListener('change', onChange);
+}
+
+function dateFilterLabel() {
+  var preset = findDatePreset(STATE.datePreset);
+  if (preset) return preset.label.toLowerCase();
+  if (STATE.dateFrom && STATE.dateTo) return STATE.dateFrom + ' to ' + STATE.dateTo;
+  if (STATE.dateFrom) return 'since ' + STATE.dateFrom;
+  if (STATE.dateTo) return 'through ' + STATE.dateTo;
+  return '';
+}
+
 function renderAgencyPin() {
   var wrap = document.getElementById('agency-search-input-wrap');
   if (!wrap) return;
@@ -246,6 +410,12 @@ function renderActiveBar(matchedCount, totalCount) {
   }
   var html = '<span><strong>' + matchedCount + '</strong> of '
     + totalCount + ' articles</span>';
+  var dateLabel = dateFilterLabel();
+  if (dateLabel) {
+    html += '<span class="dot">·</span>published: '
+      + '<span class="chip include" style="cursor:default">'
+      + escapeHtml(dateLabel) + '</span>';
+  }
   if (includes.length) {
     html += '<span class="dot">·</span>require: ';
     for (var i = 0; i < includes.length; i++) {
@@ -260,12 +430,23 @@ function renderActiveBar(matchedCount, totalCount) {
         + escapeHtml(excludes[j]) + '</span>';
     }
   }
-  if (includes.length || excludes.length) {
+  if (includes.length || excludes.length || dateLabel) {
     html += '<button class="clear" id="clear-btn">clear filters</button>';
+  }
+  if (includes.length || excludes.length || dateLabel || STATE.agencyFilter) {
+    html += '<button class="clear" id="copy-link-btn" title="Copy a link to this filtered view">copy link</button>';
   }
   bar.innerHTML = html;
   var btn = document.getElementById('clear-btn');
   if (btn) btn.addEventListener('click', clearFilters);
+  var linkBtn = document.getElementById('copy-link-btn');
+  if (linkBtn) {
+    linkBtn.addEventListener('click', function () {
+      navigator.clipboard.writeText(window.location.href);
+      linkBtn.textContent = 'copied!';
+      setTimeout(function () { linkBtn.textContent = 'copy link'; }, 1200);
+    });
+  }
 }
 
 function renderArticleCard(article) {
@@ -294,8 +475,8 @@ function renderArticleCard(article) {
       + '" target="_blank" rel="noopener">original</a>');
   }
   if (article.paths && article.paths.pdf) {
-    links.push('<a href="../' + escapeHtml(article.paths.pdf)
-      + '" target="_blank">pdf</a>');
+    links.push('<a href="' + escapeHtml(REPO_BLOB + encodeURI(article.paths.pdf))
+      + '" target="_blank" rel="noopener">pdf</a>');
   }
   if (waybackUrl) {
     links.push('<a href="' + escapeHtml(waybackUrl)
@@ -580,9 +761,10 @@ function compareArticles(a, b) {
 
 function getMatched() {
   var articles = STATE.data.articles;
+  var bounds = dateBounds();
   var matched = [];
   for (var i = 0; i < articles.length; i++) {
-    if (articleMatches(articles[i])) matched.push(articles[i]);
+    if (articleMatches(articles[i], bounds)) matched.push(articles[i]);
   }
   matched.sort(compareArticles);
   return matched;
@@ -591,6 +773,7 @@ function getMatched() {
 function render() {
   var matched = getMatched();
   renderAgencyPin();
+  renderDateFilter();
   renderTagGroups();
   renderMap(matched);
   renderArticleList(matched);
@@ -720,13 +903,38 @@ fetch('data/articles_data.json')
   .then(function (data) {
     STATE.data = data;
     STATE.agencyIndex = buildAgencyIndex(data);
-    var param = new URL(window.location.href).searchParams.get('agency');
+    var params = new URL(window.location.href).searchParams;
+    var param = params.get('agency');
     STATE.agencyFilter = resolveAgencyParam(data, param);
-    // If a URL param pointed at an unknown agency, drop it from the URL
-    // rather than leaving a dead query string sitting on the address bar.
-    if (param && !STATE.agencyFilter) syncUrl();
+    var range = params.get('range');
+    var from = params.get('from');
+    var to = params.get('to');
+    if (findDatePreset(range)) {
+      STATE.datePreset = range;
+    } else {
+      if (dayStartTs(from) !== null) STATE.dateFrom = from;
+      if (dayStartTs(to) !== null) STATE.dateTo = to;
+    }
+    var tagParam = params.get('tag');
+    var excludeParam = params.get('exclude');
+    var tagIncludes = parseTagParam(data, tagParam);
+    var tagExcludes = parseTagParam(data, excludeParam);
+    for (var ti = 0; ti < tagIncludes.length; ti++) STATE.filters[tagIncludes[ti]] = 'include';
+    for (var te = 0; te < tagExcludes.length; te++) STATE.filters[tagExcludes[te]] = 'exclude';
+    // If a URL param pointed at an unknown agency or tag, or held a
+    // malformed date, drop it from the URL rather than leaving a dead
+    // query string sitting on the address bar.
+    if ((param && !STATE.agencyFilter)
+        || (range && !STATE.datePreset)
+        || (from && from !== STATE.dateFrom)
+        || (to && to !== STATE.dateTo)
+        || (tagParam && tagParam.split(',').length !== tagIncludes.length)
+        || (excludeParam && excludeParam.split(',').length !== tagExcludes.length)) {
+      syncUrl();
+    }
     initMap();
     wireAgencySearchInput();
+    wireDateInputs();
     render();
   })
   .catch(function (err) {

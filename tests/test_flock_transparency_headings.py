@@ -186,6 +186,49 @@ def test_parse_org_names_merges_company_suffix():
     assert "Fairfield CA PD" in names
 
 
+def test_parse_org_names_rejoins_comma_split_account_names():
+    """Account names with a comma were split into fragment agencies that
+    then got registry rows and map pins (#645)."""
+    body = (
+        "Montgomery County Constable, Precinct 3 (TX), Montgomery County SO, "
+        "1st Judicial District, District Attorney's Office TX, "
+        "Westfield Park Recreation and Parkways, District #12 (CA), "
+        "Wild Horse Valley Rd, Napa (CA), "
+        "Property Management & Accounting, Inc. (CA), "
+        "Owner's Association of Patriot Estates, Inc (TX), "
+        "Woodland CA PD"
+    )
+    assert _parse_org_names(body) == [
+        "Montgomery County Constable, Precinct 3 (TX)",
+        "Montgomery County SO",
+        "1st Judicial District, District Attorney's Office TX",
+        "Westfield Park Recreation and Parkways, District #12 (CA)",
+        "Wild Horse Valley Rd, Napa (CA)",
+        "Property Management & Accounting, Inc. (CA)",
+        "Owner's Association of Patriot Estates, Inc (TX)",
+        "Woodland CA PD",
+    ]
+    # Same accounts split across lines of the one-per-line layout.
+    assert _parse_org_names(
+        "Montgomery County Constable\nPrecinct 4 (TX)\nMontgomery County SO"
+    ) == ["Montgomery County Constable, Precinct 4 (TX)", "Montgomery County SO"]
+
+
+def test_parse_org_names_keeps_standalone_lookalikes_apart():
+    """Each rejoin needs both halves to match, so real neighbors that only
+    resemble one half stay separate."""
+    assert _parse_org_names(
+        "Harris County Constable, Precinct 4 Constable TX, Napa (CA), "
+        "Judicial District Court TX, District Attorney's Office TX"
+    ) == [
+        "Harris County Constable",
+        "Precinct 4 Constable TX",
+        "Napa (CA)",
+        "Judicial District Court TX",
+        "District Attorney's Office TX",
+    ]
+
+
 def test_parse_org_names_handles_one_per_line_layout():
     """The 2026 layout renders the partner list with one agency per
     line (was: comma-separated paragraph). Both must work, including
@@ -204,6 +247,25 @@ def test_parse_org_names_handles_one_per_line_layout():
     body_legacy = "Albany CA PD, Antioch CA PD, Arcadia CA PD, Avenal CA PD"
     assert _parse_org_names(body_legacy) == [
         "Albany CA PD", "Antioch CA PD", "Arcadia CA PD", "Avenal CA PD",
+    ]
+
+
+def test_parse_org_names_two_line_list_not_concatenated():
+    """A two-partner one-per-line list must yield two names. The layout
+    heuristic used to require ≥3 lines, so two lines fell to the comma
+    path and were space-joined into one fake agency
+    (culver-city-ca-pd 2026-09-26: "El Segundo CA PD Hermosa Beach PD CA",
+    which then minted a phantom registry entry)."""
+    assert _parse_org_names("El Segundo CA PD\nHermosa Beach PD CA") == [
+        "El Segundo CA PD", "Hermosa Beach PD CA",
+    ]
+    # Trailing 2026-07 "Policy & Trust" label still dropped.
+    assert _parse_org_names(
+        "El Segundo CA PD\nHermosa Beach PD CA\nPolicy & Trust"
+    ) == ["El Segundo CA PD", "Hermosa Beach PD CA"]
+    # Grid-split company suffix still re-attaches at two lines.
+    assert _parse_org_names("CA - Topgolf USA El Segundo\nLLC") == [
+        "CA - Topgolf USA El Segundo, LLC",
     ]
 
 
@@ -285,6 +347,18 @@ def test_parse_org_names_drops_policy_disclaimer():
         "Ohio Department of Rehabilitation and Correction - Office of "
         "the Chief Inspector"
     ]
+
+
+def test_parse_org_names_drops_shares_access_summary_no_period():
+    """johnson-city-tn-pd 2026-09-12 appends a trailing summary sentence
+    after its 150 real partner agencies with no terminal period, so it
+    slips past _looks_like_disclaimer's period gate and got minted as a
+    151st fake recipient with no coordinates."""
+    assert _parse_org_names(
+        "Alcoa TN PD\nAlgood TN PD\nWoodbury TN PD\n"
+        "JCPD shares access to LPR data with law enforcement agencies "
+        "within the State of Tennessee"
+    ) == ["Alcoa TN PD", "Algood TN PD", "Woodbury TN PD"]
 
 
 def test_extract_bold_headings_matches_2026_layout():
@@ -986,6 +1060,80 @@ def test_issue698_heading_variants_classify():
         assert field == want, f"{heading!r}: got {field!r}, want {want!r}"
 
 
+def test_issue527_heading_variants_classify():
+    """Bold headings that kept blue-springs-mo-pd and hannibal-mo-pd from
+    parsing in the 5/31–7/22 refreshes (issues #527/#645). Neither slug has
+    a capture on main — every attempt aborted, and later ones 403'd before
+    reaching the parser. One-off agency strings, so exact aliases.
+    """
+    from flock_transparency import _match_heading_kind
+    expected = {
+        "Flight Dashboard": "additional_info",                     # blue-springs
+        "Important links listed at the bottom along with Drone Flight path information": "additional_info",
+        "RTCC Policy": "policy_info",
+        "Package Theft from a Front Porch": "success_stories",
+        "New license plate reader system helps in capture of NEMO shooting suspect": "success_stories",  # hannibal
+    }
+    for heading, want in expected.items():
+        assert _match_heading_kind(heading) == (want, "exact"), heading
+
+
+def test_2026_09_heading_variants_classify():
+    """Headings that aborted murfreesboro-tn-pd and hollister-ca-pd captures
+    in the September refreshes (reported on #645). Failed captures are
+    discarded, so the fix applies from the next crawl."""
+    from flock_transparency import _match_heading_kind
+    expected = {
+        "LPR Data Retention Length": "additional_info",  # murfreesboro
+        "Murfreesboro Police Department's Real Time Crime Center Webpage": "additional_info",
+        "Police use FLOCK to Help Recover Stolen Vehicle and Arrest Four Suspects": "success_stories",  # hollister
+        "Police use FLOCK to Help Recover Stolen Vehicle and Arrest Two Suspects": "success_stories",
+    }
+    for heading, want in expected.items():
+        assert _match_heading_kind(heading) == (want, "exact"), heading
+
+
+def test_2026_10_heading_variants_classify():
+    """Headings that aborted hollister-ca-pd (10/20), great-parks-of-hamilton-
+    county-oh-pd (10/21), palatine-il-pd (10/22) and tracy-ca-pd (11/3)
+    captures, reported on #940."""
+    from flock_transparency import _match_heading_kind
+    exact = [
+        "Stolen Vehicle Pursuit in Hollister, leads to arrest",
+        "Suspect in Domestic Violence case arrested while attempting to Flee City",
+        "Felony Vehicle Alert leads to Arrest",
+        "Oakland Sideshow Felony Vehicle Recovered",
+        "Pursuit Leads to Arrest and Stolen Vehicle Recovery",
+        "Pursuit Leads to Location and Safe Return of Kidnapping Victims",
+        "Recovered Stolen Vehicle out of Menlo Park",
+        "Recovered Stolen Vehicle out of Stockton",
+        "Road Rage Homicide",
+        "San Jose Sideshow Felony Vehicle Recovered",
+        "San Jose Sideshow Vehicle Recovered",
+        "Tracy PD Teamwork Leads to Recovery of Vehicle",
+    ]
+    for heading in exact:
+        assert _match_heading_kind(heading) == ("success_stories", "exact"), heading
+    for heading, want in {
+        "License Plate Cameras": "camera_count",
+        "Number of system notifications involving active police investigations, "
+        "missing persons, or safety alerts": "hotlist_hits_30d",
+    }.items():  # great-parks-of-hamilton-county-oh-pd
+        assert _match_heading_kind(heading) == (want, "exact"), heading
+    for heading in ("September Top 10 Search Reasons", "October Top 10 Search Reasons",
+                    "October 2026 Top 5 Search Reasons"):
+        assert _match_heading_kind(heading) == ("additional_info", "dynamic"), heading
+
+
+def test_monthly_search_reasons_pattern_is_whole_line():
+    """A prose line mentioning the roll-up must not become a heading."""
+    from flock_transparency import _match_heading_kind, _UNKNOWN
+    for line in ("See the September Top 10 Search Reasons below.",
+                 "September Top 10 Search Reasons were reviewed by supervisors."):
+        field, _kind = _match_heading_kind(line)
+        assert field is _UNKNOWN, line
+
+
 def test_issue698_bold_heading_entity_form_classifies():
     """extract_bold_headings strips tags but does not unescape entities, so
     the same heading reaches the unrecognized-bold check as "&amp;" while the
@@ -1130,3 +1278,84 @@ def test_definition_block_after_stat_does_not_clobber_value():
         assert data["searches_30d"] == 502, (
             f"{label}: searches_30d came back {data['searches_30d']!r}"
         )
+
+
+def test_blue_springs_document_and_camera_headings_classify():
+    """blue-springs-mo-pd, 2026-11: a contract/compliance documents link and a
+    camera location table, kept as text. Camera Locations must not reach the
+    last-wins camera_count."""
+    from flock_transparency import _match_heading_kind
+    for heading in (
+        "Agency Resolution approving contract with Flock Group, Inc for the "
+        "Safe City Program, Trust and Compliance documents",
+        "Camera Locations",
+    ):
+        assert _match_heading_kind(heading) == ("additional_info", "exact"), heading
+
+
+def _stories_page(title):
+    return "\n".join([
+        "Success Stories", "",
+        "Ulta Beauty Burglary", "",
+        "Officers identified the suspect vehicle.", "",
+        title, "",
+        "10-15-26, Officers identified a subject.", "",
+        "Acceptable Use Policy", "",
+        "Law enforcement purposes only.", "",
+    ])
+
+
+def test_unknown_story_titles_inside_success_stories_pass():
+    """Blue Springs posts several stories a month, and each new bold title
+    used to abort the capture. Inside a success_stories section the title is
+    kept with its story, so it isn't an unknown field. HTML entities in the
+    bold set match the decoded text line."""
+    title = "Stolen License plates, Warrants & Driving While Revoked"
+    parsed = parse_portal_text(
+        _stories_page(title), "test-agency", "2026-11-05",
+        bold_headings={"Success Stories", "Ulta Beauty Burglary",
+                       title.replace("&", "&amp;"), "Acceptable Use Policy"})
+    assert title in parsed["success_stories"]
+    assert parsed["acceptable_use_policy"] == "Law enforcement purposes only."
+
+
+def test_unknown_heading_outside_success_stories_still_raises():
+    import pytest
+    text = "\n".join([
+        "Acceptable Use Policy", "",
+        "Law enforcement purposes only.", "",
+        "Camera Inventory Total", "",
+        "42", "",
+    ])
+    with pytest.raises(ValueError, match="Camera Inventory Total"):
+        parse_portal_text(text, "test-agency", "2026-11-05",
+                          bold_headings={"Acceptable Use Policy", "Camera Inventory Total"})
+
+
+def test_stat_named_by_its_description_when_the_heading_is_a_value():
+    """creedmoor-nc-pd typed the values into the heading slots ("30 days",
+    "10"). Flock's description line under each still names the stat."""
+    text = "\n".join([
+        "Data & Usage Summary", "",
+        "30 days", "",
+        "The number of days data is retained.", "",
+        "30 days", "",
+        "10", "",
+        "Number of LPR and other cameras.", "",
+        "10", "",
+        "Number of Searches", "",
+        "Total user search sessions over the last 30 days.", "",
+        "38", "",
+    ])
+    parsed = parse_portal_text(text, "test-agency", "2026-11-05",
+                               bold_headings={"30 days", "10", "Number of Searches"})
+    assert parsed["data_retention_days"] == 30
+    assert parsed["camera_count"] == 10
+    assert parsed["searches_30d"] == 38
+
+
+def test_relabel_leaves_known_headings_and_value_lines_alone():
+    from flock_transparency import relabel_described_stats
+    text = "LPR Cameras\n\nNumber of LPR and other cameras.\n\n12\n"
+    assert relabel_described_stats(text, {"LPR Cameras"}) == (text, {"LPR Cameras"})
+    assert relabel_described_stats(text, None) == (text, None)

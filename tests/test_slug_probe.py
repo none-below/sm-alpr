@@ -409,6 +409,7 @@ def test_eyesonflock_hint_returns_none_without_geo_block():
 class _FakeResponse:
     def __init__(self, status):
         self.status = status
+        self.headers = {}
 
 
 class _FakePage:
@@ -527,3 +528,125 @@ def test_candidates_use_every_known_name_not_just_the_latest():
     assert "hamilton-township-oh-pd" in candidates, (
         f"older name dropped; got sample: {candidates[:10]}"
     )
+
+
+# ── stale `tried` entries and navigation errors ─────────────────
+
+import json  # noqa: E402
+
+import slug_probe  # noqa: E402
+
+
+def test_prune_releases_transient_tried_and_unexhausts():
+    """A tried candidate is skipped for good, so an entry that was never an
+    answer about the slug — an edge 403/429, or a navigation Chrome failed
+    before sending anything — must not stay there."""
+    state = {"agencies": {
+        "a": {"tried": {"a-ca-pd": "http_403", "a-pd": "http_404"}, "exhausted": True},
+        "b": {"tried": {"b-ca-pd": "navigation:Page.goto: net::ERR_INVALID_ARGUMENT",
+                        "b-pd": "no_response", "b-ca": "http_429"}, "exhausted": False},
+        "c": {"tried": {"c-ca-pd": "http_404", "c-pd": "http_200_no_marker"}, "exhausted": True},
+    }}
+
+    assert slug_probe.prune_transient_tried(state) == 4
+
+    ags = state["agencies"]
+    assert ags["a"] == {"tried": {"a-pd": "http_404"}, "exhausted": False}
+    assert ags["b"]["tried"] == {}
+    assert ags["c"]["exhausted"] is True, "real misses keep their exhaustion"
+    assert ags["c"]["tried"] == {"c-ca-pd": "http_404", "c-pd": "http_200_no_marker"}
+
+
+class _FakePlaywright:
+    def __enter__(self):
+        return object()
+
+    def __exit__(self, *exc):
+        return False
+
+
+def _run_main(monkeypatch, tmp_path, outcomes):
+    """Drive slug_probe.main() for one tier-A agency with probe() scripted to
+    return `outcomes` in order; no browser, no network."""
+    import flock_transparency
+    import playwright.sync_api
+
+    launches = []
+
+    class _Browser:
+        def close(self):
+            pass
+
+    def fake_launch(p, **kw):
+        launches.append(1)
+        return _Browser(), object()
+
+    calls = []
+    script = iter(outcomes)
+
+    def fake_probe(page, slug, timeout_ms=30000):
+        calls.append(slug)
+        return next(script)
+
+    registry = [{"agency_id": "anytown", "display_name": "Anytown CA PD",
+                 "flock_names": ["Anytown CA PD"], "flock_active_slug": None,
+                 "geo": {"state": "CA"}, "agency_role": "police"}]
+    monkeypatch.setattr(slug_probe, "load_registry", lambda: registry)
+    monkeypatch.setattr(slug_probe, "load_eyesonflock_index", lambda: {})
+    monkeypatch.setattr(slug_probe, "probe", fake_probe)
+    monkeypatch.setattr(slug_probe.time, "sleep", lambda *_: None)
+    monkeypatch.setattr(flock_transparency, "launch_browser", fake_launch)
+    monkeypatch.setattr(playwright.sync_api, "sync_playwright", lambda: _FakePlaywright())
+    monkeypatch.setattr(sys, "argv", ["slug_probe.py", "--limit", "1", "--delay", "0",
+                                      "--data-dir", str(tmp_path)])
+    slug_probe.main()
+    state = json.loads((tmp_path / slug_probe.STATE_FILE).read_text())
+    return calls, launches, state["agencies"].get("anytown", {}).get("tried", {})
+
+
+def test_navigation_error_relaunches_and_retries_the_same_candidate(monkeypatch, tmp_path):
+    calls, launches, tried = _run_main(
+        monkeypatch, tmp_path, [("error", "navigation:ERR_INVALID_ARGUMENT"), ("miss", "http_404")])
+
+    assert len(launches) == 2, "initial launch + one relaunch"
+    assert calls[0] == calls[1], "the errored candidate is retried, not skipped"
+    assert tried == {calls[0]: "http_404"}, "only the real answer is recorded"
+
+
+def test_navigation_error_after_relaunch_stops_without_burning_the_candidate(monkeypatch, tmp_path):
+    calls, launches, tried = _run_main(
+        monkeypatch, tmp_path, [("error", "navigation:x"), ("error", "navigation:x")])
+
+    assert len(launches) == 2
+    assert len(calls) == 2
+    assert tried == {}, "a navigation error is never recorded as tried"
+
+
+def test_hit_hands_off_and_leaves_the_crawlers_files_alone(monkeypatch, tmp_path):
+    """The registry, .content_hashes.json and .failed_slugs.json are the
+    refresh crawler's; the probe writing them is what kept its branch from
+    rebasing onto main (see flock_transparency.ingest_probe_hits)."""
+    import flock_transparency
+
+    def fake_archive(page, slug, data_dir, force=False, hashes=None, progress=""):
+        (data_dir / slug).mkdir(parents=True)
+        (data_dir / slug / "2026-10-27.json").write_text("{}")
+        hashes[slug] = "h-new"
+        return data_dir / slug / "2026-10-27.pdf", []
+
+    monkeypatch.setattr(flock_transparency, "archive_agency", fake_archive)
+    monkeypatch.delenv("GITHUB_OUTPUT", raising=False)
+    monkeypatch.chdir(tmp_path)  # where a write to the relative REGISTRY_PATH would land
+    data = tmp_path / "data"
+
+    calls, _, tried = _run_main(monkeypatch, data, [("hit", "http_200")])
+
+    found = calls[0]
+    assert sorted(p.name for p in data.iterdir()) == [
+        slug_probe.PROBE_HITS_DIR, slug_probe.STATE_FILE, found]
+    hit = json.loads((data / slug_probe.PROBE_HITS_DIR / "anytown.json").read_text())
+    assert (hit["agency_id"], hit["found_slug"], hit["old_slug"], hit["content_hash"]) == (
+        "anytown", found, None, "h-new")
+    assert not (tmp_path / "assets").exists(), "registry untouched"
+    state = json.loads((data / slug_probe.STATE_FILE).read_text())
+    assert state["agencies"]["anytown"]["found"] == found

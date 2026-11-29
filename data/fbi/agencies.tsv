@@ -63,9 +63,10 @@ AL0012500	Trafford Police Department	City	AL	JEFFERSON	33.553444	-86.896536	1
 AL0012600	Morris Police Department	City	AL	JEFFERSON	33.553444	-86.896536	1
 AL0012700	Brookside Police Department	City	AL	JEFFERSON	33.553444	-86.896536	1
 AL0012900	Kimberly Police Department	City	AL	JEFFERSON	33.553444	-86.896536	1
-AL0013200	Alabama Historic Ironworks Commission Police	Other State Agency	AL	JEFFERSON	33.553444	-86.896536	0
+AL0013200	Alabama Historic Ironworks Commission Police	Other State Agency	AL	JEFFERSON	33.553444	-86.896536	1
 AL0013400	Jefferson State Community College	University or College	AL	JEFFERSON	33.64871	-86.7103	1
 AL001359E	Norfolk Southern Railway	Other	AL	JEFFERSON			0
+AL001379E	Miles College	University or College	AL	JEFFERSON			1
 AL0014000	Lawson State Community College	University or College	AL	JEFFERSON	33.553444	-86.896536	1
 AL001419E	Samford University	University or College	AL	JEFFERSON			1
 AL0014500	Trussville Fire Department Fire and Explosion Investigation Unit	Other	AL	JEFFERSON	33.6301	-86.59608	0
@@ -82,6 +83,7 @@ AL0021300	Mobile Regional Airport	Other	AL	MOBILE	30.684572	-88.196568	1
 AL0021400	University of South Alabama	University or College	AL	MOBILE	30.69486	-88.17397	1
 AL0021500	Dauphin Island Police Department	City	AL	MOBILE	30.684572	-88.196568	1
 AL0021700	Bishop State Community College	University or College	AL	MOBILE	30.69399	-88.056145	1
+AL0021800	Alabama Port Authority	Other State Agency	AL	MOBILE			1
 AL002219E	Spring Hill College	University or College	AL	MOBILE			0
 AL0022200	Semmes Police Department	City	AL	MOBILE			1
 AL0030000	Montgomery County Sheriff's Office	County	AL	MONTGOMERY	32.20365	-86.203831	1
@@ -92,6 +94,7 @@ AL0030600	Alabama State University	University or College	AL	MONTGOMERY	32.20365	
 AL0030700	Auburn University: Montgomery	University or College	AL	MONTGOMERY	32.20365	-86.203831	1
 AL0031400	State Fire Marshal	Other State Agency	AL	MONTGOMERY	32.20365	-86.203831	0
 AL0031600	Montgomery Airport	Other	AL	MONTGOMERY			1
+AL0032300	Trenholm State Community College	University or College	AL	MONTGOMERY			1
 AL0032500	Department of Conservation, Montgomery	Other State Agency	AL	MONTGOMERY			1
 AL0032900	Faulkner University	University or College	AL	MONTGOMERY			1
 AL0033100	Alabama Drug Enforcement Task Force	Other State Agency	AL	NOT SPECIFIED			1
@@ -191,6 +194,7 @@ AL0210000	Conecuh County Sheriff's Office	County	AL	CONECUH	31.435986	-86.95452	
 AL0210100	Evergreen Police Department	City	AL	CONECUH	31.428292	-86.992029	1
 AL0210200	Castleberry Police Department	City	AL	CONECUH	31.428292	-86.992029	1
 AL0210300	Repton Police Department	City	AL	CONECUH	31.428292	-86.992029	1
+AL0210400	Reid State Technical College	University or College	AL	CONECUH			1
 AL0220000	Coosa County Sheriff's Office	County	AL	COOSA	32.931445	-86.243482	1
 AL0220100	Goodwater Police Department	City	AL	COOSA	32.931445	-86.243482	1
 AL0220200	Rockford Police Department	City	AL	COOSA	32.931445	-86.243482	1
@@ -273,7 +277,7 @@ AL0340300	Hartford Police Department	City	AL	GENEVA	31.092392	-85.821011	1
 AL0340400	Slocomb Police Department	City	AL	GENEVA	31.092392	-85.821011	1
 AL0350000	Greene County Sheriff's Office	County	AL	GREENE	32.844497	-87.9642	1
 AL0350100	Eutaw Police Department	City	AL	GREENE	32.844497	-87.9642	1
-AL0360000	Hale County Sheriff's Office	County	AL	HALE	32.752796	-87.623061	0
+AL0360000	Hale County Sheriff's Office	County	AL	HALE	32.752796	-87.623061	1
 AL0360100	Greensboro Police Department	City	AL	HALE	32.7041	-87.59217	1
 AL0360200	Moundville Police Department	City	AL	HALE, TUSCALOOSA	32.752796	-87.623061	1
 AL0370000	Henry County Sheriff's Office	County	AL	HENRY	31.516978	-85.239971	1
@@ -298,12 +302,13 @@ AL0390300	Stevenson Police Department	City	AL	JACKSON	34.867935	-85.837616	1
 AL0390400	Hollywood Police Department	City	AL	JACKSON	34.764095	-85.979956	1
 AL0390500	Pisgah Police Department	City	AL	JACKSON	34.764095	-85.979956	1
 AL0390700	Section Police Department	City	AL	JACKSON	34.764095	-85.979956	0
-AL0390800	Woodville Police Department	City	AL	JACKSON	34.764095	-85.979956	0
+AL0390800	Woodville Police Department	City	AL	JACKSON	34.764095	-85.979956	1
 AL0390900	Skyline Police Department	City	AL	JACKSON	34.764095	-85.979956	1
 AL0400000	Lamar County Sheriff's Office	County	AL	LAMAR	33.787085	-88.087431	1
 AL0400100	Sulligent Police Department	City	AL	LAMAR	33.787085	-88.087431	1
 AL0400200	Vernon Police Department	City	AL	LAMAR	33.787085	-88.087431	1
 AL0400400	Millport Police Department	City	AL	LAMAR	33.787085	-88.087431	1
+AL0400500	Detroit Police Department	City	AL	LAMAR			0
 AL0410000	Lauderdale County Sheriff's Office	County	AL	LAUDERDALE	34.904122	-87.650997	1
 AL0410100	Florence Police Department	City	AL	LAUDERDALE	34.904122	-87.650997	1
 AL0410400	St. Florian Police Department	City	AL	LAUDERDALE	34.904122	-87.650997	1
@@ -348,7 +353,7 @@ AL0480000	Marengo County Sheriff's Office	County	AL	MARENGO	32.247591	-87.791091
 AL0480100	Demopolis Police Department	City	AL	MARENGO	32.247591	-87.791091	1
 AL0480200	Linden Police Department	City	AL	MARENGO	32.247591	-87.791091	1
 AL0480300	Thomaston Police Department	City	AL	MARENGO	32.247591	-87.791091	1
-AL0480400	Faunsdale Police Department	City	AL	MARENGO	32.247591	-87.791091	0
+AL0480400	Faunsdale Police Department	City	AL	MARENGO	32.247591	-87.791091	1
 AL0480600	Sweet Water Police Department	City	AL	MARENGO	32.247591	-87.791091	1
 AL0480700	17th Judicial Circuit Drug Task Force	Other	AL	MARENGO	32.247591	-87.791091	1
 AL0490000	Marion County Sheriff's Office	County	AL	MARION	34.138219	-87.881551	1
@@ -452,6 +457,7 @@ AL0630300	University of Alabama: Tuscaloosa	University or College	AL	TUSCALOOSA	
 AL0630500	Taylor Hardin Secure Medical Facility	Other State Agency	AL	TUSCALOOSA	33.290202	-87.52286	0
 AL0630700	Vance Police Department	City	AL	BIBB, TUSCALOOSA	33.290202	-87.52286	1
 AL0630800	Brookwood Police Department	City	AL	TUSCALOOSA	33.290202	-87.52286	1
+AL0630900	Shelton State Community College	University or College	AL	TUSCALOOSA			1
 AL0631100	Lake View Police Department	City	AL	JEFFERSON, TUSCALOOSA	33.290202	-87.52286	1
 AL0631400	Coaling Police Department	City	AL	TUSCALOOSA	33.290202	-87.52286	1
 AL0640000	Walker County Sheriff's Office	County	AL	WALKER	33.832783	-87.276886	1
@@ -1091,9 +1097,9 @@ CA0100700	Kerman Police Department	City	CA	FRESNO	36.722088	-120.06027	0
 CA0100800	Kingsburg Police Department	City	CA	FRESNO	36.761006	-119.655019	1
 CA0100900	Mendota Police Department	City	CA	FRESNO	36.759174	-120.373276	0
 CA0101000	Orange Cove Police Department	City	CA	FRESNO	36.761006	-119.655019	0
-CA0101100	Parlier Police Department	City	CA	FRESNO	36.761006	-119.655019	0
+CA0101100	Parlier Police Department	City	CA	FRESNO	36.761006	-119.655019	1
 CA0101200	Reedley Police Department	City	CA	FRESNO	36.598927	-119.453575	0
-CA0101300	Sanger Police Department	City	CA	FRESNO	36.70591	-119.56111	0
+CA0101300	Sanger Police Department	City	CA	FRESNO	36.70591	-119.56111	1
 CA0101500	Selma Police Department	City	CA	FRESNO	36.567337	-119.611984	1
 CA0101700	State Center Community College District	University or College	CA	FRESNO	36.739437	-119.79724	0
 CA0101900	California Department of Forestry and Fire Protection, Fresno-Kings	Other State Agency	CA	FRESNO	36.761006	-119.655019	1
@@ -1415,6 +1421,7 @@ CA030360X	Dana Point Police Department	City	CA	ORANGE			1
 CA030390X	Laguna Niguel Police Department	City	CA	ORANGE			1
 CA030420X	Laguna Hills Police Department	City	CA	ORANGE			1
 CA030430X	Lake Forest Police Department	City	CA	ORANGE			1
+CA0304600	Santa Ana Unified School District	Other	CA	ORANGE			0
 CA030470X	Laguna Woods Police Department	City	CA	ORANGE			1
 CA030480X	Rancho Santa Margarita Police Department	City	CA	ORANGE			1
 CA030490X	Aliso Viejo Police Department	City	CA	ORANGE			1
@@ -1461,7 +1468,6 @@ CA033310X	La Quinta Police Department	City	CA	RIVERSIDE	33.978046	-117.37402	1
 CA033320X	Moreno Valley Police Department	City	CA	RIVERSIDE			1
 CA033380X	Temecula Police Department	City	CA	RIVERSIDE	33.978046	-117.37402	1
 CA033400X	Calimesa Police Department	City	CA	RIVERSIDE	33.978046	-117.37402	1
-CA033410X	Canyon Lake Police Department	City	CA	RIVERSIDE	33.671688	-117.26131	1
 CA0334200	Murrieta Police Department	City	CA	RIVERSIDE	33.559948	-117.209175	1
 CA0334400	Riverside Community College	University or College	CA	RIVERSIDE	33.971573	-117.38467	1
 CA0334800	California Department of Forestry and Fire Protection: Riverside	Other State Agency	CA	RIVERSIDE			1
@@ -1478,6 +1484,7 @@ CA0339985	Highway Patrol: Temecula Area Office	State Police	CA	RIVERSIDE			1
 CA0339986	Highway Patrol: Rainbow Commercial Vehicle Enforcement Facility	State Police	CA	RIVERSIDE			1
 CA033A000	Jurupa Valley Police Department	City	CA	RIVERSIDE	34.01191	-117.448814	1
 CA033A100	Mt. San Jacinto College	University or College	CA	RIVERSIDE			1
+CA033A200	Canyon Lake Police Department	City	CA	RIVERSIDE			1
 CA0340000	Sacramento County Sheriff's Office	County	CA	SACRAMENTO	38.450011	-121.340441	1
 CA0340100	Folsom Police Department	City	CA	SACRAMENTO	38.681313	-121.1638	1
 CA0340200	Galt Police Department	City	CA	SACRAMENTO	38.26226	-121.30619	1
@@ -1541,7 +1548,7 @@ CA036400X	Chino Hills Police Department	City	CA	SAN BERNARDINO			0
 CA036410X	Yucca Valley Police Department	City	CA	SAN BERNARDINO			0
 CA0365000	Fontana Unified School District	Other	CA	SAN BERNARDINO	34.078053	-117.453735	1
 CA0365100	California Department of Forestry and Fire Protection: San Bernardino	Other State Agency	CA	SAN BERNARDINO			1
-CA0365400	Victor Valley Union High School District	Other	CA	SAN BERNARDINO	37.798763	-122.24971	0
+CA0365400	Victor Valley Union High School District	Other	CA	SAN BERNARDINO	37.798763	-122.24971	1
 CA036549E	Union Pacific Railroad: San Bernardino County	Other	CA	SAN BERNARDINO			1
 CA0365700	Patton State Hospital	Other State Agency	CA	SAN BERNARDINO	34.85722	-116.181197	1
 CA0369901	Highway Patrol: Inland Division	State Police	CA	SAN BERNARDINO			1
@@ -2305,7 +2312,7 @@ FL0030400	Mexico Beach Police Department	City	FL	BAY	30.237563	-85.631348	0
 FL0030500	Springfield Police Department	City	FL	BAY	30.237563	-85.631348	1
 FL0030600	Panama City Beach Police Department	City	FL	BAY	30.228601	-85.889694	0
 FL0030700	Lynn Haven Police Department	City	FL	BAY	30.237333	-85.64769	1
-FL0031100	Florida State University: Panama City	University or College	FL	BAY	30.439632	-84.29678	0
+FL0031100	Florida State University: Panama City	University or College	FL	BAY	30.439632	-84.29678	1
 FL0031300	Northwest Florida Beaches International Airport	Other	FL	BAY	30.20508	-85.68739	0
 FL0031400	Bay County District Schools	Other	FL	BAY			0
 FL0031600	Department of Corrections, Office of the Inspector General: Bay County	Other State Agency	FL	BAY	30.426645	-84.249504	0
@@ -2455,7 +2462,7 @@ FL0131400	Biscayne Park Police Department	City	FL	MIAMI-DADE	25.879982	-80.18564
 FL0131500	El Portal Police Department	City	FL	MIAMI-DADE	25.855116	-80.1871	0
 FL0131600	Hialeah Gardens Police Department	City	FL	MIAMI-DADE	25.610494	-80.499045	1
 FL0131700	North Bay Village Police Department	City	FL	MIAMI-DADE	25.610494	-80.499045	1
-FL0131800	North Miami Police Department	City	FL	MIAMI-DADE	25.889427	-80.18439	0
+FL0131800	North Miami Police Department	City	FL	MIAMI-DADE	25.889427	-80.18439	1
 FL0131900	South Miami Police Department	City	FL	MIAMI-DADE	25.610494	-80.499045	1
 FL0132000	Virginia Gardens Police Department	City	FL	MIAMI-DADE	25.809643	-80.30219	0
 FL0132100	West Miami Police Department	City	FL	MIAMI-DADE	25.762386	-80.29583	1
@@ -2542,7 +2549,7 @@ FL0190200	Carrabelle Police Department	City	FL	FRANKLIN	29.810176	-84.799174	0
 FL019040X	Department of Corrections, Office of the Inspector General: Franklin County	Other State Agency	FL	FRANKLIN			0
 FL019500X	Division of Alcoholic Beverages and Tobacco: Franklin County	Other State Agency	FL	FRANKLIN	30.423128	-84.28066	0
 FL0198000	Florida Game Commission: Franklin County	Other State Agency	FL	FRANKLIN	29.846487	-84.66904	0
-FL0199000	Highway Patrol: Franklin County	State Police	FL	FRANKLIN	29.810176	-84.799174	0
+FL0199000	Highway Patrol: Franklin County	State Police	FL	FRANKLIN	29.810176	-84.799174	1
 FL019A00X	Department of Agriculture and Consumer Services, Office of Agricultural Law Enforcement: Franklin	Other State Agency	FL	FRANKLIN			0
 FL019A20X	Department of Environmental Protection, Law Enforcement: Franklin County	Other State Agency	FL	FRANKLIN			0
 FL0200000	Gadsden County Sheriff's Office	County	FL	GADSDEN	30.579169	-84.612783	0
@@ -2638,7 +2645,7 @@ FL0298000	Florida Game Commission: Hillsborough County	Other State Agency	FL	HIL
 FL0299000	Highway Patrol: Hillsborough County	State Police	FL	HILLSBOROUGH	27.90659	-82.349568	1
 FL029A00X	Department of Agriculture and Consumer Services, Office of Agricultural Law Enforcement: Hillsborough	Other State Agency	FL	HILLSBOROUGH			0
 FL029A20X	Department of Environmental Protection, Law Enforcement: Hillsborough County	Other State Agency	FL	HILLSBOROUGH			0
-FL0300000	Holmes County Sheriff's Office	County	FL	HOLMES	30.793148	-85.67843	0
+FL0300000	Holmes County Sheriff's Office	County	FL	HOLMES	30.793148	-85.67843	1
 FL0300100	Bonifay Police Department	City	FL	HOLMES	30.78491	-85.679924	0
 FL0300200	Department of Corrections, Office of the Inspector General: Holmes County	Other State Agency	FL	HOLMES			0
 FL030500X	Division of Alcoholic Beverages and Tobacco: Holmes County	Other State Agency	FL	HOLMES	30.423128	-84.28066	0
@@ -2749,7 +2756,7 @@ FL0390000	Liberty County Sheriff's Office	County	FL	LIBERTY	30.259849	-84.86858	
 FL0390100	Department of Corrections, Office of the Inspector General: Liberty County	Other State Agency	FL	LIBERTY			0
 FL039500X	Division of Alcoholic Beverages and Tobacco: Liberty County	Other State Agency	FL	LIBERTY	30.423128	-84.28066	0
 FL0398000	Florida Game Commission: Liberty County	Other State Agency	FL	LIBERTY	30.259849	-84.86858	0
-FL0399000	Highway Patrol: Liberty County	State Police	FL	LIBERTY	30.453127	-84.24729	0
+FL0399000	Highway Patrol: Liberty County	State Police	FL	LIBERTY	30.453127	-84.24729	1
 FL039A00X	Department of Agriculture and Consumer Services, Office of Agricultural Law Enforcement: Liberty	Other State Agency	FL	LIBERTY			0
 FL039A20X	Department of Environmental Protection, Law Enforcement: Liberty County	Other State Agency	FL	LIBERTY			0
 FL0400000	Madison County Sheriff's Office	County	FL	MADISON	30.447233	-83.470416	1
@@ -2757,7 +2764,7 @@ FL0400100	Madison Police Department	City	FL	MADISON	30.467737	-83.410835	1
 FL040060X	Department of Corrections, Office of the Inspector General: Madison County	Other State Agency	FL	MADISON	30.426645	-84.249504	0
 FL040500X	Division of Alcoholic Beverages and Tobacco: Madison County	Other State Agency	FL	MADISON	30.423128	-84.28066	0
 FL0408000	Florida Game Commission: Madison County	Other State Agency	FL	MADISON	30.447233	-83.470416	0
-FL0409000	Highway Patrol: Madison County	State Police	FL	MADISON	30.447233	-83.470416	0
+FL0409000	Highway Patrol: Madison County	State Police	FL	MADISON	30.447233	-83.470416	1
 FL040A00X	Department of Agriculture and Consumer Services, Office of Agricultural Law Enforcement: Madison	Other State Agency	FL	MADISON			0
 FL040A20X	Department of Environmental Protection, Law Enforcement: Madison County	Other State Agency	FL	MADISON			0
 FL0410000	Manatee County Sheriff's Office	County	FL	MANATEE	27.481386	-82.365783	1
@@ -2839,7 +2846,7 @@ FL0480400	Orlando Police Department	City	FL	ORANGE	28.514435	-81.323295	1
 FL0480500	Winter Garden Police Department	City	FL	ORANGE	28.565187	-81.5884	1
 FL0480600	Winter Park Police Department	City	FL	ORANGE	28.602503	-81.35485	1
 FL0480700	Eatonville Police Department	City	FL	ORANGE	28.618223	-81.377	0
-FL0480800	Oakland Police Department	City	FL	ORANGE	28.514435	-81.323295	0
+FL0480800	Oakland Police Department	City	FL	ORANGE	28.514435	-81.323295	1
 FL0480900	Windermere Police Department	City	FL	ORANGE	28.514435	-81.323295	1
 FL0481000	Edgewood Police Department	City	FL	ORANGE	28.478191	-81.371376	1
 FL0481100	Department of Law Enforcement: Orange County, Orlando	Other State Agency	FL	ORANGE	28.545675	-81.38558	1
@@ -3057,7 +3064,7 @@ FL0620100	Perry Police Department	City	FL	TAYLOR	30.116238	-83.58118	1
 FL062020X	Department of Corrections, Office of the Inspector General: Taylor County	Other State Agency	FL	TAYLOR	30.426645	-84.249504	0
 FL062500X	Division of Alcoholic Beverages and Tobacco: Taylor County	Other State Agency	FL	TAYLOR	30.423128	-84.28066	0
 FL0628000	Florida Game Commission: Taylor County	Other State Agency	FL	TAYLOR	30.091877	-83.57286	0
-FL0629000	Highway Patrol: Taylor County	State Police	FL	TAYLOR	30.009908	-83.609483	0
+FL0629000	Highway Patrol: Taylor County	State Police	FL	TAYLOR	30.009908	-83.609483	1
 FL062A00X	Department of Agriculture and Consumer Services, Office of Agricultural Law Enforcement: Taylor	Other State Agency	FL	TAYLOR			0
 FL062A20X	Department of Environmental Protection, Law Enforcement: Taylor County	Other State Agency	FL	TAYLOR			0
 FL0630000	Union County Sheriff's Office	County	FL	UNION	30.05428	-82.366918	1
@@ -3076,6 +3083,7 @@ FL0640500	Daytona Beach Shores Police Department	City	FL	VOLUSIA	29.166786	-80.9
 FL0640600	Edgewater Police Department	City	FL	VOLUSIA	29.057698	-81.161804	0
 FL0640700	Holly Hill Police Department	City	FL	VOLUSIA	29.244598	-81.040985	0
 FL0640800	Lake Helen Police Department	City	FL	VOLUSIA	29.057698	-81.161804	0
+FL0640900	Oak Hill Police Department	City	FL	VOLUSIA	28.859266	-80.85097	1
 FL0641000	Orange City Police Department	City	FL	VOLUSIA	28.949806	-81.29785	0
 FL0641100	Pierson Police Department	City	FL	VOLUSIA	29.057698	-81.161804	1
 FL0641200	Port Orange Police Department	City	FL	VOLUSIA	29.057698	-81.161804	0
@@ -3728,7 +3736,7 @@ GA1590200	Poulan Police Department	City	GA	WORTH	31.551773	-83.84996	1
 GA1590300	Warwick Police Department	City	GA	WORTH	31.551773	-83.84996	1
 GAAPD0000	Atlanta Police Department	City	GA	DEKALB, FULTON	33.74819	-84.39517	1
 GAGBI0000	Georgia Bureau of Investigation: Headquarters	Other State Agency	GA	NOT SPECIFIED	33.770661	-84.226343	1
-GAGSP0000	Georgia State Patrol Headquarters	State Police	GA	NOT SPECIFIED	33.790034	-84.468182	0
+GAGSP0000	Georgia State Patrol: Headquarters	State Police	GA	NOT SPECIFIED	33.790034	-84.468182	0
 GAGSP0100	State Patrol: Griffin	State Police	GA	SPALDING	33.23751	-84.19607	0
 GAGSP0200	State Patrol: La Grange	State Police	GA	TROUP	32.98718	-85.0013	0
 GAGSP0300	State Patrol: Cartersville	State Police	GA	BARTOW	34.204853	-84.81206	0
@@ -3935,6 +3943,7 @@ IA0530000	Jones County Sheriff's Office	County	IA	JONES	42.108234	-91.29007	1
 IA0530100	Anamosa Police Department	City	IA	JONES	42.106422	-91.28553	1
 IA0530200	Monticello Police Department	City	IA	JONES	42.232327	-91.1881	1
 IA0540000	Keokuk County Sheriff's Office	County	IA	KEOKUK	41.331182	-92.167721	1
+IA0540100	Sigourney Police Department	City	IA	KEOKUK	41.333714	-92.20513	1
 IA0550000	Kossuth County Sheriff's Office	County	IA	KOSSUTH	43.06888	-94.238174	1
 IA0550100	Algona Police Department	City	IA	KOSSUTH	43.069866	-94.24046	1
 IA0560000	Lee County Sheriff's Office	County	IA	LEE	40.59004	-91.427574	1
@@ -4000,6 +4009,7 @@ IA0770700	Johnston Police Department	City	IA	POLK	41.684281	-93.56972	1
 IA0770800	Altoona Police Department	City	IA	POLK	41.645702	-93.46464	1
 IA0771300	Mitchellville Police Department	City	IA	JASPER, POLK			1
 IA0771400	Pleasant Hill Police Department	City	IA	POLK	41.597923	-93.51729	1
+IA0771700	Iowa Department of Natural Resources	Other State Agency	IA	NOT SPECIFIED			1
 IA0771800	Polk City Police Department	City	IA	POLK	41.684281	-93.56972	1
 IA0772600	Polk County Conservation Law Enforcement	Other	IA	POLK			1
 IA0772700	Iowa Department of Commerce, Insurance Fraud Law Enforcement	Other State Agency	IA	NOT SPECIFIED			1
@@ -4036,7 +4046,6 @@ IA0850400	Iowa State University	University or College	IA	STORY	42.037538	-93.466
 IA0850500	Huxley Police Department	City	IA	STORY			1
 IA0860000	Tama County Sheriff's Office	County	IA	TAMA	42.074848	-92.529411	1
 IA0860100	Toledo Police Department	City	IA	TAMA	41.99561	-92.58011	1
-IA0860200	Tama Police Department	City	IA	TAMA	42.074848	-92.529411	1
 IA0860300	Dysart Police Department	City	IA	TAMA			1
 IA0870000	Taylor County Sheriff's Office	County	IA	TAYLOR	40.737949	-94.697108	1
 IA0880000	Union County Sheriff's Office	County	IA	UNION	41.059776	-94.36151	1
@@ -4448,7 +4457,7 @@ IL0210200	Arthur Police Department	City	IL	DOUGLAS, MOULTRIE	39.71689	-88.47198	
 IL0210300	Atwood Police Department	City	IL	DOUGLAS, PIATT	39.799187	-88.52839	1
 IL0210400	Newman Police Department	City	IL	DOUGLAS	39.766078	-88.222866	1
 IL0210500	Tuscola Police Department	City	IL	DOUGLAS	39.800533	-88.289375	1
-IL0210600	Villa Grove Police Department	City	IL	DOUGLAS	39.766078	-88.222866	0
+IL0210600	Villa Grove Police Department	City	IL	DOUGLAS	39.766078	-88.222866	1
 IL0220000	DuPage County Sheriff's Office	County	IL	DUPAGE	41.860474	-88.14257	1
 IL0220100	Addison Police Department	City	IL	DUPAGE	41.852058	-88.086038	1
 IL0220200	Bensenville Police Department	City	IL	DUPAGE	41.852058	-88.086038	1
@@ -4823,7 +4832,7 @@ IL0650000	Menard County Sheriff's Office	County	IL	MENARD	40.022569	-89.794133	1
 IL0650100	Petersburg Police Department	City	IL	MENARD	40.012093	-89.84954	0
 IL0650200	Athens Police Department	City	IL	MENARD	40.022569	-89.794133	1
 IL0650300	Greenview Police Department	City	IL	MENARD	40.022569	-89.794133	0
-IL0660000	Mercer County Sheriff's Office	County	IL	MERCER	41.200016	-90.75876	0
+IL0660000	Mercer County Sheriff's Office	County	IL	MERCER	41.200016	-90.75876	1
 IL0660100	Aledo Police Department	City	IL	MERCER	41.20189	-90.749214	1
 IL0660400	New Windsor Police Department	City	IL	MERCER			1
 IL0660700	Viola Police Department	City	IL	MERCER			0
@@ -5338,7 +5347,7 @@ IN0495300	Indianapolis Public Schools	Other	IN	MARION			1
 IN0500000	Marshall County Sheriff's Office	County	IN	MARSHALL	41.325003	-86.269036	1
 IN0500100	Bremen Police Department	City	IN	MARSHALL	41.446304	-86.14652	1
 IN0500200	Plymouth Police Department	City	IN	MARSHALL	41.34162	-86.310776	1
-IN0500500	Culver Police Department	City	IN	MARSHALL	41.325003	-86.269036	0
+IN0500500	Culver Police Department	City	IN	MARSHALL	41.325003	-86.269036	1
 IN0500600	Argos Police Department	City	IN	MARSHALL			1
 IN0510000	Martin County Sheriff's Office	County	IN	MARTIN	38.705322	-86.801847	1
 IN0510100	Loogootee Police Department	City	IN	MARTIN	38.678627	-86.91553	1
@@ -6067,6 +6076,7 @@ KY0481400	Harlan Independent School District	Other	KY	HARLAN			1
 KY0490000	Harrison County Sheriff's Office	County	KY	HARRISON	38.388958	-84.29589	1
 KY0490100	Cynthiana Police Department	City	KY	HARRISON	38.444578	-84.334131	1
 KY0491000	Bluegrass Narcotics Task Force	Other	KY	HARRISON			1
+KY0491100	Harrison County Schools	Other	KY	HARRISON			0
 KY0500000	Hart County Sheriff's Office	County	KY	HART	37.313856	-85.881994	1
 KY0500100	Horse Cave Police Department	City	KY	HART	37.313856	-85.881994	1
 KY0500200	Munfordville Police Department	City	KY	HART	37.313856	-85.881994	1
@@ -6181,9 +6191,10 @@ KY0760000	Madison County Sheriff's Office	County	KY	MADISON	37.744884	-84.27752	
 KY0760100	Berea Police Department	City	KY	MADISON	37.723528	-84.277008	1
 KY0760200	Richmond Police Department	City	KY	MADISON	37.723528	-84.277008	1
 KY0760300	Eastern Kentucky University	University or College	KY	MADISON	37.723528	-84.277008	1
-KY0761000	Madison County Public Schools	Other	KY	MADISON			0
+KY0761000	Madison County Public Schools	Other	KY	MADISON			1
 KY0770000	Magoffin County Sheriff's Office	County	KY	MAGOFFIN	37.698953	-83.069716	1
 KY0770100	Salyersville Police Department	City	KY	MAGOFFIN	37.698953	-83.069716	1
+KY0770500	Magoffin County Schools	Other	KY	MAGOFFIN			0
 KY0780000	Marion County Sheriff's Office	County	KY	MARION	37.568565	-85.25187	1
 KY0780100	Lebanon Police Department	City	KY	MARION	37.552604	-85.268959	1
 KY0790000	Marshall County Sheriff's Office	County	KY	MARSHALL	36.882017	-88.332752	1
@@ -6243,6 +6254,7 @@ KY0960100	Falmouth Police Department	City	KY	PENDLETON	38.677742	-84.32957	1
 KY0960200	Butler Police Department	City	KY	PENDLETON	38.696284	-84.351944	1
 KY0970000	Perry County Sheriff's Office	County	KY	PERRY	37.241282	-83.217772	1
 KY0970100	Hazard Police Department	City	KY	PERRY	37.241282	-83.217772	1
+KY0970700	Perry County Schools	Other	KY	PERRY			0
 KY0980000	Pike County Sheriff's Office	County	KY	PIKE	37.482067	-82.402869	1
 KY0980100	Pikeville Police Department	City	KY	PIKE	37.48007	-82.518326	1
 KY0980200	Elkhorn City Police Department	City	KY	PIKE	37.482067	-82.402869	1
@@ -7464,7 +7476,6 @@ MI2878200	Northwest Regional Airport Authority	Other	MI	GRAND TRAVERSE			1
 MI2902900	State Police: Gratiot County	State Police	MI	GRATIOT	43.3188	-84.60743	1
 MI2912900	Gratiot County Sheriff's Office	County	MI	GRATIOT	43.292326	-84.60469	1
 MI2921300	Alma Police Department	City	MI	GRATIOT	43.292326	-84.60469	1
-MI2926600	Breckenridge Police Department	City	MI	GRATIOT	43.292326	-84.60469	1
 MI2972700	St. Louis Police Department	City	MI	GRATIOT	43.409237	-84.60736	1
 MI3003000	State Police: Hillsdale County	State Police	MI	HILLSDALE	41.98612	-84.65636	1
 MI3013000	Hillsdale County Sheriff's Office	County	MI	HILLSDALE	41.929173	-84.62812	1
@@ -8121,7 +8132,7 @@ MN0370100	Dawson/Boyd Police Department	City	MN	LAC QUI PARLE	44.999855	-96.1768
 MN0380000	Lake County Sheriff's Office	County	MN	LAKE	47.021786	-91.67129	1
 MN0380100	Silver Bay Police Department	City	MN	LAKE	47.295536	-91.27105	1
 MN0380200	Two Harbors Police Department	City	MN	LAKE	47.021786	-91.67129	1
-MN0390000	Lake of the Woods County Sheriff's Office	County	MN	LAKE OF THE WOODS	48.709667	-94.585075	0
+MN0390000	Lake of the Woods County Sheriff's Office	County	MN	LAKE OF THE WOODS	48.709667	-94.585075	1
 MN0400000	Le Sueur County Sheriff's Office	County	MN	LE SUEUR	44.39112	-93.73154	1
 MN0400100	Le Center Police Department	City	MN	LE SUEUR			1
 MN0400200	Le Sueur Police Department	City	MN	LE SUEUR	44.373397	-93.73018	1
@@ -8385,6 +8396,7 @@ MO0100600	Hallsville Police Department	City	MO	BOONE	38.989657	-92.310779	1
 MO0101800	13th Judicial Court Marshal	Other	MO	BOONE			1
 MO0110000	Buchanan County Sheriff's Office	County	MO	BUCHANAN	39.76904	-94.85424	1
 MO0110100	St. Joseph Police Department	City	MO	BUCHANAN	39.76904	-94.85424	1
+MO0110400	Easton Police Department	City	MO	BUCHANAN	39.72245	-94.64106	0
 MO0111000	Northwest Missouri Drug Task Force	Other	MO	BUCHANAN			1
 MO0111100	Missouri Western State University	University or College	MO	BUCHANAN	39.75644	-94.78772	1
 MO0120000	Butler County Sheriff's Office	County	MO	BUTLER	36.71518	-90.40313	1
@@ -8438,7 +8450,6 @@ MO0220200	Nixa Police Department	City	MO	CHRISTIAN	36.969739	-93.187614	1
 MO0220300	Ozark Police Department	City	MO	CHRISTIAN	36.969739	-93.187614	1
 MO0220400	Clever Police Department	City	MO	CHRISTIAN	36.969739	-93.187614	1
 MO0220500	Sparta Police Department	City	MO	CHRISTIAN	36.969739	-93.187614	1
-MO0220800	Highlandville Police Department	City	MO	CHRISTIAN	36.969739	-93.187614	1
 MO0220900	Nixa Schools	Other	MO	CHRISTIAN			1
 MO0230000	Clark County Sheriff's Office	County	MO	CLARK	40.424717	-91.71811	1
 MO0230100	Kahoka Police Department	City	MO	CLARK	40.424717	-91.71811	1
@@ -8457,6 +8468,8 @@ MO0250100	Cameron Police Department	City	MO	CLINTON, DEKALB	39.740257	-94.23696	
 MO0250200	Gower Police Department	City	MO	BUCHANAN, CLINTON	39.608723	-94.395803	1
 MO0250400	Lathrop Police Department	City	MO	CLINTON	39.608723	-94.395803	1
 MO0250500	Plattsburg Police Department	City	MO	CLINTON	39.566444	-94.447365	1
+MO0250700	Trimble Police Department	City	MO	CLINTON	39.608723	-94.395803	0
+MO0251000	Cameron School	Other	MO	CLINTON			1
 MO0260000	Cole County Sheriff's Office	County	MO	COLE	38.503233	-92.280027	1
 MO0260100	Jefferson City Police Department	City	MO	CALLAWAY, COLE	38.574104	-92.171036	1
 MO0261200	State Fire Marshal	Other State Agency	MO	NOT SPECIFIED	38.503233	-92.280027	1
@@ -8509,6 +8522,7 @@ MO0360400	Pacific Police Department	City	MO	FRANKLIN, ST LOUIS	38.48444	-90.7684
 MO0360500	St. Clair Police Department	City	MO	FRANKLIN	38.352306	-90.98075	1
 MO0360700	Union Police Department	City	MO	FRANKLIN	38.44461	-91.0056	1
 MO0360800	Washington Police Department	City	MO	FRANKLIN	38.55791	-91.011856	1
+MO0361000	Village of Oak Grove Police Department	City	MO	FRANKLIN			0
 MO0361600	Multi County Narcotics and Violent Crimes Enforcement	Other	MO	NOT SPECIFIED			1
 MO0370000	Gasconade County Sheriff's Office	County	MO	GASCONADE	38.70698	-91.43702	1
 MO0370100	Bland Police Department	City	MO	GASCONADE, OSAGE	38.441183	-91.50578	1
@@ -8551,7 +8565,6 @@ MO0470000	Iron County Sheriff's Office	County	MO	IRON	37.59801	-90.62873	1
 MO0470100	Ironton Police Department	City	MO	IRON	37.59998	-90.62776	1
 MO0470200	Pilot Knob Police Department	City	MO	IRON	37.62596	-90.699627	1
 MO0470300	Annapolis Police Department	City	MO	IRON	37.62596	-90.699627	1
-MO0470400	Arcadia Police Department	City	MO	IRON	37.62596	-90.699627	1
 MO0470500	Viburnum Police Department	City	MO	IRON	37.716774	-91.135864	1
 MO0480000	Jackson County Sheriff's Office	County	MO	JACKSON	39.007233	-94.342507	1
 MO0480100	Blue Springs Police Department	City	MO	JACKSON	39.017525	-94.27792	1
@@ -8869,6 +8882,7 @@ MO0980100	Marshall Police Department	City	MO	SALINE	39.12041	-93.20152	1
 MO0980300	Sweet Springs Police Department	City	MO	SALINE	38.964317	-93.41781	1
 MO0980600	Emma Police Department	City	MO	LAFAYETTE, SALINE	39.13584	-93.204164	1
 MO0990000	Schuyler County Sheriff's Office	County	MO	SCHUYLER	40.469361	-92.519016	1
+MO0990600	Schuyler R-1 School District	Other	MO	SCHUYLER			0
 MO1000000	Scotland County Sheriff's Office	County	MO	SCOTLAND	40.45912	-92.16938	1
 MO1000100	Memphis Police Department	City	MO	SCOTLAND	40.45908	-92.16935	0
 MO1000400	Rutledge Police Department	City	MO	SCOTLAND	40.447686	-92.142824	0
@@ -8893,6 +8907,7 @@ MO1040200	Bernie Police Department	City	MO	STODDARD	36.855428	-89.941735	1
 MO1040300	Bloomfield Police Department	City	MO	STODDARD	36.855428	-89.941735	1
 MO1040400	Dexter Police Department	City	MO	STODDARD	36.796616	-89.965935	1
 MO1040500	Puxico Police Department	City	MO	STODDARD	36.949924	-90.15744	1
+MO1040900	Essex Police Department	City	MO	STODDARD	36.855428	-89.941735	0
 MO1050000	Stone County Sheriff's Office	County	MO	STONE	36.747857	-93.467782	1
 MO1050100	Crane Police Department	City	MO	STONE	36.747857	-93.467782	1
 MO1050200	Galena Police Department	City	MO	STONE	36.747857	-93.467782	1
@@ -8949,6 +8964,7 @@ MS0030100	Gloster Police Department	City	MS	AMITE	31.203933	-90.795542	0
 MS0040000	Attala County Sheriff's Office	County	MS	ATTALA	33.05956	-89.590065	1
 MS0040100	Kosciusko Police Department	City	MS	ATTALA	33.09047	-89.588622	1
 MS0050000	Benton County Sheriff's Office	County	MS	BENTON	34.810773	-89.200029	0
+MS005500X	Hickory Flat Police Department	City	MS	BENTON			1
 MS0060000	Bolivar County Sheriff's Office	County	MS	BOLIVAR	33.799278	-90.884476	1
 MS0060100	Cleveland Police Department	City	MS	BOLIVAR	33.799278	-90.884476	1
 MS0060200	Mound Bayou Police Department	City	MS	BOLIVAR	33.799278	-90.884476	0
@@ -9031,7 +9047,7 @@ MS0250000	Hinds County Sheriff's Office	County	MS	HINDS	32.267923	-90.4659	1
 MS0250100	Jackson Police Department	City	MS	HINDS, MADISON, RANKIN	32.29755	-90.184235	1
 MS0250200	Raymond Police Department	City	MS	HINDS	32.267923	-90.4659	1
 MS0250300	Clinton Police Department	City	MS	HINDS	32.339264	-90.32945	1
-MS0250400	Utica Police Department	City	MS	HINDS	32.267923	-90.4659	0
+MS0250400	Utica Police Department	City	MS	HINDS	32.267923	-90.4659	1
 MS0250600	Terry Police Department	City	MS	HINDS	32.267923	-90.4659	0
 MS0250700	Edwards Police Department	City	MS	HINDS	32.267923	-90.4659	1
 MS0251000	Jackson State University	University or College	MS	HINDS	32.267923	-90.4659	1
@@ -9041,8 +9057,8 @@ MS0251700	Reservoir Police Department	Other State Agency	MS	HINDS			1
 MS0251800	Bolton Police Department	City	MS	HINDS			1
 MS0251900	State Capitol Police	Other State Agency	MS	HINDS	32.305107	-90.18312	1
 MS0253200	Byram Police Department	City	MS	HINDS	32.267923	-90.4659	1
-MS0253600	Mississippi Bureau of Investigation Headquarters	Other State Agency	MS	NOT SPECIFIED			0
-MS0253700	Commercial Transportation Enforcement Division Headquarters	Other State Agency	MS	NOT SPECIFIED			0
+MS0253600	Mississippi Bureau of Investigation: Headquarters	Other State Agency	MS	NOT SPECIFIED			0
+MS0253700	Commercial Transportation Enforcement Division: Headquarters	Other State Agency	MS	NOT SPECIFIED			0
 MS0260000	Holmes County Sheriff's Office	County	MS	HOLMES	33.125942	-90.091197	1
 MS0260100	Durant Police Department	City	MS	HOLMES	33.125942	-90.091197	0
 MS0260200	Lexington Police Department	City	MS	HOLMES	33.125942	-90.091197	0
@@ -9052,7 +9068,7 @@ MS0260500	Pickens Police Department	City	MS	HOLMES	33.125942	-90.091197	0
 MS0270000	Humphreys County Sheriff's Office	County	MS	HUMPHREYS	33.17609	-90.48877	0
 MS0270100	Belzoni Police Department	City	MS	HUMPHREYS	33.132978	-90.523911	0
 MS0280000	Issaquena County Sheriff's Office	County	MS	ISSAQUENA	32.754977	-90.988552	0
-MS0290000	Itawamba County Sheriff's Office	County	MS	ITAWAMBA	34.272846	-88.40914	0
+MS0290000	Itawamba County Sheriff's Office	County	MS	ITAWAMBA	34.272846	-88.40914	1
 MS0290100	Fulton Police Department	City	MS	ITAWAMBA	34.272823	-88.408455	1
 MS0290200	Itawamba Community College	University or College	MS	ITAWAMBA	34.281075	-88.363127	0
 MS0300000	Jackson County Sheriff's Office	County	MS	JACKSON	30.458491	-88.619991	1
@@ -9098,7 +9114,7 @@ MS0410500	Verona Police Department	City	MS	LEE	34.288965	-88.680887	0
 MS0410700	Guntown Police Department	City	MS	LEE	34.288965	-88.680887	1
 MS0410800	Saltillo Police Department	City	MS	LEE	34.288965	-88.680887	0
 MS0420000	Leflore County Sheriff's Office	County	MS	LEFLORE	33.54979	-90.294934	0
-MS0420100	Greenwood Police Department	City	MS	LEFLORE	33.54979	-90.294934	0
+MS0420100	Greenwood Police Department	City	MS	LEFLORE	33.54979	-90.294934	1
 MS0420200	Itta Bena Police Department	City	MS	LEFLORE	33.54979	-90.294934	0
 MS0420500	Mississippi Bureau of Investigation: Troop D District 2	Other State Agency	MS	NOT SPECIFIED			1
 MS0420600	Commercial Transportation Enforcement Division: Greenwood	Other State Agency	MS	LEFLORE			1
@@ -9117,7 +9133,7 @@ MS0450200	Ridgeland Police Department	City	MS	MADISON	32.63437	-90.03416	1
 MS0450300	Flora Police Department	City	MS	MADISON	32.63437	-90.03416	0
 MS0450400	Madison Police Department	City	MS	MADISON	32.63437	-90.03416	1
 MS0450600	Holmes Community College: Ridgeland	University or College	MS	MADISON			1
-MS0450700	Gluckstadt Police Department	City	MS	MADISON			0
+MS0450700	Gluckstadt Police Department	City	MS	MADISON			1
 MS0460000	Marion County Sheriff's Office	County	MS	MARION	31.250826	-89.83343	1
 MS0460100	Columbia Police Department	City	MS	MARION	31.251913	-89.83723	1
 MS0470000	Marshall County Sheriff's Office	County	MS	MARSHALL	34.76619	-89.504231	0
@@ -9128,7 +9144,7 @@ MS0480100	Aberdeen Police Department	City	MS	MONROE	33.82537	-88.54415	0
 MS0480200	Amory Police Department	City	MS	MONROE	33.98313	-88.48927	1
 MS0480400	Smithville Police Department	City	MS	MONROE			1
 MS0490000	Montgomery County Sheriff's Office	County	MS	MONTGOMERY	33.500714	-89.639625	1
-MS0490100	Winona Police Department	City	MS	MONTGOMERY	33.482727	-89.73748	0
+MS0490100	Winona Police Department	City	MS	MONTGOMERY	33.482727	-89.73748	1
 MS0500000	Neshoba County Sheriff's Office	County	MS	NESHOBA	32.77168	-89.10833	1
 MS0500100	Philadelphia Police Department	City	MS	NESHOBA	32.770966	-89.10841	1
 MS0510000	Newton County Sheriff's Office	County	MS	NEWTON	32.40197	-89.118412	1
@@ -9156,7 +9172,7 @@ MS0560000	Perry County Sheriff's Office	County	MS	PERRY	31.169307	-88.988755	0
 MS0560200	New Augusta Police Department	City	MS	PERRY	31.169307	-88.988755	0
 MS0570000	Pike County Sheriff's Office	County	MS	PIKE	31.177517	-90.397725	1
 MS0570100	Magnolia Police Department	City	MS	PIKE	31.142275	-90.46098	0
-MS0570200	McComb Police Department	City	MS	PIKE	31.177517	-90.397725	0
+MS0570200	McComb Police Department	City	MS	PIKE	31.177517	-90.397725	1
 MS0570300	Summit Police Department	City	MS	PIKE	31.177517	-90.397725	0
 MS0570400	Southwest Mississippi Community College	University or College	MS	PIKE			1
 MS0580000	Pontotoc County Sheriff's Office	County	MS	PONTOTOC	34.227081	-89.037239	1
@@ -9177,7 +9193,7 @@ MS0610600	Florence Police Department	City	MS	RANKIN	32.262057	-89.946552	1
 MS0610900	Puckett Police Department	City	MS	RANKIN			1
 MS0611200	Mississippi Bureau of Investigation: Troop C District 1	Other State Agency	MS	NOT SPECIFIED			1
 MS0611300	Commercial Transportation Enforcement Division: Pearl	Other State Agency	MS	RANKIN			1
-MS0620000	Scott County Sheriff's Office	County	MS	SCOTT	32.354584	-89.485466	0
+MS0620000	Scott County Sheriff's Office	County	MS	SCOTT	32.354584	-89.485466	1
 MS0620100	Forest Police Department	City	MS	SCOTT	32.427127	-89.533209	1
 MS0620200	Morton Police Department	City	MS	SCOTT	32.427127	-89.533209	1
 MS0630000	Sharkey County Sheriff's Office	County	MS	SHARKEY	32.89249	-90.827388	1
@@ -9210,6 +9226,8 @@ MS0700100	Ripley Police Department	City	MS	TIPPAH	34.7275	-88.94914	0
 MS0700300	Walnut Police Department	City	MS	TIPPAH			1
 MS0710000	Tishomingo County Sheriff's Office	County	MS	TISHOMINGO	34.811413	-88.20161	1
 MS0710100	Iuka Police Department	City	MS	TISHOMINGO	34.81205	-88.1916	1
+MS0710300	Belmont Police Department	City	MS	TISHOMINGO			0
+MS0710400	Golden Police Department	City	MS	TISHOMINGO			1
 MS0720000	Tunica County Sheriff's Office	County	MS	TUNICA	34.69993	-90.38428	1
 MS0720100	Tunica Police Department	City	MS	TUNICA			1
 MS0730000	Union County Sheriff's Office	County	MS	UNION	34.492767	-89.010605	1
@@ -9286,6 +9304,7 @@ MT0160200	Belgrade Police Department	City	MT	GALLATIN	45.77697	-111.17548	1
 MT0160400	West Yellowstone Police Department	City	MT	GALLATIN	45.535559	-111.173443	1
 MT0160500	Manhattan Police Department	City	MT	GALLATIN	45.535559	-111.173443	1
 MT0160600	Montana State University	University or College	MT	GALLATIN	45.936987	-108.276656	1
+MT0160700	Gallatin Airport Authority	Other	MT	GALLATIN			0
 MT0170000	Garfield County Sheriff's Office	County	MT	GARFIELD	47.281174	-106.982212	1
 MT0180000	Glacier County Sheriff's Office	County	MT	GLACIER	48.632977	-112.326454	1
 MT0180200	Cut Bank Police Department	City	MT	GLACIER	48.635544	-112.330734	1
@@ -9462,7 +9481,6 @@ NB0450200	Atkinson Police Department	City	NE	HOLT	42.459287	-98.784766	1
 NB0450400	Ewing Police Department	City	NE	HOLT			1
 NB0460000	Hooker County Sheriff's Office	County	NE	HOOKER	41.9187	-101.11681	1
 NB0470000	Howard County Sheriff's Office	County	NE	HOWARD	41.216851	-98.513342	1
-NB0470100	St. Paul Police Department	City	NE	HOWARD	41.216851	-98.513342	1
 NB0480000	Jefferson County Sheriff's Office	County	NE	JEFFERSON	40.175736	-97.143103	1
 NB0490000	Johnson County Sheriff's Office	County	NE	JOHNSON	40.395457	-96.268562	1
 NB0500000	Kearney County Sheriff's Office	County	NE	KEARNEY	40.506269	-98.948461	1
@@ -9774,7 +9792,7 @@ NC0230100	Kings Mountain Police Department	City	NC	CLEVELAND, GASTON	35.33463	-8
 NC0230200	Shelby Police Department	City	NC	CLEVELAND	35.33463	-81.557114	1
 NC0230300	Boiling Springs Police Department	City	NC	CLEVELAND	35.33463	-81.557114	1
 NC0230800	State Park Rangers: Crowders Mountain	Other State Agency	NC	CLEVELAND	35.212307	-81.29299	1
-NC0240000	Columbus County Sheriff's Office	County	NC	COLUMBUS	34.260471	-78.636378	0
+NC0240000	Columbus County Sheriff's Office	County	NC	COLUMBUS	34.260471	-78.636378	1
 NC0240200	Chadbourn Police Department	City	NC	COLUMBUS	34.327614	-78.82642	1
 NC0240300	Fair Bluff Police Department	City	NC	COLUMBUS	34.260471	-78.636378	1
 NC0240400	Tabor City Police Department	City	NC	COLUMBUS	34.260471	-78.636378	1
@@ -10957,7 +10975,7 @@ NJ0151900	Mantoloking Police Department	City	NJ	OCEAN	39.865669	-74.258864	1
 NJ0152000	Ocean Township Police Department, Ocean County	City	NJ	OCEAN			1
 NJ0152100	Ocean Gate Police Department	City	NJ	OCEAN	39.92474	-74.14068	1
 NJ0152200	Pine Beach Police Department	City	NJ	OCEAN	39.933838	-74.169586	1
-NJ0152300	Plumsted Township Police Department	City	NJ	OCEAN	40.06676	-74.52342	0
+NJ0152300	Plumsted Township Police Department	City	NJ	OCEAN	40.06676	-74.52342	1
 NJ0152400	Point Pleasant Police Department	City	NJ	OCEAN	40.071968	-74.068245	0
 NJ0152500	Point Pleasant Beach Police Department	City	NJ	OCEAN	40.087223	-74.04756	1
 NJ0152600	Seaside Heights Police Department	City	NJ	OCEAN	39.94345	-74.07366	1
@@ -11063,7 +11081,7 @@ NJ0202400	Kean University	University or College	NJ	UNION	40.68504	-74.23841	1
 NJ0208900	Prosecutor: Union County	Other	NJ	UNION	40.66166	-74.216965	0
 NJ0209100	Park Police: Union County	Other	NJ	UNION	40.650787	-74.34329	1
 NJ020SP00	State Police: Union County	State Police	NJ	UNION	40.900017	-74.22954	0
-NJ0210000	Warren County Sheriff's Office	County	NJ	WARREN	40.82724	-75.07699	0
+NJ0210000	Warren County Sheriff's Office	County	NJ	WARREN	40.82724	-75.07699	1
 NJ0210200	Alpha Police Department	City	NJ	WARREN	40.64938	-75.14311	0
 NJ0210300	Belvidere Police Department	City	NJ	WARREN	40.832584	-75.066826	0
 NJ0210400	Blairstown Township Police Department	City	NJ	WARREN	40.98754	-74.97823	0
@@ -11310,7 +11328,7 @@ NY0020000	Allegany County Sheriff's Office	County	NY	ALLEGANY	42.247871	-78.0261
 NY0022000	Alfred Village Police Department	City	NY	ALLEGANY	42.253975	-77.79123	0
 NY0022100	Belmont Village Police Department	City	NY	ALLEGANY	42.247871	-78.026115	1
 NY0022200	Andover Village Police Department	City	NY	ALLEGANY	42.247871	-78.026115	1
-NY0022300	Angelica Village  Police Department	City	NY	ALLEGANY	42.247871	-78.026115	0
+NY0022300	Angelica Village  Police Department	City	NY	ALLEGANY	42.247871	-78.026115	1
 NY0022400	Bolivar Village Police Department	City	NY	ALLEGANY	42.067944	-78.1674	0
 NY0022600	Cuba Town Police Department	City	NY	ALLEGANY	42.21543	-78.28183	1
 NY0022800	Wellsville Village Police Department	City	NY	ALLEGANY	42.11885	-77.94299	0
@@ -11437,7 +11455,7 @@ NY0192500	Windham Town Police Department	City	NY	GREENE	42.286964	-74.149554	0
 NY0195000	Hunter Town Police Department	City	NY	GREENE	42.286964	-74.149554	0
 NY0195100	Durham Town Police Department	City	NY	GREENE	42.286964	-74.149554	0
 NY0195200	Cairo Town Police Department	City	NY	GREENE	42.286964	-74.149554	0
-NY0200000	Hamilton County Sheriff's Office	County	NY	HAMILTON	43.657879	-74.502456	0
+NY0200000	Hamilton County Sheriff's Office	County	NY	HAMILTON	43.657879	-74.502456	1
 NY0205000	Inlet Town Police Department	City	NY	HAMILTON	43.657879	-74.502456	0
 NY0210000	Herkimer County Sheriff's Office	County	NY	HERKIMER	43.028564	-74.988914	0
 NY0212100	Frankfort Village Police Department	City	NY	HERKIMER	43.03963	-75.06943	0
@@ -11501,7 +11519,7 @@ NY0290300	Floral Park Village Police Department	City	NY	NASSAU	40.723755	-73.705
 NY0290400	Freeport Village Police Department	City	NY	NASSAU	40.65861	-73.58728	1
 NY0290500	Garden City Village Police Department	City	NY	NASSAU	40.726276	-73.63595	0
 NY0290600	Hempstead Village Police Department	City	NY	NASSAU	40.70976	-73.62349	1
-NY0290700	Lynbrook Village Police Department	City	NY	NASSAU	40.65772	-73.674095	0
+NY0290700	Lynbrook Village Police Department	City	NY	NASSAU	40.65772	-73.674095	1
 NY0290900	Rockville Centre Village Police Department	City	NY	NASSAU	40.729612	-73.589419	0
 NY0293300	Great Neck Estates Village Police Department	City	NY	NASSAU	40.789864	-73.73124	0
 NY0293500	Sands Point Village Police Department	City	NY	NASSAU	40.855755	-73.71583	0
@@ -11560,7 +11578,7 @@ NY0335100	Cicero Town Police Department	City	NY	ONONDAGA	43.00653	-76.196117	1
 NY0335300	Dewitt Town Police Department	City	NY	ONONDAGA	43.00653	-76.196117	1
 NY0335600	Geddes Town Police Department	City	NY	ONONDAGA	43.060307	-76.21281	1
 NY0339000	State Park: Central Region	Other State Agency	NY	NOT SPECIFIED	42.99434	-76.09826	0
-NY0340000	Ontario County Sheriff's Office	County	NY	ONTARIO	42.889885	-77.27641	0
+NY0340000	Ontario County Sheriff's Office	County	NY	ONTARIO	42.889885	-77.27641	1
 NY0340200	Geneva Police Department	City	NY	ONTARIO	42.871147	-76.98003	0
 NY0342100	Clifton Springs Village Police Department	City	NY	ONTARIO	42.96147	-77.13843	0
 NY0342500	Phelps Village Police Department	City	NY	ONTARIO	42.95991	-77.06157	0
@@ -11585,7 +11603,7 @@ NY0353700	Harriman Village Police Department	City	NY	ORANGE	41.40241	-74.306252	
 NY0355000	Mount Hope Town Police Department	City	NY	ORANGE	41.40241	-74.306252	1
 NY0355200	Cornwall Town Police Department	City	NY	ORANGE	41.439156	-74.02982	0
 NY0355800	Highlands Town Police Department	City	NY	ORANGE	41.40241	-74.306252	0
-NY0356300	Newburgh Town Police Department	City	NY	ORANGE	41.531647	-74.06472	0
+NY0356300	Newburgh Town Police Department	City	NY	ORANGE	41.531647	-74.06472	1
 NY0356500	Tuxedo Town Police Department	City	NY	ORANGE	41.40241	-74.306252	0
 NY0356700	New Windsor Town Police Department	City	NY	ORANGE	41.48312	-74.0622	0
 NY0356900	Woodbury Town Police Department	City	NY	ORANGE	41.40241	-74.306252	1
@@ -11597,7 +11615,7 @@ NY0357600	Crawford Town Police Department	City	NY	ORANGE	41.40241	-74.306252	1
 NY0357700	Chester Town Police Department	City	NY	ORANGE	41.34125	-74.2756	1
 NY0357800	Wallkill Town Police Department	City	NY	ORANGE	41.40241	-74.306252	0
 NY0358100	Goshen Town Police Department	City	NY	ORANGE	41.39594	-74.35012	1
-NY0360000	Orleans County Sheriff's Office	County	NY	ORLEANS	43.502287	-78.229726	0
+NY0360000	Orleans County Sheriff's Office	County	NY	ORLEANS	43.502287	-78.229726	1
 NY0362000	Albion Village Police Department	City	NY	ORLEANS	43.246365	-78.19221	0
 NY0362100	Holley Village Police Department	City	NY	ORLEANS	43.22434	-78.02505	0
 NY0362200	Medina Village Police Department	City	NY	ORLEANS	43.218803	-78.386894	0
@@ -11665,11 +11683,11 @@ NY0490100	Seneca Falls Town Police Department	City	NY	SENECA	42.782294	-76.82708
 NY0492000	Interlaken Village Police Department	City	NY	SENECA	42.782294	-76.827088	0
 NY0492100	Waterloo Village Police Department	City	NY	SENECA	42.782294	-76.827088	1
 NY0500000	Steuben County Sheriff's Office	County	NY	STEUBEN	42.34924	-77.2951	1
-NY0500100	Corning Police Department	City	NY	STEUBEN	42.266725	-77.385525	0
-NY0500200	Hornell Police Department	City	NY	STEUBEN	42.324493	-77.66153	0
+NY0500100	Corning Police Department	City	NY	STEUBEN	42.266725	-77.385525	1
+NY0500200	Hornell Police Department	City	NY	STEUBEN	42.324493	-77.66153	1
 NY0502000	Addison Town and Village Police Department	City	NY	STEUBEN	42.10307	-77.23801	0
 NY0502200	Bath Village Police Department	City	NY	STEUBEN	42.335793	-77.31812	1
-NY0502400	Canisteo Village Police Department	City	NY	STEUBEN	42.272625	-77.60589	0
+NY0502400	Canisteo Village Police Department	City	NY	STEUBEN	42.272625	-77.60589	1
 NY0502500	Cohocton Town Police Department	City	NY	STEUBEN	42.266725	-77.385525	0
 NY0502600	Painted Post Village Police Department	City	NY	STEUBEN	42.266725	-77.385525	0
 NY0502800	Hammondsport Village Police Department	City	NY	STEUBEN	42.266725	-77.385525	0
@@ -11737,19 +11755,19 @@ NY0572200	Greenwich Village Police Department	City	NY	WASHINGTON	43.091846	-73.5
 NY0572500	Granville Village Police Department	City	NY	WASHINGTON	43.312377	-73.439428	0
 NY0572600	Hudson Falls Village Police Department	City	NY	WASHINGTON	43.312377	-73.439428	0
 NY0572800	Whitehall Village Police Department	City	NY	WASHINGTON	43.312377	-73.439428	0
-NY0580000	Wayne County Sheriff's Office	County	NY	WAYNE	43.458758	-77.063164	0
+NY0580000	Wayne County Sheriff's Office	County	NY	WAYNE	43.458758	-77.063164	1
 NY0582000	Newark Village Police Department	City	NY	WAYNE	43.045876	-77.0914	1
 NY0582100	Wolcott Village Police Department	City	NY	WAYNE	43.458758	-77.063164	0
 NY0582200	Clyde Village Police Department	City	NY	WAYNE	43.458758	-77.063164	0
 NY0582500	Palmyra Village Police Department	City	NY	WAYNE	43.063538	-77.23607	1
 NY0582800	Sodus Village Police Department	City	NY	WAYNE	43.23527	-77.06209	0
 NY0583000	Macedon Town and Village Police Department	City	NY	WAYNE	43.066544	-77.36103	0
-NY0590000	Westchester Public Safety County Sheriff's Office	County	NY	WESTCHESTER	41.09963	-73.81091	0
+NY0590000	Westchester Public Safety County Sheriff's Office	County	NY	WESTCHESTER	41.09963	-73.81091	1
 NY0590100	Peekskill Police Department	City	NY	WESTCHESTER	41.29041	-73.92195	1
 NY0590200	White Plains Police Department	City	NY	WESTCHESTER	41.029545	-73.771935	0
 NY0590300	Mount Vernon Police Department	City	NY	WESTCHESTER	40.912704	-73.8375	1
 NY0590400	New Rochelle Police Department	City	NY	WESTCHESTER	41.15277	-73.745912	1
-NY0590500	Ossining Village Police Department	City	NY	WESTCHESTER	41.158268	-73.863884	0
+NY0590500	Ossining Village Police Department	City	NY	WESTCHESTER	41.158268	-73.863884	1
 NY0590600	Port Chester Village Police Department	City	NY	WESTCHESTER	41.00708	-73.65825	0
 NY0590700	Yonkers Police Department	City	NY	WESTCHESTER	40.92953	-73.89687	1
 NY0590800	Rye Police Department	City	NY	WESTCHESTER	41.15277	-73.745912	1
@@ -11777,8 +11795,8 @@ NY0595300	Greenburgh Town Police Department	City	NY	WESTCHESTER	41.0404	-73.7866
 NY0595400	Harrison Town Police Department	City	NY	WESTCHESTER	40.99811	-73.72359	0
 NY0595500	Lewisboro Town Police Department	City	NY	WESTCHESTER	41.15277	-73.745912	0
 NY0595600	Mamaroneck Town Police Department	City	NY	WESTCHESTER	40.94287	-73.740265	0
-NY0595700	Mount Pleasant Town Police Department	City	NY	WESTCHESTER	41.15277	-73.745912	0
-NY0595800	New Castle Town Police Department	City	NY	WESTCHESTER	41.165226	-73.768295	0
+NY0595700	Mount Pleasant Town Police Department	City	NY	WESTCHESTER	41.15277	-73.745912	1
+NY0595800	New Castle Town Police Department	City	NY	WESTCHESTER	41.165226	-73.768295	1
 NY0595900	North Castle Town Police Department	City	NY	WESTCHESTER	41.124985	-73.71375	0
 NY0596300	Pound Ridge Town Police Department	City	NY	WESTCHESTER	41.15277	-73.745912	0
 NY0596800	Yorktown Town Police Department	City	NY	WESTCHESTER	41.28067	-73.792404	1
@@ -11898,7 +11916,7 @@ OH0080000	Brown County Sheriff's Office	County	OH	BROWN	38.875282	-83.90146	1
 OH0080100	Aberdeen Police Department	City	OH	BROWN	38.931377	-83.866772	1
 OH0080200	Georgetown Police Department	City	OH	BROWN	38.8646	-83.90439	1
 OH0080300	Ripley Police Department	City	OH	BROWN	38.931377	-83.866772	1
-OH0080500	Hamersville Police Department	City	OH	BROWN			0
+OH0080500	Hamersville Police Department	City	OH	BROWN			1
 OH0080600	Higginsport Police Department	City	OH	BROWN	38.931377	-83.866772	1
 OH0080700	Mount Orab Police Department	City	OH	BROWN	38.931377	-83.866772	1
 OH0080800	Russellville Police Department	City	OH	BROWN	38.931377	-83.866772	1
@@ -12851,7 +12869,6 @@ OK0280000	Greer County Sheriff's Office	County	OK	GREER	34.935263	-99.552968	1
 OK0280100	Mangum Police Department	City	OK	GREER	34.8735	-99.50441	1
 OK0280300	Granite Police Department	City	OK	GREER	34.935263	-99.552968	1
 OK0290000	Harmon County Sheriff's Office	County	OK	HARMON	34.682793	-99.918625	1
-OK0290100	Hollis Police Department	City	OK	HARMON	34.745971	-99.844194	1
 OK0300000	Harper County Sheriff's Office	County	OK	HARPER	36.80036	-99.662809	1
 OK0300200	Laverne Police Department	City	OK	HARPER	36.80036	-99.662809	1
 OK0310000	Haskell County Sheriff's Office	County	OK	HASKELL	35.232294	-95.109578	1
@@ -12900,7 +12917,7 @@ OK0391100	Eastern Oklahoma State College	University or College	OK	LATIMER			1
 OK0400000	Le Flore County Sheriff's Office	County	OK	LE FLORE	34.899642	-94.703491	1
 OK0400100	Poteau Police Department	City	OK	LE FLORE	35.053352	-94.62298	1
 OK040013C	Le Flore County Detention Center	Other	OK	LE FLORE			1
-OK040015A	District Attorneys Council: Drug Task Force 16	Other State Agency	OK	NOT SPECIFIED			0
+OK040015A	District Attorneys Council: Drug Task Force 16	Other State Agency	OK	NOT SPECIFIED			1
 OK0400200	Talihina Police Department	City	OK	LE FLORE	34.899642	-94.703491	1
 OK0400300	Arkoma Police Department	City	OK	LE FLORE	34.899642	-94.703491	1
 OK0400500	Bokoshe Police Department	City	OK	LE FLORE	34.899642	-94.703491	1
@@ -13027,7 +13044,6 @@ OK0570100	Barnsdall Police Department	City	OK	OSAGE	36.624696	-96.408392	1
 OK0570200	Fairfax Police Department	City	OK	OSAGE	36.624696	-96.408392	1
 OK0570300	Hominy Police Department	City	OK	OSAGE	36.41664	-96.395454	1
 OK0570400	Pawhuska Police Department	City	OK	OSAGE	36.66334	-96.339485	1
-OK0570600	Avant Police Department	City	OK	OSAGE			1
 OK0572300	Wynona Police Department	City	OK	OSAGE	36.624696	-96.408392	1
 OK0572600	Osage Nation	Tribal	OK	NOT SPECIFIED	36.66516	-96.340454	1
 OK0580000	Ottawa County Sheriff's Office	County	OK	OTTAWA	36.835764	-94.802681	1
@@ -13140,7 +13156,6 @@ OK0721000	Owasso Police Department	City	OK	ROGERS, TULSA	36.26722	-95.85503	1
 OK0721100	Sperry Police Department	City	OK	OSAGE, TULSA	36.120318	-95.941813	1
 OK0721200	Tulsa Community College	University or College	OK	TULSA	36.120318	-95.941813	1
 OK0721300	Jenks Public Schools	Other	OK	TULSA	36.024582	-95.96741	1
-OK0721400	Oklahoma State University: Tulsa	University or College	OK	TULSA	36.120318	-95.941813	1
 OK0721500	Tulsa International Airport	Other	OK	TULSA			1
 OK0722400	University of Oklahoma: Tulsa	University or College	OK	TULSA			1
 OK0730000	Wagoner County Sheriff's Office	County	OK	WAGONER	35.959576	-95.375015	1
@@ -13455,7 +13470,7 @@ PA0020F00	Kennedy Township Police Department	City	PA	ALLEGHENY	40.46892	-79.9809
 PA0020G00	Reserve Township Police Department	City	PA	ALLEGHENY	40.4741	-79.98341	0
 PA0020J00	South Fayette Township Police Department	City	PA	ALLEGHENY	40.46892	-79.98092	0
 PA0020K00	White Oak Police Department	City	PA	ALLEGHENY	40.33169	-79.80091	0
-PA0020L00	Wilkins Township Police Department	City	PA	ALLEGHENY	40.418255	-79.828865	0
+PA0020L00	Wilkins Township Police Department	City	PA	ALLEGHENY	40.418255	-79.828865	1
 PA0020P00	Fawn Township Police Department	City	PA	ALLEGHENY	40.46892	-79.98092	0
 PA0020R00	Findlay Township Police Department	City	PA	ALLEGHENY	40.46892	-79.98092	0
 PA0020T00	Harmar Township Police Department	City	PA	ALLEGHENY	40.54088	-79.81971	1
@@ -14329,7 +14344,7 @@ PA0402700	Wilkes-Barre Township Police Department	City	PA	LUZERNE	41.22712	-75.8
 PA0402900	Conyngham Police Department	City	PA	LUZERNE	41.172787	-75.976035	0
 PA0403000	State Park Rangers: Ricketts Glen	Other State Agency	PA	LUZERNE	41.172787	-75.976035	0
 PA0403100	Fairview Township Police Department, Luzerne County	City	PA	LUZERNE	41.151527	-75.88333	0
-PA0403300	Lehman Township Police Department	City	PA	LUZERNE	41.172787	-75.976035	0
+PA0403300	Lehman Township Police Department	City	PA	LUZERNE	41.172787	-75.976035	1
 PA0403400	Nescopeck Police Department	City	PA	LUZERNE	41.053753	-76.22091	0
 PA0403800	White Haven Borough Police Department	City	PA	LUZERNE	41.06135	-75.773285	0
 PA0403900	Wright Township Police Department	City	PA	LUZERNE	41.134808	-75.903725	0
@@ -14339,7 +14354,7 @@ PA0404500	Jenkins Township Police Department	City	PA	LUZERNE	41.172787	-75.97603
 PA0404700	Salem Township Police Department, Luzerne County	City	PA	LUZERNE	41.06771	-76.21288	0
 PA0404900	Pittston Township Police Department	City	PA	LUZERNE	41.318214	-75.77875	1
 PA0405000	Dallas Township Police Department	City	PA	LUZERNE	41.172787	-75.976035	1
-PA0405100	Kingston Township Police Department	City	PA	LUZERNE	41.327374	-75.9308	0
+PA0405100	Kingston Township Police Department	City	PA	LUZERNE	41.327374	-75.9308	1
 PA0405500	County Detective: Luzerne County	Other	PA	LUZERNE	41.27997	-75.87229	0
 PA0405600	Butler Township Police Department, Luzerne County	City	PA	LUZERNE	41.014385	-76.00398	0
 PA0405700	Rice Township Police Department	City	PA	LUZERNE	41.14681	-75.95773	0
@@ -14899,7 +14914,7 @@ RI0050700	Charlestown Police Department	City	RI	WASHINGTON	41.37421	-71.66645	1
 RI0050900	New Shoreham Police Department	City	RI	WASHINGTON	41.401162	-71.617612	0
 RI0051000	University of Rhode Island	University or College	RI	WASHINGTON	41.48363	-71.52929	1
 RIDI00300	Narragansett Tribal	Tribal	RI	NOT SPECIFIED	41.401162	-71.617612	1
-RIRSP0000	Rhode Island State Police Headquarters	State Police	RI	NOT SPECIFIED	41.83228	-71.60259	1
+RIRSP0000	Rhode Island State Police: Headquarters	State Police	RI	NOT SPECIFIED	41.83228	-71.60259	1
 RIRSP0200	State Police: Scituate	State Police	RI	NOT SPECIFIED	41.83228	-71.60259	1
 RIRSP0300	State Police: Hope Valley	State Police	RI	NOT SPECIFIED	41.51975	-71.693825	1
 RIRSP0500	State Police: Lincoln	State Police	RI	NOT SPECIFIED	41.869765	-71.578626	1
@@ -16044,6 +16059,7 @@ TX0070200	Pleasanton Police Department	City	TX	ATASCOSA	28.891397	-98.535381	1
 TX0070300	Poteet Police Department	City	TX	ATASCOSA	28.891397	-98.535381	1
 TX0070400	Jourdanton Police Department	City	TX	ATASCOSA	28.919533	-98.54251	1
 TX0071300	Independent School District: Pleasanton	Other	TX	ATASCOSA			1
+TX0071500	Independent School District: Poteet	Other	TX	ATASCOSA			1
 TX0080000	Austin County Sheriff's Office	County	TX	AUSTIN	29.957651	-96.26287	1
 TX0080100	Bellville Police Department	City	TX	AUSTIN	29.949772	-96.25513	1
 TX0080200	Sealy Police Department	City	TX	AUSTIN	29.891901	-96.27017	1
@@ -16236,6 +16252,7 @@ TX0270900	Burnet County Constable: Precinct 2	Other	TX	BURNET			1
 TX0271000	Burnet County Constable: Precinct 3	Other	TX	BURNET			1
 TX0271100	Horseshoe Bay Police Department	City	TX	BURNET, LLANO	30.78963	-98.201187	1
 TX0271200	Cottonwood Shores Police Department	City	TX	BURNET	30.549873	-98.32243	1
+TX0271500	Independent School District: Burnet Consolidated	Other	TX	BURNET			1
 TX0280000	Caldwell County Sheriff's Office	County	TX	CALDWELL	29.840062	-97.630394	1
 TX0280100	Lockhart Police Department	City	TX	CALDWELL	29.840062	-97.630394	1
 TX0280200	Luling Police Department	City	TX	CALDWELL, GUADALUPE	29.681171	-97.65398	1
@@ -17222,6 +17239,7 @@ TX1650100	Midland Police Department	City	TX	MARTIN, MIDLAND	32.002758	-102.07577
 TX165013A	County Attorney: Midland	Other	TX	MIDLAND			1
 TX1650200	Midland County Constable: Precinct 2	Other	TX	MIDLAND			1
 TX1650300	Independent School District: Midland	Other	TX	MIDLAND	31.989504	-102.084305	1
+TX1650600	Midland County Constable: Precinct 1	Other	TX	MIDLAND			1
 TX1650800	Midland County Constable: Precinct 4	Other	TX	MIDLAND			1
 TX1650900	Hospital District: Midland County	Other	TX	MIDLAND			1
 TX1651100	Independent School District: Greenwood	Other	TX	MIDLAND			1
@@ -17384,8 +17402,11 @@ TX1940600	Independent School District: Avery	Other	TX	RED RIVER			1
 TX1940700	Independent School District: Clarksville	Other	TX	RED RIVER			1
 TX1950000	Reeves County Sheriff's Office	County	TX	REEVES	31.308366	-103.712706	1
 TX1950200	Pecos Police Department	City	TX	REEVES	31.308366	-103.712706	1
+TX1950300	Reeves County Constable: Precinct 2	Other	TX	REEVES			1
 TX1950400	Reeves County Constable: Precinct 3	Other	TX	REEVES			1
+TX1950500	Reeves County Constable: Precinct 4	Other	TX	REEVES			1
 TX1950700	Independent School District: Pecos Barstow Toyah	Other	TX	REEVES			1
+TX1950800	Reeves County Constable: Precinct 1	Other	TX	REEVES			1
 TX1960000	Refugio County Sheriff's Office	County	TX	REFUGIO	28.312716	-97.161366	1
 TX1960100	Refugio Police Department	City	TX	REFUGIO	28.312716	-97.161366	1
 TX1960300	Refugio County Constable: Precinct 1	Other	TX	REFUGIO			1
@@ -17448,6 +17469,7 @@ TX2051600	Independent School District: Taft	Other	TX	SAN PATRICIO	28.011786	-97.
 TX2051700	Lake City Police Department	City	TX	SAN PATRICIO	28.011786	-97.517162	1
 TX2060000	San Saba County Sheriff's Office	County	TX	SAN SABA	31.195728	-98.714645	0
 TX2060100	San Saba Police Department	City	TX	SAN SABA	31.155138	-98.819292	1
+TX2060300	Independent School District: Richland Springs	Other	TX	SAN SABA			1
 TX2070000	Schleicher County Sheriff's Office	County	TX	SCHLEICHER	30.896233	-100.527216	1
 TX2080000	Scurry County Sheriff's Office	County	TX	SCURRY	32.71602	-100.91133	1
 TX2080100	Snyder Police Department	City	TX	SCURRY	32.744462	-100.913399	1
@@ -17627,6 +17649,7 @@ TX2340400	Van Police Department	City	TX	VAN ZANDT	32.558948	-95.836391	1
 TX2340500	Wills Point Police Department	City	TX	VAN ZANDT	32.558948	-95.836391	1
 TX2340700	Van Zandt County Constable: Precinct 3	Other	TX	VAN ZANDT			1
 TX2341400	Independent School District: Fruitvale	Other	TX	VAN ZANDT			1
+TX2341500	Independent School District: Wills Point	Other	TX	VAN ZANDT			1
 TX2341600	Independent School District: Edgewood	Other	TX	VAN ZANDT			1
 TX2350000	Victoria County Sheriff's Office	County	TX	VICTORIA	28.79637	-96.971198	1
 TX2350100	Victoria Police Department	City	TX	VICTORIA	28.79637	-96.971198	1
@@ -17746,6 +17769,7 @@ TX2500400	Quitman Police Department	City	TX	WOOD	32.783588	-95.382166	1
 TX2500500	Winnsboro Police Department	City	TX	FRANKLIN, WOOD	32.953472	-95.291725	1
 TX2500800	Wood County Constable: Precinct 3	Other	TX	WOOD			1
 TX2500900	Independent School District: Winnsboro	Other	TX	WOOD			1
+TX2501000	Fire Marshal's Office: Wood County	Other	TX	WOOD			1
 TX2501100	Independent School District: Mineola	Other	TX	WOOD			1
 TX2501200	Independent School District: Yantis	Other	TX	WOOD			1
 TX2501300	Wood County Constable: Precinct 4	Other	TX	WOOD			1
@@ -17833,7 +17857,7 @@ UT0181900	Bluffdale Police Department	City	UT	SALT LAKE	40.490448	-111.94834	1
 UT0182100	Alta Police Department	City	UT	SALT LAKE	40.667883	-111.92424	1
 UT0182500	West Valley Police Department	City	UT	SALT LAKE	40.694046	-111.96	1
 UT0182800	Granite School District	Other	UT	SALT LAKE	40.667883	-111.92424	1
-UT0183300	Unified Fire Authority Investigations Bureau	Other	UT	SALT LAKE			0
+UT0183300	Unified Fire Authority Investigations Bureau	Other	UT	SALT LAKE			1
 UT0183900	Taylorsville City Police Department	City	UT	SALT LAKE	40.667883	-111.92424	1
 UT0184000	Utah Transit Authority	Other	UT	SALT LAKE	40.68761	-111.911194	1
 UT0184200	Cottonwood Heights Police Department	City	UT	SALT LAKE	40.667883	-111.92424	1

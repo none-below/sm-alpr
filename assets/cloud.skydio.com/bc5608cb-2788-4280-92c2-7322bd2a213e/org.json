@@ -1,0 +1,66 @@
+{
+  "agency_id": null,
+  "agency_name": "St. Paul Police Department (MN)",
+  "dashboards": [
+    {
+      "access": "public",
+      "created": "2026-06-01T19:31:03Z",
+      "id": "a821d5aa8aab434e936a2d643b28f42c",
+      "title": "St. Paul Police Department (MN) Drone Flights",
+      "url": "https://www.arcgis.com/apps/dashboards/a821d5aa8aab434e936a2d643b28f42c"
+    }
+  ],
+  "description": "Feature service for St. Paul Police Department (MN)",
+  "events": [
+    {
+      "date": "2026-10-18",
+      "event": "listed"
+    },
+    {
+      "dashboard": "a821d5aa8aab434e936a2d643b28f42c",
+      "date": "2026-10-18",
+      "event": "dashboard_published",
+      "title": "St. Paul Police Department (MN) Drone Flights"
+    },
+    {
+      "count": 1,
+      "date": "2026-11-14",
+      "event": "objectids_reassigned"
+    },
+    {
+      "count": 9,
+      "date": "2026-11-19",
+      "event": "objectids_reassigned"
+    }
+  ],
+  "first_seen": "2026-10-18",
+  "flights": {
+    "count": 2573,
+    "duplicates": 84,
+    "first_takeoff": "2026-05-31T05:28:49Z",
+    "last_takeoff": "2026-11-22T04:40:07Z",
+    "unhashed": 0
+  },
+  "layer": {
+    "fields": [
+      "ObjectId",
+      "flight_id",
+      "vehicle_serial",
+      "dock_serial",
+      "user_email",
+      "takeoff",
+      "landing",
+      "external_id",
+      "description",
+      "flight_purpose",
+      "operation_id",
+      "organization_id",
+      "Shape__Length"
+    ]
+  },
+  "listed": true,
+  "match": null,
+  "org_id": "bc5608cb-2788-4280-92c2-7322bd2a213e",
+  "ori": [],
+  "service_url": "https://services7.arcgis.com/mnhQTdIYDA7UoY2l/arcgis/rest/services/bc5608cb-2788-4280-92c2-7322bd2a213e-production/FeatureServer"
+}

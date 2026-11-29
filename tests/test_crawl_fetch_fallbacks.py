@@ -44,10 +44,16 @@ class _FakePage:
         self._status = status
         self._body = body
         self.url = "https://example.test/article"
+        self.extra_headers = None
+
+    def set_extra_http_headers(self, headers):
+        self.extra_headers = headers
 
     def goto(self, url, wait_until=None, timeout=None):
         if self._status is None:
             raise RuntimeError("net::ERR_HTTP2_PROTOCOL_ERROR")
+        if isinstance(self._status, str):
+            raise RuntimeError(f"Page.goto: {self._status} at {url}")
         return _FakeResponse(self._status)
 
     def content(self):
@@ -132,6 +138,23 @@ def _served(body="<html>from fallback</html>", pdf_status="skipped-curl-fallback
             "pdf_status": pdf_status, "pdf_byte_size": None, "pdf_error": None}
 
 
+def test_stealth_fake_headers_are_cleared(monkeypatch):
+    """stealth_sync forces a random fake header profile; ~40% carry an
+    Accept-Encoding with "*", which Chrome fails as ERR_INVALID_ARGUMENT
+    before sending. The crawler must clear them after patching."""
+    page = _FakePage(200)
+    monkeypatch.setattr(ac, "_PLAYWRIGHT_AVAILABLE", True)
+    monkeypatch.setattr(ac, "sync_playwright",
+                        lambda: _FakePlaywright(page), raising=False)
+    monkeypatch.setattr(
+        ac, "stealth_sync",
+        lambda p: p.set_extra_http_headers({"accept-encoding": "gzip, *"}),
+        raising=False)
+    ac.fetch_and_render("https://example.test/article", None, skip_pdf=True)
+
+    assert page.extra_headers == {}
+
+
 def test_403_that_clears_at_curl_cffi_does_not_reach_requests(chain):
     """Tier 2 wins, so tier 3 is never spent. The rwcpulse fix must not turn
     every 403 into three requests."""
@@ -170,6 +193,33 @@ def test_all_three_failing_chains_every_error(chain):
     assert out["body"] is None
     err = out["fetch_error"]
     assert "playwright:" in err and "curl_cffi:" in err and "requests:" in err, err
+
+
+@pytest.mark.parametrize("net_error", [
+    "net::ERR_INVALID_ARGUMENT",
+    "net::ERR_HTTP_RESPONSE_CODE_FAILURE",
+])
+def test_statusless_goto_throw_falls_back(chain, net_error):
+    """The smdailyjournal case: goto() throws with no status once the site
+    walls headless Chrome, while a bare GET still gets 200. Without these
+    codes classified, both SMDJ URLs failed every tier-1 retry and were
+    never offered to curl_cffi or requests."""
+    calls = chain(net_error, _blocked(), _served("<html>smdj</html>",
+                                                 "skipped-requests-fallback"))
+    out = ac.fetch_and_render("https://example.test/article", None, skip_pdf=True)
+
+    assert calls == ["curl_cffi", "requests"], calls
+    assert out["fetch_path"] == "requests"
+    assert out["body"] == "<html>smdj</html>"
+
+
+def test_navigation_timeout_burns_no_fallback(chain):
+    """A timeout is slowness, not a wall — no switch of engine helps."""
+    calls = chain("Timeout 45000ms exceeded.", _served(), _served())
+    out = ac.fetch_and_render("https://example.test/article", None, skip_pdf=True)
+
+    assert calls == [], calls
+    assert out["body"] is None
 
 
 @pytest.mark.parametrize("status", [404, 429, 500])

@@ -1,0 +1,64 @@
+{
+  "agency_id": "b87b8efa-56ea-51a9-94b2-af4629ccb399",
+  "agency_name": "Frederick Police Department",
+  "dashboards": [
+    {
+      "access": "public",
+      "created": "2026-10-30T15:47:17Z",
+      "id": "270a8d884c374cfb85f887cffc593cb2",
+      "title": "Frederick Police Department Drone Flights",
+      "url": "https://www.arcgis.com/apps/dashboards/270a8d884c374cfb85f887cffc593cb2"
+    }
+  ],
+  "description": "Feature service for Frederick Police Department",
+  "events": [
+    {
+      "date": "2026-10-18",
+      "event": "listed"
+    },
+    {
+      "dashboard": "270a8d884c374cfb85f887cffc593cb2",
+      "date": "2026-10-30",
+      "event": "dashboard_published",
+      "title": "Frederick Police Department Drone Flights"
+    },
+    {
+      "agency_id": "b87b8efa-56ea-51a9-94b2-af4629ccb399",
+      "basis": "name+role+extent",
+      "date": "2026-11-06",
+      "event": "linked"
+    }
+  ],
+  "first_seen": "2026-10-18",
+  "flights": {
+    "count": 1,
+    "duplicates": 0,
+    "first_takeoff": "2026-11-05T21:54:33Z",
+    "last_takeoff": "2026-11-05T21:54:33Z",
+    "unhashed": 0
+  },
+  "layer": {
+    "fields": [
+      "ObjectId",
+      "flight_id",
+      "vehicle_serial",
+      "dock_serial",
+      "user_email",
+      "takeoff",
+      "landing",
+      "external_id",
+      "description",
+      "flight_purpose",
+      "operation_id",
+      "organization_id",
+      "Shape__Length"
+    ]
+  },
+  "listed": true,
+  "match": "name+role+extent",
+  "org_id": "36dc6cfd-efa1-4d53-9561-713334bd5f99",
+  "ori": [
+    "CO0621700"
+  ],
+  "service_url": "https://services7.arcgis.com/mnhQTdIYDA7UoY2l/arcgis/rest/services/36dc6cfd-efa1-4d53-9561-713334bd5f99-production/FeatureServer"
+}

@@ -7,6 +7,7 @@
     "stance": "neutral | critical | supportive | industry | unknown \u2014 posture toward law-enforcement surveillance",
     "last_reviewed": "YYYY-MM-DD when tier/stance was last confirmed by a human",
     "feed_url": "(optional) RSS/Atom feed URL \u2014 scripts/discover_articles.py polls this and auto-queues items matching ALPR keywords",
+    "extra_feed_urls": "(optional) list of more feed URLs polled alongside feed_url, e.g. section feeds or ?paged=2 when the main feed turns over faster than the daily poll",
     "notes": "free-form"
   },
   "_handler_policy": {
@@ -789,6 +790,14 @@
       "notes": "Bay Area TV news (NBC)."
     },
     {
+      "domain": "nexanet.ai",
+      "tier": 2,
+      "name": "Nexanet (blog)",
+      "stance": "unknown",
+      "last_reviewed": "2026-11-04",
+      "notes": "Company blog with a numbered 'Inside Flock Safety' series; part 03 covers sharing-boundary permission settings. Added by hand; review tier/stance after curation."
+    },
+    {
       "domain": "news10.com",
       "tier": 2,
       "name": "news10.com",
@@ -1004,7 +1013,14 @@
       "stance": "neutral",
       "last_reviewed": "2026-05-29",
       "feed_url": "https://www.rwcpulse.com/rss",
-      "notes": "Redwood City (San Mateo County). Embarcadero Media Foundation network feed-bearer: this one RSS carries the shared network's stories (almanacnews/paloaltoonline/mv-voice publish the same items under their own domains), so only this domain polls the feed to avoid duplicate crawls."
+      "extra_feed_urls": [
+        "https://www.rwcpulse.com/feed/?paged=2",
+        "https://www.rwcpulse.com/public-safety/feed/",
+        "https://www.rwcpulse.com/crime/feed/",
+        "https://www.rwcpulse.com/redwood-city/feed/",
+        "https://www.rwcpulse.com/investigative-story/feed/"
+      ],
+      "notes": "Redwood City (San Mateo County). Embarcadero Media Foundation network feed-bearer: this one RSS carries the shared network's stories (almanacnews/paloaltoonline/mv-voice publish the same items under their own domains), so only this domain polls the feed to avoid duplicate crawls. Extra feeds added 2026-11-02: the main feed's 10 items spanned ~6 hours that day (8 CalMatters reprints), so the daily poll missed most local stories; the section feeds reach back weeks (public-safety to 9/14, crime to 9/4)."
     },
     {
       "domain": "sacbee.com",
@@ -1728,6 +1744,457 @@
       "stance": "neutral",
       "last_reviewed": "2026-09-11",
       "notes": "Sound Publishing alt-weekly (sibling of heraldnet.com); runs sponsored content alongside local-government news shared across Sound Publishing papers, so an item may be a mirror of a sibling paper's original (surfaced hit: Renton council Flock vote). Do not add the sibling domains for the same story \u2014 same multiplication problem as the Embarcadero network."
+    },
+    {
+      "domain": "texastribune.org",
+      "tier": 1,
+      "name": "The Texas Tribune",
+      "stance": "neutral",
+      "last_reviewed": "2026-09-20",
+      "feed_url": "https://www.texastribune.org/feeds/main/",
+      "notes": "Nonprofit statewide Texas policy newsroom; covers Abbott administration and state-funded Flock deployments."
+    },
+    {
+      "domain": "wctv.tv",
+      "tier": 1,
+      "name": "WCTV (Tallahassee, FL)",
+      "stance": "neutral",
+      "last_reviewed": "2026-09-20",
+      "notes": "Gray Television CBS affiliate; Florida state-government beat. No usable RSS (/rss/ 404s) \u2014 discoverable via search mode only."
+    },
+    {
+      "domain": "ij.org",
+      "tier": 2,
+      "name": "Institute for Justice",
+      "stance": "critical",
+      "last_reviewed": "2026-09-20",
+      "feed_url": "https://ij.org/feed/",
+      "notes": "Public-interest law firm litigating Fourth Amendment/ALPR cases; advocacy posture \u2014 treat claims as party-filed."
+    },
+    {
+      "domain": "news12.com",
+      "tier": 2,
+      "name": "News 12 Networks",
+      "stance": "neutral",
+      "last_reviewed": "2026-10-16",
+      "notes": "NY-metro regional cable news (Altice USA); per-borough/county subdomains (brooklyn., longisland., etc.). Suffolk County Flock coverage. Bing discovery."
+    },
+    {
+      "domain": "suntimes.com",
+      "tier": 1,
+      "name": "Chicago Sun-Times",
+      "stance": "neutral",
+      "last_reviewed": "2026-10-16",
+      "notes": "Chicago metro daily (Chicago Public Media); articles live under chicago.suntimes.com. Surfaced hit was a syndicated Jacob Sullum (Reason) opinion column, not staff reporting. Bing discovery."
+    },
+    {
+      "domain": "davisvanguard.org",
+      "tier": 2,
+      "name": "The Davis Vanguard",
+      "stance": "critical",
+      "last_reviewed": "2026-10-16",
+      "notes": "Davis CA criminal-justice-reform outlet; advocacy posture, frequent CA county surveillance coverage (surfaced hit: Marin ALPR). /feed/ returns 403 to bots. Bing discovery."
+    },
+    {
+      "domain": "dispatch.com",
+      "tier": 1,
+      "name": "The Columbus Dispatch",
+      "stance": "neutral",
+      "last_reviewed": "2026-10-16",
+      "notes": "Columbus OH daily (Gannett). Surfaced hit was a Gannett syndication mirror of a St. Cloud story, allow-listed for original Columbus/central-Ohio ALPR coverage (same pattern as cincinnati.com). Bing discovery."
+    },
+    {
+      "domain": "dominionpost.com",
+      "tier": 2,
+      "name": "The Dominion Post",
+      "stance": "neutral",
+      "last_reviewed": "2026-10-16",
+      "notes": "Morgantown WV daily; surfaced hit was national (House hearings on Flock), likely wire-sourced. Bing discovery."
+    },
+    {
+      "domain": "foxnews.com",
+      "tier": 1,
+      "name": "Fox News",
+      "stance": "neutral",
+      "last_reviewed": "2026-10-16",
+      "notes": "National cable news. Surfaced hit was a /video/ page (little extractable text); allow-listed for text articles. Bing discovery."
+    },
+    {
+      "domain": "independent.org",
+      "tier": 2,
+      "name": "Independent Institute",
+      "stance": "critical",
+      "last_reviewed": "2026-10-16",
+      "notes": "Libertarian think tank; commentary/policy pieces critical of ALPR \u2014 advocacy posture, treat claims as opinion. Bing discovery."
+    },
+    {
+      "domain": "san.com",
+      "tier": 2,
+      "name": "Straight Arrow News",
+      "stance": "neutral",
+      "last_reviewed": "2026-10-16",
+      "notes": "National digital news outlet. Bing discovery."
+    },
+    {
+      "domain": "thehill.com",
+      "tier": 1,
+      "name": "The Hill",
+      "stance": "neutral",
+      "last_reviewed": "2026-10-16",
+      "notes": "National political news (DC); congressional ALPR/privacy coverage. Bing discovery."
+    },
+    {
+      "domain": "tmj4.com",
+      "tier": 2,
+      "name": "TMJ4 Milwaukee (WTMJ-TV)",
+      "stance": "neutral",
+      "last_reviewed": "2026-10-16",
+      "notes": "Milwaukee WI TV news (Scripps); Washington County/Hartford Flock coverage. Bing discovery."
+    },
+    {
+      "domain": "urgentcomm.com",
+      "tier": 2,
+      "name": "Urgent Communications",
+      "stance": "industry",
+      "last_reviewed": "2026-10-16",
+      "notes": "Public-safety communications trade press (Informa); covers ALPR policy hearings from the practitioner side. Bing discovery."
+    },
+    {
+      "domain": "wsoctv.com",
+      "tier": 2,
+      "name": "WSOC-TV Charlotte",
+      "stance": "neutral",
+      "last_reviewed": "2026-10-16",
+      "notes": "Charlotte NC TV news (Cox Media Group); CMPD LPR procurement coverage. Bing discovery."
+    },
+    {
+      "domain": "wvxu.org",
+      "tier": 2,
+      "name": "WVXU",
+      "stance": "neutral",
+      "last_reviewed": "2026-10-16",
+      "notes": "Cincinnati public radio (NPR affiliate); Northern Kentucky Flock coverage. Bing discovery."
+    },
+    {
+      "domain": "ptreyeslight.com",
+      "tier": 2,
+      "name": "Point Reyes Light",
+      "stance": "neutral",
+      "last_reviewed": "2026-10-16",
+      "feed_url": "https://www.ptreyeslight.com/feed/",
+      "notes": "West Marin weekly newspaper; broke the Marin County SO Flock National Lookup breach (late-2024 out-of-state/federal access) that NBC Bay Area and Davis Vanguard later recapped. WordPress feed returns 200. Added manually, not from the triage issue."
+    },
+    {
+      "domain": "pressherald.com",
+      "tier": 1,
+      "name": "Portland Press Herald",
+      "stance": "neutral",
+      "last_reviewed": "2026-11-04",
+      "notes": "Maine statewide daily; York ALPR-ban referendum results (Nov 2026)."
+    },
+    {
+      "domain": "mainepublic.org",
+      "tier": 1,
+      "name": "Maine Public",
+      "stance": "neutral",
+      "last_reviewed": "2026-11-04",
+      "notes": "Maine public radio/TV newsroom; York and Auburn Flock ban coverage."
+    },
+    {
+      "domain": "galvnews.com",
+      "tier": 1,
+      "name": "The Galveston County Daily News",
+      "stance": "neutral",
+      "last_reviewed": "2026-11-04",
+      "notes": "Galveston County TX daily; League City Flock Prop A (Nov 2026)."
+    },
+    {
+      "domain": "click2houston.com",
+      "tier": 2,
+      "name": "KPRC 2 Click2Houston",
+      "stance": "neutral",
+      "last_reviewed": "2026-11-04",
+      "notes": "Houston NBC affiliate; League City / Conroe Flock ballot coverage."
+    },
+    {
+      "domain": "reason.com",
+      "tier": 2,
+      "name": "Reason",
+      "stance": "critical",
+      "last_reviewed": "2026-11-04",
+      "notes": "Libertarian magazine; editorially critical of police surveillance. Nov 2026 Flock ballot-measure roundup."
+    },
+    {
+      "domain": "ballotpedia.org",
+      "tier": 2,
+      "name": "Ballotpedia",
+      "stance": "neutral",
+      "last_reviewed": "2026-11-04",
+      "notes": "Nonpartisan ballot-measure reference; news at news.ballotpedia.org. Tracks only the 100 largest cities, state capitals, and all of CA/VA locally."
+    },
+    {
+      "domain": "theguardian.com",
+      "tier": 1,
+      "name": "The Guardian",
+      "stance": "neutral",
+      "last_reviewed": "2026-11-05",
+      "notes": "UK national daily with US and Australia editions; Indiana officer Flock-misuse arrest (Oct 2026), WA police facial-recognition trial (Nov 2026)."
+    },
+    {
+      "domain": "bangordailynews.com",
+      "tier": 1,
+      "name": "Bangor Daily News",
+      "stance": "neutral",
+      "last_reviewed": "2026-11-05",
+      "notes": "Maine daily; how Flock pitched itself to Maine police (Nov 2026)."
+    },
+    {
+      "domain": "themainemonitor.org",
+      "tier": 1,
+      "name": "The Maine Monitor",
+      "stance": "neutral",
+      "last_reviewed": "2026-11-05",
+      "notes": "Maine nonprofit investigative newsroom; Flock sales pitches to Maine police (Nov 2026)."
+    },
+    {
+      "domain": "nextgov.com",
+      "tier": 1,
+      "name": "Nextgov/FCW",
+      "stance": "neutral",
+      "last_reviewed": "2026-11-05",
+      "notes": "Federal government IT trade press; CBP nationwide ALPR program expansion (Jul 2020)."
+    },
+    {
+      "domain": "wral.com",
+      "tier": 2,
+      "name": "WRAL",
+      "stance": "neutral",
+      "last_reviewed": "2026-11-05",
+      "notes": "Raleigh NC TV news (Capitol Broadcasting, NBC); Harnett County detective indicted for ALPR misuse (Nov 2026)."
+    },
+    {
+      "domain": "wfmynews2.com",
+      "tier": 2,
+      "name": "WFMY News 2",
+      "stance": "neutral",
+      "last_reviewed": "2026-11-05",
+      "notes": "Greensboro NC TV news (Tegna, CBS); former Brunswick County deputy charged with Flock misuse."
+    },
+    {
+      "domain": "wistv.com",
+      "tier": 2,
+      "name": "WIS News 10",
+      "stance": "neutral",
+      "last_reviewed": "2026-11-05",
+      "notes": "Columbia SC TV news (Gray, NBC); Orangeburg County Flock vandalism (Nov 2026)."
+    },
+    {
+      "domain": "wfla.com",
+      "tier": 2,
+      "name": "WFLA News Channel 8",
+      "stance": "neutral",
+      "last_reviewed": "2026-11-05",
+      "notes": "Tampa FL TV news (Nexstar, NBC); charges dropped against Pinellas deputy who ran 381 ALPR inquiries on a woman."
+    },
+    {
+      "domain": "wtvr.com",
+      "tier": 2,
+      "name": "CBS 6 WTVR",
+      "stance": "neutral",
+      "last_reviewed": "2026-11-05",
+      "notes": "Richmond VA TV news (Scripps, CBS); Henrico County Flock removal (Nov 2026)."
+    },
+    {
+      "domain": "kark.com",
+      "tier": 2,
+      "name": "KARK 4",
+      "stance": "neutral",
+      "last_reviewed": "2026-11-05",
+      "notes": "Little Rock AR TV news (Nexstar, NBC); Siloam Springs police bagging Flock cameras."
+    },
+    {
+      "domain": "abc13.com",
+      "tier": 2,
+      "name": "ABC13 Houston (KTRK)",
+      "stance": "neutral",
+      "last_reviewed": "2026-11-05",
+      "notes": "Houston TX TV news (ABC O&O); Cypress Flock camera vandal (Nov 2026)."
+    },
+    {
+      "domain": "13abc.com",
+      "tier": 2,
+      "name": "13 ABC (WTVG)",
+      "stance": "neutral",
+      "last_reviewed": "2026-11-05",
+      "notes": "Toledo OH TV news (Gray, ABC); Lucas County Flock tampering (Nov 2026)."
+    },
+    {
+      "domain": "1011now.com",
+      "tier": 2,
+      "name": "10/11 NOW (KOLN/KGIN)",
+      "stance": "neutral",
+      "last_reviewed": "2026-11-05",
+      "notes": "Lincoln NE TV news (Gray, CBS); man charged with damaging a Flock camera (Nov 2026)."
+    },
+    {
+      "domain": "wbbjtv.com",
+      "tier": 2,
+      "name": "WBBJ 7",
+      "stance": "neutral",
+      "last_reviewed": "2026-11-05",
+      "notes": "Jackson TN TV news (ABC); former Jackson PD officer indicted on federal cyberstalking charge (Oct 2026)."
+    },
+    {
+      "domain": "wdrbwave.com",
+      "tier": 2,
+      "name": "WDRB/WAVE",
+      "stance": "neutral",
+      "last_reviewed": "2026-11-05",
+      "notes": "Louisville KY TV news; southern Indiana officer arrested over alleged Flock misuse (Oct 2026)."
+    },
+    {
+      "domain": "portcitydaily.com",
+      "tier": 2,
+      "name": "Port City Daily",
+      "stance": "neutral",
+      "last_reviewed": "2026-11-05",
+      "notes": "Wilmington NC online local news; Brunswick County paying for 8 Flock cameras with 15 in use (Sep 2026)."
+    },
+    {
+      "domain": "kymkemp.com",
+      "tier": 2,
+      "name": "Redheaded Blackbelt (Kym Kemp)",
+      "stance": "neutral",
+      "last_reviewed": "2026-11-05",
+      "notes": "Humboldt County CA local news site; 7 Flock cameras vandalized (Oct 2026)."
+    },
+    {
+      "domain": "highlandscurrent.org",
+      "tier": 2,
+      "name": "The Highlands Current",
+      "stance": "neutral",
+      "last_reviewed": "2026-11-05",
+      "notes": "Philipstown/Beacon NY nonprofit weekly; Dutchess County ending Flock use (Sep 2026)."
+    },
+    {
+      "domain": "scottsdale.org",
+      "tier": 2,
+      "name": "Scottsdale Progress",
+      "stance": "neutral",
+      "last_reviewed": "2026-11-05",
+      "notes": "Scottsdale AZ local paper (Times Media Group); council keeps Flock cameras on (Oct 2026)."
+    },
+    {
+      "domain": "berksweekly.app",
+      "tier": 2,
+      "name": "Berks Weekly",
+      "stance": "unknown",
+      "last_reviewed": "2026-11-05",
+      "notes": "Berks County PA local news app; Tilden Township ALPR camera theft at Lowe's. Review tier/stance after curation."
+    },
+    {
+      "domain": "dailytacoma.com",
+      "tier": 2,
+      "name": "Daily Tacoma",
+      "stance": "unknown",
+      "last_reviewed": "2026-11-05",
+      "notes": "Tacoma WA local news site; Enumclaw ALPR (Nov 2026). Unfamiliar outlet: review tier/stance after curation."
+    },
+    {
+      "domain": "crimewatch.net",
+      "tier": 2,
+      "name": "CrimeWatch",
+      "stance": "unknown",
+      "last_reviewed": "2026-11-05",
+      "notes": "Hosting platform for police-department posts (agency-authored, not editorial); Hazleton PA PD on Flock camera damage."
+    },
+    {
+      "domain": "tomshardware.com",
+      "tier": 2,
+      "name": "Tom's Hardware",
+      "stance": "neutral",
+      "last_reviewed": "2026-11-05",
+      "notes": "Tech news; Flock reinstalling cameras in a Minnesota city that canceled its contract (Nov 2026)."
+    },
+    {
+      "domain": "techspot.com",
+      "tier": 2,
+      "name": "TechSpot",
+      "stance": "neutral",
+      "last_reviewed": "2026-11-05",
+      "notes": "Tech news; police use of AI ALPR cameras."
+    },
+    {
+      "domain": "thedrive.com",
+      "tier": 2,
+      "name": "The Drive",
+      "stance": "neutral",
+      "last_reviewed": "2026-11-05",
+      "notes": "Automotive news (Recurrent Ventures); city canceled Flock, Flock ignored it, chief unplugged the cameras."
+    },
+    {
+      "domain": "theautowire.com",
+      "tier": 2,
+      "name": "The Auto Wire",
+      "stance": "unknown",
+      "last_reviewed": "2026-11-05",
+      "notes": "Automotive news blog; Lynn/Everett MA stolen-car recovery via Flock (Oct 2026). Review tier/stance after curation."
+    },
+    {
+      "domain": "gadgetreview.com",
+      "tier": 2,
+      "name": "GadgetReview",
+      "stance": "unknown",
+      "last_reviewed": "2026-11-05",
+      "notes": "Consumer-tech blog; viral-style headlines, so check claims against primary reporting. Review tier/stance after curation."
+    },
+    {
+      "domain": "cyberinsider.com",
+      "tier": 2,
+      "name": "CyberInsider",
+      "stance": "unknown",
+      "last_reviewed": "2026-11-05",
+      "notes": "Privacy/cybersecurity news site; Proton's Flock camera map (Oct 2026). Review tier/stance after curation."
+    },
+    {
+      "domain": "settlementinsight.com",
+      "tier": 2,
+      "name": "Settlement Insight",
+      "stance": "unknown",
+      "last_reviewed": "2026-11-05",
+      "notes": "Class-action settlement aggregator; Home Depot class action. Not a newsroom: confirm against the court filing before citing."
+    },
+    {
+      "domain": "vp.net",
+      "tier": 2,
+      "name": "VP.NET blog",
+      "stance": "critical",
+      "last_reviewed": "2026-11-05",
+      "notes": "Blog and Hide & Speak podcast of VP.NET, a commercial VPN provider; privacy-advocacy posture with a commercial interest. Flock misuse/cancellation roundups; GainSec Flock security research episode."
+    },
+    {
+      "domain": "deflockilm.org",
+      "tier": 2,
+      "name": "DeFlock ILM",
+      "stance": "critical",
+      "last_reviewed": "2026-11-05",
+      "notes": "Wilmington NC anti-Flock activist group; advocacy posture. Brunswick County Flock pause analysis."
+    },
+    {
+      "domain": "protectprivacynow.org",
+      "tier": 2,
+      "name": "Protect Privacy Now",
+      "stance": "critical",
+      "last_reviewed": "2026-11-05",
+      "notes": "Privacy advocacy group; federal tower-dump ruling. Advocacy posture."
+    },
+    {
+      "domain": "anthonyamore.substack.com",
+      "tier": 2,
+      "name": "Anthony Amore (Substack)",
+      "stance": "unknown",
+      "last_reviewed": "2026-11-05",
+      "notes": "Single-author Substack; \"Fly with the Flock\". Review tier/stance after curation."
     }
   ]
 }

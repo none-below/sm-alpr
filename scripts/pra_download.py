@@ -20,6 +20,8 @@ Regular use:
   uv run python scripts/pra_download.py                    # same as --all
   uv run python scripts/pra_download.py --active           # every folder except closed ones
   uv run python scripts/pra_download.py --discover         # stub new portal ids, then scrape all
+  uv run python scripts/pra_download.py --portal caltrans R056064-110926
+                                       # another agency's GovQA portal (PORTALS)
 
 After downloading, run OCR to refresh sidecars:
   uv run python scripts/ocr_sidecar.py --staged
@@ -106,9 +108,12 @@ def file_status(state: str, name: str, *, indent: str = "     ") -> None:
 
 def pdf_text_fingerprint(pdf_bytes: bytes) -> str | None:
     """MD5 of the PDF's extracted text with whitespace normalized.
-    Returns None if the bytes aren't a readable PDF. Lets us detect when a
-    re-downloaded MH PDF has identical *content* despite differing metadata
-    (CreationDate, ModDate, etc.) — avoids spamming git history with churn."""
+    Returns None if the bytes aren't a readable PDF, or if the PDF has no
+    text layer (scanned images, or the vector-glyph Flock audit exports): every
+    such PDF extracts to "", so a fingerprint would call two different files
+    equal. Lets us detect when a re-downloaded MH PDF has identical *content*
+    despite differing metadata (CreationDate, ModDate, etc.) — avoids spamming
+    git history with churn."""
     try:
         doc = fitz.open(stream=pdf_bytes, filetype="pdf")
     except Exception:
@@ -121,7 +126,34 @@ def pdf_text_fingerprint(pdf_bytes: bytes) -> str | None:
     finally:
         doc.close()
     normalized = " ".join(text.split())
+    if not normalized:
+        return None
     return hashlib.md5(normalized.encode("utf-8")).hexdigest()
+
+
+def message_history_problem(pdf_bytes: bytes, request_id: str) -> str | None:
+    """Why a downloaded Message History can't be this request's, or None.
+
+    The portal's print opens with a "<id> - California Public Records Request"
+    heading. Two failures have overwritten good copies: an HTML error page
+    saved as the PDF, and a different request's history (and attachments)
+    filed under this id after the scraper clicked the wrong card."""
+    if not pdf_bytes.startswith(b"%PDF"):
+        return "Message History is not a PDF (portal error page?)"
+    try:
+        doc = fitz.open(stream=pdf_bytes, filetype="pdf")
+    except Exception:
+        return "Message History PDF is unreadable"
+    try:
+        text = doc[0].get_text() if doc.page_count else ""
+    finally:
+        doc.close()
+    heading = next((ln.strip() for ln in text.splitlines() if ln.strip()), "")
+    if not heading.startswith(request_id):
+        found = W_REQUEST_ID_RE.search(heading)
+        return (f"Message History is for {found.group(0) if found else '?'}, "
+                f"not {request_id} (opened the wrong request)")
+    return None
 
 
 FILENAME_CD_RE = re.compile(
@@ -151,15 +183,16 @@ def filename_from_response(resp, url: str) -> str | None:
 def save_pdf_via_click(page: Page, element, *,
                       target_path: Path | None = None,
                       folder: Path | None = None,
-                      fallback_name: str | None = None
+                      fallback_name: str | None = None,
+                      withheld: dict[str, str] | None = None
                       ) -> tuple[Path, str] | None:
     """Click `element`; handle whichever of these the portal returns:
        (a) Content-Disposition: attachment -> Chromium download event
        (b) inline PDF in a new tab -> popup with URL we fetch via request API
        (c) direct href on the anchor -> fetch URL straight via request API.
 
-    Returns (path, state) on success where state is "new"|"updated"|"unchanged",
-    else None.
+    Returns (path, state) on success where state is "new"|"updated"|"unchanged"
+    or "withheld" (content hash is in `withheld`; nothing written), else None.
     """
     ctx = page.context
 
@@ -174,7 +207,8 @@ def save_pdf_via_click(page: Page, element, *,
         try:
             resp = ctx.request.get(full_url)
             if resp.ok:
-                return _write_pdf(resp, full_url, target_path, folder, fallback_name)
+                return _write_pdf(resp, full_url, target_path, folder,
+                                  fallback_name, withheld)
         except Exception:
             pass  # fall through to click-race
 
@@ -255,13 +289,8 @@ def save_pdf_via_click(page: Page, element, *,
         try:
             if tmp_path:
                 new_bytes = Path(tmp_path).read_bytes()
-                if target_path is not None:
-                    out = target_path
-                else:
-                    assert folder is not None, "folder required when target_path is None"
-                    out = _resolve_collision_path(folder, name, new_bytes)
-                state = _write_bytes_with_dedup(new_bytes, out)
-                result = (out, state)
+                result = _store_bytes(new_bytes, name, target_path, folder,
+                                      withheld)
             else:
                 # No local tmp path; fall back to save_as. We can't dedup, so
                 # treat as new/updated depending on whether the target existed.
@@ -298,7 +327,8 @@ def save_pdf_via_click(page: Page, element, *,
             try:
                 resp = ctx.request.get(pdf_url)
                 if resp.ok:
-                    return _write_pdf(resp, pdf_url, target_path, folder, fallback_name)
+                    return _write_pdf(resp, pdf_url, target_path, folder,
+                                      fallback_name, withheld)
             except Exception:
                 pass
     return None
@@ -374,19 +404,34 @@ def _write_bytes_with_dedup(new_bytes: bytes, out: Path) -> str:
     return "new"
 
 
+def _store_bytes(new_bytes: bytes, name: str,
+                 target_path: Path | None,
+                 folder: Path | None,
+                 withheld: dict[str, str] | None = None) -> tuple[Path, str]:
+    """Write a downloaded file and return (path, state).
+
+    The withheld check runs before collision handling: a withheld upload that
+    shares a filename with a kept file must not rename the kept one to a
+    hashed sibling on its way to being discarded."""
+    if target_path is not None:
+        return target_path, _write_bytes_with_dedup(new_bytes, target_path)
+    assert folder is not None, "folder required when target_path is None"
+    reason = (withheld or {}).get(hashlib.sha256(new_bytes).hexdigest())
+    if reason is not None:
+        file_status("withheld", f"{sanitize(name)} ({reason})")
+        return folder / sanitize(name), "withheld"
+    out = _resolve_collision_path(folder, name, new_bytes)
+    return out, _write_bytes_with_dedup(new_bytes, out)
+
+
 def _write_pdf(resp, url: str,
                target_path: Path | None,
                folder: Path | None,
-               fallback_name: str | None) -> tuple[Path, str]:
-    new_bytes = resp.body()
-    if target_path is not None:
-        out = target_path
-    else:
-        name = filename_from_response(resp, url) or fallback_name or "unnamed.pdf"
-        assert folder is not None, "folder required when target_path is None"
-        out = _resolve_collision_path(folder, name, new_bytes)
-    state = _write_bytes_with_dedup(new_bytes, out)
-    return out, state
+               fallback_name: str | None,
+               withheld: dict[str, str] | None = None) -> tuple[Path, str]:
+    name = (target_path.name if target_path is not None
+            else filename_from_response(resp, url) or fallback_name or "unnamed.pdf")
+    return _store_bytes(resp.body(), name, target_path, folder, withheld)
 
 
 REPO = Path(__file__).resolve().parent.parent
@@ -411,6 +456,34 @@ REQUESTS_LIST_PATH = "CustomerIssues.aspx"
 
 REQUEST_ID_RE = re.compile(r"^W\d{6}-\d{6}$")
 W_REQUEST_ID_RE = re.compile(r"\bW\d{6}-\d{6}\b")
+
+# Other agencies' GovQA portals, picked with --portal. The same account works
+# on each (one credentials file), but each keeps its own saved session and
+# config, and files its requests under its own folder.
+PORTALS = {
+    "caltrans": {
+        "root": REPO / "assets" / "public-records" / "caltrans",
+        "base": "https://caltrans.mycusthelp.com/WEBAPP/_rs",
+        "id_prefix": "R",
+    },
+}
+
+
+def use_portal(name: str) -> None:
+    """Point the module-level portal settings at PORTALS[name]."""
+    global PRA_ROOT, AUTH_STATE, CONFIG_PATH, DEFAULT_PORTAL_BASE
+    global DEFAULT_SUPPORT_HOME, REQUEST_ID_RE, W_REQUEST_ID_RE
+    portal = PORTALS[name]
+    PRA_ROOT = portal["root"]
+    AUTH_STATE = CONFIG_DIR / f"pra_{name}_auth.json"
+    CONFIG_PATH = CONFIG_DIR / f"pra_{name}_config.json"
+    DEFAULT_PORTAL_BASE = portal["base"]
+    DEFAULT_SUPPORT_HOME = portal["base"] + "/supporthome.aspx"
+    prefix = re.escape(portal["id_prefix"])
+    REQUEST_ID_RE = re.compile(rf"^{prefix}\d{{6}}-\d{{6}}$")
+    W_REQUEST_ID_RE = re.compile(rf"\b{prefix}\d{{6}}-\d{{6}}\b")
+
+
 SESSION_TOKEN_RE = re.compile(r"/\(S\([^)]+\)\)/")
 SSESSIONID_RE = re.compile(r"[?&]sSessionID=[^&]*")
 DOWNLOAD_TIMEOUT_MS = 60_000  # portal pre-signs S3 URLs; can take several seconds
@@ -425,6 +498,12 @@ SKIP_ATTACHMENTS: dict[str, frozenset[str]] = {
     "W012462-040226": frozenset({"download"}),
 }
 
+# Attachment labels skipped on every request. "blocked.gif" is the 118-byte
+# placeholder a webmail client inserts for a blocked remote image when the
+# requester replies to a portal email by email; GovQA stores it as an
+# attachment on the requester's own message. It is not an agency record.
+SKIP_ATTACHMENTS_ALL: frozenset[str] = frozenset({"blocked.gif"})
+
 # Produced attachments that must not land in the repo as released, keyed by
 # request id, then by SHA-256 of the file's bytes, mapped to a short reason.
 # The portal gives no hash up front, so these are still downloaded, then
@@ -438,6 +517,38 @@ WITHHELD_ATTACHMENTS: dict[str, dict[str, str]] = {
     # same filename; that corrected copy is the one committed.
     "W013439-091426": {
         "85dc079f50155f40d9b0d6adc5d5135883fa4b703b61e1624ff20006720a1c43":
+            "third-party PII",
+    },
+    # The two June 2024 audit PDFs as released 9/23/2026, withheld pending the
+    # City's reissue. Requester-made derivatives are in the request folder's
+    # requester-redacted/ subfolder; a reissue under the same filenames has
+    # different bytes and so is downloaded normally.
+    # Also the 7/16-7/31/2023 log as re-printed 10/24/2026 and uploaded under the
+    # 7_16_2026-7_31_2026 filename, next to the unchanged 10/17 file of that
+    # name (the 2026 log). Kept out so a 2023 log isn't filed under a 2026 name;
+    # the 10/23 printing of the 2023 log is committed under its own name.
+    "W012541-041426": {
+        "12b57682edbc9f996b54ec8d0a4d07fbee07c05c2de101c742c2ac32d6d777ab":
+            "withheld pending reissue",
+        "d48e5a0a69a0bbe75b09b9e39c8d224e32a7b028f1d4495fd12cd8adea98d2a9":
+            "withheld pending reissue",
+        "6128ff5708c66ca1c9027c512ffba89073b62ffebe783b774d738f05290415f7":
+            "2023 log re-uploaded under the 2026 filename",
+    },
+    # The 3/5/2026 audit PDF as released 9/14/2026, withheld from the repo.
+    # The City reissued it on the portal under the same filename on
+    # 10/17/2026; that reissued copy is the one committed.
+    "W013377-090426": {
+        "3bc889621727baed3952279495c5f095edc3ed57d3437aadaa546c36d632f1f8":
+            "superseded by reissue",
+    },
+    # 2406180016_CAD.pdf as released 10/8/2026: the Persons block shows third
+    # parties' names, DOBs, and DL numbers, which the request excluded. A
+    # requester-made derivative is in the request folder's requester-redacted/
+    # subfolder; a corrected re-upload has different bytes and so is downloaded
+    # normally.
+    "W013546-093026": {
+        "4fd0deaf5dcf2e1746f79010ace06620970e4b3d28f98129700fecedf8c0e00b":
             "third-party PII",
     },
 }
@@ -861,7 +972,26 @@ def discover_and_stub_new_requests(page: Page, home_url: str) -> list[str]:
 
 
 def local_pdf_names(folder: Path) -> set[str]:
-    return {p.name for p in folder.glob("*.pdf")}
+    return {p.name for p in folder.glob("*.pdf", case_sensitive=False)}
+
+
+def skip_by_name(existing: set[str], label: str, anchors_with_label: int) -> bool:
+    """True when an attachment is already on disk and needn't be fetched.
+
+    A label the portal lists once is skipped as soon as a file of that name
+    exists. When several anchors share a label (an agency uploaded a second file
+    under the same filename), one local copy proves nothing about the others, so
+    skip only once the folder holds as many copies, counting the hash-suffixed
+    siblings `_resolve_collision_path` creates."""
+    plain = sanitize(label)
+    if anchors_with_label <= 1:
+        return label in existing or plain in existing
+    base = Path(plain)
+    sibling = re.compile(
+        rf"^{re.escape(base.stem)}\.[0-9a-f]{{8}}{re.escape(base.suffix)}$")
+    copies = sum(1 for n in existing
+                 if n in (label, plain) or sibling.match(n))
+    return copies >= anchors_with_label
 
 
 DOCLIKE_EXTS = (".pdf", ".doc", ".docx", ".xls", ".xlsx", ".zip", ".csv",
@@ -1292,19 +1422,27 @@ def _goto_request_section(page: Page, home_url: str, request_id: str,
 
     button_label = "View File" if section == "view_files" else "Details"
 
+    # get_by_role matches <button>, <input type="submit">, and anything
+    # with role='button', which covers DevExpress ASPxButton variants.
+    name_re = re.compile(rf"^\s*{re.escape(button_label)}", re.IGNORECASE)
+    buttons = page.get_by_role("button", name=name_re)
     if search_for_request(page, request_id):
-        # After search there's exactly one card on the page, so we can grab
-        # the only matching button directly — no card-scoping needed.
-        # get_by_role matches <button>, <input type="submit">, and anything
-        # with role='button', which covers DevExpress ASPxButton variants.
-        name_re = re.compile(rf"^\s*{re.escape(button_label)}",
-                             re.IGNORECASE)
-        btn = page.get_by_role("button", name=name_re).first
+        btn = buttons.first
         try:
             btn.wait_for(state="attached", timeout=5_000)
         except PWTimeout:
             err(f"   {button_label} button not attached after search")
             return False
+        # A successful search leaves exactly one card, so the only button is
+        # ours. More than one means the search didn't narrow the list (slow
+        # or dropped postback) and .first is whichever request sorts on top —
+        # fall through to the card-scoped walk rather than click a stranger.
+        n = buttons.count()
+        if n != 1:
+            warn(f"   search left {n} {button_label} buttons; "
+                 f"locating {request_id}'s card instead")
+            return open_request_from_home(page, home_url, request_id,
+                                          button_label=button_label)
         # Invoke the native HTMLElement.click() via JS: fires the click event
         # AND triggers default actions (anchor nav, form submit, onclick),
         # without Playwright's scroll-into-view dance. The page's own JS has
@@ -1360,9 +1498,23 @@ def process_request(page: Page, home_url: str, request_id: str,
         if mh_link is None:
             warn(f"   WARN: no Print Messages (PDF) link found")
         else:
+            previous = mh_target.read_bytes() if mh_target.exists() else None
             result = save_pdf_via_click(page, mh_link, target_path=mh_target)
             if result:
                 _, state = result
+                problem = message_history_problem(mh_target.read_bytes(),
+                                                  request_id)
+                if problem:
+                    if previous is None:
+                        mh_target.unlink()
+                    else:
+                        mh_target.write_bytes(previous)
+                    # The page isn't this request's, so neither are its
+                    # attachments — skip them rather than file a stranger's
+                    # production under this id.
+                    err(f"   ERR: {problem}; kept the previous copy, "
+                        f"skipping {request_id}")
+                    return
                 file_status(state, mh_target.name)
             else:
                 err(f"   ERR: Print Messages fetch failed")
@@ -1375,6 +1527,11 @@ def process_request(page: Page, home_url: str, request_id: str,
             _dump_page_diag(page)
             return
         print(f"   {len(anchors)} attachment anchor(s)")
+        label_counts: dict[str, int] = {}
+        for a in anchors:
+            lbl = (a.inner_text() or "").strip()
+            label_counts[lbl] = label_counts.get(lbl, 0) + 1
+        withheld = WITHHELD_ATTACHMENTS.get(request_id)
         counts = {"new": 0, "updated": 0, "unchanged": 0,
                   "skipped": 0, "withheld": 0, "failed": 0}
         # Track by (label, onclick, href) to survive DOM re-render between
@@ -1409,18 +1566,29 @@ def process_request(page: Page, home_url: str, request_id: str,
                 file_status("skipped", f"{target_label} (known broken)")
                 continue
 
-            if target_label in existing or sanitize(target_label) in existing:
+            if target_label.lower() in SKIP_ATTACHMENTS_ALL:
+                counts["skipped"] += 1
+                file_status("skipped", f"{target_label} (requester email artifact)")
+                continue
+
+            if skip_by_name(existing, target_label,
+                            label_counts.get(target_label, 1)):
                 counts["skipped"] += 1
                 file_status("skipped", target_label)
                 continue
 
             result = save_pdf_via_click(page, target_el, folder=folder,
-                                        fallback_name=target_label)
+                                        fallback_name=target_label,
+                                        withheld=withheld)
             if result is None:
                 counts["failed"] += 1
                 file_status("failed", target_label)
                 continue
             saved, state = result
+            if state == "withheld":
+                counts["withheld"] += 1
+                continue
+            # Backstop for the save_as fallback, which writes before hashing.
             reason = withheld_reason(request_id, saved)
             if reason is not None:
                 saved.unlink()
@@ -1545,7 +1713,8 @@ def run(args, config: dict) -> None:
 
         for rid in targets:
             if not REQUEST_ID_RE.match(rid):
-                print(f"skipping '{rid}': not a W-request id", file=sys.stderr)
+                print(f"skipping '{rid}': not a request id on this portal",
+                      file=sys.stderr)
                 continue
             process_request(page, home_url, rid,
                             do_messages=do_messages, do_files=do_files)
@@ -1581,12 +1750,17 @@ def main() -> int:
                         help="Only refresh message-history PDFs, skip attachments")
     parser.add_argument("-v", "--verbose", action="store_true",
                         help="Show diagnostic output (selector matches, page dumps, etc.)")
+    parser.add_argument("--portal", choices=sorted(PORTALS),
+                        help="Another agency's GovQA portal instead of San "
+                             "Mateo's (same login)")
     parser.add_argument("requests", nargs="*",
                         help="Specific request ids (e.g. W012297-030826)")
     args = parser.parse_args()
 
     global VERBOSE
     VERBOSE = args.verbose
+    if args.portal:
+        use_portal(args.portal)
 
     if args.login:
         return login()

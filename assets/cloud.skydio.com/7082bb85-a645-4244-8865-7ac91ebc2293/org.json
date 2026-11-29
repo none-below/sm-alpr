@@ -1,0 +1,56 @@
+{
+  "agency_id": null,
+  "agency_name": "INT - Skydio Experience Days",
+  "dashboards": [
+    {
+      "access": "public",
+      "created": "2026-11-04T14:44:58Z",
+      "id": "2e53827b09784d4ba289bcbf2c87ae9c",
+      "title": "INT - Skydio Experience Days Drone Flights",
+      "url": "https://www.arcgis.com/apps/dashboards/2e53827b09784d4ba289bcbf2c87ae9c"
+    }
+  ],
+  "description": "Feature service for INT - Skydio Experience Days",
+  "events": [
+    {
+      "date": "2026-10-18",
+      "event": "listed"
+    },
+    {
+      "dashboard": "2e53827b09784d4ba289bcbf2c87ae9c",
+      "date": "2026-11-04",
+      "event": "dashboard_published",
+      "title": "INT - Skydio Experience Days Drone Flights"
+    }
+  ],
+  "first_seen": "2026-10-18",
+  "flights": {
+    "count": 2,
+    "duplicates": 0,
+    "first_takeoff": "2026-06-04T17:44:58Z",
+    "last_takeoff": "2026-11-03T17:30:08Z",
+    "unhashed": 0
+  },
+  "layer": {
+    "fields": [
+      "ObjectId",
+      "flight_id",
+      "vehicle_serial",
+      "dock_serial",
+      "user_email",
+      "takeoff",
+      "landing",
+      "external_id",
+      "description",
+      "flight_purpose",
+      "operation_id",
+      "organization_id",
+      "Shape__Length"
+    ]
+  },
+  "listed": true,
+  "match": null,
+  "org_id": "7082bb85-a645-4244-8865-7ac91ebc2293",
+  "ori": [],
+  "service_url": "https://services7.arcgis.com/mnhQTdIYDA7UoY2l/arcgis/rest/services/7082bb85-a645-4244-8865-7ac91ebc2293-production/FeatureServer"
+}

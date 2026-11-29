@@ -10,12 +10,15 @@ schedule without eating that crawler's rate budget. Hits at most --limit
 candidates per run (default 3) against the Flock portal and records what it
 tried in a state file so the next run doesn't repeat itself.
 
-When a candidate returns a live portal, the registry entry is updated so the
-primary crawler picks it up on its next pass:
-  - the found slug is appended to flock_slugs (if not already there)
-  - flock_active_slug is repointed at the found slug
-  - the old failing slug is removed from .failed_slugs.json so the main
-    crawler will try again
+When a candidate returns a live portal, the probe captures the page under the
+new slug's directory and writes a hand-off file, .slug_probe_hits/<agency_id>.json.
+It never edits agency_registry.json, .content_hashes.json or .failed_slugs.json:
+the refresh crawler owns those, and its next run applies the hand-off
+(flock_transparency.py ingest-probe-hits) — the found slug is added to
+flock_slugs and made active, the old and new slugs leave .failed_slugs.json, and
+the capture's content hash is recorded. Both bots rewriting the same sorted
+files on separate branches is what kept the probe's branch from rebasing onto
+main.
 
 Usage:
   uv run python scripts/slug_probe.py              # probe 3 candidates
@@ -23,8 +26,9 @@ Usage:
   uv run python scripts/slug_probe.py --dry-run    # list candidates, no HTTP
   uv run python scripts/slug_probe.py --agency <agency_id>   # force one agency
 
-State:
+State (the only shared-tree files the probe writes, besides new captures):
   assets/transparency.flocksafety.com/.slug_probe_state.json
+  assets/transparency.flocksafety.com/.slug_probe_hits/<agency_id>.json
 """
 
 import functools
@@ -41,7 +45,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 from lib import (
-    BASE_URL, FAILED_FILE, REGISTRY_PATH, USER_AGENT,
+    BASE_URL, FAILED_FILE, PROBE_HITS_DIR,
     dedupe, load_json, load_registry, save_json,
 )
 
@@ -327,9 +331,8 @@ PORTAL_MARKERS = [
 
 WAIT_MS = 5000  # matches flock_transparency.py — let SPA hydrate
 
-# A 403 from Flock's edge is a bot-challenge, not a real answer about the
-# slug — the same block the module dodges with Chromium, leaking through
-# intermittently. They arrive in bursts once the session is fingerprinted,
+# A 403 from Flock's edge is a bot-challenge or the per-IP rate limit, not a
+# real answer about the slug. They arrive in bursts once the session is fingerprinted,
 # so we back off (exponential, jittered, capped) instead of plowing through
 # and burning candidates as permanent misses, and bail the run entirely
 # after this many consecutive 403s.
@@ -343,9 +346,12 @@ def probe(page, slug, timeout_ms=30000):
     Flock blocks non-browser clients at the edge (403 on curl/urllib), so we
     need a real Chromium. Even then the edge bot-challenges a fraction of our
     requests with a 403 — that's a "we flagged you," NOT a "this slug is dead,"
-    so it's reported distinctly from a genuine 404/4xx miss.
-    Returns ("hit"|"miss"|"forbidden"|"rate_limited"|"error", detail).
+    so it's reported distinctly from a genuine 404/4xx miss. Cloudflare's
+    managed challenge is waited out first, as in archive_agency.
+    Returns ("hit"|"miss"|"forbidden"|"rate_limited"|"challenged"|"error", detail).
     """
+    from flock_transparency import is_cloudflare_challenge, wait_out_challenge
+
     url = f"{BASE_URL}/{slug}"
     try:
         response = page.goto(url, wait_until="domcontentloaded", timeout=timeout_ms)
@@ -354,22 +360,30 @@ def probe(page, slug, timeout_ms=30000):
 
     if response is None:
         return "error", "no_response"
-    if response.status == 429:
+    status = response.status
+    if is_cloudflare_challenge(response):
+        outcome = wait_out_challenge(page)
+        if outcome == "interactive":
+            return "challenged", "cf_interactive"
+        if outcome is None:
+            return "forbidden", "cf_challenge_timeout"
+        status = outcome
+    if status == 429:
         return "rate_limited", "http_429"
-    if response.status == 403:
+    if status == 403:
         return "forbidden", "http_403"
-    if response.status == 404:
+    if status == 404:
         return "miss", "http_404"
-    if response.status >= 400:
-        return "miss", f"http_{response.status}"
+    if status >= 400:
+        return "miss", f"http_{status}"
 
     page.wait_for_timeout(WAIT_MS)
     body = page.inner_text("body")
 
     if any(marker in body for marker in PORTAL_MARKERS):
-        return "hit", f"http_{response.status}"
+        return "hit", f"http_{status}"
 
-    return "miss", f"http_{response.status}_no_marker"
+    return "miss", f"http_{status}_no_marker"
 
 
 # ═══════════════════════════════════════════════════════════
@@ -396,6 +410,30 @@ def agency_state(state, agency_id):
         "last_probed": None,
         "exhausted": False,
     })
+
+
+# `tried` details that were never an answer about the slug: an edge 403 or 429,
+# or a navigation Chrome failed before sending any request (UNREACHABLE_NOTE in
+# flock_transparency.py). Current code never records these, but older runs
+# did — 35 candidates were parked on an http_403 in April 2026 — and a tried
+# candidate is skipped for good, so a real slug could stay unfound forever.
+TRANSIENT_TRIED = ("http_403", "http_429", "navigation:", "no_response")
+
+
+def prune_transient_tried(state):
+    """Forget transient `tried` entries, in place, and un-exhaust the agencies
+    that lose one (exhaustion is recomputed from the remaining candidates).
+    Returns the number of entries dropped."""
+    dropped = 0
+    for st in state.get("agencies", {}).values():
+        tried = st.get("tried", {})
+        stale = [c for c, d in tried.items() if str(d).startswith(TRANSIENT_TRIED)]
+        for c in stale:
+            del tried[c]
+        if stale:
+            dropped += len(stale)
+            st["exhausted"] = False
+    return dropped
 
 
 # ═══════════════════════════════════════════════════════════
@@ -517,24 +555,27 @@ def allocate_tier_budget(limit, tier_a_count, tier_b_count, tier_b_share=1/3):
 
 
 # ═══════════════════════════════════════════════════════════
-# Registry promotion
+# Hand-off to the crawler
 # ═══════════════════════════════════════════════════════════
 
 
-def promote_slug(registry, agency_id, found_slug):
-    """Update the registry in-place: add found_slug and make it active."""
-    for e in registry:
-        if e["agency_id"] == agency_id:
-            slugs = e.setdefault("flock_slugs", [])
-            if found_slug not in slugs:
-                slugs.append(found_slug)
-            e["flock_active_slug"] = found_slug
-            return True
-    return False
-
-
-def clear_failed(failed_slugs, slug):
-    failed_slugs.pop(slug, None)
+def record_hit(data_dir, agency_id, found_slug, old_slug, content_hash, probed_at):
+    """Write the hand-off file for one find; flock_transparency.ingest_probe_hits
+    applies it on the crawler's next run and deletes it. One file per agency, so
+    a probe branch and the refresh branch never change the same path."""
+    target = data_dir / PROBE_HITS_DIR / f"{agency_id}.json"
+    target.parent.mkdir(parents=True, exist_ok=True)
+    record = {
+        "agency_id": agency_id,
+        "found_slug": found_slug,
+        "old_slug": old_slug,
+        "content_hash": content_hash,
+        "probed_at": probed_at,
+    }
+    # temp + rename: ingest treats any *.json in the dir as a complete hit.
+    tmp = target.with_suffix(".json.tmp")
+    tmp.write_text(json.dumps(record, indent=2) + "\n")
+    tmp.replace(target)
 
 
 # ═══════════════════════════════════════════════════════════
@@ -561,6 +602,10 @@ def main():
     data_dir = args.data_dir
     failed_slugs = load_json(data_dir / FAILED_FILE)
     state = load_state(data_dir)
+    released = prune_transient_tried(state)
+    if released:
+        print(f"Released {released} candidate(s) recorded on a 403/429/navigation "
+              f"error — they get re-probed")
 
     if args.reset_exhausted:
         for aid, st in state.get("agencies", {}).items():
@@ -645,22 +690,22 @@ def main():
 
     # Lazy import: archive_agency lives in flock_transparency, which pulls
     # in playwright/parsing — only import when we'll actually probe.
-    from flock_transparency import HASH_FILE, archive_agency
+    from flock_transparency import archive_agency, launch_browser
 
     from playwright.sync_api import sync_playwright
     with sync_playwright() as p:
-        browser = p.chromium.launch(headless=True, args=["--headless=new"])
-        context = browser.new_context(
-            viewport={"width": 1440, "height": 900},
-            user_agent=USER_AGENT,
-        )
-        page = context.new_page()
+        # Same browser as the crawler — real Chrome with a matching UA. The
+        # probe used bundled Chromium, whose TLS fingerprint the edge 403s:
+        # from 2026-10-15 nearly every run hit three 403s and stopped with
+        # zero probes, and the last real hit was 2026-09-08.
+        browser, page = launch_browser(p)
+        relaunches = 1  # per run, for navigation errors
 
         # Wrap the inner loop so we can run it twice (tier A then tier B)
         # against separate queues with separate budgets. Return value is
         # whether we hit a rate_limit and should stop the whole run.
         def run_tier(queues, budget, label):
-            nonlocal probes_done, consecutive_forbidden
+            nonlocal probes_done, consecutive_forbidden, browser, page, relaunches
             q_idx = 0
             consumed = 0
             while consumed < budget and queues:
@@ -685,31 +730,32 @@ def main():
                     consecutive_forbidden = 0
 
                 if result == "hit":
-                    print(f"    HIT ({detail}) — promoting to registry")
+                    print(f"    HIT ({detail}) — handing off to the crawler")
                     st["found"] = candidate
-                    old_slug = entry.get("flock_active_slug")
-                    promote_slug(registry, aid, candidate)
-                    if old_slug:
-                        clear_failed(failed_slugs, old_slug)
-                    clear_failed(failed_slugs, candidate)
                     hits.append((name, candidate))
                     queues.pop(q_idx % len(queues))
 
                     # Save the page so cmd_crawl doesn't have to come back
                     # to confirm what we just confirmed. archive_agency
-                    # re-navigates (5s dwell) but cleanly produces .txt /
-                    # .html / .json / .pdf and updates the content hash —
-                    # the slug becomes a normal tier-1 refresh target on
-                    # the next cmd_crawl run.
-                    hashes = load_json(data_dir / HASH_FILE)
+                    # re-navigates (5s dwell) and writes .txt/.html/.json/.pdf
+                    # under the new slug's own directory. The hash goes into a
+                    # local dict and rides in the hand-off: .content_hashes.json
+                    # is the crawler's (see record_hit). A failed capture still
+                    # hands off — the probe saw the portal; the crawler
+                    # re-captures it.
+                    capture_hashes = {}
                     archive_agency(page, candidate, data_dir,
-                                   force=True, hashes=hashes)
-                    save_json(data_dir / HASH_FILE, hashes)
+                                   force=True, hashes=capture_hashes)
+                    record_hit(data_dir, aid, candidate,
+                               old_slug=entry.get("flock_active_slug"),
+                               content_hash=capture_hashes.get(candidate),
+                               probed_at=st["last_probed"])
                 elif result == "miss":
                     print(f"    miss ({detail})")
                     q_idx += 1
-                elif result == "rate_limited":
-                    print(f"    RATE LIMITED — stopping this run")
+                elif result in ("rate_limited", "challenged"):
+                    print("    RATE LIMITED — stopping this run" if result == "rate_limited"
+                          else "    Cloudflare asked for a human check — stopping this run")
                     # Roll back the consumed candidate — we don't want to mark it
                     # tried without actually knowing the answer.
                     st["tried"].pop(candidate, None)
@@ -739,14 +785,31 @@ def main():
                     q_idx += 1
                     continue  # skip the normal save + inter-probe sleep tail
                 else:  # error
-                    print(f"    error ({detail}) — leaving as tried to avoid retry loops")
-                    q_idx += 1
+                    # Chrome failed the navigation itself, before any request
+                    # (UNREACHABLE_NOTE): no answer about the slug, and no
+                    # rate budget spent. Don't burn the candidate — it used to
+                    # be recorded as tried, i.e. skipped forever. Retry it on
+                    # one fresh browser; if that fails too, this runner can't
+                    # probe, so stop and let the next run's runner try.
+                    st["tried"].pop(candidate, None)
+                    probes_done -= 1
+                    consumed -= 1
+                    candidates.insert(0, candidate)
+                    if not relaunches:
+                        print(f"    error ({detail}) again after relaunch — stopping this run")
+                        return True
+                    relaunches -= 1
+                    print(f"    error ({detail}) — relaunching the browser and retrying once")
+                    try:
+                        browser.close()
+                    except Exception:
+                        pass
+                    browser, page = launch_browser(p)
+                    continue
 
-                # Save after every probe so a crash mid-run doesn't lose progress
+                # Save after every probe so a crash mid-run doesn't lose
+                # progress. A hit's hand-off is already on disk (record_hit).
                 save_state(data_dir, state)
-                save_json(data_dir / FAILED_FILE, failed_slugs)
-                if hits:
-                    REGISTRY_PATH.write_text(json.dumps(registry, indent=2) + "\n")
 
                 if probes_done < args.limit and queues:
                     sleep_for = args.delay * random.uniform(0.7, 1.3)
@@ -765,7 +828,6 @@ def main():
 
     # Final save
     save_state(data_dir, state)
-    save_json(data_dir / FAILED_FILE, failed_slugs)
 
     print(f"\nDone: {probes_done} probe(s), {len(hits)} hit(s)")
     if hits:
