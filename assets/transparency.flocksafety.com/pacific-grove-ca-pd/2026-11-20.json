@@ -1,0 +1,340 @@
+{
+  "crawled_slug": "pacific-grove-ca-pd",
+  "crawled_name": "Pacific Grove CA PD",
+  "archived_date": "2026-11-20",
+  "whats_detected": "License Plates, Vehicles",
+  "whats_not_detected": "Facial recognition, People, Gender, Race",
+  "acceptable_use_policy": "Data is used for law enforcement purposes only. Data is owned by Pacific Grove CA PD and is never sold to 3rd parties.",
+  "prohibited_uses": "Immigration enforcement, traffic enforcement, harrassment or intimidation, usage based solely on a protected class (i.e. race, sex, religion), Personal use.",
+  "access_policy": "All system access requires a valid reason and is stored indefinitely.",
+  "hotlist_policy": "Hotlist hits are required to be human verified prior to action.",
+  "sharing_with_partners": "",
+  "sharing_restrictions": "",
+  "data_retention_days": 30,
+  "camera_count": 12,
+  "hotlists_alerted_on": "California SVS, NCMEC Amber Alert",
+  "vehicles_detected_30d": null,
+  "hotlist_hits_30d": 96,
+  "searches_30d": 34,
+  "sharing_outbound": [
+    "California Highway Patrol",
+    "California State Parks",
+    "Capitola CA PD",
+    "Carmel CA PD",
+    "Marina CA PD",
+    "Monterey CA PD",
+    "Monterey County District Attorney's Office",
+    "Salinas CA PD",
+    "Sand City CA PD",
+    "Seaside CA PD",
+    "Watsonville CA PD"
+  ],
+  "sharing_inbound": [],
+  "sharing_outbound_section_present": true,
+  "sharing_inbound_section_present": false,
+  "sharing_outbound_declared_none": false,
+  "overview": "Pacific Grove CA PD uses Flock Safety technology to capture objective evidence without compromising on individual privacy. Pacific Grove CA PD utilizes retroactive search to solve crimes after they've occurred. Additionally, Pacific Grove CA PD utilizes real time alerting of hotlist vehicles to capture wanted criminals. In an effort to ensure proper usage and guardrails are in place, they have made the below policies and usage statistics available to the public.\n\nCommunity Impact\n240\nCALIFORNIA SUCCESS STORIES IN THE NEWS\nData & Usage Summary",
+  "policy_info": "",
+  "alpr_policy": "https://files.cityofpacificgrove.org/Document_Center/Departments/Police/Policies,%20Manuals,%20and%20Training%20Outlines/Automated_License_Plate_Readers__ALPRs_.pdf",
+  "alpr_sop": "",
+  "additional_info": "",
+  "download_csv": "",
+  "search_audit": "Download to view searches performed over the last 30 days.\n\nDownload CSV\nMyth vs. Fact\nMyth\n\nFlock has been hacked.\n\nFact\n\nFlock's cloud environment has never been breached. Flock invests in a strong security posture, including adhering to NDAA, SOC2 (Type II), ISO 27001, ISO 27018 FedRAMP 20x, and Higher Education Community Vendor Assessment Tool (HECVAT) compliance. Additional security precautions include Role-Based Access Controls, data encrypted at-rest and in transit, required Multi-Factor Authentication, and regular penetration testing.\n\nMyth\n\nFlock sells and/or shares customer data.\n\nFact\n\nYour community owns 100% of your data and it will never be sold. Only your agency decides who to share your data with, not Flock. Flock Safety does not publicly release agency search data. Flock does not operate or support any public-facing searchable database of law enforcement lookups, and we do not provide license plate search histories to websites or third parties without the agency's knowledge and authorization. Other agencies who you share footage with have been responding to FOIA requests and sharing this search data.\n\nMyth\n\nMy data is fed into a national database.\n\nFact\n\nEach agency controls access to its own data. Agencies may choose to share information through a broader network, but nothing is shared automatically. Participation is opt-in, governed by defined agreements, and limited to lawful investigative purposes.\n\nMyth\n\nFlock cameras use facial recognition.\n\nFact\n\nFlock cameras do not use facial recognition technology. Searches are based on vehicle characteristics, and not identity. Flock cannot recognize, identify, or track individuals. It is purpose built for specific public safety investigations, not to monitor people.\n\nMore Info",
+  "delivery_address": "",
+  "sharing_info": "",
+  "success_stories": "",
+  "disclaimer": "",
+  "california_svs": "",
+  "sb54": "",
+  "last_updated": "",
+  "restrictions_on_deployment": "",
+  "crawled_at": "2026-11-20T22:18:32.768053+00:00",
+  "search_audit_csv": [
+    {
+      "id": "91a1bc85-0757-46f6-b9d7-e21b10ac6f01",
+      "userId": "***",
+      "searchDate": "2026-10-24T01:15:23.086Z",
+      "networkCount": "1",
+      "reason": "reckless vehicle",
+      "offenseType": "Criminal Motor Vehicle Offense (incl. Road Rage/Reckless)"
+    },
+    {
+      "id": "2beff486-1af0-411c-932b-c1acb8699abd",
+      "userId": "***",
+      "searchDate": "2026-10-25T04:16:43.428Z",
+      "networkCount": "1",
+      "reason": "vehicle towed for cvc family concern",
+      "offenseType": "Welfare Check"
+    },
+    {
+      "id": "4aca40b5-5756-4397-8d71-2febc5896a11",
+      "userId": "***",
+      "searchDate": "2026-10-26T19:07:03.015Z",
+      "networkCount": "1",
+      "reason": "out of monterey coming towards PG",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "31b793db-eeee-471f-8b89-c7b955291f54",
+      "userId": "***",
+      "searchDate": "2026-10-26T20:53:29.052Z",
+      "networkCount": "1",
+      "reason": "welfare check",
+      "offenseType": "Welfare Check"
+    },
+    {
+      "id": "837ac673-fd21-4ce6-af3d-a7d537dac9ae",
+      "userId": "***",
+      "searchDate": "2026-10-26T21:00:36.194Z",
+      "networkCount": "6",
+      "reason": "welfare check",
+      "offenseType": "Welfare Check"
+    },
+    {
+      "id": "053f906d-34a1-4e04-91eb-336ef80a4a81",
+      "userId": "***",
+      "searchDate": "2026-10-27T17:13:40.319Z",
+      "networkCount": "1",
+      "reason": "26-1216",
+      "offenseType": "Assault/Battery Offenses"
+    },
+    {
+      "id": "02b8605b-4496-4125-85b8-b80c90961a7e",
+      "userId": "***",
+      "searchDate": "2026-10-27T18:10:48.380Z",
+      "networkCount": "1",
+      "reason": "26-1216",
+      "offenseType": "Assault/Battery Offenses"
+    },
+    {
+      "id": "f217bdf9-bcc3-4e41-98dd-6d4911d75f95",
+      "userId": "***",
+      "searchDate": "2026-10-29T01:49:16.521Z",
+      "networkCount": "1",
+      "reason": "10851",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "22d9f666-371a-4625-951a-02bb610c3eab",
+      "userId": "***",
+      "searchDate": "2026-10-29T01:50:50.458Z",
+      "networkCount": "6",
+      "reason": "Stolen Vehicle",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "d2f4d6c1-76fa-4222-b05f-6a5487326403",
+      "userId": "***",
+      "searchDate": "2026-10-29T22:55:43.386Z",
+      "networkCount": "1",
+      "reason": "driving into oncoming traffic",
+      "offenseType": "Criminal Motor Vehicle Offense (incl. Road Rage/Reckless)"
+    },
+    {
+      "id": "8d6dc274-e1d0-4a01-800d-4237e36b001f",
+      "userId": "***",
+      "searchDate": "2026-10-29T22:55:59.086Z",
+      "networkCount": "1",
+      "reason": "Reckless driving",
+      "offenseType": "Criminal Motor Vehicle Offense (incl. Road Rage/Reckless)"
+    },
+    {
+      "id": "2cead761-cc6f-4d55-b5bd-b903f412d419",
+      "userId": "***",
+      "searchDate": "2026-10-29T23:00:58.719Z",
+      "networkCount": "1",
+      "reason": "Reckless driving",
+      "offenseType": "Criminal Motor Vehicle Offense (incl. Road Rage/Reckless)"
+    },
+    {
+      "id": "fc881989-bd92-4c08-9510-e80c4b97bbc6",
+      "userId": "***",
+      "searchDate": "2026-10-29T23:02:05.177Z",
+      "networkCount": "1",
+      "reason": "driving into oncoming traffic",
+      "offenseType": "Criminal Motor Vehicle Offense (incl. Road Rage/Reckless)"
+    },
+    {
+      "id": "63c1dc97-c4a7-487e-ba61-e53d233a872f",
+      "userId": "***",
+      "searchDate": "2026-10-31T00:35:06.060Z",
+      "networkCount": "1",
+      "reason": "Hit and run",
+      "offenseType": "Hit and Run/Car Accident"
+    },
+    {
+      "id": "c31c7a1d-29e0-402e-8236-b1a31bbbb31b",
+      "userId": "***",
+      "searchDate": "2026-10-31T00:36:46.871Z",
+      "networkCount": "1",
+      "reason": "hit and run",
+      "offenseType": "Hit and Run/Car Accident"
+    },
+    {
+      "id": "c63d06ce-8241-4a0e-b208-f535fdf3f451",
+      "userId": "***",
+      "searchDate": "2026-10-31T01:04:12.532Z",
+      "networkCount": "1",
+      "reason": "Hit and run",
+      "offenseType": "Hit and Run/Car Accident"
+    },
+    {
+      "id": "cddfb663-df50-4b81-91ca-18935191534c",
+      "userId": "***",
+      "searchDate": "2026-10-31T01:05:27.523Z",
+      "networkCount": "1",
+      "reason": "hit and run",
+      "offenseType": "Hit and Run/Car Accident"
+    },
+    {
+      "id": "4bd5e74c-8dcb-4e81-be2a-e8134f97f84d",
+      "userId": "***",
+      "searchDate": "2026-11-04T01:27:56.476Z",
+      "networkCount": "1",
+      "reason": "CANVASS FOR SUSPECT",
+      "offenseType": "Hit and Run/Car Accident"
+    },
+    {
+      "id": "2bbc1794-3c52-4506-8018-f1002e2262ad",
+      "userId": "***",
+      "searchDate": "2026-11-05T19:07:00.855Z",
+      "networkCount": "1",
+      "reason": "417 suspect vehicle",
+      "offenseType": "Assault/Battery Offenses"
+    },
+    {
+      "id": "6ee9924f-073a-4868-be88-9c1472bf19de",
+      "userId": "***",
+      "searchDate": "2026-11-06T05:59:45.141Z",
+      "networkCount": "1",
+      "reason": "Hit and Run",
+      "offenseType": "Hit and Run/Car Accident"
+    },
+    {
+      "id": "7f83ff35-80d3-44f0-a34d-e86be2e578e6",
+      "userId": "***",
+      "searchDate": "2026-11-06T06:00:51.337Z",
+      "networkCount": "1",
+      "reason": "Hit and Run",
+      "offenseType": "Hit and Run/Car Accident"
+    },
+    {
+      "id": "8eb3cebf-7982-4efa-866b-0d1ec1efefa2",
+      "userId": "***",
+      "searchDate": "2026-11-08T20:15:08.150Z",
+      "networkCount": "1",
+      "reason": "vehicle collision",
+      "offenseType": "Traffic Infraction"
+    },
+    {
+      "id": "04ff60e8-0269-4d2a-a8ab-99907b731ad1",
+      "userId": "***",
+      "searchDate": "2026-11-09T00:32:57.249Z",
+      "networkCount": "1",
+      "reason": "requested by ofc latshaw",
+      "offenseType": "Hit and Run/Car Accident"
+    },
+    {
+      "id": "84415727-4941-414b-a209-1dafc5e86098",
+      "userId": "***",
+      "searchDate": "2026-11-09T00:37:27.690Z",
+      "networkCount": "1",
+      "reason": "Hit and run",
+      "offenseType": "Hit and Run/Car Accident"
+    },
+    {
+      "id": "bf26b933-7d33-49f0-95cb-ba74c02ca092",
+      "userId": "***",
+      "searchDate": "2026-11-09T01:10:11.204Z",
+      "networkCount": "1",
+      "reason": "Hit and run",
+      "offenseType": "Hit and Run/Car Accident"
+    },
+    {
+      "id": "82ac090b-47e1-44ed-bc8a-a1fd7137aa6b",
+      "userId": "***",
+      "searchDate": "2026-11-09T01:11:35.993Z",
+      "networkCount": "1",
+      "reason": "requested by ofc latshaw",
+      "offenseType": "Hit and Run/Car Accident"
+    },
+    {
+      "id": "46198738-4055-4c79-96b9-7fb9efa2860c",
+      "userId": "***",
+      "searchDate": "2026-11-14T02:41:18.089Z",
+      "networkCount": "1",
+      "reason": "10851",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "b1d41801-eac2-44e6-8ed8-60be8c26deda",
+      "userId": "***",
+      "searchDate": "2026-11-15T19:37:23.020Z",
+      "networkCount": "1",
+      "reason": "261115-0396",
+      "offenseType": "Burglary/Breaking & Entering"
+    },
+    {
+      "id": "f2dece18-6382-4583-a619-b6aed87a5b80",
+      "userId": "***",
+      "searchDate": "2026-11-15T20:05:17.225Z",
+      "networkCount": "1",
+      "reason": "261115-0468",
+      "offenseType": "Welfare Check"
+    },
+    {
+      "id": "d4214c25-6d25-4888-92f9-5c421bd02891",
+      "userId": "***",
+      "searchDate": "2026-11-15T20:20:05.601Z",
+      "networkCount": "6",
+      "reason": "26-1324",
+      "offenseType": "Burglary/Breaking & Entering"
+    },
+    {
+      "id": "62f11988-3d74-4b76-83a7-eda7393f40b6",
+      "userId": "***",
+      "searchDate": "2026-11-16T01:45:33.673Z",
+      "networkCount": "6",
+      "reason": "26-1324",
+      "offenseType": "Burglary/Breaking & Entering"
+    },
+    {
+      "id": "43add99b-e9e3-4012-8dbe-df894eee463c",
+      "userId": "***",
+      "searchDate": "2026-11-17T18:24:14.034Z",
+      "networkCount": "6",
+      "reason": "261117-0365",
+      "offenseType": "Assault/Battery Offenses"
+    },
+    {
+      "id": "9bd9a6bb-3920-486a-953b-b9317cde8eb2",
+      "userId": "***",
+      "searchDate": "2026-11-17T19:02:12.438Z",
+      "networkCount": "6",
+      "reason": "261117-0365",
+      "offenseType": "Assault/Battery Offenses"
+    },
+    {
+      "id": "fda1bef9-bdee-46cf-965c-68993ae7c8c3",
+      "userId": "***",
+      "searchDate": "2026-11-19T20:31:20.090Z",
+      "networkCount": "1",
+      "reason": "missing person",
+      "offenseType": "Missing/Endangered Person/Runaway"
+    }
+  ],
+  "integrity": {
+    "search_audit_csv": {
+      "row_count": 34,
+      "date_resets": 0,
+      "date_ordering": "ascending",
+      "duplicate_ids": 0,
+      "date_span": {
+        "first": "2026-10-24T01:15:23.086000+00:00",
+        "last": "2026-11-19T20:31:20.090000+00:00",
+        "min": "2026-10-24T01:15:23.086000+00:00",
+        "max": "2026-11-19T20:31:20.090000+00:00"
+      }
+    }
+  }
+}
