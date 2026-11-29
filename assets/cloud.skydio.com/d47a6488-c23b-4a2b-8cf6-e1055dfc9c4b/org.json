@@ -1,0 +1,64 @@
+{
+  "agency_id": "d0b9ceb5-ac4a-505b-b767-83abcc3f5347",
+  "agency_name": "Reno Police Department",
+  "dashboards": [
+    {
+      "access": "public",
+      "created": "2026-08-05T15:59:09Z",
+      "id": "ab70f2e4281d468785ebb8a83071f1f3",
+      "title": "Reno Police Department Drone Flights",
+      "url": "https://www.arcgis.com/apps/dashboards/ab70f2e4281d468785ebb8a83071f1f3"
+    }
+  ],
+  "description": "Feature service for Reno Police Department",
+  "events": [
+    {
+      "date": "2026-11-29",
+      "event": "listed"
+    },
+    {
+      "dashboard": "ab70f2e4281d468785ebb8a83071f1f3",
+      "date": "2026-11-29",
+      "event": "dashboard_published",
+      "title": "Reno Police Department Drone Flights"
+    },
+    {
+      "agency_id": "d0b9ceb5-ac4a-505b-b767-83abcc3f5347",
+      "basis": "name+role+extent",
+      "date": "2026-11-29",
+      "event": "linked"
+    }
+  ],
+  "first_seen": "2026-11-29",
+  "flights": {
+    "count": 7,
+    "duplicates": 0,
+    "first_takeoff": "2026-08-05T14:45:56Z",
+    "last_takeoff": "2026-11-28T17:55:03Z",
+    "unhashed": 0
+  },
+  "layer": {
+    "fields": [
+      "ObjectId",
+      "flight_id",
+      "vehicle_serial",
+      "dock_serial",
+      "user_email",
+      "takeoff",
+      "landing",
+      "external_id",
+      "description",
+      "flight_purpose",
+      "operation_id",
+      "organization_id",
+      "Shape__Length"
+    ]
+  },
+  "listed": true,
+  "match": "name+role+extent",
+  "org_id": "d47a6488-c23b-4a2b-8cf6-e1055dfc9c4b",
+  "ori": [
+    "NV0160100"
+  ],
+  "service_url": "https://services7.arcgis.com/mnhQTdIYDA7UoY2l/arcgis/rest/services/d47a6488-c23b-4a2b-8cf6-e1055dfc9c4b-production/FeatureServer"
+}

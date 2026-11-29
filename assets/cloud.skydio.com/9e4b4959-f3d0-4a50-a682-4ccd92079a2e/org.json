@@ -1,0 +1,56 @@
+{
+  "agency_id": null,
+  "agency_name": "INT - Documentation Sandbox",
+  "dashboards": [
+    {
+      "access": "public",
+      "created": "2026-11-24T00:59:35Z",
+      "id": "6700b148ece94b70a666fb57bbc77b55",
+      "title": "INT - Documentation Sandbox Drone Flights",
+      "url": "https://www.arcgis.com/apps/dashboards/6700b148ece94b70a666fb57bbc77b55"
+    }
+  ],
+  "description": "Feature service for INT - Documentation Sandbox",
+  "events": [
+    {
+      "date": "2026-11-29",
+      "event": "listed"
+    },
+    {
+      "dashboard": "6700b148ece94b70a666fb57bbc77b55",
+      "date": "2026-11-29",
+      "event": "dashboard_published",
+      "title": "INT - Documentation Sandbox Drone Flights"
+    }
+  ],
+  "first_seen": "2026-11-29",
+  "flights": {
+    "count": 3,
+    "duplicates": 0,
+    "first_takeoff": "2026-11-23T20:43:33Z",
+    "last_takeoff": "2026-11-23T20:47:50Z",
+    "unhashed": 0
+  },
+  "layer": {
+    "fields": [
+      "ObjectId",
+      "flight_id",
+      "vehicle_serial",
+      "dock_serial",
+      "user_email",
+      "takeoff",
+      "landing",
+      "external_id",
+      "description",
+      "flight_purpose",
+      "operation_id",
+      "organization_id",
+      "Shape__Length"
+    ]
+  },
+  "listed": true,
+  "match": null,
+  "org_id": "9e4b4959-f3d0-4a50-a682-4ccd92079a2e",
+  "ori": [],
+  "service_url": "https://services7.arcgis.com/mnhQTdIYDA7UoY2l/arcgis/rest/services/9e4b4959-f3d0-4a50-a682-4ccd92079a2e-production/FeatureServer"
+}

@@ -1,0 +1,56 @@
+{
+  "agency_id": null,
+  "agency_name": "Georgia Emergency Management and Homeland Security Agency (GEMA/HS)",
+  "dashboards": [
+    {
+      "access": "public",
+      "created": "2026-11-28T20:28:57Z",
+      "id": "140b006c5a2548f7884fd541f101c1fe",
+      "title": "Georgia Emergency Management and Homeland Security Agency (GEMA/HS) Drone Flights",
+      "url": "https://www.arcgis.com/apps/dashboards/140b006c5a2548f7884fd541f101c1fe"
+    }
+  ],
+  "description": "Feature service for Georgia Emergency Management and Homeland Security Agency (GEMA/HS)",
+  "events": [
+    {
+      "date": "2026-11-29",
+      "event": "listed"
+    },
+    {
+      "dashboard": "140b006c5a2548f7884fd541f101c1fe",
+      "date": "2026-11-29",
+      "event": "dashboard_published",
+      "title": "Georgia Emergency Management and Homeland Security Agency (GEMA/HS) Drone Flights"
+    }
+  ],
+  "first_seen": "2026-11-29",
+  "flights": {
+    "count": 0,
+    "duplicates": 0,
+    "first_takeoff": null,
+    "last_takeoff": null,
+    "unhashed": 0
+  },
+  "layer": {
+    "fields": [
+      "ObjectId",
+      "flight_id",
+      "vehicle_serial",
+      "dock_serial",
+      "user_email",
+      "takeoff",
+      "landing",
+      "external_id",
+      "description",
+      "flight_purpose",
+      "operation_id",
+      "organization_id",
+      "Shape__Length"
+    ]
+  },
+  "listed": true,
+  "match": null,
+  "org_id": "4568b331-e412-4057-ae89-803134ea8ce4",
+  "ori": [],
+  "service_url": "https://services7.arcgis.com/mnhQTdIYDA7UoY2l/arcgis/rest/services/4568b331-e412-4057-ae89-803134ea8ce4-production/FeatureServer"
+}
