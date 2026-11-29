@@ -132,6 +132,15 @@ def classify(name):
         role = "campus_safety" if re.search(r"Campus|PD|Police", n, re.I) else "other"
         return {"agency_role": role, "agency_type": "private", "tags": ["private"]}
 
+    # Freight-railroad police and security. Railroad police hold some federal
+    # authority (49 USC 28101), but the railroads are private corporations, not
+    # public agencies under Civ. Code 1798.90.5(f). Without this, "CSX Railroad PD"
+    # fell through to the city-police rule and was tagged public.
+    if re.search(r"Union Pacific|\bBNSF\b|\bCSX\b|Norfolk Southern|\bCN Railroad\b|"
+                 r"Canadian National|Canadian Pacific|\bCPKC\b", n, re.I):
+        role = "police" if re.search(r"\bPD\b|Police", n, re.I) else "other"
+        return {"agency_role": role, "agency_type": "private", "tags": ["private"]}
+
     # HOA / community / business patterns
     if re.search(r"HOA|Association|Neighborhood Watch|Estates|Village\b(?!.*PD)", n, re.I):
         return {"agency_role": "hoa", "agency_type": "community", "tags": ["private"]}
