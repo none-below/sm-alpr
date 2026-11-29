@@ -1,5 +1,5 @@
 {
-  "agency_id": null,
+  "agency_id": "270aae46-f0d1-558e-bb3f-249d03b0510f",
   "agency_name": "[Paraverse] Concord Police Department",
   "dashboards": [],
   "description": "Feature service for [Paraverse] Concord Police Department",
@@ -7,14 +7,20 @@
     {
       "date": "2026-10-18",
       "event": "listed"
+    },
+    {
+      "agency_id": "270aae46-f0d1-558e-bb3f-249d03b0510f",
+      "basis": "name+role+extent",
+      "date": "2026-11-29",
+      "event": "linked"
     }
   ],
   "first_seen": "2026-10-18",
   "flights": {
-    "count": 0,
+    "count": 1,
     "duplicates": 0,
-    "first_takeoff": null,
-    "last_takeoff": null,
+    "first_takeoff": "2026-11-23T23:41:02Z",
+    "last_takeoff": "2026-11-23T23:41:02Z",
     "unhashed": 0
   },
   "layer": {
@@ -35,8 +41,10 @@
     ]
   },
   "listed": true,
-  "match": null,
+  "match": "name+role+extent",
   "org_id": "7f017979-a5b1-4c36-8046-9ad7a32ec29d",
-  "ori": [],
+  "ori": [
+    "CA0070400"
+  ],
   "service_url": "https://services7.arcgis.com/mnhQTdIYDA7UoY2l/arcgis/rest/services/7f017979-a5b1-4c36-8046-9ad7a32ec29d-production/FeatureServer"
 }
