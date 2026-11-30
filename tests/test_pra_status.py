@@ -31,6 +31,9 @@ CLOSURES = [
     # No id at all (W013265).
     "The City has completed its response to your request and now considers "
     "this record request closed.",
+    # "#" before the id, and "request" after it (W013711).
+    "The City has completed its response to your request and now considers "
+    "this record #W013711-102226 request closed.",
 ]
 
 NON_CLOSURES = [
