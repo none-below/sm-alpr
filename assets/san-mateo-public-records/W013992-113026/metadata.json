@@ -1,0 +1,52 @@
+{
+  "title": "ALPR account holders on every platform: account lists and dates, training, employment and login records (follow-up to W013606)",
+  "summary": "Follow-up to W013606-100826, which closed 2026-11-26 with its account list, event log and training file covering Flock Safety only. The request uses W013606's period (2019-10-25 to 2026-10-08) and definitions. \"ALPR platform\" covers Flock Safety, Axon (including Fleet 3), Vigilant Solutions and NCRIC AstroMetrics. \"Account holder\" means everyone on the Flock user list produced under W013606 item 1, plus everyone holding an account found under item 1 below.\n\n- Item 1: for Axon, Vigilant and AstroMetrics, each separately, the account list with holder name, user ID, agency, role, creation date and any deactivation date, including deactivated or deleted accounts,\n- Item 2: for the same three platforms, log entries for account creation, role or permission changes and disabling, deactivation or deletion, showing the date, the account making the change and the account affected,\n- Item 3: for each account on the W013606 Flock user list, its creation date and any deactivation date, from a user export, audit-log entries or both (entries already produced under W013606 item 2 excepted),\n- Item 4: for each account holder other than the 31 with a completion date on the \"FLOCK Training (Initial Cert)\" sheet, the record that they completed department-approved ALPR training before receiving access,\n- Item 5: each holder's start and end dates of employment or, for a non-employee, of the assignment that gave access (not training dates),\n- Item 6: for every platform, Flock included, each holder's login records with date and time, or, if a platform keeps none, its Civ. Code § 1798.90.52(a) access records with date, time and username.\n\nThe request asks the Department to say so for any platform on which no Department personnel held an account (items 1, 2 and 6). It also asks whether the Department regards the 2026-11-26 training file as its complete answer to W013606 item 7. It says what a \"no responsive records\" answer would mean for items 1, 4 and 6. Withheld names should be redacted with the exemption identified, and records are asked for in native format, item by item.",
+  "tags": ["policy-463", "sop-205", "axon-alpr", "ncric", "audit-compliance"],
+  "policy_promises": [
+    {
+      "policy": "463.6(a)",
+      "quote": "be accessible only through a login/password-protected system capable of documenting all access of information by name, date and time (Civil Code § 1798.90.52)",
+      "tests": "Can the Department produce, for each ALPR platform it uses, the list of who has held accounts (item 1) and a record of each holder's logins or accesses (item 6)?"
+    },
+    {
+      "policy": "Civ. Code § 1798.90.52(a)",
+      "quote": "[t]he username of the person who accesses the information, and, as applicable, the organization or entity with whom the person is affiliated",
+      "tests": "Does each platform, Axon Fleet 3 included, keep an access record with date, time and username (item 6)?"
+    },
+    {
+      "policy": "463.4(d)",
+      "quote": "No member of this department or authorized designee shall operate ALPR equipment or access ALPR data without first completing department-approved training.",
+      "tests": "Is there a completion record, dated before access, for each account holder beyond the 31 with a completion date on the training sheet (item 4)?"
+    },
+    {
+      "policy": "SOP 205.3",
+      "quote": "Records of this training shall be maintained by our Training Division.",
+      "tests": "Does the Training Division hold completion records for every account holder, or is the 2026-11-26 training file the whole record?"
+    },
+    {
+      "policy": "Gov. Code § 7922.535(a)",
+      "quote": "agency must notify requester within 10 calendar days whether it will produce records",
+      "tests": "Does the City issue a determination by 2026-12-10?"
+    }
+  ],
+  "prior_pra_refs": [
+    {
+      "ref": "W013606-100826",
+      "relation": "scope-followup",
+      "note": "Closed 2026-11-26. Items 1 and 2 were answered for Flock only, and the item-1 user list has no creation or deactivation dates. Item 7 (training completion) was answered \"Responsive records will.\" Item 9 (employment dates) received a training file. This request asks again for the non-Flock account lists and logs, the Flock account dates, and per-holder training and employment records, and adds login records."
+    },
+    {
+      "ref": "W012672-050426",
+      "relation": "context",
+      "note": "The training presentation produced here counts \"40 Axon fleet cameras\" among \"81 ALPR Cameras deployed\"; cited with SOP 205.1 and Lt. Casazza's 2026-10-05 Council statement for Axon Fleet as a Department ALPR platform."
+    },
+    {
+      "ref": "W012373-032026",
+      "relation": "context",
+      "note": "Source for the first Flock Service Agreement, signed 2020-08-17. The training sheet gives 36 holders a start date of 2000-01-01, twenty years before it."
+    }
+  ],
+  "filed_because": "W013606 closed with records for Flock Safety only, an account list without creation or deactivation dates, a training file in place of employment dates and an unfinished answer on training completion. SOP 205.1, the W012672 training deck and Lt. Casazza's 2026-10-05 Council statement all name Axon Fleet as a second ALPR platform. The training sheet gives a completion date for 31 of its 158 people and a 2000-01-01 placeholder start date for 36. This request asks for the records needed to check every account holder, on every platform, against the training-before-access rule and the access-logging requirements.",
+  "status_override": null,
+  "notes": "Filed 2026-11-30 (portal receipt 11/30/2026 1:18 PM); auto-acknowledged the same minute and forwarded to department(s) for processing. Statutory determination due 2026-12-10."
+}

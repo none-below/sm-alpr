@@ -82,8 +82,10 @@ WITHDRAW_RE = re.compile(r"\bwithdraw(?:ing|n|al)?\b", re.IGNORECASE)
 # — so accept both inflections. Anchoring on "consider(s) this/the ... closed"
 # still avoids matching user-quoted "closing" language in request bodies that
 # get echoed back by the agency ("please consider closing W012462").
+# "#" is allowed because staff sometimes prefix the id: "this record
+# #W013711-102226 request closed" (W013711).
 CLOSED_RE = re.compile(
-    r"(?:now\s+)?considers?\s+(?:this|the)[\w\s\d\-]{0,80}closed",
+    r"(?:now\s+)?considers?\s+(?:this|the)[\w\s\d\-#]{0,80}closed",
     re.IGNORECASE,
 )
 PORTAL_AUTO_ACK_RE = re.compile(
