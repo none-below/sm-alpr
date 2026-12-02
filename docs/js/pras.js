@@ -662,6 +662,7 @@ function render() {
   }
   document.getElementById('summary').textContent =
     `Showing ${filtered.length} of ${state.registry.pras.length} PRAs`;
+  renderRequestTimelines(filtered);
 
   const { statusOpts, tagOpts } = buildOptions();
   renderChips('status-chips', statusOpts, state.statuses, v => toggleSet(state.statuses, v));
@@ -1042,13 +1043,29 @@ async function init() {
       ? { id: raw.slice(0, slash), filename: raw.slice(slash + 1) }
       : { id: raw, filename: null };
   }
+  // #timeline opens the request-timelines panel; #timeline-longest also
+  // orders it longest-open first (a link to hand someone for a meeting).
+  function openTimeline(hash) {
+    if (hash !== 'timeline' && hash !== 'timeline-longest') return false;
+    if (hash === 'timeline-longest') tlState.order = 'days';
+    const panel = document.getElementById('timeline');
+    if (panel.open) {
+      render();
+    } else {
+      // Opening fires the panel's toggle handler, which draws the chart.
+      render();
+      panel.open = true;
+    }
+    panel.scrollIntoView({ block: 'start' });
+    return true;
+  }
   if (window.location.hash) {
     const { id, filename } = parseHash();
-    if (state.knownIds.has(id)) focusPra(id, filename);
+    if (!openTimeline(id) && state.knownIds.has(id)) focusPra(id, filename);
   }
   window.addEventListener('hashchange', () => {
     const { id, filename } = parseHash();
-    if (state.knownIds.has(id)) focusPra(id, filename);
+    if (!openTimeline(id) && state.knownIds.has(id)) focusPra(id, filename);
   });
 }
 

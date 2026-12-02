@@ -938,6 +938,149 @@
   }
   .file-action-btn:hover { border-color: #60a5fa; color: #dbeafe; }
   .file-action-btn.active { border-color: #60a5fa; color: #93c5fd; background: rgba(96,165,250,0.08); }
+  /* Request timelines panel (js/pras_timeline.js). Mark colors are the
+     dataviz dark categorical slots 1-3, validated against #1e293b. */
+  .timeline {
+    --tl-surface: #1e293b;
+    --tl-bar: #338ced;
+    --tl-norecords: #e76624;
+    --tl-newdate: #cbd5e1;
+    --tl-release: #00a888;
+    --tl-ink: #e2e8f0;
+    --tl-ink-2: #94a3b8;
+    --tl-grid: #2b3a50;
+  }
+  .tl-tiles {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 10px;
+    margin: 4px 0 14px;
+  }
+  .tl-tile {
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 6px;
+    padding: 10px 12px;
+  }
+  .tl-tile-label { color: var(--tl-ink-2); font-size: 12px; }
+  .tl-tile-value { color: #f8fafc; font-size: 22px; font-weight: 600; margin-top: 2px; }
+  .tl-tile-sub { color: var(--tl-ink-2); font-size: 12px; margin-top: 2px; }
+  .tl-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 18px;
+    margin-bottom: 8px;
+  }
+  .tl-order { display: flex; align-items: center; gap: 6px; }
+  .tl-order-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--tl-ink-2);
+  }
+  .tl-order-btn {
+    background: #0f172a;
+    border: 1px solid #475569;
+    color: #cbd5e1;
+    border-radius: 12px;
+    padding: 3px 10px;
+    font-size: 12px;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .tl-order-btn:hover { border-color: #60a5fa; }
+  .tl-order-btn.active { border-color: #60a5fa; color: #93c5fd; background: rgba(96,165,250,0.08); }
+  .tl-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12px; color: #cbd5e1; }
+  .tl-legend-item { display: inline-flex; align-items: center; gap: 5px; }
+  .tl-chart { width: 100%; }
+  .tl-row { display: flex; align-items: stretch; }
+  .tl-data-row { height: 24px; cursor: pointer; border-radius: 3px; }
+  .tl-data-row:hover, .tl-data-row:focus { background: #243044; outline: none; }
+  .tl-data-row:focus-visible { box-shadow: inset 0 0 0 1px #60a5fa; }
+  .tl-label {
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding-right: 10px;
+    font-size: 12px;
+    color: #cbd5e1;
+    min-width: 0;
+  }
+  .tl-axis-label { color: var(--tl-ink-2); font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; }
+  .tl-id { font-family: ui-monospace, SFMono-Regular, monospace; color: var(--tl-ink); flex: none; }
+  .tl-axis-label .tl-id { font-family: inherit; color: var(--tl-ink-2); }
+  .tl-title { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--tl-ink-2); }
+  .tl-days, .tl-days-head {
+    flex: none;
+    width: 34px;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    font-family: ui-monospace, SFMono-Regular, monospace;
+  }
+  .tl-days-head { margin-left: auto; font-family: inherit; }
+  .tl-days.open { color: #f8fafc; font-weight: 600; }
+  .tl-svg { display: block; flex: none; overflow: visible; }
+  .tl-grid { stroke: var(--tl-grid); stroke-width: 1; }
+  .tl-today { stroke: #64748b; stroke-width: 1; }
+  .tl-axis-text { fill: var(--tl-ink-2); font-size: 11px; font-variant-numeric: tabular-nums; }
+  .tl-today-text { fill: #cbd5e1; }
+  .tl-bar { fill: var(--tl-bar); }
+  .tl-bar.muted { fill: #64748b; }
+  .tl-norecords { fill: var(--tl-norecords); }
+  .tl-cap { fill: var(--tl-ink); }
+  .tl-tenday { stroke: #64748b; stroke-width: 1; }
+  .tl-release { fill: var(--tl-release); stroke: var(--tl-surface); stroke-width: 2; }
+  .tl-newdate { fill: var(--tl-newdate); stroke: var(--tl-surface); stroke-width: 1; }
+  .tl-reply { fill: var(--tl-surface); stroke: var(--tl-ink); stroke-width: 1.5; }
+  .tl-followup { fill: var(--tl-ink-2); }
+  .tl-data-row:hover .tl-release,
+  .tl-data-row:hover .tl-newdate,
+  .tl-data-row:hover .tl-reply { stroke: #243044; }
+  .tl-note {
+    color: var(--tl-ink-2);
+    font-size: 12px;
+    margin: 12px 0 8px;
+    max-width: 900px;
+  }
+  .tl-table-wrap > summary {
+    cursor: pointer;
+    color: #93c5fd;
+    font-size: 13px;
+    margin: 6px 0;
+  }
+  .tl-table td.nowrap { white-space: nowrap; }
+  .tl-table td a { font-family: ui-monospace, SFMono-Regular, monospace; }
+  .tl-tooltip {
+    position: fixed;
+    z-index: 50;
+    display: none;
+    max-width: 360px;
+    background: #0b1220;
+    border: 1px solid #475569;
+    border-radius: 6px;
+    padding: 8px 10px;
+    font-size: 12px;
+    color: #cbd5e1;
+    pointer-events: none;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.45);
+  }
+  .tl-tip-event {
+    border-bottom: 1px solid #334155;
+    padding-bottom: 6px;
+    margin-bottom: 6px;
+    color: #f8fafc;
+  }
+  .tl-tip-date { font-weight: 600; }
+  .tl-tip-head { font-family: ui-monospace, SFMono-Regular, monospace; color: #f8fafc; }
+  .tl-tip-title { margin: 2px 0 6px; }
+  .tl-tip-line { display: flex; justify-content: space-between; gap: 12px; }
+  .tl-tip-k { color: var(--tl-ink-2); }
+  .tl-tip-v { color: #f8fafc; text-align: right; }
+  @media print {
+    .tl-data-row { break-inside: avoid; }
+  }
   .pdf-viewer-frame {
     width: 100%;
     height: 640px;
@@ -978,11 +1121,13 @@
     </div>
   </div>
   <div class="status-summary" id="summary"></div>
+  <details class="productivity timeline" id="timeline"></details>
   <details class="productivity" id="productivity"></details>
   <div id="cards"></div>
 </main>
 <script data-goatcounter="https://none-below.goatcounter.com/count"
         async src="https://gc.zgo.at/count.js"></script>
+<script src="js/pras_timeline.js"></script>
 <script src="js/pras.js"></script>
 </body>
 </html>

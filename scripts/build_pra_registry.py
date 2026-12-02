@@ -92,6 +92,46 @@ PORTAL_AUTO_ACK_RE = re.compile(
     r"Thank you for your interest in public records of the City of San Mateo",
     re.IGNORECASE,
 )
+# Staff-created portal stubs open with this line in place of the auto-ack.
+# It is the filing record, not a reply.
+STAFF_CREATED_RE = re.compile(r"^\s*Request was created by staff\s*$", re.IGNORECASE)
+REQUESTER_CREATED_RE = re.compile(r"^\s*Request Created on Public Portal\s*$",
+                                  re.IGNORECASE)
+# Portal exports put non-breaking spaces inside phrases; \s misses \xa0.
+WS = r"[\s\xa0]+"
+# Sentences that mean THIS message delivered records. The rolling-production
+# boilerplate ("we are releasing records on a rolling basis") rides on every
+# extension notice, including ones that release nothing (W012541 9/9/2026:
+# "there are no additional responsive records available for release"), so it
+# is deliberately not a release signal. The batch sentence is.
+RELEASE_RE = re.compile(
+    "|".join([
+        r"batch" + WS + r"of" + WS + r"(?:responsive" + WS + r")?records" + WS
+        + r"has" + WS + r"been" + WS + r"released",
+        # "These records are available on the San Mateo Records Request
+        # Portal", with or without "and/as well as the Department's response
+        # (to your request)" in between. A response letter alone ("the
+        # Department response can be found in the attachments") is not.
+        r"records[^.]{0,80}?" + WS + r"are" + WS + r"(?:now" + WS + r")?available"
+        + WS + r"on" + WS + r"the" + WS + r"San" + WS + r"Mateo" + WS + r"Records",
+        r"(?:have|has)" + WS + r"been" + WS + r"uploaded",
+        # Itemized replies tag an item "(Responsive Records in portal)".
+        r"Records" + WS + r"in" + WS + r"(?:the" + WS + r")?portal",
+        # ...but not a cover letter answering the requester's comments
+        # (W012320 6/16/2026: "see the attached PDF response to your comments").
+        r"see" + WS + r"(?:the" + WS + r")?attach(?!ed" + WS + r"PDF" + WS + r"response)",
+        r"refer" + WS + r"to" + WS + r"the" + WS + r"attachments",
+        r"(?:is|are)" + WS + r"attached",
+        r"This" + WS + r"release" + WS + r"has",
+        r"providing" + WS + r"the" + WS + r"responsive" + WS + r"record",
+        r"has" + WS + r"been" + WS + r"provided" + WS + r"in" + WS + r"PDF",
+    ]),
+    re.IGNORECASE,
+)
+NO_RECORDS_RE = re.compile(
+    r"no" + WS + r"(?:records" + WS + r"responsive|responsive" + WS + r"records)",
+    re.IGNORECASE,
+)
 REQUEST_TEXT_RE = re.compile(
     r"Record\(s\) Requested:\s*(.+?)"
     r"(?=The request is being forwarded to appropriate department|"
@@ -230,23 +270,160 @@ def promise_history(messages, fallback_year):
     """
     history = []
     for msg in messages:
-        if msg["sender_role"] != "agency":
+        latest_in_msg = message_promise(msg, fallback_year)
+        if not latest_in_msg:
             continue
-        if PORTAL_AUTO_ACK_RE.search(msg["body"]):
-            continue
-        dates = []
-        for m in PROMISED_NUMERIC_RE.finditer(msg["body"]):
-            dates.append(parse_short_date(m.group(1), msg["ts"][:10]))
-        for m in PROMISED_MONTHNAME_RE.finditer(msg["body"]):
-            dates.append(_promise_from_monthname(m, fallback_year))
-        if not dates:
-            continue
-        latest_in_msg = max(dates)
         # Skip if this is the same date as the last promise (no change)
         if history and history[-1]["promise_date"] == latest_in_msg:
             continue
         history.append({"promise_date": latest_in_msg, "set_on": msg["ts"][:10]})
     return history
+
+
+def message_promise(msg, fallback_year):
+    """Latest 'no later than X' date in one agency message, or None."""
+    if msg["sender_role"] != "agency":
+        return None
+    if PORTAL_AUTO_ACK_RE.search(msg["body"]):
+        return None
+    dates = []
+    for m in PROMISED_NUMERIC_RE.finditer(msg["body"]):
+        dates.append(parse_short_date(m.group(1), msg["ts"][:10]))
+    for m in PROMISED_MONTHNAME_RE.finditer(msg["body"]):
+        dates.append(_promise_from_monthname(m, fallback_year))
+    return max(dates) if dates else None
+
+
+def _agency_own_text(msg):
+    """The agency's own words in a message: every segment except the echoed
+    request, so a request that says "I have attached examples" can't read as
+    the City attaching records. Falls back to the whole body when the message
+    was never segmented."""
+    segs = msg.get("body_segments")
+    if not segs:
+        return msg["body"]
+    return "\n".join(s["text"] for s in segs if s["type"] != "echo")
+
+
+def timeline_events(messages, fallback_year):
+    """One event per message after filing, for the PRA timeline chart.
+
+    Each event is ``{date, who, kinds}`` (plus ``promise_date`` when the
+    message set a new "no later than" date). Agency ``kinds``:
+
+      - ``release``    the message says records were delivered with it
+      - ``new_date``   it set a "no later than" date different from the last
+      - ``no_records`` it reports a search that found nothing (for some item)
+      - ``closed``     it closes the request
+      - ``reply``      none of the above (a determination, denial, question)
+
+    Requester messages get ``followup``, or ``withdrawn`` when they withdraw.
+    The portal's own filing lines (auto-ack, "Request was created by staff",
+    "Request Created on Public Portal") are the filing, not events.
+    """
+    events = []
+    last_promise = None
+    for msg in messages:
+        body = msg["body"]
+        date_iso = msg["ts"][:10]
+        if msg["sender_role"] == "requester":
+            if REQUESTER_CREATED_RE.match(body):
+                continue
+            kind = "withdrawn" if WITHDRAW_RE.search(body[:300]) else "followup"
+            events.append({"date": date_iso, "who": "requester", "kinds": [kind]})
+            continue
+        if PORTAL_AUTO_ACK_RE.search(body) or STAFF_CREATED_RE.match(body):
+            continue
+        own = _agency_own_text(msg)
+        kinds = []
+        if RELEASE_RE.search(own):
+            kinds.append("release")
+        promise = message_promise(msg, fallback_year)
+        event = {"date": date_iso, "who": "agency"}
+        if promise and promise != last_promise:
+            kinds.append("new_date")
+            event["promise_date"] = promise
+        if promise:
+            last_promise = promise
+        if NO_RECORDS_RE.search(own):
+            kinds.append("no_records")
+        if CLOSED_RE.search(body):
+            kinds.append("closed")
+        if not kinds:
+            kinds.append("reply")
+        event["kinds"] = kinds
+        events.append(event)
+    return events
+
+
+def no_records_spans(events):
+    """Stretches where each update said the search found nothing and set
+    another date ("A good faith and diligent search yielded no records
+    responsive to your request. If any responsive records are located, we
+    will further respond to your request with updates no later than ...").
+
+    A span starts at the first such notice and ends at the next update notice
+    that breaks the pattern: one that releases records, closes the request, or
+    sets a date without saying no records were found. ``end`` is None while
+    the latest update still says no records (the chart runs it to the bar's
+    end). Replies that set no date (determinations, questions) don't break it.
+    """
+    spans = []
+    cur = None
+    for e in events:
+        if e["who"] != "agency":
+            continue
+        kinds = e["kinds"]
+        if not ({"new_date", "release", "closed"} & set(kinds)):
+            continue
+        nothing = ("new_date" in kinds and "no_records" in kinds
+                   and "release" not in kinds and "closed" not in kinds)
+        if nothing:
+            if cur is None:
+                cur = {"start": e["date"], "end": None, "notices": 0}
+                spans.append(cur)
+            cur["notices"] += 1
+            cur["last_notice"] = e["date"]
+        elif cur is not None:
+            cur["end"] = e["date"]
+            cur = None
+    return spans
+
+
+def timeline_summary(events, filed_iso, status):
+    """Dates and counts the chart's rows and stat tiles read."""
+    agency = [e for e in events if e["who"] == "agency"]
+    spans = no_records_spans(events)
+    longest = max(spans, key=lambda s: s["notices"]) if spans else None
+    first = agency[0]["date"] if agency else None
+    closed = None
+    if status == "withdrawn":
+        withdrawals = [e for e in events if "withdrawn" in e["kinds"]]
+        closed = withdrawals[-1]["date"] if withdrawals else None
+    else:
+        closings = [e for e in agency if "closed" in e["kinds"]]
+        closed = closings[-1]["date"] if closings else None
+
+    def days(later):
+        if not (later and filed_iso):
+            return None
+        return (date.fromisoformat(later) - date.fromisoformat(filed_iso)).days
+
+    return {
+        "first_reply_date": first,
+        "days_to_first_reply": days(first),
+        # Where the chart ends a request that was answered but never got a
+        # closure notice (closed by email, or status_override).
+        "last_reply_date": agency[-1]["date"] if agency else None,
+        "closed_date": closed,
+        "days_to_close": days(closed),
+        "release_count": sum("release" in e["kinds"] for e in agency),
+        "new_date_count": sum("new_date" in e["kinds"] for e in agency),
+        "followup_count": sum("followup" in e["kinds"] for e in events),
+        "no_records_notice_count": sum(s["notices"] for s in spans),
+        "no_records_spans": spans,
+        "longest_no_records_run": longest,
+    }
 
 
 def derive_status(messages, promised_date, today_iso):
@@ -527,6 +704,7 @@ def build(roots):
                 "status": status,
                 "last_message_ts": messages[-1]["ts"] if messages else None,
                 "request_text": request_text,
+                "events": timeline_events(messages, fallback_year),
                 "messages": messages,
                 "attachments": find_attachments(folder, root_cfg["attachment_url_prefix"]),
                 "folder_url": f"{root_cfg['folder_url_prefix']}/{pra_id}",
@@ -570,6 +748,9 @@ def build(roots):
     for e in entries:
         override = e["curated"].get("status_override")
         e["display_status"] = override if override else e["derived"]["status"]
+        e["derived"]["timeline"] = timeline_summary(
+            e["derived"]["events"], e["derived"]["filed_date"], e["display_status"],
+        )
 
     return {
         "generated_at": datetime.now(UTC).isoformat(timespec="seconds"),
