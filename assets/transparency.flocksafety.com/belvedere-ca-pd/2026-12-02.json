@@ -1,0 +1,93 @@
+{
+  "crawled_slug": "belvedere-ca-pd",
+  "crawled_name": "Belvedere CA PD",
+  "archived_date": "2026-12-02",
+  "whats_detected": "License Plates, Vehicles",
+  "whats_not_detected": "Facial recognition, People, Gender, Race, Live Video",
+  "acceptable_use_policy": "Data is used for law enforcement purposes only. Data is owned by Belvedere CA PD and is never sold to 3rd parties.",
+  "prohibited_uses": "Immigration enforcement, traffic enforcement, harassment or intimidation, usage based solely on a protected class (i.e. race, sex, religion), Personal use.",
+  "access_policy": "All system access requires a valid reason and is stored indefinitely.",
+  "hotlist_policy": "",
+  "sharing_with_partners": "",
+  "sharing_restrictions": "",
+  "data_retention_days": 30,
+  "camera_count": 6,
+  "hotlists_alerted_on": "California SVS, NCMEC Amber Alert",
+  "vehicles_detected_30d": 22269,
+  "hotlist_hits_30d": 59,
+  "searches_30d": 5,
+  "sharing_outbound": [
+    "Marin County CA SO",
+    "Mill Valley CA PD",
+    "Novato CA PD",
+    "San Rafael CA PD",
+    "Sausalito CA PD",
+    "Tiburon CA PD"
+  ],
+  "sharing_inbound": [],
+  "sharing_outbound_section_present": true,
+  "sharing_inbound_section_present": false,
+  "sharing_outbound_declared_none": false,
+  "overview": "Belvedere CA PD uses Flock Safety technology to capture objective evidence without compromising on individual privacy. Belvedere CA PD utilizes retroactive search to solve crimes after they've occurred. Additionally, Belvedere CA PD utilizes real time alerting of hotlist vehicles to capture wanted criminals. In an effort to ensure proper usage and guardrails are in place, they have made the below policies and usage statistics available to the public.\n\nCommunity Impact",
+  "policy_info": "",
+  "alpr_policy": "",
+  "alpr_sop": "",
+  "additional_info": "",
+  "download_csv": "",
+  "search_audit": "Download to view searches performed over the last 30 days.",
+  "delivery_address": "",
+  "sharing_info": "",
+  "success_stories": "Data & Usage Summary",
+  "disclaimer": "",
+  "california_svs": "",
+  "sb54": "",
+  "last_updated": "",
+  "restrictions_on_deployment": "",
+  "crawled_at": "2026-12-02T07:13:57.884794+00:00",
+  "search_audit_csv": [
+    {
+      "id": "914cd532-c917-4892-bd5e-b4b877d9e0b3",
+      "searchDate": "2026-11-03T20:12:47.911Z",
+      "networkCount": "1",
+      "offenseType": "Alcohol Offenses (Non-DUI)"
+    },
+    {
+      "id": "6eb4b066-9bf9-42e8-9494-e222517aac6b",
+      "searchDate": "2026-11-03T21:40:57.915Z",
+      "networkCount": "1",
+      "offenseType": "Larceny/Theft Offenses"
+    },
+    {
+      "id": "94a7e590-276f-407c-9635-7b447023ae3f",
+      "searchDate": "2026-11-11T17:09:16.922Z",
+      "networkCount": "1",
+      "offenseType": "Sex Offenses"
+    },
+    {
+      "id": "0014a9c2-1bfe-4595-b899-9e3f8d1b21dd",
+      "searchDate": "2026-11-17T19:15:37.320Z",
+      "networkCount": "1",
+      "offenseType": "Hit and Run/Car Accident"
+    },
+    {
+      "id": "4e40927f-2e9f-4426-854f-620c6b64c277",
+      "searchDate": "2026-11-25T22:42:27.423Z",
+      "networkCount": "1",
+      "offenseType": "Hit and Run/Car Accident"
+    }
+  ],
+  "integrity": {
+    "search_audit_csv": {
+      "row_count": 5,
+      "date_resets": 0,
+      "date_ordering": "ascending",
+      "duplicate_ids": 0,
+      "date_span": {
+        "first": "2026-11-03T20:12:47.911000+00:00",
+        "last": "2026-11-25T22:42:27.423000+00:00",
+        "min": "2026-11-03T20:12:47.911000+00:00",
+        "max": "2026-11-25T22:42:27.423000+00:00"
+      }
+    }
+  }
+}
