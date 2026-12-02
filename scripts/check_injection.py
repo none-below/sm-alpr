@@ -231,6 +231,22 @@ KNOWN_BENIGN_STYLE_SHA256 = frozenset({
     # the same as in the 57 old-template pages, and the only string reaching
     # the .txt is still the literal "Transparency Portal".
     "ae3567b4578222d5f488d06ea3f6a6713170afa6f91f8b989f0180a0490f8a6b",
+    # Same stylesheet after the 2026-12-01 rollout (all four 2026-12-01
+    # scrapes in refresh PR #1101: 4 HIGH before this entry, 0 after), which
+    # adds a drone flight-log component. It is the block above plus three
+    # pure insertions (40 + 4226 + 338 chars) and nothing else, 93.3%
+    # similar: .tpDroneRows appended to an existing flex-stack group
+    # selector; the .tpDrone* rules (date-range inputs, stat tiles, flight
+    # list with a path image, dt/dd fields and a calls list, pager buttons);
+    # and a mobile media block for them. One new hiding rule,
+    # `.tpDroneRange [hidden], .tpDroneFlightLog [hidden] {display:none}`,
+    # which keeps the HTML `hidden` attribute working under the widgets'
+    # flex/grid display. Still zero true `content:` declarations, no
+    # non-ASCII, no url()/@import/expression(). None of the pages checked
+    # (gilroy, san-jose, vallejo) renders a drone element yet. Their hidden
+    # element text hashes the same as in old-template pages, and the only
+    # string reaching the .txt is still the literal "Transparency Portal".
+    "d5fb01a95c6c68f13f1ce22454f76b5fc17b6601bc9946dca4e5817c9595e52c",
 })
 
 HTML_COMMENT = re.compile(r"<!--(.*?)-->", re.DOTALL)
