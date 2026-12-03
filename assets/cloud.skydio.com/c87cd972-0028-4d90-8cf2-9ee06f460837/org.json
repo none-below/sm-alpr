@@ -1,7 +1,15 @@
 {
   "agency_id": "54ec60dd-900e-55cb-9eaf-b9db3c9481c6",
   "agency_name": "Fresno Police Department (CA)",
-  "dashboards": [],
+  "dashboards": [
+    {
+      "access": "public",
+      "created": "2026-04-15T20:22:59Z",
+      "id": "11c1a70cbcdd426eb4f9d6249bce6aac",
+      "title": "Fresno Police Department (CA) DFR Flights",
+      "url": "https://www.arcgis.com/apps/dashboards/11c1a70cbcdd426eb4f9d6249bce6aac"
+    }
+  ],
   "description": "Feature service for Fresno Police Department (CA)",
   "events": [
     {
@@ -17,14 +25,24 @@
     {
       "date": "2026-11-04",
       "event": "unlisted"
+    },
+    {
+      "date": "2026-12-03",
+      "event": "relisted"
+    },
+    {
+      "dashboard": "11c1a70cbcdd426eb4f9d6249bce6aac",
+      "date": "2026-12-03",
+      "event": "dashboard_published",
+      "title": "Fresno Police Department (CA) DFR Flights"
     }
   ],
   "first_seen": "2026-10-18",
   "flights": {
-    "count": 1,
+    "count": 469,
     "duplicates": 0,
     "first_takeoff": "2026-04-16T22:24:55Z",
-    "last_takeoff": "2026-04-16T22:24:55Z",
+    "last_takeoff": "2026-12-02T18:06:39Z",
     "unhashed": 0
   },
   "layer": {
@@ -44,7 +62,7 @@
       "Shape__Length"
     ]
   },
-  "listed": false,
+  "listed": true,
   "match": "name+role+state+extent",
   "org_id": "c87cd972-0028-4d90-8cf2-9ee06f460837",
   "ori": [

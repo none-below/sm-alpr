@@ -1,0 +1,56 @@
+{
+  "agency_id": null,
+  "agency_name": "St. Louis Fire Department (MO)",
+  "dashboards": [
+    {
+      "access": "public",
+      "created": "2026-12-02T20:43:02Z",
+      "id": "91d92d4bc3334f4ab23f16a3a93c639d",
+      "title": "St. Louis Fire Department (MO) Drone Flights",
+      "url": "https://www.arcgis.com/apps/dashboards/91d92d4bc3334f4ab23f16a3a93c639d"
+    }
+  ],
+  "description": "Feature service for St. Louis Fire Department (MO)",
+  "events": [
+    {
+      "date": "2026-12-03",
+      "event": "listed"
+    },
+    {
+      "dashboard": "91d92d4bc3334f4ab23f16a3a93c639d",
+      "date": "2026-12-03",
+      "event": "dashboard_published",
+      "title": "St. Louis Fire Department (MO) Drone Flights"
+    }
+  ],
+  "first_seen": "2026-12-03",
+  "flights": {
+    "count": 0,
+    "duplicates": 0,
+    "first_takeoff": null,
+    "last_takeoff": null,
+    "unhashed": 0
+  },
+  "layer": {
+    "fields": [
+      "ObjectId",
+      "flight_id",
+      "vehicle_serial",
+      "dock_serial",
+      "user_email",
+      "takeoff",
+      "landing",
+      "external_id",
+      "description",
+      "flight_purpose",
+      "operation_id",
+      "organization_id",
+      "Shape__Length"
+    ]
+  },
+  "listed": true,
+  "match": null,
+  "org_id": "13b984d9-213b-49f0-b960-ef0a66e21120",
+  "ori": [],
+  "service_url": "https://services7.arcgis.com/mnhQTdIYDA7UoY2l/arcgis/rest/services/13b984d9-213b-49f0-b960-ef0a66e21120-production/FeatureServer"
+}
