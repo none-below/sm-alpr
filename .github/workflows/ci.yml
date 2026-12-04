@@ -424,6 +424,8 @@ jobs:
 
       - name: Commit OCR sidecars
         if: needs.validate.outputs.have-new-sidecars == 'true'
+        env:
+          BRANCH: ${{ github.head_ref || github.ref_name }}
         run: |
           set -euo pipefail
           if [ -f /tmp/publish-artifacts/new-sidecars.tar.gz ]; then
@@ -434,8 +436,27 @@ jobs:
             if git diff --cached --quiet; then
               echo "No new sidecars to commit"
             else
+              base=$(git rev-parse HEAD)
               git commit -m "chore: generate text sidecars for new assets"
-              git push
+              # Push only if the branch still sits where checkout left it. A
+              # plain `git push` re-creates a branch that delete_branch_on_merge
+              # removed while this job ran: on 2026-11-11 #1049 merged two
+              # minutes before this push, which resurrected article-registry-bot
+              # with #1049's already-squashed commits, and every article crawl
+              # and discovery run then failed its rebase for three weeks.
+              if ! git push --force-with-lease="refs/heads/${BRANCH}:${base}" \
+                     origin "HEAD:refs/heads/${BRANCH}"; then
+                # ls-remote --exit-code returns 2 only when the ref is absent;
+                # anything else (moved branch, network error) fails the step.
+                rc=0
+                git ls-remote --exit-code --heads origin "${BRANCH}" >/dev/null || rc=$?
+                if [ "$rc" -ne 2 ]; then
+                  echo "::error::Sidecar push to ${BRANCH} was rejected (branch moved since checkout, or the remote was unreachable). Re-run this job."
+                  exit 1
+                fi
+                echo "::warning::${BRANCH} was deleted (PR merged or closed) before its sidecars were pushed; not re-creating it. These sidecars never reached main; regenerate them with scripts/ocr_sidecar.py:"
+                git show --name-only --format= HEAD
+              fi
             fi
           fi
 
