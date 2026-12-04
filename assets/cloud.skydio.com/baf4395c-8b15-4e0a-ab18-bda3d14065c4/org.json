@@ -1,0 +1,56 @@
+{
+  "agency_id": null,
+  "agency_name": "Dayton Police Department (TX)",
+  "dashboards": [
+    {
+      "access": "public",
+      "created": "2026-12-03T19:51:22Z",
+      "id": "9a15c2cd9db444729b6abfc0b9d9d8fd",
+      "title": "Dayton Police Department (TX) Drone Flights",
+      "url": "https://www.arcgis.com/apps/dashboards/9a15c2cd9db444729b6abfc0b9d9d8fd"
+    }
+  ],
+  "description": "Feature service for Dayton Police Department (TX)",
+  "events": [
+    {
+      "date": "2026-12-04",
+      "event": "listed"
+    },
+    {
+      "dashboard": "9a15c2cd9db444729b6abfc0b9d9d8fd",
+      "date": "2026-12-04",
+      "event": "dashboard_published",
+      "title": "Dayton Police Department (TX) Drone Flights"
+    }
+  ],
+  "first_seen": "2026-12-04",
+  "flights": {
+    "count": 0,
+    "duplicates": 0,
+    "first_takeoff": null,
+    "last_takeoff": null,
+    "unhashed": 0
+  },
+  "layer": {
+    "fields": [
+      "ObjectId",
+      "flight_id",
+      "vehicle_serial",
+      "dock_serial",
+      "user_email",
+      "takeoff",
+      "landing",
+      "external_id",
+      "description",
+      "flight_purpose",
+      "operation_id",
+      "organization_id",
+      "Shape__Length"
+    ]
+  },
+  "listed": true,
+  "match": null,
+  "org_id": "baf4395c-8b15-4e0a-ab18-bda3d14065c4",
+  "ori": [],
+  "service_url": "https://services7.arcgis.com/mnhQTdIYDA7UoY2l/arcgis/rest/services/baf4395c-8b15-4e0a-ab18-bda3d14065c4-production/FeatureServer"
+}

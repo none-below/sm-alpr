@@ -1,7 +1,15 @@
 {
   "agency_id": "f3453f5e-c332-5ca1-a14b-fc05d08e325d",
   "agency_name": "Forney Police Department (TX)",
-  "dashboards": [],
+  "dashboards": [
+    {
+      "access": "public",
+      "created": "2026-12-02T19:36:29Z",
+      "id": "574d94b394ca4555a614d603d785f481",
+      "title": "Forney Police Department (TX) Drone Flights",
+      "url": "https://www.arcgis.com/apps/dashboards/574d94b394ca4555a614d603d785f481"
+    }
+  ],
   "description": "Feature service for Forney Police Department (TX)",
   "events": [
     {
@@ -17,14 +25,24 @@
     {
       "date": "2026-12-03",
       "event": "unlisted"
+    },
+    {
+      "date": "2026-12-04",
+      "event": "relisted"
+    },
+    {
+      "dashboard": "574d94b394ca4555a614d603d785f481",
+      "date": "2026-12-04",
+      "event": "dashboard_published",
+      "title": "Forney Police Department (TX) Drone Flights"
     }
   ],
   "first_seen": "2026-10-18",
   "flights": {
-    "count": 0,
+    "count": 1,
     "duplicates": 0,
-    "first_takeoff": null,
-    "last_takeoff": null,
+    "first_takeoff": "2026-12-02T22:34:47Z",
+    "last_takeoff": "2026-12-02T22:34:47Z",
     "unhashed": 0
   },
   "layer": {
@@ -44,7 +62,7 @@
       "Shape__Length"
     ]
   },
-  "listed": false,
+  "listed": true,
   "match": "name+role+state",
   "org_id": "059a5a01-e6c6-4929-849f-3e0557e1cb63",
   "ori": [
