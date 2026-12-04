@@ -160,14 +160,16 @@
   function noPortalCell(r) {
     const snap = r.flock_snapshot || {};
     const listed = r.flock_listed || {};
-    const asSource = /^shares data with /.test(snap.label || "");
+    const asSource = /^shares data with /.test(snap.label || "") || (!snap.label && !listed.granted && !!listed.sources);
     const n = (asSource ? listed.sources : listed.granted) || 0;
     const pages = n === 1 ? "1 agency's Flock page" : `${n} agencies' Flock pages`;
     const how = asSource ? "as sharing its data with them" : "as an organization granted access to their data";
     const tip = "We have no capture of a Flock transparency page of this agency's own. " +
       (n ? `In our latest captures, ${pages} list it ${how}.` : `Older captures of other agencies' Flock pages list it ${how}.`) +
       " The link is one example, our dated capture of one of those pages. Any of them shows the agency on Flock's network; which one we link doesn't matter.";
-    let h = `<div><span class="tip" tabindex="0" title="${esc(tip)}">No Flock page</span></div>`;
+    let h = safeUrl(r.flock_page_uncaptured)
+      ? `<div>${link(r.flock_page_uncaptured, "Flock page")} <span class="muted">(we have no capture; not checked)</span></div>`
+      : `<div><span class="tip" tabindex="0" title="${esc(tip)}">No Flock page</span></div>`;
     if (safeUrl(snap.url)) {
       h += `<div class="sub">${n ? `On ${esc(pages)}.` : "On older captures of other Flock pages."} One example: ` +
         `${link(snap.url, snapshotLabel(snap.label), "Our dated capture of that page (PDF in this project's repository)")}</div>`;
@@ -254,6 +256,7 @@
     else if (r.second_review === "upheld") tags.push(`<span class="tag" title="A second review tried to overturn the grade and could not">second review upheld</span>`);
     if (r.manual_check) tags.push(`<span class="tag manual">checked in a browser</span>`);
     if (r.confidence === "low") tags.push(`<span class="tag low">low confidence</span>`);
+    if (r.added) tags.push(`<span class="tag" title="Not in our first list; added and checked on ${esc(r.added)}">added ${esc(r.added)}</span>`);
     if (tags.length) h += `<div class="tags">${tags.join("")}</div>`;
     if (r.manual_check) h += `<div class="sub">Browser check: ${esc(r.manual_check)}</div>`;
     if (r.refers) {
@@ -356,6 +359,8 @@
     const reviewed = rows.filter(r => r.second_review).length;
     const changed = rows.filter(r => r.second_review === "changed").length;
     const browser = rows.filter(r => r.manual_check).length;
+    const addedRows = rows.filter(r => r.added);
+    const addedDates = [...new Set(addedRows.map(r => r.added))].sort();
     const n = k => byO[k] || 0;
 
     const roles = Object.entries(countBy(rows, r => r.role)).sort((a, b) => b[1] - a[1]);
@@ -427,7 +432,7 @@
         <h2>How each agency was checked</h2>
         <ul>
           <li><strong>Who is listed.</strong> Every California agency on Flock's network in our captures of Flock transparency pages: ${byFlock.links_policy || 0} whose Flock page links a policy, ${byFlock.no_link || 0} whose Flock page links none, and ${byFlock.no_portal || 0} with no Flock page of their own that appear on other agencies' sharing lists.</li>
-          <li><strong>When.</strong> The grades describe the agencies' websites as we found them on ${esc(checkedDate)}. Sites change; a later visit may find a policy added, moved or removed.</li>
+          <li><strong>When.</strong> The grades describe the agencies' websites as we found them on ${esc(checkedDate)}. Sites change; a later visit may find a policy added, moved or removed.${addedRows.length ? ` ${addedRows.length} agencies were added on ${esc(addedDates.join(", "))} and checked that day: they were on Flock's sharing lists but our first list missed them. Their rows are tagged.` : ""}</li>
           <li><strong>Where we looked.</strong> The department's own website: its police or sheriff pages, and the city, county, college or district site that hosts them. For a city that contracts with a sheriff, the city's own site, with the sheriff's policy noted as the parent agency's. A few sites refused our checks; where a row's note says it was graded from an archived copy, its links were read from the Internet Archive's copies of the site's pages.</li>
           <li><strong>How.</strong> We followed links from the home page, ran the site's own search, read its sitemap and document lists, and checked the text of every candidate document. Scanned or unreadable manuals had their contents pages read with OCR.</li>
           <li><strong>Second review.</strong> Every negative grade (red or yellow on the first two checks, or low confidence) got a second review whose job was to overturn it, or a check in a browser. The second review re-checked ${reviewed} agencies and changed the grade for ${changed}.</li>
