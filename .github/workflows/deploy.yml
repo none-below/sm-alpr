@@ -69,6 +69,8 @@ jobs:
           uv run python scripts/build_pra_registry.py
           uv run python scripts/build_pra_productivity.py &
           wait
+          # Reads report_data.json (to link rows to per-agency reports), so it runs after the wait.
+          uv run python scripts/build_sb34_policies.py
 
       - name: Run smoke tests
         run: uv run pytest tests/test_map_smoke.py -v
