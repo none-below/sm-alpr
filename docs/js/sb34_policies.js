@@ -54,6 +54,12 @@
       desc: "Not a California public agency, a task force with no website, or not identified" },
   ];
   const OUTCOME_BY_KEY = Object.fromEntries(OUTCOMES.map(o => [o.key, o]));
+  // Filter choices that combine outcomes (the Policy filter; the tiles pick single outcomes).
+  const COMBINED = {
+    posted: ["direct", "manual_only", "not_linked", "search_only"],
+    not_direct: ["manual_only", "not_linked", "search_only"],
+  };
+  const showMatches = (show, o) => !show || (COMBINED[show] ? COMBINED[show].includes(o) : o === show);
 
   function outcome(r) {
     if (r.found === "na") return "na";
@@ -285,6 +291,55 @@
     </tr>`;
   }
 
+  // The Policy filter: what a reader looks for first (posted and linked directly, posted but not linked
+  // directly, not posted), then the single outcomes behind "not linked directly".
+  function policyOptions(byO, total) {
+    const n = keys => keys.reduce((s, k) => s + (byO[k] || 0), 0);
+    const opt = (v, label, keys) => `<option value="${v}">${esc(label)} (${n(keys)})</option>`;
+    return `<option value="">All (${total})</option>` +
+      `<optgroup label="Posted on its own site">` +
+      opt("posted", "Any ALPR policy on its site", COMBINED.posted) +
+      opt("direct", "Linked directly from a department page", ["direct"]) +
+      opt("not_direct", "Posted, but not linked directly", COMBINED.not_direct) +
+      `</optgroup><optgroup label="Not linked directly, by kind">` +
+      opt("manual_only", OUTCOME_BY_KEY.manual_only.label, ["manual_only"]) +
+      opt("not_linked", OUTCOME_BY_KEY.not_linked.label, ["not_linked"]) +
+      opt("search_only", OUTCOME_BY_KEY.search_only.label, ["search_only"]) +
+      `</optgroup><optgroup label="Not posted">` +
+      opt("no_policy", OUTCOME_BY_KEY.no_policy.label, ["no_policy"]) +
+      `</optgroup>` + opt("na", OUTCOME_BY_KEY.na.label, ["na"]);
+  }
+
+  // Sortable column header: a button inside the th, so it works from the keyboard. The th carries aria-sort.
+  const SORT_LABEL = { agency: "Agency", found: "Found", contains: "Contains", linked: "Linked" };
+  function sortTh(key, label, sub, cls, style) {
+    return `<th${cls ? ` class="${cls}"` : ""}${style ? ` style="${style}"` : ""} data-sort="${key}" aria-sort="none">` +
+      `<button type="button" class="sort" data-sort="${key}" title="Sort by ${esc(label)}">${esc(label)}` +
+      `<span class="arrow" aria-hidden="true"></span></button>${sub ? `<span class="sub">${esc(sub)}</span>` : ""}</th>`;
+  }
+
+  // Grade order for sorting: worst first ascending. n/a rows always sort last.
+  // Alphabetical by place name: skip a leading [Federal]/[INACTIVE] tag, "City of", "Town of", "CA - ".
+  const sortName = r => r._sort || (r._sort = r.agency.replace(/^\[[^\]]*\]\s*/, "").replace(/^(City of|Town of|CA -)\s+/i, "").toLowerCase());
+  const byName = (a, b) => sortName(a).localeCompare(sortName(b));
+  const GRADE_RANK = { red: 0, unknown: 1, yellow: 2, green: 3 };
+  const CHECK_ORDER = ["found", "contains", "linked"];
+  function compareRows(a, b, key, dir) {
+    if (key === "agency") return dir * byName(a, b);
+    const na = (a[key] === "na") - (b[key] === "na");
+    if (na) return na;
+    const rank = r => GRADE_RANK[r[key]] ?? 1;
+    const d = rank(a) - rank(b);
+    if (d) return dir * d;
+    // ties: the other two checks in column order, then the agency name
+    for (const k of CHECK_ORDER) {
+      if (k === key) continue;
+      const e = (GRADE_RANK[a[k]] ?? 9) - (GRADE_RANK[b[k]] ?? 9);
+      if (e) return dir * e;
+    }
+    return byName(a, b);
+  }
+
   function countBy(rows, f) {
     const c = {};
     rows.forEach(r => { const k = f(r); c[k] = (c[k] || 0) + 1; });
@@ -338,22 +393,24 @@
 
       <h2>Agencies</h2>
       <div class="filters">
-        <span><label for="f-flock">Flock page</label>
-          <select id="f-flock"><option value="">All</option>${Object.entries(FLOCK).map(([k, v]) =>
-            `<option value="${k}">${esc(v)} (${byFlock[k] || 0})</option>`).join("")}</select></span>
+        <span><label for="f-show">Policy</label>
+          <select id="f-show">${policyOptions(byO, rows.length)}</select></span>
         <span><label for="f-role">Type</label>
           <select id="f-role"><option value="">All</option>${roles.map(([k, c]) =>
             `<option value="${esc(k)}">${esc(ROLES[k] || k)} (${c})</option>`).join("")}</select></span>
+        <span><label for="f-flock">Flock page</label>
+          <select id="f-flock"><option value="">All</option>${Object.entries(FLOCK).map(([k, v]) =>
+            `<option value="${k}">${esc(v)} (${byFlock[k] || 0})</option>`).join("")}</select></span>
         <button class="clear" id="f-clear">Clear filters</button>
         <span class="count" id="f-count"></span>
       </div>
       <table class="list">
         <thead><tr>
-          <th style="width:19%">Agency</th>
+          ${sortTh("agency", "Agency", "", "", "width:19%")}
           <th style="width:15%">On Flock's network</th>
-          <th class="g">Found<span class="sub">on site</span></th>
-          <th class="g">Contains<span class="sub">ALPR policy</span></th>
-          <th class="g">Linked<span class="sub">directly</span></th>
+          ${sortTh("found", "Found", "on site", "g")}
+          ${sortTh("contains", "Contains", "ALPR policy", "g")}
+          ${sortTh("linked", "Linked", "directly", "g")}
           <th>Note</th>
           <th style="width:21%">Documents</th>
         </tr></thead>
@@ -392,28 +449,35 @@
     const q = document.getElementById("q");
     const fFlock = document.getElementById("f-flock");
     const fRole = document.getElementById("f-role");
+    const fShow = document.getElementById("f-show");
     const tbody = document.getElementById("rows");
     const tiles = Array.from(document.querySelectorAll(".tile"));
     const params = new URLSearchParams(location.search);
-    let show = params.get("show") || "";
+    let show = (COMBINED[params.get("show")] || OUTCOME_BY_KEY[params.get("show")]) ? params.get("show") : "";
     q.value = params.get("q") || "";
     fFlock.value = params.get("flock") || "";
     fRole.value = params.get("role") || "";
+    // Column sort: "" = the default view, grouped by outcome. A header click sorts ascending, a second click
+    // descending, a third returns to the grouped view.
+    let sortKey = SORT_LABEL[params.get("sort")] ? params.get("sort") : "";
+    let sortDir = params.get("dir") === "desc" ? -1 : 1;
+    const ths = Array.from(document.querySelectorAll("table.list th[data-sort]"));
 
-    const sorted = rows.slice().sort((a, b) =>
+    const grouped = rows.slice().sort((a, b) =>
       OUTCOMES.findIndex(o => o.key === a._o) - OUTCOMES.findIndex(o => o.key === b._o) ||
-      a.agency.localeCompare(b.agency));
+      byName(a, b));
 
     function apply() {
       const text = q.value.trim().toLowerCase();
-      const keep = sorted.filter(r =>
-        (!show || r._o === show) && (!fFlock.value || r.flock === fFlock.value) &&
+      const base = sortKey ? rows.slice().sort((a, b) => compareRows(a, b, sortKey, sortDir)) : grouped;
+      const keep = base.filter(r =>
+        showMatches(show, r._o) && (!fFlock.value || r.flock === fFlock.value) &&
         (!fRole.value || r.role === fRole.value) && (!text || r._hay.includes(text)));
       const parts = [];
       let cur = null;
       const inGroup = countBy(keep, r => r._o);
       keep.forEach(r => {
-        if (r._o !== cur) {
+        if (!sortKey && r._o !== cur) {
           cur = r._o;
           const o = OUTCOME_BY_KEY[cur];
           parts.push(`<tr class="group"><td colspan="7">${esc(o.label)} (${inGroup[cur]})<span class="gd">${esc(o.desc)}</span></td></tr>`);
@@ -421,13 +485,23 @@
         parts.push(rowHtml(r));
       });
       tbody.innerHTML = parts.join("") || `<tr><td colspan="7" class="muted">No agencies match.</td></tr>`;
-      document.getElementById("f-count").textContent = `Showing ${keep.length} of ${rows.length}`;
+      const how = !sortKey ? "" : sortKey === "agency" ? (sortDir > 0 ? "A–Z" : "Z–A")
+        : (sortDir > 0 ? "red first" : "green first");
+      document.getElementById("f-count").textContent = `Showing ${keep.length} of ${rows.length}` +
+        (sortKey ? ` · sorted by ${SORT_LABEL[sortKey]}, ${how}` : "");
+      ths.forEach(th => {
+        const on = th.dataset.sort === sortKey;
+        th.setAttribute("aria-sort", on ? (sortDir > 0 ? "ascending" : "descending") : "none");
+        th.querySelector(".arrow").textContent = on ? (sortDir > 0 ? " ▲" : " ▼") : "";
+      });
       tiles.forEach(t => { const on = t.dataset.o === show; t.classList.toggle("on", on); t.setAttribute("aria-pressed", on); });
+      fShow.value = show;
       const p = new URLSearchParams();
       if (show) p.set("show", show);
       if (fFlock.value) p.set("flock", fFlock.value);
       if (fRole.value) p.set("role", fRole.value);
       if (text) p.set("q", q.value.trim());
+      if (sortKey) { p.set("sort", sortKey); if (sortDir < 0) p.set("dir", "desc"); }
       history.replaceState(null, "", location.pathname + (p.toString() ? "?" + p : "") + location.hash);
     }
 
@@ -436,11 +510,19 @@
       apply();
       document.getElementById("rows").closest("table").scrollIntoView({ behavior: "smooth", block: "start" });
     }));
+    ths.forEach(th => th.querySelector("button.sort").addEventListener("click", () => {
+      const key = th.dataset.sort;
+      if (sortKey !== key) { sortKey = key; sortDir = 1; }
+      else if (sortDir > 0) sortDir = -1;
+      else { sortKey = ""; sortDir = 1; }
+      apply();
+    }));
+    fShow.addEventListener("change", () => { show = fShow.value; apply(); });
     q.addEventListener("input", apply);
     fFlock.addEventListener("change", apply);
     fRole.addEventListener("change", apply);
     document.getElementById("f-clear").addEventListener("click", () => {
-      show = ""; q.value = ""; fFlock.value = ""; fRole.value = ""; apply();
+      show = ""; q.value = ""; fFlock.value = ""; fRole.value = ""; sortKey = ""; sortDir = 1; apply();
     });
     document.getElementById("print-btn").addEventListener("click", () => window.print());
     apply();
