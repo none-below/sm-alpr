@@ -1,0 +1,16 @@
+# Changes under these paths request a review from the owner listed.
+# The last matching pattern wins.
+
+# Published site: pages, page scripts, styles, findings doc
+/docs/                  @zero-below
+/scripts/map.js         @zero-below
+/scripts/build_map.py   @zero-below
+
+# Public-facing repo text
+/README.md              @zero-below
+/CLAUDE.md              @zero-below
+/LICENSE                @zero-below
+/LICENSE-CONTENT        @zero-below
+
+# CI, workflows, and this file
+/.github/               @zero-below
