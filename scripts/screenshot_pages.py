@@ -60,6 +60,15 @@ def main():
                 # Give map tiles a moment to render
                 if "map" in slug:
                     page.wait_for_timeout(2000)
+                # Chromium doesn't paint a cross-origin iframe (the landing
+                # page's YouTube player) until it has been on screen, so a
+                # full-page capture would show an empty box. Bring each one
+                # into view and give it a moment to draw.
+                iframes = page.locator("iframe")
+                for i in range(iframes.count()):
+                    iframes.nth(i).scroll_into_view_if_needed()
+                if iframes.count():
+                    page.wait_for_timeout(2000)
                 out_path = args.out / f"{slug}.png"
                 page.screenshot(path=str(out_path), full_page=True)
                 print(f"Captured {out_path}")
