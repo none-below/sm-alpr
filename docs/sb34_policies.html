@@ -154,6 +154,11 @@
   th { background: #f9fafb; font-weight: bold; font-size: 9pt; position: sticky; top: 0; z-index: 1; }
   th.g, td.g { text-align: center; width: 54px; }
   th .sub { display: block; font-weight: normal; color: var(--muted); font-size: 8pt; }
+  th button.sort { all: unset; cursor: pointer; font-weight: bold; color: inherit; }
+  th button.sort:hover, th button.sort:focus-visible { text-decoration: underline; }
+  th button.sort:focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }
+  th[aria-sort="ascending"], th[aria-sort="descending"] { background: #eef2ff; }
+  th .arrow { font-size: 8pt; }
   tr.group td {
     background: #f3f4f6;
     font-weight: 700;
