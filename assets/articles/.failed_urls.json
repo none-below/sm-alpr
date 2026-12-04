@@ -54,6 +54,16 @@
     "error": "Error: Page.goto: net::ERR_INVALID_ARGUMENT at https://hoodline.com/2026/10/schumer-demands-flock-safety-delete-data-reveal-federal-camera-access/\nCall log:\n  - navigating to \"https://hoodline.com/2026/10/schumer-demands-flock-safety-delete-data-reveal-federal-camera-access/\", waiting until \"domcontentload",
     "last_attempt": "2026-10-06T02:58:09Z"
   },
+  "https://ij.org/article/dozens-of-innocent-motorists-have-been-pulled-over-detained-at-gunpoint-or-jailed-due-to-ai-license-plate-camera-errors/": {
+    "attempts": 1,
+    "error": "playwright: HTTP 403; curl_cffi: HTTP 403; requests: HTTP 403",
+    "last_attempt": "2026-12-04T07:53:41Z"
+  },
+  "https://ij.org/article/how-flock-is-trying-to-take-credit-for-the-post-pandemic-crime-drop/": {
+    "attempts": 1,
+    "error": "playwright: HTTP 403; curl_cffi: HTTP 403; requests: HTTP 403",
+    "last_attempt": "2026-12-04T16:58:05Z"
+  },
   "https://kdvr.com/news/local/denver-to-extend-license-plate-reader-contract-but-adds-federal-data-sharing-penalties/": {
     "attempts": 3,
     "error": "playwright: HTTP 403; curl_cffi: HTTP 403",
@@ -63,6 +73,11 @@
     "attempts": 3,
     "error": "Error: Page.goto: net::ERR_INVALID_ARGUMENT at https://localnewsmatters.org/2026/10/07/san-jose-license-plate-reader-lawsuit-dismissed/\nCall log:\n  - navigating to \"https://localnewsmatters.org/2026/10/07/san-jose-license-plate-reader-lawsuit-dismissed/\", waiting until \"domcontentloaded\"\n",
     "last_attempt": "2026-10-09T16:16:37Z"
+  },
+  "https://localnewsmatters.org/2026/12/03/san-jose-police-tout-crime-fighting-benefits-of-license-plate-readers-skeptics-seek-proof/": {
+    "attempts": 1,
+    "error": "playwright: HTTP 403; curl_cffi: HTTP 403; requests: HTTP 403",
+    "last_attempt": "2026-12-04T17:04:27Z"
   },
   "https://madison.com/news/local/verona-flock-renewal-vote": {
     "attempts": 3,
@@ -453,6 +468,11 @@
     "attempts": 3,
     "error": "playwright: HTTP 403; curl_cffi: HTTP 403; requests: HTTP 403",
     "last_attempt": "2026-09-18T21:39:36Z"
+  },
+  "https://www.news10.com/news/albany-county/suspended-albany-investigator-accused-of-flock-camera-misuse-appears-in-court/": {
+    "attempts": 1,
+    "error": "playwright: HTTP 403; curl_cffi: HTTP 403; requests: HTTP 403",
+    "last_attempt": "2026-12-04T17:03:10Z"
   },
   "https://www.news10.com/news/debate-over-flock-cameras-intensifies-over-proposed-flock-camera-restrictions/": {
     "attempts": 3,
