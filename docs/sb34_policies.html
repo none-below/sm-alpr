@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Is the ALPR policy posted? California agencies on Flock's network</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://gc.zgo.at https://none-below.goatcounter.com;">
+<link rel="stylesheet" href="css/shared.css">
+<style>
+  :root {
+    --border: #ccc;
+    --border-light: #e5e7eb;
+    --muted: #666;
+    --green: #059669;
+    --yellow: #d97706;
+    --red: #dc2626;
+    --grey: #9ca3af;
+    --accent: #2563eb;
+  }
+  body {
+    margin: 0;
+    background: #f3f4f6;
+    font-family: -apple-system, Helvetica, Arial, sans-serif;
+    color: #111;
+    padding: 30px 12px;
+  }
+  .toolbar {
+    max-width: 11in;
+    margin: 0 auto 12px auto;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    padding: 0 8px;
+    flex-wrap: wrap;
+  }
+  .toolbar a, .toolbar button {
+    font-size: 13px;
+    padding: 6px 12px;
+    border-radius: 6px;
+    text-decoration: none;
+    border: 1px solid #d1d5db;
+    background: white;
+    color: #111;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .toolbar a:hover, .toolbar button:hover { background: #eff6ff; }
+  .toolbar .spacer { flex: 1; }
+  .toolbar .agency-search input { min-width: 240px; }
+
+  .page {
+    max-width: 11in;
+    margin: 0 auto;
+    background: white;
+    padding: 0.55in 0.5in;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    font-size: 11pt;
+    line-height: 1.45;
+    box-sizing: border-box;
+  }
+  h1 { font-size: 20pt; margin: 0 0 2px 0; border-bottom: 2px solid #111; padding-bottom: 8px; }
+  .subtitle { font-size: 10pt; color: var(--muted); margin: 4px 0 18px 0; }
+  h2 { font-size: 13pt; margin: 24px 0 8px 0; border-bottom: 1px solid var(--border); padding-bottom: 4px; }
+  p { margin: 6px 0; }
+  a { color: #1d4ed8; }
+  .muted { color: var(--muted); }
+
+  .law {
+    background: #f8fafc;
+    border-left: 4px solid #64748b;
+    padding: 8px 14px;
+    margin: 8px 0 14px 0;
+    font-size: 10.5pt;
+  }
+  .law q { font-style: italic; }
+  .headline { font-size: 12pt; margin: 10px 0; }
+  .headline strong { font-variant-numeric: tabular-nums; }
+
+  /* Outcome tiles: one per outcome, clickable to filter. */
+  .tiles {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 8px;
+    margin: 12px 0 6px 0;
+  }
+  .tile {
+    border: 1px solid var(--border-light);
+    border-top: 4px solid var(--grey);
+    border-radius: 4px;
+    padding: 8px 10px;
+    background: white;
+    text-align: left;
+    font-family: inherit;
+    cursor: pointer;
+    color: inherit;
+    display: flex;            /* buttons centre their content; keep it top-aligned */
+    flex-direction: column;
+    justify-content: flex-start;
+  }
+  .tile:hover { background: #f9fafb; }
+  .tile.on { background: #eff6ff; outline: 2px solid var(--accent); }
+  .tile .n { font-size: 20pt; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.1; }
+  .tile .t { font-size: 9.5pt; font-weight: 600; margin-top: 2px; }
+  .tile .d { font-size: 8.5pt; color: var(--muted); margin-top: 3px; line-height: 1.3; }
+  .tile.o-no_policy { border-top-color: var(--red); }
+  .tile.o-search_only, .tile.o-not_linked { border-top-color: var(--yellow); }
+  .tile.o-manual_only { border-top-color: #84cc16; }
+  .tile.o-direct { border-top-color: var(--green); }
+
+  /* Grade dots: colour plus a glyph, so a printout or a colour-blind
+     reader still reads the grade. */
+  .dot {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+    text-decoration: none;
+    line-height: 1;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  a.dot:hover { box-shadow: 0 0 0 3px rgba(37,99,235,0.3); }
+  .dot.green { background: var(--green); }
+  .dot.yellow { background: var(--yellow); }
+  .dot.red { background: var(--red); }
+  .dot.unknown { background: var(--grey); }
+  .dot.na { background: transparent; color: var(--muted); font-weight: 400; font-size: 9pt; width: auto; }
+
+  .legend { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px 18px; font-size: 9.5pt; margin: 8px 0; }
+  .legend h3 { font-size: 10pt; margin: 0 0 4px 0; }
+  .legend div.row { display: flex; gap: 6px; align-items: flex-start; margin: 3px 0; }
+  .legend .dot { flex: 0 0 auto; width: 16px; height: 16px; font-size: 9px; margin-top: 1px; }
+
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 16px;
+    align-items: center;
+    margin: 12px 0 8px 0;
+    font-size: 10pt;
+  }
+  .filters label { color: var(--muted); }
+  .filters select { font-family: inherit; font-size: 10pt; padding: 3px 6px; border: 1px solid #d1d5db; border-radius: 4px; }
+  .filters .count { margin-left: auto; color: var(--muted); }
+  .filters button.clear { font-size: 9.5pt; border: none; background: none; color: var(--accent); cursor: pointer; padding: 0; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 9.5pt; margin: 6px 0; }
+  th, td { border: 1px solid var(--border); padding: 5px 7px; text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+  th { background: #f9fafb; font-weight: bold; font-size: 9pt; position: sticky; top: 0; z-index: 1; }
+  th.g, td.g { text-align: center; width: 54px; }
+  th .sub { display: block; font-weight: normal; color: var(--muted); font-size: 8pt; }
+  tr.group td {
+    background: #f3f4f6;
+    font-weight: 700;
+    font-size: 10pt;
+    border-top: 2px solid #111;
+  }
+  tr.group td .gd { font-weight: 400; color: var(--muted); font-size: 9pt; margin-left: 8px; }
+  tr.hit td { background: #fffbeb; }
+  td.agency .name { font-weight: 600; }
+  .tip { border-bottom: 1px dotted #6b7280; cursor: help; }
+  td.agency .sub, td.flock .sub, td.docs .sub { color: var(--muted); font-size: 8.5pt; }
+  td.note .tags { margin-top: 3px; }
+  .tag {
+    display: inline-block;
+    font-size: 7.5pt;
+    font-weight: 600;
+    padding: 0 5px;
+    border-radius: 3px;
+    margin: 1px 3px 1px 0;
+    background: #f3f4f6;
+    color: #374151;
+    border: 1px solid #e5e7eb;
+    white-space: nowrap;
+  }
+  .tag.changed { background: #eff6ff; color: #1e40af; border-color: #bfdbfe; }
+  .tag.manual { background: #ecfdf5; color: #065f46; border-color: #a7f3d0; }
+  .tag.low { background: #fef3c7; color: #78350f; border-color: #fcd34d; }
+  .tag.refers { background: #f5f3ff; color: #5b21b6; border-color: #ddd6fe; }
+  td.note .refers { margin-top: 4px; font-size: 9pt; }
+  td.note details { margin-top: 4px; font-size: 8.5pt; color: #374151; }
+  td.note details summary { cursor: pointer; color: var(--accent); font-size: 8.5pt; }
+  td.note details p { margin: 4px 0 0 0; white-space: pre-line; }
+  td.docs div { margin: 0 0 3px 0; }
+  td.docs .lbl { font-weight: 600; }
+  td.docs .path { font-size: 8.5pt; line-height: 1.35; margin: 2px 0 4px 0; }
+  td.docs .path .lbl { font-weight: 600; color: #374151; }
+  .bad { color: var(--red); }
+  .warn { color: #b45309; }
+  .ok { color: var(--green); }
+
+  .method ul { margin: 6px 0; padding-left: 20px; font-size: 10pt; }
+  .method li { margin: 4px 0; }
+  .bycheck { width: auto; font-size: 9.5pt; }
+  .bycheck td.num, .bycheck th.num { text-align: right; font-variant-numeric: tabular-nums; min-width: 46px; }
+  .footer { margin-top: 24px; padding-top: 8px; border-top: 1px solid var(--border-light); font-size: 9pt; color: var(--muted); }
+  .footer a { color: var(--muted); }
+  .error-box { padding: 20px; border: 1px solid var(--red); background: #fef2f2; border-radius: 6px; }
+
+  @media (max-width: 900px) {
+    .tiles { grid-template-columns: repeat(3, 1fr); }
+    .legend { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 720px) {
+    body { padding: 12px 6px; }
+    .page { padding: 20px 14px; }
+    .tiles { grid-template-columns: repeat(2, 1fr); }
+    /* Cards instead of a 7-column table. */
+    table.list thead { display: none; }
+    table.list, table.list tbody, table.list tr, table.list td { display: block; width: auto; }
+    table.list tr { border: 1px solid var(--border); margin: 0 0 8px 0; }
+    table.list tr.group { border: none; }
+    table.list td { border: none; padding: 3px 8px; }
+    table.list td.g { display: inline-block; width: auto; }
+    table.list td.g::before { content: attr(data-label) " "; color: var(--muted); font-size: 8.5pt; }
+  }
+  @page { size: letter landscape; margin: 0.4in; }
+  @media print {
+    body { background: white; padding: 0; }
+    .toolbar, .filters, .no-print { display: none !important; }
+    .page { box-shadow: none; max-width: none; padding: 0; }
+    th { position: static; }
+    tr { break-inside: avoid; }
+    td.note details { display: none; }
+    a { color: #111; text-decoration: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <a href="index.html">Investigation home</a>
+  <a href="sharing_map.html">Sharing map</a>
+  <div class="agency-search">
+    <input type="search" id="q" placeholder="Filter by agency, place or note&hellip;" autocomplete="off" spellcheck="false">
+  </div>
+  <div class="spacer"></div>
+  <a href="data/sb34_policies.json" id="data-link">Data (JSON)</a>
+  <button id="print-btn">Print / Save as PDF</button>
+</div>
+
+<div id="app" class="page">
+  <p class="muted">Loading&hellip;</p>
+</div>
+
+<script src="js/utils.js"></script>
+<script src="js/sb34_policies.js"></script>
+<script data-goatcounter="https://none-below.goatcounter.com/count"
+        async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
