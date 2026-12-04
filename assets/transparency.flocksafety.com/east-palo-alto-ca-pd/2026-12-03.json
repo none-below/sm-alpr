@@ -1,0 +1,980 @@
+{
+  "crawled_slug": "east-palo-alto-ca-pd",
+  "crawled_name": "East Palo Alto CA PD",
+  "archived_date": "2026-12-03",
+  "whats_detected": "License Plates, Vehicles",
+  "whats_not_detected": "Facial recognition, People, Gender, Race",
+  "acceptable_use_policy": "Data is used for law enforcement purposes only. Data is owned by East Palo Alto CA PD and is never sold to 3rd parties.",
+  "prohibited_uses": "Immigration enforcement, traffic enforcement, harassment or intimidation, usage based solely on a protected class (i.e. race, sex, religion), Personal use.",
+  "access_policy": "All system access requires a valid reason and is stored indefinitely.",
+  "hotlist_policy": "Hotlist hits are required to be human verified prior to action.",
+  "sharing_with_partners": "",
+  "sharing_restrictions": "",
+  "data_retention_days": 30,
+  "camera_count": 25,
+  "hotlists_alerted_on": "California SVS, NCMEC Amber Alert",
+  "vehicles_detected_30d": 362677,
+  "hotlist_hits_30d": 3243,
+  "searches_30d": 91,
+  "sharing_outbound": [
+    "Alameda CA PD",
+    "Alameda County CA SO",
+    "Alhambra CA PD",
+    "Anaheim CA PD",
+    "Anderson CA PD",
+    "Angels Camp CA PD",
+    "Antioch CA PD",
+    "Arcadia CA PD",
+    "Atwater CA PD",
+    "Auburn CA PD",
+    "Avenal CA PD",
+    "Azusa CA PD",
+    "Bakersfield CA PD",
+    "Baldwin Park CA PD",
+    "Barstow CA PD",
+    "Bear Valley Springs CA PD",
+    "Beaumont CA PD",
+    "Bell CA PD",
+    "Bell Gardens CA PD",
+    "Belmont CA PD",
+    "Belvedere CA PD",
+    "Benicia CA PD",
+    "Berkeley CA PD",
+    "Beverly Hills CA PD",
+    "Blythe CA PD",
+    "Brawley CA PD",
+    "Brentwood CA PD",
+    "Brisbane CA PD",
+    "Buena Park CA PD",
+    "Burbank CA PD",
+    "Burlingame CA PD",
+    "CA Iipay Nation of Santa Ysabel",
+    "Cal Fire",
+    "Calexico CA PD",
+    "California Department of Corrections",
+    "California Department of Fish & Wildlife (CA)",
+    "California Highway Patrol",
+    "California State Parks",
+    "California State University Long Beach Campus PD",
+    "Calistoga CA PD",
+    "Campbell CA PD",
+    "Capitola CA PD",
+    "Carmel CA PD",
+    "Cathedral City CA PD",
+    "Cerritos College CA PD",
+    "Chino CA PD",
+    "Chula Vista CA PD",
+    "Citrus Heights CA PD",
+    "City of Lemoore CA",
+    "City of Riverside CA PD",
+    "City of Walnut CA (LASD)",
+    "Claremont CA PD",
+    "Clayton CA PD",
+    "Cloverdale CA PD",
+    "Colma CA PD",
+    "Colton CA PD",
+    "Colusa CA PD",
+    "Concord CA PD",
+    "Contra Costa County CA SO",
+    "Corcoran CA PD",
+    "Corona CA PD",
+    "Coronado CA PD",
+    "Costa Mesa CA PD",
+    "Cotati CA PD",
+    "Cypress CA PD",
+    "Daly City CA PD",
+    "Danville CA PD",
+    "Del Norte County CA SO",
+    "Delano CA PD",
+    "Desert Hot Springs CA PD",
+    "Dinuba CA PD",
+    "Dixon CA PD",
+    "Downey PD CA",
+    "Dublin CA PD (ACSO)",
+    "East Bay Parks CA PD",
+    "El Centro CA PD",
+    "El Dorado County CA SO",
+    "El Monte CA PD",
+    "El Segundo CA PD",
+    "Elk Grove CA PD",
+    "Emeryville CA PD",
+    "Escalon CA PD",
+    "Escondido CA PD",
+    "Fairfield CA PD",
+    "Folsom CA PD",
+    "Fontana CA PD",
+    "Foothill-DeAnza CA PD",
+    "Fort Bragg CA PD",
+    "Foster City CA PD",
+    "Fountain Valley CA PD",
+    "Fowler CA PD",
+    "Fremont CA PD",
+    "Fresno CA PD",
+    "Fullerton CA PD",
+    "Galt CA PD",
+    "Garden Grove CA PD",
+    "Gilroy CA PD",
+    "Glendora (CA) PD",
+    "Greenfield CA PD",
+    "Grover Beach CA PD",
+    "Gustine PD CA",
+    "Hanford CA PD",
+    "Hayward CA PD",
+    "Hercules CA PD",
+    "Hermosa Beach PD CA",
+    "Hillsborough CA PD",
+    "Hollister CA PD",
+    "Humboldt County CA SO",
+    "Huntington Beach CA PD",
+    "Imperial City CA PD",
+    "Imperial County CA SO",
+    "Indio CA PD",
+    "Irvine CA PD",
+    "Irwindale CA PD",
+    "Kerman CA PD",
+    "Kern County CA SO",
+    "Kings County CA DAs Office",
+    "Kings County Sheriff's Office CA",
+    "La Habra CA PD",
+    "La Mesa CA PD",
+    "La Verne CA PD",
+    "Laguna Beach CA PD",
+    "Lake County CA SO",
+    "Lakeport CA PD",
+    "Lancaster CA PD",
+    "Lathrop CA PD",
+    "Lincoln CA PD",
+    "Livermore CA PD",
+    "Livingston CA PD",
+    "Lodi CA PD",
+    "Lompoc CA PD",
+    "Los Alamitos PD CA",
+    "Los Altos CA PD",
+    "Los Angeles CA PD",
+    "Los Angeles County CA SD",
+    "Los Angeles Port Police CA",
+    "Los Gatos CA",
+    "Madera CA PD",
+    "Madera County SO CA",
+    "Manteca CA PD",
+    "Marin County CA DA",
+    "Marin County CA SO",
+    "Marina CA PD",
+    "McFarland CA PD",
+    "Mendocino County SO-CA",
+    "Mendota CA PD",
+    "Menifee CA PD",
+    "Menlo Park CA PD",
+    "Merced County CA SO",
+    "Mill Valley CA PD",
+    "Modoc County CA SO",
+    "Montclair CA PD",
+    "Monterey CA PD",
+    "Monterey County District Attorney's Office",
+    "Monterey Park CA PD",
+    "Moraga CA PD",
+    "Morgan Hill CA PD",
+    "Murrieta CA PD",
+    "Napa CA PD",
+    "Napa County CA SO",
+    "National City CA PD",
+    "Nevada City CA PD",
+    "Nevada County CA SO",
+    "Newark CA PD",
+    "Newport Beach PD CA",
+    "Novato CA PD",
+    "Oakland CA PD",
+    "Oakley CA PD",
+    "Ontario CA PD",
+    "Orange CA PD",
+    "Orange County (CA) DA Office",
+    "Orange County Fire Authority (CA)",
+    "Orange County SO CA",
+    "Pacific Grove CA PD",
+    "Pacifica CA PD",
+    "Palo Alto CA PD",
+    "Pasadena CA PD",
+    "Petaluma CA PD",
+    "Piedmont CA PD",
+    "Placentia CA PD",
+    "Placer County CA DA Office",
+    "Placer County CA SO",
+    "Pleasant Hill CA PD",
+    "Pleasanton CA PD",
+    "Port of Stockton CA PD",
+    "Porterville CA PD",
+    "Redding PD - CA",
+    "Redondo Beach CA PD",
+    "Redwood City CA PD",
+    "Reedley CA PD",
+    "Rialto PD CA",
+    "Ridgecrest CA PD",
+    "Rio Hondo College PD CA",
+    "Rio Vista CA PD",
+    "RIV CO ARSON TF CA PD",
+    "Riverside County CA District Attorney",
+    "Riverside County CA SO",
+    "Rocklin CA PD",
+    "Rohnert Park Department of Public Safety (CA)",
+    "Sacramento CA DA",
+    "Salinas CA PD",
+    "San Benito County SO CA",
+    "San Bernardino CA PD",
+    "San Bernardino County CA SD",
+    "San Bruno CA PD",
+    "San Diego County CA SO",
+    "San Diego Harbor CA PD",
+    "San Fernando CA PD",
+    "San Francisco CA PD",
+    "San Francisco District Attorney CA",
+    "San Joaquin CA DA",
+    "San Joaquin County CA SO",
+    "San Joaquin Delta College PD (CA)",
+    "San Jose - Evergreen Community College Campus PD CA",
+    "San Jose CA PD",
+    "San Jose State University CA",
+    "San Leandro CA PD",
+    "San Luis Obispo CA PD",
+    "San Luis Obispo County (CA) Sheriff",
+    "San Mateo CA PD",
+    "San Mateo County CA SO",
+    "San Pablo CA PD",
+    "San Pasqual CA PD",
+    "San Rafael CA PD",
+    "San Ramon CA PD",
+    "Sanger CA PD",
+    "Santa Barbara County CA SO",
+    "Santa Clara CA PD",
+    "Santa Clara County CA SO",
+    "Santa Monica CA PD",
+    "Santa Rosa CA PD",
+    "Sausalito CA PD",
+    "Seal Beach CA PD",
+    "Seaside CA PD",
+    "Selma CA PD",
+    "Sequoias Community College District CA PD",
+    "Shasta County SO",
+    "Simi Valley CA PD",
+    "Solano County CA SO",
+    "Solano County DA CA",
+    "Soledad CA PD",
+    "Sonoma County CA SO",
+    "South Pasadena CA PD",
+    "South San Francisco CA PD",
+    "Stallion Springs CA PD",
+    "Stockton CA PD",
+    "Suisun City CA PD",
+    "Sunnyvale CA PD",
+    "Sutter County CA SO",
+    "Taft CA PD",
+    "Tehachapi CA PD",
+    "Tehama County CA SO",
+    "Tiburon CA PD",
+    "Tracy CA PD",
+    "Trinity County SO CA",
+    "Tulare CA PD",
+    "Tulare County CA SO",
+    "Turlock CA PD",
+    "Tustin CA PD",
+    "Ukiah CA PD",
+    "Union City CA PD",
+    "University of CA - Santa Barbara CA PD",
+    "University of California, Berkeley PD",
+    "University of San Francisco CA PD",
+    "Upland CA PD",
+    "Vacaville CA PD",
+    "Vallejo CA PD",
+    "Ventura County CA SO",
+    "Ventura County District Attorney's Office CA",
+    "Visalia CA PD",
+    "Walnut Creek CA PD",
+    "Watsonville CA PD",
+    "West Covina CA PD",
+    "West Sacramento CA PD",
+    "West Valley Mission College Dist Campus (CA)",
+    "Westminster CA PD",
+    "Whittier CA PD",
+    "Williams CA PD",
+    "Willits CA PD",
+    "Winters CA PD",
+    "Woodlake CA PD",
+    "Woodland CA PD",
+    "Yolo County CA SO",
+    "Yreka CA PD",
+    "Yuba City CA PD",
+    "Yuba County Sheriffs Office"
+  ],
+  "sharing_inbound": [],
+  "sharing_outbound_section_present": true,
+  "sharing_inbound_section_present": false,
+  "sharing_outbound_declared_none": false,
+  "overview": "East Palo Alto CA PD uses Flock Safety technology to capture objective evidence without compromising on individual privacy. East Palo Alto CA PD utilizes retroactive search to solve crimes after they've occurred. Additionally, East Palo Alto CA PD utilizes real time alerting of hotlist vehicles to capture wanted criminals. In an effort to ensure proper usage and guardrails are in place, they have made the below policies and usage statistics available to the public.\n\nCommunity Impact\nData & Usage Summary",
+  "policy_info": "",
+  "alpr_policy": "https://www.cityofepa.org/sites/default/files/fileattachments/police_department/page/8571/428._automated_license_plate_readers_alprs.pdf",
+  "alpr_sop": "",
+  "additional_info": "",
+  "download_csv": "",
+  "search_audit": "Download to view searches performed over the last 30 days.\n\nDownload CSV\nMore Info",
+  "delivery_address": "",
+  "sharing_info": "",
+  "success_stories": "",
+  "disclaimer": "",
+  "california_svs": "",
+  "sb54": "",
+  "last_updated": "",
+  "restrictions_on_deployment": "",
+  "crawled_at": "2026-12-03T10:27:13.827709+00:00",
+  "search_audit_csv": [
+    {
+      "id": "8baf7ac6-0fb9-41a7-ae3d-4aed6f83272b",
+      "userId": "***",
+      "searchDate": "2026-11-02T13:55:17.559Z",
+      "networkCount": "1",
+      "reason": "Investigation"
+    },
+    {
+      "id": "4d504921-d6db-4438-90f7-5e165214ebfa",
+      "userId": "***",
+      "searchDate": "2026-11-02T19:08:01.446Z",
+      "networkCount": "1",
+      "reason": "Robbery"
+    },
+    {
+      "id": "813c8c11-fd5b-4335-8838-ee351a0eba4f",
+      "userId": "***",
+      "searchDate": "2026-11-03T05:01:58.243Z",
+      "networkCount": "1",
+      "reason": "10851"
+    },
+    {
+      "id": "f6d38d54-866d-4825-842e-73247994fa1e",
+      "userId": "***",
+      "searchDate": "2026-11-04T23:20:28.615Z",
+      "networkCount": "1",
+      "reason": "suspect vehicle"
+    },
+    {
+      "id": "35e9f8a0-184d-43e5-bb56-6bfd4dadd038",
+      "userId": "***",
+      "searchDate": "2026-11-06T00:03:59.776Z",
+      "networkCount": "636",
+      "reason": "243"
+    },
+    {
+      "id": "b2fbeaf3-e020-48e3-b9fd-51df4ce12da8",
+      "userId": "***",
+      "searchDate": "2026-11-06T02:25:17.274Z",
+      "networkCount": "636",
+      "reason": "PC 243(e)(1)"
+    },
+    {
+      "id": "dc3fa09f-631f-452c-99c8-1c99870230bf",
+      "userId": "***",
+      "searchDate": "2026-11-06T17:11:12.794Z",
+      "networkCount": "595",
+      "reason": "23103"
+    },
+    {
+      "id": "49025de0-3c40-4086-b96c-91dc603b8925",
+      "userId": "***",
+      "searchDate": "2026-11-06T17:15:45.279Z",
+      "networkCount": "595",
+      "reason": "SVS"
+    },
+    {
+      "id": "3f0dab75-e158-458a-a913-bcb482a34e90",
+      "userId": "***",
+      "searchDate": "2026-11-06T21:11:27.648Z",
+      "networkCount": "595",
+      "reason": "BOLO MNP"
+    },
+    {
+      "id": "30af3abd-df45-4205-bce0-90907ab97813",
+      "userId": "***",
+      "searchDate": "2026-11-06T21:13:27.116Z",
+      "networkCount": "637",
+      "reason": "245"
+    },
+    {
+      "id": "8838a018-c930-4e17-8d53-3ab40e209c17",
+      "userId": "***",
+      "searchDate": "2026-11-06T22:51:56.063Z",
+      "networkCount": "595",
+      "reason": "23103"
+    },
+    {
+      "id": "50c157ed-8d79-41a3-b15d-31fcfd7e687c",
+      "userId": "***",
+      "searchDate": "2026-11-07T16:51:06.971Z",
+      "networkCount": "6",
+      "reason": "Shooting"
+    },
+    {
+      "id": "601904d3-980c-4163-83ed-1dd2571edb7f",
+      "userId": "***",
+      "searchDate": "2026-11-07T21:40:46.697Z",
+      "networkCount": "1",
+      "reason": "20002"
+    },
+    {
+      "id": "df54bd70-d28b-4dfc-8003-581c5748c3e0",
+      "userId": "***",
+      "searchDate": "2026-11-08T10:53:08.804Z",
+      "networkCount": "1",
+      "reason": "Man with a gun call"
+    },
+    {
+      "id": "77dd69da-b1fe-4c39-a1c7-b6b17462c176",
+      "userId": "***",
+      "searchDate": "2026-11-08T18:55:41.728Z",
+      "networkCount": "594",
+      "reason": "Suspect vehicle"
+    },
+    {
+      "id": "76ad33da-ab5d-43b4-ae98-dbc3a2e47cbc",
+      "userId": "***",
+      "searchDate": "2026-11-08T20:37:15.285Z",
+      "networkCount": "1",
+      "reason": "2800 cvc"
+    },
+    {
+      "id": "2b36b575-ef2f-430d-8166-7a39ec9c3958",
+      "userId": "***",
+      "searchDate": "2026-11-09T16:52:10.067Z",
+      "networkCount": "594",
+      "reason": "Stolen"
+    },
+    {
+      "id": "f3a1b0e8-680b-447c-bf41-33a6fc70d239",
+      "userId": "***",
+      "searchDate": "2026-11-09T18:04:46.933Z",
+      "networkCount": "6",
+      "reason": "Shooting"
+    },
+    {
+      "id": "c220c052-887d-4c6a-af27-866cfb3c9ed5",
+      "userId": "***",
+      "searchDate": "2026-11-09T20:58:59.449Z",
+      "networkCount": "12",
+      "reason": "victim veh"
+    },
+    {
+      "id": "b8aedd07-b88d-4bb1-9b97-760b43da0429",
+      "userId": "***",
+      "searchDate": "2026-11-09T21:02:20.982Z",
+      "networkCount": "12",
+      "reason": "victim veh"
+    },
+    {
+      "id": "c58910e5-c86f-4f86-9423-25770a97def6",
+      "userId": "***",
+      "searchDate": "2026-11-10T06:47:34.241Z",
+      "networkCount": "8",
+      "reason": "Investigation"
+    },
+    {
+      "id": "7cc4baac-f457-49bb-9028-9639854142b5",
+      "userId": "***",
+      "searchDate": "2026-11-10T07:06:27.450Z",
+      "networkCount": "1",
+      "reason": "Investigation"
+    },
+    {
+      "id": "c5d422f3-cda3-4dba-9841-ee0522fffdc7",
+      "userId": "***",
+      "searchDate": "2026-11-10T16:00:35.539Z",
+      "networkCount": "1",
+      "reason": "investigations"
+    },
+    {
+      "id": "543e3f7b-f234-4e39-b7fa-3f6616752977",
+      "userId": "***",
+      "searchDate": "2026-11-10T22:18:23.037Z",
+      "networkCount": "12",
+      "reason": "victim veh"
+    },
+    {
+      "id": "4e2040d9-186f-4ec7-9650-a2d7dcf7a15d",
+      "userId": "***",
+      "searchDate": "2026-11-11T00:45:20.214Z",
+      "networkCount": "635",
+      "reason": "victim veh"
+    },
+    {
+      "id": "68b72663-4d14-4f95-b5db-05a778e086d8",
+      "userId": "***",
+      "searchDate": "2026-11-11T16:37:47.220Z",
+      "networkCount": "593",
+      "reason": "BRANDISH SUS Car"
+    },
+    {
+      "id": "e554e88b-f980-4ec9-af36-3c8821688448",
+      "userId": "***",
+      "searchDate": "2026-11-11T16:45:38.838Z",
+      "networkCount": "5",
+      "reason": "Assault Investigation"
+    },
+    {
+      "id": "c88dab3d-fff3-442e-bc04-4fc0f83a12eb",
+      "userId": "***",
+      "searchDate": "2026-11-11T17:53:38.472Z",
+      "networkCount": "6",
+      "reason": "Shooting"
+    },
+    {
+      "id": "515f4761-b76a-449b-91a9-429bcdc67b61",
+      "userId": "***",
+      "searchDate": "2026-11-11T21:36:54.706Z",
+      "networkCount": "582",
+      "reason": "4000a1"
+    },
+    {
+      "id": "be77d942-588c-40e0-a16e-6dcf1519fee0",
+      "userId": "***",
+      "searchDate": "2026-11-13T06:21:21.808Z",
+      "networkCount": "1",
+      "reason": "Suspect vehicle"
+    },
+    {
+      "id": "c0a61fdf-569c-47b6-bee5-cc94dd776046",
+      "userId": "***",
+      "searchDate": "2026-11-13T08:40:00.516Z",
+      "networkCount": "635",
+      "reason": "suspect vehicle"
+    },
+    {
+      "id": "de32fa20-ad64-49d8-82eb-e129fe4ac2fe",
+      "userId": "***",
+      "searchDate": "2026-11-13T16:30:10.829Z",
+      "networkCount": "1",
+      "reason": "10851"
+    },
+    {
+      "id": "1c52a5c4-541f-4248-919e-50df344e35e8",
+      "userId": "***",
+      "searchDate": "2026-11-14T05:20:54.887Z",
+      "networkCount": "593",
+      "reason": "1030 SVE"
+    },
+    {
+      "id": "6ee1f63a-dd32-40f0-975b-cb8c8d4cd87e",
+      "userId": "***",
+      "searchDate": "2026-11-14T06:01:57.760Z",
+      "networkCount": "593",
+      "reason": "1030 SVE"
+    },
+    {
+      "id": "7e7579aa-2834-48c5-8542-2261637f8a8a",
+      "userId": "***",
+      "searchDate": "2026-11-14T08:05:32.793Z",
+      "networkCount": "593",
+      "reason": "BRANDISH SUS Car"
+    },
+    {
+      "id": "37f983ca-7f3c-4b1a-b971-df4b89258ae4",
+      "userId": "***",
+      "searchDate": "2026-11-14T08:58:48.645Z",
+      "networkCount": "1",
+      "reason": "1154"
+    },
+    {
+      "id": "e463b980-bf58-4275-8a88-14e6a55a5c9b",
+      "userId": "***",
+      "searchDate": "2026-11-14T09:00:11.996Z",
+      "networkCount": "1",
+      "reason": "1154"
+    },
+    {
+      "id": "1fde3239-eb55-4d8f-a8ee-09f32dcd4e3e",
+      "userId": "***",
+      "searchDate": "2026-11-15T20:42:18.726Z",
+      "networkCount": "593",
+      "reason": "Suspect vehicle"
+    },
+    {
+      "id": "fbf1905b-698e-455b-b70e-b2dda864e3fb",
+      "userId": "***",
+      "searchDate": "2026-11-16T17:59:10.868Z",
+      "networkCount": "1",
+      "reason": "side show"
+    },
+    {
+      "id": "f25a5f96-03cb-44e6-bafd-84c7e8a8a5e1",
+      "userId": "***",
+      "searchDate": "2026-11-16T18:02:21.027Z",
+      "networkCount": "6",
+      "reason": "side show"
+    },
+    {
+      "id": "bfdf2585-39cc-4320-8485-d25fb7fbc28f",
+      "userId": "***",
+      "searchDate": "2026-11-16T23:53:01.948Z",
+      "networkCount": "591",
+      "reason": "Subject vehicle"
+    },
+    {
+      "id": "aa4579aa-eb11-4bc5-9644-1920a02cf58c",
+      "userId": "***",
+      "searchDate": "2026-11-16T23:56:43.291Z",
+      "networkCount": "591",
+      "reason": "Subject veh"
+    },
+    {
+      "id": "0793a34b-77d3-4dce-8b1e-0cbe87ae8324",
+      "userId": "***",
+      "searchDate": "2026-11-17T03:13:30.020Z",
+      "networkCount": "635",
+      "reason": "SJPD 2800 felony suspect"
+    },
+    {
+      "id": "c3e5696c-763a-4b7e-839f-874784bfb24f",
+      "userId": "***",
+      "searchDate": "2026-11-18T21:36:24.201Z",
+      "networkCount": "1",
+      "reason": "20002"
+    },
+    {
+      "id": "5eec31ad-6898-4851-8b22-9830ce1c804f",
+      "userId": "***",
+      "searchDate": "2026-11-18T22:43:21.476Z",
+      "networkCount": "1",
+      "reason": "20002"
+    },
+    {
+      "id": "8b1d9240-5b43-4d8a-8880-eaadc3a80932",
+      "userId": "***",
+      "searchDate": "2026-11-19T02:28:05.867Z",
+      "networkCount": "591",
+      "reason": "20002"
+    },
+    {
+      "id": "970aecea-6fbb-4074-8c6b-ca9f8c74cc19",
+      "userId": "***",
+      "searchDate": "2026-11-19T02:32:39.496Z",
+      "networkCount": "591",
+      "reason": "20002"
+    },
+    {
+      "id": "02e322d6-f205-43f4-b1bd-1878bb753a5f",
+      "userId": "***",
+      "searchDate": "2026-11-19T03:31:22.497Z",
+      "networkCount": "1",
+      "reason": "10852"
+    },
+    {
+      "id": "2f5ac0ea-be65-481f-aa6e-3540cef2a9ad",
+      "userId": "***",
+      "searchDate": "2026-11-19T17:41:26.327Z",
+      "networkCount": "1",
+      "reason": "Cold plated"
+    },
+    {
+      "id": "266ffa2b-5f84-44f3-ba82-4dd270db663e",
+      "userId": "***",
+      "searchDate": "2026-11-19T20:38:44.330Z",
+      "networkCount": "632",
+      "reason": "288 sus"
+    },
+    {
+      "id": "733484d1-e678-47ac-b7b7-fabff3654831",
+      "userId": "***",
+      "searchDate": "2026-11-19T20:56:11.866Z",
+      "networkCount": "2",
+      "reason": "288 suspect"
+    },
+    {
+      "id": "3c5362d4-35d1-4e70-b88b-dd57e122caa5",
+      "userId": "***",
+      "searchDate": "2026-11-19T21:41:25.399Z",
+      "networkCount": "1",
+      "reason": "288 suspect"
+    },
+    {
+      "id": "e0a1a9c3-99e1-4d49-bd25-47b6b2b72b57",
+      "userId": "***",
+      "searchDate": "2026-11-19T22:48:33.057Z",
+      "networkCount": "632",
+      "reason": "288 suspect"
+    },
+    {
+      "id": "027f54b2-9c16-4f0d-94a5-52299d0c1fae",
+      "userId": "***",
+      "searchDate": "2026-11-20T01:20:15.110Z",
+      "networkCount": "589",
+      "reason": "RWC"
+    },
+    {
+      "id": "3284ba3b-036b-4198-a21f-3b69ec72b9f7",
+      "userId": "***",
+      "searchDate": "2026-11-20T05:13:12.724Z",
+      "networkCount": "6",
+      "reason": "r/o violation"
+    },
+    {
+      "id": "8392f27b-d05e-48a8-a2ae-bd04b662d746",
+      "userId": "***",
+      "searchDate": "2026-11-21T01:30:55.130Z",
+      "networkCount": "1",
+      "reason": "20001 cvc"
+    },
+    {
+      "id": "9afc0533-0ce3-40b9-ac0e-d493656740cb",
+      "userId": "***",
+      "searchDate": "2026-11-21T01:38:01.257Z",
+      "networkCount": "591",
+      "reason": "Hit and run"
+    },
+    {
+      "id": "029dbcf0-fafb-4271-846a-aa81bce90717",
+      "userId": "***",
+      "searchDate": "2026-11-21T01:47:50.737Z",
+      "networkCount": "1",
+      "reason": "cvc 20001"
+    },
+    {
+      "id": "68c23266-69ec-44ea-b51c-ac89b76e0370",
+      "userId": "***",
+      "searchDate": "2026-11-21T02:28:37.193Z",
+      "networkCount": "1",
+      "reason": "273.6(a) PC"
+    },
+    {
+      "id": "12b5602a-f98d-4b08-9fc1-78a076e59f4c",
+      "userId": "***",
+      "searchDate": "2026-11-21T04:08:34.884Z",
+      "networkCount": "1",
+      "reason": "273.6(a) PC"
+    },
+    {
+      "id": "57b8703f-95c3-417e-b0ac-1402d2a3f8cb",
+      "userId": "***",
+      "searchDate": "2026-11-21T05:17:05.789Z",
+      "networkCount": "583",
+      "reason": "487"
+    },
+    {
+      "id": "f1cf8063-0e7c-4f18-a73c-7ffc84b0c391",
+      "userId": "***",
+      "searchDate": "2026-11-21T05:22:41.968Z",
+      "networkCount": "1",
+      "reason": "487"
+    },
+    {
+      "id": "db19da8b-181a-4391-9617-7b636688c912",
+      "userId": "***",
+      "searchDate": "2026-11-21T23:03:31.458Z",
+      "networkCount": "1",
+      "reason": "20001"
+    },
+    {
+      "id": "84b88568-e342-489a-864b-4fc19bd10641",
+      "userId": "***",
+      "searchDate": "2026-11-21T23:57:52.361Z",
+      "networkCount": "1",
+      "reason": "Shoplift"
+    },
+    {
+      "id": "b316fd8e-b774-4bb9-8b66-30d062b3a1bd",
+      "userId": "***",
+      "searchDate": "2026-11-22T00:02:26.969Z",
+      "networkCount": "591",
+      "reason": "Shoplift"
+    },
+    {
+      "id": "a9e37a0e-ce0f-46a5-b858-2395efd1878a",
+      "userId": "***",
+      "searchDate": "2026-11-22T12:14:32.644Z",
+      "networkCount": "590",
+      "reason": "Suspect driver"
+    },
+    {
+      "id": "67ccc72f-6e35-409e-b63e-24c3dc9f967b",
+      "userId": "***",
+      "searchDate": "2026-11-23T21:53:35.406Z",
+      "networkCount": "630",
+      "reason": "r/o violation"
+    },
+    {
+      "id": "a4e27ccf-ecdf-4e80-8ac8-832a718d2089",
+      "userId": "***",
+      "searchDate": "2026-11-24T01:32:26.499Z",
+      "networkCount": "1",
+      "reason": "10852"
+    },
+    {
+      "id": "f4288f6b-5be8-46f7-b8ef-08890a018e7b",
+      "userId": "***",
+      "searchDate": "2026-11-25T04:03:12.009Z",
+      "networkCount": "630",
+      "reason": "27.3.5"
+    },
+    {
+      "id": "b6ef1dce-6072-4ea7-8d27-63af606fc46a",
+      "userId": "***",
+      "searchDate": "2026-11-25T04:03:15.432Z",
+      "networkCount": "1",
+      "reason": "investigation"
+    },
+    {
+      "id": "3dcb264d-d023-4016-928d-d40ea1e19ca1",
+      "userId": "***",
+      "searchDate": "2026-11-25T04:04:34.298Z",
+      "networkCount": "1",
+      "reason": "INVESTIGATION"
+    },
+    {
+      "id": "c6ece686-ef1f-4aa0-ba1d-db57b15ffff8",
+      "userId": "***",
+      "searchDate": "2026-11-25T04:07:31.771Z",
+      "networkCount": "589",
+      "reason": "DV"
+    },
+    {
+      "id": "52418b4f-fc66-4ac8-b5da-98dc621cbdf9",
+      "userId": "***",
+      "searchDate": "2026-11-25T05:26:27.735Z",
+      "networkCount": "1",
+      "reason": "investigation"
+    },
+    {
+      "id": "fe42be00-9cc3-48c6-9f11-03677cac5df5",
+      "userId": "***",
+      "searchDate": "2026-11-25T17:39:44.528Z",
+      "networkCount": "1",
+      "reason": "bolo"
+    },
+    {
+      "id": "9b053932-c589-486e-b2df-d7426a89907a",
+      "userId": "***",
+      "searchDate": "2026-11-25T19:08:30.977Z",
+      "networkCount": "631",
+      "reason": "bolo"
+    },
+    {
+      "id": "898c9f1d-612a-4c91-b3d3-8f5b6fb2fb0a",
+      "userId": "***",
+      "searchDate": "2026-11-25T19:12:12.753Z",
+      "networkCount": "590",
+      "reason": "BOLO"
+    },
+    {
+      "id": "9dfd518b-26e6-44ce-bff6-99df9f38cb4a",
+      "userId": "***",
+      "searchDate": "2026-11-25T20:06:25.939Z",
+      "networkCount": "590",
+      "reason": "BOLO"
+    },
+    {
+      "id": "fd234174-cc7b-4f95-b93c-4fde49567d3e",
+      "userId": "***",
+      "searchDate": "2026-11-25T21:16:54.489Z",
+      "networkCount": "590",
+      "reason": "BOLO"
+    },
+    {
+      "id": "e5478f0b-b882-4cb2-9253-6ef6aeac5635",
+      "userId": "***",
+      "searchDate": "2026-11-26T14:58:07.062Z",
+      "networkCount": "1",
+      "reason": "2800"
+    },
+    {
+      "id": "c000689c-c25d-4814-974c-67bd668eaffb",
+      "userId": "***",
+      "searchDate": "2026-11-27T13:29:59.412Z",
+      "networkCount": "1",
+      "reason": "246"
+    },
+    {
+      "id": "567ec45d-89ac-485c-8db8-e3b9273c95b9",
+      "userId": "***",
+      "searchDate": "2026-11-27T14:23:33.607Z",
+      "networkCount": "1",
+      "reason": "215 pc"
+    },
+    {
+      "id": "b8f848a6-003e-48df-8511-217370082339",
+      "userId": "***",
+      "searchDate": "2026-11-27T14:24:00.876Z",
+      "networkCount": "1",
+      "reason": "215"
+    },
+    {
+      "id": "1ca5e50f-f1cd-4b32-abfb-b70457c0efc0",
+      "userId": "***",
+      "searchDate": "2026-11-27T17:38:49.513Z",
+      "networkCount": "590",
+      "reason": "BOLO"
+    },
+    {
+      "id": "15b7f267-5c1d-40f1-be65-85d88f32d779",
+      "userId": "***",
+      "searchDate": "2026-11-27T17:40:06.150Z",
+      "networkCount": "590",
+      "reason": "20002"
+    },
+    {
+      "id": "d96ba0da-6a47-4e3c-9953-d5c0d1ab9851",
+      "userId": "***",
+      "searchDate": "2026-11-29T12:03:48.909Z",
+      "networkCount": "590",
+      "reason": "Investigation"
+    },
+    {
+      "id": "c858919b-784e-4c98-8d0a-a61ec0dfee48",
+      "userId": "***",
+      "searchDate": "2026-11-29T21:27:24.451Z",
+      "networkCount": "1",
+      "reason": "Suspect vehicle"
+    },
+    {
+      "id": "32e16dd7-bfbd-4905-895a-9f4d24c92771",
+      "userId": "***",
+      "searchDate": "2026-12-01T01:39:57.663Z",
+      "networkCount": "1",
+      "reason": "245"
+    },
+    {
+      "id": "47cab609-600e-4d4c-8171-d2257d069b1e",
+      "userId": "***",
+      "searchDate": "2026-12-01T18:52:10.331Z",
+      "networkCount": "583",
+      "reason": "374.3"
+    },
+    {
+      "id": "395d8de5-b601-446a-bff5-309d01b5214d",
+      "userId": "***",
+      "searchDate": "2026-12-01T19:31:52.857Z",
+      "networkCount": "630",
+      "reason": "10851"
+    },
+    {
+      "id": "c2ff1f15-e861-4d62-8315-bdc70dd0ec84",
+      "userId": "***",
+      "searchDate": "2026-12-01T19:33:02.938Z",
+      "networkCount": "589",
+      "reason": "10851"
+    },
+    {
+      "id": "87b7c652-2430-4234-a3fe-a4bbf4c0e669",
+      "userId": "***",
+      "searchDate": "2026-12-01T23:46:24.112Z",
+      "networkCount": "1",
+      "reason": "investigation"
+    }
+  ],
+  "integrity": {
+    "search_audit_csv": {
+      "row_count": 91,
+      "date_resets": 0,
+      "date_ordering": "ascending",
+      "duplicate_ids": 0,
+      "date_span": {
+        "first": "2026-11-02T13:55:17.559000+00:00",
+        "last": "2026-12-01T23:46:24.112000+00:00",
+        "min": "2026-11-02T13:55:17.559000+00:00",
+        "max": "2026-12-01T23:46:24.112000+00:00"
+      }
+    }
+  }
+}
