@@ -1,0 +1,55 @@
+{
+  "title": "Security-breach policy, breach notices since 9/1/2026, and two audit logs released in September 2026 (W012541, W013377, W013439)",
+  "summary": "Asks the San Mateo Police Department for five things.\n\nItem 1: the written policies and procedures of the Department and of the City for responding to a release of personal or protected information to someone not authorized to receive it, including any procedures established under Policy 806.6(c).\n\nItems 2 to 4 cover September 1, 2026 to the date of the response. Item 2: each notice given under Policy 805.9 or Civil Code § 1798.29 to a person whose information was in a record the Department released in response to a public records request, including any sample copy sent to the Attorney General. Item 3: each record tracking, documenting or reporting a breach of security incident under Policy 806.6(d) that concerns such a record. Item 4: any record of a decision that notice was not required, or would be delayed, for any such release.\n\nItem 5: the complete Flock audit logs for June 1–30, 2024 and for March 5, 2026, with the License Plate column unredacted, limited to the plate numbers the Department already disclosed in its September 2026 releases.\n\nThe background paragraphs quote the City's September 24, 2026 response to W013439-091426 on the privacy of license plates. They state that audit files released under W012541-041426 and W013377-090426 publicly disclosed the plate numbers that were searched (about 2,300 plate searches covering roughly 500 plates in the first, and 104 covering 19 in the second), that the requester reported this on September 29 and October 5, and that the Department reissued both logs on October 17 and November 20 with messages citing Gov. Code § 7923.600. They also state that a W013439 file showing a person's name with a driver's license number was replaced on September 24 as \"released in error,\" and that an October 12 question about notifying the people affected has not been answered.\n\nOn item 5 the request says it is not seeking any new plate numbers, and asks that a single response state both whether those plate numbers are exempt, and on what ground, and whether the Department has met its data-breach obligations (items 2 to 4). It quotes Gov. Code § 7922.000 and § 7921.505(b). For items 1 to 4 it excludes the personal information of members of the public.\n\nPolicy numbers in the request follow the manual posted on the City's website in December 2026; the request notes that the manual posted in September numbered the same sections 809.9 and 811.6.",
+  "tags": [
+    "pra-process",
+    "audit-compliance"
+  ],
+  "policy_promises": [
+    {
+      "policy": "SMPD Policy 805.9 (Security Breaches; numbered 809.9 in the September 2026 manual)",
+      "quote": "The Records Supervisor shall ensure notice is given anytime there is a reasonable belief an unauthorized person has acquired either unencrypted personal identifying information or encrypted personal information along with the encryption key or security credential stored in any Department information system (Civil Code § 1798.29).",
+      "tests": "Whether any notice was given to a person whose information was in a record released in response to a public records request since September 1, 2026 (item 2), and whether any decision that notice was not required or would be delayed was recorded (item 4)."
+    },
+    {
+      "policy": "SMPD Policy 806.6(c) (Security of Protected Information; numbered 811.6 in the September 2026 manual)",
+      "quote": "Establishing procedures to provide for the preparation, prevention, detection, analysis, and containment of security incidents, including computer attacks.",
+      "tests": "Whether written procedures exist beyond the policy manual (item 1)."
+    },
+    {
+      "policy": "SMPD Policy 806.6(d)",
+      "quote": "Tracking, documenting, and reporting all breach of security incidents to the Chief of Police and appropriate authorities.",
+      "tests": "Whether any of the releases was tracked, documented or reported as a breach of security incident (item 3)."
+    },
+    {
+      "policy": "Gov. Code § 7922.000",
+      "quote": "An agency shall justify withholding any record by demonstrating that the record in question is exempt under express provisions of this division, or that on the facts of the particular case the public interest served by not disclosing the record clearly outweighs the public interest served by disclosure of the record.",
+      "tests": "Which ground the Department gives for the License Plate column in the two logs (item 5)."
+    },
+    {
+      "policy": "Gov. Code § 7921.505(b)",
+      "quote": "if a state or local agency discloses to a member of the public a public record that is otherwise exempt from this division, this disclosure constitutes a waiver of the exemptions specified in",
+      "tests": "How Gov. Code § 7923.600, which § 7920.505(a)(2) places on the waiver list, is applied to values the Department has already released (item 5)."
+    }
+  ],
+  "prior_pra_refs": [
+    {
+      "ref": "W013439-091426",
+      "relation": "context",
+      "note": "The City's September 24, 2026 response letter is quoted on the privacy of license plates. A file released under that request the same day was replaced after the City wrote that it \"was released in error.\""
+    },
+    {
+      "ref": "W012541-041426",
+      "relation": "context",
+      "note": "The June 1–30, 2024 audit log was produced under this request. It was reissued on November 20, 2026 as two half-month files, with a message citing Gov. Code § 7923.600."
+    },
+    {
+      "ref": "W013377-090426",
+      "relation": "context",
+      "note": "The March 5, 2026 audit log was produced under this request. It was reissued on October 17, 2026 with a message citing Gov. Code § 7923.600."
+    }
+  ],
+  "filed_because": "Records released under earlier requests disclosed searched license plate numbers and, in one case, a person's name with a driver's license number, and the Department has not said whether anyone affected was notified. This request asks for the breach-response policies, notices and incident records together with the two audit logs already released, so that one response covers both the Department's position on those plate numbers and its breach-response records.",
+  "status_override": null,
+  "notes": "Filed 2026-12-04 at 7:09 PM; auto-acknowledged the same minute and forwarded to department(s) for processing. Addressed to the San Mateo Police Department. 10-day statutory determination due 2026-12-14."
+}
