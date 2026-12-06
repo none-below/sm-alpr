@@ -1,0 +1,85 @@
+{
+  "url": "https://www.krem.com/article/news/nation-world/colorado-police-officer-follows-mother-and-teens-for-miles-after-false-flock-camera-alert/507-14273875-1f46-4207-b6e2-b52d7057f52b",
+  "source_domain": "krem.com",
+  "tier": 2,
+  "stance": "unknown",
+  "title": "Colorado police officer follows mother and teens for miles, pulls them over at gunpoint after false Flock camera alert",
+  "byline": "Spencer Soicher (KUSA)",
+  "published_at": "2026-12-04T18:19:57Z",
+  "fetched_at": "2026-12-05T17:10:43Z",
+  "discovered_by": "rss:krem.com",
+  "scanner_verdict": "REVIEW REQUIRED \u2014 19 pts, HIGH/CRITICAL findings",
+  "scanner_score": 19,
+  "content_hash": "e3698aaa6a533fad3941da0ac48ea51618a36274b59ffb1bd9e1e0a210c4b165",
+  "paths": {
+    "html": "assets/articles/krem.com/article-news-nation-world-colorado-police-officer-follows-mother-and-teens-for-m_6c0747a8.html",
+    "meta": "assets/articles/krem.com/article-news-nation-world-colorado-police-officer-follows-mother-and-teens-for-m_6c0747a8.meta.json",
+    "pdf": "assets/articles/krem.com/article-news-nation-world-colorado-police-officer-follows-mother-and-teens-for-m_6c0747a8.pdf",
+    "txt": "assets/articles/krem.com/article-news-nation-world-colorado-police-officer-follows-mother-and-teens-for-m_6c0747a8.txt"
+  },
+  "wayback_url": "https://web.archive.org/web/20261205171055/https://www.krem.com/watch",
+  "wayback_timestamp": "20261205171055",
+  "wayback_source": "saved",
+  "pdf_status": "rendered",
+  "tags": [
+    "genre:investigative",
+    "incident:false-positive",
+    "incident:wrongful-stop",
+    "outcome:terminated",
+    "scope:local",
+    "vendor:flock"
+  ],
+  "agencies": [
+    "8171a2b1-544d-544d-8a90-31029959bd72",
+    "8ba7c038-a01d-5359-9eeb-5c3a6faa8458",
+    "56f9a46f-863a-5d77-b2c9-72403bb11a8e"
+  ],
+  "agency_candidates": [
+    {
+      "agency_id": "8171a2b1-544d-544d-8a90-31029959bd72",
+      "display_name": "Spokane WA PD",
+      "state": "WA",
+      "score": 8.2,
+      "matched_forms": [
+        "Spokane"
+      ]
+    },
+    {
+      "agency_id": "8ba7c038-a01d-5359-9eeb-5c3a6faa8458",
+      "display_name": "Denver Police Department",
+      "state": "CO",
+      "score": 3.7,
+      "matched_forms": [
+        "Denver"
+      ]
+    },
+    {
+      "agency_id": "56f9a46f-863a-5d77-b2c9-72403bb11a8e",
+      "display_name": "Old",
+      "state": null,
+      "score": 2.1,
+      "matched_forms": [
+        "Old"
+      ]
+    }
+  ],
+  "primary_subject_agency_ids": [],
+  "summary": "A Gunnison, Colorado police officer followed a mother and two teens and conducted a felony traffic stop at gunpoint after a Flock camera misread a license plate, despite dispatch twice confirming no stolen-vehicle record. The Gunnison Police Department acknowledged concerns, and days after the stop the police and sheriff's office stopped responding to Flock alerts; the county had already voted to end its Flock contract on Sept. 15.",
+  "key_quotes": [
+    {
+      "quote": "A Colorado police officer followed a mother and two teenagers through town after a false Flock license plate camera alert, kept following when dispatch found no record of a stolen car, and stopped them with his gun drawn",
+      "paragraph_idx": 8
+    },
+    {
+      "quote": "Twelve days before the stop, on Sept. 15, the Gunnison County commissioners voted to approve written notice ending the county's Flock contract.",
+      "paragraph_idx": 28
+    },
+    {
+      "quote": "On Sept. 30, three days after the stop, the police department and sheriff's office stopped responding to Flock alerts",
+      "paragraph_idx": 30
+    }
+  ],
+  "curation_status": "enriched",
+  "curated_at": "2026-12-05T17:14:43Z",
+  "article_id": "art_6c0747a8469b"
+}
