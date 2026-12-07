@@ -56,11 +56,12 @@ HEADER_RE = re.compile(
     re.MULTILINE,
 )
 # Year is optional: staff sometimes write "no later than 11/11." with none.
+# A stray comma happens too: "no later than, 12/17/2026" (W012541, 2026-12-03).
 PROMISED_NUMERIC_RE = re.compile(
-    r"no later than (\d{1,2}/\d{1,2}(?:/\d{2,4})?)\b", re.IGNORECASE
+    r"no later than,?\s+(\d{1,2}/\d{1,2}(?:/\d{2,4})?)\b", re.IGNORECASE
 )
 PROMISED_MONTHNAME_RE = re.compile(
-    r"no later than (January|February|March|April|May|June|July|"
+    r"no later than,?\s+(January|February|March|April|May|June|July|"
     r"August|September|October|November|December)\s+(\d{1,2})(?:st|nd|rd|th)?"
     r"(?:[,\s]+(\d{4}))?",
     re.IGNORECASE,

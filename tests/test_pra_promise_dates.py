@@ -26,6 +26,8 @@ def _agency(ts, body):
     ("updates no later than 11/11/2026.", "2026-11-11"),
     # Yearless (W012686, 2026-10-28) — takes the message's year.
     ("updates no later than 11/11.", "2026-11-11"),
+    # Stray comma after "than" (W012541, 2026-12-03).
+    ("updates no later than, 12/17/2026.", "2026-12-17"),
 ])
 def test_numeric_promise_forms(body, expected):
     msgs = [_agency("2026-10-28T18:10:00", body)]
