@@ -2,7 +2,7 @@
 
 Public City of San Mateo council records and Axon's published standard terms, collected 2026-10-22 for the
 Axon ALPR amendment (Oct 5, 2026, item 12). SMPD's ALPR policy and procedure are listed separately under
-"SMPD ALPR Policy 463 and SOP 205" at the end. `Policy_463_ALPR_2025-12-23.pdf` and
+"SMPD ALPR Policy 463 and SOP 205" near the end, and the full policy manual under "SMPD Policy Manual (full)". `Policy_463_ALPR_2025-12-23.pdf` and
 `SOP_205_ALPR_2026-03-06.pdf` were added earlier (see `git log` for this folder).
 
 How the City's files were fetched:
@@ -57,3 +57,19 @@ The date in each new filename is the Lexipol copyright date printed in the docum
 |---|---|---|---|---|---|---|
 | `Policy_463_ALPR_2026-09-11.pdf` | Policy 463, Automated License Plate Readers (ALPRs), 5 pp. Compared with the 2025/12/22 text (`Policy_463_ALPR_2025-12-23.pdf`), only § 463.2.1 and § 463.8 changed. § 463.8 is retitled "ALPR Data Sharing" and adds Approval Criteria, Denial Criteria, Periodic Review, Suspension or Termination and Documentation provisions for in-state network-sharing relationships. | https://www.cityofsanmateo.org/DocumentCenter/View/107284/Automated-License-Plate-Readers-ALPRs-Policy-463 | 2026/09/11 | 2026-09-22 11:39:28 PDT | 2026-10-25 | `16de735ecd841a2a7e4fd8563422f73842b9a807d9cc4710cd4f4c8a03bc2d83` |
 | `SOP_205_ALPR_2026-09-21.pdf` | Procedure 205, Automated License Plate Reader Operating Procedure, 4 pp. Replaced the 2026/03/06 text (`SOP_205_ALPR_2026-03-06.pdf`) at the same URL. § 205.5 now says audits "should be completed monthly" and go to the Chief of Police; the Vigilant/Motorola VehicleManager paragraph is removed. | https://www.cityofsanmateo.org/DocumentCenter/View/102451/Automated-License-Plate-Reader-Operating-Procedure | 2026/09/21 | 2026-09-22 11:33:54 PDT | 2026-10-25 | `2587add7186984ae5ed6c41e0142a4151b87c5f5b29c2af2b8333ccade5a62c9` |
+
+## SMPD Policy Manual (full)
+
+The whole Lexipol manual, fetched with plain curl from the City's DocumentCenter. The City replaces it in place at the
+same id, so the SHA-256 identifies the edition. The date in the filename is the Lexipol copyright date in the footer.
+
+| File | Document | Source URL | Lexipol date | PDF CreationDate | Fetched | SHA-256 |
+|---|---|---|---|---|---|---|
+| `Policy_Manual_2026-09-28.pdf` | San Mateo Police Department Policy Manual, 920 pp. Policy 463 (ALPRs) begins on p. 489. Policy 809, Records Maintenance and Release, begins on p. 646; § 809.9 Security Breaches (notice of a breach, form and manner of notice) is on pp. 651–652. | https://www.cityofsanmateo.org/DocumentCenter/View/79089/San-Mateo-PD-Policy-Manual | 2026/09/28 | 2026-09-28 19:10:59 -05:00 | 2026-09-30 | `499c1ab41f0c459a968964d6028b09ef404a7c4212b9253b96b0ebc75886e883` |
+
+Notes:
+- By 2026-12-04 the same URL served a 932-page edition stamped 2026/11/19 (SHA-256 `9d6e8d53…`). In that edition
+  809 is a different policy and Security Breaches is § 805.9, with the same text.
+- The Wayback Machine has no copy of the 2026/09/28 edition. Its 2026 captures of this URL are from 2026-02-13,
+  2026-04-03, 2026-06-08 (edition stamped 2026/05/21, 907 pp; Security Breaches is § 810.9 there, with the same text)
+  and 2026-12-02 (the 2026/11/19 edition).
