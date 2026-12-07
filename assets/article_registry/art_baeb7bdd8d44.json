@@ -1,0 +1,106 @@
+{
+  "url": "https://timesofsandiego.com/tech/2026/11/13/flock-safety-backlash-san-diego-council-moves-to-turn-off-license-plate-reader-cameras/",
+  "source_domain": "timesofsandiego.com",
+  "tier": 2,
+  "stance": "neutral",
+  "title": "After Flock Safety backlash, San Diego could become largest city to shut off all ALPR cameras",
+  "byline": "Tessa Balc \u2022 Times of San Diego",
+  "published_at": "2026-11-13T23:48:56+00:00",
+  "fetched_at": "2026-12-06T17:08:06Z",
+  "discovered_by": "bing:alpr",
+  "scanner_verdict": "REVIEW REQUIRED \u2014 132 pts, HIGH/CRITICAL findings",
+  "scanner_score": 132,
+  "content_hash": "8102eec7881d21000bba202d3673c5fd8e0e98c0c57b164263be0e21b84862ab",
+  "paths": {
+    "html": "assets/articles/timesofsandiego.com/tech-2026-11-13-flock-safety-backlash-san-diego-council-moves-to-turn-off-licens_baeb7bdd.html",
+    "meta": "assets/articles/timesofsandiego.com/tech-2026-11-13-flock-safety-backlash-san-diego-council-moves-to-turn-off-licens_baeb7bdd.meta.json",
+    "txt": "assets/articles/timesofsandiego.com/tech-2026-11-13-flock-safety-backlash-san-diego-council-moves-to-turn-off-licens_baeb7bdd.txt"
+  },
+  "wayback_url": "https://web.archive.org/web/20261206170811/https://timesofsandiego.com/tech/2026/11/13/flock-safety-backlash-san-diego-council-moves-to-turn-off-license-plate-reader-cameras/",
+  "wayback_timestamp": "20261206170811",
+  "wayback_source": "saved",
+  "pdf_status": "skipped-requests-fallback",
+  "tags": [
+    "genre:investigative",
+    "incident:false-positive",
+    "incident:misuse",
+    "outcome:reconsidering",
+    "policy:audit",
+    "scope:local",
+    "vendor:axon",
+    "vendor:flock"
+  ],
+  "agencies": [
+    "a17a8e7d-6ebb-50e2-ad83-14ecd689e810",
+    "ddca091b-bdea-5711-8eda-e1b175ebe7ad"
+  ],
+  "agency_candidates": [
+    {
+      "agency_id": "a17a8e7d-6ebb-50e2-ad83-14ecd689e810",
+      "display_name": "Los Angeles CA PD",
+      "state": "CA",
+      "score": 3.033,
+      "matched_forms": [
+        "Los Angeles Police",
+        "Los Angeles Police Department"
+      ]
+    },
+    {
+      "agency_id": "ddca091b-bdea-5711-8eda-e1b175ebe7ad",
+      "display_name": "San Diego CA PD",
+      "state": "CA",
+      "score": 1.7,
+      "matched_forms": [
+        "San Diego Police Department"
+      ]
+    },
+    {
+      "agency_id": "29060c81-ed62-5e02-b2b0-d7aad0341aaf",
+      "display_name": "San Diego CA PD is not sharing data with any partner networks. Policy & Trust",
+      "state": "CA",
+      "score": 1.7,
+      "matched_forms": [
+        "San Diego Police Department"
+      ]
+    },
+    {
+      "agency_id": "2329d5a6-b311-56d2-bd0b-3d6caa375ab0",
+      "display_name": "Chula Vista CA PD",
+      "state": "CA",
+      "score": 1.55,
+      "matched_forms": [
+        "Chula Vista Police"
+      ]
+    },
+    {
+      "agency_id": "56f9a46f-863a-5d77-b2c9-72403bb11a8e",
+      "display_name": "Old",
+      "state": null,
+      "score": 1.05,
+      "matched_forms": [
+        "Old"
+      ]
+    }
+  ],
+  "primary_subject_agency_ids": [
+    "ddca091b-bdea-5711-8eda-e1b175ebe7ad"
+  ],
+  "summary": "The San Diego City Council is scheduled to vote Monday on whether to shut off all 505 of its automated license plate reader cameras, a move that would make it the largest U.S. city to do so. Two councilmembers recently withdrew support following revelations that SDPD used ALPRs to track a domestic violence victim and after false-hit incidents, giving opponents a veto-proof majority; Mayor Todd Gloria said he will not veto a shutdown. A shutdown would not immediately cancel the city's Flock/Ubicquia contract, which runs through 2028.",
+  "key_quotes": [
+    {
+      "quote": "San Diego could become the largest city to suspend the use of all its automated license plate readers. On Monday, the city council could vote to turn off all 505 of its cameras.",
+      "paragraph_idx": 6
+    },
+    {
+      "quote": "Campillo's reversal came after he learned that the San Diego Police Department used ALPRs to track a domestic violence victim during an internal affairs investigation where they suspected an officer of having a sexual encounter with her",
+      "paragraph_idx": 10
+    },
+    {
+      "quote": "If the council decides to not authorize an updated ALPR use policy Monday, this would require the city to shut off all ALPR cameras. But the council's decision would not end San Diego's contract with Flock Safety.",
+      "paragraph_idx": 15
+    }
+  ],
+  "curation_status": "enriched",
+  "curated_at": "2026-12-06T17:10:54Z",
+  "article_id": "art_baeb7bdd8d44"
+}
