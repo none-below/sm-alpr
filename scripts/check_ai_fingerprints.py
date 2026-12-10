@@ -19,7 +19,9 @@ Usage:
 
 Options:
   --style       also flag stylistic tells (em dashes, stock phrases, mixed
-                quote styles). Advisory only; never fails without --strict.
+                quote styles, dense clause-joining colons/semicolons, and
+                phrases that recur across the text). Advisory only; never
+                fails without --strict.
   --fix         remove hidden characters, normalise non-standard spaces, and
                 strip citation residue and AI utm params. Files are rewritten
                 in place; stdin is written back to stdout. Never touches
@@ -187,6 +189,171 @@ STYLE_RULES = (
     ),
 )
 
+# Document-level voice checks (--style). They count what a one-line regex
+# can't: colons and semicolons joining clauses all through the prose, and one
+# turn of phrase recurring section after section. Prose that has had its em
+# dashes and adjectives stripped and been compressed into one register tends
+# to show both, and a reviewer who counts them will quote the numbers.
+# Code and data files are skipped: their colons and semicolons are syntax.
+NON_PROSE_SUFFIXES = (".py", ".js", ".mjs", ".ts", ".sh", ".json", ".jsonl", ".yml",
+                      ".yaml", ".toml", ".css", ".html", ".sql", ".cfg", ".ini", ".csv")
+VOICE_MIN_WORDS = 300       # below this, a per-1,000-word rate is noise
+COLONS_PER_1K = 10.0
+SEMICOLONS_PER_1K = 10.0
+# A phrase is reported at 4 uses, or once per 2,500 words of prose if that's
+# more, so a long report isn't flagged for chance repeats.
+PHRASE_MIN_COUNT = 4
+PHRASE_WORDS_PER_HIT = 2500
+PHRASE_MAX_REPORTED = 8
+
+FENCE_RE = re.compile(r"^\s*(?:```|~~~)")
+INLINE_CODE_RE = re.compile(r"`[^`\n]*`")
+LINK_TARGET_RE = re.compile(r"\]\([^)\s]*\)")
+ENTITY_RE = re.compile(r"&#?\w+;")
+LEAD_MARKER_RE = re.compile(r"^\s*(?:(?:[-*+]|\d+[.)])\s+)*")
+JOIN_COLON_RE = re.compile(r"(?<=[\w)\]\"'*\u201d\u2019]):(?=[ \t]+\S)")
+JOIN_SEMICOLON_RE = re.compile(r";(?=[ \t]+\S)")
+TOKEN_RE = re.compile(r"[\w'\u2019-]+")
+CLAUSE_SPLIT_RE = re.compile(r"([.!?;:,()\[\]\"\u201c\u201d\u2014\u2013]|\*\*|\s-\s)")
+# Function words, plus the glue nouns of stock English ("as well as", "in
+# order to", "the number of"), so that only phrases with a real content word
+# are counted.
+FUNCTION_WORDS = frozenset("""
+a an the this these that those its it's their his her our your my it they them we he
+she you of in on at to for from by with as before after into onto over under about
+between through during without within across against along among upon per via and or
+but nor so if than then when while where which who whom whose what how why is are was
+were be been being do does did done has have had having not no any each every all some
+one more most only also both either neither such there here can could will would should
+may might must shall well order number part end case fact due based according same other
+time way lot kind sort rather instead least first last even just very much many
+""".split())
+
+
+def _front_matter_end(lines: list[str]) -> int:
+    """Line count of a leading '---' YAML block, or 0 if there isn't one."""
+    if not lines or lines[0].strip() != "---":
+        return 0
+    for i, line in enumerate(lines[1:50], 2):
+        if line.strip() in ("---", "..."):
+            return i
+    return 0
+
+
+def _prose_lines(lines: list[str], ignore: set[int] | None) -> list[tuple[int, str]]:
+    """Running prose only: no code fences, tables, headings, quoted text,
+    HTML, front matter, inline code, link targets, URLs or entities."""
+    out, in_fence, skip_to = [], False, _front_matter_end(lines)
+    for lineno, raw in enumerate(lines, 1):
+        line = raw.rstrip("\r")
+        if lineno <= skip_to or (ignore and lineno in ignore):
+            continue
+        if FENCE_RE.match(line):
+            in_fence = not in_fence
+            continue
+        s = line.strip()
+        if in_fence or not s or s.startswith(("|", "#", ">", "<")):
+            continue
+        s = LINK_TARGET_RE.sub("]", s)
+        s = URL_RE.sub(" ", INLINE_CODE_RE.sub(" ", s))
+        out.append((lineno, ENTITY_RE.sub(" ", s)))
+    return out
+
+
+def _is_label_colon(line: str, idx: int) -> bool:
+    """'Source: ...', '**Why:** ...', '- Bottom line: ...' are labels, not
+    clauses joined by a colon."""
+    if line.find(":") != idx:
+        return False
+    head = LEAD_MARKER_RE.sub("", line[:idx]).replace("*", "").replace("_", " ")
+    return len(TOKEN_RE.findall(head)) <= 3
+
+
+def _punctuation_density(prose: list[tuple[int, str]], label: str) -> list[Finding]:
+    words = sum(len(TOKEN_RE.findall(s)) for _, s in prose)
+    if words < VOICE_MIN_WORDS:
+        return []
+    out = []
+    for code, pattern, limit, name in (
+        ("colon-density", JOIN_COLON_RE, COLONS_PER_1K, "colons"),
+        ("semicolon-density", JOIN_SEMICOLON_RE, SEMICOLONS_PER_1K, "semicolons"),
+    ):
+        hits = [lineno for lineno, s in prose for m in pattern.finditer(s)
+                if not (name == "colons" and _is_label_colon(s, m.start()))]
+        rate = 1000 * len(hits) / words
+        if rate > limit:
+            out.append(Finding(
+                label, hits[0], 1, WARN, code,
+                f"{len(hits)} {name} joining clauses in {words} words of prose "
+                f"({rate:.0f} per 1,000; flagged above {limit:.0f}). Uniform, compressed "
+                f"syntax is a tell; use periods, commas or a rewrite, and don't trade "
+                f"em dashes for {name}",
+                None,
+            ))
+    return out
+
+
+def _repeated_phrases(prose: list[tuple[int, str]], label: str) -> list[Finding]:
+    """Three- and four-word phrases with a content word that recur
+    PHRASE_MIN_COUNT+ times. Proper nouns, numbers and identifiers are left
+    out: repeating a name or a record number is normal."""
+    counts: dict[str, int] = {}
+    first: dict[str, int] = {}
+    words_total = sum(len(TOKEN_RE.findall(s)) for _, s in prose)
+    floor = max(PHRASE_MIN_COUNT, -(-words_total // PHRASE_WORDS_PER_HIT))
+    for lineno, s in prose:
+        sentence_start = True
+        for piece in CLAUSE_SPLIT_RE.split(LEAD_MARKER_RE.sub("", s)):
+            if CLAUSE_SPLIT_RE.fullmatch(piece):
+                sentence_start = sentence_start or piece in ".!?:"
+                continue
+            toks: list[str | None] = []
+            for tok in TOKEN_RE.findall(piece):
+                skip = (any(c.isdigit() or c == "_" for c in tok)
+                        or (tok[:1].isupper() and not sentence_start)
+                        or not tok.strip("-'\u2019"))
+                toks.append(None if skip else tok.lower().replace("\u2019", "'"))
+                sentence_start = False
+            for n in (3, 4):
+                for i in range(len(toks) - n + 1):
+                    gram = toks[i:i + n]
+                    if None in gram:
+                        continue
+                    stops = sum(t in FUNCTION_WORDS for t in gram)
+                    # All glue ("one of the") or mostly nouns ("audit log
+                    # entries") is ordinary; a framing phrase is in between.
+                    if stops == n or stops < n - stops:
+                        continue
+                    key = " ".join(gram)
+                    counts[key] = counts.get(key, 0) + 1
+                    first.setdefault(key, lineno)
+
+    ranked = sorted((k for k, c in counts.items() if c >= floor),
+                    key=lambda k: (-counts[k], -len(k.split()), first[k]))
+    kept: list[str] = []
+    for k in ranked:
+        words = k.split()
+        if any(_overlaps(words, other.split()) and counts[other] >= counts[k] for other in kept):
+            continue
+        kept.append(k)
+        if len(kept) == PHRASE_MAX_REPORTED:
+            break
+    return [Finding(label, first[k], 1, WARN, "repeated-phrase",
+                    f"'{k}' appears {counts[k]} times (first here); a recurring turn of "
+                    f"phrase is a tell, so vary it or name the specific thing", None)
+            for k in kept]
+
+
+def _overlaps(a: list[str], b: list[str]) -> bool:
+    """True when one phrase contains the other, or the two are one longer
+    repeated phrase seen through shifted windows."""
+    joined_a, joined_b = f" {' '.join(a)} ", f" {' '.join(b)} "
+    if joined_a in joined_b or joined_b in joined_a:
+        return True
+    k = min(len(a), len(b)) - 1
+    return k >= 2 and (a[:k] == b[-k:] or a[-k:] == b[:k])
+
+
 ODD_SPACE_CHARS = re.compile(r"[\u00a0\u1680\u2000-\u200a\u202f\u205f\u3000]")
 STRIP_CHARS = re.compile(
     r"[\u200b\u200c\u2060\u180e\u2061-\u2064\u200e\u200f\u061c\u202a-\u202e\u2066-\u2069"
@@ -299,6 +466,10 @@ def scan_text(text: str, label: str, *, style: bool = False, snippets: bool = Tr
 
     if style:
         findings.extend(_mixed_quotes(lines, label, snippets))
+        if not label.lower().endswith(NON_PROSE_SUFFIXES):
+            prose = _prose_lines(lines, ignore_lines)
+            findings.extend(_punctuation_density(prose, label))
+            findings.extend(_repeated_phrases(prose, label))
     findings.sort(key=lambda f: (f.line, f.col))
     return findings
 

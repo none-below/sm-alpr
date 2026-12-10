@@ -97,6 +97,65 @@ def test_mixed_quotes_flagged_in_style_mode():
     assert (fp.WARN, "mixed-quotes") not in codes('All "straight" here.', style=True)
 
 
+def _joined(sep, n=40):
+    """n sentences whose two clauses are joined by sep, about 9 words each."""
+    return "\n".join(f"The city kept log{i} for years{sep} nobody checked it." for i in range(n))
+
+
+def _filler(n):
+    """n words that can't form a repeated phrase (every token has a digit)."""
+    return " ".join(f"word{i}" for i in range(n)) + "."
+
+
+def test_colon_and_semicolon_density_flag_compressed_prose():
+    assert (fp.WARN, "colon-density") in codes(_joined(":"), style=True)
+    assert (fp.WARN, "semicolon-density") in codes(_joined(";"), style=True)
+    assert codes(_joined(":")) == []  # opt-in, like the other style rules
+
+
+@pytest.mark.parametrize("text", [
+    _joined("."),                                   # same prose, periods
+    "\n".join(f"Source{i}: the city kept that log for years." for i in range(40)),  # labels
+    _joined(":", n=5),                              # too short to rate
+    "```\n" + _joined(":") + "\n```",               # code block
+    "\n".join(f"| log{i}: x | y; z |" for i in range(40)) + "\n" + _filler(400),  # table
+    "Met at 10:30, see https://e.org/a:b;c=1 and `a: b`.\n" * 40 + _filler(400),
+])
+def test_density_ignores_labels_code_tables_times_and_short_text(text):
+    found = {c for _, c in codes(text, style=True)}
+    assert not found & {"colon-density", "semicolon-density"}
+
+
+def test_density_skips_code_files():
+    findings = fp.scan_text(_joined(";"), "module.py", style=True)
+    assert not any(f.code.endswith("-density") for f in findings)
+
+
+def test_repeated_phrase_flags_a_recurring_turn_of_phrase():
+    verbs = ("appears", "turns up", "shows", "recurs", "sits")
+    text = "\n".join(f"Case{i} {v} in these records." for i, v in enumerate(verbs))
+    hits = [f for f in fp.scan_text(text, "t", style=True) if f.code == "repeated-phrase"]
+    assert [f.message.split(" appears")[0] for f in hits] == ["'in these records'"]
+    assert "5 times" in hits[0].message and hits[0].line == 1
+
+
+@pytest.mark.parametrize("text", [
+    "Staff at San Mateo Police Department said no.\n" * 6,   # proper nouns
+    "\n".join(f"Row{i} was one of the first." for i in range(6)),  # all glue words
+    "\n".join(f"Row{i} has audit log entries." for i in range(6)),  # noun phrase
+    "\n".join(f"Case{i} sits in these records." for i in range(3)),  # under 4
+])
+def test_repeated_phrase_ignores_names_glue_and_rare_repeats(text):
+    assert "repeated-phrase" not in {c for _, c in codes(text, style=True)}
+
+
+def test_repeated_phrase_floor_scales_with_length():
+    long_four = _filler(12000) + "\n" + "\n".join(f"Case{i} sits in these records." for i in range(4))
+    long_five = long_four + "\nCase9 sits in these records."
+    assert "repeated-phrase" not in {c for _, c in codes(long_four, style=True)}
+    assert "repeated-phrase" in {c for _, c in codes(long_five, style=True)}
+
+
 def test_fix_strips_mechanical_fingerprints():
     dirty = (
         "Intro\u200b text\u00a0here.:content" "Reference[oai" "cite:0]{index=0}\n"
