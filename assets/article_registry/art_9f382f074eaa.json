@@ -1,0 +1,138 @@
+{
+  "url": "https://www.kron4.com/news/bay-area/mayor-lurie-announces-bill-to-crack-down-on-public-safety-camera-misuse/",
+  "source_domain": "kron4.com",
+  "tier": 2,
+  "stance": "neutral",
+  "title": "Mayor Lurie announces bill to crack down on public safety camera misuse",
+  "byline": "Ethan Galbraith",
+  "published_at": "2026-12-07T18:54:24+00:00",
+  "fetched_at": "2026-12-09T05:37:02Z",
+  "discovered_by": "rss:kron4.com",
+  "scanner_verdict": "REVIEW REQUIRED \u2014 176 pts, HIGH/CRITICAL findings",
+  "scanner_score": 176,
+  "content_hash": "a49ae2dd99c90819311b1ac275d25d1166bfe41ad7ca365ee7c4be910445838f",
+  "paths": {
+    "html": "assets/articles/kron4.com/news-bay-area-mayor-lurie-announces-bill-to-crack-down-on-public-safety-camera-m_9f382f07.html",
+    "meta": "assets/articles/kron4.com/news-bay-area-mayor-lurie-announces-bill-to-crack-down-on-public-safety-camera-m_9f382f07.meta.json",
+    "txt": "assets/articles/kron4.com/news-bay-area-mayor-lurie-announces-bill-to-crack-down-on-public-safety-camera-m_9f382f07.txt"
+  },
+  "wayback_url": "https://www.kron4.com/news/bay-area/mayor-lurie-announces-bill-to-crack-down-on-public-safety-camera-misuse/",
+  "wayback_timestamp": null,
+  "wayback_source": "existing",
+  "pdf_status": "skipped-curl-fallback",
+  "tags": [
+    "vendor:flock"
+  ],
+  "agencies": [
+    "14b510e3-7bde-5474-8249-6ef49a16cfc5",
+    "6f2b98a1-957a-5dc9-935c-7b8127a223d6",
+    "03e33852-8173-5c02-acb9-f1acace99988",
+    "6607f630-2279-5b12-b723-b94b16c81122",
+    "a29eba9e-f2fa-5e83-ab92-fe06b02179ca",
+    "e1cd8f7f-abbd-536c-b8a5-f5516061c4b0",
+    "f3866ffe-6c4a-5218-98e6-1ff479d9ef18",
+    "93a2f97c-bf79-5ba7-be50-3bc3d7fe7dfd",
+    "c7534013-784e-5c7b-8acb-b88b2ad8dfbe",
+    "3b78d3ac-8681-5883-bdbc-97b96ee98f92"
+  ],
+  "agency_candidates": [
+    {
+      "agency_id": "14b510e3-7bde-5474-8249-6ef49a16cfc5",
+      "display_name": "San Francisco CA PD",
+      "state": "CA",
+      "score": 11.233,
+      "matched_forms": [
+        "San Francisco"
+      ]
+    },
+    {
+      "agency_id": "6f2b98a1-957a-5dc9-935c-7b8127a223d6",
+      "display_name": "Oakland CA PD",
+      "state": "CA",
+      "score": 10.783,
+      "matched_forms": [
+        "Oakland",
+        "Oakland Police"
+      ]
+    },
+    {
+      "agency_id": "03e33852-8173-5c02-acb9-f1acace99988",
+      "display_name": "Port Of Oakland (CA)",
+      "state": "CA",
+      "score": 7.083,
+      "matched_forms": [
+        "Oakland"
+      ]
+    },
+    {
+      "agency_id": "6607f630-2279-5b12-b723-b94b16c81122",
+      "display_name": "Richmond CA PD",
+      "state": "CA",
+      "score": 4.9,
+      "matched_forms": [
+        "Richmond"
+      ]
+    },
+    {
+      "agency_id": "a29eba9e-f2fa-5e83-ab92-fe06b02179ca",
+      "display_name": "Richmond CA PD is not sharing data with any partner networks.",
+      "state": "CA",
+      "score": 4.9,
+      "matched_forms": [
+        "Richmond"
+      ]
+    },
+    {
+      "agency_id": "e1cd8f7f-abbd-536c-b8a5-f5516061c4b0",
+      "display_name": "San Jose CA PD",
+      "state": "CA",
+      "score": 3.767,
+      "matched_forms": [
+        "San Jose"
+      ]
+    },
+    {
+      "agency_id": "f3866ffe-6c4a-5218-98e6-1ff479d9ef18",
+      "display_name": "Oakland IL PD",
+      "state": "IL",
+      "score": 3.7,
+      "matched_forms": [
+        "Oakland Police"
+      ]
+    },
+    {
+      "agency_id": "93a2f97c-bf79-5ba7-be50-3bc3d7fe7dfd",
+      "display_name": "Oakland TN PD",
+      "state": "TN",
+      "score": 3.7,
+      "matched_forms": [
+        "Oakland Police"
+      ]
+    },
+    {
+      "agency_id": "c7534013-784e-5c7b-8acb-b88b2ad8dfbe",
+      "display_name": "Foster City CA PD",
+      "state": "CA",
+      "score": 2.683,
+      "matched_forms": [
+        "Foster City"
+      ]
+    },
+    {
+      "agency_id": "3b78d3ac-8681-5883-bdbc-97b96ee98f92",
+      "display_name": "Metropolitan Washington DC PD",
+      "state": "DC",
+      "score": 2.667,
+      "matched_forms": [
+        "Washington"
+      ]
+    }
+  ],
+  "primary_subject_agency_ids": [],
+  "summary": null,
+  "key_quotes": [],
+  "curation_status": "needs_review",
+  "curated_at": "2026-12-09T05:37:10Z",
+  "article_id": "art_9f382f074eaa",
+  "curation_error": "BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'You have reached your specified API usage limits. You will regain access on 2027-01-01 at 00:00 UTC.'}, 'request_id': 'req_011ChqcQkNAcrCaDpNTDdcwN'}"
+}
