@@ -1,0 +1,40 @@
+{
+  "title": "Flock/Axon communications naming the requester or his requests (follow-up to the W012686 release)",
+  "summary": "Filed the day after the December 9, 2026 W012686 release showed that on May 7, 2026 SMPD sent Flock Safety the full text of W012686, two earlier requests, the requester's April 22 message, his name and email address, and asked Flock to \"share any responsive records, screenshots, logs, or documentation.\"\n\nItem 1 asks for emails to, from or copied to any flocksafety.com address since January 1, 2026 that contain the requester's identifiers or any of his request reference numbers. Item 2 is the same for axon.com. Item 3 asks for calendar entries and meeting invitations with a Flock or Axon attendee and the same terms. The request limits itself to one keyword search of the City's email and calendar systems, the kind of search the City's own PRA Procedures (W012790) describe.\n\nThe policy questions (PRA procedures, requester-information sharing, the City Privacy Policy) are split out into W014064-121026 so the documents don't wait on the email review.",
+  "tags": [
+    "pra-process",
+    "vendor-disclosure"
+  ],
+  "policy_promises": [
+    {
+      "policy": "City of San Mateo Privacy Policy (cityofsanmateo.org/652)",
+      "quote": "The City will not and does not intentionally disclose any personal information about our customers to any third parties or outside the City except as required by law or by the consent of the person providing the information.",
+      "tests": "How often, and with what content, the City has sent a requester's identity or requests to Flock or Axon."
+    },
+    {
+      "policy": "City PRA Procedures (DRAFT, as of 11/21/2024; W012790)",
+      "quote": "If the request is unclear, seek CLARIFICATION from the requestor.",
+      "tests": "Whether staff took requests to the vendor instead of to the requester."
+    }
+  ],
+  "prior_pra_refs": [
+    {
+      "ref": "W012686-050726",
+      "relation": "follow-up",
+      "note": "The December 9, 2026 release of the May 7 SMPD-to-Flock email thread prompted this request. Records already produced there are excluded."
+    },
+    {
+      "ref": "W012790-052526",
+      "relation": "cites",
+      "note": "Source of the PRA Procedures quoted for the keyword-search method."
+    },
+    {
+      "ref": "W014064-121026",
+      "relation": "companion",
+      "note": "Filed the same minute; carries the policy items so they can be produced without waiting for this email search."
+    }
+  ],
+  "filed_because": "The W012686 release showed the Department sent a requester's name, email and requests to the vendor those requests concern, without asking him to clarify. This request finds the rest of that correspondence with Flock and Axon.",
+  "status_override": null,
+  "notes": "Filed 2026-12-10 11:52 AM on GovQA; auto-acknowledged and forwarded to department(s). 10-day determination due 2026-12-20, a Sunday, so it rolls to Monday 2026-12-21 (Code Civ. Proc. §§ 12, 12a)."
+}
