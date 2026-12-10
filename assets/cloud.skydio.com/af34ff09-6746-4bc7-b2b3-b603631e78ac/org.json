@@ -1,0 +1,64 @@
+{
+  "agency_id": "684c2432-b5ab-5c9e-9bc7-6dd9df1e3b2f",
+  "agency_name": "Newport Beach Police Department (CA)",
+  "dashboards": [
+    {
+      "access": "public",
+      "created": "2026-12-09T23:05:08Z",
+      "id": "815dbdf31bbc402fbba3e1422f621093",
+      "title": "Newport Beach Police Department (CA) Drone Flights",
+      "url": "https://www.arcgis.com/apps/dashboards/815dbdf31bbc402fbba3e1422f621093"
+    }
+  ],
+  "description": "Feature service for Newport Beach Police Department (CA)",
+  "events": [
+    {
+      "date": "2026-12-10",
+      "event": "listed"
+    },
+    {
+      "dashboard": "815dbdf31bbc402fbba3e1422f621093",
+      "date": "2026-12-10",
+      "event": "dashboard_published",
+      "title": "Newport Beach Police Department (CA) Drone Flights"
+    },
+    {
+      "agency_id": "684c2432-b5ab-5c9e-9bc7-6dd9df1e3b2f",
+      "basis": "name+role+state+extent",
+      "date": "2026-12-10",
+      "event": "linked"
+    }
+  ],
+  "first_seen": "2026-12-10",
+  "flights": {
+    "count": 3,
+    "duplicates": 0,
+    "first_takeoff": "2026-12-09T03:14:26Z",
+    "last_takeoff": "2026-12-09T16:48:08Z",
+    "unhashed": 0
+  },
+  "layer": {
+    "fields": [
+      "ObjectId",
+      "flight_id",
+      "vehicle_serial",
+      "dock_serial",
+      "user_email",
+      "takeoff",
+      "landing",
+      "external_id",
+      "description",
+      "flight_purpose",
+      "operation_id",
+      "organization_id",
+      "Shape__Length"
+    ]
+  },
+  "listed": true,
+  "match": "name+role+state+extent",
+  "org_id": "af34ff09-6746-4bc7-b2b3-b603631e78ac",
+  "ori": [
+    "CA0301400"
+  ],
+  "service_url": "https://services7.arcgis.com/mnhQTdIYDA7UoY2l/arcgis/rest/services/af34ff09-6746-4bc7-b2b3-b603631e78ac-production/FeatureServer"
+}
