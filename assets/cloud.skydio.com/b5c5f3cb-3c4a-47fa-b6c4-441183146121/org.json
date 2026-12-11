@@ -1,0 +1,64 @@
+{
+  "agency_id": "19f7b6cc-d156-57a7-9f61-a0e846b224f2",
+  "agency_name": "Whittier Police Department (CA)",
+  "dashboards": [
+    {
+      "access": "public",
+      "created": "2026-12-10T19:37:17Z",
+      "id": "18e63544dc2e4742a814c57ea76e4195",
+      "title": "Whittier Police Department (CA) Drone Flights",
+      "url": "https://www.arcgis.com/apps/dashboards/18e63544dc2e4742a814c57ea76e4195"
+    }
+  ],
+  "description": "Feature service for Whittier Police Department (CA)",
+  "events": [
+    {
+      "date": "2026-12-11",
+      "event": "listed"
+    },
+    {
+      "dashboard": "18e63544dc2e4742a814c57ea76e4195",
+      "date": "2026-12-11",
+      "event": "dashboard_published",
+      "title": "Whittier Police Department (CA) Drone Flights"
+    },
+    {
+      "agency_id": "19f7b6cc-d156-57a7-9f61-a0e846b224f2",
+      "basis": "name+role+state+extent",
+      "date": "2026-12-11",
+      "event": "linked"
+    }
+  ],
+  "first_seen": "2026-12-11",
+  "flights": {
+    "count": 1,
+    "duplicates": 0,
+    "first_takeoff": "2026-09-15T18:42:04Z",
+    "last_takeoff": "2026-09-15T18:42:04Z",
+    "unhashed": 0
+  },
+  "layer": {
+    "fields": [
+      "ObjectId",
+      "flight_id",
+      "vehicle_serial",
+      "dock_serial",
+      "user_email",
+      "takeoff",
+      "landing",
+      "external_id",
+      "description",
+      "flight_purpose",
+      "operation_id",
+      "organization_id",
+      "Shape__Length"
+    ]
+  },
+  "listed": true,
+  "match": "name+role+state+extent",
+  "org_id": "b5c5f3cb-3c4a-47fa-b6c4-441183146121",
+  "ori": [
+    "CA0197600"
+  ],
+  "service_url": "https://services7.arcgis.com/mnhQTdIYDA7UoY2l/arcgis/rest/services/b5c5f3cb-3c4a-47fa-b6c4-441183146121-production/FeatureServer"
+}
