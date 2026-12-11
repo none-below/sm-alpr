@@ -1,15 +1,7 @@
 {
   "agency_id": null,
   "agency_name": "Elgin Police Department DOCK TRIAL",
-  "dashboards": [
-    {
-      "access": "public",
-      "created": "2025-05-27T17:06:14Z",
-      "id": "1aac882182574327b7e7179fce6169a4",
-      "title": "Elgin Police Department DOCK TRIAL Drone Flights",
-      "url": "https://www.arcgis.com/apps/dashboards/1aac882182574327b7e7179fce6169a4"
-    }
-  ],
+  "dashboards": [],
   "description": "Feature service for Elgin Police Department DOCK TRIAL",
   "events": [
     {
@@ -20,6 +12,16 @@
       "dashboard": "1aac882182574327b7e7179fce6169a4",
       "date": "2026-10-18",
       "event": "dashboard_published",
+      "title": "Elgin Police Department DOCK TRIAL Drone Flights"
+    },
+    {
+      "date": "2026-12-11",
+      "event": "unlisted"
+    },
+    {
+      "dashboard": "1aac882182574327b7e7179fce6169a4",
+      "date": "2026-12-11",
+      "event": "dashboard_removed",
       "title": "Elgin Police Department DOCK TRIAL Drone Flights"
     }
   ],
@@ -48,7 +50,7 @@
       "Shape__Length"
     ]
   },
-  "listed": true,
+  "listed": false,
   "match": null,
   "org_id": "a2deee69-aec6-43c4-aec0-3216f145f696",
   "ori": [],
