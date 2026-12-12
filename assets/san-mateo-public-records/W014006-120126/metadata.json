@@ -1,0 +1,24 @@
+{
+  "title": "Flight logs, FAA notifications, SGI requests and NOTAM requests for eleven drone flights on 2026-11-30",
+  "summary": "Asks for records about eleven San Mateo Police Department drone flights on 2026-11-30, each identified by flight ID. The request opens by citing FAA Certificate of Waiver No. 91.113-2026-00187 (effective 2026-03-11).\n\n- Item 1: the flight log for each listed flight, including timestamped position and altitude, in its native electronic format.\n- Item 2: each notification the Department sent to San Francisco International Airport air traffic control or any other FAA facility about a listed flight, including email to the FAA's SFO support address, and any reply. The request adds that a search of Department mailboxes for messages to or from faa.gov addresses on 2026-11-30 and 2026-12-01 should locate any that are held as email.\n- Item 3: each Special Governmental Interest request the Department submitted to the FAA for a listed flight, and the FAA's response.\n- Item 4: each NOTAM request the Department made for drone operations on 2026-11-30, and the NOTAM issued in response.\n\nThe request asks for records in native format and for the legal authority behind any withholding.",
+  "tags": [
+    "uas"
+  ],
+  "policy_promises": [
+    {
+      "policy": "FAA Certificate of Waiver No. 91.113-2026-00187, Special Provision 31",
+      "quote": "For emergency operations where the PSO needs to exceed the limitations of this COW, a request for a Special Governmental Interest COA/Waiver must be submitted to the FAA's Systems Operations Support Center",
+      "tests": "Did the Department submit a Special Governmental Interest request for any of the eleven flights (item 3)? The request notes that a \"no responsive records\" answer would mean it did not request emergency approval for any of them."
+    }
+  ],
+  "prior_pra_refs": [
+    {
+      "ref": "W014005-120126",
+      "relation": "companion",
+      "note": "Filed two minutes earlier. Asks for the Department's FAA airspace authorizations, its waiver applications and the airspace settings on its drones and docks."
+    }
+  ],
+  "filed_because": "Companion to W014005-120126, which asks for the Department's standing FAA authorizations. This request takes one day of flights and asks for the per-flight records: the logs with altitude, any notice to air traffic control, any Special Governmental Interest request and any NOTAM.",
+  "status_override": null,
+  "notes": "Filed 2026-12-01 (portal receipt 12/1/2026 1:13 PM); auto-acknowledged two seconds later and forwarded to department(s) for processing. Statutory determination due 2026-12-11.\n\nClosed 2026-12-11 (Lt. Anthony Riccardi; portal timestamp 4:23 PM; message history 3 messages), on the due date and a minute before W014005-120126, with the same text: \"We have made a good faith and diligent effort to complete your request, in which responsive records have been collected. These records are available on the San Mateo Records Request Portal.\" The City \"now considers this record request W014006-120126 closed.\" The response does not go through the four items and cites no exemption.\n\nWhen the portal was scraped on 2026-12-11 at about 10:45 PM, it listed no files under this request, so this folder has the message history only."
+}

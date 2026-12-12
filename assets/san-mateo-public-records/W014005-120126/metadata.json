@@ -1,0 +1,34 @@
+{
+  "title": "FAA airspace authorizations, waiver applications and drone airspace settings (SFO Class B and San Carlos Class D)",
+  "summary": "Asks for the San Mateo Police Department's FAA paperwork for drone operations in controlled airspace, and for the airspace settings on its drones and docks. The request opens by citing FAA Certificate of Waiver No. 91.113-2026-00187 (effective 2026-03-11, for drone operations beyond visual line of sight) and the UAS section of the Department's military equipment use policy.\n\n- Item 1: each FAA certificate of authorization (FAA Form 7711-1), airspace authorization or letter of agreement the Department has held, current or expired, for drone operations in San Francisco International Airport Class B airspace or San Carlos Airport Class D airspace, with its attachments and operating-area maps.\n- Item 2: each application the Department, or a vendor acting for it, submitted to the FAA for the waiver or for any record in item 1.\n- Item 3: the airspace and geofence settings currently in effect for the Department's drones and docks, including any setting that applies FAA UAS Facility Maps, any altitude ceiling and any custom geofence files (an export, screenshot or configuration record).\n- Item 4: the change history or audit log for those settings since the Department began using drone docks.\n\nThe request asks for records in native format and for the legal authority behind any withholding.",
+  "tags": [
+    "uas"
+  ],
+  "policy_promises": [
+    {
+      "policy": "Military equipment use policy, UAS section (approved by the City Council in 2022)",
+      "quote": "Any use of a UAS will be in strict accordance with constitutional and privacy rights and Federal Aviation Administration (FAA) regulations.",
+      "tests": "Which FAA authorizations has the Department held for the controlled airspace over San Mateo (item 1)?"
+    },
+    {
+      "policy": "FAA Certificate of Waiver No. 91.113-2026-00187, Special Provision 14",
+      "quote": "An airspace authorization must be obtained through CAPS/CADZ, at https://caps.faa.gov/coaportal, for any flights: ... b. above the UASFM grid heights",
+      "tests": "Has the Department held an airspace authorization for flights above the facility-map altitudes (item 1)? The request notes that a \"no responsive records\" answer would mean it has never held one for that airspace."
+    },
+    {
+      "policy": "FAA Certificate of Waiver No. 91.113-2026-00187, Special Provision 11.a",
+      "quote": "the area of operation, as described in the waiver application",
+      "tests": "Does the Department hold a copy of the application that defines its approved area of operation (item 2)?"
+    }
+  ],
+  "prior_pra_refs": [
+    {
+      "ref": "W014006-120126",
+      "relation": "companion",
+      "note": "Filed two minutes later. Asks for the flight logs, FAA notifications, Special Governmental Interest requests and NOTAM requests for eleven drone flights on 2026-11-30."
+    }
+  ],
+  "filed_because": "The Department's FAA waiver for flights beyond visual line of sight says a separate airspace authorization is needed above the facility-map altitudes, and it ties operations to the area described in the waiver application. This request asks for those authorizations and applications, and for the settings that apply the facility maps and altitude limits on the Department's drones and docks.",
+  "status_override": null,
+  "notes": "Filed 2026-12-01 (portal receipt 12/1/2026 1:11 PM); auto-acknowledged two seconds later and forwarded to department(s) for processing. Statutory determination due 2026-12-11.\n\nClosed 2026-12-11 (Lt. Anthony Riccardi; portal timestamp 4:24 PM; message history 3 messages), on the due date: \"We have made a good faith and diligent effort to complete your request, in which responsive records have been collected. These records are available on the San Mateo Records Request Portal.\" The City \"now considers this record request W014005-120126 closed.\" The response does not go through the four items and cites no exemption.\n\nWhen the portal was scraped on 2026-12-11 at about 10:45 PM, it listed no files under this request, so this folder has the message history only."
+}
