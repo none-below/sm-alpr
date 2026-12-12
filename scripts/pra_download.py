@@ -26,6 +26,12 @@ Regular use:
 After downloading, run OCR to refresh sidecars:
   uv run python scripts/ocr_sidecar.py --staged
 
+Files over GitHub's 100 MiB limit (drone video, for example) can't be
+committed. The script writes <name>.stub.json beside such a download, with
+its size and SHA-256. Commit the stub and move the file itself out of the
+worktree; later runs skip a stubbed attachment instead of downloading it
+again. See scripts/pra_stubs.py.
+
 Config lives at ~/.config/sm-alpr/pra_config.json.
 Auth state lives at ~/.config/sm-alpr/pra_auth.json (not in repo).
 
@@ -57,6 +63,11 @@ from urllib.parse import urljoin, urlparse, parse_qs
 import fitz  # pymupdf, for PDF text fingerprinting
 
 from playwright.sync_api import sync_playwright, TimeoutError as PWTimeout, Page
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from pra_stubs import (  # noqa: E402
+    GIT_FILE_LIMIT, StubMismatch, stubbed_names, write_stub,
+)
 
 
 VERBOSE = False
@@ -997,6 +1008,31 @@ def skip_by_name(existing: set[str], label: str, anchors_with_label: int) -> boo
     return copies >= anchors_with_label
 
 
+def is_stubbed(stubbed: set[str], label: str) -> bool:
+    """True when the attachment has a stub (see pra_stubs): its bytes are kept
+    outside the repo, so it is skipped rather than downloaded again."""
+    return label in stubbed or sanitize(label) in stubbed
+
+
+def stub_if_oversized(saved: Path) -> Path | None:
+    """Write a stub beside a download too large to commit and say what to do
+    with the file. Returns the stub's path, or None for a file under the
+    limit."""
+    size = saved.stat().st_size
+    if size <= GIT_FILE_LIMIT:
+        return None
+    try:
+        stub = write_stub(saved)
+    except StubMismatch as e:
+        err(f"       CONTENT DIFFERS FROM STUB: {e}. "
+            f"Kept the download and left the stub as it was.")
+        return None
+    warn(f"       {saved.name} is {size / 1024 / 1024:,.0f} MiB, over GitHub's "
+         f"100 MiB file limit. Commit {stub.name} and move the file out of "
+         f"the worktree.")
+    return stub
+
+
 DOCLIKE_EXTS = (".pdf", ".doc", ".docx", ".xls", ".xlsx", ".zip", ".csv",
                 ".png", ".jpg", ".jpeg", ".txt", ".eml")
 
@@ -1479,8 +1515,10 @@ def process_request(page: Page, home_url: str, request_id: str,
     folder = PRA_ROOT / request_id
     folder.mkdir(parents=True, exist_ok=True)
     existing = local_pdf_names(folder)
+    stubbed = stubbed_names(folder)
     print(f"{_c('→', 'bold')} {_c(request_id, 'bold')}: "
-          f"{len(existing)} existing PDF(s)")
+          f"{len(existing)} existing PDF(s)"
+          + (f", {len(stubbed)} stubbed file(s)" if stubbed else ""))
 
     if not _goto_request_section(page, home_url, request_id, "details"):
         err(f"   could not open Details for {request_id} — skipping")
@@ -1574,10 +1612,13 @@ def process_request(page: Page, home_url: str, request_id: str,
                 file_status("skipped", f"{target_label} (requester email artifact)")
                 continue
 
-            if skip_by_name(existing, target_label,
+            if skip_by_name(existing | stubbed, target_label,
                             label_counts.get(target_label, 1)):
                 counts["skipped"] += 1
-                file_status("skipped", target_label)
+                file_status("skipped",
+                            f"{target_label} (stub)"
+                            if is_stubbed(stubbed, target_label)
+                            else target_label)
                 continue
 
             result = save_pdf_via_click(page, target_el, folder=folder,
@@ -1600,6 +1641,7 @@ def process_request(page: Page, home_url: str, request_id: str,
                 continue
             counts[state] += 1
             file_status(state, saved.name)
+            stub_if_oversized(saved)
 
         _print_summary(counts)
 

@@ -32,6 +32,7 @@ from urllib.parse import quote
 import fitz  # pymupdf
 
 sys.path.insert(0, str(Path(__file__).parent))
+from pra_stubs import is_stub, read_stub, stubbed_names  # noqa: E402
 from pra_tags import TAGS  # noqa: E402
 
 ROOTS = [
@@ -595,8 +596,14 @@ def find_attachments(folder, url_prefix):
     derived build artifacts (``metadata.json``, ``audit_rows.json``), and
     dotfiles. Returns ``[{name, url}]`` where ``url`` is a GitHub-rendered
     link to the file.
+
+    A produced file too large to commit is represented by its stub (see
+    ``pra_stubs``): it is listed under its own name with ``url: None`` plus
+    the ``bytes`` and ``sha256`` the stub records. The stub file itself is
+    not listed, and neither is a local copy of the file sitting beside it.
     """
     out = []
+    stubbed = stubbed_names(folder)
     for p in sorted(folder.iterdir()):
         if not p.is_file():
             continue
@@ -605,6 +612,17 @@ def find_attachments(folder, url_prefix):
         if p.name.startswith("."):
             continue
         if SIDECAR_RE.search(p.name):
+            continue
+        if p.name in stubbed:
+            continue
+        if is_stub(p.name):
+            stub = read_stub(p)
+            out.append({
+                "name": stub["name"],
+                "url": None,
+                "bytes": stub["bytes"],
+                "sha256": stub["sha256"],
+            })
             continue
         out.append({
             "name": p.name,

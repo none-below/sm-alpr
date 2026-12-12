@@ -27,6 +27,9 @@ from collections import defaultdict
 from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).parent))
+from pra_stubs import STUB_SUFFIX  # noqa: E402
+
 REGISTRY_PATH = Path("docs/data/pra_registry.json")
 OUTPUT_PATH = Path("docs/data/pra_productivity.json")
 ASSETS_ROOT = Path("assets/san-mateo-public-records")
@@ -69,6 +72,10 @@ def is_production_file(name):
     portal-message-history PDF (which gets re-exported with every refresh and
     is the conversation log itself, not produced content)."""
     if name in SKIP_NAMES:
+        return False
+    if name.endswith(STUB_SUFFIX):
+        # A pra_stubs placeholder for a file kept outside the repo. Its commit
+        # date is when the stub was written, not when the file was produced.
         return False
     if name.startswith("."):
         return False
