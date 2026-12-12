@@ -77,6 +77,11 @@ function focusFile(praId, filename, autoView) {
   }
 }
 
+function formatFileSize(bytes) {
+  if (bytes >= 1e9) return (bytes / 1e9).toFixed(2) + ' GB';
+  return Math.round(bytes / 1e6) + ' MB';
+}
+
 function renderFileItem(a, praId) {
   const name = typeof a === 'string' ? a : a.name;
   const url = typeof a === 'object' ? a.url : null;
@@ -86,6 +91,14 @@ function renderFileItem(a, praId) {
     li.appendChild(el('a', { href: url, target: '_blank', rel: 'noopener' }, name));
   } else {
     li.appendChild(el('code', {}, name));
+  }
+  // A produced file too large to commit: the registry lists it from its stub
+  // (scripts/pra_stubs.py) with a size and hash but no link.
+  if (!url && typeof a === 'object' && a.bytes) {
+    li.appendChild(el('span', {
+      class: 'file-note',
+      title: a.sha256 ? `SHA-256 ${a.sha256}` : null,
+    }, `${formatFileSize(a.bytes)}, too large to host in the repository`));
   }
   const actions = el('span', { class: 'file-actions' });
   const linkBtn = el('button', { class: 'file-action-btn', type: 'button', title: 'Copy shareable link' }, 'link');
