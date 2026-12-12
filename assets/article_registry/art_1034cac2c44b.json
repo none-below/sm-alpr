@@ -1,0 +1,58 @@
+{
+  "url": "https://www.opb.org/article/2026/12/09/washington-trump-nick-brown-bob-fergusen-face-coverings-ice/",
+  "source_domain": "opb.org",
+  "tier": 1,
+  "stance": "unknown",
+  "title": "Trump administration challenges Washington mask ban, license plate reader rules",
+  "byline": "Jake Goldstein-Street",
+  "published_at": "2026-12-09",
+  "fetched_at": "2026-12-11T03:20:10Z",
+  "discovered_by": "rss:opb.org",
+  "scanner_verdict": "REVIEW REQUIRED \u2014 95 pts, HIGH/CRITICAL findings",
+  "scanner_score": 95,
+  "content_hash": "360f1d8f8174f577661a724ae69aa4b2ab5c5f7c2ec2de87cb8ced3123e04fbd",
+  "paths": {
+    "html": "assets/articles/opb.org/article-2026-12-09-washington-trump-nick-brown-bob-fergusen-face-coverings-ice_1034cac2.html",
+    "meta": "assets/articles/opb.org/article-2026-12-09-washington-trump-nick-brown-bob-fergusen-face-coverings-ice_1034cac2.meta.json",
+    "pdf": "assets/articles/opb.org/article-2026-12-09-washington-trump-nick-brown-bob-fergusen-face-coverings-ice_1034cac2.pdf",
+    "txt": "assets/articles/opb.org/article-2026-12-09-washington-trump-nick-brown-bob-fergusen-face-coverings-ice_1034cac2.txt"
+  },
+  "wayback_url": null,
+  "wayback_timestamp": null,
+  "wayback_source": "submit-failed",
+  "pdf_status": "rendered",
+  "tags": [
+    "vendor:flock"
+  ],
+  "agencies": [
+    "6eae633e-a8ac-590e-ab4f-058b8527f136",
+    "0be90b3a-6759-53d7-9f92-d6ea9f9740b0"
+  ],
+  "agency_candidates": [
+    {
+      "agency_id": "6eae633e-a8ac-590e-ab4f-058b8527f136",
+      "display_name": "Pacific WA PD",
+      "state": "WA",
+      "score": 2.617,
+      "matched_forms": [
+        "Pacific"
+      ]
+    },
+    {
+      "agency_id": "0be90b3a-6759-53d7-9f92-d6ea9f9740b0",
+      "display_name": "Port of Seattle WA PD",
+      "state": "WA",
+      "score": 2.617,
+      "matched_forms": [
+        "Seattle"
+      ]
+    }
+  ],
+  "primary_subject_agency_ids": [],
+  "summary": null,
+  "key_quotes": [],
+  "curation_status": "needs_review",
+  "curated_at": "2026-12-11T03:27:54Z",
+  "article_id": "art_1034cac2c44b",
+  "curation_error": "BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'You have reached your specified API usage limits. You will regain access on 2027-01-01 at 00:00 UTC.'}, 'request_id': 'req_011ChuEB9ZzdoeyZHDztKYY9'}"
+}
