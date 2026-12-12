@@ -1,0 +1,24 @@
+{
+  "title": "One day of drone records: flight log, CAD drone-unit assignments and video list for 2026-11-06 (follow-up to W013711)",
+  "summary": "Asks for three sets of records covering every San Mateo Police Department drone flight on 2026-11-06. The request builds on W013711-102226, in which the Department produced a flight-log export (Item 5) and CAD incident reports that list drone units such as DFR1 and DFR2.\n\n- Item 1: an export of the flight log for every flight by any Department drone that day (12:00 AM through 11:59 PM), including dock, field-deployed, interior, test and training flights and flights logged under any account, in the format of the Item 5 export from W013711.\n- Item 2: CAD records showing each incident to which a drone unit was assigned that day, including the unit's dispatch, on-scene and clear times.\n- Item 3: a list of the drone flight video recordings made that day that are held in the Department's digital evidence system, showing for each its title, category, recording device, recording start and end times, and retention category.\n\nThe request asks for records in native format and for the legal authority behind any withholding. It also asks the Department to preserve the day's flight-log entries, flight data, CAD records and video while the request is pending.",
+  "tags": [
+    "uas"
+  ],
+  "policy_promises": [
+    {
+      "policy": "SOP 220 (Small Unmanned Aircraft Systems), § 220.4",
+      "quote": "All deployments or exercises will be documented in a flight log and count towards a UAS Flight Crewmember's training.",
+      "tests": "Does the flight-log export list every drone deployment on 2026-11-06 (item 1)?"
+    }
+  ],
+  "prior_pra_refs": [
+    {
+      "ref": "W013711-102226",
+      "relation": "evidence-source",
+      "note": "Produced the Item 5 flight-log export whose format item 1 asks for, the CAD incident reports that list drone units, and SOP 220."
+    }
+  ],
+  "filed_because": "SOP 220 says every deployment or exercise is documented in a flight log. This request takes a single day and asks for that day's drone records from three systems the Department keeps (the flight log, CAD and the digital evidence system), in formats the Department already used in W013711-102226.",
+  "status_override": null,
+  "notes": "Filed 2026-12-02 (portal receipt 12/2/2026 11:17 PM); auto-acknowledged two seconds later and forwarded to department(s) for processing. Statutory determination due 2026-12-12 (a Saturday).\n\n2026-12-11 response (Kelly O'Keefe, Police Technical Services Administrator; portal timestamp 1:41 PM; message history 3 messages): the City will produce on a rolling basis, an initial batch was released, and the next update is promised no later than 2026-12-18. The response does not say, item by item, whether records exist.\n\nThe batch is one file for item 2, `Item_2_-_RIMS_Data_Nov_6_2026.xlsx`, with a single sheet named \"RIMS Data Nov 6 2026\".\n- Eight columns: Incident #, Date, Disp Date, Disp Time, Enrt Time, Onscene Date, Onscene Time and Type Desc.\n- Eleven rows, all dated 2026-11-06, covering ten incident numbers (2611060206 appears twice), with a count of 11 in the last row. Dispatch times run from 08:58:19 to 22:57:13.\n- Call types: welfare check (4), suspicious circumstances (the two rows for 2611060206), juvenile complaint, suspicious person, disturbance, audible alarm and drunk driver.\n- Enrt Time is filled on three rows. One row has no on-scene date or time.\n- The sheet has no unit column and no clear time. Item 2 asked for the drone unit assigned to each incident and for the unit's clear time.\n\nItems 1 (flight-log export) and 3 (list of video recordings) are outstanding."
+}
