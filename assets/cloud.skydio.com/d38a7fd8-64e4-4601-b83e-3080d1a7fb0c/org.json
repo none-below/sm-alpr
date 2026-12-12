@@ -1,0 +1,56 @@
+{
+  "agency_id": null,
+  "agency_name": "Union Pacific Railroad",
+  "dashboards": [
+    {
+      "access": "public",
+      "created": "2026-12-11T18:59:26Z",
+      "id": "a097f4d424204031a6866428856c422f",
+      "title": "Union Pacific Railroad Drone Flights",
+      "url": "https://www.arcgis.com/apps/dashboards/a097f4d424204031a6866428856c422f"
+    }
+  ],
+  "description": "Feature service for Union Pacific Railroad",
+  "events": [
+    {
+      "date": "2026-12-12",
+      "event": "listed"
+    },
+    {
+      "dashboard": "a097f4d424204031a6866428856c422f",
+      "date": "2026-12-12",
+      "event": "dashboard_published",
+      "title": "Union Pacific Railroad Drone Flights"
+    }
+  ],
+  "first_seen": "2026-12-12",
+  "flights": {
+    "count": 46,
+    "duplicates": 0,
+    "first_takeoff": "2026-12-02T01:33:55Z",
+    "last_takeoff": "2026-12-11T14:40:16Z",
+    "unhashed": 0
+  },
+  "layer": {
+    "fields": [
+      "ObjectId",
+      "flight_id",
+      "vehicle_serial",
+      "dock_serial",
+      "user_email",
+      "takeoff",
+      "landing",
+      "external_id",
+      "description",
+      "flight_purpose",
+      "operation_id",
+      "organization_id",
+      "Shape__Length"
+    ]
+  },
+  "listed": true,
+  "match": null,
+  "org_id": "d38a7fd8-64e4-4601-b83e-3080d1a7fb0c",
+  "ori": [],
+  "service_url": "https://services7.arcgis.com/mnhQTdIYDA7UoY2l/arcgis/rest/services/d38a7fd8-64e4-4601-b83e-3080d1a7fb0c-production/FeatureServer"
+}
