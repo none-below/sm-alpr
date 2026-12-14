@@ -1,5 +1,108 @@
 # CLAUDE.md
 
+Conventions for anyone working in this repo, with or without an AI assistant.
+The repo is public: every file, commit, branch name and PR is visible to
+anyone and effectively permanent.
+
+## Contributing
+
+- **Start each task from a fresh `origin/main`:**
+  `bash scripts/new_worktree.sh <branch-name>` fetches `main` and creates a
+  worktree under `.claude/worktrees/<branch-name>/` on a new branch. Its sparse
+  checkout skips the raw portal HTML/PDF captures (about 3 GB that nothing in
+  the build reads). Use one branch per task and one PR per branch. Branch names
+  are short kebab-case descriptions of the change.
+- **Enable the git hooks once per clone:** `git config core.hooksPath .githooks`
+  (see README, "Pre-commit Hooks").
+- **Every change goes through a PR.** PRs are squash-merged, so the PR title
+  becomes the commit on `main`.
+- **PR title:** `type(scope): summary`, where type is `feat`, `fix`, `chore` or
+  `refactor` and scope is the script or area touched. Examples:
+  `fix(registry): classify freight-railroad police as private`,
+  `feat(pras): request timelines panel on the PRA tracker`.
+- **PR body:** see "Writing Style" below. Include a screenshot for any change
+  to a page under `docs/`.
+- **After review starts,** push new commits rather than force-pushing, so
+  review comments stay attached to the code they refer to.
+- **CI failing for a reason unrelated to your change:** say so in the PR
+  rather than working around it.
+- **Stacked PRs:** CI runs only on PRs based on `main`. A PR based on another
+  branch gets no CI, and when that base merges GitHub retargets the PR to
+  `main` without re-running CI. Close and reopen the PR to trigger it.
+
+## Writing Style: PRs, Commits, Comments
+
+Applies to PR titles and bodies, commit messages, review replies, issues and
+code comments.
+
+- Terse. Bullets, not paragraphs.
+- Size the text to the change. A one-line fix gets one or two bullets.
+- State facts: what was added, what changed, what was tested.
+- No editorializing:
+  - no adjectives about the work ("robust", "comprehensive", "clean")
+  - no story of how you got there
+  - no restating the diff line by line
+  - no closing summary
+- PR body layout:
+
+  ```
+  Changes
+  - Add <feature>: <one line>
+  - Change <behavior>: <before> → <after>
+  - Fix <bug>: <symptom>
+
+  Testing
+  - make test: pass
+  - <other command>: <result>
+  - Not tested: <what, if anything>
+
+  Notes (optional)
+  - <follow-up, known gap, or something the reviewer must check>
+  ```
+
+- Commit messages: subject line in the PR-title format; bullets in the body
+  only if the subject isn't enough.
+- Code comments: the non-obvious why, in a line or two. History and change
+  narrative ("previously…", "now…") go in the commit message, not the code.
+
+## Public Repo: What Goes in Commits, PRs and Code
+
+Commit messages, branch names, PR titles, bodies and comments, issues, code
+comments, docstrings and test fixtures are all public. GitHub keeps a PR's
+commits reachable even after a force-push, so a mistake can't be taken back.
+
+- **No unpublished analysis.** Observations about a specific agency, person
+  or record (an anomaly, a discrepancy, something that looks wrong) stay out
+  of the repo until they are published in the findings document.
+  That covers worked examples in docs and docstrings, test fixtures, and
+  commit and PR wording. Use synthetic or neutral examples instead, not an
+  example chosen because it is unusual. Putting two public records side by
+  side can itself be a finding, so a table or cross-reference that joins
+  them counts.
+- **Commits that add records describe the records:** what they are, and what
+  was requested but not produced. Conclusions drawn from them, including
+  anything read from file metadata or internals, stay out of the message.
+- **Keep notes, drafts and scratch analysis outside the repo.**
+- **No personal information about private individuals in git text.** Commit
+  messages, PR text and branch names carry no names, email addresses, phone
+  numbers or street addresses of private individuals (requesters, residents,
+  people named in records). Describe redactions generically ("requester
+  surname"), never with the redacted value.
+- **Public employees can be named** in their work capacity, as the record
+  names them: sworn and civilian staff and officials, with title or rank and
+  work contact details. Their personal details (home address, personal phone
+  or email, family) stay out.
+- **Scripts don't send contact details:** no email address in a User-Agent or
+  other request header.
+- **No AI attribution.** No `Co-Authored-By` trailers or "Generated with"
+  lines in commits, PR titles or bodies. The commit-msg hook and CI reject
+  them. In Claude Code, set `"attribution": {"commit": "", "pr": ""}` in your
+  settings. Provenance fields in data (verification notes, citations, exhibit
+  headers) record the date and the method (file, page, row, query), not who
+  or what produced them.
+- **If something sensitive reaches a pushed commit or PR,** tell a
+  maintainer before trying to fix it. A force-push doesn't remove it.
+
 ## Running Tests
 
 Run the suite with `make test`, not bare `pytest`. Several tests read
@@ -15,6 +118,77 @@ missing — repeat runs skip straight to the tests.
 
 The generator list lives in `make build` and is reused by CI (`.github/workflows/ci.yml`),
 so the two never drift. Edit the Makefile, not the CI step, to change it.
+
+### Writing Tests
+
+- **A regression test must fail on the unpatched code** before its passing
+  run means anything. Run it against `origin/main`'s version first and report
+  both results in the PR ("fails 4/16 before, passes 16/16 after"). Pure guard
+  tests, which assert that something does *not* fire, can pass on both sides.
+- **Tests over scraped data assert an invariant derived from the data** (for
+  example, "the map's edges match the newest portal snapshot"), not a
+  hand-kept list. Scraped data changes routinely; a test that needs editing
+  after every normal refresh trains everyone to ignore red CI.
+
+## Build and Data Conventions
+
+- **Generated files are gitignored. Edit the generator or template, never its
+  output:** `scripts/map.js`, not `docs/js/map.js`, which `build_map.py`
+  overwrites. Every gitignored path under `docs/` must appear in one of the
+  Makefile's artifact sets; `tests/test_make_clean_covers_artifacts.py`
+  enforces this.
+- **Data written by more than one process** (several workflows, parallel
+  branches) goes in one file per item, plus a build step that consolidates
+  them; `assets/article_registry/` is the model. A single shared JSON file
+  with several writers produces merge conflicts and duplicate entries.
+- **New original code files get SPDX headers** (after any shebang):
+  `# SPDX-License-Identifier: AGPL-3.0-or-later` and
+  `# SPDX-FileCopyrightText: <year> zero-below`, in the file's comment syntax.
+  Files under `assets/`, prose (CC BY 4.0) and generated output get none.
+- **Records under `assets/` stay as produced or scraped.** Don't edit,
+  re-sort or re-mask them. A re-downloaded file whose content changed is
+  saved next to the original, never over it (`tests/test_pra_immutability.py`).
+  When converting records to JSON, keep the source's row order; if a
+  transform must reorder, keep each row's original position as a field.
+- **Agency identity is `agency_id`.** `slug` and `flock_active_slug` exist
+  only to build `transparency.flocksafety.com/<slug>` URLs. Never use them as
+  keys or display names, and never set one without confirming the portal
+  page exists. Look agencies up with `resolve_agency()` and display them with
+  `agency_display_name()` (both in `scripts/lib.py`).
+- **Python is 3.14, managed by uv.** Run scripts as
+  `uv run python scripts/<name>.py`.
+- **Shell scripts start with `set -euo pipefail`.** Never write
+  `rm -rf $VAR/...`; use `"${VAR:?}"/...` so an empty variable fails instead
+  of deleting from `/`.
+
+## Site Pages (`docs/`)
+
+`docs/` is the GitHub Pages root. Every file in it is published, including
+any notes left there.
+
+- **Plain HTML, CSS and JavaScript:** no npm packages, bundler or framework.
+  Shared helpers live in `docs/js/utils.js` and shared styles in
+  `docs/css/shared.css`. Pages fetch their data from `docs/data/*.json`,
+  which the `scripts/build_*.py` generators write.
+- **Every page carries the Content-Security-Policy `<meta>` tag and the
+  GoatCounter script tag.** Copy both from an existing page such as
+  `docs/scoreboard.html`.
+- **Escape every value from data or user input** with `escapeHtml()` before
+  it goes into HTML.
+- **Add new pages to `PAGES` in `scripts/screenshot_pages.py`** so CI
+  captures them.
+- **A new absolute- or fixed-position element in `scripts/build_map.py`**
+  must be added to `_UI_ELEMENTS` in `tests/test_map_smoke.py`, which checks
+  the map's overlays for overlap.
+
+## Scrapers
+
+- **`transparency.flocksafety.com` rate-limits hard:** a few requests per
+  hour per IP, then a cooldown of hours. Don't raise limits or shorten delays
+  in `flock_transparency.py` or `slug_probe.py`. On a 403 or 429, wait it
+  out. Never script around an interactive "verify you're human" check.
+- **Stage multi-file scrapes** (HTML → text → JSON) in a fresh temp
+  directory, and move them into `assets/` only once the full set validates.
 
 ## Security: Scraped Data is Untrusted
 
