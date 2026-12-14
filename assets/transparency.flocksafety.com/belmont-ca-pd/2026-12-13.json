@@ -1,0 +1,452 @@
+{
+  "crawled_slug": "belmont-ca-pd",
+  "crawled_name": "Belmont CA PD",
+  "archived_date": "2026-12-13",
+  "whats_detected": "License Plates, Vehicles",
+  "whats_not_detected": "Facial recognition, People, Gender, Race",
+  "acceptable_use_policy": "Data is used for law enforcement purposes only. Data is owned by Belmont CA PD and is never sold to 3rd parties.",
+  "prohibited_uses": "Immigration enforcement, traffic enforcement, harassment or intimidation, usage based solely on a protected class (i.e. race, sex, religion), Personal use.",
+  "access_policy": "All system access requires a valid reason and is stored indefinitely.",
+  "hotlist_policy": "Hotlist hits are required to be human verified prior to action.",
+  "sharing_with_partners": "",
+  "sharing_restrictions": "",
+  "data_retention_days": 30,
+  "camera_count": 10,
+  "hotlists_alerted_on": "California SVS, NCMEC Amber Alert",
+  "vehicles_detected_30d": 398449,
+  "hotlist_hits_30d": 265,
+  "searches_30d": 42,
+  "sharing_outbound": [
+    "Atherton CA PD",
+    "Brisbane CA PD",
+    "Burlingame CA PD",
+    "Cal Fire",
+    "California Highway Patrol",
+    "Colma CA PD",
+    "Daly City CA PD",
+    "East Palo Alto CA PD",
+    "Foster City CA PD",
+    "Hillsborough CA PD",
+    "Menlo Park CA PD",
+    "Pacifica CA PD",
+    "Redwood City CA PD",
+    "San Bruno CA PD",
+    "San Mateo CA PD",
+    "San Mateo County CA SO",
+    "South San Francisco CA PD"
+  ],
+  "sharing_inbound": [],
+  "sharing_outbound_section_present": true,
+  "sharing_inbound_section_present": false,
+  "sharing_outbound_declared_none": false,
+  "overview": "Belmont CA PD uses Flock Safety technology to capture objective evidence without compromising on individual privacy. Belmont CA PD utilizes retroactive search to solve crimes after they've occurred. Additionally, Belmont CA PD utilizes real time alerting of hotlist vehicles to capture wanted criminals. In an effort to ensure proper usage and guardrails are in place, they have made the below policies and usage statistics available to the public.\n\nCommunity Impact\nData & Usage Summary",
+  "policy_info": "",
+  "alpr_policy": "https://www.belmont.gov/home/showpublisheddocument/24502/638725706546683515",
+  "alpr_sop": "",
+  "additional_info": "",
+  "download_csv": "",
+  "search_audit": "Download to view searches performed over the last 30 days.\n\nDownload CSV\nMore Info",
+  "delivery_address": "",
+  "sharing_info": "",
+  "success_stories": "",
+  "disclaimer": "",
+  "california_svs": "",
+  "sb54": "",
+  "last_updated": "",
+  "restrictions_on_deployment": "",
+  "crawled_at": "2026-12-13T11:13:56.800785+00:00",
+  "search_audit_csv": [
+    {
+      "id": "51e6a34d-f029-4cc3-ad34-1ad3972587b6",
+      "userId": "***",
+      "searchDate": "2026-11-12T03:46:11.399Z",
+      "networkCount": "2",
+      "reason": "Investigation",
+      "caseNumber": "2611110042",
+      "offenseType": "Trespass"
+    },
+    {
+      "id": "8182cb1d-f554-473b-a687-bfe2ec5052c9",
+      "userId": "***",
+      "searchDate": "2026-11-12T03:48:59.623Z",
+      "networkCount": "1",
+      "reason": "Investigation",
+      "caseNumber": "2611110042",
+      "offenseType": "Disorderly Conduct/Disturbance"
+    },
+    {
+      "id": "93e846ee-9f8e-4d76-bf39-c026d3f61c61",
+      "userId": "***",
+      "searchDate": "2026-11-12T04:44:43.458Z",
+      "networkCount": "17",
+      "reason": "Investigation",
+      "caseNumber": "2611110042",
+      "offenseType": "Trespass"
+    },
+    {
+      "id": "21490bdb-6894-4d18-8e0f-31a6d3cd246f",
+      "userId": "***",
+      "searchDate": "2026-11-12T10:10:39.993Z",
+      "networkCount": "83",
+      "reason": "Investigation",
+      "caseNumber": "2611-0043",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "8aa7a98d-4caf-4835-bbe0-d6742758725f",
+      "userId": "***",
+      "searchDate": "2026-11-12T14:53:56.448Z",
+      "networkCount": "417",
+      "reason": "Investigation",
+      "caseNumber": "2611-0039",
+      "offenseType": "Welfare Check"
+    },
+    {
+      "id": "070e0fc0-56ef-4d08-92f2-1d0b18d39e8b",
+      "userId": "***",
+      "searchDate": "2026-11-16T01:58:24.644Z",
+      "networkCount": "375",
+      "reason": "Stolen",
+      "caseNumber": "10851",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "a9a5cb6f-a031-4e50-849a-95d9af4af06e",
+      "userId": "***",
+      "searchDate": "2026-11-16T02:42:34.975Z",
+      "networkCount": "375",
+      "reason": "Stolen",
+      "caseNumber": "10851",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "06bf0c38-2482-4d88-8ae8-ecb337ef0e34",
+      "userId": "***",
+      "searchDate": "2026-11-16T03:27:50.041Z",
+      "networkCount": "375",
+      "reason": "Investigation",
+      "caseNumber": "2611150029",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "cbaf6016-ded6-4c40-81eb-8f1c58b981e5",
+      "userId": "***",
+      "searchDate": "2026-11-16T03:43:47.248Z",
+      "networkCount": "2",
+      "reason": "Stolen",
+      "caseNumber": "2611150029",
+      "offenseType": "Stolen Property Offenses"
+    },
+    {
+      "id": "29642693-f31d-436c-8dfc-a08fa1c2e2c3",
+      "userId": "***",
+      "searchDate": "2026-11-16T04:00:02.856Z",
+      "networkCount": "375",
+      "reason": "Investigation",
+      "caseNumber": "2611150029",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "6a80174f-8250-42a6-bf07-e514bd25465e",
+      "userId": "***",
+      "searchDate": "2026-11-16T05:03:32.979Z",
+      "networkCount": "416",
+      "reason": "Stolen",
+      "caseNumber": "2611-0058",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "4789e31f-d0d8-4972-9819-555117fdcb6e",
+      "userId": "***",
+      "searchDate": "2026-11-16T10:37:05.235Z",
+      "networkCount": "375",
+      "reason": "Investigation",
+      "caseNumber": "2611150029",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "d01d5ae8-2ce1-4d31-be8d-b440021332b4",
+      "userId": "***",
+      "searchDate": "2026-11-16T11:11:45.506Z",
+      "networkCount": "416",
+      "reason": "Stolen",
+      "caseNumber": "2611-0058",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "fce0a3b0-2d99-4635-b81c-5c19746128d9",
+      "userId": "***",
+      "searchDate": "2026-11-16T15:11:05.337Z",
+      "networkCount": "375",
+      "reason": "Investigation",
+      "caseNumber": "2611150029",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "07af5130-bee7-4f97-a7ea-107127c63ce0",
+      "userId": "***",
+      "searchDate": "2026-11-16T21:24:31.773Z",
+      "networkCount": "375",
+      "reason": "Stolen",
+      "caseNumber": "10851",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "bf2aea80-a103-4e17-bb53-bf1157e68de5",
+      "userId": "***",
+      "searchDate": "2026-11-20T18:58:14.302Z",
+      "networkCount": "2",
+      "reason": "Investigation",
+      "caseNumber": "2611200024",
+      "offenseType": "Welfare Check"
+    },
+    {
+      "id": "2c9aaa13-fc3b-4512-b315-05082fea31aa",
+      "userId": "***",
+      "searchDate": "2026-11-20T23:30:16.234Z",
+      "networkCount": "2",
+      "reason": "Investigation",
+      "caseNumber": "2611-0056",
+      "offenseType": "Disorderly Conduct/Disturbance"
+    },
+    {
+      "id": "db5c8566-2325-4b01-a8a7-da69fe662011",
+      "userId": "***",
+      "searchDate": "2026-11-21T20:19:33.118Z",
+      "networkCount": "2",
+      "reason": "Investigation",
+      "caseNumber": "2611210030",
+      "offenseType": "Destruction/Damage/Vandalism of Property"
+    },
+    {
+      "id": "d819bbec-1f92-4ba6-91e9-886c98f58310",
+      "userId": "***",
+      "searchDate": "2026-11-21T20:26:52.151Z",
+      "networkCount": "374",
+      "reason": "Investigation",
+      "caseNumber": "2611210030",
+      "offenseType": "Hit and Run/Car Accident"
+    },
+    {
+      "id": "e52cc038-3edd-44ff-8086-7744f933376a",
+      "userId": "***",
+      "searchDate": "2026-11-22T02:43:55.004Z",
+      "networkCount": "2",
+      "reason": "Investigation",
+      "caseNumber": "2611210043",
+      "offenseType": "Welfare Check"
+    },
+    {
+      "id": "85838549-e9a5-411e-ae87-a896d9d469c0",
+      "userId": "***",
+      "searchDate": "2026-11-25T05:23:17.394Z",
+      "networkCount": "2",
+      "reason": "Investigation",
+      "caseNumber": "2611240052",
+      "offenseType": "Threats/Harassment"
+    },
+    {
+      "id": "47a083f0-e1b2-41e5-9064-b0605c1e3e7a",
+      "userId": "***",
+      "searchDate": "2026-11-30T03:37:39.561Z",
+      "networkCount": "2",
+      "reason": "Investigation",
+      "caseNumber": "2611290028",
+      "offenseType": "Hit and Run/Car Accident"
+    },
+    {
+      "id": "ab8ecb69-83b3-45f2-b7aa-21aa51431aa3",
+      "userId": "***",
+      "searchDate": "2026-11-30T03:39:05.266Z",
+      "networkCount": "1",
+      "reason": "Investigation",
+      "caseNumber": "2611290028",
+      "offenseType": "Hit and Run/Car Accident"
+    },
+    {
+      "id": "256b507b-b958-43be-850d-51a10455957d",
+      "userId": "***",
+      "searchDate": "2026-11-30T04:00:10.185Z",
+      "networkCount": "1",
+      "reason": "Investigation",
+      "caseNumber": "2611290028",
+      "offenseType": "Hit and Run/Car Accident"
+    },
+    {
+      "id": "b53da3db-096a-4d83-9a5f-ed86e4895375",
+      "userId": "***",
+      "searchDate": "2026-11-30T13:15:43.343Z",
+      "networkCount": "2",
+      "reason": "BOL",
+      "caseNumber": "2611300002",
+      "offenseType": "Stolen Property Offenses"
+    },
+    {
+      "id": "c3f281f6-a6de-41ca-8fea-f42ab74426d9",
+      "userId": "***",
+      "searchDate": "2026-11-30T13:16:11.061Z",
+      "networkCount": "372",
+      "reason": "BOL",
+      "caseNumber": "2611300002",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "d42a770a-b12d-4f97-bfd9-ecf0e379f3b1",
+      "userId": "***",
+      "searchDate": "2026-11-30T15:54:04.801Z",
+      "networkCount": "372",
+      "reason": "Stolen",
+      "caseNumber": "26113003",
+      "offenseType": "Larceny/Theft Offenses"
+    },
+    {
+      "id": "1aec2510-4431-4c4e-9f1a-624cb3cd174e",
+      "userId": "***",
+      "searchDate": "2026-12-01T18:07:43.429Z",
+      "networkCount": "413",
+      "reason": "Investigation",
+      "caseNumber": "2611-0115",
+      "offenseType": "Stalking"
+    },
+    {
+      "id": "d3aa37fc-6222-4f7a-9e78-1500fb777972",
+      "userId": "***",
+      "searchDate": "2026-12-01T18:21:13.704Z",
+      "networkCount": "2",
+      "reason": "Investigation",
+      "caseNumber": "26120002",
+      "offenseType": "Hit and Run/Car Accident"
+    },
+    {
+      "id": "8af970c9-35cf-4db4-ae99-80d0fb346561",
+      "userId": "***",
+      "searchDate": "2026-12-03T18:17:24.809Z",
+      "networkCount": "411",
+      "reason": "Investigation",
+      "caseNumber": "2612-0009",
+      "offenseType": "Larceny/Theft Offenses"
+    },
+    {
+      "id": "abd3d156-c430-43fb-9592-0678b52d5da3",
+      "userId": "***",
+      "searchDate": "2026-12-03T18:41:56.761Z",
+      "networkCount": "2",
+      "reason": "Investigation",
+      "caseNumber": "2612-0009",
+      "offenseType": "Larceny/Theft Offenses"
+    },
+    {
+      "id": "447855c5-ad64-4f86-8c8e-2152ab92ab06",
+      "userId": "***",
+      "searchDate": "2026-12-04T16:33:26.348Z",
+      "networkCount": "2",
+      "reason": "Investigation",
+      "caseNumber": "2612-0012",
+      "offenseType": "Burglary/Breaking & Entering"
+    },
+    {
+      "id": "ead001d2-ec01-44ba-b9b4-8dfc92f7b3c4",
+      "userId": "***",
+      "searchDate": "2026-12-04T17:40:48.442Z",
+      "networkCount": "2",
+      "reason": "Investigation",
+      "caseNumber": "2612040019",
+      "offenseType": "Curfew/Loitering/Vagrancy Violations"
+    },
+    {
+      "id": "57c4fd44-2904-4f81-ad85-5aabe71890d0",
+      "userId": "***",
+      "searchDate": "2026-12-04T17:43:03.989Z",
+      "networkCount": "2",
+      "reason": "Investigation",
+      "caseNumber": "2612-0012",
+      "offenseType": "Burglary/Breaking & Entering"
+    },
+    {
+      "id": "6570cef9-b18c-4558-907a-8794072027e6",
+      "userId": "***",
+      "searchDate": "2026-12-04T19:10:46.112Z",
+      "networkCount": "2",
+      "reason": "Investigation",
+      "caseNumber": "2612-0012",
+      "offenseType": "Burglary/Breaking & Entering"
+    },
+    {
+      "id": "b3bd9404-e4c3-4f86-97d7-304c255ac9f5",
+      "userId": "***",
+      "searchDate": "2026-12-04T20:12:53.220Z",
+      "networkCount": "2",
+      "reason": "Investigation",
+      "caseNumber": "2612-0012",
+      "offenseType": "Burglary/Breaking & Entering"
+    },
+    {
+      "id": "7cef0429-36a1-48e0-bc8f-ec833648a575",
+      "userId": "***",
+      "searchDate": "2026-12-04T21:41:23.007Z",
+      "networkCount": "410",
+      "reason": "Investigation",
+      "caseNumber": "2612-0009",
+      "offenseType": "Larceny/Theft Offenses"
+    },
+    {
+      "id": "a0548365-4bd5-4a24-b8cf-04eae2e944f8",
+      "userId": "***",
+      "searchDate": "2026-12-04T22:09:20.246Z",
+      "networkCount": "3",
+      "reason": "Investigation",
+      "caseNumber": "2612-0009",
+      "offenseType": "Larceny/Theft Offenses"
+    },
+    {
+      "id": "4e0fd140-5c1f-42de-a7c6-35459a691737",
+      "userId": "***",
+      "searchDate": "2026-12-06T08:54:46.331Z",
+      "networkCount": "2",
+      "reason": "Stolen",
+      "caseNumber": "2612060001",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "750788c7-03b0-4708-bf47-2f87c3497bfc",
+      "userId": "***",
+      "searchDate": "2026-12-06T09:00:13.640Z",
+      "networkCount": "2",
+      "reason": "Stolen",
+      "caseNumber": "2512-0090",
+      "offenseType": "Larceny/Theft Offenses"
+    },
+    {
+      "id": "f209af8f-1cf6-4d21-bf22-b00362ae6be2",
+      "userId": "***",
+      "searchDate": "2026-12-06T09:04:39.625Z",
+      "networkCount": "17",
+      "reason": "Stolen",
+      "caseNumber": "2612060001",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "389ba937-fa50-4399-8a89-dc1264d383b2",
+      "userId": "***",
+      "searchDate": "2026-12-10T01:07:57.183Z",
+      "networkCount": "2",
+      "reason": "Investigation",
+      "caseNumber": "2612-0018",
+      "offenseType": "Burglary/Breaking & Entering"
+    }
+  ],
+  "integrity": {
+    "search_audit_csv": {
+      "row_count": 42,
+      "date_resets": 0,
+      "date_ordering": "ascending",
+      "duplicate_ids": 0,
+      "date_span": {
+        "first": "2026-11-12T03:46:11.399000+00:00",
+        "last": "2026-12-10T01:07:57.183000+00:00",
+        "min": "2026-11-12T03:46:11.399000+00:00",
+        "max": "2026-12-10T01:07:57.183000+00:00"
+      }
+    }
+  }
+}
