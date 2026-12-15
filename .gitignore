@@ -72,3 +72,6 @@ assets/los-altos-pras/*
 *.link_tmp.duckdb
 muckrock_units/
 *.parquet
+
+# NextRequest releases of Outlook mailbox exports: kept out of git (bulk); sha256 in each request's manifest.json
+assets/public-records/pacifica/*/*.pst
