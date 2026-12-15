@@ -1,0 +1,106 @@
+{
+  "url": "https://www.wired.com/story/axon-taser-drone-face-recognition-investigation/",
+  "source_domain": "wired.com",
+  "tier": 2,
+  "stance": "neutral",
+  "title": "Police-Tech Giant Axon Is Testing Surveillance Tools Its Own Ethics Advisers Warned Against",
+  "byline": "Jonathan Gerhardson",
+  "published_at": "2026-12-14T10:00:00.000Z",
+  "fetched_at": "2026-12-15T05:05:56Z",
+  "discovered_by": "rss:wired.com",
+  "scanner_verdict": "REVIEW REQUIRED \u2014 151 pts, HIGH/CRITICAL findings",
+  "scanner_score": 151,
+  "content_hash": "4ad6687444a1670439009dcc7a49f4ecd6222d767e3e988ec6269a3e43f6ccf9",
+  "paths": {
+    "html": "assets/articles/wired.com/story-axon-taser-drone-face-recognition-investigation_daa91040.html",
+    "meta": "assets/articles/wired.com/story-axon-taser-drone-face-recognition-investigation_daa91040.meta.json",
+    "pdf": "assets/articles/wired.com/story-axon-taser-drone-face-recognition-investigation_daa91040.pdf",
+    "txt": "assets/articles/wired.com/story-axon-taser-drone-face-recognition-investigation_daa91040.txt"
+  },
+  "wayback_url": "https://www.wired.com/story/axon-taser-drone-face-recognition-investigation/",
+  "wayback_timestamp": null,
+  "wayback_source": "existing",
+  "pdf_status": "rendered",
+  "tags": [
+    "genre:investigative",
+    "policy:hotlist",
+    "policy:sharing",
+    "scope:national",
+    "vendor:axon",
+    "vendor:flock",
+    "vendor:fusus"
+  ],
+  "agencies": [
+    "5610e604-ad2c-5626-8287-33433f9c275f",
+    "6f7dca30-e826-53d5-bb7a-33a8e21a85ef",
+    "c9c28c2f-9a20-514b-9857-00a4512edc0c",
+    "3ebfeb21-e6a2-5bf3-b97a-dfcf2e2b4ef0",
+    "d9b3e9f0-3081-5459-b234-39e4bc23ee0d"
+  ],
+  "agency_candidates": [
+    {
+      "agency_id": "5610e604-ad2c-5626-8287-33433f9c275f",
+      "display_name": "City of Newman CA PD",
+      "state": "CA",
+      "score": 4.8,
+      "matched_forms": [
+        "Newman"
+      ]
+    },
+    {
+      "agency_id": "6f7dca30-e826-53d5-bb7a-33a8e21a85ef",
+      "display_name": "New York City Department of Environmental Protection PD",
+      "state": "NY",
+      "score": 2.633,
+      "matched_forms": [
+        "New York"
+      ]
+    },
+    {
+      "agency_id": "c9c28c2f-9a20-514b-9857-00a4512edc0c",
+      "display_name": "Buffalo NY PD",
+      "state": "NY",
+      "score": 2.617,
+      "matched_forms": [
+        "Buffalo"
+      ]
+    },
+    {
+      "agency_id": "3ebfeb21-e6a2-5bf3-b97a-dfcf2e2b4ef0",
+      "display_name": "Buffalo State University NY PD",
+      "state": "NY",
+      "score": 2.617,
+      "matched_forms": [
+        "Buffalo"
+      ]
+    },
+    {
+      "agency_id": "d9b3e9f0-3081-5459-b234-39e4bc23ee0d",
+      "display_name": "CAC - Erie NY",
+      "state": "NY",
+      "score": 2.617,
+      "matched_forms": [
+        "Buffalo"
+      ]
+    }
+  ],
+  "primary_subject_agency_ids": [],
+  "summary": "A WIRED investigation of Axon's user-facing code found the company is developing surveillance capabilities its ethics advisers previously opposed, including body-camera face recognition (Face Match) that can scan watchlists even when cameras aren't recording, Taser-equipped drones codenamed 'Thor,' and a canceled feature to turn Amazon Ring doorbells into license plate readers. Axon's Fusus platform also ingests LPR data from third-party CCTV and offers AI search tools for people and vehicles. Axon confirmed the Taser-drone program and said the Ring-LPR integration was abandoned.",
+  "key_quotes": [
+    {
+      "quote": "Axon, the company known for its Taser shock-weapons and police body cameras, is developing technology that would allow police to continuously scan faces captured by body cameras against custom watchlists, search for people and vehicles across networks of private cameras, and remotely fire Tasers mounted on drones, a WIRED investigation found.",
+      "paragraph_idx": 9
+    },
+    {
+      "quote": "WIRED also identified technology that could turn privately owned Ring security cameras into license plate readers, along with existing AI tools that allow police to search surveillance footage for people based on their clothing, physical characteristics, or objects they're carrying.",
+      "paragraph_idx": 11
+    },
+    {
+      "quote": "A separate, in-production feature allows Fusus to ingest licence-plate-reader data from traditional CCTV cameras not owned by the police.",
+      "paragraph_idx": 20
+    }
+  ],
+  "curation_status": "enriched",
+  "curated_at": "2026-12-15T05:08:52Z",
+  "article_id": "art_daa9104076c6"
+}
