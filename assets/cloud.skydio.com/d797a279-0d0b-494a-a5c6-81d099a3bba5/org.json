@@ -1,15 +1,7 @@
 {
   "agency_id": "2c114012-eb2c-5ce9-a26e-87671933216e",
   "agency_name": "Dothan Police Department (AL)",
-  "dashboards": [
-    {
-      "access": "public",
-      "created": "2026-07-09T15:12:01Z",
-      "id": "5c5551d781a2406cb14e893b474a004f",
-      "title": "Dothan Police Department (AL) Drone Flights",
-      "url": "https://www.arcgis.com/apps/dashboards/5c5551d781a2406cb14e893b474a004f"
-    }
-  ],
+  "dashboards": [],
   "description": "Feature service for Dothan Police Department (AL)",
   "events": [
     {
@@ -27,6 +19,16 @@
       "basis": "name+role+state+extent",
       "date": "2026-11-13",
       "event": "linked"
+    },
+    {
+      "date": "2026-12-16",
+      "event": "unlisted"
+    },
+    {
+      "dashboard": "5c5551d781a2406cb14e893b474a004f",
+      "date": "2026-12-16",
+      "event": "dashboard_removed",
+      "title": "Dothan Police Department (AL) Drone Flights"
     }
   ],
   "first_seen": "2026-11-13",
@@ -54,7 +56,7 @@
       "Shape__Length"
     ]
   },
-  "listed": true,
+  "listed": false,
   "match": "name+role+state+extent",
   "org_id": "d797a279-0d0b-494a-a5c6-81d099a3bba5",
   "ori": [
