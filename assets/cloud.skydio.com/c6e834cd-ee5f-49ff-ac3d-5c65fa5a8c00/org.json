@@ -1,0 +1,64 @@
+{
+  "agency_id": "1808b50d-b58e-5245-b233-3b7b31dd5c29",
+  "agency_name": "Costa MESA Police Department",
+  "dashboards": [
+    {
+      "access": "public",
+      "created": "2026-09-10T21:11:46Z",
+      "id": "d961948bff1e42a3896c3b243eb2362d",
+      "title": "Costa MESA Police Department Drone Flights",
+      "url": "https://www.arcgis.com/apps/dashboards/d961948bff1e42a3896c3b243eb2362d"
+    }
+  ],
+  "description": "Feature service for Costa MESA Police Department",
+  "events": [
+    {
+      "date": "2026-12-16",
+      "event": "listed"
+    },
+    {
+      "dashboard": "d961948bff1e42a3896c3b243eb2362d",
+      "date": "2026-12-16",
+      "event": "dashboard_published",
+      "title": "Costa MESA Police Department Drone Flights"
+    },
+    {
+      "agency_id": "1808b50d-b58e-5245-b233-3b7b31dd5c29",
+      "basis": "name+role+extent",
+      "date": "2026-12-16",
+      "event": "linked"
+    }
+  ],
+  "first_seen": "2026-12-16",
+  "flights": {
+    "count": 16,
+    "duplicates": 0,
+    "first_takeoff": "2026-11-08T00:31:59Z",
+    "last_takeoff": "2026-12-16T18:40:59Z",
+    "unhashed": 0
+  },
+  "layer": {
+    "fields": [
+      "ObjectId",
+      "flight_id",
+      "vehicle_serial",
+      "dock_serial",
+      "user_email",
+      "takeoff",
+      "landing",
+      "external_id",
+      "description",
+      "flight_purpose",
+      "operation_id",
+      "organization_id",
+      "Shape__Length"
+    ]
+  },
+  "listed": true,
+  "match": "name+role+extent",
+  "org_id": "c6e834cd-ee5f-49ff-ac3d-5c65fa5a8c00",
+  "ori": [
+    "CA0300400"
+  ],
+  "service_url": "https://services7.arcgis.com/mnhQTdIYDA7UoY2l/arcgis/rest/services/c6e834cd-ee5f-49ff-ac3d-5c65fa5a8c00-production/FeatureServer"
+}
