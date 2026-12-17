@@ -1,0 +1,504 @@
+{
+  "schema": "ab481-record-sources/1",
+  "updated": "2026-12-17",
+  "about": "Where AB 481 compliance records can be found for many agencies at once, and how much each place can be trusted. Checked 2026-12-17 for California, with San Mateo County as the test case. There is no central filing of local AB 481 policies, approvals or annual reports: the statute requires none (§ 7073 sends state-agency policies to the Governor only), Cal. DOJ does not collect them, and no state or county body was found that compiles them. Compliance therefore has to be read agency by agency, from governing-body records and the agency's own postings. The sources below are what can be pulled in bulk to find those records, date drone operations and acquisitions, and pick out agencies to check first. basis=read means the source itself was loaded on the checked date; basis=secondary means only search results, a mirror or another document described it.",
+  "verdicts": {
+    "source": "Can be cited as a record for the facts listed in supports, for the agency it names.",
+    "lead": "Points to an agency or a record worth pulling, but is not itself proof of a compliance fact.",
+    "comparison": "Third-party compilation. Kept beside our own records to flag mismatches; never fills a record.",
+    "universe": "Defines which agencies exist and must be checked.",
+    "request_only": "The records exist centrally but are released only on a Public Records Act or FOIA request.",
+    "not_useful": "Looked; holds nothing that supports an AB 481 fact."
+  },
+  "sources": [
+    {
+      "id": "faa-91113-waivers",
+      "name": "FAA Part 91 waivers issued (14 CFR 91.113 public-aircraft waivers)",
+      "operator": "Federal Aviation Administration",
+      "urls": [
+        "https://www.faa.gov/uas/advanced_operations/part_91_waivers/waivers_issued"
+      ],
+      "holds": "One row per waiver: issue date, expiry, agency name, city/state, waiver number, link to the certificate PDF. The expedited public-safety waiver that replaced tactical/first-responder BVLOS COAs in April 2025; drone-as-first-responder programs need one.",
+      "grain": "waiver (agency, issue date)",
+      "coverage": "Nationwide from 2025-04-15. 2,208 rows listed on 2026-12-17 (2,168 unique after removing pagination repeats); about 242 California rows. San Mateo County: 11 law enforcement agencies and 2 fire districts.",
+      "freshness": "Updated within days (newest row 2026-12-15 on 2026-12-17).",
+      "access": "Public HTML table, paginated. Pagination is unstable and repeats rows: dedupe on waiver number and re-page until the unique count matches the stated total. A 2026-11-16 pull that missed this stopped at 1,409 rows and began 2025-08-06.",
+      "certificate_contents": "The certificate PDF names no aircraft model or serial. It requires the agency to keep a pilot list and a list of sUA registration numbers and says the application is attached and made part of it; those three are request targets.",
+      "verdict": "source",
+      "supports": [
+        "equipment_in_scope",
+        "use_within_approval",
+        "acquisition_after_approval"
+      ],
+      "evidence_kind": "faa_waiver",
+      "limits": "Proves FAA authorization from a date, not acquisition, model or quantity. A waiver issued before an AB 481 approval is a strong lead that drones were acquired or used before approval, not proof by itself. Earlier programs flew under COAs that are not published.",
+      "automation": "auto",
+      "basis": "read"
+    },
+    {
+      "id": "faa-107-waivers",
+      "name": "FAA Part 107 waivers issued",
+      "operator": "Federal Aviation Administration",
+      "urls": [
+        "https://www.faa.gov/uas/commercial_operators/part_107_waivers/waivers_issued"
+      ],
+      "holds": "Issue date, expiry, holder, responsible person, waived sections, PDF.",
+      "grain": "waiver",
+      "coverage": "Nationwide; no San Mateo County agency found. Public-safety holders are mostly vendors (for example Skydio).",
+      "freshness": "Current.",
+      "access": "Public HTML table.",
+      "verdict": "lead",
+      "supports": [
+        "equipment_in_scope"
+      ],
+      "evidence_kind": "faa_waiver",
+      "limits": "Agencies flying as public aircraft use Part 91 waivers; a vendor-held 107 waiver can cover a trial or demo run for an agency without naming it.",
+      "automation": "auto",
+      "basis": "secondary"
+    },
+    {
+      "id": "skydio-arcgis-flights",
+      "name": "Skydio public flight-log feature services",
+      "operator": "Skydio (ArcGIS Online)",
+      "urls": [
+        "https://services7.arcgis.com/mnhQTdIYDA7UoY2l/arcgis/rest/services"
+      ],
+      "holds": "One feature service per Skydio organization, listed whether or not the agency publishes a dashboard; flights with takeoff/landing time, purpose, case number, description, track.",
+      "grain": "flight",
+      "coverage": "About 940 Skydio organizations nationwide (several hundred police or sheriff). Archived in this repo under assets/cloud.skydio.com/ by scripts/drone_flights.py.",
+      "freshness": "Crawled on a schedule by this repo.",
+      "access": "Anonymous ArcGIS REST.",
+      "verdict": "source",
+      "supports": [
+        "equipment_in_scope",
+        "use_within_approval",
+        "report_use_summary",
+        "collaboration_approved"
+      ],
+      "evidence_kind": "flight_log",
+      "limits": "Vehicle and dock serials are null, so no model or count of aircraft. An organization with no flights (trial or beta orgs) shows a relationship with Skydio, not use. Skydio customers only.",
+      "automation": "auto",
+      "basis": "read"
+    },
+    {
+      "id": "vendor-dfr-dashboards",
+      "name": "Other vendors' public drone flight dashboards",
+      "operator": "Flock (Aerodome), Motorola Solutions (CAPE), AirData, BRINC (LiveOps), Axon Air (DroneSense)",
+      "urls": [
+        "https://community.<agency>.aerodome.com/",
+        "https://aerial.motorolasolutions.com/transparency/<slug>",
+        "https://app.airdata.com/u/<slug>",
+        "https://dashboard.liveops.brincdrones.com/<slug>",
+        "https://dashboard.dronesense.com/<slug>"
+      ],
+      "holds": "Per-agency flight logs that the agency chose to publish.",
+      "grain": "flight",
+      "coverage": "No vendor publishes an index; each dashboard needs its slug. Aerodome hosts sit behind a Cloudflare challenge.",
+      "freshness": "Live where published.",
+      "access": "Public pages, mostly JavaScript apps; enumeration is phase 4 work.",
+      "verdict": "source",
+      "supports": [
+        "equipment_in_scope",
+        "use_within_approval",
+        "report_use_summary"
+      ],
+      "evidence_kind": "flight_log",
+      "limits": "Only agencies that opted to publish. No index, so absence means nothing.",
+      "automation": "assisted",
+      "basis": "read"
+    },
+    {
+      "id": "ahdatalytics-drone-flights",
+      "name": "AH Datalytics, Law Enforcement Drone Flight Log",
+      "operator": "AH Datalytics",
+      "urls": [
+        "https://drones.ahdatalytics.com/agencies"
+      ],
+      "holds": "Aggregated flight logs for about 193 US agencies from Skydio, Aerodome, CAPE, AirData and SFPD open data, with a per-agency CSV and a link to each official dashboard.",
+      "grain": "flight",
+      "coverage": "About 40 California agencies; 3 in San Mateo County, all Skydio feeds already archived here.",
+      "freshness": "Last collected 2026-09-07 when checked.",
+      "access": "Public site and CSV; no license stated.",
+      "verdict": "lead",
+      "supports": [],
+      "evidence_kind": null,
+      "limits": "Use it to find dashboard slugs for non-Skydio vendors, then read the official dashboard. Do not copy its data (no license).",
+      "automation": "auto",
+      "basis": "read"
+    },
+    {
+      "id": "dla-leso-1033",
+      "name": "DLA Law Enforcement Support Office (1033 program) property data",
+      "operator": "Defense Logistics Agency",
+      "urls": [
+        "https://www.dla.mil/Disposition-Services/Offers/Law-Enforcement/Public-Information/",
+        "https://github.com/appelson/Tracking_LESO_1033"
+      ],
+      "holds": "Holdings file (DISP_AllStatesAndTerritories_<date>.xlsx): state, agency, NSN, item name, quantity, acquisition value, DEMIL code, ship date. Quarterly shipments file: every item shipped, general items included, with the agency's stated justification, plus cancellations.",
+      "grain": "item lot (agency, NSN, ship date)",
+      "coverage": "Nationwide. The 2025-09-30 holdings file has about 3,500 California rows across 162 agencies, including rifles, MRAPs, unmanned ground vehicles and helicopters. Aerial UAS transfers began in 2025; none to California found.",
+      "freshness": "The public mirror holds data through 2025-09-30 (last pushed 2026-03-16); dla.mil returned 403 so DLA's own newest file was not seen.",
+      "access": "Public xlsx on dla.mil (blocked from this network); mirror on GitHub. Snapshots compared over time show when an item left an agency's books.",
+      "verdict": "source",
+      "supports": [
+        "equipment_in_scope",
+        "acquisition_after_approval",
+        "policy_type_description",
+        "report_quantity_possessed",
+        "report_count_mismatch"
+      ],
+      "evidence_kind": "federal_property_record",
+      "limits": "1033 property only. Controlled items stay listed while held; general items appear only in the quarterly shipments file. No serials.",
+      "automation": "auto",
+      "basis": "secondary"
+    },
+    {
+      "id": "usaspending-grants",
+      "name": "USAspending.gov federal awards and subawards",
+      "operator": "U.S. Treasury",
+      "urls": [
+        "https://api.usaspending.gov/api/v2/search/spending_by_award/"
+      ],
+      "holds": "Award and subaward recipient, amount, date, program (CFDA) and a free-text description.",
+      "grain": "award",
+      "coverage": "California drone purchases found by keyword under JAG (16.738) and FEMA programs; none for San Mateo County agencies.",
+      "freshness": "Current.",
+      "access": "Public API.",
+      "verdict": "lead",
+      "supports": [
+        "acquisition_after_approval",
+        "policy_fiscal_impact"
+      ],
+      "evidence_kind": "grant_record",
+      "limits": "Descriptions are often generic (\"FY 20 local JAG program\") and SHSP/UASI subawards are lump sums, so keyword search misses most equipment. No model or quantity.",
+      "automation": "auto",
+      "basis": "read"
+    },
+    {
+      "id": "caloes-grant-drone-files",
+      "name": "Cal OES homeland security grant drone requests and subrecipient equipment registers",
+      "operator": "California Governor's Office of Emergency Services; county operational areas",
+      "urls": [
+        "https://www.caloes.ca.gov/wp-content/uploads/Grants/Documents/FY2025-HSGP-State-Supplement.pdf",
+        "https://www.caloes.ca.gov/wp-content/uploads/Grants/Documents/FY-2025-26-Subrecipient-Handbook.pdf"
+      ],
+      "holds": "Every HSGP-funded drone (SHSP and UASI) needs Cal OES's UAS-Drone Request Form, its Controlled Equipment Self-Certification Form and FEMA's Controlled Equipment Request Form, and FEMA approval before purchase (FY2025 HSGP State Supplement). Subrecipients keep equipment records (serial or other ID, title holder, acquisition date, cost) and reconcile a physical inventory at least every two years (FY2025–26 Subrecipient Handbook § 5.025). Cal OES also takes per-agency counter-drone orders under the FY2026 grant and the 1122 program.",
+      "grain": "request / equipment item with serial",
+      "coverage": "Statewide for grant-funded drones. In San Mateo County the county, as operational area, is the subrecipient for its jurisdictions.",
+      "freshness": "Ongoing.",
+      "access": "Not published; Public Records Act request to Cal OES Grants Management or the county.",
+      "verdict": "request_only",
+      "supports": [
+        "acquisition_after_approval",
+        "policy_type_description",
+        "policy_quantity_sought",
+        "policy_manufacturer_description",
+        "policy_fiscal_impact",
+        "report_quantity_possessed"
+      ],
+      "evidence_kind": "grant_record",
+      "limits": "Grant-funded equipment only.",
+      "automation": "manual",
+      "basis": "read",
+      "documents": [
+        {
+          "title": "Cal OES FY2025 HSGP State Supplement",
+          "url": "https://www.caloes.ca.gov/wp-content/uploads/Grants/Documents/FY2025-HSGP-State-Supplement.pdf",
+          "sha256": "6fc31fb0cbc92bc48988ce5f59be3a923a904fb1cddad3e0851c3eb2a99e05c4",
+          "fetched": "2026-12-17",
+          "note": "Small Unmanned Aircraft Systems: UAS-Drone Request Form, Controlled Equipment Self-Certification Form and FEMA Controlled Equipment Request Form; FEMA approval before purchase."
+        },
+        {
+          "title": "Cal OES FY2025–26 Subrecipient Handbook",
+          "url": "https://www.caloes.ca.gov/wp-content/uploads/Grants/Documents/FY-2025-26-Subrecipient-Handbook.pdf",
+          "sha256": "1ba8ccc289c34fa0c58300ec0825dcb08ca2860499cbd509ac4628a3f64b83c0",
+          "fetched": "2026-12-17",
+          "note": "§ 5.025 Equipment identification and records: serial or other ID, title holder, acquisition date, cost; physical inventory at least every two years."
+        }
+      ]
+    },
+    {
+      "id": "caloes-leso-coordinator",
+      "name": "Cal OES as California's 1033/1122 State Coordinator",
+      "operator": "California Governor's Office of Emergency Services",
+      "urls": [
+        "https://www.caloes.ca.gov/office-of-the-director/operations/response-operations/law-enforcement/leso-program/"
+      ],
+      "holds": "Participating agencies certify an annual 1033 inventory to Cal OES; Cal OES also handles 1122 purchase certifications and orders.",
+      "grain": "agency inventory certification / order",
+      "coverage": "Statewide 1033 and 1122 participants.",
+      "freshness": "Annual.",
+      "access": "Not published; Public Records Act request.",
+      "verdict": "request_only",
+      "supports": [
+        "acquisition_after_approval",
+        "report_quantity_possessed",
+        "report_count_mismatch"
+      ],
+      "evidence_kind": "other_agency_record",
+      "limits": "1033 and 1122 equipment only. No public 1122 purchase data exists anywhere.",
+      "automation": "manual",
+      "basis": "read"
+    },
+    {
+      "id": "bayarea-uasi-projects",
+      "name": "Bay Area UASI approved project lists",
+      "operator": "Bay Area UASI Approval Authority",
+      "urls": [
+        "https://bayareauasi-ca.gov/",
+        "https://bayareauasi-ca.gov/grants"
+      ],
+      "holds": "Hub project lists that have named drone requests by agency; Approval Authority packets and annual reports give regional totals only.",
+      "grain": "project",
+      "coverage": "Bay Area; the West Bay hub covers San Mateo County.",
+      "freshness": "The site moved; older project-list links on bayareauasi.org now 404.",
+      "access": "Request to Bay Area UASI.",
+      "verdict": "request_only",
+      "supports": [
+        "acquisition_after_approval",
+        "policy_fiscal_impact"
+      ],
+      "evidence_kind": "grant_record",
+      "limits": "UASI-funded projects only.",
+      "automation": "manual",
+      "basis": "read"
+    },
+    {
+      "id": "post-agency-list",
+      "name": "California POST law enforcement agency list",
+      "operator": "Commission on Peace Officer Standards and Training",
+      "urls": [
+        "https://post.ca.gov/le-agencies"
+      ],
+      "holds": "About 700–750 agencies with names and links. POST's agency-data page (type, region, certificate) is a Power BI report with no export.",
+      "grain": "agency",
+      "coverage": "Statewide.",
+      "freshness": "Updated 2026-12-07 when checked.",
+      "access": "Public HTML; full data by request through POST's records portal. Needs a join to an ORI source (Cal. DOJ OpenJustice files carry ORI and county; not verified).",
+      "verdict": "universe",
+      "supports": [
+        "agency_covered"
+      ],
+      "evidence_kind": "agency_roster",
+      "limits": "Lists POST-participating agencies; AB 481 also covers DA investigators, probation, school and campus police, which need their own lists. POST collects nothing on AB 481; drone course rosters are request-only.",
+      "automation": "assisted",
+      "basis": "read"
+    },
+    {
+      "id": "county-sheriff-contract-list",
+      "name": "County lists of sheriff contract policing",
+      "operator": "Each county (San Mateo: smcgov.org)",
+      "urls": [
+        "https://www.smcgov.org/ceo/news/what-does-sheriff-do-county-moves-fill-vacancy-sheriffs-office-heres-look-role"
+      ],
+      "holds": "Which cities and transit agencies are policed by the sheriff under contract.",
+      "grain": "agency",
+      "coverage": "San Mateo County: Half Moon Bay, Millbrae, San Carlos, Portola Valley, Woodside, Caltrain and SamTrans (page dated 2025-11-05).",
+      "freshness": "Per county.",
+      "access": "Public web page.",
+      "verdict": "universe",
+      "supports": [
+        "agency_covered",
+        "contract_city_policy"
+      ],
+      "evidence_kind": "contract_for_services",
+      "limits": "Confirm each against the city's contract for services.",
+      "automation": "manual",
+      "basis": "read"
+    },
+    {
+      "id": "meeting-platforms",
+      "name": "Governing-body meeting platforms (PrimeGov, Legistar, Granicus, eScribe, CivicPlus)",
+      "operator": "Each city or county, on vendor platforms",
+      "urls": [
+        "https://<city>.primegov.com/api/v2/PublicPortal/ListArchivedMeetings?year=<YYYY>",
+        "https://webapi.legistar.com/v1/<client>/matters",
+        "https://<city>.granicus.com/ViewPublisher.php"
+      ],
+      "holds": "Agendas, staff reports, attachments, minutes and video for approvals, renewals, annual reports, contracts and grants.",
+      "grain": "meeting item",
+      "coverage": "PrimeGov's public JSON API lists every meeting with agenda and packet links without login (San Mateo, Foster City, San Bruno, Atherton in this county; Redwood City has a portal). Legistar's API covers its clients (San Mateo County Board of Supervisors) but returned an Akamai 403 from this network. Granicus offers RSS; eScribe pages load but have no search API.",
+      "freshness": "Live.",
+      "access": "Public. A grep of 224 PrimeGov council agendas for 2025–26 found AB 481 report, renewal and drone items in minutes.",
+      "verdict": "source",
+      "supports": [
+        "policy_approved",
+        "approval_by_ordinance",
+        "approval_regular_meeting",
+        "proposed_policy_posted_30_days",
+        "approval_findings",
+        "acquisition_after_approval",
+        "renewal_vote",
+        "renewal_per_type_determination",
+        "report_on_time",
+        "report_posted",
+        "community_meeting"
+      ],
+      "evidence_kind": "council_item",
+      "limits": "One platform per agency; agencies change platforms, and older years may sit on a prior platform. Text search finds items that name AB 481 or military equipment; drone purchases folded into other contracts (for example an Axon body-camera amendment) need broader terms.",
+      "automation": "auto",
+      "basis": "read"
+    },
+    {
+      "id": "pra-portals",
+      "name": "Agency public-records portals (NextRequest, GovQA, JustFOIA)",
+      "operator": "Each agency, on vendor platforms",
+      "urls": [
+        "https://<city>.nextrequest.com/client/requests?search_term=<q>"
+      ],
+      "holds": "Other requesters' requests, and sometimes released documents. NextRequest search returns JSON.",
+      "grain": "request",
+      "coverage": "Redwood City and Half Moon Bay use NextRequest; others use GovQA, which is not publicly searchable.",
+      "freshness": "Live.",
+      "access": "Public where the agency publishes requests.",
+      "verdict": "lead",
+      "supports": [],
+      "evidence_kind": "pra_response",
+      "limits": "Released documents are often not posted; a request title alone proves nothing.",
+      "automation": "assisted",
+      "basis": "read"
+    },
+    {
+      "id": "muckrock",
+      "name": "MuckRock public records requests",
+      "operator": "MuckRock",
+      "urls": [
+        "https://www.muckrock.com/api_v2/requests/"
+      ],
+      "holds": "Multi-agency request campaigns on 1033 equipment, patrol rifles, less-lethal purchases and drones (2020–2024), with released files.",
+      "grain": "request / released file",
+      "coverage": "Several San Mateo County agencies appear in 2021–22 campaigns; drone-specific campaigns found so far did not include them.",
+      "freshness": "Ongoing.",
+      "access": "HTML pages and anonymous API answer 403/401 to automated clients; the authenticated API works (scripts/muckrock_snapshot.py).",
+      "verdict": "lead",
+      "supports": [],
+      "evidence_kind": "pra_response",
+      "limits": "Released files are agency records and can be sources once downloaded and hashed; the request listings are leads.",
+      "automation": "assisted",
+      "basis": "secondary"
+    },
+    {
+      "id": "state-agency-7073-postings",
+      "name": "State agencies' own § 7073 policy postings",
+      "operator": "Each state agency (CHP, CDCR, Cal. DOJ, Department of Cannabis Control, …)",
+      "urls": [
+        "https://www.chp.ca.gov/programs-services/ab481"
+      ],
+      "holds": "Each state agency's military equipment use policy and lists.",
+      "grain": "agency",
+      "coverage": "No central list from the Governor's office or GovOps was found.",
+      "freshness": "Per agency.",
+      "access": "Public, agency by agency.",
+      "verdict": "source",
+      "supports": [
+        "policy_posted"
+      ],
+      "evidence_kind": "agency_page",
+      "limits": "State agencies follow § 7073, not §§ 7071–7072; score them separately.",
+      "automation": "manual",
+      "basis": "read"
+    },
+    {
+      "id": "eff-atlas",
+      "name": "EFF/UNR Atlas of Surveillance",
+      "operator": "Electronic Frontier Foundation, University of Nevada, Reno",
+      "urls": [
+        "https://www.atlasofsurveillance.org/download.csv"
+      ],
+      "holds": "Technology-by-agency entries with a source link.",
+      "grain": "agency × technology",
+      "coverage": "About 148 California drone rows.",
+      "freshness": "Newest California sources mid-2024.",
+      "access": "Public CSV, CC BY.",
+      "verdict": "comparison",
+      "supports": [
+        "report_count_mismatch"
+      ],
+      "evidence_kind": null,
+      "library_id": "eff-atlas-download",
+      "limits": "Absence is not evidence of non-use. Each row's linked source can be read and cited in its own right.",
+      "automation": "auto",
+      "basis": "read"
+    },
+    {
+      "id": "afsc-compilations",
+      "name": "AFSC AB 481 compilations (ArcGIS layers, reports, datasets)",
+      "operator": "American Friends Service Committee",
+      "urls": [
+        "https://experience.arcgis.com/experience/8adec698211a4ef1b34392fe893d7cd2"
+      ],
+      "holds": "Per-agency report status and equipment counts, mostly from 2022–23 reports, with no models.",
+      "grain": "agency",
+      "coverage": "Bay Area police departments, all California sheriffs.",
+      "freshness": "Mostly 2022–23; April 2026 statewide website review.",
+      "access": "Public ArcGIS layers; no license stated, so link rather than copy.",
+      "verdict": "comparison",
+      "supports": [
+        "report_count_mismatch"
+      ],
+      "evidence_kind": null,
+      "library_id": "afsc-arcgis-bayarea-pd",
+      "limits": "Known errors (counts attributed to the wrong agency, stale zeros, wrong links). A mismatch with our records is a lead to check.",
+      "automation": "auto",
+      "basis": "read"
+    }
+  ],
+  "checked_nothing_found": [
+    {
+      "where": "Cal. DOJ",
+      "what": "No collection of local policies or reports; one bulletin (2024-DLE-13). OpenJustice has nothing on equipment."
+    },
+    {
+      "where": "Governor's office / GovOps",
+      "what": "No published compilation of § 7073 state-agency policies."
+    },
+    {
+      "where": "California State Auditor, LAO, Little Hoover Commission",
+      "what": "No AB 481 audit or statewide count."
+    },
+    {
+      "where": "Legislative analyses (AB 1160, SB 1105 and earlier)",
+      "what": "No statewide count of agencies with drones or policies."
+    },
+    {
+      "where": "DGS (SCPRS, Cal eProcure, CMAS)",
+      "what": "State-agency purchases only; no statewide drone contract award found; local purchases off state contracts are not reported."
+    },
+    {
+      "where": "State Controller (By the Numbers)",
+      "what": "Expenditures by function only, no items."
+    },
+    {
+      "where": "FAA COAs, UAS registration, Remote ID",
+      "what": "No public per-operator data; COAs only by FOIA."
+    },
+    {
+      "where": "GSA, Sourcewell, NASPO ValuePoint",
+      "what": "No published per-buyer purchase data; NASPO sales reports only by request to the lead state."
+    },
+    {
+      "where": "GAO, DHS, DOJ",
+      "what": "No inventory of state and local drones."
+    },
+    {
+      "where": "San Mateo County Civil Grand Jury 2021–22 to 2025–26",
+      "what": "No report on AB 481, drones or military equipment."
+    },
+    {
+      "where": "Lexipol",
+      "what": "No public central host for client manuals; policies are posted agency by agency. Military equipment policy numbers vary (706, 708, 709, 711), as do drone policies (606–614)."
+    },
+    {
+      "where": "Oakland Privacy, Secure Justice, Policing Project, DRONERESPONDERS, Stop LAPD Spying, Lucy Parsons Labs, NACDL",
+      "what": "No California agency list or tracker."
+    },
+    {
+      "where": "Bard Center for the Study of the Drone",
+      "what": "Public-safety drone census last updated March 2020."
+    }
+  ],
+  "context": [
+    "American Security Drone Act and OMB M-26-02 (effective 2025-12-22) bar federal funds from buying drones from covered foreign makers, and the FCC added foreign-made UAS to its Covered List the same day. Expect DJI and Autel to drop out of federally funded purchase records after December 2025; fleets bought earlier or with local money will not appear in federal records.",
+    "Part 108 (BVLOS rule) was not final as of December 2026; public-safety agencies are expected to stay on Part 91 waivers, so the 91.113 list remains the place to look."
+  ]
+}
