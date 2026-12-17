@@ -1,0 +1,1302 @@
+{
+  "schema": "ab481-rubric/1",
+  "updated": "2026-12-17",
+  "about": "The AB 481 requirements (Gov. Code §§ 7070–7072) broken into discrete elements that can each be checked against records for one agency. Each element names the statute text it comes from, who owes it (the agency or its governing body), what it is checked against (its grain), the records that can settle it, and how to decide it. Readings of unsettled points are listed under 'decisions' and referenced by id. Library ids in 'basis' point to library.json. Per-agency results are stored separately (see README).",
+  "statute": "law/gov_7070-7075_2026-12-17.txt",
+  "recording": "Results store the fine-grained facts (the instrument used, the meeting type, each date, days late, counts from each source), not just the outcome. The page reduces them for display (for example ordinance = green, resolution = yellow; or a true/false), and the reduction can change without re-checking anything. Elements list the facts to store under 'records'.",
+  "tiers": {
+    "gate": "Decides whether, and how, the other elements apply to an agency. Not itself a compliance result.",
+    "requirement": "Something the statute requires. A not_met result is a failure to do what the statute says.",
+    "flag": "Something the statute does not itself forbid, but that signals a likely problem or a gap between the paperwork and the practice. Shown separately from requirements and never counted as a violation.",
+    "optional": "Something the statute allows but does not require. Shown as information (done = green, not done = yellow), never as a violation."
+  },
+  "outcomes": {
+    "not_assessed": "Nobody has looked yet.",
+    "met": "The records show the requirement was met.",
+    "partial": "Met for some of what the element covers but not all (for example, 3 of 5 equipment types), or met only under a reading listed in 'decisions' as contested.",
+    "not_met": "The records show the requirement was not met.",
+    "not_found": "We looked for the record that would show the requirement was met and did not find it. How hard we looked, and with what confidence, is recorded with the result (rules in phase 6). Kept distinct from not_met: absence of a record is not proof the act never happened.",
+    "indeterminate": "Records were found but cannot settle it (for example, a hearing date is known but no record fixes when the policy went online).",
+    "not_applicable": "The element does not apply (for example, a purchase-only finding when nothing was purchased)."
+  },
+  "grains": {
+    "agency": "One law enforcement agency.",
+    "policy_version": "One version of a military equipment use policy, proposed or adopted.",
+    "approval_event": "One governing-body action on a policy: an initial adoption, an amendment adding equipment or uses, or a retroactive approval. Each hearing on it is part of the event.",
+    "renewal_event": "One annual renewal vote under § 7071(e).",
+    "equipment_type": "One manufacturer model number (§ 7070(f)). Drone kits and docks are separate types when they carry separate model numbers.",
+    "acquisition_event": "One act listed in § 7071(a)(1)(A)–(C), (F) or (G): a 10 U.S.C. § 2576a request, a grant application or other funding request, a gift or donation, a purchase, lease, loan, trial or demonstration, a solicitation or proposal, or a contract.",
+    "deployment": "One use of the equipment (for drones, one flight), by the agency or by another agency inside its jurisdiction.",
+    "annual_report": "One annual military equipment report, covering one calendar year."
+  },
+  "agency_kinds": {
+    "city_pd": {
+      "label": "City police department",
+      "governing_body": "City council",
+      "cite": "§ 7070(a), (b)(1)"
+    },
+    "sheriff": {
+      "label": "Sheriff's office",
+      "governing_body": "County board of supervisors",
+      "cite": "§ 7070(a), (b)(2)"
+    },
+    "district_attorney": {
+      "label": "District attorney's office",
+      "governing_body": "County board of supervisors",
+      "cite": "§ 7070(a), (b)(3)"
+    },
+    "probation": {
+      "label": "County probation department",
+      "governing_body": "County board of supervisors",
+      "cite": "§ 7070(a), (b)(4)"
+    },
+    "transit_pd": {
+      "label": "Transit agency police department",
+      "governing_body": "The transit agency's board",
+      "cite": "§ 7070(a), (b)(1)"
+    },
+    "school_pd": {
+      "label": "School district police department",
+      "governing_body": "The school district's board",
+      "cite": "§ 7070(a), (b)(1)"
+    },
+    "campus_pd": {
+      "label": "UC, CSU or community college police department",
+      "governing_body": "The overseeing board (UC Regents, CSU Trustees, or the district's board of trustees)",
+      "cite": "§ 7070(a), (b)(1)"
+    },
+    "contract_city": {
+      "label": "City that contracts for law enforcement (usually with the sheriff)",
+      "governing_body": "City council (optional policy only)",
+      "cite": "§ 7071(f)",
+      "note": "Not a law enforcement agency itself. The contracting agency's approval covers equipment used in the city. See decision contract_cities."
+    }
+  },
+  "decisions": [
+    {
+      "id": "approval_instrument",
+      "question": "What form must the governing body's approval take?",
+      "decision": "Every approval under § 7071(a) (initial adoption, and any later approval to add equipment types, new uses, or to cover an acquisition) must be an ordinance. A resolution, motion or minute order approving a policy scores not_met on approval_by_ordinance, but still counts as an approval for policy_approved, so the report can show 'approved, but not by ordinance' rather than 'never approved'. An ordinance that says the policy may later be amended by resolution does not cover equipment added later by resolution: § 7071(a)(1) requires the ordinance before acquisition, and a delegation cannot approve equipment not yet named. Exception: a governing body with no power to adopt ordinances (UC Regents, CSU Trustees, school and community college district boards) meets the element with its formal board action; the result is met with a note.",
+      "basis": [
+        "gov-7071",
+        "cadoj-2024-dle-13",
+        "lcw-2021-11-03",
+        "uc-regents-2022-09"
+      ],
+      "status": "decided",
+      "decided": "2026-12-17"
+    },
+    {
+      "id": "renewal_form",
+      "question": "Must the annual renewal also be an ordinance?",
+      "decision": "No. § 7071(e)(1) requires the governing body to 'vote on whether to renew the ordinance' at a regular meeting; it does not prescribe the form of that vote. A resolution or motion renewing the policy meets renewal_vote. Each renewal records its instrument (ordinance, resolution, motion, minute order), so the page can show a table of the yearly votes with ordinance in green and any other vote in yellow; one agency may have a mix across years. But if the renewal also adds a new type or new use, that addition is a § 7071(a)(1) approval and is scored as an approval_event under approval_instrument.",
+      "basis": [
+        "gov-7071",
+        "cadoj-2024-dle-13",
+        "menlo-park-2025-05-13-j3"
+      ],
+      "status": "decided",
+      "decided": "2026-12-17"
+    },
+    {
+      "id": "exigent_clause",
+      "question": "How to score a policy clause (common in the Lexipol template) letting the chief acquire, borrow or use military equipment without prior approval in 'exigent circumstances'?",
+      "decision": "As a flag on the policy (exigent_bypass_clause), not a requirement failure by itself: the statute has no exigency exception, but a clause is not an act. Any actual acquisition or use under such a clause is scored on the acquisition and use elements like any other unapproved act.",
+      "basis": [
+        "gov-7071",
+        "afsc-2022-equipped-for-war"
+      ],
+      "status": "decided",
+      "decided": "2026-12-17"
+    },
+    {
+      "id": "mutual_aid",
+      "question": "When another agency deploys its equipment inside an agency's jurisdiction (mutual aid, task forces, regional teams), whose approval is required?",
+      "decision": "The host's. § 7071(a)(1)(D) requires the host agency's governing-body approval before 'collaborating with another law enforcement agency in the deployment or other use of military equipment within the territorial jurisdiction of the governing body'. A host policy meets collaboration_approved if it lists the outside agency's equipment or expressly authorizes collaboration with that kind of equipment. The statute has no emergency or mutual-aid exception. The deploying agency is scored separately, against its own policy, on use_within_approval. This reading is the statute's text; the Assembly committee raised multi-agency incidents as an open question in 2021, SB 1105 (vetoed 2026) would have addressed interagency agreements, and no court or AG has ruled. Results under this element carry that note.",
+      "basis": [
+        "gov-7071",
+        "cadoj-2024-dle-13",
+        "aclu-afsc-2025-memo",
+        "asm-lgov-ab481-2021-03",
+        "sb1105_2026-enrolled"
+      ],
+      "status": "decided",
+      "decided": "2026-12-17"
+    },
+    {
+      "id": "legacy_180_days",
+      "question": "For equipment held before 2022, when does the 180-day clock in § 7071(a)(2) start, and what if the agency resubmitted a revised policy?",
+      "decision": "The clock starts at the first submission of a proposed policy to the governing body. Record every submission date. Approval within 180 days of the first submission is met. Approval within 180 days of a later resubmission only (the reading the Sacramento City Auditor accepted) is partial with a note. Use of the equipment after day 180 and before approval scores not_met on legacy_cease_use.",
+      "basis": [
+        "gov-7071",
+        "sacramento-auditor-2025-spd",
+        "cadoj-2024-dle-13"
+      ],
+      "status": "decided",
+      "decided": "2026-12-17"
+    },
+    {
+      "id": "type_is_model",
+      "question": "At what level of detail must policies and annual reports describe equipment?",
+      "decision": "Per manufacturer model number (§ 7070(f)). Elements marked per_type are scored for each model. A policy or report that lists only a category ('UAS', 'drones') with no models scores not_met for each type it hides. A model family without a number that spans several models (for example a product line with several generations) scores partial. The inventory we build is keyed by manufacturer and model number; serials and other details hang off it.",
+      "basis": [
+        "gov-7070",
+        "cadoj-2024-dle-13"
+      ],
+      "status": "decided",
+      "decided": "2026-12-17"
+    },
+    {
+      "id": "posting_scope",
+      "question": "Which hearings need the proposed policy posted 30 days ahead?",
+      "decision": "Every hearing on a § 7071(a) approval: initial adoption, adding a type or use, and amendments. § 7071(b) is tied to approvals 'pursuant to subdivision (a)'. A renewal vote under § 7071(e) with no additions is not covered by its text; its posting lead time is recorded but not scored.",
+      "basis": [
+        "gov-7071",
+        "cadoj-2024-dle-13",
+        "coalition-2022-04-letter"
+      ],
+      "status": "decided",
+      "decided": "2026-12-17"
+    },
+    {
+      "id": "posting_proof",
+      "question": "What proves when a proposed policy went online?",
+      "decision": "Proof that posting was on time: a dated web capture (Wayback or our own) showing the document on the agency's site 30 or more days before the hearing, or an agency record of the posting date. Proof that it was late: the document file was created (PDF CreationDate, or a content-management document id issued) fewer than 30 days before the hearing; or the agency's page was captured fewer than 30 days before the hearing without it, and no other agency page had it. A creation date 30 or more days before proves nothing about posting. With neither kind of proof the result is indeterminate. A packet attachment on the meeting portal is not the agency's website unless the agency page links to it.",
+      "basis": [
+        "gov-7071"
+      ],
+      "status": "decided",
+      "decided": "2026-12-17"
+    },
+    {
+      "id": "annual_timing",
+      "question": "How strictly is 'annually' read for reports and renewals?",
+      "decision": "The first report is due within one year of approval, then within one year of the previous report. Renewal votes are due within one year of the previous approval or renewal. Results record the number of days late. Any lateness is not_met with the days shown, so readers can weigh a week against a year.",
+      "basis": [
+        "gov-7071",
+        "gov-7072"
+      ],
+      "status": "decided",
+      "decided": "2026-12-17"
+    },
+    {
+      "id": "use_includes_all_flights",
+      "question": "What counts as 'use' of a drone?",
+      "decision": "Every flight: operational, training, test, demonstration, and flights for or with another agency. A report that counts only some of these scores partial on report_use_summary unless it says what it left out. Flight logs and other records are compared to the report's counts on the flag report_count_mismatch.",
+      "basis": [
+        "gov-7071",
+        "gov-7072",
+        "aclu-afsc-2025-memo"
+      ],
+      "status": "decided",
+      "decided": "2026-12-17"
+    },
+    {
+      "id": "trials_are_acquisition",
+      "question": "Do vendor trials, demonstrations and loans need prior approval?",
+      "decision": "Yes. § 7071(a)(1)(C) covers acquiring equipment 'either permanently or temporarily, including by borrowing or leasing', and (F) covers responding to a proposal for or entering an agreement to acquire or use it. A trial or demo flown by the agency's own staff, or by the vendor for the agency inside its jurisdiction, is an acquisition_event.",
+      "basis": [
+        "gov-7071",
+        "cadoj-2024-dle-13",
+        "lcw-2021-11-03",
+        "aclu-afsc-2025-memo"
+      ],
+      "status": "decided",
+      "decided": "2026-12-17"
+    },
+    {
+      "id": "contract_cities",
+      "question": "How are cities that contract for police services scored?",
+      "decision": "§ 7071(f) lets a contract city adopt its own policy but does not require one. The contract city gets kind contract_city: the approval, policy, report and renewal requirements are not_applicable to it, and equipment used in the city is scored against the contracting agency (usually the sheriff, approved by the board of supervisors). The city is also scored on the optional element contract_city_policy: adopted its own policy = green, none = yellow, never a violation.",
+      "basis": [
+        "gov-7071",
+        "cadoj-2024-dle-13"
+      ],
+      "status": "decided",
+      "decided": "2026-12-17"
+    },
+    {
+      "id": "no_equipment_claims",
+      "question": "How is an agency that says it has no military equipment scored?",
+      "decision": "The gate equipment_in_scope records the claim and its source. If no record shows the agency holding, using, seeking or collaborating with § 7070(c) equipment, the other elements are not_applicable. If any record shows it did (flight logs, FAA waivers, purchases, grants, another agency's report), the gate is set by that record, and the claim stays on the record as evidence.",
+      "basis": [
+        "gov-7071",
+        "cadoj-2024-dle-13"
+      ],
+      "status": "decided",
+      "decided": "2026-12-17"
+    },
+    {
+      "id": "no_composite_score",
+      "question": "Does the report combine elements into one grade?",
+      "decision": "No weighted total. Each agency shows counts of outcomes per group, with the headline elements first. A single number would hide which requirement failed and invite argument over weights.",
+      "basis": [],
+      "status": "decided",
+      "decided": "2026-12-17"
+    }
+  ],
+  "groups": [
+    {
+      "id": "scope",
+      "label": "Scope"
+    },
+    {
+      "id": "approval",
+      "label": "Approval before acquisition or use"
+    },
+    {
+      "id": "policy",
+      "label": "Policy content"
+    },
+    {
+      "id": "report",
+      "label": "Annual report"
+    },
+    {
+      "id": "renewal",
+      "label": "Annual renewal"
+    },
+    {
+      "id": "flags",
+      "label": "Flags"
+    }
+  ],
+  "headline": [
+    "policy_approved",
+    "acquisition_after_approval",
+    "proposed_policy_posted_30_days",
+    "policy_posted",
+    "report_on_time",
+    "report_posted",
+    "renewal_vote"
+  ],
+  "elements": [
+    {
+      "id": "agency_covered",
+      "group": "scope",
+      "tier": "gate",
+      "cite": "§ 7070(a), (b); § 7071(f)",
+      "owner": "agency",
+      "grain": "agency",
+      "requirement": "Whether the agency is a law enforcement agency under § 7070(b), which kind (see agency_kinds), and who its governing body is.",
+      "evidence": [
+        "agency_roster",
+        "contract_for_services"
+      ],
+      "test": "Set the kind from the agency's own charter or the contract for services. A city that contracts out gets contract_city.",
+      "automation": "assisted",
+      "decisions": [
+        "contract_cities"
+      ],
+      "records": [
+        "kind",
+        "governing_body",
+        "contracting_agency",
+        "contract_ref"
+      ]
+    },
+    {
+      "id": "equipment_in_scope",
+      "group": "scope",
+      "tier": "gate",
+      "cite": "§ 7070(c); § 7071(a)(1)",
+      "owner": "agency",
+      "grain": "agency",
+      "requirement": "Whether the agency holds, uses, seeks, or collaborates in the use of any § 7070(c) equipment, and which types. Drones are § 7070(c)(1).",
+      "evidence": [
+        "policy",
+        "annual_report",
+        "flight_log",
+        "faa_waiver",
+        "purchase_record",
+        "grant_record",
+        "pra_response",
+        "other_agency_record"
+      ],
+      "test": "List every type found in any record, with the record. The list of known types, not the agency's own list, is what per-type elements are scored against.",
+      "automation": "assisted",
+      "decisions": [
+        "no_equipment_claims",
+        "type_is_model"
+      ],
+      "records": [
+        "types[]: manufacturer, model_number, § 7070(c) paragraph, sources",
+        "claimed_none: claim text and source, if any"
+      ]
+    },
+    {
+      "id": "contract_city_policy",
+      "group": "scope",
+      "tier": "optional",
+      "cite": "§ 7071(f)",
+      "owner": "governing_body",
+      "grain": "agency",
+      "applies_when": "The agency kind is contract_city.",
+      "requirement": "The city adopted its own military equipment use policy based on local community needs. Allowed, not required.",
+      "evidence": [
+        "ordinance",
+        "resolution",
+        "policy",
+        "agenda"
+      ],
+      "test": "Look for a city-adopted policy or ordinance. Adopted = green, none = yellow. Equipment used in the city is scored against the contracting agency either way.",
+      "automation": "assisted",
+      "decisions": [
+        "contract_cities"
+      ],
+      "records": [
+        "adopted (yes/no)",
+        "instrument",
+        "adoption_date",
+        "policy_ref"
+      ]
+    },
+    {
+      "id": "policy_approved",
+      "group": "approval",
+      "tier": "requirement",
+      "cite": "§ 7071(a)(1)",
+      "owner": "governing_body",
+      "grain": "equipment_type",
+      "per_type": true,
+      "requirement": "The governing body has approved a military equipment use policy covering this type.",
+      "evidence": [
+        "ordinance",
+        "resolution",
+        "minutes",
+        "policy"
+      ],
+      "test": "Find the approval that first covered the type. The type must be named in the approved policy (or its equipment list) at the time of the vote. Approval by any instrument counts here; the form is scored on approval_by_ordinance.",
+      "automation": "manual",
+      "decisions": [
+        "approval_instrument",
+        "type_is_model"
+      ],
+      "records": [
+        "approval_date",
+        "approval_event_ref",
+        "type_named_as (exact text)"
+      ]
+    },
+    {
+      "id": "approval_by_ordinance",
+      "group": "approval",
+      "tier": "requirement",
+      "cite": "§ 7071(a)(1)",
+      "owner": "governing_body",
+      "grain": "approval_event",
+      "requirement": "The approval was by ordinance.",
+      "evidence": [
+        "ordinance",
+        "resolution",
+        "minutes",
+        "agenda"
+      ],
+      "test": "Read the adopted instrument. Two readings plus an ordinance number means ordinance. Note an 'emergency' or urgency ordinance in the result.",
+      "automation": "assisted",
+      "decisions": [
+        "approval_instrument"
+      ],
+      "records": [
+        "instrument: ordinance | urgency_ordinance | resolution | motion | minute_order | board_action",
+        "number",
+        "reading_dates[]",
+        "delegates_amendments_to_resolution (yes/no)"
+      ]
+    },
+    {
+      "id": "approval_regular_meeting",
+      "group": "approval",
+      "tier": "requirement",
+      "cite": "§ 7071(a)(1), (c)",
+      "owner": "governing_body",
+      "grain": "approval_event",
+      "requirement": "The policy was taken up as an agenda item in open session of a regular meeting, with public comment, under the Brown Act or Bagley-Keene.",
+      "evidence": [
+        "agenda",
+        "minutes",
+        "meeting_video"
+      ],
+      "test": "Check the meeting type on the agenda (regular, not special or adjourned) and that the item was on it. A consent-calendar item meets this; record that it was on consent.",
+      "automation": "assisted",
+      "decisions": [],
+      "records": [
+        "meeting_type: regular | special | adjourned",
+        "on_consent (yes/no)",
+        "agenda_item",
+        "public_comment_taken (yes/no)"
+      ]
+    },
+    {
+      "id": "proposed_policy_posted_30_days",
+      "group": "approval",
+      "tier": "requirement",
+      "cite": "§ 7071(b)",
+      "owner": "agency",
+      "grain": "approval_event",
+      "requirement": "The proposed policy was on the agency's website at least 30 days before every public hearing on it.",
+      "evidence": [
+        "web_capture",
+        "file_metadata",
+        "cms_record",
+        "agency_page",
+        "pra_response"
+      ],
+      "test": "For each hearing date, apply decision posting_proof. Record the hearing date, the earliest proven posting date, and the latest proven non-posting date.",
+      "automation": "assisted",
+      "decisions": [
+        "posting_scope",
+        "posting_proof"
+      ],
+      "records": [
+        "hearing_date",
+        "earliest_proven_posting",
+        "latest_proven_not_posted",
+        "days_before_hearing",
+        "proof_kind"
+      ]
+    },
+    {
+      "id": "approval_findings",
+      "group": "approval",
+      "tier": "requirement",
+      "cite": "§ 7071(d)(1)(A)–(D)",
+      "owner": "governing_body",
+      "grain": "approval_event",
+      "requirement": "The governing body determined all four: (A) no reasonable alternative for officer and civilian safety; (B) the policy safeguards welfare, safety, civil rights and civil liberties; (C) if purchasing, the equipment is reasonably cost effective against alternatives; (D) prior use complied with the policy then in effect, or corrective action was taken.",
+      "evidence": [
+        "ordinance",
+        "resolution",
+        "minutes",
+        "staff_report"
+      ],
+      "test": "Find each determination in the adopted instrument or the minutes. Record each of (A)–(D) separately. (C) is not_applicable if nothing is being purchased; (D) is not_applicable at a first approval with no prior use. A staff-report recommendation the body did not adopt does not count.",
+      "automation": "assisted",
+      "subparts": [
+        "A_no_alternative",
+        "B_safeguards",
+        "C_cost_effective",
+        "D_prior_use_complied"
+      ],
+      "decisions": [],
+      "records": [
+        "for each of A–D: made (yes/no/not_applicable), quoted text, where"
+      ]
+    },
+    {
+      "id": "acquisition_after_approval",
+      "group": "approval",
+      "tier": "requirement",
+      "cite": "§ 7071(a)(1)(A)–(C), (F), (G)",
+      "owner": "agency",
+      "grain": "acquisition_event",
+      "requirement": "The governing body approved a policy covering the type before the agency requested it under 10 U.S.C. § 2576a, sought funds or a donation for it, solicited or responded to a proposal for it, signed an agreement for it, or acquired it in any way, including a trial, loan, lease or demo.",
+      "evidence": [
+        "purchase_record",
+        "contract",
+        "grant_record",
+        "rfp",
+        "council_item",
+        "faa_waiver",
+        "flight_log",
+        "pra_response"
+      ],
+      "test": "For each acquisition event, compare its date with the date of the approval that covers the type. The event date is the earliest of: grant application, RFP or quote request, quote acceptance, contract signature, delivery, first flight. Each date in the result cites its record.",
+      "automation": "assisted",
+      "decisions": [
+        "trials_are_acquisition",
+        "approval_instrument"
+      ],
+      "records": [
+        "event_kind: 2576a_request | grant | donation | rfp | quote | proposal_response | contract | purchase | lease | loan | trial | demo | other",
+        "event_date",
+        "covering_approval_date",
+        "days_before_approval"
+      ]
+    },
+    {
+      "id": "use_within_approval",
+      "group": "approval",
+      "tier": "requirement",
+      "cite": "§ 7071(a)(1)(E)",
+      "owner": "agency",
+      "grain": "deployment",
+      "requirement": "Each use was of an approved type, for an approved purpose, in an approved manner, and by an approved person.",
+      "evidence": [
+        "flight_log",
+        "annual_report",
+        "cad_record",
+        "pra_response"
+      ],
+      "test": "Compare each flight's stated purpose, location and operator with the policy's authorized uses and limits in effect that day. Uses before the type was approved score not_met. Report counts by category, not per flight, on the public page.",
+      "automation": "auto",
+      "decisions": [
+        "use_includes_all_flights"
+      ],
+      "records": [
+        "counts by: date range, stated purpose, matched policy use (yes/no), operator class",
+        "sample flight refs"
+      ]
+    },
+    {
+      "id": "collaboration_approved",
+      "group": "approval",
+      "tier": "requirement",
+      "cite": "§ 7071(a)(1)(D)",
+      "owner": "governing_body",
+      "grain": "deployment",
+      "requirement": "When another law enforcement agency used its equipment inside this agency's jurisdiction in collaboration with it, this agency's approved policy covered that collaboration.",
+      "evidence": [
+        "flight_log",
+        "policy",
+        "mutual_aid_agreement",
+        "annual_report",
+        "pra_response"
+      ],
+      "test": "For each outside-agency deployment found inside the jurisdiction, check the host's policy in effect that day for the outside equipment or an express collaboration clause. Deployments with no sign of the host's involvement are recorded but scored indeterminate.",
+      "automation": "assisted",
+      "decisions": [
+        "mutual_aid"
+      ],
+      "records": [
+        "outside_agency",
+        "deployment_date",
+        "host_involvement (how shown)",
+        "host_policy_clause"
+      ]
+    },
+    {
+      "id": "legacy_process_started",
+      "group": "approval",
+      "tier": "requirement",
+      "cite": "§ 7071(a)(2)",
+      "owner": "agency",
+      "grain": "agency",
+      "applies_when": "The agency held any § 7070(c) equipment before 2022-01-01 and kept using it.",
+      "requirement": "The agency began the governing-body approval process by 2022-05-01.",
+      "evidence": [
+        "agenda",
+        "staff_report",
+        "web_capture",
+        "policy"
+      ],
+      "test": "The process has begun when a proposed policy was submitted to the governing body (a posted draft with a scheduled hearing counts). Record the date.",
+      "automation": "assisted",
+      "decisions": [
+        "legacy_180_days"
+      ],
+      "records": [
+        "first_submission_date"
+      ]
+    },
+    {
+      "id": "legacy_cease_use",
+      "group": "approval",
+      "tier": "requirement",
+      "cite": "§ 7071(a)(2)",
+      "owner": "agency",
+      "grain": "agency",
+      "applies_when": "The agency held any § 7070(c) equipment before 2022-01-01 and kept using it.",
+      "requirement": "If the governing body did not approve within 180 days of submission, the agency stopped using the equipment until it did.",
+      "evidence": [
+        "agenda",
+        "ordinance",
+        "flight_log",
+        "annual_report"
+      ],
+      "test": "Compute day 180 from the first submission. If approval came later, look for any use between day 180 and approval.",
+      "automation": "assisted",
+      "decisions": [
+        "legacy_180_days"
+      ],
+      "records": [
+        "submission_dates[]",
+        "approval_date",
+        "day_180",
+        "uses_after_day_180 (count, sources)"
+      ]
+    },
+    {
+      "id": "policy_type_description",
+      "group": "policy",
+      "tier": "requirement",
+      "cite": "§ 7070(d)(1)",
+      "doj_item": 1,
+      "owner": "agency",
+      "grain": "equipment_type",
+      "per_type": true,
+      "requirement": "The policy describes each type of equipment.",
+      "evidence": [
+        "policy"
+      ],
+      "test": "The type must be identifiable by manufacturer and model. Category-only listings fail for each type they cover.",
+      "automation": "assisted",
+      "decisions": [
+        "type_is_model"
+      ],
+      "records": [
+        "present: yes | partial | no",
+        "quote and page",
+        "figures given (quantity, lifespan, costs) where the element asks for them"
+      ]
+    },
+    {
+      "id": "policy_quantity_sought",
+      "group": "policy",
+      "tier": "requirement",
+      "cite": "§ 7070(d)(1)",
+      "doj_item": 2,
+      "owner": "agency",
+      "grain": "equipment_type",
+      "per_type": true,
+      "requirement": "The policy states the quantity sought of each type.",
+      "evidence": [
+        "policy"
+      ],
+      "test": "A number per type. 'As needed' or a blank fails.",
+      "automation": "assisted",
+      "decisions": [
+        "type_is_model"
+      ],
+      "records": [
+        "present: yes | partial | no",
+        "quote and page",
+        "figures given (quantity, lifespan, costs) where the element asks for them"
+      ]
+    },
+    {
+      "id": "policy_capabilities",
+      "group": "policy",
+      "tier": "requirement",
+      "cite": "§ 7070(d)(1)",
+      "doj_item": 3,
+      "owner": "agency",
+      "grain": "equipment_type",
+      "per_type": true,
+      "requirement": "The policy states each type's capabilities.",
+      "evidence": [
+        "policy"
+      ],
+      "test": "For drones, expect at least the sensors (zoom, thermal, spotlight, speaker) and flight capability (autonomy, docking, range). A reference to the manufacturer description counts if that description is included.",
+      "automation": "assisted",
+      "decisions": [
+        "type_is_model"
+      ],
+      "records": [
+        "present: yes | partial | no",
+        "quote and page",
+        "figures given (quantity, lifespan, costs) where the element asks for them"
+      ]
+    },
+    {
+      "id": "policy_lifespan",
+      "group": "policy",
+      "tier": "requirement",
+      "cite": "§ 7070(d)(1)",
+      "doj_item": 4,
+      "owner": "agency",
+      "grain": "equipment_type",
+      "per_type": true,
+      "requirement": "The policy states each type's expected lifespan.",
+      "evidence": [
+        "policy"
+      ],
+      "test": "A stated period per type.",
+      "automation": "assisted",
+      "decisions": [
+        "type_is_model"
+      ],
+      "records": [
+        "present: yes | partial | no",
+        "quote and page",
+        "figures given (quantity, lifespan, costs) where the element asks for them"
+      ]
+    },
+    {
+      "id": "policy_manufacturer_description",
+      "group": "policy",
+      "tier": "requirement",
+      "cite": "§ 7070(d)(1)",
+      "doj_item": 5,
+      "owner": "agency",
+      "grain": "equipment_type",
+      "per_type": true,
+      "requirement": "The policy includes the manufacturer's product description for each type.",
+      "evidence": [
+        "policy"
+      ],
+      "test": "Text from the manufacturer, quoted or attached.",
+      "automation": "assisted",
+      "decisions": [
+        "type_is_model"
+      ],
+      "records": [
+        "present: yes | partial | no",
+        "quote and page",
+        "figures given (quantity, lifespan, costs) where the element asks for them"
+      ]
+    },
+    {
+      "id": "policy_authorized_uses",
+      "group": "policy",
+      "tier": "requirement",
+      "cite": "§ 7070(d)(2)",
+      "doj_item": 6,
+      "owner": "agency",
+      "grain": "equipment_type",
+      "per_type": true,
+      "requirement": "The policy states the purposes and authorized uses for each type.",
+      "evidence": [
+        "policy"
+      ],
+      "test": "A list of purposes per type, or one list stated to apply to the type. An open-ended list still meets this element; it is raised on the flag open_ended_uses.",
+      "automation": "assisted",
+      "decisions": [
+        "type_is_model"
+      ],
+      "records": [
+        "present: yes | partial | no",
+        "quote and page",
+        "figures given (quantity, lifespan, costs) where the element asks for them"
+      ]
+    },
+    {
+      "id": "policy_fiscal_impact",
+      "group": "policy",
+      "tier": "requirement",
+      "cite": "§ 7070(d)(3)",
+      "doj_item": 7,
+      "owner": "agency",
+      "grain": "equipment_type",
+      "per_type": true,
+      "requirement": "The policy states each type's fiscal impact: the initial cost and the estimated annual cost of maintaining it.",
+      "evidence": [
+        "policy"
+      ],
+      "test": "Both figures per type. One of the two is partial. Record the figures so they can be compared with contracts and reports.",
+      "automation": "assisted",
+      "decisions": [
+        "type_is_model"
+      ],
+      "records": [
+        "present: yes | partial | no",
+        "quote and page",
+        "figures given (quantity, lifespan, costs) where the element asks for them"
+      ]
+    },
+    {
+      "id": "policy_legal_rules",
+      "group": "policy",
+      "tier": "requirement",
+      "cite": "§ 7070(d)(4)",
+      "doj_item": 8,
+      "owner": "agency",
+      "grain": "equipment_type",
+      "per_type": true,
+      "requirement": "The policy states the legal and procedural rules that govern each authorized use.",
+      "evidence": [
+        "policy"
+      ],
+      "test": "Rules tied to the uses (who authorizes, under what conditions, legal limits), not only a general statement that law will be followed.",
+      "automation": "manual",
+      "decisions": [],
+      "records": [
+        "present: yes | partial | no",
+        "quote and page",
+        "figures given (quantity, lifespan, costs) where the element asks for them"
+      ]
+    },
+    {
+      "id": "policy_training",
+      "group": "policy",
+      "tier": "requirement",
+      "cite": "§ 7070(d)(5)",
+      "doj_item": 9,
+      "owner": "agency",
+      "grain": "equipment_type",
+      "per_type": true,
+      "requirement": "The policy states the training required before anyone may use each type, including any POST-required course.",
+      "evidence": [
+        "policy"
+      ],
+      "test": "Training named per type. For drones, note whether an FAA Part 107 certificate or other requirement is named.",
+      "automation": "assisted",
+      "decisions": [],
+      "records": [
+        "present: yes | partial | no",
+        "quote and page",
+        "figures given (quantity, lifespan, costs) where the element asks for them"
+      ]
+    },
+    {
+      "id": "policy_compliance_mechanisms",
+      "group": "policy",
+      "tier": "requirement",
+      "cite": "§ 7070(d)(6)",
+      "doj_item": 10,
+      "owner": "agency",
+      "grain": "policy_version",
+      "requirement": "The policy states how compliance is ensured, including which independent persons or entities have oversight authority, and any legally enforceable sanctions.",
+      "evidence": [
+        "policy"
+      ],
+      "test": "Name the overseer. Oversight only by the agency's own chain of command is partial: the statute asks which independent persons or entities oversee. Sanctions are 'if applicable', so their absence alone does not fail the element; record whether any are stated.",
+      "automation": "manual",
+      "decisions": [],
+      "records": [
+        "present: yes | partial | no",
+        "quote and page",
+        "figures given (quantity, lifespan, costs) where the element asks for them"
+      ]
+    },
+    {
+      "id": "policy_public_complaints",
+      "group": "policy",
+      "tier": "requirement",
+      "cite": "§ 7070(d)(7)",
+      "doj_item": [
+        11,
+        12
+      ],
+      "owner": "agency",
+      "grain": "policy_version",
+      "requirement": "The policy states how the public can submit complaints, concerns or questions about each type, and how the agency ensures each gets a timely response.",
+      "evidence": [
+        "policy"
+      ],
+      "test": "Both parts: a way to submit, and a response commitment. Either alone is partial.",
+      "automation": "assisted",
+      "decisions": [],
+      "records": [
+        "present: yes | partial | no",
+        "quote and page",
+        "figures given (quantity, lifespan, costs) where the element asks for them"
+      ]
+    },
+    {
+      "id": "policy_posted",
+      "group": "policy",
+      "tier": "requirement",
+      "cite": "§ 7071(d)(2)",
+      "owner": "agency",
+      "grain": "agency",
+      "requirement": "The proposed and final policy are on the agency's website for as long as the equipment is available for use.",
+      "evidence": [
+        "web_capture",
+        "agency_page"
+      ],
+      "test": "At each check, the current adopted policy is reachable from the agency's site. Earlier captures show gaps. A policy on a meeting portal only, or only in a Lexipol manual that does not include the equipment list, is partial.",
+      "automation": "auto",
+      "decisions": [],
+      "records": [
+        "check_date",
+        "url",
+        "found (yes/no)",
+        "capture"
+      ]
+    },
+    {
+      "id": "report_on_time",
+      "group": "report",
+      "tier": "requirement",
+      "cite": "§ 7072(a)",
+      "owner": "agency",
+      "grain": "annual_report",
+      "requirement": "An annual report went to the governing body within one year of approval, and every year after for as long as the equipment is available for use.",
+      "evidence": [
+        "annual_report",
+        "agenda",
+        "staff_report"
+      ],
+      "test": "List each report with the date it reached the governing body. Apply decision annual_timing. A missing year is not_found until checked against the body's agendas for that year.",
+      "automation": "assisted",
+      "decisions": [
+        "annual_timing"
+      ],
+      "records": [
+        "report_year",
+        "submitted_date",
+        "due_date",
+        "days_late"
+      ]
+    },
+    {
+      "id": "report_posted",
+      "group": "report",
+      "tier": "requirement",
+      "cite": "§ 7072(a)",
+      "owner": "agency",
+      "grain": "annual_report",
+      "requirement": "Each annual report is on the agency's website for as long as the equipment is available for use.",
+      "evidence": [
+        "web_capture",
+        "agency_page"
+      ],
+      "test": "Every past report must stay up, not just the latest.",
+      "automation": "auto",
+      "decisions": [],
+      "records": [
+        "report_year",
+        "url",
+        "found (yes/no)",
+        "capture"
+      ]
+    },
+    {
+      "id": "report_use_summary",
+      "group": "report",
+      "tier": "requirement",
+      "cite": "§ 7072(a)(1)",
+      "owner": "agency",
+      "grain": "annual_report",
+      "per_type": true,
+      "requirement": "For each type, a summary of how it was used and the purpose of its use in the preceding calendar year.",
+      "evidence": [
+        "annual_report"
+      ],
+      "test": "Per type. Counts by purpose are expected. A single total across all drones is partial.",
+      "automation": "assisted",
+      "decisions": [
+        "use_includes_all_flights",
+        "type_is_model"
+      ],
+      "records": [
+        "counts by type and purpose, as the report gives them",
+        "categories left out"
+      ]
+    },
+    {
+      "id": "report_complaints",
+      "group": "report",
+      "tier": "requirement",
+      "cite": "§ 7072(a)(2)",
+      "owner": "agency",
+      "grain": "annual_report",
+      "per_type": true,
+      "requirement": "A summary of any complaints or concerns received about each type.",
+      "evidence": [
+        "annual_report"
+      ],
+      "test": "An explicit statement, including 'none'. Silence is not_met.",
+      "automation": "assisted",
+      "decisions": [],
+      "records": [
+        "present: yes | partial | no",
+        "quote and page",
+        "figures given (quantity, lifespan, costs) where the element asks for them"
+      ]
+    },
+    {
+      "id": "report_audits_violations",
+      "group": "report",
+      "tier": "requirement",
+      "cite": "§ 7072(a)(3)",
+      "owner": "agency",
+      "grain": "annual_report",
+      "per_type": true,
+      "requirement": "The results of any internal audits, any information about policy violations, and any action taken in response.",
+      "evidence": [
+        "annual_report"
+      ],
+      "test": "An explicit statement, including 'no audits' or 'no violations'. Silence is not_met.",
+      "automation": "assisted",
+      "decisions": [],
+      "records": [
+        "present: yes | partial | no",
+        "quote and page",
+        "figures given (quantity, lifespan, costs) where the element asks for them"
+      ]
+    },
+    {
+      "id": "report_costs",
+      "group": "report",
+      "tier": "requirement",
+      "cite": "§ 7072(a)(4)",
+      "owner": "agency",
+      "grain": "annual_report",
+      "per_type": true,
+      "requirement": "The total annual cost for each type, including acquisition, personnel, training, transportation, maintenance, storage, upgrade and other ongoing costs, and the source of funds for the following year.",
+      "evidence": [
+        "annual_report"
+      ],
+      "test": "A per-type total and the funding source. A total that leaves out personnel, or gives no funding source, is partial. Record the figures for comparison with contracts.",
+      "automation": "assisted",
+      "decisions": [
+        "type_is_model"
+      ],
+      "records": [
+        "per type: total, includes_personnel (yes/no), funding_source"
+      ]
+    },
+    {
+      "id": "report_quantity_possessed",
+      "group": "report",
+      "tier": "requirement",
+      "cite": "§ 7072(a)(5)",
+      "owner": "agency",
+      "grain": "annual_report",
+      "per_type": true,
+      "requirement": "The quantity possessed of each type.",
+      "evidence": [
+        "annual_report"
+      ],
+      "test": "A number per type.",
+      "automation": "assisted",
+      "decisions": [
+        "type_is_model"
+      ],
+      "records": [
+        "per type: quantity"
+      ]
+    },
+    {
+      "id": "report_quantity_sought",
+      "group": "report",
+      "tier": "requirement",
+      "cite": "§ 7072(a)(6)",
+      "owner": "agency",
+      "grain": "annual_report",
+      "per_type": true,
+      "applies_when": "The agency intends to acquire more of the type in the next year.",
+      "requirement": "If the agency intends to acquire more in the next year, the quantity sought of each type.",
+      "evidence": [
+        "annual_report",
+        "purchase_record",
+        "contract",
+        "council_item"
+      ],
+      "test": "If an acquisition of the type happened in the year after the report, the report should have named it. If it did not, not_met; the later acquisition is the evidence.",
+      "automation": "assisted",
+      "decisions": [
+        "type_is_model"
+      ],
+      "records": [
+        "per type: quantity sought",
+        "later acquisition refs"
+      ]
+    },
+    {
+      "id": "community_meeting",
+      "group": "report",
+      "tier": "requirement",
+      "cite": "§ 7072(b)",
+      "owner": "agency",
+      "grain": "annual_report",
+      "requirement": "Within 30 days of submitting and publicly releasing the report, at least one well-publicized, conveniently located community engagement meeting where the public can discuss and ask about the report and the agency's funding, acquisition and use of the equipment.",
+      "evidence": [
+        "meeting_notice",
+        "agency_page",
+        "web_capture",
+        "minutes",
+        "pra_response"
+      ],
+      "test": "Record the meeting date, place, and how it was announced. The governing body's own hearing on the report can count if it allowed open discussion of the report; record that it was that hearing. Outside the 30 days is not_met with the days shown. 'Well-publicized' and 'conveniently located' are recorded as facts (notice channels, lead time, venue, time of day), not scored.",
+      "automation": "manual",
+      "decisions": [],
+      "records": [
+        "meeting_date",
+        "venue",
+        "time",
+        "notice_channels[]",
+        "notice_lead_days",
+        "days_after_release",
+        "was_governing_body_hearing (yes/no)"
+      ]
+    },
+    {
+      "id": "renewal_vote",
+      "group": "renewal",
+      "tier": "requirement",
+      "cite": "§ 7071(e)(1)",
+      "owner": "governing_body",
+      "grain": "renewal_event",
+      "requirement": "The governing body reviewed the approving ordinance at least once a year and voted on whether to renew it at a regular meeting.",
+      "evidence": [
+        "agenda",
+        "minutes",
+        "resolution",
+        "ordinance"
+      ],
+      "test": "List each renewal vote with its date and instrument. Apply decision annual_timing. A report 'received and filed' with no renewal vote is not_met.",
+      "automation": "assisted",
+      "decisions": [
+        "renewal_form",
+        "annual_timing"
+      ],
+      "records": [
+        "vote_date",
+        "instrument: ordinance | resolution | motion | minute_order",
+        "meeting_type",
+        "on_consent (yes/no)",
+        "result: renewed | not_renewed | modified",
+        "due_date",
+        "days_late"
+      ]
+    },
+    {
+      "id": "renewal_per_type_determination",
+      "group": "renewal",
+      "tier": "requirement",
+      "cite": "§ 7071(e)(2)",
+      "owner": "governing_body",
+      "grain": "renewal_event",
+      "requirement": "Based on the annual report, the governing body determined whether each type met the § 7071(d) approval standards, and for any that did not, disapproved its renewal or required policy changes to fix it.",
+      "evidence": [
+        "resolution",
+        "ordinance",
+        "minutes",
+        "staff_report"
+      ],
+      "test": "A determination the body adopted that refers to the annual report. A blanket finding that names no types is partial. A renewal with no annual report before the body is not_met.",
+      "automation": "manual",
+      "decisions": [
+        "type_is_model"
+      ],
+      "records": [
+        "types_named[]",
+        "refers_to_report (yes/no)",
+        "action per type: renew | disapprove | modify"
+      ]
+    },
+    {
+      "id": "exigent_bypass_clause",
+      "group": "flags",
+      "tier": "flag",
+      "cite": "§ 7071(a)(1)",
+      "owner": "agency",
+      "grain": "policy_version",
+      "requirement": "The policy lets the agency acquire, borrow or use military equipment without prior governing-body approval (for example 'in exigent circumstances' on the chief's say-so). The statute has no such exception.",
+      "evidence": [
+        "policy"
+      ],
+      "test": "Quote the clause and its section number.",
+      "automation": "auto",
+      "decisions": [
+        "exigent_clause"
+      ],
+      "records": [
+        "present: yes | partial | no",
+        "quote and page",
+        "figures given (quantity, lifespan, costs) where the element asks for them"
+      ]
+    },
+    {
+      "id": "open_ended_uses",
+      "group": "flags",
+      "tier": "flag",
+      "cite": "§ 7070(d)(2); § 7071(a)(1)(E)",
+      "owner": "agency",
+      "grain": "policy_version",
+      "requirement": "The authorized-use list is open-ended ('including but not limited to', 'any lawful purpose'), so no use falls outside it and § 7071(a)(1)(E) has nothing to test against.",
+      "evidence": [
+        "policy"
+      ],
+      "test": "Quote the phrase.",
+      "automation": "auto",
+      "decisions": [],
+      "records": [
+        "present: yes | partial | no",
+        "quote and page",
+        "figures given (quantity, lifespan, costs) where the element asks for them"
+      ]
+    },
+    {
+      "id": "prior_use_finding_unsupported",
+      "group": "flags",
+      "tier": "flag",
+      "cite": "§ 7071(d)(1)(D)",
+      "owner": "governing_body",
+      "grain": "approval_event",
+      "requirement": "The body certified that prior use complied with policy, but nothing in the record shows any review of prior use (no audit, no use data, no staff analysis).",
+      "evidence": [
+        "staff_report",
+        "minutes",
+        "annual_report"
+      ],
+      "test": "Record what the body had before it when it made the finding.",
+      "automation": "manual",
+      "decisions": [],
+      "records": [
+        "present: yes | partial | no",
+        "quote and page",
+        "figures given (quantity, lifespan, costs) where the element asks for them"
+      ]
+    },
+    {
+      "id": "report_count_mismatch",
+      "group": "flags",
+      "tier": "flag",
+      "cite": "§ 7072(a)(1), (a)(5)",
+      "owner": "agency",
+      "grain": "annual_report",
+      "per_type": true,
+      "requirement": "The report's use counts or quantity possessed differ from what other records show (flight logs, purchases, FAA records, PRA responses, another agency's report).",
+      "evidence": [
+        "annual_report",
+        "flight_log",
+        "purchase_record",
+        "pra_response",
+        "other_agency_record"
+      ],
+      "test": "Show both numbers and their sources. Third-party compilations go in a comparison field only, never as the record.",
+      "automation": "auto",
+      "decisions": [
+        "use_includes_all_flights"
+      ],
+      "records": [
+        "per type: report_value, other_value, other_source"
+      ]
+    },
+    {
+      "id": "posted_only_in_packet",
+      "group": "flags",
+      "tier": "flag",
+      "cite": "§ 7071(b), (d)(2); § 7072(a)",
+      "owner": "agency",
+      "grain": "agency",
+      "requirement": "The policy or reports appear only in a meeting packet or agenda portal, not on the agency's own website.",
+      "evidence": [
+        "agency_page",
+        "web_capture"
+      ],
+      "test": "Record where each document was found and whether the agency's site links to it.",
+      "automation": "auto",
+      "decisions": [
+        "posting_proof"
+      ],
+      "records": [
+        "document",
+        "where_found",
+        "agency_site_links (yes/no)"
+      ]
+    }
+  ],
+  "evidence_kinds": {
+    "agency_roster": "A list of agencies (POST roster, county directory).",
+    "contract_for_services": "A city's contract for police services.",
+    "policy": "A proposed or adopted military equipment use policy or equipment list.",
+    "annual_report": "An annual military equipment report.",
+    "ordinance": "An adopted ordinance.",
+    "resolution": "An adopted resolution.",
+    "minutes": "Approved minutes of a governing-body meeting.",
+    "agenda": "A meeting agenda.",
+    "staff_report": "A staff report or agenda bill.",
+    "council_item": "Any governing-body item (agenda, staff report and attachments) for a contract, purchase or grant.",
+    "meeting_video": "A recording of a meeting.",
+    "meeting_notice": "A notice of a community engagement meeting.",
+    "agency_page": "The agency's own web page for AB 481 documents.",
+    "web_capture": "A dated capture of a web page (Wayback, or our own archive).",
+    "file_metadata": "Metadata inside a document file (for example PDF CreationDate).",
+    "cms_record": "A content-management record that dates a document (for example a document id issued in sequence).",
+    "flight_log": "A drone flight log (for example a public Skydio feed).",
+    "faa_waiver": "An FAA certificate of waiver or authorization naming the agency.",
+    "purchase_record": "A purchase order, invoice or quote.",
+    "contract": "A signed agreement with a vendor.",
+    "grant_record": "A grant application, award or report.",
+    "rfp": "A request for proposals or quotes.",
+    "mutual_aid_agreement": "A mutual-aid, task-force or regional-team agreement.",
+    "cad_record": "A dispatch (CAD) record.",
+    "pra_response": "Records or a response produced under the Public Records Act, including a statement that no records exist.",
+    "other_agency_record": "A record from a different agency (for example its annual report listing equipment it deployed here)."
+  }
+}
