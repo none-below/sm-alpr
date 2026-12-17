@@ -1,0 +1,3415 @@
+{
+  "crawled_slug": "antioch-ca-pd",
+  "crawled_name": "Antioch CA PD",
+  "archived_date": "2026-12-17",
+  "whats_detected": "License Plates, Vehicles",
+  "whats_not_detected": "Facial recognition, People, Gender, Race",
+  "acceptable_use_policy": "Data is used for law enforcement purposes only. Data is owned by Antioch CA PD and is never sold to 3rd parties.",
+  "prohibited_uses": "Immigration enforcement, traffic enforcement, harassment or intimidation, usage based solely on a protected class (i.e. race, sex, religion), or personal use. We do NOT share with agencies outside of CA or Federal agencies.",
+  "access_policy": "All system access requires a valid reason and is stored indefinitely.",
+  "hotlist_policy": "Hotlist hits are required to be human verified prior to action.",
+  "sharing_with_partners": "",
+  "sharing_restrictions": "",
+  "data_retention_days": 30,
+  "camera_count": 18,
+  "hotlists_alerted_on": "California SVS, NCMEC Amber Alert",
+  "vehicles_detected_30d": 447686,
+  "hotlist_hits_30d": 18968,
+  "searches_30d": 364,
+  "sharing_outbound": [
+    "Alameda CA PD",
+    "Alameda County CA SO",
+    "Amador County CA Sheriff's Office",
+    "Anderson CA PD",
+    "Arcadia CA PD",
+    "Atherton CA PD",
+    "Barstow CA PD",
+    "Bear Valley Springs CA PD",
+    "Beaumont CA PD",
+    "Bell CA PD",
+    "Belmont CA PD",
+    "Belvedere CA PD",
+    "Benicia CA PD",
+    "Berkeley CA PD",
+    "Blythe CA PD",
+    "Brawley CA PD",
+    "Brentwood CA PD",
+    "Brisbane CA PD",
+    "Burbank CA PD",
+    "Burlingame CA PD",
+    "CA - Napa Valley College Campus",
+    "Cal Fire",
+    "California Department of Corrections",
+    "California Department of Fish & Wildlife (CA)",
+    "California Highway Patrol",
+    "California State Parks",
+    "Calistoga CA PD",
+    "Capitola CA PD",
+    "Cathedral City CA PD",
+    "Cerritos College CA PD",
+    "Citrus Heights CA PD",
+    "City of Commerce CA (LASD)",
+    "City of Lemoore CA",
+    "City of Santa Clarita CA (LASD)",
+    "Claremont CA PD",
+    "Clayton CA PD",
+    "Clearlake CA PD",
+    "Cloverdale CA PD",
+    "Colma CA PD",
+    "Colusa CA PD",
+    "Concord CA PD",
+    "Contra Costa County CA SO",
+    "Corona CA PD",
+    "Cotati CA PD",
+    "Cypress CA PD",
+    "Daly City CA PD",
+    "Danville CA PD",
+    "Desert Hot Springs CA PD",
+    "Dinuba CA PD",
+    "Dixon CA PD",
+    "Dublin CA PD (ACSO)",
+    "East Bay Parks CA PD",
+    "East Palo Alto CA PD",
+    "El Centro CA PD",
+    "El Dorado County CA SO",
+    "El Segundo CA PD",
+    "Elk Grove CA PD",
+    "Emeryville CA PD",
+    "Escalon CA PD",
+    "Fairfield CA PD",
+    "Folsom CA PD",
+    "Fontana CA PD",
+    "Fort Bragg CA PD",
+    "Foster City CA PD",
+    "Fowler CA PD",
+    "Fremont CA PD",
+    "Fresno CA PD",
+    "Fullerton CA PD",
+    "Galt CA PD",
+    "Gilroy CA PD",
+    "Glendora (CA) PD",
+    "Greenfield CA PD",
+    "Grover Beach CA PD",
+    "Hayward CA PD",
+    "Hercules CA PD",
+    "Hillsborough CA PD",
+    "Huntington Beach CA PD",
+    "Imperial County CA SO",
+    "Kerman CA PD",
+    "Kern County CA SO",
+    "Kings County Sheriff's Office CA",
+    "La Habra CA PD",
+    "La Mesa CA PD",
+    "La Verne CA PD",
+    "Lancaster CA PD",
+    "Lathrop CA PD",
+    "Lincoln CA PD",
+    "Livermore CA PD",
+    "Lodi CA PD",
+    "Lompoc CA PD",
+    "Los Alamitos PD CA",
+    "Los Altos CA PD",
+    "Los Angeles County CA SD",
+    "Los Angeles Port Police CA",
+    "Los Gatos CA",
+    "Madera CA PD",
+    "Madera County SO CA",
+    "Manteca CA PD",
+    "Marin County CA DA",
+    "Marin County CA SO",
+    "Marina CA PD",
+    "Mendocino County SO-CA",
+    "Menlo Park CA PD",
+    "Merced County CA SO",
+    "Mill Valley CA PD",
+    "Milpitas CA PD",
+    "Monterey CA PD",
+    "Moraga CA PD",
+    "Murrieta CA PD",
+    "Napa CA PD",
+    "Napa County (CA) Probation Department",
+    "Napa County CA SO",
+    "NCRIC",
+    "Nevada City CA PD",
+    "Newark CA PD",
+    "Newport Beach PD CA",
+    "Novato CA PD",
+    "Oakland CA PD",
+    "Oakley CA PD",
+    "Ontario CA PD",
+    "Orange CA PD",
+    "Orange County (CA) DA Office",
+    "Orange County Fire Authority (CA)",
+    "Orange County SO CA",
+    "Oroville CA PD",
+    "Pacifica CA PD",
+    "Palo Alto CA PD",
+    "Pasadena CA PD",
+    "Petaluma CA PD",
+    "Piedmont CA PD",
+    "Placer County CA SO",
+    "Pleasant Hill CA PD",
+    "Pleasanton CA PD",
+    "Port of Stockton CA PD",
+    "Redding PD - CA",
+    "Redwood City CA PD",
+    "Reedley CA PD",
+    "Richmond CA PD",
+    "Ridgecrest CA PD",
+    "Rio Hondo College PD CA",
+    "Rio Vista CA PD",
+    "Riverside County CA District Attorney",
+    "Rocklin CA PD",
+    "Rohnert Park Department of Public Safety (CA)",
+    "Roseville CA PD",
+    "Sacramento CA DA",
+    "Salinas CA PD",
+    "San Benito County SO CA",
+    "San Bernardino CA PD",
+    "San Bernardino County CA FD",
+    "San Bernardino County CA Human Services [Law Enforcement]",
+    "San Bernardino County CA SD",
+    "San Bruno CA PD",
+    "San Diego County District Attorney",
+    "San Diego Harbor CA PD",
+    "San Fernando CA PD",
+    "San Francisco CA PD",
+    "San Francisco District Attorney CA",
+    "San Joaquin CA DA",
+    "San Joaquin County CA SO",
+    "San Joaquin Delta College PD (CA)",
+    "San Jose - Evergreen Community College Campus PD CA",
+    "San Jose CA PD",
+    "San Jose State University CA",
+    "San Leandro CA PD",
+    "San Luis Obispo CA PD",
+    "San Luis Obispo County (CA) Sheriff",
+    "San Mateo CA PD",
+    "San Mateo County CA SO",
+    "San Pablo CA PD",
+    "San Pasqual CA PD",
+    "San Rafael CA PD",
+    "San Ramon CA PD",
+    "Sanger CA PD",
+    "Santa Clara CA PD",
+    "Santa Clara County CA SO",
+    "Santa Clara DA CA",
+    "Santa Rosa CA PD",
+    "Sausalito CA PD",
+    "Seal Beach CA PD",
+    "Seaside CA PD",
+    "Selma CA PD",
+    "Sequoias Community College District CA PD",
+    "Shasta County SO",
+    "Simi Valley CA PD",
+    "Solano County CA SO",
+    "Solano County DA CA",
+    "Soledad CA PD",
+    "Sonoma County CA SO",
+    "South San Francisco CA PD",
+    "St. Helena CA PD",
+    "Stockton CA PD",
+    "Suisun City CA PD",
+    "Sunnyvale CA PD",
+    "Sutter County CA SO",
+    "Taft CA PD",
+    "Tehama County CA SO",
+    "Tiburon CA PD",
+    "Town of Woodside CA (SMCSO)",
+    "Tracy CA PD",
+    "Trinity County SO CA",
+    "Tulare County CA SO",
+    "Turlock CA PD",
+    "Union City CA PD",
+    "University of CA - Santa Barbara CA PD",
+    "University of California, Berkeley PD",
+    "University of San Francisco CA PD",
+    "Upland CA PD",
+    "Vacaville CA PD",
+    "Vallejo CA PD",
+    "Ventura County District Attorney's Office CA",
+    "Vernon CA PD",
+    "Visalia CA PD",
+    "Walnut Creek CA PD",
+    "West Covina CA PD",
+    "West Sacramento CA PD",
+    "Whittier CA PD",
+    "Williams CA PD",
+    "Willits CA PD",
+    "Winters CA PD",
+    "Woodlake CA PD",
+    "Woodland CA PD",
+    "Yolo County CA SO",
+    "Yuba City CA PD",
+    "Yuba County Sheriffs Office"
+  ],
+  "sharing_inbound": [
+    "Alameda County CA SO",
+    "Alhambra CA PD",
+    "Amador County CA Sheriff's Office",
+    "Anaheim CA PD",
+    "Anderson CA PD",
+    "Atherton CA PD",
+    "Atwater CA PD",
+    "Auburn CA PD",
+    "Bakersfield CA PD",
+    "Baldwin Park CA PD",
+    "Barstow CA PD",
+    "Bear Valley Springs CA PD",
+    "Beaumont CA PD",
+    "Bell CA PD",
+    "Benicia CA PD",
+    "Berkeley CA PD",
+    "Beverly Hills CA PD",
+    "Brawley CA PD",
+    "Brentwood CA PD",
+    "Brisbane CA PD",
+    "Buena Park CA PD",
+    "Burlingame CA PD",
+    "CA - Napa Valley College Campus",
+    "Cal Fire",
+    "Calexico CA PD",
+    "California Department of Fish & Wildlife (CA)",
+    "California Highway Patrol",
+    "California State Parks",
+    "Calistoga CA PD",
+    "Campbell CA PD",
+    "Cathedral City CA PD",
+    "Chula Vista CA PD",
+    "Citrus Heights CA PD",
+    "City of Lemoore CA",
+    "City of Riverside CA PD",
+    "Claremont CA PD",
+    "Clayton CA PD",
+    "Colma CA PD",
+    "Colton CA PD",
+    "Concord CA PD",
+    "Contra Costa County CA SO",
+    "Corcoran CA PD",
+    "Corona CA PD",
+    "Coronado CA PD",
+    "Costa Mesa CA PD",
+    "Cotati CA PD",
+    "Cypress CA PD",
+    "Daly City CA PD",
+    "Danville CA PD",
+    "Del Norte County CA SO",
+    "Delano CA PD",
+    "Desert Hot Springs CA PD",
+    "Dinuba CA PD",
+    "Dixon CA PD",
+    "Downey PD CA",
+    "Dublin CA PD (ACSO)",
+    "East Bay Parks CA PD",
+    "East Palo Alto CA PD",
+    "El Cajon CA PD",
+    "El Centro CA PD",
+    "El Monte CA PD",
+    "El Segundo CA PD",
+    "Emeryville CA PD",
+    "Escalon CA PD",
+    "Escondido CA PD",
+    "Fairfield CA PD",
+    "Farmersville CA PD",
+    "Folsom CA PD",
+    "Fontana CA PD",
+    "Fort Bragg CA PD",
+    "Fountain Valley CA PD",
+    "Fowler CA PD",
+    "Fremont CA PD",
+    "Fullerton CA PD",
+    "Galt CA PD",
+    "Garden Grove CA PD",
+    "Gilroy CA PD",
+    "Glendale CA PD",
+    "Glendora (CA) PD",
+    "Greenfield CA PD",
+    "Grover Beach CA PD",
+    "Gustine PD CA",
+    "Hanford CA PD",
+    "Hayward CA PD",
+    "Hemet CA PD",
+    "Hercules CA PD",
+    "Huntington Beach CA PD",
+    "Imperial City CA PD",
+    "Imperial County CA SO",
+    "Indio CA PD",
+    "Irvine CA PD",
+    "Irwindale CA PD",
+    "Kerman CA PD",
+    "Kern County CA SO",
+    "Kings County CA DAs Office",
+    "Kings County Sheriff's Office CA",
+    "Kingsburg CA PD",
+    "La Habra CA PD",
+    "La Mesa CA PD",
+    "La Verne CA PD",
+    "Laguna Beach CA PD",
+    "Las Vegas Metro Police Department - NV",
+    "Lassen County SO (CA)",
+    "Lathrop CA PD",
+    "Lincoln CA PD",
+    "Lindsay Public Safety Department CA",
+    "Livermore CA PD",
+    "Livingston CA PD",
+    "Lodi CA PD",
+    "Lompoc CA PD",
+    "Los Alamitos PD CA",
+    "Los Angeles Port Police CA",
+    "Madera CA PD",
+    "Madera County SO CA",
+    "Manteca CA PD",
+    "Marysville CA PD",
+    "McFarland CA PD",
+    "Mendocino County SO-CA",
+    "Mendota CA PD",
+    "Menifee CA PD",
+    "Merced County CA SO",
+    "Milpitas CA PD",
+    "Modoc County CA SO",
+    "Monrovia CA PD",
+    "Montclair CA PD",
+    "Moraga CA PD",
+    "Mountain House (CA)",
+    "Murrieta CA PD",
+    "Napa CA PD",
+    "Napa County CA SO",
+    "National City CA PD",
+    "NCRIC",
+    "Newark CA PD",
+    "Newport Beach PD CA",
+    "Novato CA PD",
+    "Oakley CA PD",
+    "Ontario CA PD",
+    "Orange CA PD",
+    "Orange County SO CA",
+    "Oroville CA PD",
+    "Pasadena CA PD",
+    "Petaluma CA PD",
+    "Piedmont CA PD",
+    "Placentia CA PD",
+    "Placer County CA SO",
+    "Pleasant Hill CA PD",
+    "Pleasanton CA PD",
+    "Pomona CA PD",
+    "Port of Stockton CA PD",
+    "Porterville CA PD",
+    "Redondo Beach CA PD",
+    "Reedley CA PD",
+    "Ridgecrest CA PD",
+    "Rio Hondo College PD CA",
+    "Rio Vista CA PD",
+    "Riverside County CA SO",
+    "Salinas CA PD",
+    "San Benito County SO CA",
+    "San Bernardino CA PD",
+    "San Bernardino County CA SD",
+    "San Bruno CA PD",
+    "San Diego Harbor CA PD",
+    "San Fernando CA PD",
+    "San Francisco CA PD",
+    "San Joaquin CA DA",
+    "San Joaquin County CA SO",
+    "San Joaquin Delta College PD (CA)",
+    "San Jose CA PD",
+    "San Jose State University CA",
+    "San Leandro CA PD",
+    "San Luis Obispo County (CA) Sheriff",
+    "San Mateo County CA SO",
+    "San Pasqual CA PD",
+    "San Ramon CA PD",
+    "Sanger CA PD",
+    "Santa Barbara County CA SO",
+    "Santa Clara CA PD",
+    "Santa Monica CA PD",
+    "Sausalito CA PD",
+    "Seal Beach CA PD",
+    "Seaside CA PD",
+    "Sequoias Community College District CA PD",
+    "Simi Valley CA PD",
+    "Solano County CA SO",
+    "Soledad CA PD",
+    "Sonoma County CA SO",
+    "South Pasadena CA PD",
+    "Stallion Springs CA PD",
+    "Stockton CA PD",
+    "Suisun City CA PD",
+    "Sutter County CA SO",
+    "Taft CA PD",
+    "Tehachapi CA PD",
+    "Tehama County CA SO",
+    "The Landing at Wildflower Station (CA)",
+    "Tiburon CA PD",
+    "Trinity County SO CA",
+    "Tulare CA PD",
+    "Turlock CA PD",
+    "Union City CA PD",
+    "University of California, Berkeley PD",
+    "Upland CA PD",
+    "Ventura County CA SO",
+    "Vernon CA PD",
+    "Village Pointe (CA)",
+    "Visalia CA PD",
+    "Walnut Creek CA PD",
+    "West Covina CA PD",
+    "West Sacramento CA PD",
+    "West Valley Mission College Dist Campus (CA)",
+    "Westmorland CA PD",
+    "Westwood Village",
+    "Whittier CA PD",
+    "Williams CA PD",
+    "Willits CA PD",
+    "Woodlake CA PD",
+    "Woodland CA PD",
+    "Yolo County CA SO",
+    "Yuba City CA PD",
+    "Yuba County Sheriffs Office"
+  ],
+  "sharing_outbound_section_present": true,
+  "sharing_inbound_section_present": true,
+  "sharing_outbound_declared_none": false,
+  "overview": "Antioch CA PD uses Flock Safety technology to capture objective evidence without compromising on individual privacy. Antioch CA PD utilizes retroactive search to solve crimes after they've occurred. Additionally, Antioch CA PD utilizes real time alerting of hotlist vehicles to capture wanted criminals. In an effort to ensure proper usage and guardrails are in place, they have made the below policies and usage statistics available to the public.\n\nCommunity Impact\nData & Usage Summary",
+  "policy_info": "https://www.antiochca.gov/DocumentCenter/View/3622/Antioch-PD-Policy-Manual--PDF",
+  "alpr_policy": "",
+  "alpr_sop": "",
+  "additional_info": "",
+  "download_csv": "",
+  "search_audit": "Download to view searches performed over the last 30 days.\n\nDownload CSV\nMore Info",
+  "delivery_address": "",
+  "sharing_info": "",
+  "success_stories": "",
+  "disclaimer": "",
+  "california_svs": "",
+  "sb54": "",
+  "last_updated": "",
+  "restrictions_on_deployment": "",
+  "crawled_at": "2026-12-17T23:15:15.524753+00:00",
+  "search_audit_csv": [
+    {
+      "id": "30417d8b-f189-478b-9046-3412a169d10e",
+      "userId": "***",
+      "searchDate": "2026-11-17T00:44:44.554Z",
+      "networkCount": "2",
+      "caseNumber": "26-10986",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "2382b5ea-7698-445e-b299-b32ddca08d42",
+      "userId": "***",
+      "searchDate": "2026-11-17T01:00:34.629Z",
+      "networkCount": "2",
+      "caseNumber": "26-11051",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "0008edc3-cd0c-49c5-a97b-c759c507a7f3",
+      "userId": "***",
+      "searchDate": "2026-11-17T02:50:06.871Z",
+      "networkCount": "343",
+      "caseNumber": "2611-0449",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "e423cfd8-96c1-4a73-baae-7cf5c0309e68",
+      "userId": "***",
+      "searchDate": "2026-11-17T04:20:35.144Z",
+      "networkCount": "2",
+      "caseNumber": "26-11122",
+      "offenseType": "Hit and Run/Car Accident"
+    },
+    {
+      "id": "3163512e-c325-465b-a0ac-f1a7d23823ee",
+      "userId": "***",
+      "searchDate": "2026-11-17T04:40:17.970Z",
+      "networkCount": "2",
+      "caseNumber": "26-11122",
+      "offenseType": "Hit and Run/Car Accident"
+    },
+    {
+      "id": "878d8cb7-d471-475e-8fe8-5f393a30ae00",
+      "userId": "***",
+      "searchDate": "2026-11-17T11:33:43.881Z",
+      "networkCount": "2",
+      "caseNumber": "26-11130",
+      "offenseType": "Assault/Battery Offenses"
+    },
+    {
+      "id": "6f83d218-c826-4c7e-a930-ef59f7f53014",
+      "userId": "***",
+      "searchDate": "2026-11-17T16:11:39.606Z",
+      "networkCount": "2",
+      "caseNumber": "26-10653",
+      "offenseType": "Stolen Property Offenses"
+    },
+    {
+      "id": "623effc7-ccc5-446c-875e-953482cac3be",
+      "userId": "***",
+      "searchDate": "2026-11-17T19:13:44.561Z",
+      "networkCount": "2",
+      "caseNumber": "26-10814",
+      "offenseType": "Wanted Person (Arrest Warrant/Fugitive)"
+    },
+    {
+      "id": "5bfd80ff-1075-450b-9d8f-7cca8f2967e1",
+      "userId": "***",
+      "searchDate": "2026-11-17T19:56:49.262Z",
+      "networkCount": "2",
+      "caseNumber": "2611170122",
+      "offenseType": "Weapons Offense (Guns/Shots Fired)"
+    },
+    {
+      "id": "80bad718-26be-46b5-aadb-868cce454a0e",
+      "userId": "***",
+      "searchDate": "2026-11-17T19:59:32.365Z",
+      "networkCount": "2",
+      "caseNumber": "2611170122",
+      "offenseType": "Weapons Offense (Guns/Shots Fired)"
+    },
+    {
+      "id": "ceb585ea-6206-433d-ae61-baadfda67ae9",
+      "userId": "***",
+      "searchDate": "2026-11-17T20:03:46.006Z",
+      "networkCount": "2",
+      "caseNumber": "2611170122",
+      "offenseType": "Weapons Offense (Guns/Shots Fired)"
+    },
+    {
+      "id": "a0e1fd23-d276-4741-a860-e3868c58007b",
+      "userId": "***",
+      "searchDate": "2026-11-17T20:04:08.801Z",
+      "networkCount": "5",
+      "caseNumber": "2611170122",
+      "offenseType": "Weapons Offense (Guns/Shots Fired)"
+    },
+    {
+      "id": "6a0173da-e6b6-4e35-8c44-b3ed73de5c0d",
+      "userId": "***",
+      "searchDate": "2026-11-17T22:11:40.784Z",
+      "networkCount": "545",
+      "caseNumber": "26-10814",
+      "offenseType": "Protective/Protection Order"
+    },
+    {
+      "id": "de43465f-518b-488a-badf-46a9239f135e",
+      "userId": "***",
+      "searchDate": "2026-11-17T22:35:11.993Z",
+      "networkCount": "323",
+      "caseNumber": "26-11127",
+      "offenseType": "Robbery"
+    },
+    {
+      "id": "f3bb994b-7f09-4c1c-96a0-cd7b524753d9",
+      "userId": "***",
+      "searchDate": "2026-11-18T00:03:01.809Z",
+      "networkCount": "545",
+      "caseNumber": "STOLEN",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "1759bb5e-020e-4893-b7af-4cb3a0abe947",
+      "userId": "***",
+      "searchDate": "2026-11-18T02:11:46.503Z",
+      "networkCount": "545",
+      "caseNumber": "26-10814",
+      "offenseType": "Terrorism/Terroristic Threats"
+    },
+    {
+      "id": "ab5429a7-2afb-488e-b9e8-b5becc8bbb14",
+      "userId": "***",
+      "searchDate": "2026-11-18T02:17:34.427Z",
+      "networkCount": "322",
+      "caseNumber": "26-11152",
+      "offenseType": "Assault/Battery Offenses"
+    },
+    {
+      "id": "5edcd89e-d626-4ecd-a12e-bd62ecf09d75",
+      "userId": "***",
+      "searchDate": "2026-11-18T04:50:32.121Z",
+      "networkCount": "339",
+      "caseNumber": "26-11154",
+      "offenseType": "Homicide/Death Investigation"
+    },
+    {
+      "id": "21993be5-adbb-4886-8195-334b02b5f6ec",
+      "userId": "***",
+      "searchDate": "2026-11-18T05:37:11.964Z",
+      "networkCount": "339",
+      "caseNumber": "26-11154",
+      "offenseType": "Homicide/Death Investigation"
+    },
+    {
+      "id": "ad4ffef3-90cd-47b4-9653-b1c14232cdec",
+      "userId": "***",
+      "searchDate": "2026-11-18T05:57:12.500Z",
+      "networkCount": "2",
+      "caseNumber": "26-11154",
+      "offenseType": "Homicide/Death Investigation"
+    },
+    {
+      "id": "5751edfc-cd9b-4ec2-a348-86d1306acb7a",
+      "userId": "***",
+      "searchDate": "2026-11-18T06:31:05.310Z",
+      "networkCount": "339",
+      "caseNumber": "26-11154",
+      "offenseType": "Homicide/Death Investigation"
+    },
+    {
+      "id": "631c504e-978b-4954-b9d1-ebcf19dac301",
+      "userId": "***",
+      "searchDate": "2026-11-18T13:50:03.564Z",
+      "networkCount": "545",
+      "caseNumber": "2611180028",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "d47e277f-e620-4736-a732-0c6a825ac3d8",
+      "userId": "***",
+      "searchDate": "2026-11-18T15:20:35.600Z",
+      "networkCount": "322",
+      "caseNumber": "26-11127",
+      "offenseType": "Assault/Battery Offenses"
+    },
+    {
+      "id": "e83c7457-bb14-4750-9a3f-c6fad7ffddc4",
+      "userId": "***",
+      "searchDate": "2026-11-18T19:51:13.090Z",
+      "networkCount": "2",
+      "caseNumber": "2611180107",
+      "offenseType": "Hit and Run/Car Accident"
+    },
+    {
+      "id": "d4971c0a-e714-4268-a534-561bf628b388",
+      "userId": "***",
+      "searchDate": "2026-11-18T23:12:17.613Z",
+      "networkCount": "2",
+      "caseNumber": "26-11186",
+      "offenseType": "Assault/Battery Offenses"
+    },
+    {
+      "id": "306ba8e3-506f-4214-98fa-81e35640302b",
+      "userId": "***",
+      "searchDate": "2026-11-18T23:40:45.270Z",
+      "networkCount": "339",
+      "caseNumber": "26-9842",
+      "offenseType": "Burglary/Breaking & Entering"
+    },
+    {
+      "id": "a2438bd8-6f8e-4b3f-946d-3ffd4a0e31f7",
+      "userId": "***",
+      "searchDate": "2026-11-19T00:02:19.768Z",
+      "networkCount": "2",
+      "caseNumber": "26-11154",
+      "offenseType": "Homicide/Death Investigation"
+    },
+    {
+      "id": "06f481ac-b4ca-4552-ba5f-dcaced755517",
+      "userId": "***",
+      "searchDate": "2026-11-19T00:09:52.823Z",
+      "networkCount": "339",
+      "caseNumber": "26-9842",
+      "offenseType": "Burglary/Breaking & Entering"
+    },
+    {
+      "id": "1df82ba0-5c3d-4995-a369-bdda0feed907",
+      "userId": "***",
+      "searchDate": "2026-11-19T00:11:18.636Z",
+      "networkCount": "543",
+      "caseNumber": "26-1234",
+      "offenseType": "Stolen Property Offenses"
+    },
+    {
+      "id": "b92be22b-9d4b-4788-a459-bb69a0634699",
+      "userId": "***",
+      "searchDate": "2026-11-19T00:47:54.397Z",
+      "networkCount": "339",
+      "caseNumber": "26-11188",
+      "offenseType": "Criminal Motor Vehicle Offense (incl. Road Rage/Reckless)"
+    },
+    {
+      "id": "250d1f7c-cc44-48ba-8bc4-91f5ba239734",
+      "userId": "***",
+      "searchDate": "2026-11-19T00:50:16.305Z",
+      "networkCount": "1",
+      "caseNumber": "26-11154",
+      "offenseType": "Homicide/Death Investigation"
+    },
+    {
+      "id": "96a8a2d1-6352-4d31-a991-583b455514c3",
+      "userId": "***",
+      "searchDate": "2026-11-19T01:01:51.386Z",
+      "networkCount": "2",
+      "caseNumber": "26-11154",
+      "offenseType": "Homicide/Death Investigation"
+    },
+    {
+      "id": "00da417f-cb69-45a5-8320-4f9d24f92067",
+      "userId": "***",
+      "searchDate": "2026-11-19T01:13:43.527Z",
+      "networkCount": "339",
+      "caseNumber": "26-9842",
+      "offenseType": "Burglary/Breaking & Entering"
+    },
+    {
+      "id": "8bdb6ffb-b9be-4b46-9d38-988c97e1c021",
+      "userId": "***",
+      "searchDate": "2026-11-19T02:11:42.251Z",
+      "networkCount": "2",
+      "caseNumber": "26-11190",
+      "offenseType": "Larceny/Theft Offenses"
+    },
+    {
+      "id": "fa1d833f-21f5-477f-8c49-1cb00e2cc302",
+      "userId": "***",
+      "searchDate": "2026-11-19T02:34:18.638Z",
+      "networkCount": "1",
+      "caseNumber": "26-11190",
+      "offenseType": ""
+    },
+    {
+      "id": "f2d9a72d-e889-4bcc-8151-322f26b39d6c",
+      "userId": "***",
+      "searchDate": "2026-11-19T02:55:53.929Z",
+      "networkCount": "339",
+      "caseNumber": "26-9842",
+      "offenseType": "Burglary/Breaking & Entering"
+    },
+    {
+      "id": "177b95b0-b069-4a99-81db-4e0bc6f57c88",
+      "userId": "***",
+      "searchDate": "2026-11-19T03:02:46.375Z",
+      "networkCount": "339",
+      "caseNumber": "26-9842",
+      "offenseType": "Burglary/Breaking & Entering"
+    },
+    {
+      "id": "c5e71e08-7665-4d18-85ae-81e692f32ed5",
+      "userId": "***",
+      "searchDate": "2026-11-19T03:31:51.620Z",
+      "networkCount": "543",
+      "caseNumber": "2611180210",
+      "offenseType": "Assault/Battery Offenses (Domestic)"
+    },
+    {
+      "id": "34497576-cc05-49d7-be64-a0620e2cc89a",
+      "userId": "***",
+      "searchDate": "2026-11-19T08:24:57.743Z",
+      "networkCount": "339",
+      "caseNumber": "26-11197",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "4eb2c359-69b1-4af0-9b3e-ed320fcecc99",
+      "userId": "***",
+      "searchDate": "2026-11-19T09:00:43.791Z",
+      "networkCount": "339",
+      "caseNumber": "26-11197",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "6ac2360e-5422-49ca-ae24-2bbc4a03114f",
+      "userId": "***",
+      "searchDate": "2026-11-19T11:10:12.513Z",
+      "networkCount": "339",
+      "caseNumber": "26-11197",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "0587c3a7-ff7f-4447-9945-b36f534bd765",
+      "userId": "***",
+      "searchDate": "2026-11-19T13:30:16.908Z",
+      "networkCount": "2",
+      "caseNumber": "2611190018",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "c4982f3a-3af3-41ab-86c4-b20b3a7e34cb",
+      "userId": "***",
+      "searchDate": "2026-11-19T23:06:42.520Z",
+      "networkCount": "339",
+      "caseNumber": "26-9842",
+      "offenseType": "Burglary/Breaking & Entering"
+    },
+    {
+      "id": "d9d3107b-ef68-4a3f-ae43-58954dcd1636",
+      "userId": "***",
+      "searchDate": "2026-11-20T00:05:36.214Z",
+      "networkCount": "543",
+      "caseNumber": "2611190167",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "c2c19e70-f814-4aaa-9bd2-525bab9c446a",
+      "userId": "***",
+      "searchDate": "2026-11-20T02:35:33.916Z",
+      "networkCount": "2",
+      "caseNumber": "26-11233",
+      "offenseType": "Weapons Offense (Guns/Shots Fired)"
+    },
+    {
+      "id": "3ccb8eba-dd61-4b3b-967e-7b307db06559",
+      "userId": "***",
+      "searchDate": "2026-11-20T03:38:52.446Z",
+      "networkCount": "339",
+      "caseNumber": "26-9842",
+      "offenseType": "Burglary/Breaking & Entering"
+    },
+    {
+      "id": "977d9789-5e8e-4b27-9881-e33cd010b762",
+      "userId": "***",
+      "searchDate": "2026-11-20T06:32:11.303Z",
+      "networkCount": "5",
+      "caseNumber": "2611190167",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "7f0d74a0-f44b-48d6-8b0f-eef5cc2aaa47",
+      "userId": "***",
+      "searchDate": "2026-11-20T08:58:53.052Z",
+      "networkCount": "339",
+      "caseNumber": "2611190167",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "28e2527d-2cfd-4d76-bc89-33e2a30706a4",
+      "userId": "***",
+      "searchDate": "2026-11-20T09:01:03.841Z",
+      "networkCount": "339",
+      "caseNumber": "2611190167",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "05e8a6ff-a284-45c2-841d-eb8e5a61974e",
+      "userId": "***",
+      "searchDate": "2026-11-20T14:47:24.886Z",
+      "networkCount": "339",
+      "caseNumber": "26-11162",
+      "offenseType": "Burglary/Breaking & Entering"
+    },
+    {
+      "id": "4e021d4e-a968-4be8-bd18-2fbf0575ec91",
+      "userId": "***",
+      "searchDate": "2026-11-20T20:26:50.710Z",
+      "networkCount": "2",
+      "caseNumber": "26-11220",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "9a1f9189-4ae3-4b13-a7c3-dbfd168315d4",
+      "userId": "***",
+      "searchDate": "2026-11-21T01:33:12.200Z",
+      "networkCount": "322",
+      "caseNumber": "BOLO FROM PLEASANT HILL PD",
+      "offenseType": "Homicide/Death Investigation"
+    },
+    {
+      "id": "8c62be34-ab75-4388-9a5e-72aa2d4bf427",
+      "userId": "***",
+      "searchDate": "2026-11-21T01:53:30.964Z",
+      "networkCount": "542",
+      "caseNumber": "26-3208",
+      "offenseType": "Wanted Person (Arrest Warrant/Fugitive)"
+    },
+    {
+      "id": "427f8177-cd2c-45ef-b454-fd433a87805d",
+      "userId": "***",
+      "searchDate": "2026-11-21T05:53:38.846Z",
+      "networkCount": "2",
+      "caseNumber": "26-1",
+      "offenseType": "Stolen Property Offenses"
+    },
+    {
+      "id": "c4ad6597-a853-413f-9210-53b9c6e0b933",
+      "userId": "***",
+      "searchDate": "2026-11-21T06:13:29.324Z",
+      "networkCount": "2",
+      "caseNumber": "26-10143",
+      "offenseType": "Larceny/Theft Offenses"
+    },
+    {
+      "id": "83e0575f-5cab-4fc2-9334-f30b0a555244",
+      "userId": "***",
+      "searchDate": "2026-11-21T07:19:21.835Z",
+      "networkCount": "2",
+      "caseNumber": "2611200216",
+      "offenseType": "Weapons Offense (Guns/Shots Fired)"
+    },
+    {
+      "id": "cb35aeea-28f5-46c9-8db2-ac14811cc64a",
+      "userId": "***",
+      "searchDate": "2026-11-21T07:36:46.585Z",
+      "networkCount": "5",
+      "caseNumber": "26-11273",
+      "offenseType": "Weapons Offense (Guns/Shots Fired)"
+    },
+    {
+      "id": "8751d442-e49a-48f6-a552-6b736d926a45",
+      "userId": "***",
+      "searchDate": "2026-11-21T07:42:59.818Z",
+      "networkCount": "2",
+      "caseNumber": "26-11273",
+      "offenseType": "Weapons Offense (Guns/Shots Fired)"
+    },
+    {
+      "id": "f82401f8-ccee-4cc5-a77f-d65cb674e757",
+      "userId": "***",
+      "searchDate": "2026-11-21T07:44:09.588Z",
+      "networkCount": "2",
+      "caseNumber": "26-11273",
+      "offenseType": "Weapons Offense (Guns/Shots Fired)"
+    },
+    {
+      "id": "d0546d4f-a33f-4868-9a56-6efa50f2d10e",
+      "userId": "***",
+      "searchDate": "2026-11-21T16:47:03.054Z",
+      "networkCount": "2",
+      "caseNumber": "26-11282",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "a1d1f331-6518-4340-ac1a-ede05910a074",
+      "userId": "***",
+      "searchDate": "2026-11-21T19:28:58.992Z",
+      "networkCount": "339",
+      "caseNumber": "2611210092",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "6ef8c013-809f-4653-a326-91f016e7dc9a",
+      "userId": "***",
+      "searchDate": "2026-11-21T19:39:41.006Z",
+      "networkCount": "2",
+      "caseNumber": "2611210095",
+      "offenseType": "Trespass"
+    },
+    {
+      "id": "77e0a8c3-ab99-4a92-9280-6b451374cc18",
+      "userId": "***",
+      "searchDate": "2026-11-21T20:49:12.644Z",
+      "networkCount": "339",
+      "caseNumber": "2611210105",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "6860a988-bb67-4fe3-9950-e6690f850523",
+      "userId": "***",
+      "searchDate": "2026-11-21T21:24:37.199Z",
+      "networkCount": "339",
+      "caseNumber": "26-11298",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "ebd3f162-c457-4e86-b1d8-0d6ff8546ba0",
+      "userId": "***",
+      "searchDate": "2026-11-22T14:31:04.341Z",
+      "networkCount": "322",
+      "caseNumber": "26-11322",
+      "offenseType": "Assault/Battery Offenses (Domestic)"
+    },
+    {
+      "id": "97881053-405f-4afd-b105-2803c1d4797b",
+      "userId": "***",
+      "searchDate": "2026-11-22T23:13:25.342Z",
+      "networkCount": "2",
+      "caseNumber": "26-0001",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "d4a42cbb-d4ca-49fb-900b-8ffbf65c080f",
+      "userId": "***",
+      "searchDate": "2026-11-22T23:22:45.772Z",
+      "networkCount": "322",
+      "caseNumber": "CHP- case",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "e0c76fd3-cd24-4bba-a4b1-88bf4a5f975f",
+      "userId": "***",
+      "searchDate": "2026-11-23T01:38:18.164Z",
+      "networkCount": "2",
+      "caseNumber": "26-11319",
+      "offenseType": "Burglary/Breaking & Entering"
+    },
+    {
+      "id": "921ad35e-be83-4e08-8d77-85dd08cb478f",
+      "userId": "***",
+      "searchDate": "2026-11-23T04:03:19.951Z",
+      "networkCount": "322",
+      "caseNumber": "26-11336",
+      "offenseType": "Assault/Battery Offenses"
+    },
+    {
+      "id": "a4cfd0b7-70aa-4f3f-ad99-5427de9b8028",
+      "userId": "***",
+      "searchDate": "2026-11-23T10:06:06.560Z",
+      "networkCount": "322",
+      "caseNumber": "2611230008",
+      "offenseType": "Obstructing the Police (Fleeing/Eluding)"
+    },
+    {
+      "id": "2563b1ca-2ffd-42b4-936b-cbffe9ad34d7",
+      "userId": "***",
+      "searchDate": "2026-11-23T12:47:02.263Z",
+      "networkCount": "322",
+      "caseNumber": "26-11344",
+      "offenseType": "Assault/Battery Offenses (Domestic)"
+    },
+    {
+      "id": "366ebaa8-6192-41e8-88dd-62d77f254abe",
+      "userId": "***",
+      "searchDate": "2026-11-23T13:32:02.756Z",
+      "networkCount": "322",
+      "caseNumber": "26-11344",
+      "offenseType": "Assault/Battery Offenses (Domestic)"
+    },
+    {
+      "id": "188ff585-828b-4bd8-b391-ed8c79a83597",
+      "userId": "***",
+      "searchDate": "2026-11-23T17:27:31.802Z",
+      "networkCount": "339",
+      "caseNumber": "2611230051",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "1d7a2234-7e19-4580-adb7-a7158ff430a4",
+      "userId": "***",
+      "searchDate": "2026-11-23T19:15:40.981Z",
+      "networkCount": "2",
+      "caseNumber": "26-11271",
+      "offenseType": "Assault/Battery Offenses"
+    },
+    {
+      "id": "162f106a-c30b-43ef-a0ee-ad8b438a5f9d",
+      "userId": "***",
+      "searchDate": "2026-11-23T20:08:54.655Z",
+      "networkCount": "2",
+      "caseNumber": "2611230092",
+      "offenseType": "Trespass"
+    },
+    {
+      "id": "20edf3d9-84e2-4c5d-aadf-7eac437ab9f4",
+      "userId": "***",
+      "searchDate": "2026-11-23T21:58:54.566Z",
+      "networkCount": "2",
+      "caseNumber": "2611230121",
+      "offenseType": "Robbery"
+    },
+    {
+      "id": "7e3d6916-cbbd-484c-81ec-f382f2e72e00",
+      "userId": "***",
+      "searchDate": "2026-11-23T22:01:40.827Z",
+      "networkCount": "1",
+      "caseNumber": "2611230121",
+      "offenseType": "Robbery"
+    },
+    {
+      "id": "82a92297-53b0-48c5-a6b8-ec83184d8216",
+      "userId": "***",
+      "searchDate": "2026-11-23T22:07:55.469Z",
+      "networkCount": "2",
+      "caseNumber": "2611230121",
+      "offenseType": "Robbery"
+    },
+    {
+      "id": "c032741f-f54d-4f7a-acba-cd54fc94e10f",
+      "userId": "***",
+      "searchDate": "2026-11-23T22:29:57.615Z",
+      "networkCount": "1",
+      "caseNumber": "2611230121",
+      "offenseType": ""
+    },
+    {
+      "id": "4326db10-cabe-4612-a2cd-e99cfdc3d14b",
+      "userId": "***",
+      "searchDate": "2026-11-23T22:50:45.038Z",
+      "networkCount": "2",
+      "caseNumber": "26-11373",
+      "offenseType": "Robbery"
+    },
+    {
+      "id": "9fd15461-6d81-4d67-ae00-a5966ca6c13f",
+      "userId": "***",
+      "searchDate": "2026-11-23T22:52:09.210Z",
+      "networkCount": "2",
+      "caseNumber": "26-11373",
+      "offenseType": "Robbery"
+    },
+    {
+      "id": "19e7fc30-e0e2-409b-826c-093f70e31764",
+      "userId": "***",
+      "searchDate": "2026-11-23T22:57:57.584Z",
+      "networkCount": "1",
+      "caseNumber": "26-113453",
+      "offenseType": ""
+    },
+    {
+      "id": "54976cf8-7bf8-4b98-9b99-eba70fd4543f",
+      "userId": "***",
+      "searchDate": "2026-11-23T23:05:03.055Z",
+      "networkCount": "3",
+      "caseNumber": "2611230121",
+      "offenseType": "Robbery"
+    },
+    {
+      "id": "91704931-e3b5-4e17-ac9a-94564d1df9d8",
+      "userId": "***",
+      "searchDate": "2026-11-23T23:10:11.495Z",
+      "networkCount": "542",
+      "caseNumber": "2611230121",
+      "offenseType": "Robbery"
+    },
+    {
+      "id": "4c84c7a1-702d-4fa2-a5ec-b3448a7e32af",
+      "userId": "***",
+      "searchDate": "2026-11-23T23:18:43.714Z",
+      "networkCount": "1",
+      "caseNumber": "2611230121",
+      "offenseType": ""
+    },
+    {
+      "id": "986c9218-935c-4970-88b6-3be1d101d53c",
+      "userId": "***",
+      "searchDate": "2026-11-23T23:44:50.522Z",
+      "networkCount": "2",
+      "caseNumber": "2611230139",
+      "offenseType": "Robbery"
+    },
+    {
+      "id": "1f3cdcbc-4561-4505-8572-f29ecaae0cf5",
+      "userId": "***",
+      "searchDate": "2026-11-23T23:51:35.288Z",
+      "networkCount": "2",
+      "caseNumber": "26-11373",
+      "offenseType": "Robbery"
+    },
+    {
+      "id": "cd9fb42a-0571-40b5-8040-157508f44e73",
+      "userId": "***",
+      "searchDate": "2026-11-23T23:56:30.601Z",
+      "networkCount": "1",
+      "caseNumber": "26-11373",
+      "offenseType": ""
+    },
+    {
+      "id": "54b57be8-a7bb-4dcd-96ac-d534b147018f",
+      "userId": "***",
+      "searchDate": "2026-11-24T00:01:01.691Z",
+      "networkCount": "2",
+      "caseNumber": "2611230139",
+      "offenseType": "Robbery"
+    },
+    {
+      "id": "cbae9287-ce0e-4c78-be64-d969b22e1b48",
+      "userId": "***",
+      "searchDate": "2026-11-24T04:29:14.820Z",
+      "networkCount": "2",
+      "caseNumber": "26-11373",
+      "offenseType": "Robbery"
+    },
+    {
+      "id": "a979d973-7538-47f3-9b58-3bf69c597457",
+      "userId": "***",
+      "searchDate": "2026-11-24T05:39:17.340Z",
+      "networkCount": "1",
+      "caseNumber": "26-11368",
+      "offenseType": "Assault/Battery Offenses"
+    },
+    {
+      "id": "4bd0bbd2-4d9d-48d8-84f3-e5cbc7289f14",
+      "userId": "***",
+      "searchDate": "2026-11-24T11:42:15.336Z",
+      "networkCount": "2",
+      "caseNumber": "2611240024",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "6e62fe96-f97c-4c0f-9805-ffccf68e574c",
+      "userId": "***",
+      "searchDate": "2026-11-24T12:21:01.040Z",
+      "networkCount": "339",
+      "caseNumber": "2611240024",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "be265403-a6e2-4717-ab81-f2b000b410a1",
+      "userId": "***",
+      "searchDate": "2026-11-24T17:25:45.606Z",
+      "networkCount": "2",
+      "caseNumber": "26-11152",
+      "offenseType": "Assault/Battery Offenses"
+    },
+    {
+      "id": "1161154e-1cd6-481a-b56c-29bbe6cf95cd",
+      "userId": "***",
+      "searchDate": "2026-11-24T17:41:32.369Z",
+      "networkCount": "339",
+      "caseNumber": "26-11390",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "9c3617fb-6926-410a-8694-571ce37741ad",
+      "userId": "***",
+      "searchDate": "2026-11-24T17:58:51.398Z",
+      "networkCount": "339",
+      "caseNumber": "26112230092",
+      "offenseType": "Burglary/Breaking & Entering"
+    },
+    {
+      "id": "084a309a-2726-417a-84cf-08b338d0f09c",
+      "userId": "***",
+      "searchDate": "2026-11-24T18:03:59.473Z",
+      "networkCount": "2",
+      "caseNumber": "26112230092",
+      "offenseType": "Burglary/Breaking & Entering"
+    },
+    {
+      "id": "1522acc3-fadd-41db-b15b-dc7067dfc542",
+      "userId": "***",
+      "searchDate": "2026-11-24T19:40:36.970Z",
+      "networkCount": "8",
+      "caseNumber": "2611240138",
+      "offenseType": "Robbery"
+    },
+    {
+      "id": "3bd8575e-6938-4bf1-9f79-87914d8e3583",
+      "userId": "***",
+      "searchDate": "2026-11-24T19:55:58.536Z",
+      "networkCount": "1",
+      "caseNumber": "26-11373",
+      "offenseType": ""
+    },
+    {
+      "id": "90f8d006-697b-4638-bf83-e4860cfaa8a3",
+      "userId": "***",
+      "searchDate": "2026-11-24T19:58:54.792Z",
+      "networkCount": "2",
+      "caseNumber": "26-11397",
+      "offenseType": "Robbery"
+    },
+    {
+      "id": "3d580d97-540b-4394-8ae6-bd438f409b02",
+      "userId": "***",
+      "searchDate": "2026-11-24T20:00:43.710Z",
+      "networkCount": "8",
+      "caseNumber": "2611240138",
+      "offenseType": "Robbery"
+    },
+    {
+      "id": "60f56418-4672-4e71-a2a5-14fb6a0f8be1",
+      "userId": "***",
+      "searchDate": "2026-11-24T20:03:31.909Z",
+      "networkCount": "1",
+      "caseNumber": "26-11373",
+      "offenseType": ""
+    },
+    {
+      "id": "ad0266cb-3408-40eb-9654-4f6fe7060db8",
+      "userId": "***",
+      "searchDate": "2026-11-24T20:03:46.321Z",
+      "networkCount": "1",
+      "caseNumber": "26-11397",
+      "offenseType": ""
+    },
+    {
+      "id": "0d2b95bd-e935-44f2-b746-5bb49dc79e71",
+      "userId": "***",
+      "searchDate": "2026-11-24T20:18:25.946Z",
+      "networkCount": "1",
+      "caseNumber": "26-11397",
+      "offenseType": ""
+    },
+    {
+      "id": "7dff5887-e582-48d8-b0ac-94541c950ae5",
+      "userId": "***",
+      "searchDate": "2026-11-24T20:41:59.628Z",
+      "networkCount": "541",
+      "caseNumber": "26-11397",
+      "offenseType": "Robbery"
+    },
+    {
+      "id": "f4ea2acc-e19c-4cfe-8558-88824f6a92ab",
+      "userId": "***",
+      "searchDate": "2026-11-24T21:00:48.979Z",
+      "networkCount": "338",
+      "caseNumber": "26-11390",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "7ccd0c1e-0843-47ce-8d74-9ac38ef0a84e",
+      "userId": "***",
+      "searchDate": "2026-11-24T21:17:01.273Z",
+      "networkCount": "8",
+      "caseNumber": "2611240138",
+      "offenseType": "Robbery"
+    },
+    {
+      "id": "c6107f7e-5c74-4ea6-8e1f-cd6499b5d039",
+      "userId": "***",
+      "searchDate": "2026-11-24T23:36:24.238Z",
+      "networkCount": "541",
+      "caseNumber": "26-1234",
+      "offenseType": "Stolen Property Offenses"
+    },
+    {
+      "id": "36272f67-aa8b-434e-8250-496fb35203e0",
+      "userId": "***",
+      "searchDate": "2026-11-25T02:40:41.152Z",
+      "networkCount": "541",
+      "caseNumber": "2611240237",
+      "offenseType": "Robbery"
+    },
+    {
+      "id": "bcc55b51-50b8-4182-87b2-abb5430adc99",
+      "userId": "***",
+      "searchDate": "2026-11-25T02:42:33.128Z",
+      "networkCount": "1",
+      "caseNumber": "2611240239",
+      "offenseType": ""
+    },
+    {
+      "id": "ebf9b651-b30d-4c49-a014-6a6af11d9675",
+      "userId": "***",
+      "searchDate": "2026-11-25T02:43:38.110Z",
+      "networkCount": "2",
+      "caseNumber": "E2611240239",
+      "offenseType": "Weapons Offense (Guns/Shots Fired)"
+    },
+    {
+      "id": "3cf93b17-11a8-41cf-9d9d-f907938587b4",
+      "userId": "***",
+      "searchDate": "2026-11-25T02:56:37.655Z",
+      "networkCount": "2",
+      "caseNumber": "2611240239",
+      "offenseType": "Weapons Offense (Guns/Shots Fired)"
+    },
+    {
+      "id": "20ab7687-2be0-4833-99b7-d48be8640ed9",
+      "userId": "***",
+      "searchDate": "2026-11-25T02:59:09.138Z",
+      "networkCount": "321",
+      "caseNumber": "26-11414",
+      "offenseType": "Weapons Offense (Guns/Shots Fired)"
+    },
+    {
+      "id": "3b4dc31c-4b78-4de0-be5c-4f64db28cb10",
+      "userId": "***",
+      "searchDate": "2026-11-25T03:00:26.061Z",
+      "networkCount": "2",
+      "caseNumber": "2611240237",
+      "offenseType": "Robbery"
+    },
+    {
+      "id": "6888c4b0-4d88-449a-8dfa-fb9085a86912",
+      "userId": "***",
+      "searchDate": "2026-11-25T03:01:37.011Z",
+      "networkCount": "2",
+      "caseNumber": "2611240239",
+      "offenseType": "Weapons Offense (Guns/Shots Fired)"
+    },
+    {
+      "id": "e89bc2cd-2994-4d09-a837-108867c6ebc1",
+      "userId": "***",
+      "searchDate": "2026-11-25T03:02:50.133Z",
+      "networkCount": "321",
+      "caseNumber": "26-1234",
+      "offenseType": "Stolen Property Offenses"
+    },
+    {
+      "id": "a93e0e2f-b4ba-438a-afc3-66647988048e",
+      "userId": "***",
+      "searchDate": "2026-11-25T03:04:41.490Z",
+      "networkCount": "2",
+      "caseNumber": "E2611240239",
+      "offenseType": "Weapons Offense (Guns/Shots Fired)"
+    },
+    {
+      "id": "483c0bbd-6f5e-415b-b25f-621bc51cd01f",
+      "userId": "***",
+      "searchDate": "2026-11-25T04:02:45.707Z",
+      "networkCount": "541",
+      "caseNumber": "E2611240239",
+      "offenseType": "Weapons Offense (Guns/Shots Fired)"
+    },
+    {
+      "id": "61ce51b8-7a64-496a-964d-ab5d2fb68a79",
+      "userId": "***",
+      "searchDate": "2026-11-25T04:04:37.328Z",
+      "networkCount": "2",
+      "caseNumber": "26-11414",
+      "offenseType": "Robbery"
+    },
+    {
+      "id": "f1131a89-078c-4811-bdf2-3c8b5f9e1e41",
+      "userId": "***",
+      "searchDate": "2026-11-25T04:23:25.554Z",
+      "networkCount": "541",
+      "caseNumber": "2611240237",
+      "offenseType": "Robbery"
+    },
+    {
+      "id": "aaaaaa1e-5642-405c-bc19-19c1f1e80d6a",
+      "userId": "***",
+      "searchDate": "2026-11-25T04:47:26.510Z",
+      "networkCount": "2",
+      "caseNumber": "26-11414",
+      "offenseType": "Criminal Motor Vehicle Offense (incl. Road Rage/Reckless)"
+    },
+    {
+      "id": "01e6a08c-f819-4cdc-ac5d-b8e7b8526623",
+      "userId": "***",
+      "searchDate": "2026-11-25T05:00:53.387Z",
+      "networkCount": "541",
+      "caseNumber": "E2611240239",
+      "offenseType": "Weapons Offense (Guns/Shots Fired)"
+    },
+    {
+      "id": "b05f5018-4e23-4931-9241-3b1d24286a7c",
+      "userId": "***",
+      "searchDate": "2026-11-25T06:34:54.967Z",
+      "networkCount": "339",
+      "caseNumber": "26-11414",
+      "offenseType": "Robbery"
+    },
+    {
+      "id": "c7fdb242-f747-49e2-a486-b10a58cd20c4",
+      "userId": "***",
+      "searchDate": "2026-11-25T07:01:18.387Z",
+      "networkCount": "541",
+      "caseNumber": "26-11409",
+      "offenseType": "Stolen Property Offenses"
+    },
+    {
+      "id": "dcfcfd76-971a-47f9-82cc-24b49ab8c435",
+      "userId": "***",
+      "searchDate": "2026-11-25T07:10:22.394Z",
+      "networkCount": "2",
+      "caseNumber": "2611240279",
+      "offenseType": "Assault/Battery Offenses (Domestic)"
+    },
+    {
+      "id": "947a990e-7000-46ae-9846-732f8a4a9eb8",
+      "userId": "***",
+      "searchDate": "2026-11-25T07:11:06.022Z",
+      "networkCount": "541",
+      "caseNumber": "2611240279",
+      "offenseType": "Assault/Battery Offenses"
+    },
+    {
+      "id": "aa762eae-9abd-4843-b9ab-9fdbdae065f1",
+      "userId": "***",
+      "searchDate": "2026-11-25T08:06:18.102Z",
+      "networkCount": "541",
+      "caseNumber": "2611240279",
+      "offenseType": "Assault/Battery Offenses"
+    },
+    {
+      "id": "d4893054-fa63-4747-9893-4c0cfcf5073f",
+      "userId": "***",
+      "searchDate": "2026-11-25T09:04:42.654Z",
+      "networkCount": "2",
+      "caseNumber": "2611240279",
+      "offenseType": "Assault/Battery Offenses (Domestic)"
+    },
+    {
+      "id": "175f1adf-968f-4b93-8720-0602ae1af439",
+      "userId": "***",
+      "searchDate": "2026-11-25T09:05:00.852Z",
+      "networkCount": "2",
+      "caseNumber": "26-11414",
+      "offenseType": "Criminal Motor Vehicle Offense (incl. Road Rage/Reckless)"
+    },
+    {
+      "id": "18537b93-3179-487b-95cf-4b0bf22c89ea",
+      "userId": "***",
+      "searchDate": "2026-11-25T11:01:33.780Z",
+      "networkCount": "2",
+      "caseNumber": "26-11397",
+      "offenseType": "Robbery"
+    },
+    {
+      "id": "cdfa4f64-7289-4ff2-9dd9-3c460d013168",
+      "userId": "***",
+      "searchDate": "2026-11-25T14:34:06.643Z",
+      "networkCount": "338",
+      "caseNumber": "26-11197",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "ba0d868f-ff87-40ce-8b95-c31bfb16e40b",
+      "userId": "***",
+      "searchDate": "2026-11-25T17:18:04.131Z",
+      "networkCount": "2",
+      "caseNumber": "26-11414",
+      "offenseType": "Burglary/Breaking & Entering"
+    },
+    {
+      "id": "55496d12-6295-48cc-939f-da41b99102e2",
+      "userId": "***",
+      "searchDate": "2026-11-25T17:45:47.329Z",
+      "networkCount": "9",
+      "caseNumber": "26-11428",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "5d993804-1d96-47b6-a26d-49eb730dcd6c",
+      "userId": "***",
+      "searchDate": "2026-11-25T20:42:23.708Z",
+      "networkCount": "2",
+      "caseNumber": "2611250130",
+      "offenseType": "Weapons Offense (Guns/Shots Fired)"
+    },
+    {
+      "id": "94ffb5f9-043a-4058-b052-03a4f0f74e14",
+      "userId": "***",
+      "searchDate": "2026-11-25T20:48:42.891Z",
+      "networkCount": "1",
+      "caseNumber": "2611250130",
+      "offenseType": ""
+    },
+    {
+      "id": "3932d0e9-116d-494a-ac33-9de067544ab2",
+      "userId": "***",
+      "searchDate": "2026-11-25T20:49:12.374Z",
+      "networkCount": "2",
+      "caseNumber": "26-11250130",
+      "offenseType": "Weapons Offense (Guns/Shots Fired)"
+    },
+    {
+      "id": "59d663c3-da80-4a18-96c2-345129380f0e",
+      "userId": "***",
+      "searchDate": "2026-11-25T20:50:47.507Z",
+      "networkCount": "1",
+      "caseNumber": "ev1230",
+      "offenseType": ""
+    },
+    {
+      "id": "01a1dcdd-a194-4d3e-87a1-73cc8c069b8d",
+      "userId": "***",
+      "searchDate": "2026-11-25T20:51:11.602Z",
+      "networkCount": "2",
+      "caseNumber": "2611250130",
+      "offenseType": "Weapons Offense (Guns/Shots Fired)"
+    },
+    {
+      "id": "82325dfe-5ffa-4791-802e-3ce140941a0b",
+      "userId": "***",
+      "searchDate": "2026-11-25T20:52:01.740Z",
+      "networkCount": "2",
+      "caseNumber": "ev310",
+      "offenseType": "Weapons Offense (Guns/Shots Fired)"
+    },
+    {
+      "id": "6e5128d2-30d2-49f0-aa0b-afb82d43a169",
+      "userId": "***",
+      "searchDate": "2026-11-25T20:52:16.206Z",
+      "networkCount": "2",
+      "caseNumber": "2611250130",
+      "offenseType": "Weapons Offense (Guns/Shots Fired)"
+    },
+    {
+      "id": "45f2986d-ed5e-4049-952d-2b21ab0a5449",
+      "userId": "***",
+      "searchDate": "2026-11-25T20:59:22.837Z",
+      "networkCount": "2",
+      "caseNumber": "2611250130",
+      "offenseType": "Destruction/Damage/Vandalism of Property"
+    },
+    {
+      "id": "357fc534-d4d4-4b49-ad9c-78d200a76fb3",
+      "userId": "***",
+      "searchDate": "2026-11-25T21:00:01.106Z",
+      "networkCount": "1",
+      "caseNumber": "2611250130",
+      "offenseType": ""
+    },
+    {
+      "id": "d5be5d30-2782-41e3-9985-8197762b6098",
+      "userId": "***",
+      "searchDate": "2026-11-25T21:01:56.609Z",
+      "networkCount": "2",
+      "caseNumber": "2611250130",
+      "offenseType": "Weapons Offense (Guns/Shots Fired)"
+    },
+    {
+      "id": "c853af64-9d0a-4ef6-9e4e-8a8997affe41",
+      "userId": "***",
+      "searchDate": "2026-11-25T21:06:47.515Z",
+      "networkCount": "2",
+      "caseNumber": "2611250130",
+      "offenseType": "Destruction/Damage/Vandalism of Property"
+    },
+    {
+      "id": "556baf5c-846f-40e9-848b-ff5722f57bb3",
+      "userId": "***",
+      "searchDate": "2026-11-25T21:10:20.085Z",
+      "networkCount": "7",
+      "caseNumber": "2611250130",
+      "offenseType": "Weapons Offense (Guns/Shots Fired)"
+    },
+    {
+      "id": "cbf75a77-3f8f-4b94-a5cd-90a00168df2f",
+      "userId": "***",
+      "searchDate": "2026-11-25T21:45:43.692Z",
+      "networkCount": "1",
+      "caseNumber": "26-11437",
+      "offenseType": ""
+    },
+    {
+      "id": "20f6917c-a0cd-4ced-b4e4-64fa0936c688",
+      "userId": "***",
+      "searchDate": "2026-11-25T23:24:23.023Z",
+      "networkCount": "2",
+      "caseNumber": "26-11111",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "93aa1238-4022-4a2a-88d6-1a8cb475db34",
+      "userId": "***",
+      "searchDate": "2026-11-26T00:25:36.077Z",
+      "networkCount": "2",
+      "caseNumber": "2611250168",
+      "offenseType": "Robbery"
+    },
+    {
+      "id": "91dbd25d-a2b7-4cb8-bf82-43c444590c21",
+      "userId": "***",
+      "searchDate": "2026-11-26T00:37:26.949Z",
+      "networkCount": "1",
+      "caseNumber": "2611250168",
+      "offenseType": ""
+    },
+    {
+      "id": "a62840dd-2273-40f2-a3d1-15543382bc19",
+      "userId": "***",
+      "searchDate": "2026-11-26T00:45:17.783Z",
+      "networkCount": "2",
+      "caseNumber": "26-9842",
+      "offenseType": "Burglary/Breaking & Entering"
+    },
+    {
+      "id": "41afdb37-a1f9-4629-bf6a-88c3b9fd382e",
+      "userId": "***",
+      "searchDate": "2026-11-26T00:57:03.534Z",
+      "networkCount": "2",
+      "caseNumber": "26-11435",
+      "offenseType": "Weapons Offense (Guns/Shots Fired)"
+    },
+    {
+      "id": "2f31a6b5-47b0-4df9-9b0f-705bdd8fffa5",
+      "userId": "***",
+      "searchDate": "2026-11-26T04:05:57.959Z",
+      "networkCount": "1",
+      "caseNumber": "2611250208",
+      "offenseType": ""
+    },
+    {
+      "id": "c9f72957-e706-4c7f-90b4-4e1aae15b57b",
+      "userId": "***",
+      "searchDate": "2026-11-26T04:08:30.051Z",
+      "networkCount": "542",
+      "caseNumber": "2611250208",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "13ed02ff-95cb-4a36-9d5d-6a05516f1dd7",
+      "userId": "***",
+      "searchDate": "2026-11-26T16:22:49.695Z",
+      "networkCount": "1",
+      "caseNumber": "26-11453",
+      "offenseType": ""
+    },
+    {
+      "id": "11bca921-5d64-4394-a00d-ccaf1e5a5c7a",
+      "userId": "***",
+      "searchDate": "2026-11-26T16:24:28.562Z",
+      "networkCount": "2",
+      "caseNumber": "26-11453",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "d258bccd-0c29-4932-806d-bdb93353741e",
+      "userId": "***",
+      "searchDate": "2026-11-26T16:37:58.236Z",
+      "networkCount": "1",
+      "caseNumber": "26-11453",
+      "offenseType": ""
+    },
+    {
+      "id": "44ea0409-9953-4dee-b00a-446f90346ed0",
+      "userId": "***",
+      "searchDate": "2026-11-26T17:01:09.709Z",
+      "networkCount": "2",
+      "caseNumber": "26-11453",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "2e8432e1-db56-49d6-8714-e23893c1cecc",
+      "userId": "***",
+      "searchDate": "2026-11-26T17:49:45.121Z",
+      "networkCount": "2",
+      "caseNumber": "26112600060",
+      "offenseType": "Arson"
+    },
+    {
+      "id": "a2088b81-38b4-481f-9201-3b4dabb8f00a",
+      "userId": "***",
+      "searchDate": "2026-11-26T17:52:00.743Z",
+      "networkCount": "1",
+      "caseNumber": "26112600060",
+      "offenseType": ""
+    },
+    {
+      "id": "df56e2db-f456-43ad-a236-71ee3fd867e7",
+      "userId": "***",
+      "searchDate": "2026-11-26T19:07:35.416Z",
+      "networkCount": "3",
+      "caseNumber": "26112600060",
+      "offenseType": "Arson"
+    },
+    {
+      "id": "20dc9278-1125-41ac-b597-5a8cbc740538",
+      "userId": "***",
+      "searchDate": "2026-11-27T00:21:29.653Z",
+      "networkCount": "542",
+      "caseNumber": "26-1234",
+      "offenseType": "Stolen Property Offenses"
+    },
+    {
+      "id": "0e6338b0-5dea-4dcb-a0e7-a9d62f865baa",
+      "userId": "***",
+      "searchDate": "2026-11-27T04:25:53.564Z",
+      "networkCount": "1",
+      "caseNumber": "2611260159",
+      "offenseType": "Weapons Offense (Guns/Shots Fired)"
+    },
+    {
+      "id": "a7662ba8-72c4-47e3-96f1-1c9230e1cb0c",
+      "userId": "***",
+      "searchDate": "2026-11-27T16:48:17.276Z",
+      "networkCount": "1",
+      "caseNumber": "2611270044",
+      "offenseType": ""
+    },
+    {
+      "id": "ceeb68fd-6dbf-4cf7-8f1e-e11bd073a675",
+      "userId": "***",
+      "searchDate": "2026-11-27T17:00:02.293Z",
+      "networkCount": "2",
+      "caseNumber": "2611270045",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "16e96dcd-b195-4022-8ad4-5a3d1d21111d",
+      "userId": "***",
+      "searchDate": "2026-11-27T17:02:43.166Z",
+      "networkCount": "7",
+      "caseNumber": "2611270045",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "b879239b-662a-40fa-afd0-8673b04d0a6a",
+      "userId": "***",
+      "searchDate": "2026-11-27T17:02:55.070Z",
+      "networkCount": "2",
+      "caseNumber": "2611270044",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "1411bb86-66ae-4668-a264-c7a6563182e9",
+      "userId": "***",
+      "searchDate": "2026-11-27T17:04:57.118Z",
+      "networkCount": "2",
+      "caseNumber": "2611270045",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "3d742e26-d752-4963-9acd-3626caec4d5f",
+      "userId": "***",
+      "searchDate": "2026-11-27T17:11:12.544Z",
+      "networkCount": "2",
+      "caseNumber": "2611270044",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "a24e1cde-211b-4ecd-b330-54361c946197",
+      "userId": "***",
+      "searchDate": "2026-11-27T18:04:06.024Z",
+      "networkCount": "7",
+      "caseNumber": "2611270045",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "bdd2c5f3-a61d-4688-90b5-85a97c9b7761",
+      "userId": "***",
+      "searchDate": "2026-11-27T18:19:57.845Z",
+      "networkCount": "1",
+      "caseNumber": "2611270044",
+      "offenseType": ""
+    },
+    {
+      "id": "0221c466-48ff-4328-aef5-2d9365fa3254",
+      "userId": "***",
+      "searchDate": "2026-11-27T19:06:50.785Z",
+      "networkCount": "2",
+      "caseNumber": "2611270045",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "d3643409-38b6-4e18-83c4-a79cb6677afd",
+      "userId": "***",
+      "searchDate": "2026-11-27T19:22:47.272Z",
+      "networkCount": "1",
+      "caseNumber": "2611270068",
+      "offenseType": ""
+    },
+    {
+      "id": "3ff873f8-46f0-46cc-ac62-69f8ee581611",
+      "userId": "***",
+      "searchDate": "2026-11-27T19:24:11.396Z",
+      "networkCount": "2",
+      "caseNumber": "2611270068",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "d350457c-3f21-4150-88e0-9019eadc351f",
+      "userId": "***",
+      "searchDate": "2026-11-27T20:08:02.031Z",
+      "networkCount": "2",
+      "caseNumber": "26-11496",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "ab6ae66e-1e27-495d-a101-a7e6c9313633",
+      "userId": "***",
+      "searchDate": "2026-11-27T21:44:54.331Z",
+      "networkCount": "2",
+      "caseNumber": "2611270045",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "017ee24a-b490-423a-ad7a-9f2a00e19437",
+      "userId": "***",
+      "searchDate": "2026-11-27T23:10:57.447Z",
+      "networkCount": "2",
+      "caseNumber": "2611270097",
+      "offenseType": "Larceny/Theft Offenses"
+    },
+    {
+      "id": "490f100e-9e1e-4f67-a425-f82f83159bb0",
+      "userId": "***",
+      "searchDate": "2026-11-28T02:20:19.231Z",
+      "networkCount": "541",
+      "caseNumber": "1",
+      "offenseType": "Bribery"
+    },
+    {
+      "id": "a02f6b31-0818-4e65-a8aa-25214a9380f9",
+      "userId": "***",
+      "searchDate": "2026-11-28T06:52:55.267Z",
+      "networkCount": "321",
+      "caseNumber": "26-11409",
+      "offenseType": "Stolen Property Offenses"
+    },
+    {
+      "id": "1b56f3c0-d5bc-42f2-a61e-d64387c78382",
+      "userId": "***",
+      "searchDate": "2026-11-28T08:02:32.712Z",
+      "networkCount": "2",
+      "caseNumber": "2611270198",
+      "offenseType": "Obstructing the Police (Fleeing/Eluding)"
+    },
+    {
+      "id": "69feb73d-dad5-4788-9dc6-c3aa235e4816",
+      "userId": "***",
+      "searchDate": "2026-11-28T09:12:27.876Z",
+      "networkCount": "2",
+      "caseNumber": "2611270198",
+      "offenseType": "Obstructing the Police (Fleeing/Eluding)"
+    },
+    {
+      "id": "4c77230f-1065-4a88-a362-df3804ae05b4",
+      "userId": "***",
+      "searchDate": "2026-11-28T12:13:06.601Z",
+      "networkCount": "2",
+      "caseNumber": "2611270198",
+      "offenseType": "Obstructing the Police (Fleeing/Eluding)"
+    },
+    {
+      "id": "8f106973-26cf-4ab3-880c-da4ef4fce6b0",
+      "userId": "***",
+      "searchDate": "2026-11-28T16:46:53.598Z",
+      "networkCount": "2",
+      "caseNumber": "2611280042",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "37ffe390-2e76-40aa-bc7a-dafbe08eae74",
+      "userId": "***",
+      "searchDate": "2026-11-28T16:56:00.011Z",
+      "networkCount": "4",
+      "caseNumber": "2611280045",
+      "offenseType": "Stolen Property Offenses"
+    },
+    {
+      "id": "ff38055a-f922-4a4d-81ec-52957aeb2aa5",
+      "userId": "***",
+      "searchDate": "2026-11-28T17:45:35.319Z",
+      "networkCount": "2",
+      "caseNumber": "2611280055",
+      "offenseType": "Stolen Property Offenses"
+    },
+    {
+      "id": "5507e6b2-85e7-4b21-bebd-fbe50c99476e",
+      "userId": "***",
+      "searchDate": "2026-11-28T18:51:22.374Z",
+      "networkCount": "2",
+      "caseNumber": "26-9200",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "639326ee-dc39-47bb-9f9e-c8784ce812a1",
+      "userId": "***",
+      "searchDate": "2026-11-28T19:26:05.633Z",
+      "networkCount": "338",
+      "caseNumber": "26-11409",
+      "offenseType": "Larceny/Theft Offenses"
+    },
+    {
+      "id": "8a91067e-bb0b-4223-9295-5b4c6ad9bd8a",
+      "userId": "***",
+      "searchDate": "2026-11-28T19:49:02.971Z",
+      "networkCount": "2",
+      "caseNumber": "2611270058",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "03e246a2-7123-4765-b1e4-08bfea3b66fe",
+      "userId": "***",
+      "searchDate": "2026-11-28T20:01:40.193Z",
+      "networkCount": "2",
+      "caseNumber": "2611270058",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "6d5e5fbe-d61a-46d2-a2e6-7ac0469505e8",
+      "userId": "***",
+      "searchDate": "2026-11-29T00:38:05.725Z",
+      "networkCount": "2",
+      "caseNumber": "2611280128",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "8ef80fad-c35d-4d59-b063-d3864a9c059e",
+      "userId": "***",
+      "searchDate": "2026-11-29T04:07:26.228Z",
+      "networkCount": "2",
+      "caseNumber": "26-11522",
+      "offenseType": "Stolen Property Offenses"
+    },
+    {
+      "id": "d9de5734-4319-45c9-adfb-f9eb52270755",
+      "userId": "***",
+      "searchDate": "2026-11-29T10:25:12.311Z",
+      "networkCount": "2",
+      "caseNumber": "26-11548",
+      "offenseType": "Homicide/Death Investigation"
+    },
+    {
+      "id": "0982e5df-5f55-44b4-a029-39ef5c68af65",
+      "userId": "***",
+      "searchDate": "2026-11-29T14:34:57.824Z",
+      "networkCount": "2",
+      "caseNumber": "26-11548",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "a09b22b0-85bb-4272-bc95-dedac3c62843",
+      "userId": "***",
+      "searchDate": "2026-11-30T08:40:27.430Z",
+      "networkCount": "2",
+      "caseNumber": "26-11573",
+      "offenseType": "Destruction/Damage/Vandalism of Property"
+    },
+    {
+      "id": "a10537a7-cb25-4884-988d-8e86e37bb05f",
+      "userId": "***",
+      "searchDate": "2026-11-30T14:49:46.444Z",
+      "networkCount": "1",
+      "caseNumber": "2611300036",
+      "offenseType": ""
+    },
+    {
+      "id": "c9ebb184-2990-4849-858c-4e9f0ff20d91",
+      "userId": "***",
+      "searchDate": "2026-11-30T14:51:24.162Z",
+      "networkCount": "338",
+      "caseNumber": "2611300036",
+      "offenseType": "Larceny/Theft Offenses"
+    },
+    {
+      "id": "895fbff5-0b8a-4d67-aa09-3ae51e69cce6",
+      "userId": "***",
+      "searchDate": "2026-11-30T15:00:13.988Z",
+      "networkCount": "338",
+      "caseNumber": "2611300036",
+      "offenseType": "Larceny/Theft Offenses"
+    },
+    {
+      "id": "c4d3d01d-ead7-4d71-af69-57b5fe5aa21f",
+      "userId": "***",
+      "searchDate": "2026-12-01T02:09:12.303Z",
+      "networkCount": "2",
+      "caseNumber": "26-11111",
+      "offenseType": "Weapons Offense (Guns/Shots Fired)"
+    },
+    {
+      "id": "8200c618-8745-4005-8ae5-16f20579e497",
+      "userId": "***",
+      "searchDate": "2026-12-01T02:45:07.653Z",
+      "networkCount": "1",
+      "caseNumber": "26-11111",
+      "offenseType": ""
+    },
+    {
+      "id": "af5c4f58-4c13-4acb-9a91-e8b3b8367490",
+      "userId": "***",
+      "searchDate": "2026-12-01T16:26:36.933Z",
+      "networkCount": "1",
+      "caseNumber": "26-11111",
+      "offenseType": ""
+    },
+    {
+      "id": "96fa65e6-0802-41d1-893b-0e38553325da",
+      "userId": "***",
+      "searchDate": "2026-12-01T17:34:05.850Z",
+      "networkCount": "2",
+      "caseNumber": "26-7660",
+      "offenseType": "Drugs/Narcotics"
+    },
+    {
+      "id": "ed0e79a8-801a-4fd5-9660-4687f4f51ef3",
+      "userId": "***",
+      "searchDate": "2026-12-01T17:39:28.869Z",
+      "networkCount": "1",
+      "caseNumber": "26-7660",
+      "offenseType": ""
+    },
+    {
+      "id": "337e64e3-6c8b-4266-967c-45c9b6535137",
+      "userId": "***",
+      "searchDate": "2026-12-01T17:41:45.002Z",
+      "networkCount": "1",
+      "caseNumber": "26-7660",
+      "offenseType": ""
+    },
+    {
+      "id": "777db044-c5ef-46d5-8774-d2ebac301100",
+      "userId": "***",
+      "searchDate": "2026-12-01T18:20:54.791Z",
+      "networkCount": "1",
+      "caseNumber": "26-11548",
+      "offenseType": "Homicide/Death Investigation"
+    },
+    {
+      "id": "1d2fd2e4-f266-4c3c-8918-8bfdf98b737a",
+      "userId": "***",
+      "searchDate": "2026-12-01T19:44:57.867Z",
+      "networkCount": "2",
+      "caseNumber": "26-11453",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "53dcbf46-be85-462b-ac18-1cdcf3887589",
+      "userId": "***",
+      "searchDate": "2026-12-01T20:07:10.971Z",
+      "networkCount": "335",
+      "caseNumber": "PPD 26-5671",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "0b869911-da2b-497e-8fcb-ad96a9de1a2c",
+      "userId": "***",
+      "searchDate": "2026-12-01T20:48:48.835Z",
+      "networkCount": "318",
+      "caseNumber": "Inc# 2612010134",
+      "offenseType": "Weapons Offense (Guns/Shots Fired)"
+    },
+    {
+      "id": "0ed0e631-1b03-4483-9357-24d1f19425c8",
+      "userId": "***",
+      "searchDate": "2026-12-01T21:15:37.548Z",
+      "networkCount": "2",
+      "caseNumber": "26-11111",
+      "offenseType": "Weapons Offense (Guns/Shots Fired)"
+    },
+    {
+      "id": "b47659d8-35ae-4fe5-8b02-c55d925073d2",
+      "userId": "***",
+      "searchDate": "2026-12-01T21:16:56.866Z",
+      "networkCount": "1",
+      "caseNumber": "26-11111",
+      "offenseType": ""
+    },
+    {
+      "id": "51d50774-6252-436c-9cbc-9ab2c0c11338",
+      "userId": "***",
+      "searchDate": "2026-12-01T22:01:41.473Z",
+      "networkCount": "333",
+      "caseNumber": "26-11111",
+      "offenseType": "Weapons Offense (Guns/Shots Fired)"
+    },
+    {
+      "id": "fc9233c1-06b5-4099-bccb-be0fbf255ed5",
+      "userId": "***",
+      "searchDate": "2026-12-01T22:08:15.236Z",
+      "networkCount": "333",
+      "caseNumber": "26-5426",
+      "offenseType": "Larceny/Theft Offenses"
+    },
+    {
+      "id": "f7ed14f8-afc9-4d98-850e-98785e84ef6b",
+      "userId": "***",
+      "searchDate": "2026-12-01T23:34:31.535Z",
+      "networkCount": "2",
+      "caseNumber": "2612010176",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "1d4ba45a-36b1-442e-ba0e-eb92f6c1897a",
+      "userId": "***",
+      "searchDate": "2026-12-02T00:53:33.133Z",
+      "networkCount": "2",
+      "caseNumber": "2612010195",
+      "offenseType": "Threats/Harassment"
+    },
+    {
+      "id": "3f73fc76-decc-4e18-a2db-eaeb8ce7ef26",
+      "userId": "***",
+      "searchDate": "2026-12-02T01:09:35.938Z",
+      "networkCount": "333",
+      "caseNumber": "2612010195",
+      "offenseType": "Threats/Harassment"
+    },
+    {
+      "id": "ec4834af-98de-4dab-a0a4-4d2765798710",
+      "userId": "***",
+      "searchDate": "2026-12-02T01:19:10.151Z",
+      "networkCount": "18",
+      "caseNumber": "2612010195",
+      "offenseType": "Missing/Endangered Person/Runaway"
+    },
+    {
+      "id": "9df38e17-945e-4d58-96a0-02c3ec82ed17",
+      "userId": "***",
+      "searchDate": "2026-12-02T07:34:20.262Z",
+      "networkCount": "2",
+      "caseNumber": "26-11693",
+      "offenseType": "Criminal Motor Vehicle Offense (incl. Road Rage/Reckless)"
+    },
+    {
+      "id": "f2eca0c1-2c24-4a9e-9f34-1e5c942c1ea1",
+      "userId": "***",
+      "searchDate": "2026-12-02T08:46:16.786Z",
+      "networkCount": "2",
+      "caseNumber": "26-11700",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "6f27d941-effc-4ecf-9c79-9f1f45a7bd35",
+      "userId": "***",
+      "searchDate": "2026-12-02T09:09:34.552Z",
+      "networkCount": "333",
+      "caseNumber": "26-11700",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "6723b52b-5317-472b-8496-dcfa46900e5e",
+      "userId": "***",
+      "searchDate": "2026-12-02T10:27:57.921Z",
+      "networkCount": "333",
+      "caseNumber": "26-11700",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "c58b3a84-df95-4c73-b192-b22ec4703126",
+      "userId": "***",
+      "searchDate": "2026-12-02T16:44:36.744Z",
+      "networkCount": "333",
+      "caseNumber": "26-11111",
+      "offenseType": "Weapons Offense (Guns/Shots Fired)"
+    },
+    {
+      "id": "991df684-e2a3-4e5d-a395-36e1656fffec",
+      "userId": "***",
+      "searchDate": "2026-12-02T16:52:56.559Z",
+      "networkCount": "2",
+      "caseNumber": "2612020064",
+      "offenseType": "Threats/Harassment"
+    },
+    {
+      "id": "db70549a-2bd7-4c86-bf50-0d4b259ffbfa",
+      "userId": "***",
+      "searchDate": "2026-12-02T17:01:54.181Z",
+      "networkCount": "2",
+      "caseNumber": "26-11111",
+      "offenseType": "Weapons Offense (Guns/Shots Fired)"
+    },
+    {
+      "id": "db6846c1-02fb-4d64-bf25-77ac6022e782",
+      "userId": "***",
+      "searchDate": "2026-12-02T18:04:48.251Z",
+      "networkCount": "333",
+      "caseNumber": "26-11111",
+      "offenseType": "Weapons Offense (Guns/Shots Fired)"
+    },
+    {
+      "id": "030f4b74-be67-4839-819a-c33690779803",
+      "userId": "***",
+      "searchDate": "2026-12-02T20:52:16.482Z",
+      "networkCount": "1",
+      "caseNumber": "26-11548",
+      "offenseType": "Homicide/Death Investigation"
+    },
+    {
+      "id": "0944ec0b-aed4-4a41-9379-ae53b358c300",
+      "userId": "***",
+      "searchDate": "2026-12-02T22:02:08.538Z",
+      "networkCount": "2",
+      "caseNumber": "26-11710",
+      "offenseType": "Larceny/Theft Offenses"
+    },
+    {
+      "id": "13134605-3648-4b36-9a14-f557069171ce",
+      "userId": "***",
+      "searchDate": "2026-12-02T23:01:00.551Z",
+      "networkCount": "534",
+      "caseNumber": "26-11710",
+      "offenseType": "Larceny/Theft Offenses"
+    },
+    {
+      "id": "7f84357d-fabb-42c9-8cc2-58d75139d676",
+      "userId": "***",
+      "searchDate": "2026-12-03T07:24:42.719Z",
+      "networkCount": "2",
+      "caseNumber": "2612020270",
+      "offenseType": "Weapons Offense (Guns/Shots Fired)"
+    },
+    {
+      "id": "102539e8-89bc-494a-80dc-cc1e447d1984",
+      "userId": "***",
+      "searchDate": "2026-12-04T00:52:24.849Z",
+      "networkCount": "2",
+      "caseNumber": "2612030136",
+      "offenseType": "Threats/Harassment"
+    },
+    {
+      "id": "051e5959-5dd1-4f93-8b91-0de582f1a7d9",
+      "userId": "***",
+      "searchDate": "2026-12-04T04:59:13.037Z",
+      "networkCount": "2",
+      "caseNumber": "26-11760",
+      "offenseType": "Destruction/Damage/Vandalism of Property"
+    },
+    {
+      "id": "2d2e1d94-a270-40a2-a04e-e99ccd20a912",
+      "userId": "***",
+      "searchDate": "2026-12-04T09:01:35.139Z",
+      "networkCount": "2",
+      "caseNumber": "26-11764",
+      "offenseType": "Destruction/Damage/Vandalism of Property"
+    },
+    {
+      "id": "c56717a5-a6bd-43df-8dc0-48c13498bcde",
+      "userId": "***",
+      "searchDate": "2026-12-04T11:52:54.813Z",
+      "networkCount": "330",
+      "caseNumber": "2612040016",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "05ea367e-5ac3-4e7e-9a82-d7d3db113e5d",
+      "userId": "***",
+      "searchDate": "2026-12-04T11:53:26.625Z",
+      "networkCount": "330",
+      "caseNumber": "2612040016",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "b21b1659-5759-4a6a-84f2-c737a4c24015",
+      "userId": "***",
+      "searchDate": "2026-12-04T12:01:27.614Z",
+      "networkCount": "330",
+      "caseNumber": "2612040016",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "24157a61-32ec-4640-b62b-9b709c239724",
+      "userId": "***",
+      "searchDate": "2026-12-04T12:07:30.942Z",
+      "networkCount": "2",
+      "caseNumber": "26-11766",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "7d1abed3-971a-4756-b35e-525f14d37985",
+      "userId": "***",
+      "searchDate": "2026-12-04T12:13:40.996Z",
+      "networkCount": "330",
+      "caseNumber": "2612040016",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "afef683c-ea8e-48fb-aa10-b11768e09ece",
+      "userId": "***",
+      "searchDate": "2026-12-04T12:21:50.497Z",
+      "networkCount": "1",
+      "caseNumber": "26-11762",
+      "offenseType": ""
+    },
+    {
+      "id": "79e9822a-84b5-4784-8493-5938bd1b834e",
+      "userId": "***",
+      "searchDate": "2026-12-04T13:26:37.114Z",
+      "networkCount": "1",
+      "caseNumber": "26-11766",
+      "offenseType": ""
+    },
+    {
+      "id": "6738db39-223c-424b-9833-e62b9ab5b298",
+      "userId": "***",
+      "searchDate": "2026-12-04T13:28:28.156Z",
+      "networkCount": "2",
+      "caseNumber": "26-11766",
+      "offenseType": "Stolen Property Offenses"
+    },
+    {
+      "id": "36025aa2-b558-4b94-ae94-4f170fccf837",
+      "userId": "***",
+      "searchDate": "2026-12-04T17:05:33.664Z",
+      "networkCount": "2",
+      "caseNumber": "2612040043",
+      "offenseType": "Welfare Check"
+    },
+    {
+      "id": "91b457c7-57c6-4f7d-95e3-d8c19dacacdf",
+      "userId": "***",
+      "searchDate": "2026-12-05T00:24:10.174Z",
+      "networkCount": "2",
+      "caseNumber": "E2612040138",
+      "offenseType": "Homicide/Death Investigation"
+    },
+    {
+      "id": "34234985-5665-4fce-bf0b-b839f253f4d7",
+      "userId": "***",
+      "searchDate": "2026-12-05T00:36:26.172Z",
+      "networkCount": "2",
+      "caseNumber": "2612040138",
+      "offenseType": "Homicide/Death Investigation"
+    },
+    {
+      "id": "17858bc1-9125-4881-957e-fc8565b3e506",
+      "userId": "***",
+      "searchDate": "2026-12-05T06:43:26.296Z",
+      "networkCount": "328",
+      "caseNumber": "2612040201",
+      "offenseType": "Assault/Battery Offenses"
+    },
+    {
+      "id": "e52d17f5-dfba-4e33-a9c8-646caff0244a",
+      "userId": "***",
+      "searchDate": "2026-12-05T06:52:31.161Z",
+      "networkCount": "1",
+      "caseNumber": "26-11593",
+      "offenseType": "Assault/Battery Offenses"
+    },
+    {
+      "id": "395d0fe1-dadf-425c-b7cb-d04a76feb701",
+      "userId": "***",
+      "searchDate": "2026-12-05T07:23:42.744Z",
+      "networkCount": "2",
+      "caseNumber": "26-117799",
+      "offenseType": "Weapons Offense (Guns/Shots Fired)"
+    },
+    {
+      "id": "7bdfe93e-ecdd-4d4e-8931-c9e7afbd2950",
+      "userId": "***",
+      "searchDate": "2026-12-05T07:28:36.969Z",
+      "networkCount": "1",
+      "caseNumber": "26-117799",
+      "offenseType": ""
+    },
+    {
+      "id": "03d6dce1-518d-46fc-a7b4-988b788c4886",
+      "userId": "***",
+      "searchDate": "2026-12-05T11:40:10.354Z",
+      "networkCount": "328",
+      "caseNumber": "26-11779",
+      "offenseType": "Assault/Battery Offenses"
+    },
+    {
+      "id": "89602343-a026-497a-b96d-8350398ff0f9",
+      "userId": "***",
+      "searchDate": "2026-12-05T12:06:04.075Z",
+      "networkCount": "328",
+      "caseNumber": "26-11764",
+      "offenseType": "Destruction/Damage/Vandalism of Property"
+    },
+    {
+      "id": "e5f0a251-4e2d-4ef7-b6f0-6e26c5f1177c",
+      "userId": "***",
+      "searchDate": "2026-12-06T06:24:31.952Z",
+      "networkCount": "2",
+      "caseNumber": "2612050094",
+      "offenseType": "Assault/Battery Offenses (Domestic)"
+    },
+    {
+      "id": "a37333ef-67fe-4bf9-957d-bc5d204e3ab0",
+      "userId": "***",
+      "searchDate": "2026-12-06T21:36:37.363Z",
+      "networkCount": "2",
+      "caseNumber": "26-11822",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "2276c859-48ae-44d8-838e-0f37b15f7fb1",
+      "userId": "***",
+      "searchDate": "2026-12-07T02:56:17.647Z",
+      "networkCount": "2",
+      "caseNumber": "2612060129",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "edec2bc1-6d7e-4eb9-895f-27f0b6c49f62",
+      "userId": "***",
+      "searchDate": "2026-12-07T05:24:08.488Z",
+      "networkCount": "2",
+      "caseNumber": "2612060144",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "866aa5e4-67d4-4fee-a7c3-946104f6881e",
+      "userId": "***",
+      "searchDate": "2026-12-07T06:03:07.621Z",
+      "networkCount": "2",
+      "caseNumber": "2612060148",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "d72de6e9-4910-4307-a811-622869dda807",
+      "userId": "***",
+      "searchDate": "2026-12-07T10:28:14.677Z",
+      "networkCount": "328",
+      "caseNumber": "26-11836",
+      "offenseType": "Robbery"
+    },
+    {
+      "id": "95cdf799-ef2a-45b9-a156-b3e741808114",
+      "userId": "***",
+      "searchDate": "2026-12-07T12:58:40.020Z",
+      "networkCount": "2",
+      "caseNumber": "26-11836",
+      "offenseType": "Robbery"
+    },
+    {
+      "id": "0c1cfb59-d309-4dae-8844-81601dc9cbb8",
+      "userId": "***",
+      "searchDate": "2026-12-07T13:03:09.659Z",
+      "networkCount": "2",
+      "caseNumber": "26-11836",
+      "offenseType": "Robbery"
+    },
+    {
+      "id": "1a836f4e-ad86-4c1b-90ba-9bd3cf545d38",
+      "userId": "***",
+      "searchDate": "2026-12-07T14:19:04.154Z",
+      "networkCount": "2",
+      "caseNumber": "26-11834",
+      "offenseType": "Criminal Motor Vehicle Offense (incl. Road Rage/Reckless)"
+    },
+    {
+      "id": "2596e291-675a-4db9-baae-210bb4995196",
+      "userId": "***",
+      "searchDate": "2026-12-07T20:00:37.841Z",
+      "networkCount": "1",
+      "caseNumber": "26-11836",
+      "offenseType": "Robbery"
+    },
+    {
+      "id": "c305638f-60e9-40fb-a6c4-f4e2de99d682",
+      "userId": "***",
+      "searchDate": "2026-12-07T20:01:21.264Z",
+      "networkCount": "2",
+      "caseNumber": "2612070098",
+      "offenseType": "Assault/Battery Offenses"
+    },
+    {
+      "id": "0d3aaa21-2492-4a07-9aaa-c76c1434bb05",
+      "userId": "***",
+      "searchDate": "2026-12-07T20:36:17.770Z",
+      "networkCount": "1",
+      "caseNumber": "26-11836",
+      "offenseType": ""
+    },
+    {
+      "id": "eac22d9d-8d0a-4f0e-8280-83db0592875a",
+      "userId": "***",
+      "searchDate": "2026-12-07T21:34:03.251Z",
+      "networkCount": "2",
+      "caseNumber": "26-11880",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "6fa511f7-4458-4acd-ba3f-f71f0f273abd",
+      "userId": "***",
+      "searchDate": "2026-12-08T00:10:57.595Z",
+      "networkCount": "2",
+      "caseNumber": "26-11708",
+      "offenseType": "Larceny/Theft Offenses"
+    },
+    {
+      "id": "cb408349-3486-4faa-b979-5fb259fc0909",
+      "userId": "***",
+      "searchDate": "2026-12-08T04:31:29.148Z",
+      "networkCount": "2",
+      "caseNumber": "26-11870",
+      "offenseType": "Assault/Battery Offenses"
+    },
+    {
+      "id": "a771000d-9373-4d89-b74b-e625950feacb",
+      "userId": "***",
+      "searchDate": "2026-12-08T06:45:56.701Z",
+      "networkCount": "1",
+      "caseNumber": "2612070156",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "20f8345e-fc27-4f6c-92a8-4bc9ea483b59",
+      "userId": "***",
+      "searchDate": "2026-12-08T09:28:26.218Z",
+      "networkCount": "2",
+      "caseNumber": "2612080009",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "b12b19ab-a8dd-4120-b150-1e2a78de9fc8",
+      "userId": "***",
+      "searchDate": "2026-12-08T10:19:42.424Z",
+      "networkCount": "325",
+      "caseNumber": "2612080009",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "c5e981c4-e185-4305-bbca-d36be4910613",
+      "userId": "***",
+      "searchDate": "2026-12-08T11:07:53.884Z",
+      "networkCount": "2",
+      "caseNumber": "26-11809",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "dc9ef6ff-63b6-46ab-b42b-71be5dfb754b",
+      "userId": "***",
+      "searchDate": "2026-12-08T12:40:47.216Z",
+      "networkCount": "325",
+      "caseNumber": "2612080026",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "8c23fe96-cc0b-4bcd-ad75-0fce7a1d65a3",
+      "userId": "***",
+      "searchDate": "2026-12-08T15:52:52.439Z",
+      "networkCount": "28",
+      "caseNumber": "26-10627",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "0f346428-9220-4005-a8d3-9f0924326437",
+      "userId": "***",
+      "searchDate": "2026-12-08T16:00:18.321Z",
+      "networkCount": "28",
+      "caseNumber": "26-11114",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "d091ae89-f942-48d8-843c-796a98cd9c6e",
+      "userId": "***",
+      "searchDate": "2026-12-08T17:28:54.719Z",
+      "networkCount": "325",
+      "caseNumber": "2612080026",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "311b0274-b1ee-4c41-8bc7-ea5968ecb2c5",
+      "userId": "***",
+      "searchDate": "2026-12-08T17:53:41.123Z",
+      "networkCount": "1",
+      "caseNumber": "BPD 26-4275",
+      "offenseType": ""
+    },
+    {
+      "id": "3513354f-2a4a-44c2-b3c7-470571a99b02",
+      "userId": "***",
+      "searchDate": "2026-12-08T19:37:28.790Z",
+      "networkCount": "2",
+      "caseNumber": "26-8737",
+      "offenseType": "Hit and Run/Car Accident"
+    },
+    {
+      "id": "13c71353-d004-4400-9fa0-6fd1de2a638d",
+      "userId": "***",
+      "searchDate": "2026-12-08T21:03:30.355Z",
+      "networkCount": "2",
+      "caseNumber": "26-11111",
+      "offenseType": "Weapons Offense (Guns/Shots Fired)"
+    },
+    {
+      "id": "eb3bc481-d9a7-4147-b10b-c02ab489da0e",
+      "userId": "***",
+      "searchDate": "2026-12-08T21:03:51.669Z",
+      "networkCount": "2",
+      "caseNumber": "26-11111",
+      "offenseType": "Weapons Offense (Guns/Shots Fired)"
+    },
+    {
+      "id": "de5b59ac-a26b-4d1f-8375-8252676d5e15",
+      "userId": "***",
+      "searchDate": "2026-12-08T21:23:27.923Z",
+      "networkCount": "310",
+      "caseNumber": "26-11305",
+      "offenseType": "Financial Crime (Embezzlement/Fraud)"
+    },
+    {
+      "id": "b55311ee-a3de-4591-8be8-2900bf48fb9d",
+      "userId": "***",
+      "searchDate": "2026-12-08T21:45:46.159Z",
+      "networkCount": "1",
+      "caseNumber": "26-11305",
+      "offenseType": ""
+    },
+    {
+      "id": "450e9d02-5f5a-4129-95cd-8ce6729a74f0",
+      "userId": "***",
+      "searchDate": "2026-12-08T22:38:23.058Z",
+      "networkCount": "2",
+      "caseNumber": "2612050125",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "39d28ec3-d70e-48bd-af33-d29d651db4f7",
+      "userId": "***",
+      "searchDate": "2026-12-09T00:05:01.600Z",
+      "networkCount": "310",
+      "caseNumber": "26-11305",
+      "offenseType": "Financial Crime (Embezzlement/Fraud)"
+    },
+    {
+      "id": "f1da28ef-1fe1-41c8-ac5b-5619afae6cc5",
+      "userId": "***",
+      "searchDate": "2026-12-09T02:35:30.983Z",
+      "networkCount": "2",
+      "caseNumber": "2612080170",
+      "offenseType": "Criminal Motor Vehicle Offense (incl. Road Rage/Reckless)"
+    },
+    {
+      "id": "4d498268-e1fb-40f8-8e46-f4f3947d4ee1",
+      "userId": "***",
+      "searchDate": "2026-12-09T16:11:34.544Z",
+      "networkCount": "2",
+      "caseNumber": "2610280248",
+      "offenseType": "Wanted Person (Arrest Warrant/Fugitive)"
+    },
+    {
+      "id": "5e962c12-145c-4657-8572-d9990884c64b",
+      "userId": "***",
+      "searchDate": "2026-12-09T16:17:15.362Z",
+      "networkCount": "1",
+      "caseNumber": "2610280248",
+      "offenseType": ""
+    },
+    {
+      "id": "7170788c-6ffa-40b8-a670-83f4a22bbab7",
+      "userId": "***",
+      "searchDate": "2026-12-09T19:10:39.186Z",
+      "networkCount": "1",
+      "caseNumber": "26-11879",
+      "offenseType": "Assault/Battery Offenses"
+    },
+    {
+      "id": "0d7318c3-2f66-4614-8c1a-55ad5d3dd174",
+      "userId": "***",
+      "searchDate": "2026-12-09T19:28:26.937Z",
+      "networkCount": "529",
+      "caseNumber": "2610280248",
+      "offenseType": "Wanted Person (Arrest Warrant/Fugitive)"
+    },
+    {
+      "id": "8cdb09b5-d707-47fb-ad66-2464523ce6fb",
+      "userId": "***",
+      "searchDate": "2026-12-09T19:30:24.869Z",
+      "networkCount": "1",
+      "caseNumber": "2610280248",
+      "offenseType": ""
+    },
+    {
+      "id": "67926c4d-3d69-4621-8dd0-e528bc716b57",
+      "userId": "***",
+      "searchDate": "2026-12-09T20:00:57.315Z",
+      "networkCount": "1",
+      "caseNumber": "2610280248",
+      "offenseType": ""
+    },
+    {
+      "id": "0087114d-37fa-4dba-b63f-8be1c950c875",
+      "userId": "***",
+      "searchDate": "2026-12-09T20:07:31.459Z",
+      "networkCount": "529",
+      "caseNumber": "2610280248",
+      "offenseType": "Wanted Person (Arrest Warrant/Fugitive)"
+    },
+    {
+      "id": "ca442977-ac86-4907-bd26-763e74879bbf",
+      "userId": "***",
+      "searchDate": "2026-12-09T20:13:07.186Z",
+      "networkCount": "310",
+      "caseNumber": "26-11305",
+      "offenseType": "Financial Crime (Embezzlement/Fraud)"
+    },
+    {
+      "id": "c2539bb2-a4f0-4aaf-a2a7-146207afae39",
+      "userId": "***",
+      "searchDate": "2026-12-09T20:39:35.520Z",
+      "networkCount": "2",
+      "caseNumber": "26-11797",
+      "offenseType": "Weapons Offense (Guns/Shots Fired)"
+    },
+    {
+      "id": "968de61d-0b18-4fce-a84a-c200f31a1038",
+      "userId": "***",
+      "searchDate": "2026-12-10T01:45:05.807Z",
+      "networkCount": "325",
+      "caseNumber": "26-11111",
+      "offenseType": "Weapons Offense (Guns/Shots Fired)"
+    },
+    {
+      "id": "b1512481-c969-46d8-85b0-7836d676397c",
+      "userId": "***",
+      "searchDate": "2026-12-10T02:01:41.466Z",
+      "networkCount": "325",
+      "caseNumber": "26-11111",
+      "offenseType": "Weapons Offense (Guns/Shots Fired)"
+    },
+    {
+      "id": "eed44bd4-4aab-410a-bf32-ab471fd8c6c3",
+      "userId": "***",
+      "searchDate": "2026-12-10T04:08:18.339Z",
+      "networkCount": "325",
+      "caseNumber": "2612090193",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "639d2a85-e875-4227-8e03-85723caf99bc",
+      "userId": "***",
+      "searchDate": "2026-12-10T17:29:57.344Z",
+      "networkCount": "530",
+      "caseNumber": "26-11975",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "47ebb59f-d414-4b7a-ba5c-3ccbb2016bf3",
+      "userId": "***",
+      "searchDate": "2026-12-10T17:31:05.027Z",
+      "networkCount": "1",
+      "caseNumber": "11975",
+      "offenseType": ""
+    },
+    {
+      "id": "90a1f551-51b8-4fd4-b1f4-027dd9d3dada",
+      "userId": "***",
+      "searchDate": "2026-12-10T17:40:52.832Z",
+      "networkCount": "325",
+      "caseNumber": "25-9545",
+      "offenseType": "Robbery"
+    },
+    {
+      "id": "938417c5-2652-48fd-973f-e473e7f5a850",
+      "userId": "***",
+      "searchDate": "2026-12-10T21:49:43.506Z",
+      "networkCount": "2",
+      "caseNumber": "26-11548",
+      "offenseType": "Homicide/Death Investigation"
+    },
+    {
+      "id": "baa52a71-b3cc-49ac-8e4d-327fd342ba26",
+      "userId": "***",
+      "searchDate": "2026-12-10T21:55:50.125Z",
+      "networkCount": "325",
+      "caseNumber": "ALCO 261202020",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "ebe43038-4440-4015-a5f9-ffd29a5caa65",
+      "userId": "***",
+      "searchDate": "2026-12-10T21:59:45.558Z",
+      "networkCount": "1",
+      "caseNumber": "26-11373",
+      "offenseType": ""
+    },
+    {
+      "id": "c58d38c3-89aa-4e3a-bf61-d20c5ddda99c",
+      "userId": "***",
+      "searchDate": "2026-12-10T22:00:14.510Z",
+      "networkCount": "1",
+      "caseNumber": "26-11373",
+      "offenseType": ""
+    },
+    {
+      "id": "023d6e6a-b74c-449d-a012-906a3504e6cb",
+      "userId": "***",
+      "searchDate": "2026-12-10T22:07:30.829Z",
+      "networkCount": "2",
+      "caseNumber": "26-11373",
+      "offenseType": "Robbery"
+    },
+    {
+      "id": "6e1e71fc-745c-4a1d-9c34-49e58df0d5f8",
+      "userId": "***",
+      "searchDate": "2026-12-11T02:25:23.732Z",
+      "networkCount": "2",
+      "caseNumber": "26-11995",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "dddd11ba-4466-4f50-9293-41c4aaefd4e2",
+      "userId": "***",
+      "searchDate": "2026-12-11T05:57:24.188Z",
+      "networkCount": "2",
+      "caseNumber": "26-11373",
+      "offenseType": "Burglary/Breaking & Entering"
+    },
+    {
+      "id": "bd996b70-0610-4e0d-878f-40b90262e9a1",
+      "userId": "***",
+      "searchDate": "2026-12-11T07:43:37.959Z",
+      "networkCount": "325",
+      "caseNumber": "26-11373",
+      "offenseType": "Burglary/Breaking & Entering"
+    },
+    {
+      "id": "90f3a3f6-6305-40ee-a6b5-749c33550d19",
+      "userId": "***",
+      "searchDate": "2026-12-11T08:00:35.229Z",
+      "networkCount": "325",
+      "caseNumber": "26-11373",
+      "offenseType": "Burglary/Breaking & Entering"
+    },
+    {
+      "id": "fcafebf3-f17b-4895-bf6e-1b0ba1efd1c8",
+      "userId": "***",
+      "searchDate": "2026-12-11T09:37:16.009Z",
+      "networkCount": "2",
+      "caseNumber": "26-11972",
+      "offenseType": "Burglary/Breaking & Entering"
+    },
+    {
+      "id": "1afecc51-baa1-4f09-ad87-b02546c657a5",
+      "userId": "***",
+      "searchDate": "2026-12-11T10:30:02.490Z",
+      "networkCount": "325",
+      "caseNumber": "26-11373",
+      "offenseType": "Burglary/Breaking & Entering"
+    },
+    {
+      "id": "c06de0b5-b6db-4581-8a92-1a419399f2d0",
+      "userId": "***",
+      "searchDate": "2026-12-11T15:03:25.983Z",
+      "networkCount": "325",
+      "caseNumber": "26-11766",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "9e9cc41b-98b5-4da4-a58d-8e42034ab4a3",
+      "userId": "***",
+      "searchDate": "2026-12-11T19:22:08.643Z",
+      "networkCount": "2",
+      "caseNumber": "2612050125",
+      "offenseType": "Obstructing the Police (Fleeing/Eluding)"
+    },
+    {
+      "id": "51739b7c-c749-45f3-aef3-93456082265b",
+      "userId": "***",
+      "searchDate": "2026-12-11T21:59:40.426Z",
+      "networkCount": "2",
+      "caseNumber": "2612110094",
+      "offenseType": "Homicide/Death Investigation"
+    },
+    {
+      "id": "9e297728-52d0-49af-bc28-f4a4f868d7b3",
+      "userId": "***",
+      "searchDate": "2026-12-11T22:00:19.473Z",
+      "networkCount": "2",
+      "caseNumber": "2612110094",
+      "offenseType": "Homicide/Death Investigation"
+    },
+    {
+      "id": "3c3b89b9-72c2-4c91-9f53-fdb367fdc301",
+      "userId": "***",
+      "searchDate": "2026-12-11T22:06:37.471Z",
+      "networkCount": "2",
+      "caseNumber": "2612110094",
+      "offenseType": "Weapons Offense (Guns/Shots Fired)"
+    },
+    {
+      "id": "5737e858-3e9c-4688-b8dc-0d0c639d9942",
+      "userId": "***",
+      "searchDate": "2026-12-11T22:35:28.253Z",
+      "networkCount": "2",
+      "caseNumber": "26-12015",
+      "offenseType": "Homicide/Death Investigation"
+    },
+    {
+      "id": "616b1156-1470-4f87-b719-2b23777f505e",
+      "userId": "***",
+      "searchDate": "2026-12-11T22:40:54.723Z",
+      "networkCount": "2",
+      "caseNumber": "26-12015",
+      "offenseType": "Homicide/Death Investigation"
+    },
+    {
+      "id": "9f2883a5-bb04-469b-8d64-12b59d001450",
+      "userId": "***",
+      "searchDate": "2026-12-11T22:43:01.817Z",
+      "networkCount": "310",
+      "caseNumber": "26-12015",
+      "offenseType": "Homicide/Death Investigation"
+    },
+    {
+      "id": "b6c3fb16-0111-4e54-871b-ed5fb1df2306",
+      "userId": "***",
+      "searchDate": "2026-12-11T22:44:21.525Z",
+      "networkCount": "1",
+      "caseNumber": "26-12015",
+      "offenseType": ""
+    },
+    {
+      "id": "9ed97085-ddce-4b4d-bc30-e44bd2ced08f",
+      "userId": "***",
+      "searchDate": "2026-12-11T22:45:09.981Z",
+      "networkCount": "1",
+      "caseNumber": "26-12015",
+      "offenseType": ""
+    },
+    {
+      "id": "6d3e3c13-62a8-4855-8249-49ba5d7ce905",
+      "userId": "***",
+      "searchDate": "2026-12-11T22:47:20.654Z",
+      "networkCount": "310",
+      "caseNumber": "26-12015",
+      "offenseType": "Homicide/Death Investigation"
+    },
+    {
+      "id": "0658360c-c4dc-4b4e-8163-0b6ca1fe137f",
+      "userId": "***",
+      "searchDate": "2026-12-11T22:48:41.384Z",
+      "networkCount": "1",
+      "caseNumber": "26-12015",
+      "offenseType": ""
+    },
+    {
+      "id": "27e799a7-e8da-47c8-ba3d-0b0819bc8a20",
+      "userId": "***",
+      "searchDate": "2026-12-11T22:51:26.076Z",
+      "networkCount": "530",
+      "caseNumber": "26-12015",
+      "offenseType": "Homicide/Death Investigation"
+    },
+    {
+      "id": "0aacce4f-735b-459e-8dc6-bd4ab540bdcf",
+      "userId": "***",
+      "searchDate": "2026-12-11T22:53:19.567Z",
+      "networkCount": "2",
+      "caseNumber": "26-12015",
+      "offenseType": "Homicide/Death Investigation"
+    },
+    {
+      "id": "253a185d-93d3-40f0-b264-2b714fa7b5e2",
+      "userId": "***",
+      "searchDate": "2026-12-11T23:14:25.984Z",
+      "networkCount": "325",
+      "caseNumber": "26-12015",
+      "offenseType": "Homicide/Death Investigation"
+    },
+    {
+      "id": "bb887853-375d-4708-b435-6fef41ddf7ed",
+      "userId": "***",
+      "searchDate": "2026-12-11T23:14:52.855Z",
+      "networkCount": "1",
+      "caseNumber": "26-12015",
+      "offenseType": ""
+    },
+    {
+      "id": "db73d222-da62-44b6-8fd2-35919dd608eb",
+      "userId": "***",
+      "searchDate": "2026-12-11T23:15:07.535Z",
+      "networkCount": "1",
+      "caseNumber": "26-12015",
+      "offenseType": ""
+    },
+    {
+      "id": "e6734ecc-39c9-4d93-b505-f85451c5b0a4",
+      "userId": "***",
+      "searchDate": "2026-12-11T23:16:07.645Z",
+      "networkCount": "303",
+      "caseNumber": "2612110094",
+      "offenseType": "Weapons Offense (Guns/Shots Fired)"
+    },
+    {
+      "id": "7d856449-ca48-4945-8b68-c2ddb446fcdf",
+      "userId": "***",
+      "searchDate": "2026-12-11T23:43:24.686Z",
+      "networkCount": "2",
+      "caseNumber": "26-12015",
+      "offenseType": "Homicide/Death Investigation"
+    },
+    {
+      "id": "ef0b737c-147b-496a-a0d1-0e431b00a9ab",
+      "userId": "***",
+      "searchDate": "2026-12-11T23:43:30.368Z",
+      "networkCount": "2",
+      "caseNumber": "26-12015",
+      "offenseType": "Homicide/Death Investigation"
+    },
+    {
+      "id": "91b7f38a-f725-4a03-ace8-a026ed567bfa",
+      "userId": "***",
+      "searchDate": "2026-12-11T23:48:18.275Z",
+      "networkCount": "1",
+      "caseNumber": "26-12015",
+      "offenseType": ""
+    },
+    {
+      "id": "b9d67104-000a-4896-8360-4313339e595a",
+      "userId": "***",
+      "searchDate": "2026-12-11T23:48:18.517Z",
+      "networkCount": "325",
+      "caseNumber": "26-10215",
+      "offenseType": "Homicide/Death Investigation"
+    },
+    {
+      "id": "6f51888d-f8c2-435e-b689-d01634702a02",
+      "userId": "***",
+      "searchDate": "2026-12-11T23:50:49.596Z",
+      "networkCount": "1",
+      "caseNumber": "26-12015",
+      "offenseType": ""
+    },
+    {
+      "id": "1a4ec7c5-fd45-4c88-9b4d-e815a351e611",
+      "userId": "***",
+      "searchDate": "2026-12-12T00:34:48.923Z",
+      "networkCount": "326",
+      "caseNumber": "2612110094",
+      "offenseType": "Weapons Offense (Guns/Shots Fired)"
+    },
+    {
+      "id": "f9cf46f2-5a9e-4ba3-86b7-114c14781aa2",
+      "userId": "***",
+      "searchDate": "2026-12-12T00:35:35.049Z",
+      "networkCount": "325",
+      "caseNumber": "26-12015",
+      "offenseType": "Homicide/Death Investigation"
+    },
+    {
+      "id": "ec90cba6-76b5-4b06-9db1-4a31b576fe59",
+      "userId": "***",
+      "searchDate": "2026-12-12T01:06:21.245Z",
+      "networkCount": "2",
+      "caseNumber": "26-12015",
+      "offenseType": "Homicide/Death Investigation"
+    },
+    {
+      "id": "5d6ff4fe-e45e-4a8a-ad3d-c78797ec1730",
+      "userId": "***",
+      "searchDate": "2026-12-12T02:04:57.721Z",
+      "networkCount": "325",
+      "caseNumber": "26-12015",
+      "offenseType": "Homicide/Death Investigation"
+    },
+    {
+      "id": "56c2618e-b005-4131-80b3-961b84249991",
+      "userId": "***",
+      "searchDate": "2026-12-12T03:30:42.447Z",
+      "networkCount": "325",
+      "caseNumber": "26-12015",
+      "offenseType": "Homicide/Death Investigation"
+    },
+    {
+      "id": "bed8c789-4687-4816-a61e-7f022de931f9",
+      "userId": "***",
+      "searchDate": "2026-12-12T05:08:58.805Z",
+      "networkCount": "2",
+      "caseNumber": "26-",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "652662fd-5318-438f-9788-9f50aa78b686",
+      "userId": "***",
+      "searchDate": "2026-12-12T07:07:40.694Z",
+      "networkCount": "2",
+      "caseNumber": "26-12020",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "4fc1e797-0cf4-4179-ba34-ee407d53114b",
+      "userId": "***",
+      "searchDate": "2026-12-12T09:35:43.126Z",
+      "networkCount": "325",
+      "caseNumber": "26-12026",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "8ea9cde4-b941-485b-94f5-97411ca17905",
+      "userId": "***",
+      "searchDate": "2026-12-12T15:18:12.499Z",
+      "networkCount": "325",
+      "caseNumber": "2612120032",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "67a3b099-677e-4680-8bdb-a66f5b9be475",
+      "userId": "***",
+      "searchDate": "2026-12-12T22:08:18.839Z",
+      "networkCount": "325",
+      "caseNumber": "26-12015",
+      "offenseType": "Homicide/Death Investigation"
+    },
+    {
+      "id": "4e6e5a56-3d9c-4daa-a9fe-6b8a93319310",
+      "userId": "***",
+      "searchDate": "2026-12-13T05:24:44.595Z",
+      "networkCount": "2",
+      "caseNumber": "2612120145",
+      "offenseType": "Weapons Offense (Guns/Shots Fired)"
+    },
+    {
+      "id": "7b2bd6d3-9248-4f49-9c23-3793b5bb8d4b",
+      "userId": "***",
+      "searchDate": "2026-12-13T05:40:08.922Z",
+      "networkCount": "325",
+      "caseNumber": "26-12015",
+      "offenseType": "Homicide/Death Investigation"
+    },
+    {
+      "id": "7cc520cc-46a3-4266-93e6-3723551dc34f",
+      "userId": "***",
+      "searchDate": "2026-12-13T14:23:45.370Z",
+      "networkCount": "2",
+      "caseNumber": "2612130039",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "1ad34e96-df4c-471e-9b13-87aebce8dc02",
+      "userId": "***",
+      "searchDate": "2026-12-13T15:07:11.457Z",
+      "networkCount": "2",
+      "caseNumber": "2612120188",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "20bf36b4-e60b-409b-b194-6cb06d25aec7",
+      "userId": "***",
+      "searchDate": "2026-12-13T16:50:32.254Z",
+      "networkCount": "2",
+      "caseNumber": "26-0001",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "8b7e271a-f7bc-464d-9103-eee5028aea5a",
+      "userId": "***",
+      "searchDate": "2026-12-13T23:46:17.527Z",
+      "networkCount": "2",
+      "caseNumber": "26-12061",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "0a38c2dc-af75-411c-be7f-493dbcfdb59b",
+      "userId": "***",
+      "searchDate": "2026-12-14T05:35:07.641Z",
+      "networkCount": "2",
+      "caseNumber": "2612130162",
+      "offenseType": "Weapons Offense (Guns/Shots Fired)"
+    },
+    {
+      "id": "480c7502-c1d4-4666-9a55-162181b2b0ff",
+      "userId": "***",
+      "searchDate": "2026-12-14T06:17:03.891Z",
+      "networkCount": "2",
+      "caseNumber": "26-12071",
+      "offenseType": "Weapons Offense (Guns/Shots Fired)"
+    },
+    {
+      "id": "ea9fedb5-6fe8-42fc-b9e0-eb1e44644a53",
+      "userId": "***",
+      "searchDate": "2026-12-14T07:03:37.333Z",
+      "networkCount": "2",
+      "caseNumber": "26-12071",
+      "offenseType": "Weapons Offense (Guns/Shots Fired)"
+    },
+    {
+      "id": "85edba06-0b74-4e3f-a854-3a1706084b7c",
+      "userId": "***",
+      "searchDate": "2026-12-14T13:20:31.604Z",
+      "networkCount": "2",
+      "caseNumber": "26-12078",
+      "offenseType": "Weapons Offense (Guns/Shots Fired)"
+    },
+    {
+      "id": "0cabe7b4-0b4c-4e12-b13b-7c6906549460",
+      "userId": "***",
+      "searchDate": "2026-12-14T13:38:26.246Z",
+      "networkCount": "2",
+      "caseNumber": "26-12071",
+      "offenseType": "Weapons Offense (Guns/Shots Fired)"
+    },
+    {
+      "id": "1d34a46f-b995-4c75-8307-c986ea1d5511",
+      "userId": "***",
+      "searchDate": "2026-12-14T15:27:20.999Z",
+      "networkCount": "530",
+      "caseNumber": "26-12071",
+      "offenseType": "Weapons Offense (Guns/Shots Fired)"
+    },
+    {
+      "id": "e8dc43b4-c997-41a2-b94a-ce13eafec184",
+      "userId": "***",
+      "searchDate": "2026-12-14T18:05:31.226Z",
+      "networkCount": "325",
+      "caseNumber": "26-12061",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "7abf3290-aa7b-4d7a-9091-a7f51ac8eb00",
+      "userId": "***",
+      "searchDate": "2026-12-14T20:36:42.223Z",
+      "networkCount": "324",
+      "caseNumber": "26-12071",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "8a007fb8-6b86-408b-a6c4-b739c0496f48",
+      "userId": "***",
+      "searchDate": "2026-12-15T05:58:28.574Z",
+      "networkCount": "309",
+      "caseNumber": "2612140202",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "37b01ebd-68c7-42bc-bbcb-b6c947d3c430",
+      "userId": "***",
+      "searchDate": "2026-12-15T20:37:31.973Z",
+      "networkCount": "2",
+      "caseNumber": "26-12114",
+      "offenseType": "Larceny/Theft Offenses"
+    },
+    {
+      "id": "6135cbf9-08bb-4c1c-b8ec-feef29565949",
+      "userId": "***",
+      "searchDate": "2026-12-15T22:03:38.801Z",
+      "networkCount": "2",
+      "caseNumber": "26-12114",
+      "offenseType": "Larceny/Theft Offenses"
+    },
+    {
+      "id": "41245d3e-8c62-4ec1-a958-9ec2885d76d1",
+      "userId": "***",
+      "searchDate": "2026-12-15T23:15:52.531Z",
+      "networkCount": "324",
+      "caseNumber": "26-11710",
+      "offenseType": "Larceny/Theft Offenses"
+    },
+    {
+      "id": "73bcee11-5677-44b2-9c41-3de170575729",
+      "userId": "***",
+      "searchDate": "2026-12-15T23:48:11.078Z",
+      "networkCount": "2",
+      "caseNumber": "26-11305",
+      "offenseType": "Financial Crime (Embezzlement/Fraud)"
+    },
+    {
+      "id": "708960e7-8a05-4309-86aa-cabebd011b47",
+      "userId": "***",
+      "searchDate": "2026-12-16T00:00:33.626Z",
+      "networkCount": "324",
+      "caseNumber": "26-11305",
+      "offenseType": "Financial Crime (Embezzlement/Fraud)"
+    },
+    {
+      "id": "767f156b-6fe2-4f03-b4fe-f00478c85bcd",
+      "userId": "***",
+      "searchDate": "2026-12-16T03:01:58.807Z",
+      "networkCount": "1",
+      "caseNumber": "26-12130",
+      "offenseType": ""
+    },
+    {
+      "id": "252e7b72-6d1a-481c-923e-82b1d26f8660",
+      "userId": "***",
+      "searchDate": "2026-12-16T03:05:06.663Z",
+      "networkCount": "2",
+      "caseNumber": "26-12130",
+      "offenseType": "Obstructing the Police (Fleeing/Eluding)"
+    },
+    {
+      "id": "2428c483-3e65-44b4-ae3e-809789d8c4c4",
+      "userId": "***",
+      "searchDate": "2026-12-16T04:20:33.761Z",
+      "networkCount": "2",
+      "caseNumber": "26-12130",
+      "offenseType": "Obstructing the Police (Fleeing/Eluding)"
+    },
+    {
+      "id": "48c84eba-9711-4063-903c-e0fa92c188f5",
+      "userId": "***",
+      "searchDate": "2026-12-16T12:09:48.059Z",
+      "networkCount": "324",
+      "caseNumber": "26-12015",
+      "offenseType": "Homicide/Death Investigation"
+    },
+    {
+      "id": "e3073323-9104-4129-8135-f7f338c0ba2b",
+      "userId": "***",
+      "searchDate": "2026-12-16T13:09:10.101Z",
+      "networkCount": "2",
+      "caseNumber": "26-12015",
+      "offenseType": "Homicide/Death Investigation"
+    },
+    {
+      "id": "29cff89d-1164-41a4-8412-f334a73fbc92",
+      "userId": "***",
+      "searchDate": "2026-12-16T22:09:43.582Z",
+      "networkCount": "2",
+      "caseNumber": "26-12159",
+      "offenseType": "Assault/Battery Offenses"
+    },
+    {
+      "id": "d19ebd95-c665-4a2c-b435-f4cb4ff93282",
+      "userId": "***",
+      "searchDate": "2026-12-16T23:39:12.246Z",
+      "networkCount": "2",
+      "caseNumber": "2612160147",
+      "offenseType": "Weapons Offense (Guns/Shots Fired)"
+    }
+  ],
+  "integrity": {
+    "search_audit_csv": {
+      "row_count": 364,
+      "date_resets": 0,
+      "date_ordering": "ascending",
+      "duplicate_ids": 0,
+      "date_span": {
+        "first": "2026-11-17T00:44:44.554000+00:00",
+        "last": "2026-12-16T23:39:12.246000+00:00",
+        "min": "2026-11-17T00:44:44.554000+00:00",
+        "max": "2026-12-16T23:39:12.246000+00:00"
+      }
+    }
+  }
+}
