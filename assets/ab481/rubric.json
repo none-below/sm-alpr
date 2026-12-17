@@ -3,10 +3,12 @@
   "updated": "2026-12-17",
   "about": "The AB 481 requirements (Gov. Code §§ 7070–7072) broken into discrete elements that can each be checked against records for one agency. Each element names the statute text it comes from, who owes it (the agency or its governing body), what it is checked against (its grain), the records that can settle it, and how to decide it. Readings of unsettled points are listed under 'decisions' and referenced by id. Library ids in 'basis' point to library.json. Per-agency results are stored separately (see README).",
   "statute": "law/gov_7070-7075_2026-12-17.txt",
+  "recording": "Results store the fine-grained facts (the instrument used, the meeting type, each date, days late, counts from each source), not just the outcome. The page reduces them for display (for example ordinance = green, resolution = yellow; or a true/false), and the reduction can change without re-checking anything. Elements list the facts to store under 'records'.",
   "tiers": {
     "gate": "Decides whether, and how, the other elements apply to an agency. Not itself a compliance result.",
     "requirement": "Something the statute requires. A not_met result is a failure to do what the statute says.",
-    "flag": "Something the statute does not itself forbid, but that signals a likely problem or a gap between the paperwork and the practice. Shown separately from requirements and never counted as a violation."
+    "flag": "Something the statute does not itself forbid, but that signals a likely problem or a gap between the paperwork and the practice. Shown separately from requirements and never counted as a violation.",
+    "optional": "Something the statute allows but does not require. Shown as information (done = green, not done = yellow), never as a violation."
   },
   "outcomes": {
     "not_assessed": "Nobody has looked yet.",
@@ -87,13 +89,14 @@
     {
       "id": "renewal_form",
       "question": "Must the annual renewal also be an ordinance?",
-      "decision": "No. § 7071(e)(1) requires the governing body to 'vote on whether to renew the ordinance' at a regular meeting; it does not prescribe the form of that vote. A resolution or motion renewing the policy meets renewal_vote. But if the renewal also adds a new type or new use, that addition is a § 7071(a)(1) approval and is scored as an approval_event under approval_instrument.",
+      "decision": "No. § 7071(e)(1) requires the governing body to 'vote on whether to renew the ordinance' at a regular meeting; it does not prescribe the form of that vote. A resolution or motion renewing the policy meets renewal_vote. Each renewal records its instrument (ordinance, resolution, motion, minute order), so the page can show a table of the yearly votes with ordinance in green and any other vote in yellow; one agency may have a mix across years. But if the renewal also adds a new type or new use, that addition is a § 7071(a)(1) approval and is scored as an approval_event under approval_instrument.",
       "basis": [
         "gov-7071",
         "cadoj-2024-dle-13",
         "menlo-park-2025-05-13-j3"
       ],
-      "status": "proposed"
+      "status": "decided",
+      "decided": "2026-12-17"
     },
     {
       "id": "exigent_clause",
@@ -103,7 +106,8 @@
         "gov-7071",
         "afsc-2022-equipped-for-war"
       ],
-      "status": "proposed"
+      "status": "decided",
+      "decided": "2026-12-17"
     },
     {
       "id": "mutual_aid",
@@ -139,7 +143,8 @@
         "gov-7070",
         "cadoj-2024-dle-13"
       ],
-      "status": "proposed"
+      "status": "decided",
+      "decided": "2026-12-17"
     },
     {
       "id": "posting_scope",
@@ -150,7 +155,8 @@
         "cadoj-2024-dle-13",
         "coalition-2022-04-letter"
       ],
-      "status": "proposed"
+      "status": "decided",
+      "decided": "2026-12-17"
     },
     {
       "id": "posting_proof",
@@ -159,7 +165,8 @@
       "basis": [
         "gov-7071"
       ],
-      "status": "proposed"
+      "status": "decided",
+      "decided": "2026-12-17"
     },
     {
       "id": "annual_timing",
@@ -169,7 +176,8 @@
         "gov-7071",
         "gov-7072"
       ],
-      "status": "proposed"
+      "status": "decided",
+      "decided": "2026-12-17"
     },
     {
       "id": "use_includes_all_flights",
@@ -180,7 +188,8 @@
         "gov-7072",
         "aclu-afsc-2025-memo"
       ],
-      "status": "proposed"
+      "status": "decided",
+      "decided": "2026-12-17"
     },
     {
       "id": "trials_are_acquisition",
@@ -192,17 +201,19 @@
         "lcw-2021-11-03",
         "aclu-afsc-2025-memo"
       ],
-      "status": "proposed"
+      "status": "decided",
+      "decided": "2026-12-17"
     },
     {
       "id": "contract_cities",
       "question": "How are cities that contract for police services scored?",
-      "decision": "§ 7071(f) lets a contract city adopt its own policy but does not require one. The contract city gets kind contract_city: the approval, policy, report and renewal elements are not_applicable to it, and equipment used in the city is scored against the contracting agency (usually the sheriff, approved by the board of supervisors). If the city adopts its own policy anyway, its record shows that as information.",
+      "decision": "§ 7071(f) lets a contract city adopt its own policy but does not require one. The contract city gets kind contract_city: the approval, policy, report and renewal requirements are not_applicable to it, and equipment used in the city is scored against the contracting agency (usually the sheriff, approved by the board of supervisors). The city is also scored on the optional element contract_city_policy: adopted its own policy = green, none = yellow, never a violation.",
       "basis": [
         "gov-7071",
         "cadoj-2024-dle-13"
       ],
-      "status": "proposed"
+      "status": "decided",
+      "decided": "2026-12-17"
     },
     {
       "id": "no_equipment_claims",
@@ -212,14 +223,16 @@
         "gov-7071",
         "cadoj-2024-dle-13"
       ],
-      "status": "proposed"
+      "status": "decided",
+      "decided": "2026-12-17"
     },
     {
       "id": "no_composite_score",
       "question": "Does the report combine elements into one grade?",
       "decision": "No weighted total. Each agency shows counts of outcomes per group, with the headline elements first. A single number would hide which requirement failed and invite argument over weights.",
       "basis": [],
-      "status": "proposed"
+      "status": "decided",
+      "decided": "2026-12-17"
     }
   ],
   "groups": [
@@ -274,6 +287,12 @@
       "automation": "assisted",
       "decisions": [
         "contract_cities"
+      ],
+      "records": [
+        "kind",
+        "governing_body",
+        "contracting_agency",
+        "contract_ref"
       ]
     },
     {
@@ -299,6 +318,37 @@
       "decisions": [
         "no_equipment_claims",
         "type_is_model"
+      ],
+      "records": [
+        "types[]: manufacturer, model_number, § 7070(c) paragraph, sources",
+        "claimed_none: claim text and source, if any"
+      ]
+    },
+    {
+      "id": "contract_city_policy",
+      "group": "scope",
+      "tier": "optional",
+      "cite": "§ 7071(f)",
+      "owner": "governing_body",
+      "grain": "agency",
+      "applies_when": "The agency kind is contract_city.",
+      "requirement": "The city adopted its own military equipment use policy based on local community needs. Allowed, not required.",
+      "evidence": [
+        "ordinance",
+        "resolution",
+        "policy",
+        "agenda"
+      ],
+      "test": "Look for a city-adopted policy or ordinance. Adopted = green, none = yellow. Equipment used in the city is scored against the contracting agency either way.",
+      "automation": "assisted",
+      "decisions": [
+        "contract_cities"
+      ],
+      "records": [
+        "adopted (yes/no)",
+        "instrument",
+        "adoption_date",
+        "policy_ref"
       ]
     },
     {
@@ -321,6 +371,11 @@
       "decisions": [
         "approval_instrument",
         "type_is_model"
+      ],
+      "records": [
+        "approval_date",
+        "approval_event_ref",
+        "type_named_as (exact text)"
       ]
     },
     {
@@ -341,6 +396,12 @@
       "automation": "assisted",
       "decisions": [
         "approval_instrument"
+      ],
+      "records": [
+        "instrument: ordinance | urgency_ordinance | resolution | motion | minute_order | board_action",
+        "number",
+        "reading_dates[]",
+        "delegates_amendments_to_resolution (yes/no)"
       ]
     },
     {
@@ -358,7 +419,13 @@
       ],
       "test": "Check the meeting type on the agenda (regular, not special or adjourned) and that the item was on it. A consent-calendar item meets this; record that it was on consent.",
       "automation": "assisted",
-      "decisions": []
+      "decisions": [],
+      "records": [
+        "meeting_type: regular | special | adjourned",
+        "on_consent (yes/no)",
+        "agenda_item",
+        "public_comment_taken (yes/no)"
+      ]
     },
     {
       "id": "proposed_policy_posted_30_days",
@@ -380,6 +447,13 @@
       "decisions": [
         "posting_scope",
         "posting_proof"
+      ],
+      "records": [
+        "hearing_date",
+        "earliest_proven_posting",
+        "latest_proven_not_posted",
+        "days_before_hearing",
+        "proof_kind"
       ]
     },
     {
@@ -404,7 +478,10 @@
         "C_cost_effective",
         "D_prior_use_complied"
       ],
-      "decisions": []
+      "decisions": [],
+      "records": [
+        "for each of A–D: made (yes/no/not_applicable), quoted text, where"
+      ]
     },
     {
       "id": "acquisition_after_approval",
@@ -429,6 +506,12 @@
       "decisions": [
         "trials_are_acquisition",
         "approval_instrument"
+      ],
+      "records": [
+        "event_kind: 2576a_request | grant | donation | rfp | quote | proposal_response | contract | purchase | lease | loan | trial | demo | other",
+        "event_date",
+        "covering_approval_date",
+        "days_before_approval"
       ]
     },
     {
@@ -449,6 +532,10 @@
       "automation": "auto",
       "decisions": [
         "use_includes_all_flights"
+      ],
+      "records": [
+        "counts by: date range, stated purpose, matched policy use (yes/no), operator class",
+        "sample flight refs"
       ]
     },
     {
@@ -470,6 +557,12 @@
       "automation": "assisted",
       "decisions": [
         "mutual_aid"
+      ],
+      "records": [
+        "outside_agency",
+        "deployment_date",
+        "host_involvement (how shown)",
+        "host_policy_clause"
       ]
     },
     {
@@ -491,6 +584,9 @@
       "automation": "assisted",
       "decisions": [
         "legacy_180_days"
+      ],
+      "records": [
+        "first_submission_date"
       ]
     },
     {
@@ -512,6 +608,12 @@
       "automation": "assisted",
       "decisions": [
         "legacy_180_days"
+      ],
+      "records": [
+        "submission_dates[]",
+        "approval_date",
+        "day_180",
+        "uses_after_day_180 (count, sources)"
       ]
     },
     {
@@ -531,6 +633,11 @@
       "automation": "assisted",
       "decisions": [
         "type_is_model"
+      ],
+      "records": [
+        "present: yes | partial | no",
+        "quote and page",
+        "figures given (quantity, lifespan, costs) where the element asks for them"
       ]
     },
     {
@@ -550,6 +657,11 @@
       "automation": "assisted",
       "decisions": [
         "type_is_model"
+      ],
+      "records": [
+        "present: yes | partial | no",
+        "quote and page",
+        "figures given (quantity, lifespan, costs) where the element asks for them"
       ]
     },
     {
@@ -569,6 +681,11 @@
       "automation": "assisted",
       "decisions": [
         "type_is_model"
+      ],
+      "records": [
+        "present: yes | partial | no",
+        "quote and page",
+        "figures given (quantity, lifespan, costs) where the element asks for them"
       ]
     },
     {
@@ -588,6 +705,11 @@
       "automation": "assisted",
       "decisions": [
         "type_is_model"
+      ],
+      "records": [
+        "present: yes | partial | no",
+        "quote and page",
+        "figures given (quantity, lifespan, costs) where the element asks for them"
       ]
     },
     {
@@ -607,6 +729,11 @@
       "automation": "assisted",
       "decisions": [
         "type_is_model"
+      ],
+      "records": [
+        "present: yes | partial | no",
+        "quote and page",
+        "figures given (quantity, lifespan, costs) where the element asks for them"
       ]
     },
     {
@@ -626,6 +753,11 @@
       "automation": "assisted",
       "decisions": [
         "type_is_model"
+      ],
+      "records": [
+        "present: yes | partial | no",
+        "quote and page",
+        "figures given (quantity, lifespan, costs) where the element asks for them"
       ]
     },
     {
@@ -645,6 +777,11 @@
       "automation": "assisted",
       "decisions": [
         "type_is_model"
+      ],
+      "records": [
+        "present: yes | partial | no",
+        "quote and page",
+        "figures given (quantity, lifespan, costs) where the element asks for them"
       ]
     },
     {
@@ -662,7 +799,12 @@
       ],
       "test": "Rules tied to the uses (who authorizes, under what conditions, legal limits), not only a general statement that law will be followed.",
       "automation": "manual",
-      "decisions": []
+      "decisions": [],
+      "records": [
+        "present: yes | partial | no",
+        "quote and page",
+        "figures given (quantity, lifespan, costs) where the element asks for them"
+      ]
     },
     {
       "id": "policy_training",
@@ -679,7 +821,12 @@
       ],
       "test": "Training named per type. For drones, note whether an FAA Part 107 certificate or other requirement is named.",
       "automation": "assisted",
-      "decisions": []
+      "decisions": [],
+      "records": [
+        "present: yes | partial | no",
+        "quote and page",
+        "figures given (quantity, lifespan, costs) where the element asks for them"
+      ]
     },
     {
       "id": "policy_compliance_mechanisms",
@@ -695,7 +842,12 @@
       ],
       "test": "Name the overseer. Oversight only by the agency's own chain of command is partial: the statute asks which independent persons or entities oversee. Sanctions are 'if applicable', so their absence alone does not fail the element; record whether any are stated.",
       "automation": "manual",
-      "decisions": []
+      "decisions": [],
+      "records": [
+        "present: yes | partial | no",
+        "quote and page",
+        "figures given (quantity, lifespan, costs) where the element asks for them"
+      ]
     },
     {
       "id": "policy_public_complaints",
@@ -714,7 +866,12 @@
       ],
       "test": "Both parts: a way to submit, and a response commitment. Either alone is partial.",
       "automation": "assisted",
-      "decisions": []
+      "decisions": [],
+      "records": [
+        "present: yes | partial | no",
+        "quote and page",
+        "figures given (quantity, lifespan, costs) where the element asks for them"
+      ]
     },
     {
       "id": "policy_posted",
@@ -730,7 +887,13 @@
       ],
       "test": "At each check, the current adopted policy is reachable from the agency's site. Earlier captures show gaps. A policy on a meeting portal only, or only in a Lexipol manual that does not include the equipment list, is partial.",
       "automation": "auto",
-      "decisions": []
+      "decisions": [],
+      "records": [
+        "check_date",
+        "url",
+        "found (yes/no)",
+        "capture"
+      ]
     },
     {
       "id": "report_on_time",
@@ -749,6 +912,12 @@
       "automation": "assisted",
       "decisions": [
         "annual_timing"
+      ],
+      "records": [
+        "report_year",
+        "submitted_date",
+        "due_date",
+        "days_late"
       ]
     },
     {
@@ -765,7 +934,13 @@
       ],
       "test": "Every past report must stay up, not just the latest.",
       "automation": "auto",
-      "decisions": []
+      "decisions": [],
+      "records": [
+        "report_year",
+        "url",
+        "found (yes/no)",
+        "capture"
+      ]
     },
     {
       "id": "report_use_summary",
@@ -784,6 +959,10 @@
       "decisions": [
         "use_includes_all_flights",
         "type_is_model"
+      ],
+      "records": [
+        "counts by type and purpose, as the report gives them",
+        "categories left out"
       ]
     },
     {
@@ -800,7 +979,12 @@
       ],
       "test": "An explicit statement, including 'none'. Silence is not_met.",
       "automation": "assisted",
-      "decisions": []
+      "decisions": [],
+      "records": [
+        "present: yes | partial | no",
+        "quote and page",
+        "figures given (quantity, lifespan, costs) where the element asks for them"
+      ]
     },
     {
       "id": "report_audits_violations",
@@ -816,7 +1000,12 @@
       ],
       "test": "An explicit statement, including 'no audits' or 'no violations'. Silence is not_met.",
       "automation": "assisted",
-      "decisions": []
+      "decisions": [],
+      "records": [
+        "present: yes | partial | no",
+        "quote and page",
+        "figures given (quantity, lifespan, costs) where the element asks for them"
+      ]
     },
     {
       "id": "report_costs",
@@ -834,6 +1023,9 @@
       "automation": "assisted",
       "decisions": [
         "type_is_model"
+      ],
+      "records": [
+        "per type: total, includes_personnel (yes/no), funding_source"
       ]
     },
     {
@@ -852,6 +1044,9 @@
       "automation": "assisted",
       "decisions": [
         "type_is_model"
+      ],
+      "records": [
+        "per type: quantity"
       ]
     },
     {
@@ -874,6 +1069,10 @@
       "automation": "assisted",
       "decisions": [
         "type_is_model"
+      ],
+      "records": [
+        "per type: quantity sought",
+        "later acquisition refs"
       ]
     },
     {
@@ -893,7 +1092,16 @@
       ],
       "test": "Record the meeting date, place, and how it was announced. The governing body's own hearing on the report can count if it allowed open discussion of the report; record that it was that hearing. Outside the 30 days is not_met with the days shown. 'Well-publicized' and 'conveniently located' are recorded as facts (notice channels, lead time, venue, time of day), not scored.",
       "automation": "manual",
-      "decisions": []
+      "decisions": [],
+      "records": [
+        "meeting_date",
+        "venue",
+        "time",
+        "notice_channels[]",
+        "notice_lead_days",
+        "days_after_release",
+        "was_governing_body_hearing (yes/no)"
+      ]
     },
     {
       "id": "renewal_vote",
@@ -914,6 +1122,15 @@
       "decisions": [
         "renewal_form",
         "annual_timing"
+      ],
+      "records": [
+        "vote_date",
+        "instrument: ordinance | resolution | motion | minute_order",
+        "meeting_type",
+        "on_consent (yes/no)",
+        "result: renewed | not_renewed | modified",
+        "due_date",
+        "days_late"
       ]
     },
     {
@@ -934,6 +1151,11 @@
       "automation": "manual",
       "decisions": [
         "type_is_model"
+      ],
+      "records": [
+        "types_named[]",
+        "refers_to_report (yes/no)",
+        "action per type: renew | disapprove | modify"
       ]
     },
     {
@@ -951,6 +1173,11 @@
       "automation": "auto",
       "decisions": [
         "exigent_clause"
+      ],
+      "records": [
+        "present: yes | partial | no",
+        "quote and page",
+        "figures given (quantity, lifespan, costs) where the element asks for them"
       ]
     },
     {
@@ -966,7 +1193,12 @@
       ],
       "test": "Quote the phrase.",
       "automation": "auto",
-      "decisions": []
+      "decisions": [],
+      "records": [
+        "present: yes | partial | no",
+        "quote and page",
+        "figures given (quantity, lifespan, costs) where the element asks for them"
+      ]
     },
     {
       "id": "prior_use_finding_unsupported",
@@ -983,7 +1215,12 @@
       ],
       "test": "Record what the body had before it when it made the finding.",
       "automation": "manual",
-      "decisions": []
+      "decisions": [],
+      "records": [
+        "present: yes | partial | no",
+        "quote and page",
+        "figures given (quantity, lifespan, costs) where the element asks for them"
+      ]
     },
     {
       "id": "report_count_mismatch",
@@ -1005,6 +1242,9 @@
       "automation": "auto",
       "decisions": [
         "use_includes_all_flights"
+      ],
+      "records": [
+        "per type: report_value, other_value, other_source"
       ]
     },
     {
@@ -1023,6 +1263,11 @@
       "automation": "auto",
       "decisions": [
         "posting_proof"
+      ],
+      "records": [
+        "document",
+        "where_found",
+        "agency_site_links (yes/no)"
       ]
     }
   ],

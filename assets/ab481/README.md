@@ -22,7 +22,12 @@ The first county is San Mateo; the layout is statewide so other counties can be 
   leginfo. Reference only; cite leginfo.
 - `rubric.json`: the statute broken into discrete elements to check each agency
   against. It covers approval before acquisition or use, policy contents, the annual report,
-  renewal, and a separate set of flags (risk signs that are not violations by themselves).
+  renewal, and a separate set of flags (risk signs that are not violations by themselves)
+  and optional items (allowed but not required, such as a contract city's own policy).
+  Each element lists the facts a result should store (`records`): the instrument used,
+  dates, days late, counts from each source. The page reduces them for display (for
+  example ordinance = green, resolution = yellow), so the display can change without
+  re-checking anything.
   Each element gives its statute cite, who owes it, what it is checked per (agency,
   approval, equipment model, report, flight), the records that settle it, and the test.
   Outcomes keep "not looked yet" (`not_assessed`) apart from "looked, found nothing"
