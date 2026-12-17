@@ -20,6 +20,16 @@ The first county is San Mateo; the layout is statewide so other counties can be 
   read; `basis: secondary` means only a web page or search result was seen.
 - `law/gov_7070-7075_2026-12-17.txt`: plain-text copy of the current statute, from
   leginfo. Reference only; cite leginfo.
+- `rubric.json`: the statute broken into discrete elements to check each agency
+  against. It covers approval before acquisition or use, policy contents, the annual report,
+  renewal, and a separate set of flags (risk signs that are not violations by themselves).
+  Each element gives its statute cite, who owes it, what it is checked per (agency,
+  approval, equipment model, report, flight), the records that settle it, and the test.
+  Outcomes keep "not looked yet" (`not_assessed`) apart from "looked, found nothing"
+  (`not_found`) and from "the record shows it wasn't done" (`not_met`). Readings of
+  unsettled points (resolution vs ordinance, mutual aid, the 180-day clock, what counts
+  as a type, how posting dates are proven) are listed under `decisions` with their sources
+  in `library.json`, and each element names the decisions it depends on.
 
 Copies of the documents themselves are kept outside the repo. The sha256 values let
 anyone confirm a fresh download matches what was read.
