@@ -1,7 +1,15 @@
 {
   "agency_id": "3622b748-4354-514d-999e-085900e2788f",
   "agency_name": "Moline Police Department (IL)",
-  "dashboards": [],
+  "dashboards": [
+    {
+      "access": "public",
+      "created": "2025-09-17T21:23:36Z",
+      "id": "d1257080549c42f98cc8f21208f3f3e2",
+      "title": "Moline Police Department (IL) Drone Flights",
+      "url": "https://www.arcgis.com/apps/dashboards/d1257080549c42f98cc8f21208f3f3e2"
+    }
+  ],
   "description": "Feature service for Moline Police Department (IL)",
   "events": [
     {
@@ -13,14 +21,20 @@
       "basis": "name+role+state",
       "date": "2026-10-19",
       "event": "linked"
+    },
+    {
+      "dashboard": "d1257080549c42f98cc8f21208f3f3e2",
+      "date": "2026-12-17",
+      "event": "dashboard_published",
+      "title": "Moline Police Department (IL) Drone Flights"
     }
   ],
   "first_seen": "2026-10-18",
   "flights": {
-    "count": 0,
+    "count": 8,
     "duplicates": 0,
-    "first_takeoff": null,
-    "last_takeoff": null,
+    "first_takeoff": "2026-12-16T08:28:00Z",
+    "last_takeoff": "2026-12-17T00:07:54Z",
     "unhashed": 0
   },
   "layer": {

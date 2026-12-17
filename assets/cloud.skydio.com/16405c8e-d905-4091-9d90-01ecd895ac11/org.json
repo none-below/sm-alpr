@@ -1,0 +1,56 @@
+{
+  "agency_id": null,
+  "agency_name": "Brandon Police Department",
+  "dashboards": [
+    {
+      "access": "public",
+      "created": "2026-12-16T17:55:41Z",
+      "id": "de3765524a00497fb15df5c5fbeef610",
+      "title": "Brandon Police Department Drone Flights",
+      "url": "https://www.arcgis.com/apps/dashboards/de3765524a00497fb15df5c5fbeef610"
+    }
+  ],
+  "description": "Feature service for Brandon Police Department",
+  "events": [
+    {
+      "date": "2026-12-17",
+      "event": "listed"
+    },
+    {
+      "dashboard": "de3765524a00497fb15df5c5fbeef610",
+      "date": "2026-12-17",
+      "event": "dashboard_published",
+      "title": "Brandon Police Department Drone Flights"
+    }
+  ],
+  "first_seen": "2026-12-17",
+  "flights": {
+    "count": 0,
+    "duplicates": 0,
+    "first_takeoff": null,
+    "last_takeoff": null,
+    "unhashed": 0
+  },
+  "layer": {
+    "fields": [
+      "ObjectId",
+      "flight_id",
+      "vehicle_serial",
+      "dock_serial",
+      "user_email",
+      "takeoff",
+      "landing",
+      "external_id",
+      "description",
+      "flight_purpose",
+      "operation_id",
+      "organization_id",
+      "Shape__Length"
+    ]
+  },
+  "listed": true,
+  "match": null,
+  "org_id": "16405c8e-d905-4091-9d90-01ecd895ac11",
+  "ori": [],
+  "service_url": "https://services7.arcgis.com/mnhQTdIYDA7UoY2l/arcgis/rest/services/16405c8e-d905-4091-9d90-01ecd895ac11-production/FeatureServer"
+}
