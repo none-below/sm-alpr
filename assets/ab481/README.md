@@ -36,5 +36,17 @@ The first county is San Mateo; the layout is statewide so other counties can be 
   as a type, how posting dates are proven) are listed under `decisions` with their sources
   in `library.json`, and each element names the decisions it depends on.
 
+- `record_sources.json`: where records can be found for many agencies at once. No such
+  place exists for policies, approvals or annual reports: local agencies file them nowhere,
+  and no state or county body compiles them, so each agency's own governing-body records
+  are the source. What can be pulled in bulk is listed with what it holds, its grain,
+  coverage, freshness and access, the rubric elements it can support, and a verdict:
+  `source` (citable for those facts), `lead` (points to records), `comparison` (third-party
+  compilation, never fills a record), `universe` (which agencies exist), or `request_only`
+  (held centrally but released only on request). The FAA's Part 91 waiver list, DLA's 1033
+  property data, the Skydio flight-log services and the meeting platforms' public APIs
+  (PrimeGov, Legistar) carry the most weight. Places checked that held nothing are listed
+  too.
+
 Copies of the documents themselves are kept outside the repo. The sha256 values let
 anyone confirm a fresh download matches what was read.
