@@ -42,7 +42,8 @@ const CHECKS = [
   ["residency claim", (t) => /where I live|my neighborhood|my community|my neighbors|our backyards|people who live here/i.test(t)],
   ["placeholder", (t) => /\[[^\]\n]*\]/.test(t)],
   ["doubled word", (t) => /\b(\w+) \1\b/i.test(t.replace(/\bhad had\b/gi, ""))],
-  ["punctuation", (t) => /\.\.|(?<!\n) ,|,,|[a-z]\. [a-z]/.test(t)],
+  ["punctuation", (t) => /\.\.|(?<!\n) ,|,,|,[.?!:;]|[.?!;:],|[a-z]\. [a-z]/.test(t)],
+  ["'belong kept/saved/reserved'", (t) => /\bbelong (kept|saved|reserved)\b/.test(t)],
   ["bad article", (t) => /\bthe the\b|Dear the |To the the /i.test(t)],
   ["law twice", (t) => /AB 481\. (Under|By) AB 481/.test(t)],
   // The NOT_OFFICER sentence, in any of its wordings.
@@ -89,6 +90,18 @@ for (let i = 0; i < 600; i++) {
   const id = ASK_IDS[i % ASK_IDS.length];
   const out = T.compose("q" + i, FULL, { worries: [i % 7], own: i % 3 ? "" : "I don't like it.", asks: [id] }, "q" + i);
   if (/\b(a few|some|my|the|these|those|specific) requests\b|requests (are|for the)\b|things I'd like the report/i.test(out.body)) problems.push(["one request spoken of as several", "q" + i, out.body]);
+}
+// The sender's own words come through exactly as typed, whatever is ticked.
+for (let i = 0; i < 300; i++) {
+  const own = "My requests and those requests are still open, and these requests too.";
+  const asks = ASK_IDS.slice(0, i % 3);
+  const out = T.compose("w" + i, FULL, { worries: [], own, asks }, "w" + i);
+  if (!out.body.includes(own)) problems.push(["own words rewritten", "w" + i, out.body]);
+}
+// With no requests, the closing doesn't point at "the requests above".
+for (let i = 0; i < 400; i++) {
+  const out = T.compose("z" + i, FULL, { worries: [i % 7], own: "", asks: [] }, "z" + i);
+  if (/requests/i.test(out.body)) problems.push(["no requests, but the email mentions requests", "z" + i, out.body]);
 }
 // Year-end subjects only from October on.
 for (let i = 0; i < 400; i++) {

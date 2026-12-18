@@ -41,7 +41,7 @@
       "{" +
         "{I'm writing|I am writing|I want} to {register|submit|file|raise} {a concern|an AB 481 concern|a formal concern} about {the military equipment $THE_AGENCY uses|the military equipment $THE_AGENCY has|military equipment used by $THE_AGENCY}{, including any drones|, especially any drones|}. {Please log|Please record|I'd ask that you log|Kindly log} {it|this} as an AB 481 {complaint or concern|concern} {rather than|and not as} {general correspondence|ordinary correspondence|general mail|a general inquiry}." +
       "|" +
-        "{Please treat this message as|This message is|Please accept this as} {a concern|a complaint or concern|a formal concern} under {AB 481|California's military equipment law (AB 481)|Government Code sections 7070 to 7075} about {the military equipment $THE_AGENCY has|the military equipment $THE_AGENCY uses|the military equipment $THE_AGENCY uses, including any drones,}. {Please log it as one|Please make sure it's @LOGGED that way|I'd like it @LOGGED as one}{, not as general correspondence|}." +
+        "{Please treat this message as|This message is|Please accept this as} {a concern|a complaint or concern|a formal concern} under {AB 481|California's military equipment law (AB 481)|Government Code sections 7070 to 7075} about {the military equipment $THE_AGENCY has|the military equipment $THE_AGENCY uses|the military equipment $THE_AGENCY uses, including any drones}. {Please log it as one|Please make sure it's @LOGGED that way|I'd like it @LOGGED as one}{, not as general correspondence|}." +
       "|" +
         "I have {some concerns|concerns|a few concerns} about {the military equipment, including any drones,|the military equipment|any drones or other military equipment} used by $THE_AGENCY, and I'm {submitting|sending|raising} them under {AB 481|California's military equipment law, AB 481|the state's military equipment law (AB 481)}. Please {log|record|treat} this as an AB 481 {concern|complaint or concern}{ so it gets counted| so it's counted in the annual report|}." +
       "|" +
@@ -161,7 +161,7 @@
       label: "Drones shouldn't be sent to routine calls, only real emergencies.",
       example: "A barking dog or a noise complaint doesn't need a drone. Save them for emergencies where someone could get hurt.",
       text:
-        "{{I don't think|I don't believe} drones should be {sent to|used for|dispatched to} {routine|everyday|ordinary|low-level} calls{. They should be|, and they should be|. They belong} {kept|saved|reserved} for {real|serious|genuine} emergencies.|Drones should be {saved|kept|reserved} for {serious|real|genuine} emergencies, not {sent out on|used for} {everyday|routine|ordinary} calls.|I'm concerned about drones being {used for|sent to} {ordinary|routine|minor} calls {instead of being kept for emergencies|when an officer could just go|rather than real emergencies}.|{Sending|Flying} a drone to {routine|minor|everyday} calls {seems like overkill to me|goes too far|isn't what I'd want}.}",
+        "{{I don't think|I don't believe} drones should be {sent to|used for|dispatched to} {routine|everyday|ordinary|low-level} calls{. They should be|, and they should be} {kept|saved|reserved} for {real|serious|genuine} emergencies.|Drones should be {saved|kept|reserved} for {serious|real|genuine} emergencies, not {sent out on|used for} {everyday|routine|ordinary} calls.|I'm concerned about drones being {used for|sent to} {ordinary|routine|minor} calls {instead of being kept for emergencies|when an officer could just go|rather than real emergencies}.|{Sending|Flying} a drone to {routine|minor|everyday} calls {seems like overkill to me|goes too far|isn't what I'd want}.}",
     },
     {
       label: "I want to know how long drone video is kept, who sees it, and if it's shared.",
@@ -570,10 +570,14 @@
     const greeting = g(fields.known.AGENCY ? "@GREETING" : "@GREETING_ANON", "greet");
     // One request: the closing and the late worry intro refer to it in the
     // singular.
-    const one = (s) => picked.asks.length !== 1 ? s : s
-      .replace(/\b(the|my) requests\b/g, "$1 request")
-      .replace(/\bthese requests\b/g, "this request")
-      .replace(/\bthose requests\b/g, "that request");
+    // One request: the closing and the late worry intro refer to it in the
+    // singular. No requests: the closing asks who will answer the concerns.
+    // The sender's own words are left exactly as typed.
+    const n = picked.asks.length;
+    const fix = (s) => n === 1
+      ? s.replace(/\b(the|my) requests\b/g, "$1 request").replace(/\bthese requests\b/g, "this request").replace(/\bthose requests\b/g, "that request")
+      : n === 0 ? s.replace(/\b(the|my|these|those) requests\b/g, "$1 concerns") : s;
+    const one = (s) => (own ? s.split(own).map(fix).join(own) : fix(s));
     const parts = [greeting, ...head, ...blocks, ...closing].map(one);
     if (sign.length) parts.push(sign.join("\n"));
 
