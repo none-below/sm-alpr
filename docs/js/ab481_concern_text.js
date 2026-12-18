@@ -654,5 +654,32 @@
     return arr;
   }
 
-  root.AB481Text = { RULES, WORRIES, ASKS, compose, toHtml, guessBody, expand, rngFor, shuffleBy };
+  // Whether a name typed over a picked department still means that
+  // department ("San Mateo Police Dept.", "Hayward PD"), so the page keeps
+  // its addresses. Every distinctive word must match both ways, so
+  // "San Jose" doesn't pass for "San Mateo" or "East Palo Alto" for
+  // "Palo Alto". A word still being typed counts if it starts a word it
+  // could become. Sheriff swapped for police (or back) is a different
+  // department, and "Napa County" typed over Napa's police means the sheriff.
+  const NAME_GENERIC = ["police", "department", "dept", "pd", "sheriff", "sheriffs", "office", "county", "city", "of", "the", "and", "district", "university", "community", "college", "so", "dps", "public", "safety", "authority", "protection"];
+  const nameWords = (s) => s.toLowerCase().replace(/'/g, "").split(/[^a-z]+/).filter((w) => w.length > 1).map((w) => (w === "saint" ? "st" : w));
+  const nameRole = (s) => (/sheriff|county/i.test(s) ? "s" : /police/i.test(s) ? "p" : "");
+  function sameDepartment(pickedName, typedName) {
+    const was = nameRole(pickedName), now = nameRole(typedName);
+    if (now && was && now !== was) return false;
+    // A name that joins two towns ("Los Gatos/Monte Sereno") also matches
+    // either town alone.
+    const alts = [pickedName, ...(pickedName.includes("/") ? pickedName.split("/") : [])];
+    return alts.some((alt) => {
+      const picked = nameWords(alt).filter((w) => !NAME_GENERIC.includes(w));
+      // A word of the picked name ("de" in Foothill-De Anza) stays even
+      // though it also starts a generic word.
+      const typed = nameWords(typedName).filter((w) => picked.includes(w) || !NAME_GENERIC.some((g) => g.startsWith(w)));
+      return picked.length > 0
+        && typed.every((t) => picked.some((p) => p.startsWith(t)))
+        && picked.every((p) => typed.some((t) => p.startsWith(t)));
+    });
+  }
+
+  root.AB481Text = { RULES, WORRIES, ASKS, compose, toHtml, guessBody, expand, rngFor, shuffleBy, sameDepartment };
 })(typeof window !== "undefined" ? window : globalThis);

@@ -83,6 +83,38 @@ for (let i = 0; i < 400; i++) {
   if (/year.end|December 31/i.test(out.subject)) problems.push(["year-end subject in March", "y" + i, out.subject]);
 }
 
+// Retyping the Department field: the picked addresses stay only for the
+// same department. No two directory departments may pass for each other,
+// every name must pass for itself, and the hand cases below hold.
+{
+  const names = DIR.agencies.map((a) => a.name);
+  for (const a of names) {
+    if (!T.sameDepartment(a, a)) problems.push(["name doesn't match itself", a, a]);
+    for (const b of names) if (a !== b && T.sameDepartment(a, b)) problems.push(["other department keeps addresses", a, b]);
+  }
+  const keep = [
+    ["San Mateo Police Department", "San Mateo Police Dept."], ["Hayward Police Department", "Hayward PD"],
+    ["San Mateo Police Department", "San Mateo Police D"], ["BART Police Department", "BART PD"],
+    ["Los Gatos/Monte Sereno Police Department", "Los Gatos Police Department"],
+    ["San Mateo County Sheriff's Office", "San Mateo County"], ["Napa County Sheriff's Office", "Napa"],
+    ["San Francisco Sheriff's Office", "San Francisco County Sheriff"],
+    ["Foothill-De Anza Community College District Police Department", "Foothill-De Anza Police"],
+    ["Central Marin Police Authority", "Central Marin Police"], ["Sunnyvale Department of Public Safety", "Sunnyvale DPS"],
+    ["Rohnert Park Department of Public Safety", "Rohnert Park Police"], ["Broadmoor Police Protection District", "Broadmoor Police"],
+    ["St. Helena Police Department", "Saint Helena Police Department"],
+  ];
+  const clear = [
+    ["San Mateo Police Department", "San Jose Police Department"], ["Palo Alto Police Department", "East Palo Alto Police Department"],
+    ["Santa Clara Police Department", "Santa Rosa Police Department"], ["Berkeley Police Department", "UC Berkeley Police Department"],
+    ["San Mateo Police Department", "San Mateo County Sheriff's Office"], ["San Mateo Police Department", ""],
+    ["Napa Police Department", "Napa County"], ["Alameda Police Department", "Alameda County"],
+    ["San Mateo Police Department", "San Mateo County SO"], ["Santa Clara Police Department", "Santa Clara County"],
+    ["San Francisco Police Department", "San Francisco Sheriff"], ["Alameda Police Department", "Alameda County District Attorney"],
+  ];
+  for (const [a, b] of keep) if (!T.sameDepartment(a, b)) problems.push(["small edit clears addresses", a, b]);
+  for (const [a, b] of clear) if (T.sameDepartment(a, b)) problems.push(["other department keeps addresses", a, b]);
+}
+
 for (const [name, seed, text] of problems.slice(0, 10)) {
   console.error(`${name} (seed ${seed}):\n${text.slice(0, 600)}\n---`);
 }
