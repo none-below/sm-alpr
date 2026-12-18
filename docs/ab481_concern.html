@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Get your concern into your police department's AB 481 report</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="A fill-in email for California residents: register a concern about police drones, armored vehicles and other military equipment so it has to appear in your department's next AB 481 annual report.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://gc.zgo.at https://none-below.goatcounter.com;">
+<link rel="stylesheet" href="css/shared.css">
+<style>
+  :root { --border: #ccc; --border-light: #e5e7eb; --muted: #666; --accent: #2563eb; }
+  body {
+    margin: 0;
+    background: #f3f4f6;
+    font-family: -apple-system, Helvetica, Arial, sans-serif;
+    color: #111;
+    padding: 30px 12px;
+  }
+  .toolbar { max-width: 8.5in; margin: 0 auto 12px auto; display: flex; gap: 12px; padding: 0 8px; flex-wrap: wrap; }
+  .toolbar a {
+    font-size: 13px; padding: 6px 12px; border-radius: 6px; text-decoration: none;
+    border: 1px solid #d1d5db; background: white; color: #111;
+  }
+  .toolbar a:hover { background: #eff6ff; }
+  .page {
+    max-width: 8.5in; margin: 0 auto; background: white; padding: 0.5in;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1); font-size: 11pt; line-height: 1.5; box-sizing: border-box;
+  }
+  h1 { font-size: 19pt; margin: 0 0 4px 0; border-bottom: 2px solid #111; padding-bottom: 8px; }
+  .subtitle { font-size: 10.5pt; color: var(--muted); margin: 6px 0 18px 0; }
+  h2 { font-size: 13pt; margin: 26px 0 8px 0; border-bottom: 1px solid var(--border); padding-bottom: 4px; }
+  p { margin: 6px 0; }
+  a { color: #1d4ed8; }
+  .muted { color: var(--muted); }
+  ol.steps { padding-left: 22px; }
+  ol.steps li { margin: 6px 0; }
+  .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 16px; margin: 10px 0 4px 0; }
+  .fields label { display: block; font-size: 9.5pt; font-weight: 600; color: #374151; }
+  .fields .hint { font-weight: 400; color: var(--muted); }
+  .fields input, .fields textarea {
+    width: 100%; box-sizing: border-box; font: inherit; font-size: 10.5pt;
+    padding: 5px 8px; border: 1px solid #d1d5db; border-radius: 4px; margin-top: 2px;
+  }
+  .fields .wide { grid-column: 1 / -1; }
+  .concern {
+    border: 1px solid var(--border-light); border-radius: 6px; padding: 8px 12px; margin: 8px 0;
+  }
+  .concern.on { border-color: var(--accent); background: #f8fbff; }
+  .concern > label { display: flex; gap: 8px; align-items: baseline; font-weight: 600; cursor: pointer; }
+  .concern .when { font-size: 9.5pt; color: #374151; margin: 2px 0 0 24px; }
+  .concern .preview { font-size: 9.5pt; color: var(--muted); margin: 6px 0 0 24px; white-space: pre-wrap; }
+  .concern textarea {
+    display: block; width: calc(100% - 24px); margin: 6px 0 0 24px; box-sizing: border-box;
+    font: inherit; font-size: 10.5pt; padding: 5px 8px; border: 1px solid #d1d5db; border-radius: 4px;
+  }
+  .out { margin-top: 10px; }
+  .out label { font-size: 9.5pt; font-weight: 600; color: #374151; }
+  .out input, .out textarea {
+    width: 100%; box-sizing: border-box; font-family: ui-monospace, Menlo, Consolas, monospace;
+    font-size: 10pt; padding: 8px; border: 1px solid #d1d5db; border-radius: 4px; margin-top: 2px;
+  }
+  .out textarea { min-height: 420px; line-height: 1.45; }
+  .row { display: flex; gap: 10px; align-items: center; margin: 6px 0 14px 0; flex-wrap: wrap; }
+  button.copy {
+    font: inherit; font-size: 10pt; padding: 5px 12px; border-radius: 6px; cursor: pointer;
+    border: 1px solid #93c5fd; background: #eff6ff; color: #1e3a8a;
+  }
+  button.copy:hover { background: #dbeafe; }
+  .status { font-size: 9.5pt; color: var(--muted); }
+  .blanks { font-size: 9.5pt; color: #92400e; background: #fffbeb; border: 1px solid #fcd34d; border-radius: 4px; padding: 6px 10px; margin: 6px 0; }
+  .blanks[hidden] { display: none; }
+  .footer { margin-top: 26px; padding-top: 8px; border-top: 1px solid var(--border-light); font-size: 9pt; color: var(--muted); }
+  .footer a { color: var(--muted); }
+  @media (max-width: 720px) {
+    body { padding: 12px 6px; }
+    .page { padding: 20px 14px; }
+    .fields { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <a href="index.html">Investigation home</a>
+</div>
+
+<div class="page">
+<h1>Get your concern into your police department's AB 481 report</h1>
+<p class="subtitle">For California residents whose police department or sheriff has drones, armored vehicles, "less-lethal" launchers or other equipment covered by AB 481.</p>
+
+<h2>Why this works</h2>
+<p>California's AB 481 requires every police department, sheriff, district attorney's office and probation department to publish an annual report on its military equipment. Drones are the first item on the law's list. Each report has to include "a summary of any complaints or concerns received concerning the military equipment" (<a href="https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=GOV&amp;sectionNum=7072.">Gov. Code § 7072(a)(2)</a>).</p>
+<p>Many of these reports say "no complaints were filed." A dated, written concern changes that. The report covers the calendar year, so a concern sent by December 31 belongs in the report that comes out next spring.</p>
+
+<h2>How to use it</h2>
+<ol class="steps">
+  <li><strong>Send it before December 31.</strong> Sent later, it still counts, just in the following year's report.</li>
+  <li><strong>Find your department's last report.</strong> Search its website for "military equipment report" or "AB 481". It's usually on the police or sheriff page, or in a council or board agenda from the first half of the year. Note what it says about complaints, costs and each piece of equipment.</li>
+  <li><strong>Pick your paragraphs below.</strong> One is enough. Your own concern in your own words counts just as much as any of the others.</li>
+  <li><strong>Send it to the right place.</strong> The department's use policy is supposed to say how the public files AB 481 concerns. If it doesn't, email the department's main address and copy your city clerk or the clerk of the board of supervisors. A concern about equipment isn't a complaint against a named officer, so you don't need the officer complaint form.</li>
+  <li><strong>Keep your sent copy.</strong> The date on it is your proof. If nobody confirms within about ten days, print it, hand it in at the front desk, and ask them to date-stamp your copy.</li>
+  <li><strong>Check the next report.</strong> When it goes to the council or board (often February to April), see whether your concern is summarized. If it isn't, say so in public comment at that meeting.</li>
+</ol>
+
+<h2>Build your email</h2>
+<noscript><p><strong>This builder needs JavaScript.</strong> The law it relies on is linked at the bottom of the page.</p></noscript>
+<div class="fields">
+  <div><label for="f-agency">Department <span class="hint">(e.g. Springfield Police Department)</span></label><input id="f-agency" autocomplete="off"></div>
+  <div><label for="f-body">Who approves its policy <span class="hint">(city council, board of supervisors…)</span></label><input id="f-body" list="body-list" value="city council" autocomplete="off">
+    <datalist id="body-list"><option value="city council"><option value="board of supervisors"><option value="board of directors"></datalist></div>
+  <div><label for="f-place">City or county</label><input id="f-place" autocomplete="off"></div>
+  <div><label for="f-date">Date you're sending it</label><input id="f-date" type="date"></div>
+  <div><label for="f-name">Your name</label><input id="f-name" autocomplete="name"></div>
+  <div><label for="f-contact">Contact info <span class="hint">(email or phone, optional)</span></label><input id="f-contact" autocomplete="off"></div>
+</div>
+
+<h2>Pick your concerns</h2>
+<p class="muted">Tick the ones that fit your department. Anything left in [brackets] is for you to fill in from its own report or policy.</p>
+<div id="concerns"></div>
+
+<h2>Your email</h2>
+<p id="blanks" class="blanks" hidden></p>
+<div class="out">
+  <label for="o-subject">Subject</label>
+  <input id="o-subject" readonly>
+  <div class="row"><button class="copy" data-target="o-subject">Copy subject</button></div>
+  <label for="o-body">Body <span class="muted">(you can edit it here, but finish the fields above first, since changing them rebuilds the email)</span></label>
+  <textarea id="o-body" spellcheck="true"></textarea>
+  <div class="row"><button class="copy" data-target="o-body">Copy email</button><span id="copy-status" class="status" aria-live="polite"></span></div>
+</div>
+
+<h2>The law</h2>
+<p>AB 481 (Stats. 2021, ch. 406) is codified at California Government Code
+<a href="https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=GOV&amp;sectionNum=7070.">§ 7070</a> (definitions and what a use policy must contain),
+<a href="https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=GOV&amp;sectionNum=7071.">§ 7071</a> (approval and yearly renewal) and
+<a href="https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=GOV&amp;sectionNum=7072.">§ 7072</a> (the annual report and community meeting).
+Every section cited in the paragraphs above comes from those three.</p>
+
+<div class="footer">
+  Nothing you type here leaves your browser. <a href="https://github.com/none-below/sm-alpr">Source repository</a> on GitHub.
+</div>
+</div>
+
+<script src="js/ab481_concern.js"></script>
+<script data-goatcounter="https://none-below.goatcounter.com/count"
+        async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
