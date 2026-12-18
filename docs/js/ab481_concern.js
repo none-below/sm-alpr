@@ -185,11 +185,13 @@
   // The "A real way to file concerns" request asks the department to create
   // and publish a route for concerns. For a department we know already
   // publishes an AB 481 contact (the one the sender is using), swap it for
-  // another random request. A tick by hand afterwards is left alone.
+  // another random request. A tick by hand stays until the next pick or
+  // Shuffle, which re-pick the ticks anyway.
   function skipChannelIfPublished() {
     const a = current ? directory[current.idx] : null;
     const box = $("c-channel");
-    if (!a || a.ab481_route !== true || !box.checked) return;
+    // Mail-only routes still deserve the request: senders can't use them by email.
+    if (!a || a.ab481_route !== true || !a.to || a.to_type === "mail" || !box.checked) return;
     box.checked = false;
     const rest = shuffleBy(ASKS.map((x) => x.id).filter((id) => id !== "channel" && !$("c-" + id).checked), rngFor(seed, "channel-swap"));
     if (rest.length) $("c-" + rest[0]).checked = true;
@@ -492,8 +494,12 @@
   function copyButton(text) {
     const b = el("button", { type: "button", class: "copy" }, "Copy");
     b.addEventListener("click", async () => {
-      try { await navigator.clipboard.writeText(text); } catch (e) { /* ignore */ }
-      b.textContent = "Copied";
+      try {
+        await navigator.clipboard.writeText(text);
+        b.textContent = "Copied";
+      } catch (e) {
+        b.textContent = "Select and copy it";
+      }
       setTimeout(() => { b.textContent = "Copy"; }, 1500);
     });
     return b;
@@ -544,19 +550,21 @@
         "paste the email into ", el("a", { href: a.to, target: "_blank", rel: "noopener" }, "this form"), "."));
     } else if (a.to && a.to_type === "contact_page") {
       dest.append(el("div", { class: "line" }, el("span", { class: "k" }, "Send:"),
-        "we didn't find a general email for concerns. Use the contact options on ", el("a", { href: a.to, target: "_blank", rel: "noopener" }, "this page"), "."));
+        a.ab481_route === true ? "use the department's AB 481 form or contact options on " : "we didn't find a general email for concerns. Use the contact options on ",
+        el("a", { href: a.to, target: "_blank", rel: "noopener" }, "this page"), "."));
     } else if (a.to) {
       dest.append(el("div", { class: "line" }, el("span", { class: "k" }, "Mail:"), a.to));
     } else {
-      // Checked but no usable address (none published, or only one officer's
-      // own inbox), versus not checked yet.
+      // Checked but no usable address (none published, or only a staff
+      // member's own inbox that the AB 481 policy doesn't name), versus not
+      // checked yet.
       dest.append(el("div", { class: "line" }, a.source
         ? "We didn't find a general address for this department. Use the contact page on its website, or hand it in at the front desk."
         : "We haven't verified an address for this department yet. Use the contact page on its website."));
     }
     if (a.cc) {
       dest.append(el("div", { class: "line" }, el("span", { class: "k" }, "Cc:"), el("code", {}, a.cc), copyButton(a.cc)));
-    } else if (!full) {
+    } else if (!full && !/clerk/i.test(a.to || "")) {
       dest.append(el("div", { class: "line" }, el("span", { class: "k" }, "Cc:"), a.kind === "sheriff" ? "the clerk of the board of supervisors" : "your city clerk (optional)"));
     }
     const caveat = "These addresses were gathered by automated research from agency websites, so they may be out of date or wrong. Check the department's own website if you can.";
@@ -573,7 +581,9 @@
     if (a.ab481_route === true) {
       dest.append(el("div", { class: "flag" }, "This department publishes a contact for AB 481 concerns."));
     } else if (a.ab481_route === false && a.to) {
-      dest.append(el("div", { class: "flag" }, "We didn't find a contact for AB 481 concerns, so this is the department's general address. Ask for it to be logged as an AB 481 concern, as the email does."));
+      dest.append(el("div", { class: "flag" }, /clerk/i.test(a.to)
+        ? "This address is the city or town clerk's. The email asks for it to be logged as an AB 481 concern about equipment, not a complaint about an officer."
+        : "We didn't find a contact for AB 481 concerns, so this is the department's general or complaints address. The email asks for it to be logged as an AB 481 concern about equipment, not a complaint about an officer."));
     }
     if (a.source) {
       dest.append(el("div", { class: "src" }, "Source: ", el("a", { href: a.source, target: "_blank", rel: "noopener" }, "agency page"), ` · checked ${a.checked}`));

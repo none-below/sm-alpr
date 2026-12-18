@@ -21,9 +21,9 @@
 
   const RULES = {
     // Words that vary at every use.
-    RPT: "{the next report|the next annual report|the next military equipment report|the report covering $YEAR|the upcoming annual report|next year's report|the $YEAR report}",
-    Rpt: "{The next report|The next annual report|The next military equipment report|The report covering $YEAR|The upcoming annual report|Next year's report|The $YEAR report}",
-    RPTY: "{the annual military equipment report covering $YEAR|the $YEAR military equipment report|the annual report for $YEAR|the report covering $YEAR|the $YEAR annual report}",
+    RPT: "{the next report|the next annual report|the next military equipment report|the report covering $YEAR|the upcoming annual report|next year's report}",
+    Rpt: "{The next report|The next annual report|The next military equipment report|The report covering $YEAR|The upcoming annual report|Next year's report}",
+    RPTY: "{the annual military equipment report covering $YEAR|the military equipment report covering $YEAR|the annual report that covers $YEAR|the report covering $YEAR|the report that covers $YEAR}",
     DEPT: "{the department|the department|your department}",
     Dept: "{The department|The department|Your department}",
     LAW: "{AB 481|AB 481|the law|state law}",
@@ -93,7 +93,7 @@
   const SUBJECTS_GENERIC = [
     "AB 481 concern", "AB 481 concerns", "AB481 concern", "ab 481 concern", "AB 481 complaint/concern",
     "AB 481 complaint", "Concern under AB 481", "Concerns under AB 481", "AB 481 concern for the annual report",
-    "AB 481 concern for the $YEAR report", "For the $YEAR military equipment report", "Military equipment concern (AB 481)",
+    "AB 481 concern for the report covering $YEAR", "For the military equipment report covering $YEAR", "Military equipment concern (AB 481)",
     "Drone concern (AB 481)", "Concern about police drones", "Police drones - AB 481 concern", "Please log: AB 481 concern",
     "AB 481 concern - please log", "AB 481 concern to include in the annual report", "Public concern under AB 481",
     "Concern re: military equipment", "Concern re: police drones", "Military equipment use - concern", "Drone use concern",
@@ -105,15 +105,15 @@
     "Please count this concern (AB 481)", "drone concerns", "AB481 - drones", "Re: AB 481", "Question and concern about drones",
     "Police drones", "Military equipment", "Drones", "Concern about drones and privacy", "Privacy concern: police drones",
     "Drone privacy concern", "Cost of the drone program", "Who approves the drone program?", "Drone oversight",
-    "AB 481 oversight concern", "$YEAR AB 481 concern", "AB 481 concern ($YEAR)", "Concern for the $YEAR AB 481 report",
-    "$YEAR military equipment report concern", "Concern to include in the $YEAR report", "Before year end: AB 481 concern",
+    "AB 481 oversight concern", "$YEAR AB 481 concern", "AB 481 concern ($YEAR)", "Concern for the AB 481 report covering $YEAR",
+    "Military equipment concern, $YEAR", "Concern to include in the report covering $YEAR", "Before year end: AB 481 concern",
     "Year-end AB 481 concern",
   ];
   const SUBJECTS_PLACE = [
     "$PLACE drone program", "$PLACE's drone program", "Concern about $PLACE's drone program", "$PLACE police drones",
     "Police drones in $PLACE", "Drones in $PLACE", "Drone use in $PLACE", "$PLACE drones - AB 481 concern", "AB 481 concern ($PLACE)",
     "AB 481 concern - $PLACE", "$PLACE: AB 481 concern", "$PLACE military equipment concern", "Military equipment in $PLACE",
-    "Concern about drones in $PLACE", "$PLACE AB 481 report", "For $PLACE's $YEAR military equipment report",
+    "Concern about drones in $PLACE", "$PLACE AB 481 report", "For $PLACE's military equipment report covering $YEAR",
     "$PLACE military equipment report - concern", "Police drone use in $PLACE", "$PLACE's use of drones", "How $PLACE uses drones",
     "$PLACE drone flights", "Drone flights over $PLACE", "$PLACE surveillance drones", "Concerns about surveillance drones in $PLACE",
     "AB 481 in $PLACE", "$PLACE and AB 481", "Drones over $PLACE", "Concern: $PLACE drones and privacy",
@@ -121,7 +121,7 @@
   const SUBJECTS_AGENCY = [
     "$AGENCY drones", "$AGENCY drone program", "$AGENCY's drone program", "$AGENCY military equipment",
     "$AGENCY's military equipment", "Concern about $AGENCY's drones", "Concern about $AGENCY drones", "AB 481 concern: $AGENCY",
-    "AB 481 concern re: $AGENCY", "$AGENCY - AB 481 concern", "$AGENCY AB 481 report", "For $AGENCY's $YEAR AB 481 report",
+    "AB 481 concern re: $AGENCY", "$AGENCY - AB 481 concern", "$AGENCY AB 481 report", "For $AGENCY's AB 481 report covering $YEAR",
     "$AGENCY military equipment report", "Concern for $AGENCY's annual report", "$AGENCY drone use", "$AGENCY's use of drones",
     "Drones used by $AGENCY",
   ];
@@ -188,7 +188,7 @@
       what: "Asks for a real vote each year, not just \"received and filed.\"",
       text:
         "{?{@Law doesn't let an approval run {forever|indefinitely}.|An approval under @LAW isn't permanent.|A one-time approval isn't enough under @LAW.|{This|The approval} is supposed to come up for a vote every year.|The yearly renewal is the public's main check on this equipment.} }" +
-        "{The $BODY|Under @LAW, the $BODY} {has to|must|is required to} {review|revisit|take another look at} {the|its} {military equipment ordinance|AB 481 ordinance|ordinance approving this equipment} at least {once a year|annually|every year} and {vote on whether to renew it|hold a vote on renewing it|vote on whether to keep it in place}<7071(e)(1)>. " +
+        "The $BODY {has to|must|is required to} {review|revisit|take another look at} {the|its} {military equipment ordinance|AB 481 ordinance|ordinance approving this equipment} at least {once a year|annually|every year} and {vote on whether to renew it|hold a vote on renewing it|vote on whether to keep it in place}<7071(e)(1)>. " +
         "{As part of that review|When it does|At the same time}, it {has to|must} decide {for each type of equipment whether it|type by type whether the equipment|whether each type of equipment} {still meets the standards for approval|still meets the law's approval standards|still qualifies for approval}{, and either drop it or change the policy if it doesn't|, and {drop|disapprove} any type that doesn't{ or fix the policy|}|}<7071(e)(2)>. " +
         "{Please bring @RPT to the $BODY|I'd like @RPT brought to the $BODY|I'm asking that @RPT go to the $BODY|@Rpt should go before the $BODY} as {its own agenda item|a separate agenda item|a stand-alone item|a regular agenda item} {with that vote|for that vote|so it can vote on renewal}{, rather than just being received and filed|}. " +
         "{?{Please also list|I'd also like a list of|It would help to see} the dates of {every renewal vote|each renewal vote|past renewal votes} since the ordinance was adopted.}",
