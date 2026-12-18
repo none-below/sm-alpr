@@ -466,6 +466,37 @@
       "aircraft_identity": "model",
       "verdict": "dead_end",
       "basis": "agent_checked"
+    },
+    {
+      "id": "bid-portals",
+      "name": "Agency bid and procurement portals",
+      "urls": [
+        "https://<city>.gov/Bids.aspx (CivicPlus)",
+        "https://procurement.opengov.com/portal/<code>",
+        "https://vendors.planetbids.com/"
+      ],
+      "holds": "Solicitations and awards. CivicPlus bid pages list closed bids anonymously, some back to 2008; OpenGov Procurement portals sit behind Cloudflare (its tenant API answers without login); PlanetBids and some city sites return 403 to scripts.",
+      "grain": "solicitation",
+      "coverage": "No San Mateo County drone solicitation found on any searchable portal (2026-12-17): police drones there were bought sole-source or added to an existing Axon contract by amendment.",
+      "aircraft_identity": "model",
+      "verdict": "dead_end",
+      "use": "A negative check only. Drone acquisitions show up as council items (contract amendments, sole-source approvals, donations), so read meeting records instead.",
+      "basis": "agent_checked"
+    },
+    {
+      "id": "meeting-records",
+      "name": "Council and board meeting records (PrimeGov, Legistar, CivicPlus AgendaCenter, Granicus)",
+      "urls": [
+        "https://<city>.primegov.com/api/v2/PublicPortal/ListArchivedMeetings?year=YYYY",
+        "https://<city>.primegov.com/meeting/attachment/<id>.pdf"
+      ],
+      "holds": "Staff reports and attachments, including vendor quotes. A vendor quote names models, quantities and an estimated delivery date, which can fall before the approval vote.",
+      "grain": "agenda item",
+      "aircraft_identity": "model",
+      "access": "PrimeGov's public JSON needs no login; CivicPlus AgendaCenter has full-text search; Granicus lists meetings without text search; Legistar and several city sites block scripts (Akamai, 403).",
+      "verdict": "source",
+      "use": "Search items for drone, UAS, unmanned, Axon Air, Skydio, DJI, donation, trial and 'no cost'; read each quote's delivery schedule against the approval date (acquisition_after_approval). Donation acceptances and trials are acquisitions too.",
+      "basis": "checked"
     }
   ],
   "restrictions": {
