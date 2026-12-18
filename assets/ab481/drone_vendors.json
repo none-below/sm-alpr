@@ -1,0 +1,518 @@
+{
+  "schema": "ab481-drone-vendors/1",
+  "updated": "2026-12-17",
+  "about": "Where an agency's drones and drone use can be found mechanically, by vendor, beyond the Skydio flight logs this repo already archives. For each source: how it is reached, whether anyone can read it without an account, whether the agencies on it can be listed, what a flight or entry holds, and above all whether it names the aircraft model (AB 481 approves each 'type', which the rubric reads as the model number). Complements record_sources.json, which lists the bulk sources that are not vendor-specific.",
+  "basis_values": {
+    "checked": "Requested by us on the date in `updated`; the claim matches the response.",
+    "agent_checked": "Requested by a research assistant on the same day, not repeated by us.",
+    "secondary": "From a secondary write-up, not the source itself."
+  },
+  "aircraft_identity_values": {
+    "none": "No aircraft identifier in public data.",
+    "brand": "Manufacturer only (DJI, Autel, Skydio).",
+    "model": "Model name or number.",
+    "serial": "A per-aircraft identifier (serial, tail name, encoded id).",
+    "hidden": "The vendor stores the aircraft but strips it from the public response."
+  },
+  "findings": [
+    "Only Skydio publishes an index of its agencies (the ArcGIS services directory). Every other vendor needs per-agency slugs, so lists built from them are minimums and an agency's absence proves nothing.",
+    "Among vendor dashboards, only BRINC exposes an aircraft identifier, inside each flight's telemetry file. Motorola CAPE holds the drone but strips it from public responses. Aerodome, AirData, DroneSense and Skydio publish no aircraft model or serial.",
+    "Model numbers therefore come from the agency: its AB 481 inventory and annual report, its own published flight exports (some name each aircraft), procurement records, and public records requests.",
+    "DJI and Autel fleets (most California public-safety fleets before 2025) appear in no vendor dashboard. They show up in agency-published exports from logging platforms (DroneSense, AirData), in DRONERESPONDERS' self-reported survey (brand only), and in agency records.",
+    "Federal money can no longer buy or run DJI or Autel drones (American Security Drone Act, from 2025-12-22), and the FCC added them to its Covered List the same week, so no new models will be authorized. Nothing stops a city or county from buying already-authorized models with its own funds. New DJI purchases will therefore show up only in local records."
+  ],
+  "vendors": [
+    {
+      "id": "skydio",
+      "vendor": "Skydio",
+      "product": "Skydio Cloud transparency dashboards (DFR Command)",
+      "url_pattern": "https://cloud.skydio.com/dashboard/<org uuid or vanity path>",
+      "api": [
+        "https://services7.arcgis.com/mnhQTdIYDA7UoY2l/arcgis/rest/services/<org-uuid>-production/FeatureServer/0"
+      ],
+      "anonymous": true,
+      "enumeration": "ArcGIS services directory lists every organization's service, published or not. Complete.",
+      "found": "About 940 organizations.",
+      "flight_fields": [
+        "flight_id",
+        "takeoff",
+        "landing",
+        "flight_purpose",
+        "external_id (case number)",
+        "description",
+        "2D track"
+      ],
+      "aircraft_identity": "none",
+      "aircraft_note": "vehicle_serial and dock_serial are in the schema but null in every service.",
+      "access_notes": "Archived by scripts/drone_flights.py under assets/cloud.skydio.com/.",
+      "verdict": "source",
+      "basis": "checked"
+    },
+    {
+      "id": "flock-aerodome",
+      "vendor": "Flock Safety (Aerodome)",
+      "product": "Flock DFR community flight pages",
+      "url_pattern": "https://community.<city>.<state>.us.aerodome.com/flights",
+      "api": [],
+      "anonymous": false,
+      "enumeration": "Certificate-transparency logs (crt.sh, %.aerodome.com) list the community hostnames: 134 unexpired agency hosts, 149 with older lists. No vendor index.",
+      "found": "149 hosts, 24 in California.",
+      "flight_fields": [
+        "flight number",
+        "begin/end time",
+        "duration",
+        "CAD event number, type and priority",
+        "block-level address",
+        "path"
+      ],
+      "aircraft_identity": "none",
+      "aircraft_note": "Not seen in the reported field list; unverified because the pages are challenged.",
+      "access_notes": "Every host answers with a Cloudflare challenge (HTTP 403, cf-mitigated: challenge). We do not pass interactive challenges, so the flights are read by hand in a browser or not at all. The hostname list itself is public and dates each agency's onboarding (certificate issue date).",
+      "verdict": "lead",
+      "basis": "agent_checked"
+    },
+    {
+      "id": "motorola-cape",
+      "vendor": "Motorola Solutions (CAPE)",
+      "product": "CAPE public transparency portal",
+      "url_pattern": "https://www.aerial.motorolasolutions.com/transparency/<slug>",
+      "api": [
+        "/transparency/api/project-settings/?project=<slug>",
+        "/transparency/api/flights-list/?project=<project uuid>",
+        "/transparency/api/flights/<id>/?project=<slug>",
+        "/transparency/api/metadata/?project=<slug>&flight=<id>",
+        "/transparency/api/telemetry/<id>/?project=<slug>"
+      ],
+      "anonymous": true,
+      "enumeration": "No index. Slugs come from web archives and links; a guessed slug is confirmed by project-settings (an unknown one returns 'Invalid Project PID or UUID').",
+      "found": "9 agencies, 3 in California.",
+      "flight_fields": [
+        "take_off_time",
+        "session_duration",
+        "flight_reason",
+        "flight_type",
+        "incident_location",
+        "flight_name",
+        "full lat/long telemetry"
+      ],
+      "aircraft_identity": "hidden",
+      "aircraft_note": "The page code asks for drone and tablet_name; the public API omits them.",
+      "access_notes": "project-settings gives a publish delay (hours) and an optional history window per agency.",
+      "verdict": "source",
+      "basis": "checked"
+    },
+    {
+      "id": "brinc-liveops",
+      "vendor": "BRINC",
+      "product": "LiveOps transparency dashboard",
+      "url_pattern": "https://dashboard.liveops.brincdrones.com/<slug>",
+      "api": [
+        "https://api.liveops.brincdrones.com/dfr/missions/list?slug=<slug>&limit=<n>&offset=<n>",
+        "https://api.liveops.brincdrones.com/dfr/missions/aggregate?slug=<slug>",
+        "https://liveops.brincdrones.com/api/organizations/<slug>"
+      ],
+      "anonymous": true,
+      "enumeration": "No index; no organization-list endpoint. A slug with no public dashboard returns 'Transparency dashboard is not enabled', which separates a customer that hides its dashboard from a wrong slug.",
+      "found": "3 agencies, 2 in California.",
+      "flight_fields": [
+        "flight_id",
+        "start_time",
+        "flight_time",
+        "call_type",
+        "case_id",
+        "signed link to a per-flight telemetry file (1 hour)"
+      ],
+      "aircraft_identity": "serial",
+      "aircraft_note": "The telemetry file carries droneId (form drone-<model code>-<nnnn>-<nnnnn>-<n>), which appears to encode model and unit. The only vendor dashboard that identifies the aircraft.",
+      "access_notes": "Telemetry links expire after an hour; fetch each when listed.",
+      "verdict": "source",
+      "basis": "checked"
+    },
+    {
+      "id": "axon-dronesense",
+      "vendor": "Axon Air (DroneSense)",
+      "product": "DroneSense public dashboard",
+      "url_pattern": "https://dashboard.dronesense.com/<slug>",
+      "api": [
+        "https://external.dronesense.com/v1/DashboardPages?url=<slug>",
+        "https://external.dronesense.com/v1/DashboardPages/Flights?url=<slug>&images=false&page=1&pageSize=<n>&startDate=<iso>&endDate=<iso>"
+      ],
+      "anonymous": true,
+      "enumeration": "No index. Slugs from web archives and links.",
+      "found": "9 agencies, 4 in California.",
+      "flight_fields": [
+        "startDate",
+        "endDate",
+        "name (CAD number)",
+        "description (call type)",
+        "address",
+        "priority",
+        "signed image link"
+      ],
+      "aircraft_identity": "none",
+      "aircraft_note": "Agencies that export their DroneSense logs to their own ArcGIS layers sometimes include a Vehicle column naming each aircraft (see agency-arcgis).",
+      "access_notes": "The Flights endpoint returns an empty list without a date range.",
+      "verdict": "source",
+      "basis": "checked"
+    },
+    {
+      "id": "airdata",
+      "vendor": "AirData UAV",
+      "product": "AirData public flight pages",
+      "url_pattern": "https://app.airdata.com/u/<slug>?month=MMYYYY&pageno=<n>",
+      "api": [],
+      "anonymous": true,
+      "enumeration": "No index. Wayback's index of app.airdata.com/u/* gives the known slugs.",
+      "found": "20 agencies, 11 in California.",
+      "flight_fields": [
+        "chosen per agency: date, time, location, summary, case/incident"
+      ],
+      "aircraft_identity": "none",
+      "aircraft_note": "AirData logs DJI and Autel flights from the controller, so these agencies are likely DJI/Autel operators even though the public page names no aircraft.",
+      "access_notes": "Server-rendered HTML, 6 flights a page.",
+      "verdict": "source",
+      "basis": "checked"
+    },
+    {
+      "id": "agency-arcgis",
+      "vendor": "Agency-published (ArcGIS Online)",
+      "product": "Dashboards and feature layers an agency's own GIS staff publish",
+      "url_pattern": "https://www.arcgis.com/apps/dashboards/<item id>",
+      "api": [
+        "https://www.arcgis.com/sharing/rest/search?q=(drone OR UAS OR DFR) -orgid:mnhQTdIYDA7UoY2l",
+        "<the layer's FeatureServer>/query"
+      ],
+      "anonymous": true,
+      "enumeration": "ArcGIS Online search for public drone/UAS/DFR items outside Skydio's org, then each owner's other items (an owner who published one drone layer often published earlier ones).",
+      "found": "About 15 agencies on a first search.",
+      "flight_fields": [
+        "varies: CAD-derived calls with units and times, or flight-log exports with takeoff/landing, location and aircraft"
+      ],
+      "aircraft_identity": "serial",
+      "aircraft_note": "Varies by agency. At least one California agency's DroneSense export names every aircraft by tail name and model, which is the model-level record AB 481 needs. Others carry no aircraft.",
+      "access_notes": "Layers can be replaced or deleted at any time; capture them when found.",
+      "verdict": "source",
+      "basis": "checked"
+    },
+    {
+      "id": "sfpd-datasf",
+      "vendor": "San Francisco open data",
+      "product": "SFPD drone flight dataset",
+      "url_pattern": "https://data.sf.gov/resource/giw5-ttjs.json",
+      "api": [
+        "https://data.sf.gov/resource/giw5-ttjs.json"
+      ],
+      "anonymous": true,
+      "enumeration": "Single agency.",
+      "found": "1 agency (about 10,600 rows, updated 2026-11-30).",
+      "flight_fields": [
+        "date (no time)",
+        "CAD number",
+        "call type",
+        "flight minutes",
+        "reason",
+        "location"
+      ],
+      "aircraft_identity": "none",
+      "verdict": "source",
+      "basis": "agent_checked"
+    },
+    {
+      "id": "paladin",
+      "vendor": "Paladin",
+      "product": "none public",
+      "anonymous": null,
+      "enumeration": "No public flight dashboard found.",
+      "aircraft_identity": "none",
+      "verdict": "dead_end",
+      "basis": "agent_checked"
+    },
+    {
+      "id": "dji",
+      "vendor": "DJI (FlightHub 2, Dock)",
+      "product": "none public",
+      "anonymous": null,
+      "enumeration": "No public transparency product. DJI fleets surface only through the agency or a third-party logging platform (DroneSense, AirData).",
+      "aircraft_identity": "none",
+      "verdict": "dead_end",
+      "basis": "secondary"
+    }
+  ],
+  "other_sources": [
+    {
+      "id": "droneresponders-membership",
+      "name": "DRONERESPONDERS membership survey layer",
+      "urls": [
+        "https://services8.arcgis.com/7VpIHiJ2eQinVcUU/arcgis/rest/services/DRONERESPONDERS_Membership_Form_View/FeatureServer/0"
+      ],
+      "holds": "Self-reported by each member agency: primary, secondary and tertiary aircraft brand, fleet-size bucket, program start, FAA authorization type, payloads and missions.",
+      "grain": "agency (one row per survey response; an agency can appear more than once)",
+      "coverage": "1,985 rows worldwide, 134 in California (2026-12-17).",
+      "freshness": "Layer last edited 2026-11-18; responses date from 2021 on.",
+      "aircraft_identity": "brand",
+      "access": "Anonymous ArcGIS REST. No license stated.",
+      "verdict": "comparison",
+      "use": "A brand or fleet size that an agency's own AB 481 inventory lacks is a lead. Never fills a record. Link, don't copy.",
+      "basis": "checked"
+    },
+    {
+      "id": "droneresponders-dfr-programs",
+      "name": "DRONERESPONDERS DFR program registry",
+      "urls": [
+        "https://services8.arcgis.com/7VpIHiJ2eQinVcUU/arcgis/rest/services/service_580ac1d1e58c454cb27e0912574bf117/FeatureServer/0"
+      ],
+      "holds": "Self-reported DFR programs with aircraft brand, pilot-program flag and a link to the agency's DFR transparency page.",
+      "grain": "agency",
+      "coverage": "44 rows (2026-12-17).",
+      "freshness": "Last edited 2026-10-05.",
+      "aircraft_identity": "brand",
+      "access": "Anonymous ArcGIS REST. No license stated.",
+      "verdict": "lead",
+      "use": "Its transparency-page links are a slug source for the vendors above.",
+      "basis": "checked"
+    },
+    {
+      "id": "bard-drone-database",
+      "name": "Bard College Center for the Study of the Drone, Public Safety Drones (3rd ed.)",
+      "urls": [
+        "https://dronecenter.bard.edu/projects/public-safety-drones-project/"
+      ],
+      "holds": "Agencies known to have drones, with one source link each.",
+      "grain": "agency",
+      "coverage": "1,578 agencies, 140 in California, as of March 2020.",
+      "freshness": "Frozen 2020.",
+      "aircraft_identity": "none",
+      "access": "Google My Maps KML export.",
+      "verdict": "comparison",
+      "use": "Pre-AB 481 baseline: an agency listed in 2020 had drones before the law took effect, so it owed a policy by 2022 (§ 7071(c)).",
+      "basis": "agent_checked"
+    },
+    {
+      "id": "faa-aircraft-registry",
+      "name": "FAA releasable aircraft registry",
+      "urls": [
+        "https://registry.faa.gov/database/ReleasableAircraft.zip"
+      ],
+      "holds": "N-numbered aircraft with owner, make and model.",
+      "grain": "aircraft",
+      "coverage": "Only drones registered with an N-number (large or Part 91 public aircraft). Small police quadcopters are registered under Part 48, whose public release has no owner names. The 2026-12-16 file holds 713 government-registered drones nationwide; of California's 510 government-registered aircraft, 11 are drones and none belongs to a police department or sheriff (agricultural sprayers, universities, parks, one county).",
+      "aircraft_identity": "model",
+      "access": "Akamai blocks scripted requests (HTTP 403); a browser download works.",
+      "verdict": "dead_end",
+      "use": "Not a source for police fleets. A county-registered drone can still be a lead when the county's sheriff or OES flies it.",
+      "basis": "checked",
+      "freshness": "Rebuilt daily."
+    },
+    {
+      "id": "faa-part48-registry",
+      "name": "FAA small UAS (Part 48) registrations",
+      "urls": [],
+      "holds": "Registrations of small drones.",
+      "grain": "aircraft",
+      "coverage": "Public release has city/state/ZIP only; the owner lookup is for law enforcement.",
+      "aircraft_identity": "none",
+      "verdict": "dead_end",
+      "use": "The Part 91 waiver requires each holder to keep its sUA registration numbers: ask the agency.",
+      "basis": "agent_checked"
+    },
+    {
+      "id": "vendor-customer-stories",
+      "name": "Vendor customer stories and press releases",
+      "urls": [
+        "https://www.skydio.com/customer-stories"
+      ],
+      "holds": "Named customers in case studies and announcements. Skydio publishes about 107 stories; BRINC, Flock, Motorola, Axon, Paladin, Autel and DJI dealers publish no customer list.",
+      "grain": "agency",
+      "aircraft_identity": "model",
+      "verdict": "lead",
+      "use": "A named customer with a model and a date is a lead to the agency's approval record.",
+      "basis": "agent_checked"
+    },
+    {
+      "id": "cooperative-contracts",
+      "name": "Cooperative purchasing contracts (Sourcewell, NASPO ValuePoint)",
+      "urls": [],
+      "holds": "Contract numbers usable as search terms in agendas and purchase orders (Sourcewell: BRINC 020625-BRNC, Axon 101223-AXN, UVT 011223-UNM). No purchaser lists. NASPO's drone contract expired 2024-10-31.",
+      "grain": "contract",
+      "aircraft_identity": "none",
+      "verdict": "dead_end",
+      "use": "Search terms only.",
+      "basis": "agent_checked"
+    },
+    {
+      "id": "local-checkbooks",
+      "name": "Local payment registers",
+      "urls": [
+        "https://checkbook.smcgov.org/"
+      ],
+      "holds": "Payments by vendor and department. San Mateo County's Open Checkbook covers county payments of $5,000 and up for five years; cities print warrant registers in council packets.",
+      "grain": "payment",
+      "aircraft_identity": "none",
+      "verdict": "lead",
+      "use": "Payments to drone makers and resellers (Skydio, BRINC, Axon, DJI dealers such as Drone Nerds, Advexure, DSLRPros, Frontier Precision) date acquisitions for acquisition_after_approval.",
+      "basis": "agent_checked"
+    },
+    {
+      "id": "insurance-pools",
+      "name": "Public-entity risk pools (joint powers authorities) and their property programs",
+      "urls": [
+        "https://www.planjpa.org/about/our-membership/",
+        "https://www.prismrisk.gov/networking/members/public-entity/",
+        "https://alliant.com/Industry-Solutions/Public-Entity/Programs/Pages/Alliant-Property-Insurance-Program-(APIP).aspx"
+      ],
+      "holds": "Most California cities insure through a pool (PLAN JPA, PRISM, PARSAC, CJPRMA, BCJPIA and others); many buy property cover through Alliant's APIP, whose broker keeps each member's schedule of values. Board packets are public and include the pool's coverage document.",
+      "grain": "member agency (membership public); insured item (schedules, request only)",
+      "coverage": "PLAN JPA covers 14 of the 20 cities in San Mateo County; PRISM covers the county and most of the rest.",
+      "aircraft_identity": "model",
+      "access": "Membership lists and board packets public; property schedules and claims by records request to the pool.",
+      "verdict": "request_only",
+      "use": "One request to a pool reaches every member's drone line items (make, model, serial, value, date added) and drone claims. APIP's schedule guidelines have no drone category, so drones may sit under contractors' equipment or contents, or be absent.",
+      "basis": "checked"
+    },
+    {
+      "id": "ntsb-avall",
+      "name": "NTSB aviation accident database (avall.mdb)",
+      "urls": [
+        "https://data.ntsb.gov/avdata/FileDirectory/DownloadFile?fileID=avall.zip"
+      ],
+      "holds": "Accidents and incidents since 2008 with operator, make, model and serial; aircraft.unmanned flags drones.",
+      "grain": "event × aircraft",
+      "coverage": "64 drone rows nationwide, 12 in California (release 2026-12-01); none is a city or county police or sheriff drone. NTSB takes drone accidents only at 300 lb and up or with death, serious injury or substantial damage (49 CFR 830.2).",
+      "aircraft_identity": "serial",
+      "access": "Anonymous bulk download (Access database). The CAROL search API needs a subscription key.",
+      "verdict": "dead_end",
+      "use": "FAA Part 107.9 accident reports (smaller drones) are unpublished but released under FOIA.",
+      "basis": "agent_checked"
+    },
+    {
+      "id": "post-open-data",
+      "name": "California POST certified courses and presenters",
+      "urls": [
+        "https://opendata.post.ca.gov/Home/search"
+      ],
+      "holds": "Every POST-certified course and presenter (6,353 rows), including sUAS courses, some named for a specific aircraft (e.g. Skydio X10, R10 operator courses).",
+      "grain": "course × presenter",
+      "aircraft_identity": "model",
+      "access": "One anonymous HTML page, parseable. No dates or attendees.",
+      "verdict": "comparison",
+      "use": "Which agencies certify drone courses, and for which aircraft.",
+      "basis": "agent_checked"
+    },
+    {
+      "id": "vendor-conference-talks",
+      "name": "Vendor conference and webinar libraries (e.g. Skydio Live)",
+      "urls": [
+        "https://live.skydio.com/home/videos/"
+      ],
+      "holds": "Talks by agency staff with speaker bios (rank, role) and the aircraft they run.",
+      "grain": "talk",
+      "aircraft_identity": "model",
+      "access": "Anonymous HTML.",
+      "verdict": "lead",
+      "use": "Search the library for each agency's name; a talk dates a program and names its aircraft.",
+      "basis": "agent_checked"
+    },
+    {
+      "id": "news-and-job-postings",
+      "name": "News profiles, agency specialty-assignment pages and job postings",
+      "urls": [
+        "https://www.governmentjobs.com/careers/home/index?agency=<slug>&keywords=<kw>"
+      ],
+      "holds": "Officer profiles ('on the drone team since <year>'), council-approval coverage, specialty assignments. NEOGOV lists current openings only; CalOpps blocks scripts.",
+      "grain": "article / posting",
+      "aircraft_identity": "model",
+      "access": "Public pages; closed postings survive only in web archives.",
+      "verdict": "lead",
+      "use": "A dated statement that a program existed before its AB 481 approval is a lead to the agency's records, not proof.",
+      "basis": "agent_checked"
+    },
+    {
+      "id": "govdeals",
+      "name": "GovDeals surplus auctions",
+      "urls": [
+        "https://www.govdeals.com/"
+      ],
+      "holds": "Agency surplus sales: seller agency, location, description (make, model; serial when the agency types it in), the agency's own inventory tag, dates, price, free transfers to other public bodies.",
+      "grain": "listing",
+      "coverage": "Sold items for about the last 12–13 months only; older listings no longer resolve. California, 12 months to 2026-12-17: about 13 real drone listings (DJI Mavic, Matrice, Phantom; one Skydio; one Autel), most from public agencies. Drones are often filed under unrelated categories, so search by keyword, not category.",
+      "aircraft_identity": "serial",
+      "access": "The site's own search runs on a JSON API that answers without login using a key embedded in every page. Terms not reviewed; robots.txt asks for a 5-second crawl delay.",
+      "verdict": "lead",
+      "automation": "assisted",
+      "use": "A disposal names the agency, model and sometimes serial: it proves the agency held that aircraft, which its AB 481 inventory and annual reports should show (report_quantity_possessed). Save each listing when found; it disappears after about a year. Older disposals: records request to the agency's surplus program.",
+      "basis": "agent_checked"
+    },
+    {
+      "id": "publicsurplus",
+      "name": "Public Surplus auctions",
+      "urls": [
+        "https://www.publicsurplus.com/sms/all,ca/browse/search"
+      ],
+      "holds": "Live agency auctions with agency, description, dates. Closed auctions require login.",
+      "grain": "listing",
+      "coverage": "No live California drone listings on 2026-12-17. Many San Mateo County cities sell here.",
+      "aircraft_identity": "model",
+      "access": "Anonymous HTML for live listings only.",
+      "verdict": "lead",
+      "use": "Watch sellers' live listings; no history.",
+      "basis": "agent_checked"
+    },
+    {
+      "id": "other-auctions",
+      "name": "Municibid, GSA Auctions, Purple Wave",
+      "urls": [],
+      "holds": "Municibid forbids automated access in its terms; GSA Auctions sells federal property only; Purple Wave disallows its data API and results in robots.txt.",
+      "grain": "listing",
+      "aircraft_identity": "model",
+      "verdict": "dead_end",
+      "basis": "agent_checked"
+    },
+    {
+      "id": "bid-portals",
+      "name": "Agency bid and procurement portals",
+      "urls": [
+        "https://<city>.gov/Bids.aspx (CivicPlus)",
+        "https://procurement.opengov.com/portal/<code>",
+        "https://vendors.planetbids.com/"
+      ],
+      "holds": "Solicitations and awards. CivicPlus bid pages list closed bids anonymously, some back to 2008; OpenGov Procurement portals sit behind Cloudflare (its tenant API answers without login); PlanetBids and some city sites return 403 to scripts.",
+      "grain": "solicitation",
+      "coverage": "No San Mateo County drone solicitation found on any searchable portal (2026-12-17): police drones there were bought sole-source or added to an existing Axon contract by amendment.",
+      "aircraft_identity": "model",
+      "verdict": "dead_end",
+      "use": "A negative check only. Drone acquisitions show up as council items (contract amendments, sole-source approvals, donations), so read meeting records instead.",
+      "basis": "agent_checked"
+    },
+    {
+      "id": "meeting-records",
+      "name": "Council and board meeting records (PrimeGov, Legistar, CivicPlus AgendaCenter, Granicus)",
+      "urls": [
+        "https://<city>.primegov.com/api/v2/PublicPortal/ListArchivedMeetings?year=YYYY",
+        "https://<city>.primegov.com/meeting/attachment/<id>.pdf"
+      ],
+      "holds": "Staff reports and attachments, including vendor quotes. A vendor quote names models, quantities and an estimated delivery date, which can fall before the approval vote.",
+      "grain": "agenda item",
+      "aircraft_identity": "model",
+      "access": "PrimeGov's public JSON needs no login; CivicPlus AgendaCenter has full-text search; Granicus lists meetings without text search; Legistar and several city sites block scripts (Akamai, 403).",
+      "verdict": "source",
+      "use": "Search items for drone, UAS, unmanned, Axon Air, Skydio, DJI, donation, trial and 'no cost'; read each quote's delivery schedule against the approval date (acquisition_after_approval). Donation acceptances and trials are acquisitions too.",
+      "basis": "checked"
+    }
+  ],
+  "restrictions": {
+    "american_security_drone_act": {
+      "cite": "FY2024 NDAA, Pub. L. 118-31, div. A, title XVIII, subtitle B (§§ 1821–1833)",
+      "rule": "Since 2025-12-22 (§§ 1824–1825), no federal agency may operate covered foreign drones (DJI, Autel and others from covered countries), and no federal contract, grant or cooperative-agreement money may buy or run them. § 1830(a): nothing restricts state or local agencies using their own funds.",
+      "basis": "secondary"
+    },
+    "fcc_covered_list": {
+      "cite": "FY2025 NDAA § 1709; FCC Covered List update of 2025-12-22",
+      "rule": "Foreign-made drones and critical components, DJI and Autel among them, added to the Covered List: no new equipment authorizations. Previously authorized models can still be sold and used.",
+      "basis": "secondary"
+    },
+    "california": {
+      "rule": "No state ban on purchase. AB 1160 (2025–26) died; no DGS statewide drone contract was found.",
+      "basis": "secondary"
+    }
+  }
+}

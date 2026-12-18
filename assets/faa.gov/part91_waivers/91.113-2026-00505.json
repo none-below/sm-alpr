@@ -1,0 +1,30 @@
+{
+  "waiver_number": "91.113-2026-00505",
+  "issued": "2026-05-01",
+  "expires": "2030-05-31",
+  "holder": "Memphis Police Department",
+  "city": "Memphis",
+  "state": "TN",
+  "regulation": "91.113",
+  "pdf_url": "https://www.faa.gov/sites/faa.gov/files/91-113-2026-00505%20Memphis%20Police%20Department%20-%20CoW.pdf",
+  "first_seen": "2026-12-17",
+  "removed": null,
+  "agency_id": "aeaf8d78-4c84-582f-8f67-faac9c5e7e81",
+  "ori": [
+    "TNMPD0000"
+  ],
+  "match": "name+role+state",
+  "pdf": null,
+  "events": [
+    {
+      "date": "2026-12-17",
+      "event": "listed"
+    },
+    {
+      "date": "2026-12-17",
+      "event": "linked",
+      "agency_id": "aeaf8d78-4c84-582f-8f67-faac9c5e7e81",
+      "basis": "name+role+state"
+    }
+  ]
+}

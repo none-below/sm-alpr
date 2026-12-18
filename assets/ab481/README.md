@@ -48,5 +48,18 @@ The first county is San Mateo; the layout is statewide so other counties can be 
   (PrimeGov, Legistar) carry the most weight. Places checked that held nothing are listed
   too.
 
+- `drone_vendors.json`: drone makers' and logging platforms' public flight dashboards
+  (Skydio, Flock Aerodome, Motorola CAPE, BRINC, Axon Air/DroneSense, AirData), agencies'
+  own ArcGIS layers, and other compilations, with each one's API, whether it can be read
+  without an account, how its agencies can be listed, and what it says about the aircraft.
+  Only Skydio publishes a list of its agencies, and only BRINC's public data identifies the
+  aircraft, so model numbers (what AB 481 approves) come from agency records: AB 481
+  inventories, agency-published flight exports that name each aircraft, purchases and
+  records requests. DJI and Autel fleets appear in no vendor dashboard.
+
+The FAA's list of Part 91 drone waivers is archived one file per waiver under
+`assets/faa.gov/part91_waivers/` by `scripts/faa_waivers.py`, which works around the
+list's unstable paging and links each holder to an agency in the registry.
+
 Copies of the documents themselves are kept outside the repo. The sha256 values let
 anyone confirm a fresh download matches what was read.

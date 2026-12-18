@@ -1,0 +1,30 @@
+{
+  "waiver_number": "91.113-2026-00099",
+  "issued": "2026-01-21",
+  "expires": "2030-01-31",
+  "holder": "City of Reno Police Department",
+  "city": "Reno",
+  "state": "NV",
+  "regulation": "91.113",
+  "pdf_url": "https://www.faa.gov/sites/faa.gov/files/91-113-2026-00099%20City%20of%20Reno%20Police%20Department%20-%20CoW.pdf",
+  "first_seen": "2026-12-17",
+  "removed": null,
+  "agency_id": "d0b9ceb5-ac4a-505b-b767-83abcc3f5347",
+  "ori": [
+    "NV0160100"
+  ],
+  "match": "name+role+state",
+  "pdf": null,
+  "events": [
+    {
+      "date": "2026-12-17",
+      "event": "listed"
+    },
+    {
+      "date": "2026-12-17",
+      "event": "linked",
+      "agency_id": "d0b9ceb5-ac4a-505b-b767-83abcc3f5347",
+      "basis": "name+role+state"
+    }
+  ]
+}

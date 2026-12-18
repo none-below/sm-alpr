@@ -1,0 +1,30 @@
+{
+  "waiver_number": "91.113-2026-00554",
+  "issued": "2026-05-11",
+  "expires": "2030-05-31",
+  "holder": "Orange Cove Police Department",
+  "city": "Orange Cove",
+  "state": "CA",
+  "regulation": "91.113",
+  "pdf_url": "https://www.faa.gov/sites/faa.gov/files/91-113-2026-00554%20Orange%20Cove%20Police%20Department%20-%20CoW.pdf",
+  "first_seen": "2026-12-17",
+  "removed": null,
+  "agency_id": "508e3f9d-bcc2-5540-b89f-73dd04f6676a",
+  "ori": [
+    "CA0101000"
+  ],
+  "match": "name+role+state",
+  "pdf": null,
+  "events": [
+    {
+      "date": "2026-12-17",
+      "event": "listed"
+    },
+    {
+      "date": "2026-12-17",
+      "event": "linked",
+      "agency_id": "508e3f9d-bcc2-5540-b89f-73dd04f6676a",
+      "basis": "name+role+state"
+    }
+  ]
+}

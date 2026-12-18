@@ -1,0 +1,39 @@
+{
+  "waiver_number": "91.113-2025-00117",
+  "issued": "2025-05-01",
+  "expires": "2029-05-31",
+  "holder": "Atherton Police Department",
+  "city": "Atherton",
+  "state": "CA",
+  "regulation": "91.113",
+  "pdf_url": "https://www.faa.gov/sites/faa.gov/files/91-113-2025-00117-Atherton-Police-Department-CoW.pdf",
+  "first_seen": "2026-12-17",
+  "removed": null,
+  "agency_id": "c136ebf4-e85a-59dc-bd1b-ae2ebf5a54ed",
+  "ori": [
+    "CA0410100"
+  ],
+  "match": "name+role+state",
+  "pdf": {
+    "sha256": "71d918a24d739cd860d0aaaf0d7968093e115fe1e2143a180590ab841781ab0d",
+    "bytes": 251420,
+    "fetched": "2026-12-18",
+    "last_modified": "Sat, 05 Dec 2026 04:10:28 GMT"
+  },
+  "events": [
+    {
+      "date": "2026-12-17",
+      "event": "listed"
+    },
+    {
+      "date": "2026-12-17",
+      "event": "linked",
+      "agency_id": "c136ebf4-e85a-59dc-bd1b-ae2ebf5a54ed",
+      "basis": "name+role+state"
+    }
+  ],
+  "wayback": {
+    "url": "https://web.archive.org/web/20261218025117/https://www.faa.gov/sites/faa.gov/files/91-113-2025-00117-Atherton-Police-Department-CoW.pdf",
+    "timestamp": "20261218025117"
+  }
+}

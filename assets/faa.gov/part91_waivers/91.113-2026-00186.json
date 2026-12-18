@@ -1,0 +1,30 @@
+{
+  "waiver_number": "91.113-2026-00186",
+  "issued": "2026-03-12",
+  "expires": "2030-03-31",
+  "holder": "San Francisco Police Department",
+  "city": "San Francisco",
+  "state": "CA",
+  "regulation": "91.113",
+  "pdf_url": "https://www.faa.gov/sites/faa.gov/files/91-113-2026-00186%20San%20Francisco%20Police%20Department%20-%20CoW.pdf",
+  "first_seen": "2026-12-17",
+  "removed": null,
+  "agency_id": "14b510e3-7bde-5474-8249-6ef49a16cfc5",
+  "ori": [
+    "CA0380100"
+  ],
+  "match": "name+role+state",
+  "pdf": null,
+  "events": [
+    {
+      "date": "2026-12-17",
+      "event": "listed"
+    },
+    {
+      "date": "2026-12-17",
+      "event": "linked",
+      "agency_id": "14b510e3-7bde-5474-8249-6ef49a16cfc5",
+      "basis": "name+role+state"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "waiver_number": "91.113-2026-00378",
+  "issued": "2026-07-07",
+  "expires": "2030-07-31",
+  "holder": "Fairfax Police Department",
+  "city": "Fairfax",
+  "state": "VA",
+  "regulation": "91.113",
+  "pdf_url": "https://www.faa.gov/sites/faa.gov/files/91-113-2026-00378%20Fairfax%20Police%20Department%20-%20CoW.pdf",
+  "first_seen": "2026-12-17",
+  "removed": null,
+  "agency_id": "0230ddbd-05ad-582a-ad59-8e05abf53f29",
+  "ori": [
+    "VA0290100"
+  ],
+  "match": "name+role+state",
+  "pdf": null,
+  "events": [
+    {
+      "date": "2026-12-17",
+      "event": "listed"
+    },
+    {
+      "date": "2026-12-17",
+      "event": "linked",
+      "agency_id": "0230ddbd-05ad-582a-ad59-8e05abf53f29",
+      "basis": "name+role+state"
+    }
+  ]
+}

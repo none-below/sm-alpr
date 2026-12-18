@@ -1,0 +1,36 @@
+{
+  "waiver_number": "91.113-2025-00834",
+  "issued": "2025-12-01",
+  "expires": "2029-12-31",
+  "holder": "Sandy Springs Police Department",
+  "city": "Sandy Springs",
+  "state": "GA",
+  "regulation": "91.113",
+  "pdf_url": "https://www.faa.gov/sites/faa.gov/files/91-113-2025-00834-Sandy-Springs-Police-Department-CoW.pdf",
+  "first_seen": "2026-12-17",
+  "removed": null,
+  "agency_id": "9aac4b7a-dc00-5032-91ef-cce788e4f02e",
+  "ori": [
+    "GA0605600"
+  ],
+  "match": "name+role+state",
+  "pdf": null,
+  "events": [
+    {
+      "date": "2026-12-17",
+      "event": "listed"
+    },
+    {
+      "date": "2026-12-17",
+      "event": "renumbered",
+      "from": "Sandy Springs Police Department (pdf)"
+    },
+    {
+      "date": "2026-12-17",
+      "event": "linked",
+      "agency_id": "9aac4b7a-dc00-5032-91ef-cce788e4f02e",
+      "basis": "name+role+state"
+    }
+  ],
+  "listing_note": "holder and waiver number cells swapped in the listing"
+}

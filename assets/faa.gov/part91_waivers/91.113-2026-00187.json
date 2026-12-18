@@ -1,0 +1,39 @@
+{
+  "waiver_number": "91.113-2026-00187",
+  "issued": "2026-03-11",
+  "expires": "2030-03-31",
+  "holder": "San Mateo Police Department",
+  "city": "San Mateo",
+  "state": "CA",
+  "regulation": "91.113",
+  "pdf_url": "https://www.faa.gov/sites/faa.gov/files/91-113-2026-00187%20San%20Mateo%20Police%20Department%20-%20CoW.pdf",
+  "first_seen": "2026-12-17",
+  "removed": null,
+  "agency_id": "847ce8af-3e88-59ca-90f3-d621db6f31f6",
+  "ori": [
+    "CA0411600"
+  ],
+  "match": "name+role+state",
+  "pdf": {
+    "sha256": "eb6a40dcba44b7b88bb232742bc7c032984d428a34ea6aa47a778315e527399b",
+    "bytes": 237487,
+    "fetched": "2026-12-18",
+    "last_modified": "Wed, 15 Jul 2026 20:19:30 GMT"
+  },
+  "events": [
+    {
+      "date": "2026-12-17",
+      "event": "listed"
+    },
+    {
+      "date": "2026-12-17",
+      "event": "linked",
+      "agency_id": "847ce8af-3e88-59ca-90f3-d621db6f31f6",
+      "basis": "name+role+state"
+    }
+  ],
+  "wayback": {
+    "url": "https://web.archive.org/web/20261218030356/https://www.faa.gov/sites/faa.gov/files/91-113-2026-00187%20San%20Mateo%20Police%20Department%20-%20CoW.pdf",
+    "timestamp": "20261218030356"
+  }
+}

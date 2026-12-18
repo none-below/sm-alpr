@@ -1,0 +1,30 @@
+{
+  "waiver_number": "91.113-2026-00109",
+  "issued": "2026-02-02",
+  "expires": "2030-02-28",
+  "holder": "Evansville Police Department",
+  "city": "Evansville",
+  "state": "IN",
+  "regulation": "91.113",
+  "pdf_url": "https://www.faa.gov/sites/faa.gov/files/91-113-2026-00109%20Evansville%20Police%20Department%20-%20CoW.pdf",
+  "first_seen": "2026-12-17",
+  "removed": null,
+  "agency_id": "ebd986fe-777e-5598-8ea4-4ce967b5fe6a",
+  "ori": [
+    "IN0820100"
+  ],
+  "match": "name+role+state",
+  "pdf": null,
+  "events": [
+    {
+      "date": "2026-12-17",
+      "event": "listed"
+    },
+    {
+      "date": "2026-12-17",
+      "event": "linked",
+      "agency_id": "ebd986fe-777e-5598-8ea4-4ce967b5fe6a",
+      "basis": "name+role+state"
+    }
+  ]
+}
