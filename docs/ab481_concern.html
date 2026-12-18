@@ -37,7 +37,8 @@
   ol.steps li { margin: 6px 0; }
   .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 16px; margin: 10px 0 4px 0; }
   .fields label { display: block; font-size: 9.5pt; font-weight: 600; color: #374151; }
-  .fields .hint { font-weight: 400; color: var(--muted); }
+  .hint { font-weight: 400; color: var(--muted); }
+  h2 .hint { font-size: 10pt; }
   .fields input, .fields textarea {
     width: 100%; box-sizing: border-box; font: inherit; font-size: 10.5pt;
     padding: 5px 8px; border: 1px solid #d1d5db; border-radius: 4px; margin-top: 2px;
@@ -54,7 +55,6 @@
   .concern details .preview { margin-left: 0; }
   .concern .preview { font-size: 9.5pt; color: var(--muted); margin: 6px 0 0 24px; white-space: pre-wrap; }
   #worries .own-label { display: block; font-weight: 600; margin: 0 0 4px; cursor: default; }
-  #worries .own-label .hint { font-weight: 400; }
   #worries textarea { margin: 0 0 10px 0; width: 100%; box-sizing: border-box; }
   #worries textarea::placeholder { color: #9ca3af; font-style: italic; }
   #worries label { font-weight: 400; display: flex; gap: 8px; align-items: baseline; margin: 4px 0; cursor: pointer; }
@@ -64,7 +64,6 @@
   }
   .finder { margin: 8px 0 14px 0; padding: 10px 12px; border: 1px solid var(--border-light); border-radius: 6px; background: #f9fafb; }
   .finder label { display: block; font-size: 9.5pt; font-weight: 600; color: #374151; }
-  .finder .hint { font-weight: 400; color: var(--muted); }
   .combo { position: relative; margin-top: 4px; }
   .combo input { width: 100%; box-sizing: border-box; font: inherit; font-size: 10.5pt; padding: 6px 8px; border: 1px solid #d1d5db; border-radius: 4px; }
   .results { position: absolute; z-index: 5; left: 0; right: 0; margin: 2px 0 0 0; padding: 4px 0; list-style: none; background: white; border: 1px solid #d1d5db; border-radius: 4px; box-shadow: 0 4px 12px rgba(0,0,0,0.12); max-height: 280px; overflow-y: auto; }
@@ -122,7 +121,7 @@
 <h2>The goal</h2>
 <p>Put residents' concerns about police drones and other military equipment on the record, in the department's own annual report, so the next report can't say "no complaints were filed."</p>
 <p>California's AB 481 requires every police department, sheriff, district attorney's office and probation department to publish an annual report on its military equipment. Drones are the first item on the law's list. Each report has to include "a summary of any complaints or concerns received concerning the military equipment" (<a href="https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=GOV&amp;sectionNum=7072.">Gov. Code § 7072(a)(2)</a>).</p>
-<p>The report covers the calendar year, so a concern sent by December 31 belongs in the report that comes out next spring.</p>
+<p>Each report covers the previous calendar year, so a concern sent by December 31 belongs in the report that comes out next year.</p>
 
 <h2>How to use it</h2>
 <p>You don't need to know anything about your department's equipment or paperwork. The email says what bothers you and asks the department to show, in its next report, that it followed the law. If it did, that's one line for them. If it didn't, the report has to say so or leave a visible gap.</p>
@@ -165,11 +164,11 @@
 <div class="out">
   <div id="dest-send" class="dest send" hidden></div>
   <label for="o-subject">Subject</label>
-  <input id="o-subject" readonly>
-  <div class="row"><button class="copy" data-target="o-subject">Copy subject</button><button id="shuffle-subject" class="copy" type="button">Shuffle</button></div>
-  <label for="o-body">Body <span class="muted">(you can edit it here, but do it last: changing anything on the page rebuilds the email)</span></label>
+  <input id="o-subject">
+  <div class="row"><button class="copy" type="button" data-target="o-subject">Copy subject</button><button id="shuffle-subject" class="copy" type="button">Shuffle</button></div>
+  <label for="o-body">Body <span class="muted">(you can edit the subject and body here, but do it last: changing anything else on the page rebuilds them)</span></label>
   <textarea id="o-body" spellcheck="true"></textarea>
-  <div class="row"><button class="copy" data-target="o-body">Copy email</button><button id="shuffle" class="copy" type="button">Shuffle</button><span id="copy-status" class="status" aria-live="polite"></span></div>
+  <div class="row"><button class="copy" type="button" data-target="o-body">Copy email</button><button id="shuffle" class="copy" type="button">Shuffle</button><span id="copy-status" class="status" aria-live="polite"></span></div>
   <div class="row remind">Remind me to check the report: <a href="#" id="ics-link">calendar file (.ics)</a> · <a href="#" id="gcal-link" target="_blank" rel="noopener">Google Calendar</a></div>
 </div>
 

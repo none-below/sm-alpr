@@ -258,7 +258,7 @@
 
   // The email goes on the clipboard twice: plain text, and simple HTML with
   // real lists and bold labels, which Gmail and Outlook use when pasting.
-  async function copy(targetId) {
+  async function copy(targetId, btn) {
     const box = $(targetId);
     const text = box.value;
     try {
@@ -276,6 +276,12 @@
     }
     const warn = /\[[^\]\n]+\]/.test(text) ? " It still has a [blank] in it." : "";
     flash((targetId === "o-subject" ? "Subject copied." : "Email copied.") + warn);
+    // Feedback on the button itself, which is in view on a phone.
+    if (btn) {
+      const was = btn.textContent;
+      btn.textContent = "Copied";
+      setTimeout(() => { btn.textContent = was; }, 1500);
+    }
   }
 
   // ---- Bay Area directory (data/ab481_directory.json) ----
@@ -543,9 +549,10 @@
       $(id).addEventListener("input", sync);
     }
     $("o-body").addEventListener("input", showBlanks);
+    $("o-subject").addEventListener("input", showBlanks);
     $("ics-link").addEventListener("click", downloadIcs);
     for (const btn of document.querySelectorAll("button.copy[data-target]")) {
-      btn.addEventListener("click", () => copy(btn.dataset.target));
+      btn.addEventListener("click", () => copy(btn.dataset.target, btn));
     }
     $("shuffle").addEventListener("click", () => {
       newSeed();
