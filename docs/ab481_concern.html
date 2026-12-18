@@ -60,6 +60,14 @@
   .finder { margin: 8px 0 14px 0; padding: 10px 12px; border: 1px solid var(--border-light); border-radius: 6px; background: #f9fafb; }
   .finder label { display: block; font-size: 9.5pt; font-weight: 600; color: #374151; }
   .finder .hint { font-weight: 400; color: var(--muted); }
+  .combo { position: relative; margin-top: 4px; }
+  .combo input { width: 100%; box-sizing: border-box; font: inherit; font-size: 10.5pt; padding: 6px 8px; border: 1px solid #d1d5db; border-radius: 4px; }
+  .results { position: absolute; z-index: 5; left: 0; right: 0; margin: 2px 0 0 0; padding: 4px 0; list-style: none; background: white; border: 1px solid #d1d5db; border-radius: 4px; box-shadow: 0 4px 12px rgba(0,0,0,0.12); max-height: 280px; overflow-y: auto; }
+  .results li { padding: 5px 10px; cursor: pointer; font-size: 10pt; }
+  .results li .sub { color: var(--muted); font-size: 9pt; margin-left: 6px; }
+  .results li[aria-selected="true"], .results li:hover { background: #eff6ff; }
+  .results li.none { color: var(--muted); cursor: default; }
+  .pickers { margin-top: 8px; font-size: 9.5pt; color: var(--muted); display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
   .finder select { font: inherit; font-size: 10.5pt; padding: 5px 8px; border: 1px solid #d1d5db; border-radius: 4px; margin-top: 4px; max-width: 100%; }
   .dest { margin-top: 10px; font-size: 10pt; }
   .dest .line { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; margin: 4px 0; }
@@ -122,8 +130,15 @@
 <h2>Build your email</h2>
 <noscript><p><strong>This builder needs JavaScript.</strong> The law it relies on is linked at the bottom of the page.</p></noscript>
 <div class="finder">
-  <label for="f-pick">Bay Area? Find your department <span class="hint">(fills in the fields below and shows where to send it)</span></label>
-  <select id="f-pick"><option value="">Choose your city or county…</option></select>
+  <label for="f-search">Bay Area? Find your department <span class="hint">(fills in the fields below and shows where to send it)</span></label>
+  <div class="combo">
+    <input id="f-search" type="search" placeholder="Type your city or county, e.g. Hayward" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="f-results">
+    <ul id="f-results" class="results" role="listbox" hidden></ul>
+  </div>
+  <div class="pickers">or choose:
+    <select id="f-county" aria-label="County"><option value="">County…</option></select>
+    <select id="f-city" aria-label="City or area" disabled><option value="">City or area…</option></select>
+  </div>
   <div id="dest" class="dest" hidden></div>
 </div>
 <div class="fields">

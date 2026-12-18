@@ -147,8 +147,7 @@
     const f = fields();
     const year = /^\d{4}$/.test(f.YEAR) ? Number(f.YEAR) : new Date().getFullYear();
     const agency = f.AGENCY.startsWith("[") ? "your police department or sheriff" : f.AGENCY;
-    const pick = $("f-pick") && $("f-pick").value;
-    const entry = pick && pick !== "other" ? directory[Number(pick.split("|")[0])] : null;
+    const entry = current ? directory[current.idx] : null;
     const lines = [
       `You sent ${agency} an AB 481 concern on ${f.DATE.startsWith("[") ? "[date]" : f.DATE}.`,
       `Its annual military equipment report covering ${year} usually goes to the ${f.BODY.startsWith("[") ? "council or board" : f.BODY} between February and April.`,
@@ -230,9 +229,15 @@
   }
 
   // ---- Bay Area directory (data/ab481_directory.json) ----
-  // Each option is an agency, or a contract city served by a sheriff (the
-  // city name becomes the place, the sheriff's record supplies the rest).
+  // A "choice" is a place a resident might live: a city with its own police,
+  // a city served by a sheriff or a shared police authority, an
+  // unincorporated area, or a regional agency (transit, campus, parks).
+  // Choosing one fills the form from that agency's record, with the city as
+  // the place.
   let directory = [];
+  let choices = [];
+  let current = null;
+  let active = -1;
 
   function el(tag, attrs, ...kids) {
     const n = document.createElement(tag);
@@ -241,59 +246,155 @@
     return n;
   }
 
+  const countyLabel = (c) => (c === "San Francisco" ? "San Francisco" : `${c} County`);
+  const REGIONAL = new Set(["campus", "transit", "parks"]);
+
+  function buildChoices() {
+    const out = [];
+    directory.forEach((a, i) => {
+      const add = (label, place) => out.push({
+        label, place, idx: i, county: a.county, agency: a.name,
+        group: REGIONAL.has(a.kind) ? "other" : "city",
+      });
+      if (a.kind === "sheriff") {
+        add(a.county === "San Francisco" ? "San Francisco (Sheriff)" : `Unincorporated ${countyLabel(a.county)}`, a.place);
+      } else if (!a.place.includes(", ")) {
+        add(a.place, a.place);
+      }
+      for (const c of a.contract_cities || []) add(c, c);
+    });
+    out.forEach((c) => {
+      c.text = c.agency.toLowerCase().startsWith(c.label.toLowerCase()) ? c.label : `${c.label} (${c.agency})`;
+      c.hay = `${c.label} ${c.agency} ${countyLabel(c.county)}`.toLowerCase();
+    });
+    return out.sort((x, y) => x.label.localeCompare(y.label));
+  }
+
   async function loadDirectory() {
-    let data;
     try {
       const res = await fetch("data/ab481_directory.json", { cache: "no-cache" });
       if (!res.ok) throw new Error(res.status);
-      data = await res.json();
+      directory = (await res.json()).agencies;
     } catch (e) {
-      $("f-pick").closest(".finder").hidden = true;
+      document.querySelector(".finder").hidden = true;
       return;
     }
-    directory = data.agencies;
-    const byCounty = new Map();
-    directory.forEach((a, i) => {
-      const opts = byCounty.get(a.county) || [];
-      opts.push({ label: a.kind === "sheriff" ? `${a.place} (Sheriff's Office)` : a.name, value: `${i}` });
-      for (const city of a.contract_cities || []) {
-        opts.push({ label: `${city} (served by ${a.name})`, value: `${i}|${city}` });
-      }
-      byCounty.set(a.county, opts);
-    });
-    const pick = $("f-pick");
-    for (const county of [...byCounty.keys()].sort()) {
-      const group = el("optgroup", { label: county === "San Francisco" ? "San Francisco" : `${county} County` });
-      for (const o of byCounty.get(county).sort((x, y) => x.label.localeCompare(y.label))) {
-        group.append(el("option", { value: o.value }, o.label));
-      }
-      pick.append(group);
+    choices = buildChoices();
+
+    const county = $("f-county");
+    for (const c of [...new Set(directory.map((a) => a.county))].sort()) {
+      county.append(el("option", { value: c }, countyLabel(c)));
     }
-    pick.append(el("option", { value: "other" }, "Somewhere else / not listed"));
-    pick.addEventListener("change", onPick);
+    county.addEventListener("change", () => fillCities(county.value));
+    $("f-city").addEventListener("change", () => {
+      const v = $("f-city").value;
+      if (v !== "") choose(choices[Number(v)], false);
+    });
+
+    const search = $("f-search");
+    search.addEventListener("input", () => showResults(search.value));
+    search.addEventListener("focus", () => { if (search.value && !current) showResults(search.value); });
+    search.addEventListener("keydown", onSearchKey);
+    search.addEventListener("blur", () => setTimeout(hideResults, 150));
+  }
+
+  function fillCities(county, selectedIdx) {
+    const city = $("f-city");
+    city.replaceChildren(el("option", { value: "" }, "City or area…"));
+    city.disabled = !county;
+    if (!county) return;
+    const groups = { city: el("optgroup", { label: "Cities and areas" }), other: el("optgroup", { label: "Transit, campus and park police" }) };
+    choices.forEach((c, i) => {
+      if (c.county !== county) return;
+      const o = el("option", { value: String(i) }, c.text);
+      if (i === selectedIdx) o.selected = true;
+      groups[c.group].append(o);
+    });
+    for (const g of Object.values(groups)) if (g.children.length) city.append(g);
+  }
+
+  function matches(q) {
+    const tokens = q.toLowerCase().split(/\s+/).filter(Boolean);
+    if (!tokens.length) return [];
+    const hits = choices
+      .map((c, i) => ({ c, i }))
+      .filter(({ c }) => tokens.every((t) => c.hay.split(/[\s/(),.'-]+/).some((w) => w.startsWith(t))));
+    const first = tokens[0];
+    hits.sort((a, b) => (b.c.label.toLowerCase().startsWith(first) - a.c.label.toLowerCase().startsWith(first)) || a.c.label.localeCompare(b.c.label));
+    return hits.slice(0, 10);
+  }
+
+  function showResults(q) {
+    const list = $("f-results");
+    list.replaceChildren();
+    active = -1;
+    if (!q.trim()) { hideResults(); return; }
+    const hits = matches(q);
+    if (!hits.length) {
+      list.append(el("li", { class: "none" }, "No Bay Area match. Fill in the fields below yourself."));
+    }
+    hits.forEach(({ c, i }, n) => {
+      const li = el("li", { role: "option", id: `res-${n}`, "data-idx": String(i), "aria-selected": "false" },
+        c.label, el("span", { class: "sub" }, `${c.agency}, ${countyLabel(c.county)}`));
+      li.addEventListener("mousedown", (e) => { e.preventDefault(); choose(c, true); });
+      list.append(li);
+    });
+    list.hidden = false;
+    $("f-search").setAttribute("aria-expanded", "true");
+  }
+
+  function hideResults() {
+    $("f-results").hidden = true;
+    $("f-search").setAttribute("aria-expanded", "false");
+    $("f-search").removeAttribute("aria-activedescendant");
+  }
+
+  function onSearchKey(e) {
+    const items = [...$("f-results").querySelectorAll("li[role=option]")];
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      if ($("f-results").hidden) showResults($("f-search").value);
+      if (!items.length) return;
+      e.preventDefault();
+      active = (active + (e.key === "ArrowDown" ? 1 : -1) + items.length) % items.length;
+      items.forEach((li, n) => li.setAttribute("aria-selected", String(n === active)));
+      $("f-search").setAttribute("aria-activedescendant", items[active].id);
+      items[active].scrollIntoView({ block: "nearest" });
+    } else if (e.key === "Enter") {
+      const li = items[active >= 0 ? active : 0];
+      if (li) { e.preventDefault(); choose(choices[Number(li.dataset.idx)], true); }
+    } else if (e.key === "Escape") {
+      hideResults();
+    }
   }
 
   function copyButton(text) {
     const b = el("button", { type: "button", class: "copy" }, "Copy");
     b.addEventListener("click", async () => {
-      try { await navigator.clipboard.writeText(text); } catch (e) { /* select fallback not needed for short text */ }
+      try { await navigator.clipboard.writeText(text); } catch (e) { /* ignore */ }
       b.textContent = "Copied";
       setTimeout(() => { b.textContent = "Copy"; }, 1500);
     });
     return b;
   }
 
-  function onPick() {
-    const v = $("f-pick").value;
-    const dest = $("dest");
-    dest.replaceChildren();
-    if (!v || v === "other") { dest.hidden = true; return; }
-    const [idx, city] = v.split("|");
-    const a = directory[Number(idx)];
+  function choose(c, fromSearch) {
+    current = c;
+    const a = directory[c.idx];
+    hideResults();
+    $("f-search").value = c.text;
+    $("f-county").value = c.county;
+    fillCities(c.county, choices.indexOf(c));
     $("f-agency").value = a.name;
     $("f-body").value = a.body;
-    $("f-place").value = city || a.place;
+    $("f-place").value = c.place;
+    renderDest(a);
+    sync();
+    if (fromSearch) $("f-search").blur();
+  }
 
+  function renderDest(a) {
+    const dest = $("dest");
+    dest.replaceChildren();
     if (a.to && a.to_type === "email") {
       dest.append(el("div", { class: "line" }, el("span", { class: "k" }, "To:"), el("code", {}, a.to), copyButton(a.to)));
     } else if (a.to && a.to_type === "web_form") {
@@ -316,7 +417,6 @@
       dest.append(el("div", { class: "src" }, "Source: ", el("a", { href: a.source, target: "_blank", rel: "noopener" }, "agency page"), ` · checked ${a.checked}`));
     }
     dest.hidden = false;
-    sync();
   }
 
   function init() {

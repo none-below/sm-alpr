@@ -70,8 +70,6 @@
         "{I'd ask for|Please send} a written reply {confirming|that confirms} {that you've|you have} @LOGGED this as an AB 481 {concern|complaint or concern} and that {it will appear|it'll be summarized} in @RPTY{, along with a reference number if you have one|}. {It would also help to know|Please also let me know|I'd also like to hear} who {is handling|will answer} {my requests|the requests above} and {roughly when|when} I can expect {a response|an answer}. @TIMELY" +
       "}",
     SIGNOFF: "{Thank you,|Thanks,|Sincerely,|Regards,|Best,|Best regards,|Thank you for your time,|Respectfully,|Thanks very much,|With thanks,}",
-    SUBJECT:
-      "{AB 481 concern about $AGENCY's military equipment{, for the $YEAR annual report|}|AB 481 {complaint or concern|concern} for the $YEAR military equipment report|{Concern|Complaint} under AB 481 about $AGENCY's {drones and military equipment|military equipment|drones}|Please log as an AB 481 concern ($YEAR {report|military equipment report})|AB 481 concern re: $AGENCY's {drones|military equipment}|{Military equipment|Drone} concern under AB 481{ for the $YEAR report|}|{Resident|Public} concern under AB 481 (military equipment)|AB 481 / military equipment concern{ - please log|}|For the $YEAR AB 481 report: {drone|military equipment} concern}",
 
     // ---- Worries (the sender's own views) ----
     W_INTRO: "{?{I have a few concerns.|Here's what concerns me.|Let me start with my concerns.|First, my concerns.|A few things worry me.|Here's what bothers me.} }",
@@ -80,6 +78,45 @@
     W_SUFFIX_MANY:
       "{Please include these concerns in @RPT and {tell me|let me know} how @DEPT will {address|respond to} them.|I'd like these {included|summarized} in @RPT, along with how @DEPT plans to respond.|Please {summarize|record} my concerns in @RPT and let me know what @DEPT will do about them.|I'd ask that these {appear|be summarized} in @RPT, with {the department's|a} response.|{Please|Kindly} {note|log} these for @RPT and {tell me|let me know} how they'll be {handled|addressed}.}",
   };
+
+  // Subject lines. One is picked per email from the pools that apply: the
+  // place and agency pools are used only once those fields are filled in.
+  // No residency claims ("resident"): the sender adds that if they want.
+  const SUBJECTS_GENERIC = [
+    "AB 481 concern", "AB 481 concerns", "AB481 concern", "ab 481 concern", "AB 481 complaint/concern",
+    "AB 481 complaint", "Concern under AB 481", "Concerns under AB 481", "AB 481 concern for the annual report",
+    "AB 481 concern for the $YEAR report", "For the $YEAR military equipment report", "Military equipment concern (AB 481)",
+    "Drone concern (AB 481)", "Concern about police drones", "Police drones - AB 481 concern", "Please log: AB 481 concern",
+    "AB 481 concern - please log", "AB 481 concern to include in the annual report", "Public concern under AB 481",
+    "Concern re: military equipment", "Concern re: police drones", "Military equipment use - concern", "Drone use concern",
+    "Drones and AB 481", "AB 481 / drones", "AB 481 military equipment concern", "Annual military equipment report - my concern",
+    "My concerns about police drones", "Concerns about drone use", "Concern for the AB 481 report",
+    "Written concern under Gov. Code 7072", "Gov. Code 7070 concern", "Military equipment (AB 481): comment and concern",
+    "Questions and concerns about drones", "Drone program concerns", "Concern about the drone program",
+    "Requests for the next military equipment report", "AB 481 report requests", "What I'd like in the AB 481 report",
+    "Please count this concern (AB 481)", "drone concerns", "AB481 - drones", "Re: AB 481", "Question and concern about drones",
+    "Police drones", "Military equipment", "Drones", "Concern about drones and privacy", "Privacy concern: police drones",
+    "Drone privacy concern", "Cost of the drone program", "Who approves the drone program?", "Drone oversight",
+    "AB 481 oversight concern", "$YEAR AB 481 concern", "AB 481 concern ($YEAR)", "Concern for the $YEAR AB 481 report",
+    "$YEAR military equipment report concern", "Concern to include in the $YEAR report", "Before year end: AB 481 concern",
+    "Year-end AB 481 concern",
+  ];
+  const SUBJECTS_PLACE = [
+    "$PLACE drone program", "$PLACE's drone program", "Concern about $PLACE's drone program", "$PLACE police drones",
+    "Police drones in $PLACE", "Drones in $PLACE", "Drone use in $PLACE", "$PLACE drones - AB 481 concern", "AB 481 concern ($PLACE)",
+    "AB 481 concern - $PLACE", "$PLACE: AB 481 concern", "$PLACE military equipment concern", "Military equipment in $PLACE",
+    "Concern about drones in $PLACE", "$PLACE AB 481 report", "For $PLACE's $YEAR military equipment report",
+    "$PLACE military equipment report - concern", "Police drone use in $PLACE", "$PLACE's use of drones", "How $PLACE uses drones",
+    "$PLACE drone flights", "Drone flights over $PLACE", "$PLACE surveillance drones", "Concerns about surveillance drones in $PLACE",
+    "AB 481 in $PLACE", "$PLACE and AB 481", "Drones over $PLACE", "Concern: $PLACE drones and privacy",
+  ];
+  const SUBJECTS_AGENCY = [
+    "$AGENCY drones", "$AGENCY drone program", "$AGENCY's drone program", "$AGENCY military equipment",
+    "$AGENCY's military equipment", "Concern about $AGENCY's drones", "Concern about $AGENCY drones", "AB 481 concern: $AGENCY",
+    "AB 481 concern re: $AGENCY", "$AGENCY - AB 481 concern", "$AGENCY AB 481 report", "For $AGENCY's $YEAR AB 481 report",
+    "$AGENCY military equipment report", "Concern for $AGENCY's annual report", "$AGENCY drone use", "$AGENCY's use of drones",
+    "Drones used by $AGENCY",
+  ];
 
   const WORRIES = [
     {
@@ -368,11 +405,20 @@
     if (fields.CONTACT) lines.push(fields.CONTACT);
 
     return {
-      subject: g("@SUBJECT", "subj"),
+      subject: pickSubject(seed, ctx),
       body: lines.join("\n"),
       citeStyle: ctx.citeStyle,
       preview: (id) => g(ASKS.find((a) => a.id === id).text, "a-" + id),
     };
+  }
+
+  function pickSubject(seed, ctx) {
+    const known = (v) => v && !v.startsWith("[");
+    const pool = SUBJECTS_GENERIC
+      .concat(known(ctx.fields.PLACE) ? SUBJECTS_PLACE : [])
+      .concat(known(ctx.fields.AGENCY) ? SUBJECTS_AGENCY : []);
+    const rng = rngFor(seed, "subj");
+    return finish(pool[Math.floor(rng() * pool.length)], ctx);
   }
 
   function shuffleBy(arr, rng) {
