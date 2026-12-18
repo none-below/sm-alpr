@@ -28,6 +28,13 @@ const CHECKS = [
   ["possessive after s", (t) => /s's\b/.test(t)],
   ["parenthesis in a name", (t) => /\)'s\b/.test(t)],
   ["'last year' (wrong year from a December email)", (t) => /last year/i.test(t)],
+  ["a/an", (t) => /\ba (?!one\b)[aeio]|\bA (?!one\b)[aeio]|\ban [bcdfgjklmnpqrstvwxyz]/.test(t)],
+  ["'who else have'", (t) => /who else have\b/.test(t)],
+  ["'I have also'", (t) => /\bI have also\b/.test(t)],
+  ["double possessive", (t) => /'s [A-Z][a-z]+'s\b/.test(t)],
+  ["question ending in a period", (t) => /(^|[.!?]\s)(Could|Would|Can|Will) you [^.?!]*\./m.test(t)],
+  ["'about this equipment' after 'This is'", (t) => /This is about this\b/.test(t)],
+  ["date without a comma after the year", (t) => /\b[A-Z][a-z]+ \d{1,2}, \d{4} [a-z]/.test(t)],
   ["'removed of'", (t) => /\b(removed|struck) of\b/.test(t)],
   ["'like to know whether ..., and point to'", (t) => /like to know whether[^.]*, and point to/.test(t)],
   ["department name without 'the'", (t) => /(used by|equipment) (?!the\b)[A-Z][^.,\n]*\b(Department|Office)\b/.test(t)],
@@ -76,6 +83,12 @@ for (let i = 0; i < 300; i++) {
 for (let i = 0; i < 400; i++) {
   const out = T.compose("r" + i, FULL, { worries: [0, 3], own: "", asks: [] }, "r" + i);
   if (/those requests|of my own/i.test(out.body)) problems.push(["worries-only email mentions requests", "r" + i, out.body]);
+}
+// With one request, nothing may speak of several.
+for (let i = 0; i < 600; i++) {
+  const id = ASK_IDS[i % ASK_IDS.length];
+  const out = T.compose("q" + i, FULL, { worries: [i % 7], own: i % 3 ? "" : "I don't like it.", asks: [id] }, "q" + i);
+  if (/\b(a few|some|my|the|these|those|specific) requests\b|requests (are|for the)\b|things I'd like the report/i.test(out.body)) problems.push(["one request spoken of as several", "q" + i, out.body]);
 }
 // Year-end subjects only from October on.
 for (let i = 0; i < 400; i++) {

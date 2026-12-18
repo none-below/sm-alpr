@@ -39,13 +39,13 @@
     GREETING: "{Dear $AGENCY,|To $AGENCY:|Hello,|To the $AGENCY:|Dear $AGENCY staff,|Hi,|Good day,|To whom it may concern:}",
     OPENING:
       "{" +
-        "{I'm writing|I am writing|I want} to {register|submit|file|raise} {a concern|an AB 481 concern|a formal concern} about {the military equipment $THE_AGENCY uses|$AGENCY's military equipment|military equipment used by $THE_AGENCY}{, including any drones|, especially any drones|}. {Please log|Please record|I'd ask that you log|Kindly log} {it|this} as an AB 481 {complaint or concern|concern} {rather than|and not as} {general correspondence|ordinary correspondence|general mail|a general inquiry}." +
+        "{I'm writing|I am writing|I want} to {register|submit|file|raise} {a concern|an AB 481 concern|a formal concern} about {the military equipment $THE_AGENCY uses|the military equipment $THE_AGENCY has|military equipment used by $THE_AGENCY}{, including any drones|, especially any drones|}. {Please log|Please record|I'd ask that you log|Kindly log} {it|this} as an AB 481 {complaint or concern|concern} {rather than|and not as} {general correspondence|ordinary correspondence|general mail|a general inquiry}." +
       "|" +
-        "{Please treat this message as|This message is|Please accept this as} {a concern|a complaint or concern|a formal concern} under {AB 481|California's military equipment law (AB 481)|Government Code sections 7070 to 7075} about {$AGENCY's military equipment|the military equipment $THE_AGENCY uses|$AGENCY's military equipment, including any drones}. {Please log it as one|Please make sure it's @LOGGED that way|I'd like it @LOGGED as one}{, not as general correspondence|}." +
+        "{Please treat this message as|This message is|Please accept this as} {a concern|a complaint or concern|a formal concern} under {AB 481|California's military equipment law (AB 481)|Government Code sections 7070 to 7075} about {the military equipment $THE_AGENCY has|the military equipment $THE_AGENCY uses|the military equipment $THE_AGENCY uses, including any drones,}. {Please log it as one|Please make sure it's @LOGGED that way|I'd like it @LOGGED as one}{, not as general correspondence|}." +
       "|" +
         "I have {some concerns|concerns|a few concerns} about {the military equipment, including any drones,|the military equipment|any drones or other military equipment} used by $THE_AGENCY, and I'm {submitting|sending|raising} them under {AB 481|California's military equipment law, AB 481|the state's military equipment law (AB 481)}. Please {log|record|treat} this as an AB 481 {concern|complaint or concern}{ so it gets counted| so it's counted in the annual report|}." +
       "|" +
-        "{This is|What follows is} {a|my} {concern|complaint or concern} about $AGENCY's {use of military equipment|military equipment, including any drones}, {submitted|sent} under AB 481. {I'd ask that it be @LOGGED|Please have it @LOGGED|Please make sure it's @LOGGED} as an AB 481 concern{ and not just filed as general mail|}." +
+        "{This is|What follows is} {a|my} {concern|complaint or concern} about {the use of military equipment by $THE_AGENCY|the military equipment $THE_AGENCY uses, including any drones}, {submitted|sent} under AB 481. {I'd ask that it be @LOGGED|Please have it @LOGGED|Please make sure it's @LOGGED} as an AB 481 concern{ and not just put in with general mail|}." +
       "}",
     WHY_NOW:
       "{" +
@@ -57,7 +57,8 @@
       "|" +
         "{Each|Every} annual military equipment report {has to|must} {summarize|include a summary of|account for} the {complaints and concerns|concerns} {received that year|the department received}<7072(a)(2)>, so {please count this one in|this one belongs in|I'd like this counted in} @RPTY{ (I'm sending it on $DATE)|}." +
       "}",
-    ASK_INTRO: "{I also have {a few|some} {specific requests|requests} for the report.|I'd also like to make {a few|some} requests about the report.|Beyond that, I have {a few|some} requests.|{There are|I have} also {a few|some} things I'd like the report to cover.|On top of that, I'm asking for {a few|some} specific things.}",
+    ASK_INTRO: "{I also have {a few|some} {specific requests|requests} for the report.|I'd also like to make {a few|some} requests about the report.|Beyond that, I have {a few|some} requests.|{There are also|I also have} {a few|some} things I'd like the report to cover.|On top of that, I'm asking for {a few|some} specific things.}",
+    ASK_INTRO_ONE: "{I also have {a|one} {specific |}request for the report.|I'd also like to make one request about the report.|Beyond that, I have one request.|There's also one thing I'd like the report to cover.|On top of that, I'm asking for one specific thing.}",
     LIST_INTRO: "{Specifically, I'm asking for {the following|these things}.|I'd like the following in @RPT.|Here's what I'm asking for{ in @RPT|}.|My requests are below.|{Here are|These are} my {specific |}requests{ for @RPT|}.|I'm asking for these things in @RPT.|{What I'd like|What I'm asking for} {in @RPT|from the report} is {below|listed below}.}",
     CLOSING:
       "{" +
@@ -71,7 +72,7 @@
       "}",
     // Every email says this, since some departments route concerns to
     // internal affairs or an officer complaint inbox.
-    NOT_OFFICER: "{{{This|My concern} is|{This message|My message} is} about {the equipment|this equipment|the department's equipment|military equipment} {and how it's {governed|used|overseen}|and the rules for it|}, not {a complaint about|a complaint against|the conduct of} {any officer|an individual officer|a particular officer|any one officer}.|{To be clear|Just to be clear|For clarity}, {this|my concern} {isn't|is not} a complaint {about|against} {any officer|an individual officer|a specific officer}{. It's about|, but about} {the equipment|the equipment and how it's used|policy and equipment}.|{It concerns|This concerns|This is a concern about} {the equipment|the equipment and its rules|equipment and policy}, not {any officer's conduct|any individual officer|the conduct of any officer}.}",
+    NOT_OFFICER: "{{{This|My concern} is about {the equipment|the department's equipment|military equipment}|{This message|My message} is about {the equipment|this equipment|the department's equipment|military equipment}} {and how it's {governed|used|overseen}|and the rules for it|}, not {a complaint about|a complaint against|the conduct of} {any officer|an individual officer|a particular officer|any one officer}.|{To be clear|Just to be clear|For clarity}, {this|my concern} {isn't|is not} a complaint {about|against} {any officer|an individual officer|a specific officer}{. It's about|, but about} {the equipment|the equipment and how it's used|policy and equipment}.|{It concerns|This concerns|This is a concern about} {the equipment|the equipment and its rules|equipment and policy}, not {any officer's conduct|any individual officer|the conduct of any officer}.}",
     // Greeting when the department's name isn't filled in.
     GREETING_ANON: "{Hello,|Hi,|Good day,|To whom it may concern:|Dear department staff,|Hello there,}",
     // The closing as a list: intro, three items, then @TIMELY.
@@ -160,14 +161,14 @@
       label: "Drones shouldn't be sent to routine calls, only real emergencies.",
       example: "A barking dog or a noise complaint doesn't need a drone. Save them for emergencies where someone could get hurt.",
       text:
-        "{{I don't think|I don't believe} drones should be {sent to|used for|dispatched to} {routine|everyday|ordinary|low-level} calls{. They should be|, and should be} {kept|saved|reserved} for {real|serious|genuine} emergencies.|Drones should be {saved|kept|reserved} for {serious|real|genuine} emergencies, not {sent out on|used for} {everyday|routine|ordinary} calls.|I'm concerned about drones being {used for|sent to} {ordinary|routine|minor} calls {instead of being kept for emergencies|when an officer could just go|rather than real emergencies}.|{Sending|Flying} a drone to {routine|minor|everyday} calls {seems like overkill to me|goes too far|isn't what I'd want}.}",
+        "{{I don't think|I don't believe} drones should be {sent to|used for|dispatched to} {routine|everyday|ordinary|low-level} calls{. They should be|, and they should be|. They belong} {kept|saved|reserved} for {real|serious|genuine} emergencies.|Drones should be {saved|kept|reserved} for {serious|real|genuine} emergencies, not {sent out on|used for} {everyday|routine|ordinary} calls.|I'm concerned about drones being {used for|sent to} {ordinary|routine|minor} calls {instead of being kept for emergencies|when an officer could just go|rather than real emergencies}.|{Sending|Flying} a drone to {routine|minor|everyday} calls {seems like overkill to me|goes too far|isn't what I'd want}.}",
     },
     {
       label: "I want to know how long drone video is kept, who sees it, and if it's shared.",
       example: "If a drone records me walking to the store, I want to know who can watch that video and when it gets deleted.",
       text:
         "{I want to know|I'd like to know|It isn't clear to me|I'd like to understand} how long {drone video|drone footage|footage from police drones|recorded drone video} is {kept|stored|retained}" +
-        "{, who {can watch|has access to|can see} it, and whether it's shared with {other agencies|outside agencies|anyone outside the department}.|. I'd also like to know who {can watch|has access to} it and whether {it's|it gets} shared {outside the department|with other agencies}.|, and {who else|which other agencies} {can get|might get|have access to} it.}",
+        "{, who {can watch|has access to|can see} it, and whether it's shared with {other agencies|outside agencies|anyone outside the department}.|. I'd also like to know who {can watch|has access to} it and whether {it's|it gets} shared {outside the department|with other agencies}.|, and who else {can get|might get|has access to} it.|, and which other agencies {can get|might get|have access to} it.}",
     },
     {
       label: "I don't want drones flying over protests or public gatherings.",
@@ -249,7 +250,7 @@
       labels: ["Filing concerns", "Complaint process", "How to raise concerns"],
       what: "Asks the department to publish how residents file AB 481 concerns.",
       text:
-        "{?{It should be {easy|simple} for {residents|people|the public} to raise concerns like this one.|{Residents need|People need|The public needs} a {clear|simple|obvious} way to raise {concerns like this|these concerns|concerns like mine}.|There should be {an obvious|a clear|one} place to send {concerns like mine|concerns like this|this kind of concern}.|{People|Residents} shouldn't have to {guess|hunt for|search for} {where to send this|the right address|where concerns go}.} }" +
+        "{?{It should be {easy|simple} for {residents|people|the public} to raise concerns like this one.|{Residents need|People need|The public needs} {a clear|a simple|an obvious} way to raise {concerns like this|these concerns|concerns like mine}.|There should be {an obvious|a clear|one} place to send {concerns like mine|concerns like this|this kind of concern}.|{People|Residents} shouldn't have to {guess|hunt for|search for} {where to send this|the right address|where concerns go}.} }" +
         "{The use policy|@Dept's use policy|Your use policy} {is supposed to|has to|must} {explain|say|spell out} how {the public|residents|members of the public} can {register|submit|file|send} {complaints, concerns or questions|complaints or concerns|concerns} about {each type of equipment|this equipment|each piece of equipment|any of this equipment}, and how @DEPT {makes sure|ensures|will make sure} each one gets a {timely|prompt} {answer|response}<7070(d)(7)>. " +
         "{Please|I'd ask you to|I'm asking you to} {describe|explain|lay out} that process in @RPT, {post it on your website|put it on your website|publish it online}, and {handle this message under it|use it for this message|treat this message as filed under it}.",
     },
@@ -272,7 +273,7 @@
       text:
         "{?{Equipment from {neighboring|other|nearby} agencies can be used here too.|Other agencies' {drones and equipment|drones|equipment} can be used here too.|This {applies to|covers} other agencies' equipment as well.|The rules cover {borrowed and shared|borrowed|shared} equipment too.|{Borrowed|Shared} equipment {counts|is covered} too.} }" +
         "{{Working with|Teaming up with|Partnering with} another agency to {use|deploy} military equipment {inside|within|in} $PLACE|Joint use of military equipment with another agency {inside|within|in} $PLACE} {needs|requires} {approval from the $BODY|the $BODY's approval|a vote of the $BODY}<7071(a)(1)(D)>. " +
-        "{Please list|The report should list|I'd like the report to list|Please {identify|note}} {{each time|every time} {that happened in $YEAR|that happened during $YEAR|another agency's drones or other military equipment were used {here|locally} alongside @DEPT in $YEAR}|each such joint use {in|during} $YEAR}{, and {where|when} the $BODY approved it|, with the date of the $BODY's approval| and the $BODY approval that covered it}.",
+        "{Please list|The report should list|I'd like the report to list|Please {identify|note}} {{each time|every time} {that happened in $YEAR|that happened during $YEAR|another agency's drones or other military equipment were used {here|locally} alongside @DEPT in $YEAR}|each such joint use {in|during} $YEAR}{, and when the $BODY approved it|, with the date of the $BODY's approval| and the $BODY approval that covered it}.",
     },
     {
       id: "audits",
@@ -291,10 +292,10 @@
       labels: ["Emergency use", "Emergency exceptions", "No emergency loophole"],
       what: "Asks whether the policy lets the department skip approval in emergencies.",
       text:
-        "{?{Some use policies let a department skip approval \"in exigent circumstances.\"|Some {use policies|policies} {have|include|carry} an emergency exception{ written in| in them|}.|I'm {concerned|worried|uneasy} about emergency exceptions in {use policies|these policies}.|An emergency {clause|exception} {can|could} {undercut|get around} the {whole approval process|approval requirement}.} }" +
+        "{?{Some use policies let a department skip approval \"in exigent circumstances.\"|Some {use policies|policies} {have|include|carry} an emergency exception{ in them|}.|I'm {concerned|worried|uneasy} about emergency exceptions in {use policies|these policies}.|An emergency {clause|exception} {can|could} {undercut|get around} the {whole approval process|approval requirement}.} }" +
         "{@Law has no emergency exception to approval from the $BODY|@Law requires approval from the $BODY first and makes no exception for emergencies|There's no emergency exception in @LAW to approval from the $BODY}<7071(a)(1)>. " +
         "If {the|your} use policy {lets @DEPT|allows @DEPT to} {use or borrow|use, borrow or acquire} military equipment without approval in an emergency, {please say so in @RPT|I'd like @RPT to say so} and {list each time that happened in $YEAR|list every such use {in|during} $YEAR}. " +
-        "{{Please|Could you} ask the $BODY to {remove|strike|take out} {that language|that clause|that exception}|I'd like the $BODY to {remove|strike|drop} {that language|that clause|the exception}|{That language|That clause|An exception like that} should {come out of the policy|be removed from the policy|be struck from the policy|come out|be removed}|I'm asking that the $BODY {remove|strike} {that clause|the exception}{ if it's there|}}.",
+        "{Please ask the $BODY to {remove|strike|take out} {that language|that clause|that exception}|I'd like the $BODY to {remove|strike|drop} {that language|that clause|the exception}|{That language|That clause|An exception like that} should {come out of the policy|be removed from the policy|be struck from the policy|come out|be removed}|I'm asking that the $BODY {remove|strike} {that clause|the exception}{ if it's there|}}.",
     },
     {
       id: "openended",
@@ -406,6 +407,8 @@
       .replace(/\$(THE_AGENCY|AGENCY|BODY|PLACE|DATE|YEAR)/g, (_, k) => ctx.fields[k])
       // "Milpitas's", "Board of Supervisors's" -> plain apostrophe.
       .replace(/([A-Za-z]s)'s\b/g, "$1'")
+      // "on December 18, 2026, so that" takes a comma after the year.
+      .replace(/(\b[A-Z][a-z]+ \d{1,2}, \d{4}) (?=[a-z])/g, "$1, ")
       .replace(/ {2,}/g, " ")
       .replace(/ +([.,?])/g, "$1")
       .trim();
@@ -540,7 +543,7 @@
       if (layout.askList && askParas.length > 1) {
         blocks.push(introAndList(g("@LIST_INTRO", "li"), renderList(askParas, layout.marker, layout)));
       } else {
-        if (worryBlocks.length && !askFirst && askIntro) blocks.push(g("@ASK_INTRO", "ai"));
+        if (worryBlocks.length && !askFirst && askIntro) blocks.push(g(askParas.length === 1 ? "@ASK_INTRO_ONE" : "@ASK_INTRO", "ai"));
         blocks.push(...askParas);
       }
     }
@@ -565,7 +568,13 @@
     if (fields.CONTACT) sign.push(fields.CONTACT);
 
     const greeting = g(fields.known.AGENCY ? "@GREETING" : "@GREETING_ANON", "greet");
-    const parts = [greeting, ...head, ...blocks, ...closing];
+    // One request: the closing and the late worry intro refer to it in the
+    // singular.
+    const one = (s) => picked.asks.length !== 1 ? s : s
+      .replace(/\b(the|my) requests\b/g, "$1 request")
+      .replace(/\bthese requests\b/g, "this request")
+      .replace(/\bthose requests\b/g, "that request");
+    const parts = [greeting, ...head, ...blocks, ...closing].map(one);
     if (sign.length) parts.push(sign.join("\n"));
 
     return {
@@ -641,7 +650,8 @@
       .concat(SUBJECTS_TOPIC.filter(has).map((s) => s.t))
       .concat(ctx.fields.MONTH >= 10 ? SUBJECTS_YEAREND : [])
       .concat(ctx.fields.known.PLACE ? SUBJECTS_PLACE : [])
-      .concat(ctx.fields.known.AGENCY ? SUBJECTS_AGENCY : []);
+      // "Sheriff's Office's" reads badly, so skip possessive subjects then.
+      .concat(ctx.fields.known.AGENCY ? SUBJECTS_AGENCY.filter((s) => !(/'s\b/.test(ctx.fields.AGENCY) && s.includes("$AGENCY's"))) : []);
     const rng = rngFor(seed, "subj");
     return finish(pool[Math.floor(rng() * pool.length)], ctx);
   }
