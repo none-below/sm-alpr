@@ -1,0 +1,35 @@
+{
+  "waiver_number": "91.113-2025-00431",
+  "issued": "2025-12-10",
+  "expires": "2029-12-31",
+  "holder": "South San Francisco Police Department",
+  "city": "South San Francisco",
+  "state": "CA",
+  "regulation": "91.113",
+  "pdf_url": "https://www.faa.gov/sites/faa.gov/files/91-113-2025-00431-South-San-Francisco-Police-Department-CoW.pdf",
+  "first_seen": "2026-12-17",
+  "removed": null,
+  "agency_id": "8e9c1759-130e-5fe9-9ab4-6c4682ed81ec",
+  "ori": [
+    "CA0411700"
+  ],
+  "match": "name+role+state",
+  "pdf": {
+    "sha256": "397db666dfe5808de0d799223d7fbe53bde3d19b1df922f845121ed7024b71fc",
+    "bytes": 252214,
+    "fetched": "2026-12-18",
+    "last_modified": "Fri, 04 Dec 2026 04:29:28 GMT"
+  },
+  "events": [
+    {
+      "date": "2026-12-17",
+      "event": "listed"
+    },
+    {
+      "date": "2026-12-17",
+      "event": "linked",
+      "agency_id": "8e9c1759-130e-5fe9-9ab4-6c4682ed81ec",
+      "basis": "name+role+state"
+    }
+  ]
+}

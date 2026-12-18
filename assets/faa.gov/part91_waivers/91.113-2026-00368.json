@@ -1,0 +1,30 @@
+{
+  "waiver_number": "91.113-2026-00368",
+  "issued": "2026-05-01",
+  "expires": "2030-05-31",
+  "holder": "Fresno Police Department",
+  "city": "Fresno",
+  "state": "CA",
+  "regulation": "91.113",
+  "pdf_url": "https://www.faa.gov/sites/faa.gov/files/91-113-2026-00368%20Fresno%20Police%20Department%20-%20CoW.pdf",
+  "first_seen": "2026-12-17",
+  "removed": null,
+  "agency_id": "54ec60dd-900e-55cb-9eaf-b9db3c9481c6",
+  "ori": [
+    "CA0100500"
+  ],
+  "match": "name+role+state",
+  "pdf": null,
+  "events": [
+    {
+      "date": "2026-12-17",
+      "event": "listed"
+    },
+    {
+      "date": "2026-12-17",
+      "event": "linked",
+      "agency_id": "54ec60dd-900e-55cb-9eaf-b9db3c9481c6",
+      "basis": "name+role+state"
+    }
+  ]
+}

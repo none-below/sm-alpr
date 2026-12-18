@@ -1,0 +1,35 @@
+{
+  "waiver_number": "91.113-2026-00651",
+  "issued": "2026-07-07",
+  "expires": "2030-07-31",
+  "holder": "Redwood City Police Department",
+  "city": "Redwood City",
+  "state": "CA",
+  "regulation": "91.113",
+  "pdf_url": "https://www.faa.gov/sites/faa.gov/files/91-113-2026-00651-Redwood-City-Police-Department-CoW.pdf",
+  "first_seen": "2026-12-17",
+  "removed": null,
+  "agency_id": "f94b9663-269f-51eb-b204-b6d4c8cee4de",
+  "ori": [
+    "CA0411300"
+  ],
+  "match": "name+role+state",
+  "pdf": {
+    "sha256": "4d2b16b884f245950811abdfdd7db14c4fcaa0cc379b3c70e627d6aa8803a424",
+    "bytes": 239909,
+    "fetched": "2026-12-18",
+    "last_modified": "Mon, 03 Aug 2026 20:16:01 GMT"
+  },
+  "events": [
+    {
+      "date": "2026-12-17",
+      "event": "listed"
+    },
+    {
+      "date": "2026-12-17",
+      "event": "linked",
+      "agency_id": "f94b9663-269f-51eb-b204-b6d4c8cee4de",
+      "basis": "name+role+state"
+    }
+  ]
+}

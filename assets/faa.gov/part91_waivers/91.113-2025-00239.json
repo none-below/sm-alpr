@@ -1,0 +1,35 @@
+{
+  "waiver_number": "91.113-2025-00239",
+  "issued": "2025-05-21",
+  "expires": "2029-05-31",
+  "holder": "Belmont Police Department",
+  "city": "Belmont",
+  "state": "CA",
+  "regulation": "91.113",
+  "pdf_url": "https://www.faa.gov/sites/faa.gov/files/91-113-2025-00239-Belmont-Police-Department-CoW.pdf",
+  "first_seen": "2026-12-17",
+  "removed": null,
+  "agency_id": "a75c8827-a3fc-5e55-9a83-6c609d7986ff",
+  "ori": [
+    "CA0410200"
+  ],
+  "match": "name+role+state",
+  "pdf": {
+    "sha256": "35b9fc328094714d081bc5ac83288e2ef50c1ec7e9639f160a3161a0b3ca6f67",
+    "bytes": 244894,
+    "fetched": "2026-12-18",
+    "last_modified": "Sat, 05 Dec 2026 02:01:59 GMT"
+  },
+  "events": [
+    {
+      "date": "2026-12-17",
+      "event": "listed"
+    },
+    {
+      "date": "2026-12-17",
+      "event": "linked",
+      "agency_id": "a75c8827-a3fc-5e55-9a83-6c609d7986ff",
+      "basis": "name+role+state"
+    }
+  ]
+}
