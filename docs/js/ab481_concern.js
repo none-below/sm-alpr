@@ -310,7 +310,9 @@
     }
   }
 
-  // ---- Bay Area directory (data/ab481_directory.json) ----
+  // ---- Directory: researched Bay Area addresses (data/ab481_directory.json)
+  // and the rest of the state without addresses (data/ab481_statewide.json,
+  // from scripts/ab481_statewide.py). Same record shape in both. ----
   // A "choice" is a place a resident might live: a city with its own police,
   // a city served by a sheriff or a shared police authority, an
   // unincorporated area, or a regional agency (transit, campus, parks).
@@ -361,11 +363,14 @@
   }
 
   async function loadDirectory() {
-    try {
-      const res = await fetch("data/ab481_directory.json", { cache: "no-cache" });
+    // Either file alone still gives a working finder.
+    const parts = await Promise.allSettled(["data/ab481_directory.json", "data/ab481_statewide.json"].map(async (u) => {
+      const res = await fetch(u, { cache: "no-cache" });
       if (!res.ok) throw new Error(res.status);
-      directory = (await res.json()).agencies;
-    } catch (e) {
+      return (await res.json()).agencies;
+    }));
+    directory = parts.flatMap((p) => (p.status === "fulfilled" ? p.value : []));
+    if (!directory.length) {
       document.querySelector(".finder").hidden = true;
       return;
     }
@@ -375,7 +380,7 @@
     for (const c of [...new Set(directory.map((a) => a.county))].sort()) {
       county.append(el("option", { value: c }, countyLabel(c)));
     }
-    county.append(el("option", { value: "other" }, "Other (outside the Bay Area)"));
+    county.append(el("option", { value: "other" }, "Other (department not listed)"));
     county.addEventListener("change", () => {
       if (county.value === "other") { otherCounty(); return; }
       fillCities(county.value);
@@ -392,8 +397,8 @@
     search.addEventListener("blur", () => setTimeout(hideResults, 150));
   }
 
-  // Outside the Bay Area: no directory entry, so clear what a pick filled
-  // in and let the sender type their department.
+  // Department not listed (a school district's police, say): clear what a
+  // pick filled in and let the sender type their department.
   function otherCounty() {
     fillCities("");
     if (current) {
@@ -521,6 +526,11 @@
     // jurisdiction" instead.
     $("f-place").value = REGIONAL.has(a.kind) ? "" : c.place;
     renderDest(a);
+    // Statewide, a city is the sheriff's when FBI staffing data shows no
+    // department of its own. Say so, in case the city has one after all.
+    if (a.contract_basis === "fbi_staffing" && c.place !== a.place) {
+      $("dest").append(el("div", { class: "flag" }, `We listed ${c.place} under the sheriff because federal staffing data shows no police department of its own. If ${c.place} has its own police department, type its name in the Department field below.`));
+    }
     skipChannelIfPublished();
     sync();
     if (fromSearch) $("f-search").blur();
