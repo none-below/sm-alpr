@@ -137,6 +137,79 @@
     $("o-subject").value = out.subject;
     $("o-body").value = out.body;
     showBlanks();
+    updateGcal();
+  }
+
+  // ---- Calendar reminder to check the next report ----
+  // Two all-day reminders in the year after the email: Feb 1 (reports start
+  // going to councils) and Apr 1 (check again if it hasn't appeared).
+  function reminderInfo() {
+    const f = fields();
+    const year = /^\d{4}$/.test(f.YEAR) ? Number(f.YEAR) : new Date().getFullYear();
+    const agency = f.AGENCY.startsWith("[") ? "your police department or sheriff" : f.AGENCY;
+    const pick = $("f-pick") && $("f-pick").value;
+    const entry = pick && pick !== "other" ? directory[Number(pick.split("|")[0])] : null;
+    const lines = [
+      `You sent ${agency} an AB 481 concern on ${f.DATE.startsWith("[") ? "[date]" : f.DATE}.`,
+      `Its annual military equipment report covering ${year} usually goes to the ${f.BODY.startsWith("[") ? "council or board" : f.BODY} between February and April.`,
+      "Look for it on the agenda or the department's AB 481 page, and check whether your concern is summarized.",
+      "If it isn't, say so in public comment at that meeting.",
+    ];
+    if (entry && entry.source) lines.push(`Where we found the department's contact: ${entry.source}`);
+    lines.push(`Template: ${location.href.split("#")[0].split("?")[0]}`);
+    return {
+      title: `Check ${agency}'s AB 481 report`,
+      details: lines.join("\n"),
+      dates: [`${year + 1}0201`, `${year + 1}0401`],
+    };
+  }
+
+  function icsEscape(s) {
+    return s.replace(/\\/g, "\\\\").replace(/\n/g, "\\n").replace(/,/g, "\\,").replace(/;/g, "\\;");
+  }
+  function icsFold(line) {
+    const out = [];
+    while (line.length > 74) { out.push(line.slice(0, 74)); line = " " + line.slice(74); }
+    out.push(line);
+    return out.join("\r\n");
+  }
+  function nextDay(ymd) {
+    const d = new Date(Number(ymd.slice(0, 4)), Number(ymd.slice(4, 6)) - 1, Number(ymd.slice(6, 8)) + 1);
+    const pad = (n) => String(n).padStart(2, "0");
+    return `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}`;
+  }
+
+  function downloadIcs(ev) {
+    ev.preventDefault();
+    const r = reminderInfo();
+    const stamp = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d+Z$/, "Z");
+    const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//none-below//AB 481 concern reminder//EN", "CALSCALE:GREGORIAN"];
+    r.dates.forEach((d, i) => {
+      lines.push(
+        "BEGIN:VEVENT",
+        `UID:ab481-${d}-${seed}-${i}@none-below.github.io`,
+        `DTSTAMP:${stamp}`,
+        `DTSTART;VALUE=DATE:${d}`,
+        `DTEND;VALUE=DATE:${nextDay(d)}`,
+        icsFold(`SUMMARY:${icsEscape(i === 0 ? r.title : r.title + " (check again)")}`),
+        icsFold(`DESCRIPTION:${icsEscape(r.details)}`),
+        "BEGIN:VALARM", "ACTION:DISPLAY", icsFold(`DESCRIPTION:${icsEscape(r.title)}`), "TRIGGER;RELATED=START:PT9H", "END:VALARM",
+        "END:VEVENT",
+      );
+    });
+    lines.push("END:VCALENDAR");
+    const blob = new Blob([lines.join("\r\n") + "\r\n"], { type: "text/calendar;charset=utf-8" });
+    const a = el("a", { href: URL.createObjectURL(blob), download: "ab481-report-reminder.ics" });
+    document.body.append(a);
+    a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  }
+
+  function updateGcal() {
+    const r = reminderInfo();
+    const d = r.dates[0];
+    const q = new URLSearchParams({ action: "TEMPLATE", text: r.title, dates: `${d}/${nextDay(d)}`, details: r.details });
+    $("gcal-link").href = "https://calendar.google.com/calendar/render?" + q.toString();
   }
 
   function flash(msg) {
@@ -257,6 +330,7 @@
       $(id).addEventListener("input", sync);
     }
     $("o-body").addEventListener("input", showBlanks);
+    $("ics-link").addEventListener("click", downloadIcs);
     for (const btn of document.querySelectorAll("button.copy[data-target]")) {
       btn.addEventListener("click", () => copy(btn.dataset.target));
     }

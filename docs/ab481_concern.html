@@ -82,6 +82,7 @@
   }
   button.copy:hover { background: #dbeafe; }
   .status { font-size: 9.5pt; color: var(--muted); }
+  .remind { font-size: 10pt; color: #374151; }
   .blanks { font-size: 9.5pt; color: #92400e; background: #fffbeb; border: 1px solid #fcd34d; border-radius: 4px; padding: 6px 10px; margin: 6px 0; }
   .blanks[hidden] { display: none; }
   .footer { margin-top: 26px; padding-top: 8px; border-top: 1px solid var(--border-light); font-size: 9pt; color: var(--muted); }
@@ -115,7 +116,7 @@
   <li><strong>Fill in the form below.</strong> Pick what bothers you, or write it in your own words. A random four to six of the requests to the department are already ticked, and the wording is mixed up for each visitor. That way, when lots of people send one, the emails don't look copy-pasted. Change any you like.</li>
   <li><strong>Email it to the department.</strong> In the Bay Area, pick your department below and the page shows the address. Elsewhere, use the address on the department's contact page, and copy your city clerk or the clerk of the board of supervisors. A concern about equipment isn't a complaint against an officer, so you don't need the officer complaint form. Don't name individual officers.</li>
   <li><strong>Keep your sent copy.</strong> The date on it is your proof. If nobody confirms within about ten days, print it, hand it in at the front desk, and ask them to date-stamp your copy.</li>
-  <li><strong>Optional: check the next report.</strong> When it goes to the council or board (often February to April), see whether your concern is summarized. If it isn't, say so in public comment at that meeting.</li>
+  <li><strong>Optional: check the next report.</strong> When it goes to the council or board (often February to April), see whether your concern is summarized. If it isn't, say so in public comment at that meeting. The reminder links under the email put this on your calendar.</li>
 </ol>
 
 <h2>Build your email</h2>
@@ -153,6 +154,7 @@
   <label for="o-body">Body <span class="muted">(you can edit it here, but finish the fields above first, since changing them rebuilds the email)</span></label>
   <textarea id="o-body" spellcheck="true"></textarea>
   <div class="row"><button class="copy" data-target="o-body">Copy email</button><button id="shuffle" class="copy" type="button">Shuffle wording</button><span id="copy-status" class="status" aria-live="polite"></span></div>
+  <div class="row remind">Remind me to check the report: <a href="#" id="ics-link">calendar file (.ics)</a> · <a href="#" id="gcal-link" target="_blank" rel="noopener">Google Calendar</a></div>
 </div>
 
 <h2>The law</h2>
