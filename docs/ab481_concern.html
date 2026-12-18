@@ -29,6 +29,7 @@
   h1 { font-size: 19pt; margin: 0 0 4px 0; border-bottom: 2px solid #111; padding-bottom: 8px; }
   .subtitle { font-size: 10.5pt; color: var(--muted); margin: 6px 0 18px 0; }
   h2 { font-size: 13pt; margin: 26px 0 8px 0; border-bottom: 1px solid var(--border); padding-bottom: 4px; }
+  h3 { font-size: 11pt; margin: 18px 0 6px 0; }
   p { margin: 6px 0; }
   a { color: #1d4ed8; }
   .muted { color: var(--muted); }
@@ -76,6 +77,7 @@
   .dest .flag { color: #374151; margin: 6px 0; }
   .dest .src { color: var(--muted); font-size: 9pt; }
   .dest button.copy { font-size: 9pt; padding: 2px 8px; }
+  .dest.send { margin: 8px 0 0; }
   .out { margin-top: 10px; }
   .out label { font-size: 9.5pt; font-weight: 600; color: #374151; }
   .out input, .out textarea {
@@ -121,7 +123,7 @@
 <p>You don't need to know anything about your department's equipment or paperwork. The email says what bothers you and asks the department to show, in its next report, that it followed the law. If it did, that's one line for them. If it didn't, the report has to say so or leave a visible gap.</p>
 <ol class="steps">
   <li><strong>Send it before December 31.</strong> Sent later, it still counts, just in the following year's report.</li>
-  <li><strong>Fill in the form below.</strong> Pick what bothers you, or write it in your own words. A random four to six of the requests to the department are already ticked, and the wording is mixed up for each visitor. That way, when lots of people send one, the emails don't look copy-pasted. Change any you like.</li>
+  <li><strong>Fill in the form below.</strong> Your department is all it needs, and your name if you want to sign it. The email is already written, with a random mix of concerns, requests and wording for each visitor. That way, when lots of people send one, the emails don't look copy-pasted. You can change what it says under the email.</li>
   <li><strong>Email it to the department.</strong> In the Bay Area, pick your department below and the page shows the address. Elsewhere, use the address on the department's contact page, and copy your city clerk or the clerk of the board of supervisors. A concern about equipment isn't a complaint against an officer, so you don't need the officer complaint form. Don't name individual officers.</li>
   <li><strong>Keep your sent copy.</strong> The date on it is your proof. If nobody confirms within about ten days, print it, hand it in at the front desk, and ask them to date-stamp your copy.</li>
   <li><strong>Optional: check the next report.</strong> When it goes to the council or board (often February to April), see whether your concern is summarized. If it isn't, say so in public comment at that meeting. The reminder links under the email put this on your calendar.</li>
@@ -143,34 +145,37 @@
 </div>
 <div class="fields">
   <div><label for="f-agency">Department <span class="hint">(e.g. Springfield Police Department)</span></label><input id="f-agency" autocomplete="off"></div>
-  <div><label for="f-body">Who approves its policy <span class="hint">(city council, board of supervisors…)</span></label><input id="f-body" list="body-list" value="city council" autocomplete="off">
+  <div><label for="f-body">Who approves its policy <span class="hint">(city council, board of supervisors…)</span></label><input id="f-body" list="body-list" placeholder="city council" autocomplete="off">
     <datalist id="body-list"><option value="city council"><option value="board of supervisors"><option value="board of directors"></datalist></div>
   <div><label for="f-place">City or county</label><input id="f-place" autocomplete="off"></div>
   <div><label for="f-date">Date you're sending it</label><input id="f-date" type="date"></div>
-  <div><label for="f-name">Your name</label><input id="f-name" autocomplete="name"></div>
+  <div><label for="f-name">Your name <span class="hint">(leave blank to send it unsigned)</span></label><input id="f-name" autocomplete="name"></div>
   <div><label for="f-contact">Contact info <span class="hint">(email or phone, optional)</span></label><input id="f-contact" autocomplete="off"></div>
 </div>
 
-<h2>What bothers you</h2>
-<p class="muted">Tick any that fit, add your own, or both. These are your views, so there's nothing to look up.</p>
-<div id="worries" class="concern"></div>
-
-<h2>What to ask for in the report</h2>
-<p class="muted">Each one asks the department to show in its next report that it did what AB 481 requires. They're safe to send whatever your department has or hasn't done. Each visitor starts with a random four to six ticked, so between them, a group of senders covers all ten. Change any you like.</p>
-<div id="concerns"></div>
-
 <h2>Your email</h2>
-<p class="muted">Each visitor gets a different mix of wording and order, so a stack of these emails doesn't read as one form letter. Every version makes the same requests. Click "Shuffle wording" for another mix (this also re-picks the ticked requests).</p>
+<p class="muted">Each visitor gets a different mix of wording, order and layout (paragraphs, numbered or bulleted lists, short bold headings), so a stack of these emails doesn't read as one form letter. Every version makes the same requests. "Copy email" keeps the lists and bold headings when you paste into Gmail, Outlook or Apple Mail. Click Shuffle for another mix. The body's Shuffle also re-picks the concerns and requests.</p>
 <p id="blanks" class="blanks" hidden></p>
 <div class="out">
   <label for="o-subject">Subject</label>
   <input id="o-subject" readonly>
-  <div class="row"><button class="copy" data-target="o-subject">Copy subject</button></div>
-  <label for="o-body">Body <span class="muted">(you can edit it here, but finish the fields above first, since changing them rebuilds the email)</span></label>
+  <div class="row"><button class="copy" data-target="o-subject">Copy subject</button><button id="shuffle-subject" class="copy" type="button">Shuffle</button></div>
+  <label for="o-body">Body <span class="muted">(you can edit it here, but do it last: changing anything on the page rebuilds the email)</span></label>
   <textarea id="o-body" spellcheck="true"></textarea>
-  <div class="row"><button class="copy" data-target="o-body">Copy email</button><button id="shuffle" class="copy" type="button">Shuffle wording</button><span id="copy-status" class="status" aria-live="polite"></span></div>
+  <div id="dest-send" class="dest send" hidden></div>
+  <div class="row"><button class="copy" data-target="o-body">Copy email</button><button id="shuffle" class="copy" type="button">Shuffle</button><span id="copy-status" class="status" aria-live="polite"></span></div>
   <div class="row remind">Remind me to check the report: <a href="#" id="ics-link">calendar file (.ics)</a> · <a href="#" id="gcal-link" target="_blank" rel="noopener">Google Calendar</a></div>
 </div>
+
+<h2>Change what it says <span class="hint">(optional)</span></h2>
+<p class="muted">The email above already has a random mix of concerns and requests. Change it here if you like. Every change rebuilds the email.</p>
+<h3>What bothers you</h3>
+<p class="muted">A random one to three start ticked. Tick any that fit, add your own, or both. These are your views, so there's nothing to look up.</p>
+<div id="worries" class="concern"></div>
+
+<h3>What to ask for in the report</h3>
+<p class="muted">Each one asks the department to show in its next report that it did what AB 481 requires. They're safe to send whatever your department has or hasn't done. Each visitor starts with a random four to six ticked, so between them, a group of senders covers all ten.</p>
+<div id="concerns"></div>
 
 <h2>The law</h2>
 <p>AB 481 (Stats. 2021, ch. 406) is codified at California Government Code

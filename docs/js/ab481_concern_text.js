@@ -69,6 +69,14 @@
       "|" +
         "{I'd ask for|Please send} a written reply {confirming|that confirms} {that you've|you have} @LOGGED this as an AB 481 {concern|complaint or concern} and that {it will appear|it'll be summarized} in @RPTY{, along with a reference number if you have one|}. {It would also help to know|Please also let me know|I'd also like to hear} who {is handling|will answer} {my requests|the requests above} and {roughly when|when} I can expect {a response|an answer}. @TIMELY" +
       "}",
+    // Greeting when the department's name isn't filled in.
+    GREETING_ANON: "{Hello,|Hi,|Good day,|To whom it may concern:|Dear department staff,|Hello there,}",
+    // The closing as a list: intro, three items, then @TIMELY.
+    CLOSE_LIST_INTRO: "{Please reply in writing to confirm:|Please reply in writing and confirm these three things.|Could you reply in writing to confirm the following?|In your written reply, please confirm:|Please confirm in writing:}",
+    CLOSE_FIRST: "{That you received this and @LOGGED it as an AB 481 concern{, with a reference number if you use them| (and any reference number)|}.|That this was {received|received and @LOGGED} as an AB 481 concern{, plus a reference number if you assign one|}.}",
+    CLOSE_SECOND: "{That it will be {summarized|included|counted} in @RPTY.|That @RPTY will {include|summarize} it.}",
+    CLOSE_THIRD: "{Who will {respond to|follow up on|answer} {the requests above|my requests}, and {by when|when|roughly when}.|{Who is handling|Who will handle} {my requests|these requests}, and when I can expect {a response|an answer}.}",
+    W_LIST_INTRO: "{My concerns:|What concerns me:|Here's what concerns me.|A few things worry me.|I have a few concerns.|What bothers me:}",
     SIGNOFF: "{Thank you,|Thanks,|Sincerely,|Regards,|Best,|Best regards,|Thank you for your time,|Respectfully,|Thanks very much,|With thanks,}",
 
     // ---- Worries (the sender's own views) ----
@@ -165,6 +173,7 @@
     {
       id: "approval",
       title: "Show that the council or board approved it",
+      labels: ["Approval", "Ordinance and approval", "What was approved"],
       what: "Asks for the ordinance number and date, and each model it covers.",
       text:
         "{?{Residents should be able to see|I'd like to see|It should be easy to see|I want to know} {exactly |}what the $BODY {approved|actually approved|signed off on|authorized}. }" +
@@ -175,6 +184,7 @@
     {
       id: "renewal",
       title: "Hold the yearly renewal vote",
+      labels: ["Yearly renewal vote", "Annual renewal", "Renewal vote"],
       what: "Asks for a real vote each year, not just \"received and filed.\"",
       text:
         "{?{@Law doesn't let an approval run {forever|indefinitely}.|An approval under @LAW isn't permanent.|A one-time approval isn't enough under @LAW.|{This|The approval} is supposed to come up for a vote every year.|The yearly renewal is the public's main check on this equipment.} }" +
@@ -186,6 +196,7 @@
     {
       id: "drones",
       title: "Report how drones are used",
+      labels: ["Drone use", "How drones are used", "Drone flights"],
       what: "Asks for flight counts by purpose, and whether drones are sent to calls.",
       text:
         "{?{I want to understand how drones are actually used here.|I'd like a clearer picture of how drones are used locally.|Drones are the part of this I care most about.|I'd like real numbers on drone use.|Drone use is what I most want to understand.} }" +
@@ -197,6 +208,7 @@
     {
       id: "cost",
       title: "Count the full cost",
+      labels: ["Full cost", "Cost", "Staff time and cost"],
       what: "Asks that officer time and overtime be counted.",
       text:
         "{?{Equipment costs more than its price tag.|The real cost of this equipment includes staff time.|I'd like to know what this equipment really costs the public.|Staff time is part of the cost too.|Officer hours are a real cost.} }" +
@@ -206,6 +218,7 @@
     {
       id: "channel",
       title: "A real way to file concerns",
+      labels: ["Filing concerns", "Complaint process", "How to raise concerns"],
       what: "Asks the department to publish how residents file AB 481 concerns.",
       text:
         "{?{It should be easy for residents to raise concerns like this one.|Residents need a clear way to raise concerns like this.|There should be an obvious place to send concerns like mine.|People shouldn't have to guess where to send this.} }" +
@@ -215,6 +228,7 @@
     {
       id: "posting",
       title: "Post the report and hold the public meeting",
+      labels: ["Posting and public meeting", "Report and community meeting", "Public access"],
       what: "Asks for the report online and a community meeting within 30 days.",
       text:
         "{?{People can't weigh in on a report they can't find.|I'd like to be able to find and read the report.|I'd like to attend the community meeting on the report.|I want to be able to read the report and ask about it.} }" +
@@ -225,6 +239,7 @@
     {
       id: "collab",
       title: "Other agencies' equipment used here",
+      labels: ["Other agencies\x27 equipment", "Outside agencies", "Shared equipment"],
       what: "Asks the report to cover sheriff or neighboring-agency drones used locally.",
       text:
         "{?{Equipment from neighboring agencies can be used here too.|Other agencies' drones and equipment can be used here too.|This applies to other agencies' equipment as well.|The rules cover borrowed and shared equipment too.} }" +
@@ -234,6 +249,7 @@
     {
       id: "audits",
       title: "Audits and policy violations",
+      labels: ["Audits", "Audits and violations", "Oversight"],
       what: "Asks whether anyone checked that the equipment was used by the rules.",
       text:
         "{?{A report that says there were no violations only means something if someone looked.|I'd like to know who checks that this equipment is used by the rules.|Rules only matter if someone checks them.|I'd like to know whether anyone checks how this equipment is used.} }" +
@@ -244,6 +260,7 @@
     {
       id: "exigent",
       title: "No emergency loophole",
+      labels: ["Emergency use", "Emergency exceptions", "No emergency loophole"],
       what: "Asks whether the policy lets the department skip approval in emergencies.",
       text:
         "{?{Some use policies let a department skip approval \"in exigent circumstances.\"|Some policies have an emergency exception written in.|I'm concerned about emergency exceptions in use policies.} }" +
@@ -254,6 +271,7 @@
     {
       id: "openended",
       title: "A closed list of uses",
+      labels: ["Allowed uses", "Open-ended uses", "A closed list of uses"],
       what: "Asks that \"including but not limited to\" come out of the list of allowed uses.",
       text:
         "{?{A use policy should say what the equipment can be used for, and stop there.|The list of allowed uses should actually limit something.|An open-ended list of uses isn't much of a limit.} }" +
@@ -360,63 +378,213 @@
     return items[items.length - 1].id;
   }
 
-  // fields: {AGENCY, BODY, PLACE, DATE, YEAR, NAME, CONTACT}
+  // fields: {AGENCY, BODY, PLACE, DATE, YEAR, NAME, CONTACT}; any may be "".
+  // A blank field gets wording that reads naturally, never a [PLACEHOLDER].
+  function resolveFields(f) {
+    const t = (v) => (v || "").trim();
+    const agency = t(f.AGENCY);
+    return {
+      AGENCY: agency || "the department",
+      BODY: t(f.BODY) || guessBody(agency),
+      PLACE: t(f.PLACE) || "the department's jurisdiction",
+      DATE: t(f.DATE), YEAR: t(f.YEAR),
+      NAME: t(f.NAME), CONTACT: t(f.CONTACT),
+      known: { AGENCY: !!agency, PLACE: !!t(f.PLACE) },
+    };
+  }
+
+  // Who approves the policy, when the sender left it blank.
+  function guessBody(agency) {
+    if (/sheriff/i.test(agency)) return "Board of Supervisors";
+    if (/\b(city|town)\b|police department|\bpd\b/i.test(agency) && !/transit|bart|universit|college|campus|district|park|port|airport|school/i.test(agency)) return "city council";
+    return "governing body";
+  }
+
+  // ---- Layout ----
+  // Each email also gets its own look: requests as paragraphs or a list
+  // (numbers, letters or bullets, sometimes indented), short labels or none,
+  // concerns as a paragraph or bullets, and the closing as prose or a list.
+  const ORDERED = ["1.", "1)", "(1)", "a.", "a)"];
+  const BULLETS = ["-", "•", "*"];
+  const LABEL_STYLES = [
+    { id: "none", weight: 40 }, { id: "colon", weight: 25 }, { id: "period", weight: 12 },
+    { id: "caps", weight: 10 }, { id: "dash", weight: 8 }, { id: "star", weight: 5 },
+  ];
+
+  function pickLayout(seed) {
+    const r = rngFor(seed, "layout");
+    const pick = (arr) => arr[Math.floor(r() * arr.length)];
+    const ordered = r() < 0.6;
+    return {
+      askList: r() < 0.55,
+      marker: ordered ? pick(ORDERED) : pick(BULLETS),
+      indent: pick(["", "", "", "\t", "  "]),
+      spaced: r() < 0.6,
+      label: weighted(r, LABEL_STYLES),
+      worryList: r() < 0.3,
+      worryMarker: pick(BULLETS),
+      closeList: r() < 0.3,
+    };
+  }
+
+  function markerAt(style, i) {
+    if (BULLETS.includes(style)) return style;
+    return style.replace(/[1a]/, /a/.test(style) ? String.fromCharCode(97 + i) : String(i + 1));
+  }
+
+  function renderList(items, style, layout) {
+    return items.map((t, i) => `${layout.indent}${markerAt(style, i)} ${t}`).join(layout.spaced ? "\n\n" : "\n");
+  }
+
+  function withLabel(label, text, style) {
+    switch (style) {
+      case "colon": return `${label}: ${text}`;
+      case "period": return `${label}. ${text}`;
+      case "caps": return `${label.toUpperCase()}: ${text}`;
+      case "dash": return `${label} - ${text}`;
+      case "star": return `*${label}*: ${text}`;
+      default: return text;
+    }
+  }
+
   // picked: {worries: [index…] (in display order), own: string, asks: [id…]}
-  function compose(seed, fields, picked) {
+  // subjectSeed (optional) lets the page shuffle the subject on its own.
+  function compose(seed, rawFields, picked, subjectSeed) {
+    const fields = resolveFields(rawFields);
     const frame = rngFor(seed, "frame");
     const ctx = { fields, citeStyle: weighted(frame, CITE_STYLES) };
-    const listMode = frame() < 0.3;
+    const layout = pickLayout(seed);
     const askFirst = frame() < 0.2;
     const g = (src, key) => gen(src, seed, key, ctx);
+    // A block is a paragraph, or an intro line that a list follows directly.
+    const blocks = [];
 
     // Worries: shuffled order, own words first.
     const order = shuffleBy(picked.worries.slice(), rngFor(seed, "worry-order"));
     const sentences = order.map((i) => g(WORRIES[i].text, "w" + i));
     if (picked.own) sentences.unshift(picked.own);
-    let worryPara = null;
+    const worryBlocks = [];
     if (sentences.length) {
-      const suffix = sentences.length > 1 || (picked.own && picked.own.length > 140) ? "@W_SUFFIX_MANY" : "@W_SUFFIX_ONE";
-      worryPara = (g("@W_INTRO", "wi") + " " + sentences.join(" ") + " " + g(suffix, "ws")).replace(/ {2,}/g, " ").trim();
+      const suffix = g(sentences.length > 1 || (picked.own && picked.own.length > 140) ? "@W_SUFFIX_MANY" : "@W_SUFFIX_ONE", "ws");
+      if (layout.worryList && sentences.length > 1) {
+        worryBlocks.push(introAndList(g("@W_LIST_INTRO", "wli"), renderList(sentences, layout.worryMarker, { indent: "", spaced: false })));
+        worryBlocks.push(suffix);
+      } else {
+        worryBlocks.push((g("@W_INTRO", "wi") + " " + sentences.join(" ") + " " + suffix).replace(/ {2,}/g, " ").trim());
+      }
     }
 
     const askIds = shuffleBy(picked.asks.slice(), rngFor(seed, "ask-order"));
-    const askParas = askIds.map((id) => g(ASKS.find((a) => a.id === id).text, "a-" + id));
+    const askParas = askIds.map((id) => {
+      const a = ASKS.find((x) => x.id === id);
+      const label = a.labels[Math.floor(rngFor(seed, "lab-" + id)() * a.labels.length)];
+      return withLabel(label, g(a.text, "a-" + id), layout.label);
+    });
 
-    const paras = [];
-    if (worryPara && !askFirst) paras.push(worryPara);
+    if (!askFirst) blocks.push(...worryBlocks);
     if (askParas.length) {
-      if (listMode && askParas.length > 1) {
-        paras.push(g("@LIST_INTRO", "li"));
-        askParas.forEach((p, i) => paras.push(`${i + 1}. ${p}`));
+      if (layout.askList && askParas.length > 1) {
+        blocks.push(introAndList(g("@LIST_INTRO", "li"), renderList(askParas, layout.marker, layout)));
       } else {
-        if (worryPara && !askFirst && frame() < 0.5) paras.push(g("@ASK_INTRO", "ai"));
-        paras.push(...askParas);
+        if (worryBlocks.length && !askFirst && frame() < 0.5) blocks.push(g("@ASK_INTRO", "ai"));
+        blocks.push(...askParas);
       }
     }
-    if (worryPara && askFirst) paras.push(worryPara);
-    if (!paras.length) paras.push("[PICK WHAT BOTHERS YOU OR AT LEAST ONE REQUEST ABOVE]");
+    if (askFirst) blocks.push(...worryBlocks);
 
     const opening = g("@OPENING", "open");
     const why = g("@WHY_NOW", "why");
     const head = frame() < 0.35 ? [opening + " " + why] : [opening, why];
 
-    const lines = [g("@GREETING", "greet"), "", ...head.flatMap((p) => [p, ""]), ...paras.flatMap((p) => [p, ""]),
-      g("@CLOSING", "close"), "", g("@SIGNOFF", "sign"), fields.NAME];
-    if (fields.CONTACT) lines.push(fields.CONTACT);
+    let closing;
+    if (layout.closeList) {
+      const style = BULLETS.includes(layout.marker) ? "1." : layout.marker;
+      const items = [g("@CLOSE_FIRST", "c1"), g("@CLOSE_SECOND", "c2"), g("@CLOSE_THIRD", "c3")];
+      closing = [introAndList(g("@CLOSE_LIST_INTRO", "cli"), renderList(items, style, layout)), g("@TIMELY", "ct")];
+    } else {
+      closing = [g("@CLOSING", "close")];
+    }
+
+    // No name: no sign-off at all (the page warns about it).
+    const sign = [];
+    if (fields.NAME) sign.push(g("@SIGNOFF", "sign"), fields.NAME);
+    if (fields.CONTACT) sign.push(fields.CONTACT);
+
+    const greeting = g(fields.known.AGENCY ? "@GREETING" : "@GREETING_ANON", "greet");
+    const parts = [greeting, ...head, ...blocks, ...closing];
+    if (sign.length) parts.push(sign.join("\n"));
 
     return {
-      subject: pickSubject(seed, ctx),
-      body: lines.join("\n"),
+      subject: pickSubject(subjectSeed || seed, ctx),
+      body: parts.join("\n\n"),
       citeStyle: ctx.citeStyle,
+      layout,
+      unsigned: !fields.NAME,
+      empty: !blocks.length,
       preview: (id) => g(ASKS.find((a) => a.id === id).text, "a-" + id),
     };
+
+    function introAndList(intro, list) {
+      return intro + (/:$/.test(intro) ? "\n" : "\n\n") + list;
+    }
+  }
+
+  // ---- Rich-text copy ----
+  // Turns the plain email (as generated, or as the sender edited it) into
+  // simple HTML for the clipboard, so a paste into Gmail or Outlook gets real
+  // lists and bold labels. Plain text goes on the clipboard alongside it.
+  const LABEL_SET = new Set(ASKS.flatMap((a) => a.labels.map((l) => l.toLowerCase())));
+  const ITEM_RE = /^[\t ]*(?:(\d{1,2})[.)]|\((\d{1,2})\)|([a-j])[.)]|([-•*]))[\t ]+(.*)$/;
+
+  function esc(s) {
+    return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  function inlineHtml(s) {
+    const m = /^(\*?)([A-Za-z' -]{2,40}?)\1(:| -|\.)[\t ]+/.exec(s);
+    if (m && LABEL_SET.has(m[2].toLowerCase())) {
+      const rest = esc(s.slice(m[0].length));
+      return m[3] === " -" ? `<b>${esc(m[2])}</b> - ${rest}` : `<b>${esc(m[2] + m[3])}</b> ${rest}`;
+    }
+    return esc(s);
+  }
+
+  function toHtml(plain) {
+    const out = [];
+    let para = [];
+    let list = null; // {tag, type, items}
+    const flushPara = () => { if (para.length) out.push(`<p>${para.map(inlineHtml).join("<br>")}</p>`); para = []; };
+    const flushList = () => {
+      if (!list) return;
+      const type = list.type ? ` type="${list.type}"` : "";
+      out.push(`<${list.tag}${type}>${list.items.map((t) => `<li>${inlineHtml(t)}</li>`).join("")}</${list.tag}>`);
+      list = null;
+    };
+    for (const line of plain.replace(/\r\n?/g, "\n").split("\n")) {
+      const m = ITEM_RE.exec(line);
+      if (m) {
+        flushPara();
+        const tag = m[4] ? "ul" : "ol";
+        const type = m[3] ? "a" : "";
+        if (list && (list.tag !== tag || list.type !== type)) flushList();
+        if (!list) list = { tag, type, items: [] };
+        list.items.push(m[5]);
+      } else if (!line.trim()) {
+        flushPara(); // a blank line between list items keeps the list going
+      } else {
+        flushList();
+        para.push(line.trim());
+      }
+    }
+    flushPara();
+    flushList();
+    return `<div>${out.join("")}</div>`;
   }
 
   function pickSubject(seed, ctx) {
-    const known = (v) => v && !v.startsWith("[");
     const pool = SUBJECTS_GENERIC
-      .concat(known(ctx.fields.PLACE) ? SUBJECTS_PLACE : [])
-      .concat(known(ctx.fields.AGENCY) ? SUBJECTS_AGENCY : []);
+      .concat(ctx.fields.known.PLACE ? SUBJECTS_PLACE : [])
+      .concat(ctx.fields.known.AGENCY ? SUBJECTS_AGENCY : []);
     const rng = rngFor(seed, "subj");
     return finish(pool[Math.floor(rng() * pool.length)], ctx);
   }
@@ -429,5 +597,5 @@
     return arr;
   }
 
-  root.AB481Text = { RULES, WORRIES, ASKS, compose, expand, rngFor, shuffleBy };
+  root.AB481Text = { RULES, WORRIES, ASKS, compose, toHtml, expand, rngFor, shuffleBy };
 })(typeof window !== "undefined" ? window : globalThis);

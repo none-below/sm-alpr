@@ -7,18 +7,20 @@
 (function () {
   "use strict";
 
-  const { WORRIES, ASKS, compose, rngFor, shuffleBy } = window.AB481Text;
+  const { WORRIES, ASKS, compose, toHtml, rngFor, shuffleBy } = window.AB481Text;
 
   const $ = (id) => document.getElementById(id);
   const val = (id) => $(id).value.trim();
 
   let seed = null;
+  let subjectSeed = null;
 
-  function newSeed() {
+  function randomSeed() {
     const a = new Uint32Array(2);
     crypto.getRandomValues(a);
-    seed = a[0].toString(36) + a[1].toString(36);
+    return a[0].toString(36) + a[1].toString(36);
   }
+  function newSeed() { seed = randomSeed(); }
 
   // A random 4-6 of the requests start ticked, so a group of senders covers
   // every item between them without each email carrying all ten.
@@ -36,21 +38,21 @@
 
   function prettyDate(iso) {
     const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
-    if (!m) return "[DATE]";
+    if (!m) return prettyDate(todayISO());
     const d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
     return d.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
   }
 
+  // Raw form values; blank ones are left blank; the grammar words around them.
   function fields() {
-    const date = val("f-date");
-    const m = /^(\d{4})-/.exec(date);
+    const date = /^\d{4}-\d{2}-\d{2}$/.test(val("f-date")) ? val("f-date") : todayISO();
     return {
-      AGENCY: val("f-agency").replace(/^the\s+/i, "") || "[DEPARTMENT]",
-      BODY: val("f-body") || "[CITY COUNCIL / BOARD OF SUPERVISORS]",
-      PLACE: val("f-place") || "[CITY OR COUNTY]",
+      AGENCY: val("f-agency").replace(/^the\s+/i, ""),
+      BODY: val("f-body"),
+      PLACE: val("f-place"),
       DATE: prettyDate(date),
-      YEAR: m ? m[1] : "[YEAR]",
-      NAME: val("f-name") || "[YOUR NAME]",
+      YEAR: date.slice(0, 4),
+      NAME: val("f-name"),
       CONTACT: val("f-contact"),
     };
   }
@@ -63,12 +65,19 @@
     };
   }
 
+  // Warnings above the email: no name (so no sign-off), nothing picked, or
+  // a [BRACKETED] blank left in a hand-edited email.
+  let lastOut = null;
   function showBlanks() {
+    const notes = [];
+    if (lastOut && lastOut.unsigned) notes.push("No name entered, so the email ends without a sign-off. Add your name above if you want to sign it.");
+    if (lastOut && lastOut.empty) notes.push("Nothing is picked yet. Tick something that bothers you or a request, or the email only asks for the concern to be logged.");
     const text = $("o-subject").value + "\n" + $("o-body").value;
     const found = [...new Set(text.match(/\[[^\]\n]+\]/g) || [])];
+    if (found.length) notes.push(`Fill in or delete before sending: ${found.join("  ·  ")}`);
     const box = $("blanks");
-    box.hidden = !found.length;
-    box.textContent = found.length ? `Still to fill in (${found.length}): ` + found.join("  ·  ") : "";
+    box.hidden = !notes.length;
+    box.replaceChildren(...notes.map((t) => el("div", {}, t)));
   }
 
   function renderWorries() {
@@ -121,19 +130,30 @@
     }
   }
 
+  // A random 1-3 of the worries start ticked too, so someone who changes
+  // nothing still sends an email with views in it.
+  function worriesForSeed() {
+    const rng = rngFor(seed, "worry-ticks");
+    const idx = shuffleBy(WORRIES.map((_, i) => i), rng);
+    return new Set(idx.slice(0, 1 + Math.floor(rng() * 3)));
+  }
+
   function applyTicks() {
+    const worries = worriesForSeed();
+    WORRIES.forEach((_, i) => { $("w-" + i).checked = worries.has(i); });
     const ticked = tickedForSeed();
     for (const c of ASKS) $("c-" + c.id).checked = ticked.has(c.id);
   }
 
   function sync() {
     const p = picked();
-    const out = compose(seed, fields(), p);
+    const out = compose(seed, fields(), p, subjectSeed);
     $("worries").classList.toggle("on", Boolean(p.worries.length || p.own));
     for (const c of ASKS) {
       $("c-" + c.id).closest(".concern").classList.toggle("on", $("c-" + c.id).checked);
       document.querySelector(`.preview[data-id="${c.id}"]`).textContent = out.preview(c.id);
     }
+    lastOut = out;
     $("o-subject").value = out.subject;
     $("o-body").value = out.body;
     showBlanks();
@@ -146,11 +166,11 @@
   function reminderInfo() {
     const f = fields();
     const year = /^\d{4}$/.test(f.YEAR) ? Number(f.YEAR) : new Date().getFullYear();
-    const agency = f.AGENCY.startsWith("[") ? "your police department or sheriff" : f.AGENCY;
+    const agency = f.AGENCY || "your police department or sheriff";
     const entry = current ? directory[current.idx] : null;
     const lines = [
-      `You sent ${agency} an AB 481 concern on ${f.DATE.startsWith("[") ? "[date]" : f.DATE}.`,
-      `Its annual military equipment report covering ${year} usually goes to the ${f.BODY.startsWith("[") ? "council or board" : f.BODY} between February and April.`,
+      `You sent ${agency} an AB 481 concern on ${f.DATE}.`,
+      `Its annual military equipment report covering ${year} usually goes to the ${f.BODY || "council or board"} between February and April.`,
       "Look for it on the agenda or the department's AB 481 page, and check whether your concern is summarized.",
       "If it isn't, say so in public comment at that meeting.",
     ];
@@ -217,15 +237,26 @@
     setTimeout(() => { status.textContent = ""; }, 2500);
   }
 
+  // The email goes on the clipboard twice: plain text, and simple HTML with
+  // real lists and bold labels, which Gmail and Outlook use when pasting.
   async function copy(targetId) {
-    const el = $(targetId);
+    const box = $(targetId);
+    const text = box.value;
     try {
-      await navigator.clipboard.writeText(el.value);
+      if (targetId === "o-body" && window.ClipboardItem && navigator.clipboard.write) {
+        await navigator.clipboard.write([new ClipboardItem({
+          "text/plain": new Blob([text], { type: "text/plain" }),
+          "text/html": new Blob([toHtml(text)], { type: "text/html" }),
+        })]);
+      } else {
+        await navigator.clipboard.writeText(text);
+      }
     } catch (e) {
-      el.select();
+      box.select();
       document.execCommand("copy");
     }
-    flash(targetId === "o-subject" ? "Subject copied." : "Email copied.");
+    const warn = /\[[^\]\n]+\]/.test(text) ? " It still has a [blank] in it." : "";
+    flash((targetId === "o-subject" ? "Subject copied." : "Email copied.") + warn);
   }
 
   // ---- Bay Area directory (data/ab481_directory.json) ----
@@ -257,7 +288,8 @@
         group: REGIONAL.has(a.kind) ? "other" : "city",
       });
       if (a.kind === "sheriff") {
-        add(a.county === "San Francisco" ? "San Francisco (Sheriff)" : `Unincorporated ${countyLabel(a.county)}`, a.place);
+        out.push({ label: a.name, place: a.place, idx: i, county: a.county, agency: a.name, group: "county" });
+        if (a.county !== "San Francisco") add(`Unincorporated ${countyLabel(a.county)}`, a.place);
       } else if (!a.place.includes(", ")) {
         add(a.place, a.place);
       }
@@ -285,7 +317,11 @@
     for (const c of [...new Set(directory.map((a) => a.county))].sort()) {
       county.append(el("option", { value: c }, countyLabel(c)));
     }
-    county.addEventListener("change", () => fillCities(county.value));
+    county.append(el("option", { value: "other" }, "Other (outside the Bay Area)"));
+    county.addEventListener("change", () => {
+      if (county.value === "other") { otherCounty(); return; }
+      fillCities(county.value);
+    });
     $("f-city").addEventListener("change", () => {
       const v = $("f-city").value;
       if (v !== "") choose(choices[Number(v)], false);
@@ -298,12 +334,26 @@
     search.addEventListener("blur", () => setTimeout(hideResults, 150));
   }
 
+  // Outside the Bay Area: no directory entry, so clear what a pick filled
+  // in and let the sender type their department.
+  function otherCounty() {
+    fillCities("");
+    if (current) {
+      for (const id of ["f-agency", "f-body", "f-place"]) $(id).value = "";
+      current = null;
+      $("f-search").value = "";
+    }
+    for (const id of ["dest", "dest-send"]) { $(id).hidden = true; $(id).replaceChildren(); }
+    sync();
+    $("f-agency").focus();
+  }
+
   function fillCities(county, selectedIdx) {
     const city = $("f-city");
     city.replaceChildren(el("option", { value: "" }, "City or area…"));
     city.disabled = !county;
     if (!county) return;
-    const groups = { city: el("optgroup", { label: "Cities and areas" }), other: el("optgroup", { label: "Transit, campus and park police" }) };
+    const groups = { county: el("optgroup", { label: "County" }), city: el("optgroup", { label: "Cities and areas" }), other: el("optgroup", { label: "Transit, campus and park police" }) };
     choices.forEach((c, i) => {
       if (c.county !== county) return;
       const o = el("option", { value: String(i) }, c.text);
@@ -319,9 +369,22 @@
     const hits = choices
       .map((c, i) => ({ c, i }))
       .filter(({ c }) => tokens.every((t) => c.hay.split(/[\s/(),.'-]+/).some((w) => w.startsWith(t))));
-    const first = tokens[0];
-    hits.sort((a, b) => (b.c.label.toLowerCase().startsWith(first) - a.c.label.toLowerCase().startsWith(first)) || a.c.label.localeCompare(b.c.label));
-    return hits.slice(0, 10);
+    // Best first: the place or agency named by what was typed, then other
+    // names containing it, then places that only match on their county.
+    const phrase = tokens.join(" ");
+    const words = (s) => s.toLowerCase().split(/[\s/(),.'-]+/);
+    const score = (c) => {
+      const label = c.label.toLowerCase();
+      const agency = c.agency.toLowerCase();
+      if (label === phrase) return 6;
+      if (label.startsWith(phrase)) return c.group === "county" ? 5 : 4;
+      if (agency.startsWith(phrase)) return 3;
+      if (tokens.every((t) => words(`${label} ${agency}`).some((w) => w.startsWith(t)))) return 2;
+      return 0;
+    };
+    hits.forEach((h) => { h.s = score(h.c); });
+    hits.sort((a, b) => (b.s - a.s) || a.c.label.localeCompare(b.c.label));
+    return hits.slice(0, 12);
   }
 
   function showResults(q) {
@@ -393,7 +456,11 @@
   }
 
   function renderDest(a) {
-    const dest = $("dest");
+    fillDest($("dest"), a, true);
+    fillDest($("dest-send"), a, false);
+  }
+
+  function fillDest(dest, a, full) {
     dest.replaceChildren();
     if (a.to && a.to_type === "email") {
       dest.append(el("div", { class: "line" }, el("span", { class: "k" }, "To:"), el("code", {}, a.to), copyButton(a.to)));
@@ -403,14 +470,19 @@
     } else if (a.to) {
       dest.append(el("div", { class: "line" }, el("span", { class: "k" }, "Mail:"), a.to));
     } else {
-      dest.append(el("div", { class: "line" }, "We haven't verified an address for this department yet. Use the contact page on its website."));
+      // Checked but no usable address (none published, or only one officer's
+      // own inbox), versus not checked yet.
+      dest.append(el("div", { class: "line" }, a.source
+        ? "We didn't find a general address for this department. Use the contact page on its website, or hand it in at the front desk."
+        : "We haven't verified an address for this department yet. Use the contact page on its website."));
     }
     if (a.cc) {
       dest.append(el("div", { class: "line" }, el("span", { class: "k" }, "Cc:"), el("code", {}, a.cc), copyButton(a.cc)));
     }
+    if (!full) { dest.hidden = false; return; }
     if (a.ab481_route === true) {
       dest.append(el("div", { class: "flag" }, "This department publishes a contact for AB 481 concerns."));
-    } else if (a.ab481_route === false) {
+    } else if (a.ab481_route === false && a.to) {
       dest.append(el("div", { class: "flag" }, "We didn't find a contact for AB 481 concerns, so this is the department's general address. Ask for it to be logged as an AB 481 concern, as the email does."));
     }
     if (a.source) {
@@ -421,6 +493,7 @@
 
   function init() {
     newSeed();
+    subjectSeed = randomSeed();
     loadDirectory();
     $("f-date").value = todayISO();
     renderWorries();
@@ -438,7 +511,12 @@
       newSeed();
       applyTicks();
       sync();
-      flash("Wording shuffled.");
+      flash("Email shuffled.");
+    });
+    $("shuffle-subject").addEventListener("click", () => {
+      subjectSeed = randomSeed();
+      sync();
+      flash("Subject shuffled.");
     });
     sync();
   }
