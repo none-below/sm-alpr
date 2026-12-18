@@ -69,6 +69,9 @@
       "|" +
         "{I'd ask for|Please send} a written reply {confirming|that confirms} {that you've|you have} @LOGGED this as an AB 481 {concern|complaint or concern} and that {it will appear|it'll be summarized} in @RPTY{, along with a reference number if you have one|}. {It would also help to know|Please also let me know|I'd also like to hear} who {is handling|will answer} {my requests|the requests above} and {roughly when|when} I can expect {a response|an answer}. @TIMELY" +
       "}",
+    // Every email says this, since some departments route concerns to
+    // internal affairs or an officer complaint inbox.
+    NOT_OFFICER: "{{{This|My concern|What I'm raising} is|{This email|My email} is} about {the equipment|this equipment|the department's equipment|military equipment} {and how it's {governed|used|overseen}|and the rules for it|}, not {a complaint about|a complaint against|the conduct of} {any officer|an individual officer|a particular officer|any one officer}.|{To be clear|Just to be clear|For clarity}, {this|my concern} {isn't|is not} a complaint {about|against} {any officer|an individual officer|a specific officer}{. It's about| but about} {the equipment|the equipment and how it's used|policy and equipment}.|{It concerns|This concerns|This is a concern about} {the equipment|the equipment and its rules|equipment and policy}, not {any officer's conduct|any individual officer|the conduct of any officer}.}",
     // Greeting when the department's name isn't filled in.
     GREETING_ANON: "{Hello,|Hi,|Good day,|To whom it may concern:|Dear department staff,|Hello there,}",
     // The closing as a list: intro, three items, then @TIMELY.
@@ -493,7 +496,7 @@
     }
     if (askFirst) blocks.push(...worryBlocks);
 
-    const opening = g("@OPENING", "open");
+    const opening = g("@OPENING", "open") + " " + g("@NOT_OFFICER", "notoff");
     const why = g("@WHY_NOW", "why");
     const head = frame() < 0.35 ? [opening + " " + why] : [opening, why];
 

@@ -27,6 +27,7 @@ const CHECKS = [
   ["punctuation", (t) => /\.\.|(?<!\n) ,|,,|[a-z]\. [a-z]/.test(t)],
   ["bad article", (t) => /\bthe the\b|Dear the |To the the /i.test(t)],
   ["law twice", (t) => /AB 481\. (Under|By) AB 481/.test(t)],
+  ["no 'not about an officer' line", (t) => !/officer/.test(t)],
   ["ambiguous year", (t) => /\bthe 20\d\d (report|annual|military|AB 481 report)/i.test(t)],
 ];
 

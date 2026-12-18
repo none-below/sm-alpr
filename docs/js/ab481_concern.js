@@ -586,7 +586,7 @@
         : "We didn't find a contact for AB 481 concerns, so this is the department's general or complaints address. The email asks for it to be logged as an AB 481 concern about equipment, not a complaint about an officer."));
     }
     if (a.source) {
-      dest.append(el("div", { class: "src" }, "Source: ", el("a", { href: a.source, target: "_blank", rel: "noopener" }, "agency page"), ` · checked ${a.checked}`));
+      dest.append(el("div", { class: "src" }, "Source: ", el("a", { href: a.source, target: "_blank", rel: "noopener" }, "where we found it"), ` · checked ${a.checked}`));
     }
     if (a.to || a.cc) dest.append(el("div", { class: "src" }, caveat));
     if (site) dest.append(site);
