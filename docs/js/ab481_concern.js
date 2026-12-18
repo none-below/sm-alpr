@@ -542,6 +542,9 @@
     } else if (a.to && a.to_type === "web_form") {
       dest.append(el("div", { class: "line" }, el("span", { class: "k" }, "Send:"),
         "paste the email into ", el("a", { href: a.to, target: "_blank", rel: "noopener" }, "this form"), "."));
+    } else if (a.to && a.to_type === "contact_page") {
+      dest.append(el("div", { class: "line" }, el("span", { class: "k" }, "Send:"),
+        "we didn't find a general email for concerns. Use the contact options on ", el("a", { href: a.to, target: "_blank", rel: "noopener" }, "this page"), "."));
     } else if (a.to) {
       dest.append(el("div", { class: "line" }, el("span", { class: "k" }, "Mail:"), a.to));
     } else {
