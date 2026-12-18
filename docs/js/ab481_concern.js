@@ -362,7 +362,9 @@
       current = null;
       $("f-search").value = "";
     }
-    for (const id of ["dest", "dest-send"]) { $(id).hidden = true; $(id).replaceChildren(); }
+    $("dest").hidden = true;
+    $("dest").replaceChildren();
+    genericDest();
     sync();
     $("f-agency").focus();
   }
@@ -474,6 +476,16 @@
     if (fromSearch) $("f-search").blur();
   }
 
+  // Before a department is picked (or outside the Bay Area): say where to
+  // find the addresses instead of leaving the spot by the subject empty.
+  function genericDest() {
+    const d = $("dest-send");
+    d.replaceChildren(
+      el("div", { class: "line" }, el("span", { class: "k" }, "To:"), "the department's email, from its website's contact page"),
+      el("div", { class: "line" }, el("span", { class: "k" }, "Cc:"), "your city clerk (for a sheriff, the clerk of the board of supervisors)"));
+    d.hidden = false;
+  }
+
   function renderDest(a) {
     fillDest($("dest"), a, true);
     fillDest($("dest-send"), a, false);
@@ -497,6 +509,8 @@
     }
     if (a.cc) {
       dest.append(el("div", { class: "line" }, el("span", { class: "k" }, "Cc:"), el("code", {}, a.cc), copyButton(a.cc)));
+    } else if (!full) {
+      dest.append(el("div", { class: "line" }, el("span", { class: "k" }, "Cc:"), a.kind === "sheriff" ? "the clerk of the board of supervisors" : "your city clerk (optional)"));
     }
     if (!full) { dest.hidden = false; return; }
     if (a.ab481_route === true) {
@@ -513,6 +527,7 @@
   function init() {
     newSeed();
     subjectSeed = randomSeed();
+    genericDest();
     loadDirectory();
     $("f-date").value = todayISO();
     renderWorries();

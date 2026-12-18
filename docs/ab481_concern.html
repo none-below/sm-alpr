@@ -81,7 +81,7 @@
   .dest .flag { color: #374151; margin: 6px 0; }
   .dest .src { color: var(--muted); font-size: 9pt; }
   .dest button.copy { font-size: 9pt; padding: 2px 8px; }
-  .dest.send { margin: 8px 0 0; }
+  .dest.send { margin: 0 0 10px; padding-bottom: 8px; border-bottom: 1px solid var(--border-light); }
   .out { margin-top: 10px; }
   .out label { font-size: 9.5pt; font-weight: 600; color: #374151; }
   .out input, .out textarea {
@@ -161,12 +161,12 @@
 <p class="muted">Each visitor gets a different mix of wording, order and layout (paragraphs, numbered or bulleted lists, short bold headings), so a stack of these emails doesn't read as one form letter. Every version makes the same requests. "Copy email" keeps the lists and bold headings when you paste into Gmail, Outlook or Apple Mail. Click Shuffle for another mix. The body's Shuffle also re-picks the concerns and requests.</p>
 <p id="blanks" class="blanks" hidden></p>
 <div class="out">
+  <div id="dest-send" class="dest send" hidden></div>
   <label for="o-subject">Subject</label>
   <input id="o-subject" readonly>
   <div class="row"><button class="copy" data-target="o-subject">Copy subject</button><button id="shuffle-subject" class="copy" type="button">Shuffle</button></div>
   <label for="o-body">Body <span class="muted">(you can edit it here, but do it last: changing anything on the page rebuilds the email)</span></label>
   <textarea id="o-body" spellcheck="true"></textarea>
-  <div id="dest-send" class="dest send" hidden></div>
   <div class="row"><button class="copy" data-target="o-body">Copy email</button><button id="shuffle" class="copy" type="button">Shuffle</button><span id="copy-status" class="status" aria-live="polite"></span></div>
   <div class="row remind">Remind me to check the report: <a href="#" id="ics-link">calendar file (.ics)</a> · <a href="#" id="gcal-link" target="_blank" rel="noopener">Google Calendar</a></div>
 </div>
