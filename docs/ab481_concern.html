@@ -127,6 +127,7 @@
 <div id="concerns"></div>
 
 <h2>Your email</h2>
+<p class="muted">Each visitor gets a different mix of wording and order, so a stack of these emails doesn't read as one form letter. Every version makes the same requests. Click "Shuffle wording" for another mix.</p>
 <p id="blanks" class="blanks" hidden></p>
 <div class="out">
   <label for="o-subject">Subject</label>
@@ -134,7 +135,7 @@
   <div class="row"><button class="copy" data-target="o-subject">Copy subject</button></div>
   <label for="o-body">Body <span class="muted">(you can edit it here, but finish the fields above first, since changing them rebuilds the email)</span></label>
   <textarea id="o-body" spellcheck="true"></textarea>
-  <div class="row"><button class="copy" data-target="o-body">Copy email</button><span id="copy-status" class="status" aria-live="polite"></span></div>
+  <div class="row"><button class="copy" data-target="o-body">Copy email</button><button id="shuffle" class="copy" type="button">Shuffle wording</button><span id="copy-status" class="status" aria-live="polite"></span></div>
 </div>
 
 <h2>The law</h2>
