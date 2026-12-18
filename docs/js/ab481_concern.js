@@ -80,8 +80,33 @@
     box.replaceChildren(...notes.map((t) => el("div", {}, t)));
   }
 
+  // Gray example text in the own-words box, matched to the first ticked
+  // worry. It's only a placeholder: none of it goes into the email.
+  const OWN_EXAMPLES = [
+    "I don't want a camera in the sky that can see into my yard while my kids play.",
+    "A barking dog or a noise complaint doesn't need a drone. Save them for emergencies where someone could get hurt.",
+    "If a drone records me walking to the store, I want to know who can watch that video and when it gets deleted.",
+    "People should be able to go to a rally without being recorded from above. That could scare people away from speaking up.",
+    "Every year there seem to be more drones and more uses, and I never got a real chance to weigh in.",
+    "I'd rather the money spent on drones go to things that prevent crime in the first place.",
+    "I just don't like the idea of police drones overhead. It changes how it feels to be outside.",
+  ];
+  const OWN_GENERIC = "I don't like the idea of police drones flying over my neighborhood, and I'd like the department to explain why it needs them.";
+
+  function updateOwnExample() {
+    const first = WORRIES.findIndex((_, i) => $("w-" + i).checked);
+    $("own-text").placeholder = "For example: " + (first >= 0 ? OWN_EXAMPLES[first] : OWN_GENERIC);
+  }
+
   function renderWorries() {
     const root = $("worries");
+    const own = el("label", { for: "own-text", class: "own-label" }, "In your own words ",
+      el("span", { class: "hint" }, "(optional; the gray text is only an example and isn't sent)"));
+    const ta = document.createElement("textarea");
+    ta.id = "own-text";
+    ta.rows = 3;
+    ta.addEventListener("input", sync);
+    root.append(own, ta);
     WORRIES.forEach((w, i) => {
       const label = document.createElement("label");
       const cb = document.createElement("input");
@@ -91,13 +116,6 @@
       label.append(cb, document.createTextNode(w.label));
       root.append(label);
     });
-    const ta = document.createElement("textarea");
-    ta.id = "own-text";
-    ta.rows = 3;
-    ta.placeholder = "Or in your own words: I'm concerned about…";
-    ta.setAttribute("aria-label", "Your concern in your own words");
-    ta.addEventListener("input", sync);
-    root.append(ta);
   }
 
   function renderConcerns() {
@@ -154,6 +172,7 @@
       document.querySelector(`.preview[data-id="${c.id}"]`).textContent = out.preview(c.id);
     }
     lastOut = out;
+    updateOwnExample();
     $("o-subject").value = out.subject;
     $("o-body").value = out.body;
     showBlanks();

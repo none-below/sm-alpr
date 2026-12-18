@@ -53,6 +53,10 @@
   .concern details summary { cursor: pointer; font-size: 9pt; color: var(--accent); }
   .concern details .preview { margin-left: 0; }
   .concern .preview { font-size: 9.5pt; color: var(--muted); margin: 6px 0 0 24px; white-space: pre-wrap; }
+  #worries .own-label { display: block; font-weight: 600; margin: 0 0 4px; cursor: default; }
+  #worries .own-label .hint { font-weight: 400; }
+  #worries textarea { margin: 0 0 10px 0; width: 100%; box-sizing: border-box; }
+  #worries textarea::placeholder { color: #9ca3af; font-style: italic; }
   #worries label { font-weight: 400; display: flex; gap: 8px; align-items: baseline; margin: 4px 0; cursor: pointer; }
   .concern textarea {
     display: block; width: calc(100% - 24px); margin: 6px 0 0 24px; box-sizing: border-box;
@@ -170,7 +174,7 @@
 <h2>Change what it says <span class="hint">(optional)</span></h2>
 <p class="muted">The email above already has a random mix of concerns and requests. Change it here if you like. Every change rebuilds the email.</p>
 <h3>What bothers you</h3>
-<p class="muted">A random one to three start ticked. Three or fewer is best. A couple of worries read as your own view, while a long list reads like a form letter. A sentence in your own words helps most. These are your views, so there's nothing to look up.</p>
+<p class="muted">A sentence or two in your own words helps most. Below that, a random one to three worries start ticked. Three or fewer is best. A couple of worries read as your own view, while a long list reads like a form letter. These are your views, so there's nothing to look up.</p>
 <div id="worries" class="concern"></div>
 
 <h3>What to ask for in the report</h3>
