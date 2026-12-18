@@ -272,12 +272,13 @@
       id: "openended",
       title: "A closed list of uses",
       labels: ["Allowed uses", "Open-ended uses", "A closed list of uses"],
-      what: "Asks that \"including but not limited to\" come out of the list of allowed uses.",
+      what: "Asks that the list of allowed uses be closed, with no \"including but not limited to.\"",
       text:
         "{?{A use policy should say what the equipment can be used for, and stop there.|The list of allowed uses should actually limit something.|An open-ended list of uses isn't much of a limit.} }" +
         "{The use policy|Your use policy} {has to|must} {state|spell out|list} the purposes and authorized uses for each type{ of equipment|}<7070(d)(2)>, and {any other use|any use outside that list|using it any other way} {needs|requires} the $BODY's approval first<7071(a)(1)(E)>. " +
         "{A list that says \"including but not limited to\"|Wording like \"including but not limited to\" or \"any lawful purpose\"|An open-ended list (\"including but not limited to\")} {puts no limit on use at all|defeats that|doesn't limit anything}. " +
-        "{Please list|I'd like @RPT to list} every purpose each type was {used for|actually used for} last year, and {please ask the $BODY to replace|I'd like the $BODY to replace} {any open-ended wording|open-ended language} with a closed list.",
+        "{Please list|I'd like @RPT to list} every purpose each type was {used for|actually used for} last year. " +
+        "{Please also ask the $BODY to make sure the list of allowed uses is closed, with no open-ended wording.|I'd also like the $BODY to confirm that the list of allowed uses is closed and doesn't include open-ended wording.|If any part of the list is open-ended, please ask the $BODY to replace it with a closed list.|Please also confirm that the list of allowed uses is closed, and if any of it is open-ended, ask the $BODY to close it.}",
     },
   ];
 
