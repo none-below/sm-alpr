@@ -48,6 +48,9 @@ def test_directory_records_render_cleanly():
         # Shown in the email as written.
         assert "(" not in name, name
         assert a["to_type"] in TO_TYPES, name
+        # true: a published contact for AB 481 concerns. "complaints": the
+        # AB 481 page points only to the officer complaint process.
+        assert a["ab481_route"] in (True, False, None, "complaints"), name
         if a["to"] is None:
             assert a["to_type"] is None, name
             # "publishes a contact for AB 481 concerns" needs a contact.

@@ -585,6 +585,10 @@
     }
     if (a.ab481_route === true) {
       dest.append(el("div", { class: "flag" }, "This department publishes a contact for AB 481 concerns."));
+    } else if (a.ab481_route === "complaints" && a.to) {
+      // The AB 481 page answers "concern or complaint process" with the
+      // officer complaint process alone, so there's no route for concerns.
+      dest.append(el("div", { class: "flag" }, "The department's AB 481 page points to its complaint process and doesn't say how to raise a concern. This is the address that process uses. The email asks for it to be logged as an AB 481 concern about equipment, not a complaint about an officer."));
     } else if (a.ab481_route === null && a.to) {
       dest.append(el("div", { class: "flag" }, "We couldn't tell whether this department has a separate contact for AB 481 concerns, so this is the best address we found. The email asks for it to be logged as an AB 481 concern."));
     } else if (a.ab481_route === false && a.to) {
