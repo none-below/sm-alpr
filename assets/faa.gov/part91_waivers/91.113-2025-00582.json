@@ -1,0 +1,39 @@
+{
+  "waiver_number": "91.113-2025-00582",
+  "issued": "2025-09-02",
+  "expires": "2029-09-30",
+  "holder": "Daly City Police Department",
+  "city": "Daly City",
+  "state": "CA",
+  "regulation": "91.113",
+  "pdf_url": "https://www.faa.gov/sites/faa.gov/files/91-113-2025-00582-Daly-City-Police-Department-CoW.pdf",
+  "first_seen": "2026-12-17",
+  "removed": null,
+  "agency_id": "34b09634-c949-542c-90ce-e790b877570d",
+  "ori": [
+    "CA0410600"
+  ],
+  "match": "name+role+state",
+  "pdf": {
+    "sha256": "cdfe68096cc8ff155722e0c95e8ae8e69dac3bc8913a5c424e751df78f0cbd06",
+    "bytes": 237730,
+    "fetched": "2026-12-18",
+    "last_modified": "Thu, 03 Dec 2026 00:01:50 GMT"
+  },
+  "events": [
+    {
+      "date": "2026-12-17",
+      "event": "listed"
+    },
+    {
+      "date": "2026-12-17",
+      "event": "linked",
+      "agency_id": "34b09634-c949-542c-90ce-e790b877570d",
+      "basis": "name+role+state"
+    }
+  ],
+  "wayback": {
+    "url": "https://web.archive.org/web/20261218025838/https://www.faa.gov/sites/faa.gov/files/91-113-2025-00582-Daly-City-Police-Department-CoW.pdf",
+    "timestamp": "20261218025838"
+  }
+}

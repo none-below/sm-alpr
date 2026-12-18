@@ -282,6 +282,9 @@ jobs:
       - name: Run drone flight-log archiver tests
         run: uv run pytest tests/test_drone_flights.py -v
 
+      - name: Run FAA waiver archiver tests
+        run: uv run pytest tests/test_faa_waivers.py -v
+
       - name: Run Makefile artifact-hygiene tests
         run: uv run pytest tests/test_make_clean_covers_artifacts.py -v
 

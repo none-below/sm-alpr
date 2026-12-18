@@ -1,0 +1,39 @@
+{
+  "waiver_number": "91.113-2026-01078",
+  "issued": "2026-09-01",
+  "expires": "2030-09-30",
+  "holder": "Pacifica Police Department",
+  "city": "Pacifica",
+  "state": "CA",
+  "regulation": "91.113",
+  "pdf_url": "https://www.faa.gov/sites/faa.gov/files/91-113-2026-01078-Pacifica-Police-Department-CoW.pdf",
+  "first_seen": "2026-12-17",
+  "removed": null,
+  "agency_id": "2807c42c-e994-5089-bdcb-f8b0f15a6519",
+  "ori": [
+    "CA0411100"
+  ],
+  "match": "name+role+state",
+  "pdf": {
+    "sha256": "71a2b59f2b199ed756aca5bad14b500659ab325c96ba1b26d1d2e80b9ab33228",
+    "bytes": 237342,
+    "fetched": "2026-12-18",
+    "last_modified": "Tue, 08 Sep 2026 19:37:56 GMT"
+  },
+  "events": [
+    {
+      "date": "2026-12-17",
+      "event": "listed"
+    },
+    {
+      "date": "2026-12-17",
+      "event": "linked",
+      "agency_id": "2807c42c-e994-5089-bdcb-f8b0f15a6519",
+      "basis": "name+role+state"
+    }
+  ],
+  "wayback": {
+    "url": "https://web.archive.org/web/20261218031638/https://www.faa.gov/sites/faa.gov/files/91-113-2026-01078-Pacifica-Police-Department-CoW.pdf",
+    "timestamp": "20261218031638"
+  }
+}

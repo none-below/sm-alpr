@@ -1,0 +1,30 @@
+{
+  "waiver_number": "91.113-2026-00042",
+  "issued": "2026-01-08",
+  "expires": "2030-01-31",
+  "holder": "McKinney Police Department",
+  "city": "McKinney",
+  "state": "TX",
+  "regulation": "91.113",
+  "pdf_url": "https://www.faa.gov/sites/faa.gov/files/91-113-2026-00042%20McKinney%20Police%20Department%20-%20CoW.pdf",
+  "first_seen": "2026-12-17",
+  "removed": null,
+  "agency_id": "60c367bd-9ba8-5fd8-bfed-e00825e3ed12",
+  "ori": [
+    "TX0430500"
+  ],
+  "match": "name+role+state",
+  "pdf": null,
+  "events": [
+    {
+      "date": "2026-12-17",
+      "event": "listed"
+    },
+    {
+      "date": "2026-12-17",
+      "event": "linked",
+      "agency_id": "60c367bd-9ba8-5fd8-bfed-e00825e3ed12",
+      "basis": "name+role+state"
+    }
+  ]
+}

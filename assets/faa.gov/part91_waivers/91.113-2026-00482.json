@@ -1,0 +1,30 @@
+{
+  "waiver_number": "91.113-2026-00482",
+  "issued": "2026-04-27",
+  "expires": "2030-04-30",
+  "holder": "San Antonio Police Department",
+  "city": "San Antonio",
+  "state": "TX",
+  "regulation": "91.113",
+  "pdf_url": "https://www.faa.gov/sites/faa.gov/files/91-113-2026-00482%20San%20Antonio%20Police%20Department%20-%20CoW.pdf",
+  "first_seen": "2026-12-17",
+  "removed": null,
+  "agency_id": "aed60235-93c4-59d1-b767-4d6e57a5e3d2",
+  "ori": [
+    "TXSPD0000"
+  ],
+  "match": "name+role+state",
+  "pdf": null,
+  "events": [
+    {
+      "date": "2026-12-17",
+      "event": "listed"
+    },
+    {
+      "date": "2026-12-17",
+      "event": "linked",
+      "agency_id": "aed60235-93c4-59d1-b767-4d6e57a5e3d2",
+      "basis": "name+role+state"
+    }
+  ]
+}

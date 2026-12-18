@@ -20,9 +20,9 @@
       ],
       "holds": "One row per waiver: issue date, expiry, agency name, city/state, waiver number, link to the certificate PDF. The expedited public-safety waiver that replaced tactical/first-responder BVLOS COAs in April 2025; drone-as-first-responder programs need one.",
       "grain": "waiver (agency, issue date)",
-      "coverage": "Nationwide from 2025-04-15. 2,208 rows listed on 2026-12-17 (2,168 unique after removing pagination repeats); about 242 California rows. San Mateo County: 11 law enforcement agencies and 2 fire districts.",
+      "coverage": "Nationwide from 2025-04-15. 2,208 waivers on 2026-12-17, all captured (unique count equals the stated total); 248 in California, of which 168 are linked to a registry agency (one by hand) (the rest are fire, state, federal, tribal or private holders, or agencies not yet in the registry). San Mateo County: 13 law enforcement agencies (San Bruno's is listed under the city; its certificate gives the police department's address) and 2 fire districts. The phase 3 pull of 2026-12-17 (2,168 unique) had missed rows; Atherton's 2025-05-01 waiver was among them.",
       "freshness": "Updated within days (newest row 2026-12-15 on 2026-12-17).",
-      "access": "Public HTML table, paginated. Pagination is unstable and repeats rows: dedupe on waiver number and re-page until the unique count matches the stated total. A 2026-11-16 pull that missed this stopped at 1,409 rows and began 2025-08-06.",
+      "access": "Public HTML table, 25 rows a page. Pagination is unstable: rows sharing an issue date come back in a different order on each request, so plain paging repeats some rows and never serves others (2,186 of 2,208 after three passes on 2026-12-17). A keyword search per state (search_api_fulltext=<state>) returns a set small enough to be served whole. scripts/faa_waivers.py does both and records whether the crawl reached the stated total; only a complete crawl marks a waiver removed.",
       "certificate_contents": "The certificate PDF names no aircraft model or serial. It requires the agency to keep a pilot list and a list of sUA registration numbers and says the application is attached and made part of it; those three are request targets.",
       "verdict": "source",
       "supports": [
@@ -33,7 +33,8 @@
       "evidence_kind": "faa_waiver",
       "limits": "Proves FAA authorization from a date, not acquisition, model or quantity. A waiver issued before an AB 481 approval is a strong lead that drones were acquired or used before approval, not proof by itself. Earlier programs flew under COAs that are not published.",
       "automation": "auto",
-      "basis": "read"
+      "basis": "read",
+      "archive": "assets/faa.gov/part91_waivers/ (one JSON per waiver, with events and the agency link); certificate PDFs hashed, kept outside git, and saved to the Wayback Machine (faa_waivers.py pdf --wayback)."
     },
     {
       "id": "faa-107-waivers",
@@ -95,7 +96,7 @@
       "grain": "flight",
       "coverage": "No vendor publishes an index; each dashboard needs its slug. Aerodome hosts sit behind a Cloudflare challenge.",
       "freshness": "Live where published.",
-      "access": "Public pages, mostly JavaScript apps; enumeration is phase 4 work.",
+      "access": "Per-vendor APIs and enumeration methods are in drone_vendors.json.",
       "verdict": "source",
       "supports": [
         "equipment_in_scope",

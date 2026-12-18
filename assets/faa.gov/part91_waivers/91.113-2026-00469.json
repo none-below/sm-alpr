@@ -1,0 +1,30 @@
+{
+  "waiver_number": "91.113-2026-00469",
+  "issued": "2026-04-17",
+  "expires": "2030-04-30",
+  "holder": "City of Gilroy Police Department",
+  "city": "Gilroy",
+  "state": "CA",
+  "regulation": "91.113",
+  "pdf_url": "https://www.faa.gov/sites/faa.gov/files/91-113-2026-00469%20City%20of%20Gilroy%20Police%20Department%20-%20CoW.pdf",
+  "first_seen": "2026-12-17",
+  "removed": null,
+  "agency_id": "cf1a9b74-20d6-5ca7-8c97-47db0f62db96",
+  "ori": [
+    "CA0430400"
+  ],
+  "match": "name+role+state",
+  "pdf": null,
+  "events": [
+    {
+      "date": "2026-12-17",
+      "event": "listed"
+    },
+    {
+      "date": "2026-12-17",
+      "event": "linked",
+      "agency_id": "cf1a9b74-20d6-5ca7-8c97-47db0f62db96",
+      "basis": "name+role+state"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "waiver_number": "91.113-2026-00089",
+  "issued": "2026-01-21",
+  "expires": "2030-01-31",
+  "holder": "City of Arvada Police Department",
+  "city": "Arvada",
+  "state": "CO",
+  "regulation": "91.113",
+  "pdf_url": "https://www.faa.gov/sites/faa.gov/files/91-113-2026-00089%20City%20of%20Arvada%20Police%20Department%20-%20CoW.pdf",
+  "first_seen": "2026-12-17",
+  "removed": null,
+  "agency_id": "ba56fd98-9421-53e5-a792-66efa9c376ca",
+  "ori": [
+    "CO0300100"
+  ],
+  "match": "name+role+state",
+  "pdf": null,
+  "events": [
+    {
+      "date": "2026-12-17",
+      "event": "listed"
+    },
+    {
+      "date": "2026-12-17",
+      "event": "linked",
+      "agency_id": "ba56fd98-9421-53e5-a792-66efa9c376ca",
+      "basis": "name+role+state"
+    }
+  ]
+}

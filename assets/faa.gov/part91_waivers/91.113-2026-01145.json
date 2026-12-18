@@ -1,0 +1,39 @@
+{
+  "waiver_number": "91.113-2026-01145",
+  "issued": "2026-09-10",
+  "expires": "2030-09-30",
+  "holder": "San Mateo County Sheriff’s Office",
+  "city": "Redwood City",
+  "state": "CA",
+  "regulation": "91.113",
+  "pdf_url": "https://www.faa.gov/sites/faa.gov/files/91.113-2026-01145-San-Mateo-County-Sheriff%E2%80%99s-Office-CoW.pdf",
+  "first_seen": "2026-12-17",
+  "removed": null,
+  "agency_id": "6d11ec03-586d-570a-b110-56f9e37261ff",
+  "ori": [
+    "CA0410000"
+  ],
+  "match": "name+role+state",
+  "pdf": {
+    "sha256": "b89af12bb240901983260d784d7c218c7b71faca9edc2c2b1ea95503db589250",
+    "bytes": 239203,
+    "fetched": "2026-12-18",
+    "last_modified": "Wed, 16 Sep 2026 20:03:53 GMT"
+  },
+  "events": [
+    {
+      "date": "2026-12-17",
+      "event": "listed"
+    },
+    {
+      "date": "2026-12-17",
+      "event": "linked",
+      "agency_id": "6d11ec03-586d-570a-b110-56f9e37261ff",
+      "basis": "name+role+state"
+    }
+  ],
+  "wayback": {
+    "url": "https://web.archive.org/web/20261218031657/https://www.faa.gov/sites/faa.gov/files/91.113-2026-01145-San-Mateo-County-Sheriff%E2%80%99s-Office-CoW.pdf",
+    "timestamp": "20261218031657"
+  }
+}
