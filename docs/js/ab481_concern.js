@@ -516,7 +516,10 @@
     fillCities(c.county, choices.indexOf(c));
     $("f-agency").value = a.name;
     $("f-body").value = a.body;
-    $("f-place").value = c.place;
+    // A campus, transit or park police place name reads wrong in the email
+    // ("inside BART"), so leave it blank: the email says "the department's
+    // jurisdiction" instead.
+    $("f-place").value = REGIONAL.has(a.kind) ? "" : c.place;
     renderDest(a);
     skipChannelIfPublished();
     sync();
@@ -609,17 +612,31 @@
     for (const id of ["f-agency", "f-body", "f-place", "f-date", "f-name", "f-contact"]) {
       $(id).addEventListener("input", sync);
     }
-    // Typing a different department after a pick: the picked addresses no
-    // longer apply.
+    // Typing a different department after a pick: the picked addresses,
+    // body and place no longer apply. A small edit to the same name (the
+    // town's name still in it) keeps them.
+    const GENERIC = /^(police|department|sheriff'?s?|office|county|city|of|the|and|district|university|community|college)$/;
+    const keyWords = (s) => s.toLowerCase().split(/[^a-z]+/).filter((w) => w.length > 2 && !GENERIC.test(w));
     $("f-agency").addEventListener("input", () => {
-      if (current && val("f-agency") !== directory[current.idx].name) {
-        current = null;
-        $("dest").hidden = true;
-        $("dest").replaceChildren();
-        $("f-search").value = "";
-        genericDest();
-        sync();
-      }
+      if (!current) return;
+      const picked = keyWords(directory[current.idx].name);
+      const typed = keyWords(val("f-agency"));
+      // Same town but sheriff swapped for police (or back) is a different
+      // department, so that resets too.
+      const role = (s) => (/sheriff/i.test(s) ? "s" : /police/i.test(s) ? "p" : "");
+      const was = role(directory[current.idx].name), now = role(val("f-agency"));
+      const sameRole = !now || !was || now === was;
+      if (sameRole && picked.some((w) => typed.includes(w))) return;
+      current = null;
+      $("dest").hidden = true;
+      $("dest").replaceChildren();
+      $("f-search").value = "";
+      $("f-county").value = "";
+      fillCities("");
+      $("f-body").value = "";
+      $("f-place").value = "";
+      genericDest();
+      sync();
     });
     $("o-body").addEventListener("input", showBlanks);
     $("o-subject").addEventListener("input", showBlanks);

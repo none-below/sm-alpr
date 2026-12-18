@@ -28,9 +28,13 @@ const CHECKS = [
   ["possessive after s", (t) => /s's\b/.test(t)],
   ["parenthesis in a name", (t) => /\)'s\b/.test(t)],
   ["'last year' (wrong year from a December email)", (t) => /last year/i.test(t)],
+  ["'removed of'", (t) => /\b(removed|struck) of\b/.test(t)],
+  ["'like to know whether ..., and point to'", (t) => /like to know whether[^.]*, and point to/.test(t)],
+  ["department name without 'the'", (t) => /(used by|equipment) (?!the\b)[A-Z][^.,\n]*\b(Department|Office)\b/.test(t)],
+  ["report year named too often", (t) => (t.match(/cover(ing|s) 20\d\d/g) || []).length > 3],
   ["residency claim", (t) => /where I live|my neighborhood|my community|my neighbors|our backyards|people who live here/i.test(t)],
   ["placeholder", (t) => /\[[^\]\n]*\]/.test(t)],
-  ["doubled word", (t) => /\b(\w+) \1\b/i.test(t.replace(/\b(had had|that that)\b/gi, ""))],
+  ["doubled word", (t) => /\b(\w+) \1\b/i.test(t.replace(/\bhad had\b/gi, ""))],
   ["punctuation", (t) => /\.\.|(?<!\n) ,|,,|[a-z]\. [a-z]/.test(t)],
   ["bad article", (t) => /\bthe the\b|Dear the |To the the /i.test(t)],
   ["law twice", (t) => /AB 481\. (Under|By) AB 481/.test(t)],
@@ -67,6 +71,11 @@ for (let i = 0; i < 300; i++) {
   const order = (body) => ids.slice(0, k).map((id) => body.indexOf(T.compose(seed, FULL, { worries: [], own: "", asks: [id] }, "s").preview(id).slice(0, 40))).join(",");
   const pos = (body) => ids.slice(0, k).map((id) => [id, body.indexOf(T.compose(seed, FULL, { worries: [], own: "", asks: [id] }, "s").preview(id).slice(0, 40))]).sort((x, y) => x[1] - y[1]).map((x) => x[0]).join(",");
   if (pos(before) !== pos(after)) problems.push(["ticking reorders", seed, pos(before) + " -> " + pos(after)]);
+}
+// With no requests, the concerns can't refer to "those requests".
+for (let i = 0; i < 400; i++) {
+  const out = T.compose("r" + i, FULL, { worries: [0, 3], own: "", asks: [] }, "r" + i);
+  if (/those requests|of my own/i.test(out.body)) problems.push(["worries-only email mentions requests", "r" + i, out.body]);
 }
 // Year-end subjects only from October on.
 for (let i = 0; i < 400; i++) {

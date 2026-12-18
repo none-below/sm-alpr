@@ -21,8 +21,8 @@
 
   const RULES = {
     // Words that vary at every use.
-    RPT: "{the report covering $YEAR|the annual report covering $YEAR|the military equipment report covering $YEAR|next year's report|next year's annual report|the report that covers $YEAR}",
-    Rpt: "{The report covering $YEAR|The annual report covering $YEAR|The military equipment report covering $YEAR|Next year's report|Next year's annual report|The report that covers $YEAR}",
+    RPT: "{the report|the report|the annual report|the annual report|the military equipment report|next year's report|next year's annual report}",
+    Rpt: "{The report|The report|The annual report|The annual report|The military equipment report|Next year's report|Next year's annual report}",
     RPTY: "{the annual military equipment report covering $YEAR|the military equipment report covering $YEAR|the annual report that covers $YEAR|the report covering $YEAR|the report that covers $YEAR}",
     DEPT: "{the department|the department|your department}",
     Dept: "{The department|The department|Your department}",
@@ -39,17 +39,17 @@
     GREETING: "{Dear $AGENCY,|To $AGENCY:|Hello,|To the $AGENCY:|Dear $AGENCY staff,|Hi,|Good day,|To whom it may concern:}",
     OPENING:
       "{" +
-        "{I'm writing|I am writing|I want} to {register|submit|file|raise} {a concern|an AB 481 concern|a formal concern} about {the military equipment $AGENCY uses|$AGENCY's military equipment|military equipment used by $AGENCY}{, including drones|, especially drones|}. {Please log|Please record|I'd ask that you log|Kindly log} {it|this} as an AB 481 {complaint or concern|concern} {rather than|and not as} {general correspondence|ordinary correspondence|general mail|a general inquiry}." +
+        "{I'm writing|I am writing|I want} to {register|submit|file|raise} {a concern|an AB 481 concern|a formal concern} about {the military equipment $THE_AGENCY uses|$AGENCY's military equipment|military equipment used by $THE_AGENCY}{, including any drones|, especially any drones|}. {Please log|Please record|I'd ask that you log|Kindly log} {it|this} as an AB 481 {complaint or concern|concern} {rather than|and not as} {general correspondence|ordinary correspondence|general mail|a general inquiry}." +
       "|" +
-        "{Please treat this message as|This message is|Please accept this as} {a concern|a complaint or concern|a formal concern} under {AB 481|California's military equipment law (AB 481)|Government Code sections 7070 to 7075} about {$AGENCY's military equipment|the military equipment $AGENCY uses|$AGENCY's drones and other military equipment}. {Please log it as one|Please make sure it's @LOGGED that way|I'd like it @LOGGED as one}{, not as general correspondence|}." +
+        "{Please treat this message as|This message is|Please accept this as} {a concern|a complaint or concern|a formal concern} under {AB 481|California's military equipment law (AB 481)|Government Code sections 7070 to 7075} about {$AGENCY's military equipment|the military equipment $THE_AGENCY uses|$AGENCY's military equipment, including any drones}. {Please log it as one|Please make sure it's @LOGGED that way|I'd like it @LOGGED as one}{, not as general correspondence|}." +
       "|" +
-        "I have {some concerns|concerns|a few concerns} about {drones and other military equipment|the military equipment|police drones and other equipment} used by $AGENCY, and I'm {submitting|sending|raising} them under {AB 481|California's military equipment law, AB 481|the state's military equipment law (AB 481)}. Please {log|record|treat} this as an AB 481 {concern|complaint or concern}{ so it gets counted| so it's counted in the annual report|}." +
+        "I have {some concerns|concerns|a few concerns} about {drones and other military equipment|the military equipment|police drones and other equipment} used by $THE_AGENCY, and I'm {submitting|sending|raising} them under {AB 481|California's military equipment law, AB 481|the state's military equipment law (AB 481)}. Please {log|record|treat} this as an AB 481 {concern|complaint or concern}{ so it gets counted| so it's counted in the annual report|}." +
       "|" +
-        "{This is|What follows is} {a|my} {concern|complaint or concern} about $AGENCY's {use of military equipment|military equipment, including drones}, {submitted|sent} under AB 481. {I'd ask that it be @LOGGED|Please have it @LOGGED|Please make sure it's @LOGGED} as an AB 481 concern{ and not just filed as general mail|}." +
+        "{This is|What follows is} {a|my} {concern|complaint or concern} about $AGENCY's {use of military equipment|military equipment, including any drones}, {submitted|sent} under AB 481. {I'd ask that it be @LOGGED|Please have it @LOGGED|Please make sure it's @LOGGED} as an AB 481 concern{ and not just filed as general mail|}." +
       "}",
     WHY_NOW:
       "{" +
-        "{AB 481|The law|State law} requires {your|the department's} annual military equipment report to {include a summary of|summarize} {any complaints or concerns received|the complaints and concerns received|the concerns it receives} about {the equipment|this equipment}<7072(a)(2)>. {I'm sending this on $DATE|This email is dated $DATE|I'm writing on $DATE}, so it {belongs in|should be included in|should appear in|counts toward} @RPTY." +
+        "{AB 481|The law|State law} requires {your|the department's} annual military equipment report to {include a summary of|summarize} {any complaints or concerns received|the complaints and concerns received|the concerns it receives} about {the equipment|this equipment}<7072(a)(2)>. {I'm sending this on $DATE|This message is dated $DATE|I'm writing on $DATE}, so it {belongs in|should be included in|should appear in|counts toward} @RPTY." +
       "|" +
         "{Because|Since} {this is dated|I'm sending this on|this goes out on} $DATE, it {belongs in|should be counted in|falls within} @RPTY, which {has to|must|is required to} {include|contain|carry} a summary of the {complaints and concerns|concerns and complaints} {received during the year|the department received that year|received that year}<7072(a)(2)>." +
       "|" +
@@ -61,13 +61,13 @@
     LIST_INTRO: "{Specifically, I'm asking for {the following|these things}.|I'd like the following in @RPT.|Here's what I'm asking for{ in @RPT|}.|My requests are below.|{Here are|These are} my {specific |}requests{ for @RPT|}.|I'm asking for these things in @RPT.|{What I'd like|What I'm asking for} {in @RPT|from the report} is {below|listed below}.}",
     CLOSING:
       "{" +
-        "{Please reply in writing and {let me know|tell me|confirm} three things.|Could you {please |}{confirm|tell me} three things{ in writing|}?|{I'd appreciate|Please send} a written reply {confirming|covering} three things.|I'd like {a written answer|written confirmation} on three points.} First, that you {received|got} this and @LOGGED it as an AB 481 concern, {with a reference number if you {use them|assign one}|plus a tracking number if you have one|and any reference number}. Second, that it will be {summarized|included|counted} in @RPTY. Third, {who will respond to|who is handling|who will follow up on} {the requests above|my requests|these requests}, and {by when|when|roughly when}. @TIMELY" +
+        "{Please reply in writing and {let me know|tell me|confirm} three things.|Could you {please |}{confirm|tell me} three things{ in writing|}?|{I'd appreciate|Please send} a written reply {confirming|covering} three things.|I'd like {a written answer|written confirmation} on three points.} First, that you {received|got} this and @LOGGED it as an AB 481 concern, {with a reference number if you {use them|assign one}|plus a tracking number if you have one|and any reference number}. Second, that it will be {summarized|included|counted} in {that report|the report|@RPTY}. Third, {who will respond to|who is handling|who will follow up on} {the requests above|my requests|these requests}, and {by when|when|roughly when}. @TIMELY" +
       "|" +
-        "{Please confirm in writing|I'd appreciate written confirmation|I'd like written confirmation} that this was received and @LOGGED as an AB 481 concern ({with a reference number, if you assign one|and a reference number if you use them}), and that it will be {summarized|included|counted} in @RPTY. I'd also like to know who will {respond to|follow up on} {the requests above|my requests} and when. @TIMELY" +
+        "{Please confirm in writing|I'd appreciate written confirmation|I'd like written confirmation} that this was received and @LOGGED as an AB 481 concern ({with a reference number, if you assign one|and a reference number if you use them}), and that it will be {summarized|included|counted} in {that report|the report|@RPTY}. I'd also like to know who will {respond to|follow up on} {the requests above|my requests} and when. @TIMELY" +
       "|" +
-        "Could you {reply in writing to confirm|confirm in writing} that this is @LOGGED as an AB 481 concern, give me a reference number if you use them, and confirm it will be {summarized|included} in @RPTY? {Please also tell me|I'd also like to know|Please let me know} who will {respond to|answer|handle} {the requests above|my requests|these requests}, and by when. @TIMELY" +
+        "Could you {reply in writing to confirm|confirm in writing} that this is @LOGGED as an AB 481 concern, give me a reference number if you use them, and confirm it will be {summarized|included} in {that report|the report|@RPTY}? {Please also tell me|I'd also like to know|Please let me know} who will {respond to|answer|handle} {the requests above|my requests|these requests}, and by when. @TIMELY" +
       "|" +
-        "{I'd ask for|Please send} a written reply {confirming|that confirms} {that you've|you have} @LOGGED this as an AB 481 {concern|complaint or concern} and that {it will appear|it'll be summarized} in @RPTY{, along with a reference number if you have one|}. {It would also help to know|Please also let me know|I'd also like to hear} who {is handling|will answer} {my requests|the requests above} and {roughly when|when} I can expect {a response|an answer}. @TIMELY" +
+        "{I'd ask for|Please send} a written reply {confirming|that confirms} {that you've|you have} @LOGGED this as an AB 481 {concern|complaint or concern} and that {it will appear|it'll be summarized} in {that report|the report|@RPTY}{, along with a reference number if you have one|}. {It would also help to know|Please also let me know|I'd also like to hear} who {is handling|will answer} {my requests|the requests above} and {roughly when|when} I can expect {a response|an answer}. @TIMELY" +
       "}",
     // Every email says this, since some departments route concerns to
     // internal affairs or an officer complaint inbox.
@@ -77,7 +77,7 @@
     // The closing as a list: intro, three items, then @TIMELY.
     CLOSE_LIST_INTRO: "{Please reply in writing to confirm{ the following|}:|Please reply in writing and confirm {these three things|three things|the following}.|Could you {reply in writing to confirm|confirm in writing} the following?|In your {written reply|reply}, please confirm:|Please confirm in writing:|{When you reply|In your response}, please {confirm|let me know}:}",
     CLOSE_FIRST: "{That you received this and @LOGGED it as an AB 481 concern{, with a reference number if you use them| (and any reference number)|}.|That this was {received|received and @LOGGED} as an AB 481 concern{, plus a reference number if you assign one|}.}",
-    CLOSE_SECOND: "{That it will be {summarized|included|counted} in @RPTY.|That @RPTY will {include|summarize} it.}",
+    CLOSE_SECOND: "{That it will be {summarized|included|counted} in @RPTY.|That {the report|@RPTY} will {include|summarize} it.}",
     CLOSE_THIRD: "{Who will {respond to|follow up on|answer} {the requests above|my requests}, and {by when|when|roughly when}.|{Who is handling|Who will handle} {my requests|these requests}, and when I can expect {a response|an answer}.}",
     W_LIST_INTRO: "{My concerns:|What concerns me:|Here's what concerns me.|A few things worry me.|I have a few concerns.|What bothers me:}",
     SIGNOFF: "{Thank you,|Thanks,|Sincerely,|Regards,|Best,|Best regards,|Thank you for your time,|Respectfully,|Thanks very much,|With thanks,}",
@@ -130,17 +130,17 @@
   const SUBJECTS_YEAREND = ["Before year end: AB 481 concern", "Year-end AB 481 concern", "AB 481 concern before December 31"];
   const SUBJECTS_PLACE = [
     "$PLACE police drones", "Concern about police drones in $PLACE",
-    "Police drones in $PLACE", "Drones in $PLACE", "Drone use in $PLACE", "$PLACE drones - AB 481 concern", "AB 481 concern ($PLACE)",
+    "Police drones in $PLACE", "Drones in $PLACE", "Drone use in $PLACE", "Drones and $PLACE - AB 481 concern", "AB 481 concern ($PLACE)",
     "AB 481 concern - $PLACE", "$PLACE: AB 481 concern", "$PLACE military equipment concern", "Military equipment in $PLACE",
     "Concern about drones in $PLACE", "$PLACE AB 481 report", "For $PLACE's military equipment report covering $YEAR",
-    "$PLACE military equipment report - concern", "Police drone use in $PLACE", "Drones over $PLACE", "$PLACE surveillance drones",
-    "Concerns about surveillance drones in $PLACE", "AB 481 in $PLACE", "$PLACE and AB 481", "Concern: $PLACE drones and privacy",
+    "$PLACE military equipment report - concern", "Police drone use in $PLACE", "Drones and $PLACE", "Surveillance drones and $PLACE",
+    "Concerns about surveillance drones in $PLACE", "AB 481 in $PLACE", "$PLACE and AB 481", 
   ];
   const SUBJECTS_AGENCY = [
-    "$AGENCY drones", "$AGENCY military equipment", "$AGENCY's military equipment", "Concern about $AGENCY drones",
+    "$AGENCY and drones", "$AGENCY military equipment", "$AGENCY's military equipment", "Concern about drones and $AGENCY",
     "AB 481 concern: $AGENCY", "AB 481 concern re: $AGENCY", "$AGENCY - AB 481 concern", "$AGENCY AB 481 report",
     "For $AGENCY's AB 481 report covering $YEAR", "$AGENCY military equipment report", "Concern for $AGENCY's annual report",
-    "$AGENCY drone use", "Drone use by $AGENCY",
+    "Drones and $AGENCY", "Any drone use by $AGENCY",
   ];
 
   // The sender's own views. No residency claims (the sender adds that if
@@ -231,7 +231,7 @@
         "{Drones are military equipment under @LAW|@Law {treats|counts|classifies} drones as military equipment|Drones {count as|are classified as} military equipment under @LAW}<7070(c)(1)>. " +
         "{The report|@Rpt|The annual report} {has to|must|is supposed to} {summarize|describe|give a summary of} {how each type {was|is} used and {why|for what purpose}|what each type was used for and why|how and why each type was used}<7072(a)(1)>. " +
         "{Please {include|give|report}|I'd like {to see|the report to include}|The report should {include|give}} {the number of drone flights in $YEAR|a count of drone flights during $YEAR|drone flight totals for $YEAR}, {broken down|sorted|listed} by purpose and by model. " +
-        "{Please also say|It should also say|I'd also like to know} whether @DEPT {sends drones to calls as a first responder|uses drones as first responders to calls|dispatches drones to 911 calls}{ or launches them from docks| or flies them from automated docks|}{, and when the $BODY approved {that|those uses|that kind of use}|, and when {that use was|those uses were} approved by the $BODY|, and point to approval from the $BODY for {it|that use}}<7071(a)(1)(E)>.",
+        "{Please also say|It should also say|I'd also like to know} whether @DEPT {sends drones to calls as a first responder|uses drones as first responders to calls|dispatches drones to 911 calls}{ or launches them from docks| or flies them from automated docks|}{, and when the $BODY approved {that|those uses|that kind of use}|, and when {that use was|those uses were} approved by the $BODY|, and whether the $BODY approved {it|that use}}<7071(a)(1)(E)>.",
     },
     {
       id: "cost",
@@ -271,8 +271,8 @@
       what: "Asks the report to cover sheriff or neighboring-agency drones used locally.",
       text:
         "{?{Equipment from {neighboring|other|nearby} agencies can be used here too.|Other agencies' {drones and equipment|drones|equipment} can be used here too.|This {applies to|covers} other agencies' equipment as well.|The rules cover {borrowed and shared|borrowed|shared} equipment too.|{Borrowed|Shared} equipment {counts|is covered} too.} }" +
-        "{Working with another agency to use military equipment inside $PLACE|Teaming up with another agency to deploy military equipment inside $PLACE|Joint use of military equipment with another agency inside $PLACE} {needs|requires} approval from the $BODY<7071(a)(1)(D)>. " +
-        "{Please list|The report should list|I'd like the report to list} each time {that happened in $YEAR|another agency's drones or other military equipment were used here alongside the department|that happened} and {where|when} the $BODY approved it.",
+        "{{Working with|Teaming up with|Partnering with} another agency to {use|deploy} military equipment {inside|within|in} $PLACE|Joint use of military equipment with another agency {inside|within|in} $PLACE|Using another agency's military equipment {inside|within|in} $PLACE} {needs|requires|has to have} {approval from the $BODY|the $BODY's approval|a vote of the $BODY}<7071(a)(1)(D)>. " +
+        "{Please list|The report should list|I'd like the report to list|Please {identify|note}} {each time|every time|every occasion} {that happened in $YEAR|that happened during $YEAR|another agency's drones or other military equipment were used {here|in $PLACE} alongside @DEPT in $YEAR}{, and {where|when} the $BODY approved it|, with the date of the $BODY's approval| and the $BODY approval that covered it}.",
     },
     {
       id: "audits",
@@ -294,7 +294,7 @@
         "{?{Some use policies let a department skip approval \"in exigent circumstances.\"|Some {use policies|policies} {have|include|carry} an emergency exception{ written in| in them|}.|I'm {concerned|worried|uneasy} about emergency exceptions in {use policies|these policies}.|An emergency {clause|exception} {can|could} {undercut|get around} the {whole approval process|approval requirement}.} }" +
         "{@Law has no emergency exception to approval from the $BODY|@Law requires approval from the $BODY first and makes no exception for emergencies|There's no emergency exception in @LAW to approval from the $BODY}<7071(a)(1)>. " +
         "If {the|your} use policy {lets @DEPT|allows @DEPT to} {use or borrow|use, borrow or acquire} military equipment without approval in an emergency, {please say so in @RPT|I'd like @RPT to say so} and {list each time that happened in $YEAR|list every such use {in|during} $YEAR}. " +
-        "{{Please|Could you} ask the $BODY to {remove|strike|take out} {that language|that clause|that exception}|I'd like the $BODY to {remove|strike|drop} {that language|that clause|the exception}|{That language|That clause|An exception like that} should {come out|be removed|be struck}{ of the policy|}|I'm asking that the $BODY {remove|strike} {that clause|the exception}{ if it's there|}}.",
+        "{{Please|Could you} ask the $BODY to {remove|strike|take out} {that language|that clause|that exception}|I'd like the $BODY to {remove|strike|drop} {that language|that clause|the exception}|{That language|That clause|An exception like that} should {come out of the policy|be removed from the policy|be struck from the policy|come out|be removed}|I'm asking that the $BODY {remove|strike} {that clause|the exception}{ if it's there|}}.",
     },
     {
       id: "openended",
@@ -305,7 +305,7 @@
         "{?{A use policy should say what the equipment can be used for{, and stop there|, and nothing more|}.|The list of allowed uses should {actually limit something|be a real limit|mean something}.|An open-ended list of uses isn't much of a {limit|restriction}.|{Allowed uses|The uses allowed} should be {spelled out|listed} {in full|completely|one by one}.} }" +
         "{The use policy|Your use policy} {has to|must} {state|spell out|list} the purposes and authorized uses for each type{ of equipment|}<7070(d)(2)>, and {any other use|any use outside that list|using it any other way} {needs|requires} approval from the $BODY first<7071(a)(1)(E)>. " +
         "{A list that says \"including but not limited to\"|Wording like \"including but not limited to\"{ or \"any lawful purpose\"|}|An open-ended list (\"including but not limited to\")|A catch-all like \"any lawful purpose\"|Open-ended {wording|language} in that list} {puts no {real |}limit on use{ at all|}|defeats {that|the point}|doesn't {really |}limit anything|{undoes|undercuts} that {requirement|rule}}. " +
-        "{Please list|I'd like @RPT to list|The report should {list|name}|Please {name|spell out}} {every|each} {purpose|use} {each type|each type of equipment|the equipment} was {used for|actually used for|put to} {in|during} $YEAR. " +
+        "{Please list|I'd like @RPT to list|The report should {list|name}|Please {name|spell out}} {every purpose each type was {used for|actually used for}|each purpose each type of equipment served|what each type was actually used for} {in|during} $YEAR. " +
         "{{Please also|Please|I'd also like you to} ask the $BODY to {make sure|check that|confirm that} the {list of allowed uses|list of authorized uses|use list} is closed, with no {open-ended wording|catch-all wording|\"including but not limited to\"}.|I'd {also |}like the $BODY to {confirm|make sure} that the {list of allowed uses|use list} is closed and {doesn't include|has no} {open-ended|catch-all} {wording|language}.|If any part of the {list|use list} is open-ended, {please ask the $BODY to|I'd like the $BODY to} {replace it with a closed list|close it|narrow it to a closed list}.|{Please also confirm|Please confirm|I'd like confirmation} that the {list of allowed uses|use list} is closed, and if {any of it|any part} is open-ended, {ask the $BODY to close it|that the $BODY close it}.}",
     },
   ];
@@ -321,8 +321,8 @@
 
   // The first citation in an email always names the code; later ones use
   // the email's own style.
-  function renderCites(text, style) {
-    let first = true;
+  function renderCites(text, style, longFirst = true) {
+    let first = longFirst;
     return text.replace(/ ?\u0001([^\u0002]+)\u0002/g, (_, list) => {
       const s = first && (style === "section" || style === "symbol") ? (style === "section" ? "govlong" : "gov") : style;
       first = false;
@@ -403,7 +403,7 @@
   function finish(text, ctx) {
     return text
       .replace(/<([^>]+)>/g, "\u0001$1\u0002")
-      .replace(/\$(AGENCY|BODY|PLACE|DATE|YEAR)/g, (_, k) => ctx.fields[k])
+      .replace(/\$(THE_AGENCY|AGENCY|BODY|PLACE|DATE|YEAR)/g, (_, k) => ctx.fields[k])
       // "Milpitas's", "Board of Supervisors's" -> plain apostrophe.
       .replace(/([A-Za-z]s)'s\b/g, "$1'")
       .replace(/ {2,}/g, " ")
@@ -428,6 +428,7 @@
     const agency = t(f.AGENCY);
     return {
       AGENCY: agency || "the department",
+      THE_AGENCY: agency ? (/^the /i.test(agency) ? agency : "the " + agency) : "the department",
       BODY: t(f.BODY) || guessBody(agency),
       PLACE: t(f.PLACE) || "the department's jurisdiction",
       DATE: t(f.DATE), YEAR: t(f.YEAR),
@@ -439,7 +440,7 @@
 
   // Who approves the policy, when the sender left it blank.
   function guessBody(agency) {
-    if (/sheriff/i.test(agency)) return "Board of Supervisors";
+    if (/sheriff|probation|district attorney/i.test(agency)) return "Board of Supervisors";
     if (/\b(city|town)\b|police department|\bpd\b/i.test(agency) && !/transit|\bbart\b|universit|college|campus|district|park district|parks and rec|\bport of\b|airport|school/i.test(agency)) return "city council";
     return "governing body";
   }
@@ -499,7 +500,7 @@
     const ctx = { fields, citeStyle: weighted(frame, CITE_STYLES) };
     const layout = pickLayout(seed);
     // Every frame draw happens here, so ticking a box can't shift later ones.
-    const askFirst = frame() < 0.2;
+    const askFirst = frame() < 0.2 && picked.asks.length > 0;
     const askIntro = frame() < 0.5;
     const mergeHead = frame() < 0.35;
     // Order by a per-item hash, so ticking one more keeps the others in place.
@@ -574,7 +575,7 @@
       layout,
       unsigned: !fields.NAME,
       empty: !blocks.length,
-      preview: (id) => renderCites(g(ASKS.find((a) => a.id === id).text, "a-" + id), ctx.citeStyle),
+      preview: (id) => renderCites(g(ASKS.find((a) => a.id === id).text, "a-" + id), ctx.citeStyle, false),
     };
 
     function introAndList(intro, list) {
