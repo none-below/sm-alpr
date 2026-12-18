@@ -1,0 +1,75 @@
+{
+  "url": "https://www.hngnews.com/the_star/local_news/sun-prairie-to-create-alpr-audit-committee/article_3e39c37a-63fa-4b34-8f3b-71363c52d90e.html",
+  "source_domain": "hngnews.com",
+  "tier": 2,
+  "stance": "unknown",
+  "title": "Sun Prairie to create ALPR audit committee",
+  "byline": "Ethan Ferrell eferrell@hngnews.com",
+  "published_at": "2026-12-17T10:30:00-06:00",
+  "fetched_at": "2026-12-18T13:48:59Z",
+  "discovered_by": "bing:alpr",
+  "scanner_verdict": "REVIEW REQUIRED \u2014 175 pts, HIGH/CRITICAL findings",
+  "scanner_score": 175,
+  "content_hash": "4b0d86b4b76a7fb5df55ba926f8dda2a6e772c3664be915454f6e3f7565eda2b",
+  "paths": {
+    "html": "assets/articles/hngnews.com/the-star-local-news-sun-prairie-to-create-alpr-audit-committee-article-3e39c37a_56fa6a99.html",
+    "meta": "assets/articles/hngnews.com/the-star-local-news-sun-prairie-to-create-alpr-audit-committee-article-3e39c37a_56fa6a99.meta.json",
+    "pdf": "assets/articles/hngnews.com/the-star-local-news-sun-prairie-to-create-alpr-audit-committee-article-3e39c37a_56fa6a99.pdf",
+    "txt": "assets/articles/hngnews.com/the-star-local-news-sun-prairie-to-create-alpr-audit-committee-article-3e39c37a_56fa6a99.txt"
+  },
+  "wayback_url": null,
+  "wayback_timestamp": null,
+  "wayback_source": "submit-failed",
+  "pdf_status": "rendered",
+  "tags": [
+    "genre:investigative",
+    "policy:audit",
+    "policy:sharing",
+    "scope:local",
+    "vendor:axon",
+    "vendor:flock"
+  ],
+  "agencies": [
+    "f1350cb6-499b-5ed1-af52-202d5bf21001",
+    "935d12a2-0236-5c39-a334-aa597c2dbeef"
+  ],
+  "agency_candidates": [
+    {
+      "agency_id": "f1350cb6-499b-5ed1-af52-202d5bf21001",
+      "display_name": "Sun Prairie WI PD",
+      "state": "WI",
+      "score": 39.317,
+      "matched_forms": [
+        "Sun Prairie",
+        "Sun Prairie Police",
+        "Sun Prairie Police Department"
+      ]
+    },
+    {
+      "agency_id": "935d12a2-0236-5c39-a334-aa597c2dbeef",
+      "display_name": "Town of Milton WI",
+      "state": "WI",
+      "score": 3.7,
+      "matched_forms": [
+        "Milton"
+      ]
+    }
+  ],
+  "primary_subject_agency_ids": [
+    "f1350cb6-499b-5ed1-af52-202d5bf21001"
+  ],
+  "summary": "The Sun Prairie, WI city council unanimously voted to draft a resolution creating an ALPR audit committee as the police department switches its ALPR vendor from Flock to Axon in 2027. The proposed four-member committee would review data use, sharing (including the Axon MOU), internal audit processes, and community transparency, producing quarterly reports.",
+  "key_quotes": [
+    {
+      "quote": "As the Sun Prairie Police Department prepares to switch its Automated License Plate Reader (ALPR) vendor from Flock to Axon in 2027, the city council is set to create an audit committee for the technology.",
+      "paragraph_idx": 40
+    },
+    {
+      "quote": "On behalf of the police department, I'm all for it\u2026 I think this is a chance for people to see how the technology is used, how we're going to audit it, how we're going to report it out",
+      "paragraph_idx": 50
+    }
+  ],
+  "curation_status": "enriched",
+  "curated_at": "2026-12-18T13:50:57Z",
+  "article_id": "art_56fa6a99d12d"
+}
