@@ -103,6 +103,12 @@ for (let i = 0; i < 400; i++) {
   const out = T.compose("z" + i, FULL, { worries: [i % 7], own: "", asks: [] }, "z" + i);
   if (/requests/i.test(out.body)) problems.push(["no requests, but the email mentions requests", "z" + i, out.body]);
 }
+// One concern and no requests: the closing speaks of one concern.
+for (let i = 0; i < 400; i++) {
+  const one = i % 2 ? { worries: [i % 7], own: "" } : { worries: [], own: "I don't like it." };
+  const out = T.compose("x" + i, FULL, { ...one, asks: [] }, "x" + i);
+  if (/\b(the concerns above|my concerns|these concerns|those concerns)\b/.test(out.body.replace(one.own || "\u0000", ""))) problems.push(["one concern spoken of as several", "x" + i, out.body]);
+}
 // Year-end subjects only from October on.
 for (let i = 0; i < 400; i++) {
   const out = T.compose("y" + i, { ...FULL, DATE: "March 3, 2027", YEAR: "2027" }, { worries: [], own: "", asks: ["drones"] }, "y" + i);

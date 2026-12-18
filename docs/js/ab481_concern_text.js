@@ -576,6 +576,8 @@
     const n = picked.asks.length;
     const fix = (s) => n === 1
       ? s.replace(/\b(the|my) requests\b/g, "$1 request").replace(/\bthese requests\b/g, "this request").replace(/\bthose requests\b/g, "that request")
+      : n === 0 && picked.worries.length + (own ? 1 : 0) === 1
+        ? s.replace(/\b(the|my) requests\b/g, "$1 concern").replace(/\b(these|those) requests\b/g, "this concern")
       : n === 0 ? s.replace(/\b(the|my|these|those) requests\b/g, "$1 concerns") : s;
     const one = (s) => (own ? s.split(own).map(fix).join(own) : fix(s));
     const parts = [greeting, ...head, ...blocks, ...closing].map(one);
