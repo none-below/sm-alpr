@@ -507,6 +507,11 @@
     d.hidden = false;
   }
 
+  function shortUrl(u) {
+    const s = u.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
+    return s.length > 60 ? s.slice(0, 57) + "…" : s;
+  }
+
   function renderDest(a) {
     fillDest($("dest"), a, true);
     fillDest($("dest-send"), a, false);
@@ -534,8 +539,13 @@
       dest.append(el("div", { class: "line" }, el("span", { class: "k" }, "Cc:"), a.kind === "sheriff" ? "the clerk of the board of supervisors" : "your city clerk (optional)"));
     }
     const caveat = "These addresses were gathered by automated research from agency websites, so they may be out of date or wrong. Check the department's own website if you can.";
+    // Our best guess at the department's own page (its AB 481 page, contact
+    // page or site), so the sender can check the address there.
+    const site = a.site ? el("div", { class: "src" }, "Department's website (our best guess): ",
+      el("a", { href: a.site, target: "_blank", rel: "noopener" }, shortUrl(a.site))) : null;
     if (!full) {
       if (a.to || a.cc) dest.append(el("div", { class: "src" }, caveat));
+      if (site) dest.append(site);
       dest.hidden = false;
       return;
     }
@@ -548,6 +558,7 @@
       dest.append(el("div", { class: "src" }, "Source: ", el("a", { href: a.source, target: "_blank", rel: "noopener" }, "agency page"), ` · checked ${a.checked}`));
     }
     if (a.to || a.cc) dest.append(el("div", { class: "src" }, caveat));
+    if (site) dest.append(site);
     dest.hidden = false;
   }
 
