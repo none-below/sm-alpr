@@ -47,6 +47,9 @@
   .concern {
     border: 1px solid var(--border-light); border-radius: 6px; padding: 8px 12px; margin: 8px 0;
   }
+  #concerns { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 8px; align-items: start; }
+  #concerns .concern { margin: 0; padding: 8px 10px; }
+  #concerns .concern:has(details[open]) { grid-column: 1 / -1; }
   .concern.on { border-color: var(--accent); background: #f8fbff; }
   .concern > label { display: flex; gap: 8px; align-items: baseline; font-weight: 600; cursor: pointer; }
   .concern .when { font-size: 9.5pt; color: #374151; margin: 2px 0 0 24px; }
