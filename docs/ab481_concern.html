@@ -57,6 +57,17 @@
     display: block; width: calc(100% - 24px); margin: 6px 0 0 24px; box-sizing: border-box;
     font: inherit; font-size: 10.5pt; padding: 5px 8px; border: 1px solid #d1d5db; border-radius: 4px;
   }
+  .finder { margin: 8px 0 14px 0; padding: 10px 12px; border: 1px solid var(--border-light); border-radius: 6px; background: #f9fafb; }
+  .finder label { display: block; font-size: 9.5pt; font-weight: 600; color: #374151; }
+  .finder .hint { font-weight: 400; color: var(--muted); }
+  .finder select { font: inherit; font-size: 10.5pt; padding: 5px 8px; border: 1px solid #d1d5db; border-radius: 4px; margin-top: 4px; max-width: 100%; }
+  .dest { margin-top: 10px; font-size: 10pt; }
+  .dest .line { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; margin: 4px 0; }
+  .dest .k { font-weight: 600; min-width: 2.2em; }
+  .dest code { font-size: 10pt; background: white; border: 1px solid var(--border-light); border-radius: 3px; padding: 1px 5px; }
+  .dest .flag { color: #374151; margin: 6px 0; }
+  .dest .src { color: var(--muted); font-size: 9pt; }
+  .dest button.copy { font-size: 9pt; padding: 2px 8px; }
   .out { margin-top: 10px; }
   .out label { font-size: 9.5pt; font-weight: 600; color: #374151; }
   .out input, .out textarea {
@@ -101,13 +112,18 @@
 <ol class="steps">
   <li><strong>Send it before December 31.</strong> Sent later, it still counts, just in the following year's report.</li>
   <li><strong>Fill in the form below.</strong> Pick what bothers you, or write it in your own words. A random four to six of the requests to the department are already ticked. Change any you like.</li>
-  <li><strong>Email it to the department.</strong> Use the address on its website's contact page, and copy your city clerk or the clerk of the board of supervisors. A concern about equipment isn't a complaint against an officer, so you don't need the officer complaint form. Don't name individual officers.</li>
+  <li><strong>Email it to the department.</strong> In the Bay Area, pick your department below and the page shows the address. Elsewhere, use the address on the department's contact page, and copy your city clerk or the clerk of the board of supervisors. A concern about equipment isn't a complaint against an officer, so you don't need the officer complaint form. Don't name individual officers.</li>
   <li><strong>Keep your sent copy.</strong> The date on it is your proof. If nobody confirms within about ten days, print it, hand it in at the front desk, and ask them to date-stamp your copy.</li>
   <li><strong>Optional: check the next report.</strong> When it goes to the council or board (often February to April), see whether your concern is summarized. If it isn't, say so in public comment at that meeting.</li>
 </ol>
 
 <h2>Build your email</h2>
 <noscript><p><strong>This builder needs JavaScript.</strong> The law it relies on is linked at the bottom of the page.</p></noscript>
+<div class="finder">
+  <label for="f-pick">Bay Area? Find your department <span class="hint">(fills in the fields below and shows where to send it)</span></label>
+  <select id="f-pick"><option value="">Choose your city or county…</option></select>
+  <div id="dest" class="dest" hidden></div>
+</div>
 <div class="fields">
   <div><label for="f-agency">Department <span class="hint">(e.g. Springfield Police Department)</span></label><input id="f-agency" autocomplete="off"></div>
   <div><label for="f-body">Who approves its policy <span class="hint">(city council, board of supervisors…)</span></label><input id="f-body" list="body-list" value="city council" autocomplete="off">

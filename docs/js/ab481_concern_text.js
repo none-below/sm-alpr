@@ -71,7 +71,7 @@
       "}",
     SIGNOFF: "{Thank you,|Thanks,|Sincerely,|Regards,|Best,|Best regards,|Thank you for your time,|Respectfully,|Thanks very much,|With thanks,}",
     SUBJECT:
-      "{AB 481 concern about $AGENCY's military equipment{, for the $YEAR annual report|}|AB 481 {complaint or concern|concern} for the $YEAR military equipment report|{Concern|Complaint} under AB 481 about $AGENCY's {drones and military equipment|military equipment|drones}|Please log as an AB 481 concern ($YEAR {report|military equipment report})|AB 481 concern: $AGENCY {drones|military equipment}|{Military equipment|Drone} concern under AB 481{ for the $YEAR report|}|{Resident|Public} concern under AB 481 (military equipment)|AB 481 / military equipment concern{ - please log|}|For the $YEAR AB 481 report: {drone|military equipment} concern}",
+      "{AB 481 concern about $AGENCY's military equipment{, for the $YEAR annual report|}|AB 481 {complaint or concern|concern} for the $YEAR military equipment report|{Concern|Complaint} under AB 481 about $AGENCY's {drones and military equipment|military equipment|drones}|Please log as an AB 481 concern ($YEAR {report|military equipment report})|AB 481 concern re: $AGENCY's {drones|military equipment}|{Military equipment|Drone} concern under AB 481{ for the $YEAR report|}|{Resident|Public} concern under AB 481 (military equipment)|AB 481 / military equipment concern{ - please log|}|For the $YEAR AB 481 report: {drone|military equipment} concern}",
 
     // ---- Worries (the sender's own views) ----
     W_INTRO: "{?{I have a few concerns.|Here's what concerns me.|Let me start with my concerns.|First, my concerns.|A few things worry me.|Here's what bothers me.} }",

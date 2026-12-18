@@ -156,8 +156,99 @@
     flash(targetId === "o-subject" ? "Subject copied." : "Email copied.");
   }
 
+  // ---- Bay Area directory (data/ab481_directory.json) ----
+  // Each option is an agency, or a contract city served by a sheriff (the
+  // city name becomes the place, the sheriff's record supplies the rest).
+  let directory = [];
+
+  function el(tag, attrs, ...kids) {
+    const n = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs || {})) n.setAttribute(k, v);
+    n.append(...kids.filter((k) => k !== null && k !== undefined));
+    return n;
+  }
+
+  async function loadDirectory() {
+    let data;
+    try {
+      const res = await fetch("data/ab481_directory.json", { cache: "no-cache" });
+      if (!res.ok) throw new Error(res.status);
+      data = await res.json();
+    } catch (e) {
+      $("f-pick").closest(".finder").hidden = true;
+      return;
+    }
+    directory = data.agencies;
+    const byCounty = new Map();
+    directory.forEach((a, i) => {
+      const opts = byCounty.get(a.county) || [];
+      opts.push({ label: a.kind === "sheriff" ? `${a.place} (Sheriff's Office)` : a.name, value: `${i}` });
+      for (const city of a.contract_cities || []) {
+        opts.push({ label: `${city} (served by ${a.name})`, value: `${i}|${city}` });
+      }
+      byCounty.set(a.county, opts);
+    });
+    const pick = $("f-pick");
+    for (const county of [...byCounty.keys()].sort()) {
+      const group = el("optgroup", { label: county === "San Francisco" ? "San Francisco" : `${county} County` });
+      for (const o of byCounty.get(county).sort((x, y) => x.label.localeCompare(y.label))) {
+        group.append(el("option", { value: o.value }, o.label));
+      }
+      pick.append(group);
+    }
+    pick.append(el("option", { value: "other" }, "Somewhere else / not listed"));
+    pick.addEventListener("change", onPick);
+  }
+
+  function copyButton(text) {
+    const b = el("button", { type: "button", class: "copy" }, "Copy");
+    b.addEventListener("click", async () => {
+      try { await navigator.clipboard.writeText(text); } catch (e) { /* select fallback not needed for short text */ }
+      b.textContent = "Copied";
+      setTimeout(() => { b.textContent = "Copy"; }, 1500);
+    });
+    return b;
+  }
+
+  function onPick() {
+    const v = $("f-pick").value;
+    const dest = $("dest");
+    dest.replaceChildren();
+    if (!v || v === "other") { dest.hidden = true; return; }
+    const [idx, city] = v.split("|");
+    const a = directory[Number(idx)];
+    $("f-agency").value = a.name;
+    $("f-body").value = a.body;
+    $("f-place").value = city || a.place;
+
+    if (a.to && a.to_type === "email") {
+      dest.append(el("div", { class: "line" }, el("span", { class: "k" }, "To:"), el("code", {}, a.to), copyButton(a.to)));
+    } else if (a.to && a.to_type === "web_form") {
+      dest.append(el("div", { class: "line" }, el("span", { class: "k" }, "Send:"),
+        "paste the email into ", el("a", { href: a.to, target: "_blank", rel: "noopener" }, "this form"), "."));
+    } else if (a.to) {
+      dest.append(el("div", { class: "line" }, el("span", { class: "k" }, "Mail:"), a.to));
+    } else {
+      dest.append(el("div", { class: "line" }, "We haven't verified an address for this department yet. Use the contact page on its website."));
+    }
+    if (a.cc) {
+      dest.append(el("div", { class: "line" }, el("span", { class: "k" }, "Cc:"), el("code", {}, a.cc), copyButton(a.cc)));
+    }
+    if (a.ab481_route === true) {
+      dest.append(el("div", { class: "flag" }, "This department publishes a contact for AB 481 concerns."));
+    } else if (a.ab481_route === false) {
+      dest.append(el("div", { class: "flag" }, "We didn't find a contact for AB 481 concerns, so this is the department's general address. Ask for it to be logged as an AB 481 concern, as the email does."));
+    }
+    if (a.source) {
+      dest.append(el("div", { class: "src" }, "Source: ", el("a", { href: a.source, target: "_blank", rel: "noopener" }, "agency page"), ` · checked ${a.checked}`));
+    }
+    dest.hidden = false;
+    sync();
+  }
+
   function init() {
     newSeed();
+    loadDirectory();
     $("f-date").value = todayISO();
     renderWorries();
     renderConcerns();
