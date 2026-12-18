@@ -48,7 +48,11 @@
   .concern.on { border-color: var(--accent); background: #f8fbff; }
   .concern > label { display: flex; gap: 8px; align-items: baseline; font-weight: 600; cursor: pointer; }
   .concern .when { font-size: 9.5pt; color: #374151; margin: 2px 0 0 24px; }
+  .concern details { margin: 4px 0 0 24px; }
+  .concern details summary { cursor: pointer; font-size: 9pt; color: var(--accent); }
+  .concern details .preview { margin-left: 0; }
   .concern .preview { font-size: 9.5pt; color: var(--muted); margin: 6px 0 0 24px; white-space: pre-wrap; }
+  #worries label { font-weight: 400; display: flex; gap: 8px; align-items: baseline; margin: 4px 0; cursor: pointer; }
   .concern textarea {
     display: block; width: calc(100% - 24px); margin: 6px 0 0 24px; box-sizing: border-box;
     font: inherit; font-size: 10.5pt; padding: 5px 8px; border: 1px solid #d1d5db; border-radius: 4px;
@@ -93,13 +97,13 @@
 <p>Many of these reports say "no complaints were filed." A dated, written concern changes that. The report covers the calendar year, so a concern sent by December 31 belongs in the report that comes out next spring.</p>
 
 <h2>How to use it</h2>
+<p>You don't need to know anything about your department's equipment or paperwork. The email says what bothers you and asks the department to show, in its next report, that it followed the law. If it did, that's one line for them. If it didn't, the report has to say so or leave a visible gap.</p>
 <ol class="steps">
   <li><strong>Send it before December 31.</strong> Sent later, it still counts, just in the following year's report.</li>
-  <li><strong>Find your department's last report.</strong> Search its website for "military equipment report" or "AB 481". It's usually on the police or sheriff page, or in a council or board agenda from the first half of the year. Note what it says about complaints, costs and each piece of equipment.</li>
-  <li><strong>Pick your paragraphs below.</strong> One is enough. Your own concern in your own words counts just as much as any of the others.</li>
-  <li><strong>Send it to the right place.</strong> The department's use policy is supposed to say how the public files AB 481 concerns. If it doesn't, email the department's main address and copy your city clerk or the clerk of the board of supervisors. A concern about equipment isn't a complaint against a named officer, so you don't need the officer complaint form.</li>
+  <li><strong>Fill in the form below.</strong> Pick what bothers you, or write it in your own words. The requests to the department are optional, and three are already ticked.</li>
+  <li><strong>Email it to the department.</strong> Use the address on its website's contact page, and copy your city clerk or the clerk of the board of supervisors. A concern about equipment isn't a complaint against an officer, so you don't need the officer complaint form. Don't name individual officers.</li>
   <li><strong>Keep your sent copy.</strong> The date on it is your proof. If nobody confirms within about ten days, print it, hand it in at the front desk, and ask them to date-stamp your copy.</li>
-  <li><strong>Check the next report.</strong> When it goes to the council or board (often February to April), see whether your concern is summarized. If it isn't, say so in public comment at that meeting.</li>
+  <li><strong>Optional: check the next report.</strong> When it goes to the council or board (often February to April), see whether your concern is summarized. If it isn't, say so in public comment at that meeting.</li>
 </ol>
 
 <h2>Build your email</h2>
@@ -114,8 +118,12 @@
   <div><label for="f-contact">Contact info <span class="hint">(email or phone, optional)</span></label><input id="f-contact" autocomplete="off"></div>
 </div>
 
-<h2>Pick your concerns</h2>
-<p class="muted">Tick the ones that fit your department. Anything left in [brackets] is for you to fill in from its own report or policy.</p>
+<h2>What bothers you</h2>
+<p class="muted">Tick any that fit, add your own, or both. These are your views, so there's nothing to look up.</p>
+<div id="worries" class="concern"></div>
+
+<h2>What to ask for in the report</h2>
+<p class="muted">Each one asks the department to show in its next report that it did what AB 481 requires. They're safe to send whatever your department has or hasn't done. Three are ticked to start.</p>
 <div id="concerns"></div>
 
 <h2>Your email</h2>

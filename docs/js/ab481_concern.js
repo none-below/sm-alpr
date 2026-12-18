@@ -1,80 +1,91 @@
 // AB 481 concern email builder (docs/ab481_concern.html).
 // Everything runs in the browser; nothing typed is sent anywhere.
-// Tokens in the concern text: {AGENCY}, {BODY} (the governing body, e.g.
-// "city council") and {PLACE} (city or county). Anything left in [brackets]
-// is for the sender to fill in from their own agency's report or policy.
+// Written for senders who know nothing about their own department: the email
+// states the sender's views and asks the report to show compliance. It never
+// asserts a fact about the agency, so it can't be "unfounded."
+// Tokens in the ask text: {AGENCY}, {BODY} (the governing body, e.g.
+// "city council") and {PLACE} (city or county).
 
 (function () {
   "use strict";
 
+  // Worries are the sender's own views: nothing to look up, nothing to get wrong.
+  const WORRIES = [
+    "Drones can see into backyards and windows, and I don't want my home or my neighbors' homes filmed.",
+    "I don't think drones should be sent to routine calls. They should be kept for real emergencies.",
+    "I want to know how long drone video is kept, who can watch it, and whether it's shared with other agencies.",
+    "I don't want drones flying over protests or other public gatherings.",
+    "The drone program seems to keep growing without the public getting a real say.",
+    "I'm worried about what the drone program costs, including officer time.",
+  ];
+  const WORRY_SUFFIX = "Please include this concern in the next annual report and tell me how the department will address it.";
+
+  // Each ask requests that the report show compliance, so it holds whether or
+  // not the agency has complied. Never assert a fact about the agency here:
+  // senders are assumed to know nothing about their own department.
   const CONCERNS = [
     {
-      id: "own",
-      title: "In your own words",
-      when: "Use this any time. A plain statement of what worries you is a concern under the law. It doesn't need a section number.",
-      own: true,
-      placeholder: "I'm concerned about [WHAT: drone flights over my neighborhood / the armored vehicle at protests / how often drones are used / who sees the video]. [ONE OR TWO SENTENCES ON WHAT YOU SAW, READ, OR WORRY ABOUT.]",
-      suffix: "Please include this concern in the next annual report and tell me how the department will address it.",
-    },
-    {
-      id: "unlisted",
-      title: "Equipment that isn't in the approved policy",
-      when: "Use this if the last report lists a drone, vehicle, or other item (by brand or model) that you can't find in the use policy the council or board adopted, or if the report lumps everything together as \"drones\" with no models.",
-      text: "Under AB 481 each model number is its own type of military equipment (section 7070(f)), and each type needs approval in the adopted use policy before it's acquired or used (section 7071(a)). The last annual report lists [ITEM AND MODEL], and I can't find it in the use policy the {BODY} adopted. Please list every type by model number in the next report, with how many of each the department has (section 7072(a)(5)), and say when the {BODY} approved each one.",
+      id: "approval",
+      on: true,
+      title: "Show that the council or board approved it",
+      what: "Asks for the ordinance number and date, and each model it covers.",
+      text: "AB 481 requires the {BODY} to approve a military equipment use policy by ordinance before the department acquires or uses this equipment (section 7071(a)(1)). In the next report, please give the ordinance number and the date it was adopted, and list each type of equipment it covers by model number, since the law treats each model as a separate type (section 7070(f)).",
     },
     {
       id: "renewal",
-      title: "No yearly renewal vote",
-      when: "Use this if the minutes show the last report was only \"received and filed\" or \"accepted,\" with no vote on renewing the military equipment ordinance. If a consent-calendar item said \"renew,\" that was a vote, so skip this one.",
-      text: "The law requires the {BODY} to review the military equipment ordinance at least once a year and vote on whether to renew it (section 7071(e)(1)). It also has to decide, for each type of equipment, whether it still meets the standards for approval, and either drop it or change the policy if it doesn't (section 7071(e)(2)). Last year the report was [received and filed] without that vote. Please bring the next report as its own agenda item with a renewal vote and a finding for each type.",
-    },
-    {
-      id: "cost",
-      title: "Costs that leave out staff time",
-      when: "Use this if the cost figure looks small, or covers only purchase and maintenance.",
-      text: "The annual report has to give the total yearly cost of each type of equipment, including personnel, training, transportation, maintenance, storage and upgrades, and say where the money comes from (section 7072(a)(4)). Your most recent report put the cost of [ITEM] at [$AMOUNT], which doesn't appear to include staff time. Please count the hours officers spend operating, training on and maintaining this equipment, overtime included.",
-    },
-    {
-      id: "channel",
-      title: "No way to file an AB 481 concern",
-      when: "Use this if you can't find a specific way to send AB 481 complaints or questions on the department's website or in its use policy.",
-      text: "The use policy is supposed to explain how the public can register complaints or concerns or ask questions about each type of equipment, and how the department makes sure each one gets a timely answer (section 7070(d)(7)). I couldn't find that on your website, so I'm sending this by email. Please set up and publish a way to file AB 481 concerns, and tell me where to find it.",
-    },
-    {
-      id: "posting",
-      title: "Reports not posted, or no community meeting",
-      when: "Use this if you can't find the policy or past reports on the department's website (a copy buried in an old council agenda packet doesn't count), or you can't find any notice of a community meeting after the last report.",
-      text: "The department has to keep its use policy and every annual report on its website for as long as the equipment is available for use (sections 7071(d)(2) and 7072(a)). Within 30 days of releasing each report, it also has to hold at least one well-publicized, conveniently located community meeting where the public can ask about it (section 7072(b)). [I couldn't find the YEAR report on your website. / I couldn't find notice of a community meeting after the last report.] Please post every report and announce the next meeting well ahead of time.",
+      on: true,
+      title: "Hold the yearly renewal vote",
+      what: "Asks for a real vote each year, not just \"received and filed.\"",
+      text: "The {BODY} has to review that ordinance at least once a year and vote on whether to renew it (section 7071(e)(1)). As part of that review it must decide, for each type of equipment, whether it still meets the standards for approval (section 7071(e)(2)). I'd like the next report brought to the {BODY} as its own agenda item with that vote, along with the dates of every renewal vote since the ordinance was adopted.",
     },
     {
       id: "drones",
-      title: "A growing drone program the report barely covers",
-      when: "Use this if the department has added drones or drone docks, started \"drone as first responder\" flights, or flies far more than it used to, and the report says little about it.",
-      text: "Drones are military equipment under AB 481 (section 7070(c)(1)). {AGENCY} has [added drone docks / started drone-as-first-responder flights / expanded its drone program], but the last report [doesn't mention it / covers it in one line]. The report has to summarize how each type was used and for what purpose (section 7072(a)(1)). Using equipment for a purpose or in a way the {BODY} hasn't approved needs that approval first (section 7071(a)(1)(E)). Please report flights by purpose and by model, and say when the {BODY} approved this kind of use.",
+      on: true,
+      title: "Report how drones are used",
+      what: "Asks for flight counts by purpose, and whether drones are sent to calls.",
+      text: "Drones are military equipment under AB 481 (section 7070(c)(1)), and the report has to summarize how each type was used and why (section 7072(a)(1)). The report should give the number of drone flights last year by purpose and by model, say whether the department sends drones to calls as a first responder or flies them from docks, and say when the {BODY} approved those uses (section 7071(a)(1)(E)).",
+    },
+    {
+      id: "cost",
+      title: "Count the full cost",
+      what: "Asks that officer time and overtime be counted.",
+      text: "The report has to give the total yearly cost of each type of equipment, including personnel, training, maintenance and upgrades, and where the money comes from (section 7072(a)(4)). Please include the officer time spent flying, training on and maintaining each type, overtime included.",
+    },
+    {
+      id: "channel",
+      title: "A real way to file concerns",
+      what: "Asks the department to publish how residents file AB 481 concerns.",
+      text: "The use policy is supposed to explain how the public can register complaints or concerns about each type of equipment, and how the department makes sure each one gets a timely answer (section 7070(d)(7)). Please describe that process in the next report, post it on your website, and handle this email under it.",
+    },
+    {
+      id: "posting",
+      title: "Post the report and hold the public meeting",
+      what: "Asks for the report online and a community meeting within 30 days.",
+      text: "The use policy and every annual report have to stay on the department's website for as long as the equipment is available for use (sections 7071(d)(2) and 7072(a)). Within 30 days of releasing each report, the department also has to hold at least one well-publicized, conveniently located community meeting about it (section 7072(b)). Please post the next report as soon as it's released, and tell me the date of the meeting once it's set.",
     },
     {
       id: "collab",
       title: "Other agencies' equipment used here",
-      when: "Use this if a sheriff's office, regional team, or neighboring department brings drones, armored vehicles or similar equipment into your city.",
-      text: "Working with another agency to deploy military equipment inside {PLACE} needs approval under AB 481 (section 7071(a)(1)(D)). [OTHER AGENCY] has [flown drones / brought an armored vehicle] here. Please report how often that happened and point to where the {BODY} approved it.",
+      what: "Asks the report to cover sheriff or neighboring-agency drones used locally.",
+      text: "Working with another agency to use military equipment inside {PLACE} needs the {BODY}'s approval (section 7071(a)(1)(D)). The report should list each time another agency's drones or other military equipment were used here alongside the department, and where the {BODY} approved it.",
     },
     {
       id: "audits",
       title: "Audits and policy violations",
-      when: "Use this if the last report says nothing about audits, or says \"no violations\" with no sign anyone checked.",
-      text: "The annual report must include the results of any internal audits, any information about violations of the use policy, and what was done about them (section 7072(a)(3)). Please report whether anyone audited the use of each type of equipment last year, what they found, and if no audit was done, say that. Before the {BODY} renews approval, the law asks it to confirm that past use followed the policy (sections 7071(d)(1)(D) and 7071(e)(2)). That finding should rest on an actual review.",
+      what: "Asks whether anyone checked that the equipment was used by the rules.",
+      text: "The annual report must include the results of any internal audits, any information about violations of the use policy, and what was done about them (section 7072(a)(3)). Please say whether anyone audited the use of each type of equipment last year and what they found. If no audit was done, the report should say that. The {BODY} is supposed to confirm that past use followed the policy before it renews approval (sections 7071(d)(1)(D) and 7071(e)(2)), and that finding should rest on an actual review.",
     },
     {
       id: "exigent",
-      title: "An emergency loophole in the policy",
-      when: "Use this if the use policy lets the chief or the department borrow, acquire or use equipment without council or board approval, for example \"in exigent circumstances.\"",
-      text: "AB 481 requires {BODY} approval before the department acquires, borrows or uses military equipment (section 7071(a)(1)), and the law has no emergency exception. Section [NUMBER] of your use policy says \"[QUOTE THE CLAUSE].\" Please report every time that clause was used last year, and ask the {BODY} to take it out of the policy.",
+      title: "No emergency loophole",
+      what: "Asks whether the policy lets the department skip approval in emergencies.",
+      text: "AB 481 has no emergency exception to the {BODY}'s approval (section 7071(a)(1)). If the use policy lets the department use or borrow military equipment without approval in an emergency, please say so in the report, list each time that happened last year, and ask the {BODY} to remove that language.",
     },
     {
       id: "openended",
-      title: "A list of uses with no limit",
-      when: "Use this if the policy's list of authorized uses for an item says \"including but not limited to,\" \"any lawful purpose,\" or something similar.",
-      text: "The use policy has to spell out the purposes and authorized uses for each type of equipment (section 7070(d)(2)), and any use the {BODY} hasn't approved needs its approval first (section 7071(a)(1)(E)). The policy's list of uses for [ITEM] says \"[QUOTE THE PHRASE],\" so nothing falls outside it. Please report every purpose each type was actually used for last year, and ask the {BODY} to replace the open-ended wording with a closed list.",
+      title: "A closed list of uses",
+      what: "Asks that \"including but not limited to\" come out of the list of allowed uses.",
+      text: "The use policy has to state the purposes and authorized uses for each type of equipment (section 7070(d)(2)), and any other use needs the {BODY}'s approval first (section 7071(a)(1)(E)). A list of uses that says \"including but not limited to\" puts no limit on use at all. I'd like the report to list every purpose each type was used for last year, and the {BODY} to replace any open-ended wording with a closed list.",
     },
   ];
 
@@ -117,21 +128,22 @@
     };
   }
 
-  function concernParagraph(c, f) {
-    if (c.own) {
-      const own = $("own-text").value.trim();
-      return (own || c.placeholder) + " " + c.suffix;
-    }
-    return fill(c.text, f);
+  function worryParagraph() {
+    const picked = WORRIES.filter((_, i) => $("w-" + i).checked);
+    const own = $("own-text").value.trim();
+    if (own) picked.push(own);
+    if (!picked.length) return null;
+    return picked.join(" ") + " " + WORRY_SUFFIX;
   }
 
   function build() {
     const f = fields();
     const year = reportYear(f.date);
-    const picked = CONCERNS.filter((c) => $("c-" + c.id).checked);
-    const paras = picked.length
-      ? picked.map((c) => concernParagraph(c, f))
-      : ["[TICK AT LEAST ONE CONCERN ABOVE, OR WRITE YOUR OWN]"];
+    const paras = [];
+    const worry = worryParagraph();
+    if (worry) paras.push(worry);
+    for (const c of CONCERNS) if ($("c-" + c.id).checked) paras.push(fill(c.text, f));
+    if (!paras.length) paras.push("[PICK WHAT BOTHERS YOU OR AT LEAST ONE REQUEST ABOVE]");
 
     const lines = [
       `To ${f.agency}:`,
@@ -141,7 +153,7 @@
       `The law requires your annual military equipment report to include a summary of any complaints or concerns received about the equipment (section 7072(a)(2)). I'm sending this on ${prettyDate(f.date)}, so it belongs in the report covering ${year}.`,
       "",
       ...paras.flatMap((p) => [p, ""]),
-      `Please reply in writing and let me know three things. First, that you received this and logged it as an AB 481 concern, with a reference number if you use them. Second, that it will be summarized in the annual military equipment report covering ${year}. Third, who will answer the questions above, and by when. The law expects your use policy to make sure each concern gets a timely response (section 7070(d)(7)).`,
+      `Please reply in writing and let me know three things. First, that you received this and logged it as an AB 481 concern, with a reference number if you use them. Second, that it will be summarized in the annual military equipment report covering ${year}. Third, who will respond to the requests above, and by when. The law expects your use policy to make sure each concern gets a timely response (section 7070(d)(7)).`,
       "",
       "Thank you,",
       f.name,
@@ -162,9 +174,27 @@
       return;
     }
     box.hidden = false;
-    box.textContent =
-      `Still to fill in (${found.length}): ` +
-      found.map((s) => (s.length > 60 ? s.slice(0, 57) + "…]" : s)).join("  ·  ");
+    box.textContent = `Still to fill in (${found.length}): ` + found.join("  ·  ");
+  }
+
+  function renderWorries() {
+    const root = $("worries");
+    WORRIES.forEach((w, i) => {
+      const label = document.createElement("label");
+      const cb = document.createElement("input");
+      cb.type = "checkbox";
+      cb.id = "w-" + i;
+      cb.addEventListener("change", sync);
+      label.append(cb, document.createTextNode(w));
+      root.append(label);
+    });
+    const ta = document.createElement("textarea");
+    ta.id = "own-text";
+    ta.rows = 3;
+    ta.placeholder = "Or in your own words: I'm concerned about…";
+    ta.setAttribute("aria-label", "Your concern in your own words");
+    ta.addEventListener("input", sync);
+    root.append(ta);
   }
 
   function renderConcerns() {
@@ -177,45 +207,35 @@
       const cb = document.createElement("input");
       cb.type = "checkbox";
       cb.id = "c-" + c.id;
-      label.append(cb, document.createTextNode(c.title));
-      box.append(label);
-
-      const when = document.createElement("div");
-      when.className = "when";
-      when.textContent = c.when;
-      box.append(when);
-
-      if (c.own) {
-        const ta = document.createElement("textarea");
-        ta.id = "own-text";
-        ta.rows = 3;
-        ta.placeholder = "I'm concerned about…";
-        ta.setAttribute("aria-label", "Your concern in your own words");
-        ta.addEventListener("input", () => {
-          if (ta.value.trim()) cb.checked = true;
-          sync();
-        });
-        box.append(ta);
-      } else {
-        const prev = document.createElement("div");
-        prev.className = "preview";
-        prev.dataset.id = c.id;
-        box.append(prev);
-      }
-
+      cb.checked = Boolean(c.on);
       cb.addEventListener("change", sync);
+      label.append(cb, document.createTextNode(c.title));
+
+      const what = document.createElement("div");
+      what.className = "when";
+      what.textContent = c.what;
+
+      const details = document.createElement("details");
+      const summary = document.createElement("summary");
+      summary.textContent = "Show the paragraph";
+      const prev = document.createElement("div");
+      prev.className = "preview";
+      prev.dataset.id = c.id;
+      details.append(summary, prev);
+
+      box.append(label, what, details);
       root.append(box);
     }
   }
 
   function sync() {
     const f = fields();
+    const anyWorry = WORRIES.some((_, i) => $("w-" + i).checked) || $("own-text").value.trim();
+    $("worries").classList.toggle("on", Boolean(anyWorry));
     for (const c of CONCERNS) {
       const cb = $("c-" + c.id);
       cb.closest(".concern").classList.toggle("on", cb.checked);
-      if (!c.own) {
-        document.querySelector(`.preview[data-id="${c.id}"]`).textContent = fill(c.text, f);
-      }
+      document.querySelector(`.preview[data-id="${c.id}"]`).textContent = fill(c.text, f);
     }
     build();
   }
@@ -235,6 +255,7 @@
 
   function init() {
     $("f-date").value = todayISO();
+    renderWorries();
     renderConcerns();
     for (const id of ["f-agency", "f-body", "f-place", "f-date", "f-name", "f-contact"]) {
       $(id).addEventListener("input", sync);
