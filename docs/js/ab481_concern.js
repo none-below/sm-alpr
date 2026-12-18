@@ -81,21 +81,13 @@
   }
 
   // Gray example text in the own-words box, matched to the first ticked
-  // worry. It's only a placeholder: none of it goes into the email.
-  const OWN_EXAMPLES = [
-    "I don't want a camera in the sky that can see into my yard while my kids play.",
-    "A barking dog or a noise complaint doesn't need a drone. Save them for emergencies where someone could get hurt.",
-    "If a drone records me walking to the store, I want to know who can watch that video and when it gets deleted.",
-    "People should be able to go to a rally without being recorded from above. That could scare people away from speaking up.",
-    "Every year there seem to be more drones and more uses, and I never got a real chance to weigh in.",
-    "I'd rather the money spent on drones go to things that prevent crime in the first place.",
-    "I just don't like the idea of police drones overhead. It changes how it feels to be outside.",
-  ];
-  const OWN_GENERIC = "I don't like the idea of police drones flying over my neighborhood, and I'd like the department to explain why it needs them.";
+  // worry (each worry carries its own example). It's only a placeholder:
+  // none of it goes into the email.
+  const OWN_GENERIC = "I don't like the idea of police drones flying overhead, and I'd like the department to explain why it needs them.";
 
   function updateOwnExample() {
     const first = WORRIES.findIndex((_, i) => $("w-" + i).checked);
-    $("own-text").placeholder = "For example: " + (first >= 0 ? OWN_EXAMPLES[first] : OWN_GENERIC);
+    $("own-text").placeholder = "For example: " + (first >= 0 ? WORRIES[first].example : OWN_GENERIC);
   }
 
   // Ticking past the suggested number asks once per list whether to keep
@@ -223,7 +215,7 @@
     const entry = current ? directory[current.idx] : null;
     const lines = [
       `You sent ${agency} an AB 481 concern on ${f.DATE}.`,
-      `Its annual military equipment report covering ${year} usually goes to the ${f.BODY || "council or board"} between February and April.`,
+      `Its annual military equipment report covering ${year} goes to the ${f.BODY || "council or board"} sometime in ${year + 1}. The date varies by department, so if it isn't out yet, check again later.`,
       "Look for it on the agenda or the department's AB 481 page, and check whether your concern is summarized.",
       "If it isn't, say so in public comment at that meeting.",
     ];
@@ -353,6 +345,13 @@
         add(a.place, a.place);
       }
       for (const c of a.contract_cities || []) add(c, c);
+      // Regional agencies also appear in the pickers of the other counties
+      // they serve, but only once in search results.
+      if (REGIONAL.has(a.kind)) {
+        for (const county of a.also_counties || []) {
+          out.push({ label: a.place.includes(", ") ? a.name : a.place, place: a.place, idx: i, county, agency: a.name, group: "other", extra: true });
+        }
+      }
     });
     out.forEach((c) => {
       c.text = c.agency.toLowerCase().startsWith(c.label.toLowerCase()) ? c.label : `${c.label} (${c.agency})`;
@@ -425,10 +424,13 @@
   }
 
   function matches(q) {
-    const tokens = q.toLowerCase().split(/\s+/).filter(Boolean);
+    // Same splitter for the query and the names, so "St. Helena",
+    // "sheriff's" and "Los Gatos/Monte Sereno" match.
+    const tokens = q.toLowerCase().split(/[\s/(),.'-]+/).filter(Boolean);
     if (!tokens.length) return [];
     const hits = choices
       .map((c, i) => ({ c, i }))
+      .filter(({ c }) => !c.extra)
       .filter(({ c }) => tokens.every((t) => c.hay.split(/[\s/(),.'-]+/).some((w) => w.startsWith(t))));
     // Best first: the place or agency named by what was typed, then other
     // names containing it, then places that only match on their county.
@@ -565,7 +567,7 @@
     if (a.cc) {
       dest.append(el("div", { class: "line" }, el("span", { class: "k" }, "Cc:"), el("code", {}, a.cc), copyButton(a.cc)));
     } else if (!full && !/clerk/i.test(a.to || "")) {
-      dest.append(el("div", { class: "line" }, el("span", { class: "k" }, "Cc:"), a.kind === "sheriff" ? "the clerk of the board of supervisors" : "your city clerk (optional)"));
+      dest.append(el("div", { class: "line" }, el("span", { class: "k" }, "Cc:"), a.kind === "sheriff" ? "the clerk of the board of supervisors" : a.kind === "city_pd" ? "your city clerk (optional)" : "the clerk of its governing board (optional)"));
     }
     const caveat = "These addresses were gathered by automated research from agency websites, so they may be out of date or wrong. Check the department's own website if you can.";
     // Our best guess at the department's own page (its AB 481 page, contact
@@ -580,6 +582,8 @@
     }
     if (a.ab481_route === true) {
       dest.append(el("div", { class: "flag" }, "This department publishes a contact for AB 481 concerns."));
+    } else if (a.ab481_route === null && a.to) {
+      dest.append(el("div", { class: "flag" }, "We couldn't tell whether this department has a separate contact for AB 481 concerns, so this is the best address we found. The email asks for it to be logged as an AB 481 concern."));
     } else if (a.ab481_route === false && a.to) {
       dest.append(el("div", { class: "flag" }, /clerk/i.test(a.to)
         ? "This address is the city or town clerk's. The email asks for it to be logged as an AB 481 concern about equipment, not a complaint about an officer."
@@ -605,6 +609,18 @@
     for (const id of ["f-agency", "f-body", "f-place", "f-date", "f-name", "f-contact"]) {
       $(id).addEventListener("input", sync);
     }
+    // Typing a different department after a pick: the picked addresses no
+    // longer apply.
+    $("f-agency").addEventListener("input", () => {
+      if (current && val("f-agency") !== directory[current.idx].name) {
+        current = null;
+        $("dest").hidden = true;
+        $("dest").replaceChildren();
+        $("f-search").value = "";
+        genericDest();
+        sync();
+      }
+    });
     $("o-body").addEventListener("input", showBlanks);
     $("o-subject").addEventListener("input", showBlanks);
     $("ics-link").addEventListener("click", downloadIcs);

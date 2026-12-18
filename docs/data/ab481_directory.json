@@ -227,7 +227,12 @@
       "source": "https://www.bart.gov/node/38801",
       "checked": "2026-12-17",
       "site": "https://www.bart.gov/node/38801",
-      "contract_cities": []
+      "contract_cities": [],
+      "also_counties": [
+        "Contra Costa",
+        "San Francisco",
+        "San Mateo"
+      ]
     },
     {
       "name": "East Bay Regional Park District Police Department",
@@ -242,7 +247,10 @@
       "source": "https://www.ebparks.org/public-safety/police/internal-affairs",
       "checked": "2026-12-17",
       "site": "https://www.ebparks.org/public-safety/police",
-      "contract_cities": []
+      "contract_cities": [],
+      "also_counties": [
+        "Contra Costa"
+      ]
     },
     {
       "name": "UC Berkeley Police Department",
@@ -515,7 +523,7 @@
       "contract_cities": []
     },
     {
-      "name": "Kensington Police Department (Kensington Police Protection & Community Services District)",
+      "name": "Kensington Police Department",
       "county": "Contra Costa",
       "kind": "other",
       "body": "KPPCSD Board of Directors",

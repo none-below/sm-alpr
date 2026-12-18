@@ -25,6 +25,7 @@ ROOT = Path(__file__).parent.parent
 VERIFIER = ROOT / "scripts" / "verify_ab481_grammar.js"
 DIRECTORY = ROOT / "docs" / "data" / "ab481_directory.json"
 TO_TYPES = {"email", "web_form", "contact_page", "mail", None}
+COUNTIES = {"Alameda", "Contra Costa", "Marin", "Napa", "San Francisco", "San Mateo", "Santa Clara", "Solano", "Sonoma"}
 
 
 @pytest.mark.skipif(shutil.which("node") is None, reason="node not installed")
@@ -38,6 +39,14 @@ def test_directory_records_render_cleanly():
     assert agencies
     for a in agencies:
         name = a["name"]
+        # The finder needs these to build its choices.
+        assert a["place"] and a["county"] and a["body"], name
+        assert a["kind"] in {"city_pd", "sheriff", "campus", "transit", "parks", "other"}, name
+        assert a["county"] in COUNTIES and set(a.get("also_counties", [])) <= COUNTIES, name
+        if a["cc"]:
+            assert re.fullmatch(r"[^@\s]+@[^@\s]+\.[a-z]+", a["cc"], re.I), name
+        # Shown in the email as written.
+        assert "(" not in name, name
         assert a["to_type"] in TO_TYPES, name
         if a["to"] is None:
             assert a["to_type"] is None, name

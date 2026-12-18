@@ -17,22 +17,30 @@ const T = globalThis.AB481Text;
 const FULL = { AGENCY: "Springfield Police Department", BODY: "city council", PLACE: "Springfield", DATE: "December 18, 2026", YEAR: "2026", NAME: "Pat Example", CONTACT: "" };
 const BLANK = { AGENCY: "", BODY: "", PLACE: "", DATE: "December 18, 2026", YEAR: "2026", NAME: "", CONTACT: "" };
 const SHERIFF = { AGENCY: "Springfield County Sheriff's Office", BODY: "", PLACE: "", DATE: "December 18, 2026", YEAR: "2026", NAME: "Pat", CONTACT: "pat@example.com" };
-const FORMS = [FULL, BLANK, SHERIFF];
+// Plus every agency in the Bay Area directory, as the finder fills it in.
+const DIR = require(path.join(__dirname, "..", "docs", "data", "ab481_directory.json"));
+const REAL = DIR.agencies.map((a) => ({ AGENCY: a.name, BODY: a.body, PLACE: a.place, DATE: "December 18, 2026", YEAR: "2026", NAME: "Pat", CONTACT: "" }));
+const FORMS = [FULL, BLANK, SHERIFF, ...REAL];
 const ASK_IDS = T.ASKS.map((a) => a.id);
 
 const CHECKS = [
-  ["leftover token", (t) => /[{}<>$]|@[A-Z]|\| /.test(t.replace("pat@example.com", ""))],
+  ["leftover token", (t) => /[{}<>$\u0001\u0002]|@[A-Z]|\| /.test(t.replace("pat@example.com", ""))],
+  ["possessive after s", (t) => /s's\b/.test(t)],
+  ["parenthesis in a name", (t) => /\)'s\b/.test(t)],
+  ["'last year' (wrong year from a December email)", (t) => /last year/i.test(t)],
+  ["residency claim", (t) => /where I live|my neighborhood|my community|my neighbors|our backyards|people who live here/i.test(t)],
   ["placeholder", (t) => /\[[^\]\n]*\]/.test(t)],
   ["doubled word", (t) => /\b(\w+) \1\b/i.test(t.replace(/\b(had had|that that)\b/gi, ""))],
   ["punctuation", (t) => /\.\.|(?<!\n) ,|,,|[a-z]\. [a-z]/.test(t)],
   ["bad article", (t) => /\bthe the\b|Dear the |To the the /i.test(t)],
   ["law twice", (t) => /AB 481\. (Under|By) AB 481/.test(t)],
-  // "officer time" comes from the cost wording, so it doesn't count.
-  ["no 'not about an officer' line", (t) => !/\bofficer\b(?! time)/.test(t.replace(/officers?'? time/gi, ""))],
+  // The NOT_OFFICER sentence, in any of its wordings.
+  ["no 'not about an officer' line", (t) => !/(, not (a complaint|the conduct|any (individual )?officer)|(isn't|is not) a complaint (about|against))/.test(t)],
+  ["no Government Code named", (t) => /\d{4}\(/.test(t) && !/Gov(\.|ernment) Code/.test(t)],
   ["ambiguous year", (t) => /\bthe 20\d\d (report|annual|military|AB 481 report)/i.test(t)],
 ];
 
-const N = Number(process.argv[2] || 3000);
+const N = Math.max(Number(process.argv[2] || 3000), FORMS.length * 4);
 const problems = [];
 for (let i = 0; i < N; i++) {
   const seed = "t" + i;
@@ -46,6 +54,24 @@ for (let i = 0; i < N; i++) {
   for (const [name, bad] of CHECKS) if (bad(text)) problems.push([name, seed, text]);
   if (!fields.NAME && /\n(Thank you|Thanks|Sincerely|Regards|Best|Respectfully|With thanks)[^\n]*,\n/.test(out.body)) problems.push(["sign-off without name", seed, out.body]);
   if (out.layout.label !== "none" && asks.length && !/<b>/.test(T.toHtml(out.body))) problems.push(["no bold heading in HTML", seed, out.body]);
+}
+
+// Ticking one more request must not reorder the ones already there.
+for (let i = 0; i < 300; i++) {
+  const seed = "o" + i;
+  const ids = T.shuffleBy(ASK_IDS.slice(), T.rngFor(seed, "p"));
+  const k = 2 + (i % 6);
+  const firstLines = (asks) => T.compose(seed, FULL, { worries: [0, 1], own: "", asks }, "s").body;
+  const before = firstLines(ids.slice(0, k));
+  const after = firstLines(ids.slice(0, k + 1));
+  const order = (body) => ids.slice(0, k).map((id) => body.indexOf(T.compose(seed, FULL, { worries: [], own: "", asks: [id] }, "s").preview(id).slice(0, 40))).join(",");
+  const pos = (body) => ids.slice(0, k).map((id) => [id, body.indexOf(T.compose(seed, FULL, { worries: [], own: "", asks: [id] }, "s").preview(id).slice(0, 40))]).sort((x, y) => x[1] - y[1]).map((x) => x[0]).join(",");
+  if (pos(before) !== pos(after)) problems.push(["ticking reorders", seed, pos(before) + " -> " + pos(after)]);
+}
+// Year-end subjects only from October on.
+for (let i = 0; i < 400; i++) {
+  const out = T.compose("y" + i, { ...FULL, DATE: "March 3, 2027", YEAR: "2027" }, { worries: [], own: "", asks: ["drones"] }, "y" + i);
+  if (/year.end|December 31/i.test(out.subject)) problems.push(["year-end subject in March", "y" + i, out.subject]);
 }
 
 for (const [name, seed, text] of problems.slice(0, 10)) {
