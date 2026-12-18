@@ -104,7 +104,7 @@
     worries: { max: 3, list: () => document.querySelectorAll("#worries input:checked"),
       msg: "That's more than three worries. A long list can make the email read like a form letter, and a couple of worries, ideally in your own words, usually carry more weight.\n\nKeep this one ticked?" },
     asks: { max: 6, list: () => document.querySelectorAll("#concerns input:checked"),
-      msg: "That's more than six requests. A shorter email is more likely to be read closely, and other senders cover the rest, since each visitor starts with a different random set.\n\nKeep this one ticked?" },
+      msg: "That's more than six requests. A shorter email is more likely to be read closely.\n\nKeep this one ticked?" },
   };
   const warned = {};
   function tooMany(cb, kind) {

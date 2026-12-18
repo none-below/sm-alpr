@@ -49,7 +49,6 @@
   }
   #concerns { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 8px; align-items: start; }
   #concerns .concern { margin: 0; padding: 8px 10px; }
-  #concerns .concern:has(details[open]) { grid-column: 1 / -1; }
   .concern.on { border-color: var(--accent); background: #f8fbff; }
   .concern > label { display: flex; gap: 8px; align-items: baseline; font-weight: 600; cursor: pointer; }
   .concern .when { font-size: 9.5pt; color: #374151; margin: 2px 0 0 24px; }
@@ -125,13 +124,13 @@
 <h2>The goal</h2>
 <p>Put residents' concerns about police drones and other military equipment on the record, in the department's own annual report, so the next report can't say "no complaints were filed."</p>
 <p>California's AB 481 requires every police department, sheriff, district attorney's office and probation department to publish an annual report on its military equipment. Drones are the first item on the law's list. Each report has to include "a summary of any complaints or concerns received concerning the military equipment" (<a href="https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=GOV&amp;sectionNum=7072.">Gov. Code § 7072(a)(2)</a>).</p>
-<p>Each report covers the previous calendar year, so a concern sent by December 31 belongs in the report that comes out next year.</p>
+<p>Each report covers the previous calendar year, so a concern sent this year belongs in the report that comes out next year.</p>
 
 <h2>How to use it</h2>
 <p>You don't need to know anything about your department's equipment or paperwork. The email says what bothers you and asks the department to show, in its next report, that it followed the law. If it did, that's one line for them. If it didn't, the report has to say so or leave a visible gap.</p>
 <ol class="steps">
   <li><strong>Send it before December 31.</strong> Sent later, it still counts, just in the following year's report.</li>
-  <li><strong>Fill in the form below.</strong> Your department is all it needs, and your name if you want to sign it. The email is already written, with a random mix of concerns, requests and wording for each visitor. That way, when lots of people send one, the emails don't look copy-pasted. You can change what it says under the email.</li>
+  <li><strong>Fill in the form below.</strong> Your department is all it needs, and your name if you want to sign it. The email is already written. You can change what it says under the email.</li>
   <li><strong>Email it to the department.</strong> In the Bay Area, pick your department below and the page shows the address we found. It may be out of date, so check the department's website if you can. Elsewhere, use the address on the department's contact page, and copy your city clerk or the clerk of the board of supervisors. A concern about equipment isn't a complaint against an officer, so you don't need the officer complaint form. Don't name individual officers.</li>
   <li><strong>Keep your sent copy.</strong> The date on it is your proof. If nobody confirms within about ten days, print it, hand it in at the front desk, and ask them to date-stamp your copy.</li>
   <li><strong>Optional: check the next report.</strong> When it goes to the council or board (often February to April), see whether your concern is summarized. If it isn't, say so in public comment at that meeting. The reminder links under the email put this on your calendar.</li>
@@ -160,10 +159,10 @@
   <div><label for="f-name">Your name <span class="hint">(leave blank to send it unsigned)</span></label><input id="f-name" autocomplete="name"></div>
   <div><label for="f-contact">Contact info <span class="hint">(email or phone, optional)</span></label><input id="f-contact" autocomplete="off"></div>
 </div>
-<p class="privacy">This form is rendered on your computer. Nothing you type here is sent to us or saved.</p>
+<p class="privacy">This page runs on your computer. Nothing you type here is sent to us or saved.</p>
 
 <h2>Your email</h2>
-<p class="muted">Each visitor gets a different mix of wording, order and layout (paragraphs, numbered or bulleted lists, short bold headings), so a stack of these emails doesn't read as one form letter. Every version makes the same requests. "Copy email" keeps the lists and bold headings when you paste into Gmail, Outlook or Apple Mail. Click Shuffle for another mix. The body's Shuffle also re-picks the concerns and requests.</p>
+<p class="muted">Each visitor gets a different mix of wording, order and layout (paragraphs, numbered or bulleted lists, short bold headings), so the email reads like your own. "Copy email" keeps the lists and bold headings when you paste into Gmail, Outlook or Apple Mail. Click Shuffle for another mix. The body's Shuffle also re-picks the concerns and requests.</p>
 <p id="blanks" class="blanks" hidden></p>
 <div class="out">
   <div id="dest-send" class="dest send" hidden></div>
@@ -183,19 +182,18 @@
 <div id="worries" class="concern"></div>
 
 <h3>What to ask for in the report</h3>
-<p class="note">Many agencies fall short on these points, but not all. The requests below are worded as concerns rather than complaints, and AB 481 requires the report to cover both. As a concern, each one is still a fair request for more information about the process, even if your department already complies.</p>
-<p class="muted">Each one asks the department to show in its next report that it did what AB 481 requires. Each visitor starts with a random four to six ticked, so between them, a group of senders covers all ten. Six or fewer is best.</p>
+<p class="note">Each request asks the department to show in its next report that it did what AB 481 requires. The law covers "complaints or concerns," and these are worded as concerns, so each one is a fair request even if your department already complies.</p>
+<p class="muted">A random four to six start ticked. Six or fewer is best.</p>
 <div id="concerns"></div>
 
 <h2>The law</h2>
 <p>AB 481 (Stats. 2021, ch. 406) is codified at California Government Code
 <a href="https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=GOV&amp;sectionNum=7070.">§ 7070</a> (definitions and what a use policy must contain),
 <a href="https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=GOV&amp;sectionNum=7071.">§ 7071</a> (approval and yearly renewal) and
-<a href="https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=GOV&amp;sectionNum=7072.">§ 7072</a> (the annual report and community meeting).
-Every section cited in the paragraphs above comes from those three.</p>
+<a href="https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=GOV&amp;sectionNum=7072.">§ 7072</a> (the annual report and community meeting).</p>
 
 <div class="footer">
-  Nothing you type here leaves your browser. <a href="https://github.com/none-below/sm-alpr">Source repository</a> on GitHub.
+  Nothing you type here leaves your browser, unless you use the Google Calendar link, which puts the department's name and the date in a link to Google. <a href="https://github.com/none-below/sm-alpr">Source repository</a> on GitHub.
 </div>
 </div>
 
