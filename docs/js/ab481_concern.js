@@ -98,6 +98,24 @@
     $("own-text").placeholder = "For example: " + (first >= 0 ? OWN_EXAMPLES[first] : OWN_GENERIC);
   }
 
+  // Ticking past the suggested number asks once per list whether to keep
+  // it. OK keeps the tick; Cancel takes it back off.
+  const LIMITS = {
+    worries: { max: 3, list: () => document.querySelectorAll("#worries input:checked"),
+      msg: "That's more than three worries. A long list can make the email read like a form letter, and a couple of worries, ideally in your own words, usually carry more weight.\n\nKeep this one ticked?" },
+    asks: { max: 6, list: () => document.querySelectorAll("#concerns input:checked"),
+      msg: "That's more than six requests. A shorter email is more likely to be read closely, and other senders cover the rest, since each visitor starts with a different random set.\n\nKeep this one ticked?" },
+  };
+  const warned = {};
+  function tooMany(cb, kind) {
+    const lim = LIMITS[kind];
+    if (cb.checked && !warned[kind] && lim.list().length > lim.max) {
+      warned[kind] = true;
+      if (!window.confirm(lim.msg)) cb.checked = false;
+    }
+    sync();
+  }
+
   function renderWorries() {
     const root = $("worries");
     const own = el("label", { for: "own-text", class: "own-label" }, "In your own words ",
@@ -112,7 +130,7 @@
       const cb = document.createElement("input");
       cb.type = "checkbox";
       cb.id = "w-" + i;
-      cb.addEventListener("change", sync);
+      cb.addEventListener("change", () => tooMany(cb, "worries"));
       label.append(cb, document.createTextNode(w.label));
       root.append(label);
     });
@@ -128,7 +146,7 @@
       const cb = document.createElement("input");
       cb.type = "checkbox";
       cb.id = "c-" + c.id;
-      cb.addEventListener("change", sync);
+      cb.addEventListener("change", () => tooMany(cb, "asks"));
       label.append(cb, document.createTextNode(c.title));
 
       const what = document.createElement("div");
