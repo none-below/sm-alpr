@@ -85,7 +85,6 @@
   const CONCERNS = [
     {
       id: "approval",
-      on: true,
       title: "Show that the council or board approved it",
       what: "Asks for the ordinance number and date, and each model it covers.",
       texts: [
@@ -96,7 +95,6 @@
     },
     {
       id: "renewal",
-      on: true,
       title: "Hold the yearly renewal vote",
       what: "Asks for a real vote each year, not just \"received and filed.\"",
       texts: [
@@ -107,7 +105,6 @@
     },
     {
       id: "drones",
-      on: true,
       title: "Report how drones are used",
       what: "Asks for flight counts by purpose, and whether drones are sent to calls.",
       texts: [
@@ -220,6 +217,9 @@
       worryOrder: shuffled(WORRIES.map((_, i) => i)),
       ask: Object.fromEntries(CONCERNS.map((c) => [c.id, randInt(c.texts.length)])),
       askOrder: shuffled(CONCERNS.map((c) => c.id)),
+      // A random 4-6 of the requests start ticked, so a group of senders covers
+      // every item between them without each email carrying all ten.
+      ticked: new Set(shuffled(CONCERNS.map((c) => c.id)).slice(0, 4 + randInt(3))),
     };
   }
 
@@ -347,7 +347,7 @@
       const cb = document.createElement("input");
       cb.type = "checkbox";
       cb.id = "c-" + c.id;
-      cb.checked = Boolean(c.on);
+      cb.checked = pick.ticked.has(c.id);
       cb.addEventListener("change", sync);
       label.append(cb, document.createTextNode(c.title));
 
@@ -407,6 +407,7 @@
     }
     $("shuffle").addEventListener("click", () => {
       roll();
+      for (const c of CONCERNS) $("c-" + c.id).checked = pick.ticked.has(c.id);
       sync();
       $("copy-status").textContent = "Wording shuffled.";
       setTimeout(() => { $("copy-status").textContent = ""; }, 2500);
