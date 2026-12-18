@@ -161,6 +161,20 @@
     WORRIES.forEach((_, i) => { $("w-" + i).checked = worries.has(i); });
     const ticked = tickedForSeed();
     for (const c of ASKS) $("c-" + c.id).checked = ticked.has(c.id);
+    skipChannelIfPublished();
+  }
+
+  // The "A real way to file concerns" request asks the department to create
+  // and publish a route for concerns. For a department we know already
+  // publishes an AB 481 contact (the one the sender is using), swap it for
+  // another random request. A tick by hand afterwards is left alone.
+  function skipChannelIfPublished() {
+    const a = current ? directory[current.idx] : null;
+    const box = $("c-channel");
+    if (!a || a.ab481_route !== true || !box.checked) return;
+    box.checked = false;
+    const rest = shuffleBy(ASKS.map((x) => x.id).filter((id) => id !== "channel" && !$("c-" + id).checked), rngFor(seed, "channel-swap"));
+    if (rest.length) $("c-" + rest[0]).checked = true;
   }
 
   function sync() {
@@ -478,6 +492,7 @@
     $("f-body").value = a.body;
     $("f-place").value = c.place;
     renderDest(a);
+    skipChannelIfPublished();
     sync();
     if (fromSearch) $("f-search").blur();
   }
