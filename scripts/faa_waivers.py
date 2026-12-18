@@ -82,6 +82,7 @@ DEFAULT_DELAY = 1.0
 MAX_PASSES = 2
 WAYBACK_MIN_INTERVAL = 20   # seconds between Save Page Now submissions
 WAYBACK_BACKOFF = 300       # seconds; x1, x2, x3 on a 429 or refused connection
+WAYBACK_POLL_INTERVAL = 15  # seconds between status checks of one capture
 FILL_PASSES = 3
 # Fields that come from the listing. A change to any of them is an event.
 LISTED_FIELDS = ("issued", "expires", "holder", "city", "state", "regulation", "pdf_url")
@@ -474,16 +475,20 @@ class WaybackUnavailable(RuntimeError):
 
 class Wayback:
     """Gentle Save Page Now client: one capture at a time, at least
-    `min_interval` seconds between submissions, and a long backoff (5, 10, 15
-    minutes) on a 429 or a refused connection. If it is still refusing after
+    `min_interval` seconds between submissions, status checks every
+    `poll_interval` seconds (article_crawl's default of 3 s trips the Archive's
+    limits), and a long backoff (5, 10, 15 minutes) on a 429 or a refused
+    connection, whether on submit or on a status check. If it is still refusing after
     that, raise WaybackUnavailable so the run stops instead of moving on to
     the next URL. The Archive blocks an IP that keeps pushing."""
 
     def __init__(self, submit, poll, *, min_interval=WAYBACK_MIN_INTERVAL, backoff=WAYBACK_BACKOFF,
-                 retries=3, job_timeout=180, sleep=time.sleep, clock=time.monotonic):
+                 retries=3, job_timeout=180, poll_interval=WAYBACK_POLL_INTERVAL,
+                 sleep=time.sleep, clock=time.monotonic):
         self.submit, self.poll = submit, poll
         self.min_interval, self.backoff, self.retries = min_interval, backoff, retries
-        self.job_timeout, self.sleep, self.clock = job_timeout, sleep, clock
+        self.job_timeout, self.poll_interval = job_timeout, poll_interval
+        self.sleep, self.clock = sleep, clock
         self._last = None
 
     def _pace(self):
@@ -509,7 +514,15 @@ class Wayback:
                 raise WaybackUnavailable(f"{url}: {res.get('wayback_error')}")
             self.sleep(self.backoff * (attempt + 1))
         if res.get("wayback_job_id"):
-            res = self.poll(res["wayback_job_id"], deadline=time.time() + self.job_timeout)
+            job = res["wayback_job_id"]
+            res = self.poll(job, deadline=time.time() + self.job_timeout, poll_interval=self.poll_interval)
+            if self._refused(res):
+                # Status checks count against the same limits; a refused poll
+                # means the Archive is pushing back, so wait before going on.
+                self.sleep(self.backoff)
+                res = self.poll(job, deadline=time.time() + self.job_timeout, poll_interval=self.poll_interval)
+                if self._refused(res):
+                    raise WaybackUnavailable(f"{url}: status check refused ({res.get('wayback_error')})")
         return res
 
 

@@ -229,7 +229,8 @@ def test_wayback_records_capture_and_skips_saved(tmp_path):
             return {"wayback_job_id": "j1", "wayback_source": "submitted"}
         return {"wayback_source": "submit-failed", "wayback_error": "HTTPError: 503"}
 
-    def poll(job, deadline):
+    def poll(job, deadline, poll_interval):
+        assert poll_interval == fw.WAYBACK_POLL_INTERVAL
         return {"wayback_url": "https://web.archive.org/web/20261217000000/x", "wayback_timestamp": "20261217000000"}
 
     clock = Clock()
@@ -253,7 +254,7 @@ def test_wayback_backs_off_then_stops_the_run(tmp_path):
         return {"wayback_source": "submit-failed", "wayback_error": "ConnectionError: [Errno 61] Connection refused"}
 
     clock = Clock()
-    wb = fw.Wayback(submit, lambda j, deadline: {}, sleep=clock.sleep, clock=clock)
+    wb = fw.Wayback(submit, lambda j, deadline, poll_interval: {}, sleep=clock.sleep, clock=clock)
     fw.wayback_certificates(fw.load_records(tmp_path), tmp_path, state="CA", wayback=wb)
     assert len(calls) == 4 and len(set(calls)) == 1  # never moved on to the second certificate
     backoffs = [s for s in clock.sleeps if s >= fw.WAYBACK_BACKOFF]
@@ -270,7 +271,7 @@ def test_wayback_429_then_success():
         return {"wayback_job_id": "j"}
 
     clock = Clock()
-    wb = fw.Wayback(submit, lambda j, deadline: {"wayback_url": "https://web.archive.org/web/1/u"},
+    wb = fw.Wayback(submit, lambda j, deadline, poll_interval: {"wayback_url": "https://web.archive.org/web/1/u"},
                     sleep=clock.sleep, clock=clock)
     assert wb.save("u")["wayback_url"].endswith("/u") and len(calls) == 3
 
@@ -301,3 +302,21 @@ def test_number_variants_normalised():
     assert rows[1]["holder"] == "Sandy Springs Police Department"
     assert rows[1]["listing_note"].startswith("holder and waiver number cells swapped")
     assert "listing_note" not in rows[0]
+
+
+def test_wayback_refused_status_check_backs_off_then_stops():
+    clock = Clock()
+    polls = []
+
+    def poll(job, deadline, poll_interval):
+        polls.append(job)
+        return {"wayback_source": "poll-failed", "wayback_error": "ConnectionError: Connection refused"}
+
+    wb = fw.Wayback(lambda u: {"wayback_job_id": "j"}, poll, sleep=clock.sleep, clock=clock)
+    try:
+        wb.save("u")
+    except fw.WaybackUnavailable:
+        pass
+    else:
+        raise AssertionError("expected WaybackUnavailable")
+    assert polls == ["j", "j"] and fw.WAYBACK_BACKOFF in clock.sleeps
