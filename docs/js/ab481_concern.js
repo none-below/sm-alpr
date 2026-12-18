@@ -512,7 +512,12 @@
     } else if (!full) {
       dest.append(el("div", { class: "line" }, el("span", { class: "k" }, "Cc:"), a.kind === "sheriff" ? "the clerk of the board of supervisors" : "your city clerk (optional)"));
     }
-    if (!full) { dest.hidden = false; return; }
+    const caveat = "These addresses were gathered by automated research from agency websites, so they may be out of date or wrong. Check the department's own website if you can.";
+    if (!full) {
+      if (a.to || a.cc) dest.append(el("div", { class: "src" }, caveat));
+      dest.hidden = false;
+      return;
+    }
     if (a.ab481_route === true) {
       dest.append(el("div", { class: "flag" }, "This department publishes a contact for AB 481 concerns."));
     } else if (a.ab481_route === false && a.to) {
@@ -521,6 +526,7 @@
     if (a.source) {
       dest.append(el("div", { class: "src" }, "Source: ", el("a", { href: a.source, target: "_blank", rel: "noopener" }, "agency page"), ` · checked ${a.checked}`));
     }
+    if (a.to || a.cc) dest.append(el("div", { class: "src" }, caveat));
     dest.hidden = false;
   }
 
