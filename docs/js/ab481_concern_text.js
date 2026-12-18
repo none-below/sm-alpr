@@ -43,7 +43,7 @@
       "|" +
         "{Please treat this message as|This message is|Please accept this as} {a concern|a complaint or concern|a formal concern} under {AB 481|California's military equipment law (AB 481)|Government Code sections 7070 to 7075} about {$AGENCY's military equipment|the military equipment $THE_AGENCY uses|$AGENCY's military equipment, including any drones}. {Please log it as one|Please make sure it's @LOGGED that way|I'd like it @LOGGED as one}{, not as general correspondence|}." +
       "|" +
-        "I have {some concerns|concerns|a few concerns} about {drones and other military equipment|the military equipment|police drones and other equipment} used by $THE_AGENCY, and I'm {submitting|sending|raising} them under {AB 481|California's military equipment law, AB 481|the state's military equipment law (AB 481)}. Please {log|record|treat} this as an AB 481 {concern|complaint or concern}{ so it gets counted| so it's counted in the annual report|}." +
+        "I have {some concerns|concerns|a few concerns} about {the military equipment, including any drones,|the military equipment|any drones or other military equipment} used by $THE_AGENCY, and I'm {submitting|sending|raising} them under {AB 481|California's military equipment law, AB 481|the state's military equipment law (AB 481)}. Please {log|record|treat} this as an AB 481 {concern|complaint or concern}{ so it gets counted| so it's counted in the annual report|}." +
       "|" +
         "{This is|What follows is} {a|my} {concern|complaint or concern} about $AGENCY's {use of military equipment|military equipment, including any drones}, {submitted|sent} under AB 481. {I'd ask that it be @LOGGED|Please have it @LOGGED|Please make sure it's @LOGGED} as an AB 481 concern{ and not just filed as general mail|}." +
       "}",
@@ -271,8 +271,8 @@
       what: "Asks the report to cover sheriff or neighboring-agency drones used locally.",
       text:
         "{?{Equipment from {neighboring|other|nearby} agencies can be used here too.|Other agencies' {drones and equipment|drones|equipment} can be used here too.|This {applies to|covers} other agencies' equipment as well.|The rules cover {borrowed and shared|borrowed|shared} equipment too.|{Borrowed|Shared} equipment {counts|is covered} too.} }" +
-        "{{Working with|Teaming up with|Partnering with} another agency to {use|deploy} military equipment {inside|within|in} $PLACE|Joint use of military equipment with another agency {inside|within|in} $PLACE|Using another agency's military equipment {inside|within|in} $PLACE} {needs|requires|has to have} {approval from the $BODY|the $BODY's approval|a vote of the $BODY}<7071(a)(1)(D)>. " +
-        "{Please list|The report should list|I'd like the report to list|Please {identify|note}} {each time|every time|every occasion} {that happened in $YEAR|that happened during $YEAR|another agency's drones or other military equipment were used {here|in $PLACE} alongside @DEPT in $YEAR}{, and {where|when} the $BODY approved it|, with the date of the $BODY's approval| and the $BODY approval that covered it}.",
+        "{{Working with|Teaming up with|Partnering with} another agency to {use|deploy} military equipment {inside|within|in} $PLACE|Joint use of military equipment with another agency {inside|within|in} $PLACE} {needs|requires} {approval from the $BODY|the $BODY's approval|a vote of the $BODY}<7071(a)(1)(D)>. " +
+        "{Please list|The report should list|I'd like the report to list|Please {identify|note}} {{each time|every time} {that happened in $YEAR|that happened during $YEAR|another agency's drones or other military equipment were used {here|locally} alongside @DEPT in $YEAR}|each such joint use {in|during} $YEAR}{, and {where|when} the $BODY approved it|, with the date of the $BODY's approval| and the $BODY approval that covered it}.",
     },
     {
       id: "audits",

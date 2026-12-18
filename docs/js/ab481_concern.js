@@ -613,20 +613,34 @@
       $(id).addEventListener("input", sync);
     }
     // Typing a different department after a pick: the picked addresses,
-    // body and place no longer apply. A small edit to the same name (the
-    // town's name still in it) keeps them.
-    const GENERIC = /^(police|department|sheriff'?s?|office|county|city|of|the|and|district|university|community|college)$/;
-    const keyWords = (s) => s.toLowerCase().split(/[^a-z]+/).filter((w) => w.length > 2 && !GENERIC.test(w));
+    // body and place no longer apply. An edit that keeps the same name
+    // ("San Mateo Police Dept.", "Hayward PD") keeps them. Every distinctive
+    // word must match both ways, so "San Jose" doesn't pass for "San Mateo"
+    // or "East Palo Alto" for "Palo Alto". A word still being typed counts
+    // if it starts a word it could become.
+    const GENERIC = ["police", "department", "dept", "pd", "sheriff", "sheriffs", "office", "county", "city", "of", "the", "and", "district", "university", "community", "college", "so", "dps"];
+    const words = (s) => s.toLowerCase().replace(/'/g, "").split(/[^a-z]+/).filter((w) => w.length > 1);
+    const sameName = (pickedName, typedName) => {
+      // A name that joins two towns ("Los Gatos/Monte Sereno") also matches
+      // either town alone.
+      const alts = [pickedName, ...(pickedName.includes("/") ? pickedName.split("/") : [])];
+      const typed = words(typedName).filter((w) => !GENERIC.some((g) => g.startsWith(w)));
+      return alts.some((alt) => {
+        const picked = words(alt).filter((w) => !GENERIC.includes(w));
+        return picked.length > 0
+          && typed.every((t) => picked.some((p) => p.startsWith(t)))
+          && picked.every((p) => typed.some((t) => p.startsWith(t)));
+      });
+    };
     $("f-agency").addEventListener("input", () => {
       if (!current) return;
-      const picked = keyWords(directory[current.idx].name);
-      const typed = keyWords(val("f-agency"));
+      const pickedName = directory[current.idx].name, typedName = val("f-agency");
       // Same town but sheriff swapped for police (or back) is a different
       // department, so that resets too.
       const role = (s) => (/sheriff/i.test(s) ? "s" : /police/i.test(s) ? "p" : "");
-      const was = role(directory[current.idx].name), now = role(val("f-agency"));
+      const was = role(pickedName), now = role(typedName);
       const sameRole = !now || !was || now === was;
-      if (sameRole && picked.some((w) => typed.includes(w))) return;
+      if (sameRole && sameName(pickedName, typedName)) return;
       current = null;
       $("dest").hidden = true;
       $("dest").replaceChildren();
