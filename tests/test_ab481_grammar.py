@@ -9,8 +9,10 @@ scripts/verify_ab481_grammar.js generates thousands of them and checks the
 text; this runs it under pytest. Skipped when Node is unavailable (CI
 installs it).
 
-The Bay Area directory (docs/data/ab481_directory.json) is checked for
-records the page would render wrongly.
+The Bay Area directory (docs/data/ab481_directory.json) and the statewide
+file (docs/data/ab481_statewide.json, from scripts/ab481_statewide.py) are
+checked for records the page would render wrongly, and together they must
+place every incorporated city in California exactly once.
 """
 
 import json
@@ -24,6 +26,8 @@ import pytest
 ROOT = Path(__file__).parent.parent
 VERIFIER = ROOT / "scripts" / "verify_ab481_grammar.js"
 DIRECTORY = ROOT / "docs" / "data" / "ab481_directory.json"
+STATEWIDE = ROOT / "docs" / "data" / "ab481_statewide.json"
+PLACES = ROOT / "assets" / "census.gov" / "st06_ca_place2020.txt"
 TO_TYPES = {"email", "web_form", "contact_page", "mail", None}
 COUNTIES = {"Alameda", "Contra Costa", "Marin", "Napa", "San Francisco", "San Mateo", "Santa Clara", "Solano", "Sonoma"}
 
@@ -38,11 +42,52 @@ def test_directory_records_render_cleanly():
     agencies = json.loads(DIRECTORY.read_text())["agencies"]
     assert agencies
     for a in agencies:
+        assert a["county"] in COUNTIES and set(a.get("also_counties", [])) <= COUNTIES, a["name"]
+    check_records(agencies)
+
+
+def test_statewide_records_render_cleanly():
+    agencies = json.loads(STATEWIDE.read_text())["agencies"]
+    assert agencies
+    check_records(agencies)
+    for a in agencies:
+        # No addresses yet: the page says to use the contact page.
+        assert a["to"] is None and a["cc"] is None and a["source"] is None, a["name"]
+        assert a["county"] not in COUNTIES, a["name"]
+
+
+def test_every_city_placed_once():
+    """Each incorporated city (Census class C1) is a department's place or
+    one agency's contract city, in one file or the other, and each of the 58
+    counties has one sheriff."""
+    agencies = (json.loads(DIRECTORY.read_text())["agencies"]
+                + json.loads(STATEWIDE.read_text())["agencies"])
+    cities, counties = set(), set()
+    for line in PLACES.read_text(encoding="utf-8").splitlines()[1:]:
+        f = line.split("|")
+        counties.update(c.removesuffix(" County") for c in f[8].split("~~~"))
+        if f[6] == "C1":
+            name = re.sub(r" (city|town)$", "", f[4])
+            m = re.fullmatch(r".+ \((.+)\)", name)
+            cities.add((m.group(1) if m else name, f[8].removesuffix(" County")))
+    placed = []
+    for a in agencies:
+        if a["kind"] == "city_pd" and ", " not in a["place"]:
+            placed.append((a["place"], a["county"]))
+        placed += [(c, a["county"]) for c in a.get("contract_cities", [])]
+    assert len(placed) == len(set(placed)), "a city is placed twice"
+    # Joint departments (Los Gatos/Monte Sereno) name a place no city has.
+    assert cities <= set(placed), sorted(cities - set(placed))
+    sheriffs = [a["county"] for a in agencies if a["kind"] == "sheriff"]
+    assert sorted(sheriffs) == sorted(counties)
+
+
+def check_records(agencies):
+    for a in agencies:
         name = a["name"]
         # The finder needs these to build its choices.
         assert a["place"] and a["county"] and a["body"], name
         assert a["kind"] in {"city_pd", "sheriff", "campus", "transit", "parks", "other"}, name
-        assert a["county"] in COUNTIES and set(a.get("also_counties", [])) <= COUNTIES, name
         if a["cc"]:
             assert re.fullmatch(r"[^@\s]+@[^@\s]+\.[a-z]+", a["cc"], re.I), name
         # Shown in the email as written.

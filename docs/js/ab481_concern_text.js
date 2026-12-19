@@ -690,10 +690,14 @@
       const picked = nameWords(alt).filter((w) => !NAME_GENERIC.includes(w));
       // A word of the picked name ("de" in Foothill-De Anza) stays even
       // though it also starts a generic word.
-      const typed = nameWords(typedName).filter((w) => picked.includes(w) || !NAME_GENERIC.some((g) => g.startsWith(w)));
+      // Only the last word can be one still being typed: an earlier word
+      // must be whole, so "King City" doesn't pass for "Kingsburg".
+      const words = nameWords(typedName);
+      const fits = (p, t, i) => (i === words.length - 1 ? p.startsWith(t) : p === t);
+      const typed = words.map((w, i) => [w, i]).filter(([w]) => picked.includes(w) || !NAME_GENERIC.some((g) => g.startsWith(w)));
       return picked.length > 0
-        && typed.every((t) => picked.some((p) => p.startsWith(t)))
-        && picked.every((p) => typed.some((t) => p.startsWith(t)));
+        && typed.every(([t, i]) => picked.some((p) => fits(p, t, i)))
+        && picked.every((p) => typed.some(([t, i]) => fits(p, t, i)));
     });
   }
 
