@@ -1,0 +1,86 @@
+{
+  "url": "https://www.wral.com/news/local/missing-couple-found-safe-using-alpr-december-2026/",
+  "source_domain": "wral.com",
+  "tier": 2,
+  "stance": "neutral",
+  "title": "Flock cameras help locate missing couple as Apex weighs alternative ALPR options",
+  "byline": "Avery Davis, WRAL reporter",
+  "published_at": "2026-12-19T19:20:59Z",
+  "fetched_at": "2026-12-20T13:13:40Z",
+  "discovered_by": "bing:alpr",
+  "scanner_verdict": "REVIEW REQUIRED \u2014 165 pts, HIGH/CRITICAL findings",
+  "scanner_score": 165,
+  "content_hash": "d7899890b1b098e4217c217f2697ca7c9171b760d03db50cf0e2cdc47a9c7039",
+  "paths": {
+    "html": "assets/articles/wral.com/news-local-missing-couple-found-safe-using-alpr-december-2026_0277f369.html",
+    "meta": "assets/articles/wral.com/news-local-missing-couple-found-safe-using-alpr-december-2026_0277f369.meta.json",
+    "pdf": "assets/articles/wral.com/news-local-missing-couple-found-safe-using-alpr-december-2026_0277f369.pdf",
+    "txt": "assets/articles/wral.com/news-local-missing-couple-found-safe-using-alpr-december-2026_0277f369.txt"
+  },
+  "wayback_url": null,
+  "wayback_timestamp": null,
+  "wayback_source": "poll-failed",
+  "pdf_status": "rendered",
+  "tags": [
+    "genre:investigative",
+    "outcome:terminated",
+    "scope:local",
+    "vendor:flock"
+  ],
+  "agencies": [
+    "bbcb1414-d246-5562-8871-75e98136ecf3",
+    "978d5b81-63f1-5f5d-bf83-4f108c15abcb",
+    "c76d16b4-d8cc-5dbb-ac5f-b706a0ddded7"
+  ],
+  "agency_candidates": [
+    {
+      "agency_id": "bbcb1414-d246-5562-8871-75e98136ecf3",
+      "display_name": "Apex NC PD",
+      "state": "NC",
+      "score": 6.283,
+      "matched_forms": [
+        "Apex Police",
+        "Apex Police Department"
+      ]
+    },
+    {
+      "agency_id": "978d5b81-63f1-5f5d-bf83-4f108c15abcb",
+      "display_name": "Flock Safety",
+      "state": "GA",
+      "score": 3.9,
+      "matched_forms": [
+        "Flock Safety"
+      ]
+    },
+    {
+      "agency_id": "c76d16b4-d8cc-5dbb-ac5f-b706a0ddded7",
+      "display_name": "Augusta University GA PD",
+      "state": "GA",
+      "score": 2.617,
+      "matched_forms": [
+        "Augusta"
+      ]
+    }
+  ],
+  "primary_subject_agency_ids": [
+    "bbcb1414-d246-5562-8871-75e98136ecf3"
+  ],
+  "summary": "Apex Police Department credited Flock ALPR cameras with helping locate a missing elderly couple with dementia found in Augusta, Georgia, days after the Apex Town Council voted 4-1 to end its contract with Flock Safety over privacy concerns and company instability. The town plans to seek an alternative ALPR vendor, with a Public Safety Committee meeting set for Jan. 12.",
+  "key_quotes": [
+    {
+      "quote": "The Apex Police Department credited Flock cameras with helping locate a missing elderly couple, days after the Apex Town Council voted to end its contract with Flock Safety.",
+      "paragraph_idx": 4
+    },
+    {
+      "quote": "The cameras are set to be turned off at the end of January, but the town plans to seek another license plate-reading technology provider.",
+      "paragraph_idx": 11
+    },
+    {
+      "quote": "Council members who voted to end the contract cited privacy concerns and uncertainty about the company's future following several recent rounds of layoffs.",
+      "paragraph_idx": 12
+    }
+  ],
+  "curation_status": "enriched",
+  "curated_at": "2026-12-20T13:15:12Z",
+  "article_id": "art_0277f369249d"
+}
