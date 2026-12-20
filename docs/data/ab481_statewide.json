@@ -1,6 +1,6 @@
 {
   "about": "California cities and counties outside the researched Bay Area directory: each city's police department, or its county sheriff when FBI staffing data shows no department of its own since 2020. No addresses yet.",
-  "updated": "2026-12-18",
+  "updated": "2026-12-20",
   "sources": [
     "https://www2.census.gov/geo/docs/reference/codes2020/place/st06_ca_place2020.txt",
     "https://api.usa.gov/crime/fbi/cde/agency/byStateAbbr/CA",
@@ -1291,7 +1291,6 @@
         "Rosemead",
         "San Dimas",
         "Santa Clarita",
-        "Santa Fe Springs",
         "South El Monte",
         "Temple City",
         "Walnut",
@@ -2018,7 +2017,9 @@
       "source": null,
       "checked": null,
       "site": null,
-      "contract_cities": []
+      "contract_cities": [
+        "Santa Fe Springs"
+      ]
     },
     {
       "name": "Madera County Sheriff's Office",
@@ -4312,7 +4313,6 @@
       "contract_cities": [
         "Dorris",
         "Dunsmuir",
-        "Fort Jones",
         "Montague"
       ],
       "contract_basis": "fbi_staffing"
@@ -4331,7 +4331,9 @@
       "source": null,
       "checked": null,
       "site": null,
-      "contract_cities": []
+      "contract_cities": [
+        "Fort Jones"
+      ]
     },
     {
       "name": "Mount Shasta Police Department",

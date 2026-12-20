@@ -75,6 +75,11 @@ DISTRICTS = {"CA0151400": "Stallion Springs", "CA0151500": "Bear Valley Springs"
 SERVED_BY = {
     # Gridley PD since 7/1/2025 (the Butte County Sheriff before that).
     "Biggs": ("Gridley", "https://www.biggs-ca.gov/City-Services/Public-Safety/Gridley-Police-Department/index.html"),
+    # Whittier PD by contract; the city plans its own department for 2028.
+    "Santa Fe Springs": ("Whittier", "https://www.loscerritosnews.net/2026/05/01/santa-fe-springs-police-department-whittier-contract/"),
+    # Etna PD by contract since 2019. The sheriff's contract cities are
+    # Dunsmuir, Dorris and Montague only.
+    "Fort Jones": ("Etna", "https://www.siskiyoucounty.gov/enforcementdivision/page/contract-cities"),
 }
 
 
