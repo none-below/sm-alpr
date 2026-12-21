@@ -19,8 +19,14 @@ file. A build step joins them for the page.
 JSON Schema checks each file's shape. check() adds what a schema can't see:
 every id a record points to exists, and in the right section; values that come
 from rubric.json (element ids, outcomes, evidence kinds, agency kinds) are
-current; a result's subject matches its element's grain; a not_found result
-cites the searches that found nothing; agency keys and registry ids resolve.
+current; a result's subject matches its element's grain; agency keys and
+registry ids resolve.
+
+Searches are graded against negatives.json (assess_search): low, medium (the
+sweep) or high (sweep plus a closed meeting record or a no-records
+determination). A not_found result needs a sweep-level search; a not_met that
+rests only on searches needs one whose kind lets absence prove it. The grade
+is computed here and by the page, never stored.
 
   uv run python scripts/ab481_store.py          # check everything, exit 1 on errors
 """
@@ -28,6 +34,7 @@ cites the searches that found nothing; agency keys and registry ids resolve.
 import json
 import re
 import sys
+from datetime import date, timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -59,6 +66,8 @@ SECTIONS = (
 )
 # Outcomes that claim something about the record need a record to point to.
 NEEDS_EVIDENCE = {"met", "partial", "not_met", "indeterminate"}
+# Grains whose record can be missing: a result names the year instead of an id.
+YEAR_GRAINS = {"annual_report", "renewal_event"}
 
 
 def county_dir(county: str) -> str:
@@ -71,6 +80,12 @@ def load_json(path: Path):
 
 def load_rubric(root: Path = AB481) -> dict:
     return load_json(root / "rubric.json")
+
+
+def load_negatives(root: Path = AB481) -> dict | None:
+    """negatives.json: how searches are graded. None if the store has none."""
+    p = root / "negatives.json"
+    return load_json(p) if p.exists() else None
 
 
 def load_equipment(root: Path = AB481) -> dict[str, dict]:
@@ -123,6 +138,7 @@ def check_agency(
     agency_keys: set[str],
     registry: set[str] | None = None,
     repo_root: Path = ROOT,
+    negatives: dict | None = None,
 ) -> list[str]:
     """Cross-reference checks for one agency file. Assumes the file already
     passed the JSON Schema (shape), so fields are the right types."""
@@ -268,14 +284,45 @@ def check_agency(
         listings(k.get("about"), w)
 
     elements = {e["id"]: e for e in rubric["elements"]}
+    kinds = negatives["kinds"] if negatives else {}
     for s in rec.get("searches", []):
         w = f"search {s['id']}"
+        kind = kinds.get(s["kind"])
+        if negatives and kind is None:
+            c.err(f"{w}: kind {s['kind']!r} is not in negatives.json kinds")
         for el in s.get("elements", []):
             if el not in elements:
                 c.err(f"{w}: element {el!r} is not in the rubric")
+            elif kind and el not in kind["elements"]:
+                c.err(f"{w}: element {el!r} is not one of kind {s['kind']!r}'s elements")
+        if kind and kind["window"] == "period" and "year" not in s:
+            c.err(f"{w}: kind {s['kind']!r} has a period window; give the year sought")
         for pl in s["places"]:
             ref(pl.get("capture"), "sources", w)
+            cov = pl.get("coverage")
+            if cov:
+                ref(cov["listed_from"], "sources", w)
+                if cov["searched"] > cov["meetings"]:
+                    c.err(f"{w}: coverage searched {cov['searched']} of {cov['meetings']} meetings")
+            if pl["where"] == "pra" and negatives:
+                src = sources.get(pl.get("capture"))
+                if not (src and src.get("pra")):
+                    c.err(f"{w}: a pra place needs capture: the source holding the answer (with pra)")
+                else:
+                    want = negatives["pra_place_result"][src["pra"].get("response") or "pending"]
+                    if pl["result"] != want:
+                        c.err(f"{w}: pra place result {pl['result']!r}, but the answer is "
+                              f"{src['pra'].get('response') or 'pending'} (result {want!r})")
         refs(s.get("found"), "sources", w)
+
+    for s in rec.get("sources", []):
+        pra = s.get("pra") or {}
+        if pra.get("answer_form") and pra.get("response") != "no_records":
+            c.err(f"source {s['id']}: answer_form applies only to response no_records")
+
+    grades = grade_searches(rec, negatives) if negatives else {}
+    searches_by_id = {s["id"]: s for s in rec.get("searches", [])}
+    report_years = {r["year"] for r in rec.get("annual_reports", [])}
 
     outcomes = set(rubric["outcomes"]) - {"not_assessed"}
     seen = set()
@@ -288,23 +335,33 @@ def check_agency(
             continue
         if r["outcome"] not in outcomes:
             c.err(f"{w}: outcome {r['outcome']!r} is not allowed (leave not_assessed out)")
-        key = (r["element"], subj.get("id"), subj.get("type"))
+        key = (r["element"], subj.get("id"), subj.get("year"), subj.get("type"))
         if key in seen:
             c.err(f"{w}: a second result for the same element and subject")
         seen.add(key)
 
         grain = el["grain"]
+        year = subj.get("year")
+        if year is not None:
+            if grain not in YEAR_GRAINS:
+                c.err(f"{w}: subject.year is only for grains {', '.join(sorted(YEAR_GRAINS))}")
+            elif subj.get("id"):
+                c.err(f"{w}: give subject.id or subject.year, not both")
+            elif r["outcome"] not in ("not_found", "not_met"):
+                c.err(f"{w}: subject.year stands for a missing record; only not_found or not_met")
+            elif grain == "annual_report" and year in report_years:
+                c.err(f"{w}: a report for {year} is on file; use its id")
         if grain == "agency":
             if subj:
                 c.err(f"{w}: grain agency takes no subject")
         elif grain == "equipment_type":
-            if not subj.get("type") or subj.get("id"):
+            if not subj.get("type") or subj.get("id") or year is not None:
                 c.err(f"{w}: grain equipment_type needs subject.type only")
         else:
-            if not subj.get("id"):
-                c.err(f"{w}: grain {grain} needs subject.id")
-            else:
+            if subj.get("id"):
                 ref(subj["id"], GRAIN_SECTION[grain], w)
+            elif year is None:
+                c.err(f"{w}: grain {grain} needs subject.id")
             if subj.get("type") and not el.get("per_type"):
                 c.err(f"{w}: element is not per_type; drop subject.type")
         if subj.get("type") and subj["type"] not in catalog:
@@ -316,8 +373,113 @@ def check_agency(
             c.err(f"{w}: not_found must cite the searches that found nothing")
         if r["outcome"] in NEEDS_EVIDENCE and not (r.get("evidence") or r.get("searches")):
             c.err(f"{w}: {r['outcome']} must cite evidence")
+        if not negatives:
+            continue
+
+        # Searches that bear on this result: right element, right year.
+        cited = [
+            (sid, searches_by_id[sid], grades[sid])
+            for sid in r.get("searches") or []
+            if sid in searches_by_id
+            and r["element"] in kinds.get(searches_by_id[sid]["kind"], {}).get("elements", [])
+            and (year is None or searches_by_id[sid].get("year") in (None, year))
+        ]
+        if r["outcome"] == "not_found" and r.get("searches"):
+            if not any(g["level"] in ("medium", "high") for _, _, g in cited):
+                why = "; ".join(f"{sid}: {g['level']} ({', '.join(g['gaps']) or 'other kind'})" for sid, _, g in cited)
+                c.err(f"{w}: not_found needs a search of this element at the sweep or better "
+                      f"(decision not_found_minimum){': ' + why if why else ''}")
+        if r["outcome"] == "not_met" and not r.get("evidence") and r.get("searches"):
+            ok = any(
+                g["proves_absence"] and r["element"] in kinds[s["kind"]].get("absence_elements", [])
+                for _, s, g in cited
+            )
+            if not ok:
+                c.err(f"{w}: not_met resting only on searches needs a search whose kind lets absence "
+                      f"prove it, with a closed record set (decisions absence_closed_set, annual_report_absence)")
 
     return c.errors
+
+
+def _window_lo(d: str) -> str:
+    return d + "-01-01"[len(d) - 4:] if len(d) < 10 else d
+
+
+def _window_hi(d: str) -> str:
+    return d + "-12-31"[len(d) - 4:] if len(d) < 10 else d
+
+
+def assess_search(s: dict, negatives: dict, sources: dict) -> dict:
+    """Grade one search against its kind in negatives.json.
+
+    Returns level (low / medium / high), whether it closed the record set,
+    whether a records-request answer confirmed absence, whether that is enough
+    for its kind to prove absence, and the gaps that kept it from the sweep.
+    """
+    kind = negatives["kinds"].get(s["kind"])
+    if kind is None:
+        return {"level": "low", "closed": False, "confirmed": False, "proves_absence": False,
+                "gaps": [f"unknown kind {s['kind']}"]}
+    gaps = []
+
+    # Window.
+    win = s.get("window") or {}
+    if kind["window"] != "current":
+        start = negatives["law_window_start"] if kind["window"] == "since_law" else f"{s.get('year', 9999)}-01-01"
+        need_to = (date.fromisoformat(s["date"]) - timedelta(days=negatives["portal_lag_days"])).isoformat()
+        if not win.get("from") or _window_lo(win["from"]) > start:
+            gaps.append(f"window starts after {start}")
+        if not win.get("to") or _window_hi(win["to"]) < need_to:
+            gaps.append(f"window ends before {need_to}")
+
+    # Terms.
+    run = {t.lower() for t in s.get("terms", [])}
+    need = [t for g in kind["terms"] for t in negatives["terms"][g]]
+    missing = [t for t in need if t.lower() not in run]
+    if missing:
+        gaps.append("terms not run: " + ", ".join(missing))
+
+    # Places: a group is covered by one place that returned an answer, with a
+    # capture when the page can change and showed nothing.
+    def counts(pl):
+        if pl["result"] not in ("found", "nothing"):
+            return False
+        return not (pl["where"] in negatives["capture_required"] and pl["result"] == "nothing" and not pl.get("capture"))
+
+    covered = {pl["where"] for pl in s["places"] if counts(pl)}
+    for group in kind["places"]:
+        if not covered & set(group):
+            gaps.append("no answer from " + " or ".join(group))
+
+    closed = not gaps and any(
+        pl["where"] in negatives["meeting_places"]
+        and counts(pl)
+        and (cov := pl.get("coverage"))
+        and cov["meetings"] > 0
+        and cov["searched"] == cov["meetings"]
+        and not cov.get("missing")
+        and cov.get("checked_against")
+        for pl in s["places"]
+    )
+    confirmed = False
+    for pl in s["places"]:
+        pra = (sources.get(pl.get("capture")) or {}).get("pra") or {}
+        if pl["where"] == "pra" and pl["result"] == "nothing" and pra.get("response") == "no_records" \
+                and pra.get("answer_form") == "determination":
+            confirmed = True
+
+    level = "low" if gaps else ("high" if closed or confirmed else "medium")
+    absence = kind.get("absence")
+    proves = level == "high" and (
+        (absence == "closed" and closed) or (absence == "closed_and_confirmed" and closed and confirmed)
+    )
+    return {"level": level, "closed": bool(closed), "confirmed": confirmed, "proves_absence": proves, "gaps": gaps}
+
+
+def grade_searches(rec: dict, negatives: dict) -> dict[str, dict]:
+    """Search id -> assess_search() for one agency file. The page uses this too."""
+    sources = {s["id"]: s for s in rec.get("sources", [])}
+    return {s["id"]: assess_search(s, negatives, sources) for s in rec.get("searches", [])}
 
 
 def _schema_errors(validator, rec, path) -> list[str]:
@@ -332,6 +494,7 @@ def check_all(root: Path = AB481, registry_path: Path = REGISTRY, repo_root: Pat
     import jsonschema  # dev dependency; only the checks need it
 
     rubric = load_rubric(root)
+    negatives = load_negatives(root)
     errors = []
     validators = {
         name: jsonschema.Draft202012Validator(load_json(root / "schema" / f"{name}.schema.json"))
@@ -358,7 +521,8 @@ def check_all(root: Path = AB481, registry_path: Path = REGISTRY, repo_root: Pat
             errors += errs
             continue
         errors += check_agency(
-            rec, p, rubric=rubric, catalog=catalog, agency_keys=keys, registry=registry, repo_root=repo_root
+            rec, p, rubric=rubric, catalog=catalog, agency_keys=keys, registry=registry, repo_root=repo_root,
+            negatives=negatives,
         )
     return errors
 

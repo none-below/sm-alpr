@@ -35,6 +35,10 @@ The first county is San Mateo; the layout is statewide so other counties can be 
   unsettled points (resolution vs ordinance, mutual aid, the 180-day clock, what counts
   as a type, how posting dates are proven) are listed under `decisions` with their sources
   in `library.json`, and each element names the decisions it depends on.
+- `negatives.json`: the search protocol behind "looked, found nothing". For each kind of
+  record it gives the places that must answer, the search terms and the period to cover,
+  plus when a complete meeting record or a records-request answer raises a search's
+  grade. See "Proving a negative" below.
 
 - `record_sources.json`: where records can be found for many agencies at once. No such
   place exists for policies, approvals or annual reports: local agencies file them nowhere,
@@ -109,8 +113,10 @@ other record that names a model. The page compares the two.
   another agency's report of a use here). Single flights stay in the dataset.
 - `concerns`: complaints or concerns sent to the agency, each with a dated receipt.
   Only ones whose sender agreed to publish them go here.
-- `searches`: each time we looked for a record, where, with what query, and what
-  came back, including the searches that found nothing.
+- `searches`: each time we looked for a record: its kind, where, which terms, over
+  what period, and what came back, including the searches that found nothing. A
+  meeting place records how complete its meeting list was, and a records-request
+  place points to the answer.
 - `comparison`: values from third-party compilations (AFSC, EFF's Atlas,
   DRONERESPONDERS). Shown next to our records and used to find leads. They never set
   a fact or a result.
@@ -130,14 +136,62 @@ approval, renewal, report, equipment event or deployment. Elements marked `per_t
 add a model to the subject.
 
 - No result means `not_assessed`. It is never stored.
-- `not_found` must cite the searches that found nothing. That is how "we haven't
-  looked" stays apart from "we looked and found nothing". How much searching a
-  `not_found` needs is phase 6's question.
-- `met`, `partial`, `not_met` and `indeterminate` must cite evidence.
+- `not_found` must cite a search that found nothing and reached the sweep (see
+  "Proving a negative" below). That is how "we haven't looked" stays apart from "we
+  looked and found nothing".
+- `met`, `partial`, `not_met` and `indeterminate` must cite evidence. A `not_met` may
+  instead rest on a search that closed the record set (below).
+- A missing annual report or renewal vote has no record to point to, so its result
+  names the year instead: `"subject": {"year": 2023}`. Only `not_found` and `not_met`
+  take a year.
 - `facts` holds only what the file doesn't already record elsewhere: quotes, and
   readings like "the policy assigns the complaint procedure but doesn't state it".
   Dates and counts stay where they are recorded, and days late are worked out at
   build time, so a corrected date fixes every result that uses it.
+
+### Proving a negative
+
+`negatives.json` sets how hard to look before saying a record isn't there. Each
+search in an agency file names a `kind` (policy, approval, renewal, annual_report,
+community_meeting, complaint_channel, equipment). The kind gives the places that
+must answer, the search terms that must be run, and the period the search must
+cover. The checker grades each search from what it actually covered. The grade is
+never typed in, so a stricter protocol regrades every search without re-checking
+an agency.
+
+- **low**: short of the sweep. A required place was blocked or skipped, the window
+  is short, a term wasn't run, or an agency page that showed nothing wasn't
+  captured. The search is kept as a record of the look, but it supports no result.
+- **medium, the sweep**: every required place answered, over the whole window, with
+  every term, and each changeable page that showed nothing was captured. This is
+  the minimum for `not_found` (decision `not_found_minimum`).
+- **high**: the sweep plus a closed record set, or a custodian's no-records
+  determination.
+
+A meeting place closes the record set when its `coverage` lists every meeting of
+the governing body in the window, of every type, and both the agenda and the
+minutes of each were searched. The list must also be checked for gaps against the
+regular schedule, the minutes chain (each meeting approves the last one's minutes)
+or a second list. Approval and renewal votes must happen at a regular meeting
+(§ 7071(a)(1), (e)(1)), and the Brown Act bars action on an item not on the posted
+agenda (§ 54954.2(a)(3)). So when a closed set has no item, the vote never
+happened, and the result is `not_met` citing the search (decision
+`absence_closed_set`). An annual report needs more, because § 7072(a) only requires
+it be "submitted", which a memo outside any meeting can do. A missing report is
+`not_met` only when the closed set is joined by a no-records determination
+(decision `annual_report_absence`, proposed). No search proves that a policy,
+community meeting or purchase doesn't exist, so those stay `not_found` at best.
+
+A records-request answer counts only if its `answer_form` is `determination`, a
+statement that the records don't exist or weren't found. "No records at this time"
+(`rolling`) and "no records beyond those already produced" (`no_additional`) don't
+count. A request that was withheld, refused, is still pending or got no answer
+stays distinct from "none" and never raises the grade. A `pra` place's result has to
+agree with the answer recorded on its source.
+
+`ab481_store.grade_searches()` returns each search's grade and the gaps that held it
+back, so the page can show why a `not_found` is as strong as it is. Searches older
+than `recheck_after_days` (a year) are due to be run again.
 
 ### Data that stays where it is
 

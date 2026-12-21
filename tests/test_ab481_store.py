@@ -29,6 +29,7 @@ CITY = "agencies/example/example-city-pd.json"
 def tree(tmp_path):
     """A store root: the real rubric and schemas, the fixture's records."""
     shutil.copy(store.AB481 / "rubric.json", tmp_path / "rubric.json")
+    shutil.copy(store.AB481 / "negatives.json", tmp_path / "negatives.json")
     shutil.copytree(store.AB481 / "schema", tmp_path / "schema")
     shutil.copytree(FIXTURE / "agencies", tmp_path / "agencies")
     shutil.copytree(FIXTURE / "equipment", tmp_path / "equipment")
@@ -51,6 +52,14 @@ def result(rec, element, **subject):
         if r["element"] == element and (r.get("subject") or {}) == subject:
             return r
     raise KeyError(element)
+
+
+def search(rec, sid):
+    return next(s for s in rec["searches"] if s["id"] == sid)
+
+
+def source(rec, sid):
+    return next(s for s in rec["sources"] if s["id"] == sid)
 
 
 def test_example_is_clean(tree):
@@ -151,6 +160,71 @@ BREAKS = [
     ("other agency without a file",
      lambda r: r["deployments"][0].update(by_agency="nowhere-pd"),
      "'nowhere-pd' has no agency file"),
+    # Negatives: how a search earns not_found, and absence proving not_met.
+    ("search of an unknown kind",
+     lambda r: search(r, "search-complaint-route").update(kind="hunch"),
+     "kind 'hunch' is not in negatives.json kinds"),
+    ("search element outside its kind",
+     lambda r: search(r, "search-complaint-route")["elements"].append("renewal_vote"),
+     "not one of kind 'complaint_channel'"),
+    ("period search without a year",
+     lambda r: search(r, "search-renewal-2023").pop("year"),
+     "give the year sought"),
+    ("not_found on a search missing a required place",
+     lambda r: search(r, "search-complaint-route")["places"].pop(),
+     "no answer from agency_site_search"),
+    ("not_found on an uncaptured page that showed nothing",
+     lambda r: search(r, "search-complaint-route")["places"][0].pop("capture"),
+     "no answer from agency_site"),
+    ("not_found on a search missing a term",
+     lambda r: search(r, "search-complaint-route")["terms"].remove("complaint"),
+     "terms not run: complaint"),
+    ("not_found on a short window",
+     lambda r: search(r, "search-report-2023")["window"].update(to="2025-06"),
+     "window ends before"),
+    ("not_found on a search for another year",
+     lambda r: result(r, "report_posted", year=2023)["subject"].update(year=2022),
+     "not_found needs a search of this element"),
+    ("not_met by absence with a gap in the meeting list",
+     lambda r: search(r, "search-renewal-2023")["places"][0]["coverage"].update(missing=["2024-03-04"]),
+     "needs a search whose kind lets absence prove it"),
+    ("not_met by absence with an unchecked meeting list",
+     lambda r: search(r, "search-renewal-2023")["places"][0]["coverage"].pop("checked_against"),
+     "needs a search whose kind lets absence prove it"),
+    ("missing report as not_met without the custodian's answer",
+     lambda r: search(r, "search-report-2023")["places"].pop(),
+     "needs a search whose kind lets absence prove it"),
+    ("missing report as not_met on a rolling no-records answer",
+     lambda r: source(r, "pra-26-101-answer")["pra"].update(answer_form="rolling"),
+     "needs a search whose kind lets absence prove it"),
+    ("not_met by absence for an element absence can't prove",
+     lambda r: r["results"].append({"element": "report_posted", "subject": {"year": 2023}, "outcome": "not_met",
+                                    "searches": ["search-report-2023"], "checked": "2026-12-01"}),
+     "needs a search whose kind lets absence prove it"),
+    ("pra place disagreeing with the answer",
+     lambda r: source(r, "pra-26-101-answer").update(pra={"request": "26-101", "response": "pending"}),
+     "the answer is pending"),
+    ("answer_form on an answer with records",
+     lambda r: source(r, "pra-26-101-answer")["pra"].update(response="records"),
+     "answer_form applies only to response no_records"),
+    ("pra place without the answer",
+     lambda r: search(r, "search-report-2023")["places"][-1].pop("capture"),
+     "a pra place needs capture"),
+    ("year subject for a report on file",
+     lambda r: result(r, "report_posted", year=2023)["subject"].update(year=2024),
+     "a report for 2024 is on file"),
+    ("year subject with met",
+     lambda r: result(r, "report_posted", year=2023).update(outcome="met", evidence=[{"source": "report-2024"}]),
+     "only not_found or not_met"),
+    ("year subject on another grain",
+     lambda r: result(r, "complaint_channel_published").update(subject={"year": 2023}),
+     "subject.year is only for grains"),
+    ("year and id together",
+     lambda r: result(r, "report_posted", year=2023)["subject"].update(id="report-cy2024"),
+     "not both"),
+    ("coverage list that is not a source",
+     lambda r: search(r, "search-renewal-2023")["places"][0]["coverage"].update(listed_from="cc-2022-04-04"),
+     "is in meetings, expected sources"),
     # Shape errors come from the JSON Schema.
     ("bad date", lambda r: r["meetings"][0].update(date="4/4/2022"), "meetings/0/date"),
     ("unknown field", lambda r: r["agency"].update(slug="x"), "Additional properties"),
@@ -184,3 +258,53 @@ def test_registry_id_must_exist(tree):
     edit(tree, CITY, lambda r: r["agency"].update(agency_id="00000000-0000-0000-0000-000000000002"))
     errors = store.check_all(tree, registry_path=reg)
     assert any("is not in agency_registry.json" in e for e in errors), errors
+
+
+def test_example_search_grades():
+    """The worked example shows each grade: a closed and confirmed report search,
+    a closed renewal search, a sweep, and a stopped search kept at low."""
+    rec = json.loads((FIXTURE / CITY).read_text())
+    g = store.grade_searches(rec, store.load_negatives())
+    assert g["search-report-2023"] | {"gaps": []} == {
+        "level": "high", "closed": True, "confirmed": True, "proves_absence": True, "gaps": []}
+    assert g["search-renewal-2023"]["proves_absence"] and not g["search-renewal-2023"]["confirmed"]
+    assert g["search-complaint-route"]["level"] == "medium"
+    assert g["search-renewal-2024"]["level"] == "low"
+    assert any("no answer from" in x for x in g["search-renewal-2024"]["gaps"])
+
+
+def test_confirmation_alone_does_not_close():
+    """A no-records determination raises the grade but closes no meeting record,
+    so a kind needing a closed set still can't prove absence on it."""
+    rec = json.loads((FIXTURE / CITY).read_text())
+    s = search(rec, "search-report-2023")
+    s["places"][2].pop("coverage")
+    g = store.grade_searches(rec, store.load_negatives())["search-report-2023"]
+    assert (g["level"], g["closed"], g["confirmed"], g["proves_absence"]) == ("high", False, True, False)
+
+
+def test_negatives_are_consistent():
+    neg = store.load_negatives()
+    rubric = store.load_rubric()
+    ids = {e["id"] for e in rubric["elements"]}
+    decisions = {d["id"] for d in rubric["decisions"]}
+    assert {"not_found_minimum", "absence_closed_set", "annual_report_absence"} <= decisions
+    schema = json.loads((store.AB481 / "schema" / "agency.schema.json").read_text())
+    place = schema["$defs"]["search"]["properties"]["places"]["items"]["properties"]
+    wheres = set(place["where"]["enum"])
+    results = set(place["result"]["enum"])
+    responses = set(schema["$defs"]["source"]["properties"]["pra"]["properties"]["response"]["enum"])
+    assert set(neg["pra_place_result"]) == responses
+    assert set(neg["pra_place_result"].values()) <= results
+    assert set(neg["capture_required"]) | set(neg["meeting_places"]) <= wheres
+    for name, k in neg["kinds"].items():
+        assert set(k["elements"]) <= ids, name
+        assert set(k.get("absence_elements", [])) <= set(k["elements"]), name
+        assert k["absence"] in (None, "closed", "closed_and_confirmed"), name
+        assert k["window"] in neg["windows"], name
+        assert set(k["terms"]) <= set(neg["terms"]), name
+        for group in k["places"]:
+            assert set(group) <= wheres, name
+        assert set(k.get("also", [])) <= wheres, name
+        if k["absence"]:
+            assert any(set(g) & set(neg["meeting_places"]) for g in k["places"]), name

@@ -225,7 +225,9 @@
             "agency": {"$ref": "#/$defs/agency_key", "description": "Who answered, when not this agency."},
             "filed": {"$ref": "#/$defs/day"},
             "answered": {"$ref": "#/$defs/day"},
-            "response": {"enum": ["records", "no_records", "withheld", "partial", "pending"]}
+            "response": {"enum": ["records", "no_records", "withheld", "partial", "refused", "pending", "no_response"], "description": "refused: declined without searching (e.g. called it a question or overbroad). no_response: past the deadline with no answer."},
+            "answer_form": {"enum": ["determination", "rolling", "no_additional"], "description": "For no_records: how the answer is worded (negatives.json pra_confirmation). Only a determination confirms absence."},
+            "quote": {"type": "string", "description": "The answer's words on this item, as written."}
           }
         },
         "notes": {"type": "string"}
@@ -448,12 +450,16 @@
     "search": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["id", "date", "looking_for", "places"],
+      "description": "Graded at check time against negatives.json (kinds, levels); the grade is never stored.",
+      "required": ["id", "date", "kind", "looking_for", "places"],
       "properties": {
         "id": {"$ref": "#/$defs/id"},
         "date": {"$ref": "#/$defs/day"},
+        "kind": {"type": "string", "description": "A key of negatives.json kinds: which protocol the search follows."},
+        "year": {"type": "integer", "description": "For kinds with a period window (annual_report, renewal, community_meeting): the year sought."},
         "looking_for": {"type": "string", "description": "What record would settle it, e.g. 'adopted policy', 'CY2024 annual report', 'ordinance approving the policy'."},
-        "elements": {"type": "array", "items": {"type": "string"}, "description": "Rubric element ids the search bears on."},
+        "elements": {"type": "array", "items": {"type": "string"}, "description": "Rubric element ids the search bears on; each must be one of its kind's elements."},
+        "terms": {"type": "array", "items": {"type": "string"}, "description": "Every term run at each text-searchable place. Must include the kind's term groups."},
         "window": {
           "description": "The period of records searched.",
           "type": "object",
@@ -468,16 +474,30 @@
             "additionalProperties": false,
             "required": ["where", "result"],
             "properties": {
-              "where": {"enum": ["agency_site", "agency_site_search", "governing_body_site", "meeting_portal", "lexipol", "web_search", "wayback", "dataset", "pra", "other"]},
+              "where": {"enum": ["agency_site", "agency_site_search", "governing_body_site", "meeting_portal", "records_archive", "municipal_code", "lexipol", "web_search", "wayback", "dataset", "pra", "other"]},
               "url": {"$ref": "#/$defs/url"},
               "query": {"type": "string"},
-              "result": {"enum": ["found", "nothing", "blocked", "error"]},
-              "capture": {"$ref": "#/$defs/id", "description": "Source id of a capture of what was seen (kind web_capture or pra_response)."}
+              "result": {"enum": ["found", "nothing", "blocked", "error", "unanswered"], "description": "blocked and error leave the place uncovered. unanswered is for a pra place still pending or past due."},
+              "capture": {"$ref": "#/$defs/id", "description": "Source id of a capture of what was seen (kind web_capture), or for a pra place the answer (a source with pra)."},
+              "coverage": {
+                "description": "For a meeting place: how complete the meeting list is. Complete coverage closes the record set (negatives.json closed_set).",
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["body", "meetings", "searched", "listed_from"],
+                "properties": {
+                  "body": {"type": "string", "description": "The governing body whose meetings were listed."},
+                  "meetings": {"type": "integer", "minimum": 0, "description": "Every meeting of the body in the window, of every type."},
+                  "searched": {"type": "integer", "minimum": 0, "description": "Meetings whose agenda and minutes text were both searched."},
+                  "missing": {"type": "array", "items": {"$ref": "#/$defs/day"}, "description": "Meetings with no agenda or no minutes text to search."},
+                  "listed_from": {"$ref": "#/$defs/id", "description": "Source id of the meeting list (a capture or dataset)."},
+                  "checked_against": {"type": "array", "items": {"enum": ["regular_schedule", "minutes_chain", "second_source"]}, "description": "How the list was checked for gaps."},
+                  "text": {"enum": ["native", "ocr", "mixed"], "description": "Where the searched text came from."}
+                }
+              }
             }
           }
         },
         "found": {"$ref": "#/$defs/refs", "description": "Source ids it turned up."},
-        "confidence": {"enum": ["low", "medium", "high"], "description": "How sure the search is complete. Rules: README (phase 6)."},
         "notes": {"type": "string"}
       }
     },
@@ -505,6 +525,7 @@
           "additionalProperties": false,
           "properties": {
             "id": {"$ref": "#/$defs/id"},
+            "year": {"type": "integer", "description": "For grains annual_report and renewal_event when no record exists: the year of the missing report or vote. Only with not_found or not_met."},
             "type": {"$ref": "#/$defs/type_id"}
           }
         },
