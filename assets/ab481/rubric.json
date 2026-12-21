@@ -14,8 +14,8 @@
     "not_assessed": "Nobody has looked yet.",
     "met": "The records show the requirement was met.",
     "partial": "Met for some of what the element covers but not all (for example, 3 of 5 equipment types), or met only under a reading listed in 'decisions' as contested.",
-    "not_met": "The records show the requirement was not met.",
-    "not_found": "We looked for the record that would show the requirement was met and did not find it. How hard we looked, and with what confidence, is recorded with the result (rules in phase 6). Kept distinct from not_met: absence of a record is not proof the act never happened.",
+    "not_met": "The records show the requirement was not met. For an act that must happen at a governing-body meeting, a complete search of that body's agendas and minutes that finds no item is such a record (decisions absence_closed_set, annual_report_absence).",
+    "not_found": "We looked for the record that would show the requirement was met and did not find it. The search must reach the sweep defined in negatives.json (decision not_found_minimum); its grade, computed from what it covered, is shown with the result. Kept distinct from not_met: absence of a record is not proof the act never happened.",
     "indeterminate": "Records were found but cannot settle it (for example, a hearing date is known but no record fixes when the policy went online).",
     "not_applicable": "The element does not apply (for example, a purchase-only finding when nothing was purchased)."
   },
@@ -244,6 +244,38 @@
       ],
       "status": "decided",
       "decided": "2026-12-21"
+    },
+    {
+      "id": "not_found_minimum",
+      "question": "How much searching does a not_found need?",
+      "decision": "The sweep: every place group negatives.json requires for the search's kind, answered (not blocked or errored), over the kind's whole window, with every required search term, and a saved capture of each agency or governing-body page that showed nothing. A smaller search is still stored as a record of the look, and its result stays not_assessed. The grade (low / medium / high) is computed from the search's places, window, terms, meeting coverage and records-request answers, never entered by hand, so tightening the protocol regrades every search.",
+      "basis": [
+        "gov-7071",
+        "gov-7072"
+      ],
+      "status": "decided",
+      "decided": "2026-12-21"
+    },
+    {
+      "id": "absence_closed_set",
+      "question": "Can the absence of a record show that a governing-body act never happened?",
+      "decision": "Yes, for acts the statute requires at a regular meeting: approval of the policy or of a type (§ 7071(a)(1)) and the renewal vote (§ 7071(e)(1)). The Brown Act bars action on any item not on the posted agenda (§ 54954.2(a)(3)), and its exceptions still appear in the minutes. When every meeting of the body in the window is listed, each one's agenda and minutes text is searched, and the list is checked for gaps (regular schedule, minutes chain or a second list), no item means the act did not happen: not_met, citing the search. Elements a kind can prove this way are its absence_elements in negatives.json. Anything short of a closed set stays not_found.",
+      "basis": [
+        "gov-7071",
+        "gov-54954.2"
+      ],
+      "status": "decided",
+      "decided": "2026-12-21"
+    },
+    {
+      "id": "annual_report_absence",
+      "question": "Does a closed agenda and minutes search prove an annual report was never submitted?",
+      "decision": "Not alone. § 7072(a) requires the agency to 'submit' the report to the governing body but does not require an agenda item, and a report can reach the body as a memo outside any meeting. A missing report scores not_met on report_on_time only when the closed search is joined by the custodian's dated no-records determination for the report and its transmittal. With the closed search alone it is not_found at high confidence.",
+      "basis": [
+        "gov-7072",
+        "gov-54954.2"
+      ],
+      "status": "proposed"
     }
   ],
   "groups": [
@@ -381,7 +413,8 @@
       "automation": "manual",
       "decisions": [
         "approval_instrument",
-        "type_is_model"
+        "type_is_model",
+        "absence_closed_set"
       ],
       "records": [
         "approval_date",
@@ -948,10 +981,12 @@
         "agenda",
         "staff_report"
       ],
-      "test": "List each report with the date it reached the governing body. Apply decision annual_timing. A missing year is not_found until checked against the body's agendas for that year.",
+      "test": "List each report with the date it reached the governing body. Apply decision annual_timing. A missing year is a result keyed to that year: not_found once a sweep finds nothing, not_met under decision annual_report_absence.",
       "automation": "assisted",
       "decisions": [
-        "annual_timing"
+        "annual_timing",
+        "not_found_minimum",
+        "annual_report_absence"
       ],
       "records": [
         "report_year",
@@ -1178,11 +1213,12 @@
         "resolution",
         "ordinance"
       ],
-      "test": "List each renewal vote with its date and instrument. Apply decision annual_timing. A report 'received and filed' with no renewal vote is not_met.",
+      "test": "List each renewal vote with its date and instrument. Apply decision annual_timing. A report 'received and filed' with no renewal vote is not_met. A year with no vote is a result keyed to that year; a closed search of the body's meetings makes it not_met (decision absence_closed_set).",
       "automation": "assisted",
       "decisions": [
         "renewal_form",
-        "annual_timing"
+        "annual_timing",
+        "absence_closed_set"
       ],
       "records": [
         "vote_date",
@@ -1211,7 +1247,8 @@
       "test": "A determination the body adopted that refers to the annual report. A blanket finding that names no types is partial. A renewal with no annual report before the body is not_met.",
       "automation": "manual",
       "decisions": [
-        "type_is_model"
+        "type_is_model",
+        "absence_closed_set"
       ],
       "records": [
         "types_named[]",

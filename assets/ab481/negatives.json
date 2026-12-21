@@ -1,0 +1,129 @@
+{
+  "schema": "ab481-negatives/1",
+  "updated": "2026-12-21",
+  "about": "How a search earns a not_found, and when the absence of a record scores not_met. Every search in an agency file names one of the kinds below. scripts/ab481_store.py grades each search from what it covered: places, window, terms, captures, the meeting list and any records-request answer. The grade is worked out at check time and never typed in, so a stricter rule here regrades every search without re-checking an agency. The rules themselves are rubric decisions not_found_minimum, absence_closed_set and annual_report_absence. Posting-time elements (proposed_policy_posted_30_days) are settled by decision posting_proof, not by a search's grade.",
+  "levels": {
+    "low": "Below the sweep: a required place not covered (blocked, errored or skipped), the window short, a required term not run, or a changeable page that showed nothing not captured. Kept as a record of the look. It cannot support not_found.",
+    "medium": "The sweep: every required place group covered over the whole window, with every required term, and each changeable page that showed nothing captured. The minimum for not_found.",
+    "high": "The sweep, plus a closed record set or a custodian's no-records determination."
+  },
+  "law_window_start": "2021-09-30",
+  "portal_lag_days": 30,
+  "recheck_after_days": 365,
+  "capture_required": ["agency_site", "agency_site_search", "governing_body_site"],
+  "meeting_places": ["meeting_portal", "governing_body_site", "records_archive"],
+  "terms": {
+    "statute": ["military equipment", "AB 481", "Assembly Bill 481", "7070", "7071", "7072"],
+    "drone": ["drone", "UAS", "UAV", "unmanned"],
+    "complaint": ["complaint", "concern"]
+  },
+  "windows": {
+    "since_law": "From law_window_start (AB 481 chaptered) to the search date, less portal_lag_days.",
+    "period": "From 1 January of the search's year to the search date, less portal_lag_days, so a late filing is still caught.",
+    "current": "As of the search date. No window needed."
+  },
+  "pra_place_result": {
+    "records": "found",
+    "partial": "found",
+    "no_records": "nothing",
+    "withheld": "blocked",
+    "refused": "blocked",
+    "pending": "unanswered",
+    "no_response": "unanswered"
+  },
+  "kinds": {
+    "policy": {
+      "looking_for": "An adopted military equipment use policy, any version.",
+      "elements": [
+        "contract_city_policy", "legacy_process_started", "policy_posted",
+        "policy_type_description", "policy_quantity_sought", "policy_capabilities", "policy_lifespan",
+        "policy_manufacturer_description", "policy_authorized_uses", "policy_fiscal_impact",
+        "policy_legal_rules", "policy_training", "policy_compliance_mechanisms", "policy_public_complaints"
+      ],
+      "places": [["agency_site"], ["agency_site_search", "web_search"], ["meeting_portal", "governing_body_site", "records_archive"], ["wayback"]],
+      "terms": ["statute"],
+      "window": "since_law",
+      "absence": null,
+      "notes": "A policy can exist without ever being posted or put to a vote, so no search proves there is none. A no-records determination raises the grade to high, and the result stays not_found."
+    },
+    "approval": {
+      "looking_for": "The governing body's vote adopting the policy, or adding a type, use or acquisition to it.",
+      "elements": ["policy_approved", "approval_by_ordinance", "approval_regular_meeting", "approval_findings", "acquisition_after_approval", "collaboration_approved", "contract_city_policy"],
+      "places": [["meeting_portal", "governing_body_site", "records_archive"], ["web_search"]],
+      "also": ["municipal_code", "pra"],
+      "terms": ["statute", "drone"],
+      "window": "since_law",
+      "absence": "closed",
+      "absence_elements": ["policy_approved"],
+      "notes": "§ 7071(a)(1) requires the approval at a regular meeting, and Brown Act § 54954.2(a)(3) bars action on any item not on the posted agenda. A complete agenda and minutes search for the window that finds no item proves the vote never happened (decision absence_closed_set)."
+    },
+    "renewal": {
+      "looking_for": "The year's renewal vote under § 7071(e).",
+      "elements": ["renewal_vote", "renewal_per_type_determination"],
+      "places": [["meeting_portal", "governing_body_site", "records_archive"]],
+      "also": ["web_search", "pra"],
+      "terms": ["statute"],
+      "window": "period",
+      "absence": "closed",
+      "absence_elements": ["renewal_vote", "renewal_per_type_determination"],
+      "notes": "§ 7071(e)(1) requires the vote at a regular meeting, so the same closed-set rule applies as for approval."
+    },
+    "annual_report": {
+      "looking_for": "The year's annual military equipment report.",
+      "elements": ["report_on_time", "report_posted", "community_meeting"],
+      "places": [["agency_site"], ["meeting_portal", "governing_body_site", "records_archive"], ["wayback"], ["agency_site_search", "web_search"]],
+      "also": ["pra"],
+      "terms": ["statute"],
+      "window": "period",
+      "absence": "closed_and_confirmed",
+      "absence_elements": ["report_on_time"],
+      "notes": "§ 7072(a) says only 'submit to the governing body'. A report can reach the body as a memo outside any meeting, so the agenda record alone is not proof (decision annual_report_absence). A not_met also needs the custodian's no-records determination."
+    },
+    "community_meeting": {
+      "looking_for": "The § 7072(b) community engagement meeting for a year's report.",
+      "elements": ["community_meeting"],
+      "places": [["agency_site"], ["agency_site_search", "web_search"], ["wayback"]],
+      "also": ["meeting_portal", "pra"],
+      "terms": ["statute"],
+      "window": "period",
+      "absence": null,
+      "notes": "The agency, not the governing body, holds it, and no statute fixes where it is noticed. The best grade is high with a no-records determination, and the result stays not_found."
+    },
+    "complaint_channel": {
+      "looking_for": "A published route for military equipment complaints or concerns.",
+      "elements": ["complaint_channel_published", "no_complaints_no_channel"],
+      "places": [["agency_site"], ["agency_site_search"]],
+      "also": ["wayback"],
+      "terms": ["statute", "complaint"],
+      "window": "current",
+      "absence": null,
+      "notes": "The question is what a member of the public can find on the site, so the captured pages are the record. For a past period, add wayback captures and a window."
+    },
+    "equipment": {
+      "looking_for": "Any record that the agency holds, acquired, sought or used military equipment of a kind.",
+      "elements": ["equipment_in_scope", "acquisition_after_approval", "use_within_approval", "report_quantity_sought", "report_count_mismatch"],
+      "places": [["dataset"], ["meeting_portal", "governing_body_site", "records_archive"], ["agency_site", "agency_site_search"], ["web_search"]],
+      "also": ["pra"],
+      "terms": ["statute", "drone"],
+      "window": "since_law",
+      "absence": null,
+      "notes": "Purchases under staff signing authority never reach an agenda, so no closed set exists. dataset places are the bulk sources in record_sources.json: FAA Part 91 waivers, vendor flight logs, DLA LESO 1033. Name each in its own place. The drone terms fit drone searches; for other equipment, add that equipment's terms to the search."
+    }
+  },
+  "closed_set": {
+    "about": "A meeting place closes the record set when every meeting of the governing body in the window is listed, every one's agenda and minutes text was searched, and the list was checked for gaps another way. Special and adjourned meetings count too: an act at one still shows in the search, and approval_regular_meeting scores the meeting type.",
+    "checked_against": {
+      "regular_schedule": "The count matches the body's regular schedule (e.g. first and third Mondays), with cancellations accounted for.",
+      "minutes_chain": "Each meeting's minutes approve the previous meeting's, so no meeting is missing from the chain.",
+      "second_source": "A second list (clerk page, video archive, Wayback copy of the calendar) names the same meetings."
+    }
+  },
+  "pra_confirmation": {
+    "about": "A records-request answer confirms absence only when it is a determination: dated, about this record, and saying none exist. A rolling answer ('no records at this time', 'if any are located') or an 'additional records' answer (others were produced elsewhere) does not. Withheld, refused, pending and unanswered requests are kept distinct from 'none' and never raise the grade.",
+    "answer_forms": {
+      "determination": "Says the records do not exist or none were found after a search.",
+      "rolling": "A per-cycle update that leaves room for later records.",
+      "no_additional": "None beyond records produced under another request."
+    }
+  }
+}
