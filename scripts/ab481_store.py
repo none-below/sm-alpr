@@ -414,12 +414,13 @@ def assess_search(s: dict, negatives: dict, sources: dict) -> dict:
 
     Returns level (low / medium / high), whether it closed the record set,
     whether a records-request answer confirmed absence, whether that is enough
-    for its kind to prove absence, and the gaps that kept it from the sweep.
+    for its kind to prove absence, the rubric decision whose caveat the page
+    shows with that proof (or None), and the gaps that kept it from the sweep.
     """
     kind = negatives["kinds"].get(s["kind"])
     if kind is None:
         return {"level": "low", "closed": False, "confirmed": False, "proves_absence": False,
-                "gaps": [f"unknown kind {s['kind']}"]}
+                "caveat": None, "gaps": [f"unknown kind {s['kind']}"]}
     gaps = []
 
     # Window.
@@ -473,7 +474,11 @@ def assess_search(s: dict, negatives: dict, sources: dict) -> dict:
     proves = level == "high" and (
         (absence == "closed" and closed) or (absence == "closed_and_confirmed" and closed and confirmed)
     )
-    return {"level": level, "closed": bool(closed), "confirmed": confirmed, "proves_absence": proves, "gaps": gaps}
+    # A kind whose absence proof stands on a reading the page must disclose (decision
+    # annual_report_absence) names it, until a no-records determination confirms it.
+    caveat = kind.get("absence_caveat") if proves and not confirmed else None
+    return {"level": level, "closed": bool(closed), "confirmed": confirmed, "proves_absence": proves,
+            "caveat": caveat, "gaps": gaps}
 
 
 def grade_searches(rec: dict, negatives: dict) -> dict[str, dict]:

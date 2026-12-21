@@ -191,11 +191,11 @@ BREAKS = [
     ("not_met by absence with an unchecked meeting list",
      lambda r: search(r, "search-renewal-2023")["places"][0]["coverage"].pop("checked_against"),
      "needs a search whose kind lets absence prove it"),
-    ("missing report as not_met without the custodian's answer",
-     lambda r: search(r, "search-report-2023")["places"].pop(),
+    ("missing report as not_met with the meeting list unchecked for gaps",
+     lambda r: search(r, "search-report-2023")["places"][2]["coverage"].pop("checked_against"),
      "needs a search whose kind lets absence prove it"),
-    ("missing report as not_met on a rolling no-records answer",
-     lambda r: source(r, "pra-26-101-answer")["pra"].update(answer_form="rolling"),
+    ("missing report as not_met with meetings left unsearched",
+     lambda r: search(r, "search-report-2023")["places"][2]["coverage"].update(searched=90),
      "needs a search whose kind lets absence prove it"),
     ("not_met by absence for an element absence can't prove",
      lambda r: r["results"].append({"element": "report_posted", "subject": {"year": 2023}, "outcome": "not_met",
@@ -266,7 +266,7 @@ def test_example_search_grades():
     rec = json.loads((FIXTURE / CITY).read_text())
     g = store.grade_searches(rec, store.load_negatives())
     assert g["search-report-2023"] | {"gaps": []} == {
-        "level": "high", "closed": True, "confirmed": True, "proves_absence": True, "gaps": []}
+        "level": "high", "closed": True, "confirmed": True, "proves_absence": True, "caveat": None, "gaps": []}
     assert g["search-renewal-2023"]["proves_absence"] and not g["search-renewal-2023"]["confirmed"]
     assert g["search-complaint-route"]["level"] == "medium"
     assert g["search-renewal-2024"]["level"] == "low"
@@ -281,6 +281,19 @@ def test_confirmation_alone_does_not_close():
     s["places"][2].pop("coverage")
     g = store.grade_searches(rec, store.load_negatives())["search-report-2023"]
     assert (g["level"], g["closed"], g["confirmed"], g["proves_absence"]) == ("high", False, True, False)
+
+
+def test_closed_set_alone_proves_missing_report_with_caveat():
+    """Decision annual_report_absence: a closed agenda and minutes search proves a
+    report missing without a records request, and the page shows the caveat."""
+    rec = json.loads((FIXTURE / CITY).read_text())
+    s = search(rec, "search-report-2023")
+    s["places"] = [pl for pl in s["places"] if pl["where"] != "pra"]
+    g = store.grade_searches(rec, store.load_negatives())["search-report-2023"]
+    assert (g["level"], g["closed"], g["confirmed"], g["proves_absence"]) == ("high", True, False, True)
+    assert g["caveat"] == "annual_report_absence"
+    rubric = store.load_rubric()
+    assert any(d["id"] == g["caveat"] and d.get("caveat") for d in rubric["decisions"])
 
 
 def test_negatives_are_consistent():
@@ -308,3 +321,25 @@ def test_negatives_are_consistent():
         assert set(k.get("also", [])) <= wheres, name
         if k["absence"]:
             assert any(set(g) & set(neg["meeting_places"]) for g in k["places"]), name
+
+
+def test_meeting_search_parsing():
+    """scripts/ab481_meetings.py: minutes-approval dates and statute terms as clerks print them."""
+    import ab481_meetings as mt
+
+    text = ("Approve the following minutes: the special and regular meetings of May 6, 2024, May 20, 2024, and June 3,\n"
+            "2024; and the special meeting minutes of May 22, 2024. CEQA: not a project.")
+    assert mt.approved_dates(text, "2024-07-15") == {"2024-05-06", "2024-05-20", "2024-06-03", "2024-05-22"}
+    # A bare date takes the next year printed, read back a year if that would be after this meeting.
+    text = "Approve the minutes of the special meeting of December 1, 2022; regular meeting of December 5; and January 3, 2023. BUDGET"
+    assert mt.approved_dates(text, "2023-02-06") == {"2022-12-01", "2022-12-05", "2023-01-03"}
+    # The span ends at the sentence, not in the next agenda item's dates.
+    text = "Approve the minutes of the City Council on September 15, 2025. 5. Calendar: relocate the January 12, 2026 meeting."
+    assert mt.approved_dates(text, "2025-10-20") == {"2025-09-15"}
+    # Another body's minutes printed in the packet don't count.
+    assert mt.approved_dates("Approve the minutes of the Planning Commission Regular meeting of March 22, 2022. CEQA", "2023-01-24") == set()
+    assert mt.term_regex("Assembly Bill 481").search("per California State Assembly Bill No. 481.")
+    assert mt.term_regex("AB 481").search("AB481 report")
+    assert not mt.term_regex("7070").search("ID: 7070f27d-dfb8")
+    assert not mt.term_regex("7070").search("7070 of 11211")
+    assert mt.term_regex("7070").search("Government Code section 7070(d)")

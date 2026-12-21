@@ -75,9 +75,10 @@
       "also": ["pra"],
       "terms": ["statute"],
       "window": "period",
-      "absence": "closed_and_confirmed",
+      "absence": "closed",
       "absence_elements": ["report_on_time"],
-      "notes": "§ 7072(a) says only 'submit to the governing body'. A report can reach the body as a memo outside any meeting, so the agenda record alone is not proof (decision annual_report_absence). A not_met also needs the custodian's no-records determination."
+      "absence_caveat": "annual_report_absence",
+      "notes": "§ 7072(a) says only 'submit to the governing body', and a report can reach the body as a memo outside any meeting. A closed set still scores not_met, shown with the caveat of decision annual_report_absence unless a no-records determination confirms it."
     },
     "community_meeting": {
       "looking_for": "The § 7072(b) community engagement meeting for a year's report.",

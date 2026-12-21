@@ -148,6 +148,13 @@ add a model to the subject.
   readings like "the policy assigns the complaint procedure but doesn't state it".
   Dates and counts stay where they are recorded, and days late are worked out at
   build time, so a corrected date fixes every result that uses it.
+- A flag element states a condition ("the policy lets the agency acquire without
+  approval"). For a flag, `met` means the condition holds and the flag is raised,
+  and `not_met` means it was checked and doesn't hold.
+- A per-type element at a report grain (`report_costs`, `report_quantity_possessed`
+  and the like) may omit `subject.type` when the finding is the same for every
+  model in the report. Add a per-type result only where a model fares differently,
+  such as two models counted in one row.
 
 ### Proving a negative
 
@@ -176,11 +183,13 @@ or a second list. Approval and renewal votes must happen at a regular meeting
 (§ 7071(a)(1), (e)(1)), and the Brown Act bars action on an item not on the posted
 agenda (§ 54954.2(a)(3)). So when a closed set has no item, the vote never
 happened, and the result is `not_met` citing the search (decision
-`absence_closed_set`). An annual report needs more, because § 7072(a) only requires
-it be "submitted", which a memo outside any meeting can do. A missing report is
-`not_met` only when the closed set is joined by a no-records determination
-(decision `annual_report_absence`, proposed). No search proves that a policy,
-community meeting or purchase doesn't exist, so those stay `not_found` at best.
+`absence_closed_set`). A missing annual report scores `not_met` the same way, but
+§ 7072(a) only requires it be "submitted", which a memo outside any meeting could
+do, so the page shows that result with the caveat in decision
+`annual_report_absence` (the kind's `absence_caveat`), noting that most agencies
+put the report on an agenda. A custodian's no-records determination confirms the
+result and drops the caveat. No search proves that a policy, community meeting or
+purchase doesn't exist, so those stay `not_found` at best.
 
 A records-request answer counts only if its `answer_form` is `determination`, a
 statement that the records don't exist or weren't found. "No records at this time"
@@ -192,6 +201,34 @@ agree with the answer recorded on its source.
 `ab481_store.grade_searches()` returns each search's grade and the gaps that held it
 back, so the page can show why a `not_found` is as strong as it is. Searches older
 than `recheck_after_days` (a year) are due to be run again.
+
+### Meeting searches
+
+`scripts/ab481_meetings.py` builds a meeting place's `coverage` for a body on a
+PrimeGov portal. It lists every meeting of the body from the portal's public API,
+finds each one's agenda and minutes text (the local mirror kept by
+`scripts/primegov_packets.py`, or a fresh download), runs the `negatives.json`
+terms over both, and checks the list against the minutes chain: every "Approve the
+minutes of ..." date must be a listed meeting. Draft minutes printed in a later
+packet count as that meeting's minutes. It writes
+`meeting_searches/<portal>/<date>_<body>.json`: the API responses' sha256, every
+meeting with where its text came from, the term counts and matching lines, and the
+chain's leftovers. An agency file cites that file as the search's `listed_from`
+source and copies the counts. Hits are leads to read, not results.
+
+```
+uv run python scripts/ab481_meetings.py --city sanmateo --committee 1 \
+    --title-also '^City Council (Special|Regular)' --body "City Council" \
+    --portal san-mateo-ca --mirror assets/san-mateo/council-packets \
+    --from 2021-09-30 --to 2026-11-21
+```
+
+What the San Mateo run taught: a council's appointment subcommittees are noticed
+as council special meetings and the clerk approves their minutes, so they count
+(and one portal filed some under another committee id, hence `--title-also`).
+Closed-session-only special meetings have an agenda but no minutes, and minutes
+appear only when approved, often months later. Both leave a meeting short of the
+two texts, so a set that runs up to the search date rarely closes.
 
 ### Data that stays where it is
 

@@ -1,0 +1,4947 @@
+{
+ "schema": "ab481-agency/1",
+ "agency": {
+  "key": "san-mateo-pd",
+  "name": "San Mateo Police Department",
+  "agency_id": "847ce8af-3e88-59ca-90f3-d621db6f31f6",
+  "ori": [
+   "CA0411600"
+  ],
+  "kind": "city_pd",
+  "county": "San Mateo",
+  "website": "https://www.cityofsanmateo.org/4614/Military-Equipment",
+  "governing_body": {
+   "name": "City Council",
+   "meeting_portal": "san-mateo-ca"
+  }
+ },
+ "sources": [
+  {
+   "id": "staff-2020-06-01",
+   "kind": "council_item",
+   "title": "Agenda report and attachments: proposed drone program (informational)",
+   "date": "2020-06-01",
+   "url": "https://sanmateo.primegov.com/Public/CompiledDocument?meetingTemplateId=2184&compileOutputType=1",
+   "archive": {
+    "sha256": "56eb93a6aaceaa3b2d1132129c8eb88674a772e009d94f9ee60092e53b197102",
+    "fetched": "2026-12-13"
+   },
+   "meeting": "cc-2020-06-01"
+  },
+  {
+   "id": "staff-2022-04-18",
+   "kind": "staff_report",
+   "title": "Agenda report for item 18: introduction of the military equipment ordinance, with draft Policy 709 and AB 481 attached",
+   "date": "2022-04-18",
+   "url": "https://sanmateo.primegov.com/Public/CompiledDocument?meetingTemplateId=5444&compileOutputType=1",
+   "archive": {
+    "sha256": "5e25b7047d0d2f528077b86945369138482f25b14fb275ca1b8849baa5c0116b",
+    "fetched": "2026-12-13"
+   },
+   "meeting": "cc-2022-04-18",
+   "item": "18"
+  },
+  {
+   "id": "minutes-2022-04-18",
+   "kind": "minutes",
+   "title": "Council minutes, April 18, 2022",
+   "date": "2022-04-18",
+   "url": "https://sanmateo.primegov.com/Public/CompiledDocument?meetingTemplateId=5443&compileOutputType=1",
+   "archive": {
+    "sha256": "428f8e1ef88d171012ec52f3c8eb19bfc4f5518154b2e92943f30afe3bb9828c",
+    "fetched": "2026-12-13"
+   },
+   "meeting": "cc-2022-04-18"
+  },
+  {
+   "id": "ord-2022-5",
+   "kind": "ordinance",
+   "title": "Ordinance No. 2022-5, approving Policy 709 (Military Equipment) and its Attachment A, as adopted",
+   "date": "2022-05-02",
+   "url": "https://law.cityofsanmateo.org/us/ca/cities/san-mateo/ordinances/2022/adopted/2022-5.pdf",
+   "found_at": "https://law.cityofsanmateo.org/us/ca/cities/san-mateo/ordinances/2022/5",
+   "archive": {
+    "sha256": "86c8619c6c416cdd8a4274685bca3f82d563657a5f4e784d39dabdb029b6e683",
+    "fetched": "2026-12-13"
+   }
+  },
+  {
+   "id": "minutes-2022-05-02",
+   "kind": "minutes",
+   "title": "Council minutes, May 2, 2022",
+   "date": "2022-05-02",
+   "url": "https://sanmateo.primegov.com/Public/CompiledDocument?meetingTemplateId=5668&compileOutputType=1",
+   "archive": {
+    "sha256": "b44107d532543651c1bbf450aefc3d765def4c7c5937c889a66900a35a888fa0",
+    "fetched": "2026-12-13"
+   },
+   "meeting": "cc-2022-05-02"
+  },
+  {
+   "id": "staff-2023-04-17",
+   "kind": "staff_report",
+   "title": "Agenda report for consent item 14: the annual military equipment report for 2022",
+   "date": "2023-04-17",
+   "url": "https://sanmateo.primegov.com/Public/CompiledDocument?meetingTemplateId=6827&compileOutputType=1",
+   "archive": {
+    "sha256": "1e64a0391030ff752c3cb34c35b3d32612ddfc0372823961e78619fe7f6f5934",
+    "fetched": "2026-12-13"
+   },
+   "meeting": "cc-2023-04-17",
+   "item": "14"
+  },
+  {
+   "id": "report-2022",
+   "kind": "annual_report",
+   "title": "2022 Annual Military Equipment Report (Attachment 1 to item 14)",
+   "date": "2023-04-17",
+   "url": "https://sanmateo.primegov.com/Public/CompiledDocument?meetingTemplateId=6827&compileOutputType=1",
+   "archive": {
+    "sha256": "1e64a0391030ff752c3cb34c35b3d32612ddfc0372823961e78619fe7f6f5934",
+    "fetched": "2026-12-13"
+   },
+   "meeting": "cc-2023-04-17",
+   "item": "14"
+  },
+  {
+   "id": "minutes-2023-04-17",
+   "kind": "minutes",
+   "title": "Council minutes, April 17, 2023",
+   "date": "2023-04-17",
+   "url": "https://sanmateo.primegov.com/Public/CompiledDocument?meetingTemplateId=6826&compileOutputType=1",
+   "archive": {
+    "sha256": "16f3b8caa54efd7906d5c473877d7c703597c9361f8d76ea4e1c6c24da6f76a8",
+    "fetched": "2026-12-13"
+   },
+   "meeting": "cc-2023-04-17"
+  },
+  {
+   "id": "staff-2024-03-04",
+   "kind": "staff_report",
+   "title": "Agenda report for consent item 3: the annual military equipment report for 2023",
+   "date": "2024-03-04",
+   "url": "https://sanmateo.primegov.com/Public/CompiledDocument?meetingTemplateId=7895&compileOutputType=1",
+   "archive": {
+    "sha256": "aef1a284fe9db03fe6dcf36435de25afcc4731b7a874a401faba205c4cf7e017",
+    "fetched": "2026-12-13"
+   },
+   "meeting": "cc-2024-03-04",
+   "item": "3"
+  },
+  {
+   "id": "report-2023",
+   "kind": "annual_report",
+   "title": "Annual Military Equipment Report for 2023 (attachment to item 3)",
+   "date": "2024-03-04",
+   "url": "https://sanmateo.primegov.com/Public/CompiledDocument?meetingTemplateId=7895&compileOutputType=1",
+   "archive": {
+    "sha256": "aef1a284fe9db03fe6dcf36435de25afcc4731b7a874a401faba205c4cf7e017",
+    "fetched": "2026-12-13"
+   },
+   "meeting": "cc-2024-03-04",
+   "item": "3",
+   "notes": "The table is a picture in the packet, with a scrambled text layer; counts read from the image."
+  },
+  {
+   "id": "minutes-2024-03-04",
+   "kind": "minutes",
+   "title": "Council minutes, March 4, 2024 (scanned, no text layer)",
+   "date": "2024-03-04",
+   "url": "https://sanmateo.primegov.com/Public/CompiledDocument?meetingTemplateId=7894&compileOutputType=1",
+   "archive": {
+    "sha256": "cdf70da07a4f36822c798acc14693d0087162de85b084f88f6dc94f8f3e9b3ab",
+    "fetched": "2026-12-13"
+   },
+   "meeting": "cc-2024-03-04"
+  },
+  {
+   "id": "staff-2025-03-17",
+   "kind": "staff_report",
+   "title": "Agenda report for consent item 7: the annual military equipment report for 2024",
+   "date": "2025-03-17",
+   "url": "https://sanmateo.primegov.com/Public/CompiledDocument?meetingTemplateId=9455&compileOutputType=1",
+   "archive": {
+    "sha256": "5b0f770e95d335e049fea4d02e0146901771cf4b96b0f6c332adba54089f7f6f",
+    "fetched": "2026-12-13"
+   },
+   "meeting": "cc-2025-03-17",
+   "item": "7"
+  },
+  {
+   "id": "report-2024",
+   "kind": "annual_report",
+   "title": "Annual Military Equipment Report for Calendar Year 2024 (attachment to item 7)",
+   "date": "2025-03-17",
+   "url": "https://sanmateo.primegov.com/Public/CompiledDocument?meetingTemplateId=9455&compileOutputType=1",
+   "archive": {
+    "sha256": "5b0f770e95d335e049fea4d02e0146901771cf4b96b0f6c332adba54089f7f6f",
+    "fetched": "2026-12-13"
+   },
+   "meeting": "cc-2025-03-17",
+   "item": "7"
+  },
+  {
+   "id": "minutes-2025-03-17",
+   "kind": "minutes",
+   "title": "Council minutes, March 17, 2025, as placed for approval in the April 7, 2025 packet",
+   "date": "2025-03-17",
+   "url": "https://sanmateo.primegov.com/Public/CompiledDocument?meetingTemplateId=9465&compileOutputType=1",
+   "archive": {
+    "sha256": "6ea3dbc8bad4ae1d243eee4b0e638d56effc1b7527737f239e600948edc2a915",
+    "fetched": "2026-12-13"
+   },
+   "meeting": "cc-2025-03-17",
+   "notes": "Pages 25 to 26 of the 4/7/2025 compiled packet."
+  },
+  {
+   "id": "staff-2026-03-16",
+   "kind": "staff_report",
+   "title": "Agenda report for consent item 5: the annual military equipment report for 2025",
+   "date": "2026-03-16",
+   "url": "https://sanmateo.primegov.com/Public/CompiledDocument?meetingTemplateId=10575&compileOutputType=1",
+   "archive": {
+    "sha256": "b893e80ede1f1e1b44cbe93d97b40711eb333f448460d752d18da315f5ed2850",
+    "fetched": "2026-12-13"
+   },
+   "meeting": "cc-2026-03-16",
+   "item": "5"
+  },
+  {
+   "id": "report-2025",
+   "kind": "annual_report",
+   "title": "Annual Military Equipment Report for 2025 (Exhibit A to item 5)",
+   "date": "2026-03-16",
+   "url": "https://sanmateo.primegov.com/Public/CompiledDocument?meetingTemplateId=10575&compileOutputType=1",
+   "archive": {
+    "sha256": "b893e80ede1f1e1b44cbe93d97b40711eb333f448460d752d18da315f5ed2850",
+    "fetched": "2026-12-13"
+   },
+   "meeting": "cc-2026-03-16",
+   "item": "5",
+   "notes": "The table's text layer does not decode; counts read from the image."
+  },
+  {
+   "id": "agenda-2026-03-16",
+   "kind": "agenda",
+   "title": "Council agenda, March 16, 2026: consent calendar statement and item 5",
+   "date": "2026-03-16",
+   "url": "https://sanmateo.primegov.com/Public/CompiledDocument?meetingTemplateId=10575&compileOutputType=1",
+   "archive": {
+    "sha256": "b893e80ede1f1e1b44cbe93d97b40711eb333f448460d752d18da315f5ed2850",
+    "fetched": "2026-12-13"
+   },
+   "meeting": "cc-2026-03-16"
+  },
+  {
+   "id": "minutes-2026-03-16",
+   "kind": "minutes",
+   "title": "Council minutes, March 16, 2026",
+   "date": "2026-03-16",
+   "url": "https://sanmateo.primegov.com/Public/CompiledDocument?meetingTemplateId=10574&compileOutputType=1",
+   "archive": {
+    "sha256": "11e01ec9e2383f3a76e76d5338cef1a94be2d9b8aeb6a3a7fee5a5b71373506e",
+    "fetched": "2026-12-13"
+   },
+   "meeting": "cc-2026-03-16"
+  },
+  {
+   "id": "staff-2023-03-20",
+   "kind": "council_item",
+   "title": "Agenda report for consent item 12: Axon Air drone program, Amendment No. 2 to the Axon agreement",
+   "date": "2023-03-20",
+   "url": "https://sanmateo.primegov.com/Public/CompiledDocument?meetingTemplateId=6807&compileOutputType=1",
+   "archive": {
+    "sha256": "6ddef2945f2362e74258c48163933dd6d838366c39109db7b4c2f346188c7fb2",
+    "fetched": "2026-12-13"
+   },
+   "meeting": "cc-2023-03-20",
+   "item": "12"
+  },
+  {
+   "id": "quote-q438788",
+   "kind": "purchase_record",
+   "title": "Axon quote Q-438788, part of Amendment No. 2: pricing table with drone models and quantities",
+   "date": "2023-01-26",
+   "url": "https://sanmateo.primegov.com/Public/CompiledDocument?meetingTemplateId=6807&compileOutputType=1",
+   "archive": {
+    "sha256": "6ddef2945f2362e74258c48163933dd6d838366c39109db7b4c2f346188c7fb2",
+    "fetched": "2026-12-13"
+   },
+   "meeting": "cc-2023-03-20",
+   "item": "12"
+  },
+  {
+   "id": "minutes-2023-03-20",
+   "kind": "minutes",
+   "title": "Council minutes, March 20, 2023, as placed for approval in the April 3, 2023 packet",
+   "date": "2023-03-20",
+   "url": "https://sanmateo.primegov.com/Public/CompiledDocument?meetingTemplateId=6817&compileOutputType=1",
+   "archive": {
+    "sha256": "fe2f3cf669de383b170dd156f703b6b43fe3e362dccfad3daa421e984bf15b97",
+    "fetched": "2026-12-13"
+   },
+   "meeting": "cc-2023-03-20",
+   "notes": "Pages 8 to 9 of the 4/3/2023 compiled packet; PrimeGov lists no separate minutes file for 3/20/2023."
+  },
+  {
+   "id": "staff-2024-10-21",
+   "kind": "council_item",
+   "title": "Agenda report for consent item 16: Amendment No. 3, Skydio X10 and Remote Flight Deck",
+   "date": "2024-10-21",
+   "url": "https://sanmateo.primegov.com/Public/CompiledDocument?meetingTemplateId=8020&compileOutputType=1",
+   "archive": {
+    "sha256": "7ea1dc4e957a83af28703554e1877d278a36cedbeb194e42a665b35a72909afb",
+    "fetched": "2026-12-13"
+   },
+   "meeting": "cc-2024-10-21",
+   "item": "16"
+  },
+  {
+   "id": "quote-q552549",
+   "kind": "purchase_record",
+   "title": "Axon quote Q-552549 (Attachment B to item 16)",
+   "date": "2024-09-25",
+   "url": "https://sanmateo.primegov.com/Public/CompiledDocument?meetingTemplateId=8020&compileOutputType=1",
+   "archive": {
+    "sha256": "7ea1dc4e957a83af28703554e1877d278a36cedbeb194e42a665b35a72909afb",
+    "fetched": "2026-12-13"
+   },
+   "meeting": "cc-2024-10-21",
+   "item": "16",
+   "notes": "Printed sideways as outlines with no text layer; read from the image."
+  },
+  {
+   "id": "minutes-2024-10-21",
+   "kind": "minutes",
+   "title": "Council minutes, October 21, 2024, as placed for approval in the December 9, 2024 packet",
+   "date": "2024-10-21",
+   "url": "https://sanmateo.primegov.com/Public/CompiledDocument?meetingTemplateId=8060&compileOutputType=1",
+   "archive": {
+    "sha256": "8c7d7ea138399395df0ec70ba67bca18c0b3cffd91ae05f3502cf85650bd4517",
+    "fetched": "2026-12-13"
+   },
+   "meeting": "cc-2024-10-21"
+  },
+  {
+   "id": "staff-2024-12-09",
+   "kind": "council_item",
+   "title": "Agenda report for consent item 13: Axon agreement with Fusus and Drone as First Responder",
+   "date": "2024-12-09",
+   "url": "https://sanmateo.primegov.com/Public/CompiledDocument?meetingTemplateId=8060&compileOutputType=1",
+   "archive": {
+    "sha256": "8c7d7ea138399395df0ec70ba67bca18c0b3cffd91ae05f3502cf85650bd4517",
+    "fetched": "2026-12-13"
+   },
+   "meeting": "cc-2024-12-09",
+   "item": "13"
+  },
+  {
+   "id": "quote-q623369",
+   "kind": "purchase_record",
+   "title": "Axon quote Q-623369 (attachment to item 13)",
+   "date": "2024-11-15",
+   "url": "https://sanmateo.primegov.com/Public/CompiledDocument?meetingTemplateId=8060&compileOutputType=1",
+   "archive": {
+    "sha256": "8c7d7ea138399395df0ec70ba67bca18c0b3cffd91ae05f3502cf85650bd4517",
+    "fetched": "2026-12-13"
+   },
+   "meeting": "cc-2024-12-09",
+   "item": "13",
+   "notes": "Printed sideways as outlines with no text layer; read from the image."
+  },
+  {
+   "id": "minutes-2024-12-09",
+   "kind": "minutes",
+   "title": "Council minutes, December 9, 2024",
+   "date": "2024-12-09",
+   "url": "https://sanmateo.primegov.com/Public/CompiledDocument?meetingTemplateId=8059&compileOutputType=1",
+   "archive": {
+    "sha256": "2b2156ebff82ad8df00ce1f3671141840b8b035a2e9b2890949d5c54416fb381",
+    "fetched": "2026-12-13"
+   },
+   "meeting": "cc-2024-12-09"
+  },
+  {
+   "id": "page-4614-2022-03-20",
+   "kind": "web_capture",
+   "title": "City page 4614, Military Equipment, Wayback capture (links Draft Policy 709)",
+   "date": "2022-03-20",
+   "url": "https://web.archive.org/web/20220320021117/https://www.cityofsanmateo.org/4614/Military-Equipment",
+   "notes": "02:11 UTC, which is 7:11 PM Pacific on 3/19/2022."
+  },
+  {
+   "id": "page-4614-2023-03-31",
+   "kind": "web_capture",
+   "title": "City page 4614, Military Equipment, Wayback capture (links the 2022 report)",
+   "date": "2023-03-31",
+   "url": "https://web.archive.org/web/20230331061041/https://www.cityofsanmateo.org/4614/Military-Equipment",
+   "notes": "06:10 UTC, which is 11:10 PM Pacific on 3/30/2023."
+  },
+  {
+   "id": "page-4614-2023-11-14",
+   "kind": "web_capture",
+   "title": "City page 4614, Military Equipment, Wayback capture",
+   "date": "2023-11-14",
+   "url": "https://web.archive.org/web/20231114114841/https://www.cityofsanmateo.org/4614/Military-Equipment"
+  },
+  {
+   "id": "page-4614-2024-11-12",
+   "kind": "web_capture",
+   "title": "City page 4614, Military Equipment, Wayback capture (links only the 2023 report)",
+   "date": "2024-11-12",
+   "url": "https://web.archive.org/web/20241112182503/https://www.cityofsanmateo.org/4614/Military-Equipment"
+  },
+  {
+   "id": "page-4614-2026-02-13",
+   "kind": "web_capture",
+   "title": "City page 4614, Military Equipment, Wayback capture (links only the 2025 report)",
+   "date": "2026-02-13",
+   "url": "https://web.archive.org/web/20260213003815/https://www.cityofsanmateo.org/4614/Military-Equipment",
+   "notes": "00:38 UTC, which is 4:38 PM Pacific on 2/12/2026."
+  },
+  {
+   "id": "page-4614-2026-12-21",
+   "kind": "web_capture",
+   "title": "City page 4614, Military Equipment, as fetched and saved to the Wayback Machine",
+   "date": "2026-12-21",
+   "url": "https://web.archive.org/web/20261221231721/https://www.cityofsanmateo.org/4614/Military-Equipment",
+   "found_at": "https://www.cityofsanmateo.org/4614/Military-Equipment",
+   "archive": {
+    "wayback": "https://web.archive.org/web/20261221231721/https://www.cityofsanmateo.org/4614/Military-Equipment",
+    "sha256": "d95fca7c3ba81a36fec9f6ec899bc5f81c176d179bb1ba7eb7521a550df479d7",
+    "fetched": "2026-12-21"
+   },
+   "notes": "Links the Military Equipment Policy (DocumentCenter 87368) and the 2025 report (102010) only. Its only complaint link is the site menu's general 'Write Kudos or Complaints' page (/4338)."
+  },
+  {
+   "id": "policy-file-87368",
+   "kind": "policy",
+   "title": "The file page 4614 links as the Military Equipment Policy (DocumentCenter 87368)",
+   "date": "2023-03-09",
+   "url": "https://www.cityofsanmateo.org/DocumentCenter/View/87368/Draft-Policy-709---Military-Equipment",
+   "found_at": "https://www.cityofsanmateo.org/4614/Military-Equipment",
+   "archive": {
+    "wayback": "https://web.archive.org/web/20261221231739/https://www.cityofsanmateo.org/DocumentCenter/View/87368/Policy-709---Military-Equipment?bidId=",
+    "sha256": "218dc48d4afc2a5b7b3674677c70deda63661941d7ce9f1b094c4d098cd02a7b",
+    "fetched": "2026-12-13"
+   },
+   "file_dates": {
+    "created": "2023-03-09"
+   },
+   "notes": "15 pages. Stops partway through Attachment A item 11 (40mm launchers), at 11.a.ii; the adopted text goes on (Ordinance No. 2022-5, page 17)."
+  },
+  {
+   "id": "report-2025-posted",
+   "kind": "annual_report",
+   "title": "2025 Annual Military Equipment Report as posted on page 4614 (DocumentCenter 102010)",
+   "date": "2026-02-12",
+   "url": "https://www.cityofsanmateo.org/DocumentCenter/View/102010/Military-Equipment-Annual-Report---2025-Calendar-Year",
+   "found_at": "https://www.cityofsanmateo.org/4614/Military-Equipment",
+   "archive": {
+    "wayback": "https://web.archive.org/web/20261221231800/https://www.cityofsanmateo.org/DocumentCenter/View/102010/Military-Equipment-Annual-Report---2025-Calendar-Year",
+    "sha256": "dc614a59a293bf0c661d9ecd5509856c654bb6d4073f17dbcd73a0af63cdcf5d",
+    "fetched": "2026-12-13"
+   }
+  },
+  {
+   "id": "report-2022-link-404",
+   "kind": "web_capture",
+   "title": "The 2022 report's page-4614 link (DocumentCenter 90409) returns 404",
+   "date": "2026-12-21",
+   "url": "https://www.cityofsanmateo.org/DocumentCenter/View/90409",
+   "notes": "Also 404 on 12/13/2026. Our copy of the response headers is kept locally."
+  },
+  {
+   "id": "report-2023-link-404",
+   "kind": "web_capture",
+   "title": "The 2023 report's page-4614 link (DocumentCenter 93849) returns 404",
+   "date": "2026-12-21",
+   "url": "https://www.cityofsanmateo.org/DocumentCenter/View/93849",
+   "notes": "Also 404 on 12/13/2026. Our copy of the response headers is kept locally."
+  },
+  {
+   "id": "manual-2026-11-19",
+   "kind": "policy",
+   "title": "San Mateo PD Policy Manual on the City site (Lexipol release 2026/11/19): Policy 706, Military Equipment",
+   "date": "2026-11-19",
+   "url": "https://www.cityofsanmateo.org/DocumentCenter/View/79089/San-Mateo-PD-Policy-Manual",
+   "archive": {
+    "sha256": "9d6e8d539323873e61cba19892f688af3ee9540ef4a36ff653a81e9873e2db38",
+    "fetched": "2026-12-13"
+   },
+   "notes": "932 pages. Policy 706 starts on page 622; its Attachment A drone entry is on page 915. The same file on 12/4/2026 and 12/13/2026."
+  },
+  {
+   "id": "smpd-annual-report-2025",
+   "kind": "agency_page",
+   "title": "Police Department 2025 Annual Report: Real Time Information Center page",
+   "date": "2026-02-23",
+   "url": "https://www.cityofsanmateo.org/DocumentCenter/View/102082",
+   "archive": {
+    "sha256": "1c999936e57156da289fb5c4441e637a9b6547d45875060f0c12f5a2dc80f163",
+    "fetched": "2026-12-13"
+   },
+   "file_dates": {
+    "created": "2026-02-23"
+   },
+   "notes": "Page 35 of 40."
+  },
+  {
+   "id": "media-release-2025-12-01",
+   "kind": "agency_page",
+   "title": "Police Department media release 20251201-088 on the Real Time Information Center",
+   "date": "2025-12-01",
+   "url": "https://web.archive.org/web/20260831081943/https://www.cityofsanmateo.org/DocumentCenter/View/99846/120125---San-Mateo-Police-Department-Recognizes-Success-of-Real-Time-Information-Center-RTIC",
+   "notes": "The City's own link returned 404 on 12/13/2026; the Wayback copy is the same file."
+  },
+  {
+   "id": "rtic-deck-2026-10-05",
+   "kind": "pra_response",
+   "title": "Police Department presentation to the 10/5/2026 Council study session on the Real Time Information Center",
+   "date": "2026-10-05",
+   "dataset": "assets/san-mateo-public-records/W013663-101526/REAL_TIME_INFORMATION_CENTER.pdf",
+   "archive": {
+    "sha256": "a5387757aec7d0d914a418af1391ea82d84bf4dc38953a21768e974528ee92cc",
+    "fetched": "2026-10-16"
+   },
+   "pra": {
+    "request": "W013663",
+    "answered": "2026-10-16",
+    "response": "records"
+   }
+  },
+  {
+   "id": "faa-91113-2025-00163",
+   "kind": "faa_waiver",
+   "title": "FAA Certificate of Waiver 91.113-2025-00163",
+   "date": "2025-08-06",
+   "dataset": "assets/faa.gov/part91_waivers/91.113-2025-00163.json"
+  },
+  {
+   "id": "faa-91113-2026-00187",
+   "kind": "faa_waiver",
+   "title": "FAA Certificate of Waiver 91.113-2026-00187 (flights beyond the pilot's line of sight)",
+   "date": "2026-03-11",
+   "dataset": "assets/faa.gov/part91_waivers/91.113-2026-00187.json"
+  },
+  {
+   "id": "skydio-flights",
+   "kind": "flight_log",
+   "title": "San Mateo Police Department Skydio flight feed (public ArcGIS layer)",
+   "url": "https://services7.arcgis.com/mnhQTdIYDA7UoY2l/arcgis/rest/services/513083d4-ca53-4a0d-a555-03ab785b594c-production/FeatureServer",
+   "dataset": "assets/cloud.skydio.com/513083d4-ca53-4a0d-a555-03ab785b594c/"
+  },
+  {
+   "id": "council-meetings-2026-12-21",
+   "kind": "web_capture",
+   "title": "City Council meetings 9/30/2021 to 11/21/2026 from the PrimeGov public API, with each one's agenda and minutes text searched",
+   "date": "2026-12-21",
+   "url": "https://sanmateo.primegov.com/api/v2/PublicPortal/ListArchivedMeetings?year=2026",
+   "dataset": "assets/ab481/meeting_searches/san-mateo-ca/2026-12-21_city-council.json",
+   "notes": "Written by scripts/ab481_meetings.py; the sha256 of each year's API response is in the file."
+  },
+  {
+   "id": "city-site-search-2026-12-21",
+   "kind": "web_capture",
+   "title": "City site search for 'military equipment', 'military equipment complaint' and 'AB 481'",
+   "date": "2026-12-21",
+   "url": "https://www.cityofsanmateo.org/Search?searchPhrase=military%20equipment",
+   "notes": "The search page fills its results by script; fetched without one it shows none, so this is not a capture of an empty result."
+  },
+  {
+   "id": "law-library-2026-11-09",
+   "kind": "ordinance",
+   "title": "City law library source (cityofsanmateo/law-xml), codified through Ordinance No. 2026-09",
+   "date": "2026-11-09",
+   "url": "https://github.com/cityofsanmateo/law-xml",
+   "notes": "Commit d871b3113939cc725703019a24995a45ab438ae4. Ordinance No. 2022-5 is the only ordinance that mentions military equipment."
+  }
+ ],
+ "meetings": [
+  {
+   "id": "cc-2020-06-01",
+   "body": "City Council",
+   "date": "2020-06-01",
+   "type": "regular",
+   "portal_meeting": "474",
+   "items": [
+    {
+     "item": "informational",
+     "title": "Police Department unmanned aerial system program",
+     "sources": [
+      "staff-2020-06-01"
+     ]
+    }
+   ],
+   "notes": "Before AB 481. The report names a DJI Matrice 300 RTK and a DJI Mavic 2 Enterprise (packet page 107)."
+  },
+  {
+   "id": "cc-2022-04-18",
+   "body": "City Council",
+   "date": "2022-04-18",
+   "type": "regular",
+   "portal_meeting": "1126",
+   "items": [
+    {
+     "item": "18",
+     "title": "Ordinance Introduction – Military Equipment Policy",
+     "on_consent": false,
+     "public_comment": 0,
+     "sources": [
+      "staff-2022-04-18"
+     ]
+    }
+   ],
+   "sources": [
+    "minutes-2022-04-18"
+   ]
+  },
+  {
+   "id": "cc-2022-05-02",
+   "body": "City Council",
+   "date": "2022-05-02",
+   "type": "regular",
+   "portal_meeting": "1171",
+   "items": [
+    {
+     "item": "4",
+     "title": "Ordinance Adoption – Military Equipment Policy",
+     "on_consent": true,
+     "public_comment": 0
+    }
+   ],
+   "sources": [
+    "minutes-2022-05-02"
+   ]
+  },
+  {
+   "id": "cc-2023-03-20",
+   "body": "City Council",
+   "date": "2023-03-20",
+   "type": "regular",
+   "portal_meeting": "1401",
+   "items": [
+    {
+     "item": "12",
+     "title": "Axon Air Unmanned Aerial Systems Program",
+     "on_consent": true,
+     "public_comment": 0,
+     "sources": [
+      "staff-2023-03-20",
+      "quote-q438788"
+     ]
+    }
+   ],
+   "sources": [
+    "minutes-2023-03-20"
+   ]
+  },
+  {
+   "id": "cc-2023-04-17",
+   "body": "City Council",
+   "date": "2023-04-17",
+   "type": "regular",
+   "portal_meeting": "1405",
+   "items": [
+    {
+     "item": "14",
+     "title": "Approve the Annual Military Equipment Report per California Assembly Bill No. 481.",
+     "on_consent": true,
+     "public_comment": 0,
+     "sources": [
+      "staff-2023-04-17",
+      "report-2022"
+     ]
+    }
+   ],
+   "sources": [
+    "minutes-2023-04-17"
+   ]
+  },
+  {
+   "id": "cc-2024-03-04",
+   "body": "City Council",
+   "date": "2024-03-04",
+   "type": "regular",
+   "portal_meeting": "1619",
+   "items": [
+    {
+     "item": "3",
+     "title": "Approve the Annual Military Equipment Report per California State Assembly Bill No. 481.",
+     "on_consent": true,
+     "public_comment": 0,
+     "sources": [
+      "staff-2024-03-04",
+      "report-2023"
+     ]
+    }
+   ],
+   "sources": [
+    "minutes-2024-03-04"
+   ]
+  },
+  {
+   "id": "cc-2024-10-21",
+   "body": "City Council",
+   "date": "2024-10-21",
+   "type": "regular",
+   "portal_meeting": "1644",
+   "items": [
+    {
+     "item": "16",
+     "title": "Unmanned Aerial Systems Program – Amendment",
+     "on_consent": true,
+     "public_comment": 0,
+     "sources": [
+      "staff-2024-10-21",
+      "quote-q552549"
+     ]
+    }
+   ],
+   "sources": [
+    "minutes-2024-10-21"
+   ]
+  },
+  {
+   "id": "cc-2024-12-09",
+   "body": "City Council",
+   "date": "2024-12-09",
+   "type": "regular",
+   "portal_meeting": "1652",
+   "items": [
+    {
+     "item": "13",
+     "title": "Axon Master Services and Purchasing Agreement",
+     "on_consent": true,
+     "public_comment": 0,
+     "sources": [
+      "staff-2024-12-09",
+      "quote-q623369"
+     ]
+    }
+   ],
+   "sources": [
+    "minutes-2024-12-09"
+   ]
+  },
+  {
+   "id": "cc-2025-03-17",
+   "body": "City Council",
+   "date": "2025-03-17",
+   "type": "regular",
+   "portal_meeting": "1931",
+   "items": [
+    {
+     "item": "7",
+     "title": "Approve the Annual Military Equipment Report per California State Assembly Bill No. 481.",
+     "on_consent": true,
+     "public_comment": 0,
+     "sources": [
+      "staff-2025-03-17",
+      "report-2024"
+     ]
+    }
+   ],
+   "sources": [
+    "minutes-2025-03-17"
+   ]
+  },
+  {
+   "id": "cc-2026-03-16",
+   "body": "City Council",
+   "date": "2026-03-16",
+   "type": "regular",
+   "portal_meeting": "2155",
+   "items": [
+    {
+     "item": "5",
+     "title": "AB 481 Annual Military Equipment Report",
+     "on_consent": true,
+     "public_comment": 0,
+     "sources": [
+      "staff-2026-03-16",
+      "report-2025"
+     ]
+    }
+   ],
+   "sources": [
+    "agenda-2026-03-16",
+    "minutes-2026-03-16"
+   ]
+  },
+  {
+   "id": "cc-2026-10-05",
+   "body": "City Council",
+   "date": "2026-10-05",
+   "type": "study_session",
+   "portal_meeting": "2286",
+   "items": [
+    {
+     "item": "1",
+     "title": "Real Time Information Center study session",
+     "sources": [
+      "rtic-deck-2026-10-05"
+     ]
+    }
+   ],
+   "notes": "Informational; no action."
+  }
+ ],
+ "policy_versions": [
+  {
+   "id": "p709-2022-proposed",
+   "stage": "proposed",
+   "title": "Draft Policy 709, Military Equipment",
+   "number": "Policy 709",
+   "date": "2022-03-15",
+   "sources": [
+    "staff-2022-04-18",
+    "page-4614-2022-03-20"
+   ],
+   "equipment_listed": [
+    {
+     "as_written": "Matrice 210, cost $15,000, quantity 1",
+     "type": "dji-matrice-210",
+     "category": "c1",
+     "quantity": 1,
+     "cost": 15000,
+     "source": "staff-2022-04-18"
+    },
+    {
+     "as_written": "Mavik II Enterprise, cost $5,000.00, quantity 1",
+     "type": "dji-mavic-2-enterprise",
+     "category": "c1",
+     "quantity": 1,
+     "cost": 5000,
+     "source": "staff-2022-04-18"
+    },
+    {
+     "as_written": "Sky Hero Loki MkII, quantity 2, cost $10,000.00 (for kit of 2)",
+     "type": "sky-hero-loki-mk2",
+     "category": "c1",
+     "quantity": 2,
+     "cost": 10000,
+     "source": "staff-2022-04-18"
+    }
+   ],
+   "notes": "Posted on page 4614 on 3/15/2022 per the 4/18/2022 staff report; attached to that report as Exhibit A to the proposed ordinance."
+  },
+  {
+   "id": "p709-2022-adopted",
+   "stage": "adopted",
+   "title": "Policy 709, Military Equipment (Exhibit A to Ordinance No. 2022-5)",
+   "number": "Policy 709",
+   "date": "2022-05-02",
+   "effective": "2022-06-01",
+   "approved_by": "approve-2022",
+   "supersedes": "p709-2022-proposed",
+   "sources": [
+    "ord-2022-5"
+   ],
+   "equipment_listed": [
+    {
+     "as_written": "Matrice 210, cost $15,000, quantity 1",
+     "type": "dji-matrice-210",
+     "category": "c1",
+     "quantity": 1,
+     "cost": 15000,
+     "page": 8,
+     "source": "ord-2022-5"
+    },
+    {
+     "as_written": "Mavik II Enterprise, cost $5,000.00, quantity 1",
+     "type": "dji-mavic-2-enterprise",
+     "category": "c1",
+     "quantity": 1,
+     "cost": 5000,
+     "page": 8,
+     "source": "ord-2022-5"
+    },
+    {
+     "as_written": "Sky Hero Loki MkII, quantity 2, cost $10,000.00 (for kit of 2)",
+     "type": "sky-hero-loki-mk2",
+     "category": "c1",
+     "quantity": 2,
+     "cost": 10000,
+     "page": 8,
+     "source": "ord-2022-5"
+    }
+   ]
+  },
+  {
+   "id": "p706-2026-manual",
+   "stage": "adopted",
+   "title": "Policy 706, Military Equipment, in the Department's policy manual",
+   "number": "Policy 706",
+   "date": "2026-11-19",
+   "supersedes": "p709-2022-adopted",
+   "lexipol_release": "2026/11/19",
+   "sources": [
+    "manual-2026-11-19"
+   ],
+   "equipment_listed": [
+    {
+     "as_written": "Matrice 210, cost $15,000, quantity 1",
+     "type": "dji-matrice-210",
+     "category": "c1",
+     "quantity": 1,
+     "cost": 15000,
+     "page": 915,
+     "source": "manual-2026-11-19"
+    },
+    {
+     "as_written": "Mavik II Enterprise, cost $5,000.00, quantity 1",
+     "type": "dji-mavic-2-enterprise",
+     "category": "c1",
+     "quantity": 1,
+     "cost": 5000,
+     "page": 915,
+     "source": "manual-2026-11-19"
+    },
+    {
+     "as_written": "Sky Hero Loki MkII, quantity 2, cost $10,000.00 (for kit of 2)",
+     "type": "sky-hero-loki-mk2",
+     "category": "c1",
+     "quantity": 2,
+     "cost": 10000,
+     "page": 915,
+     "source": "manual-2026-11-19"
+    }
+   ],
+   "notes": "The Department's current text, renumbered from 709. No Council action approving any change to the policy was found (search-approval-types). Its drone list is still the 2022 one."
+  }
+ ],
+ "approval_events": [
+  {
+   "id": "approve-2022",
+   "kind": "initial",
+   "policy_version": "p709-2022-adopted",
+   "instrument": "ordinance",
+   "number": "2022-5",
+   "adopted": "2022-05-02",
+   "vote": "3-0 (Goethals and Rodriguez absent)",
+   "delegates_amendments_to_resolution": false,
+   "hearings": [
+    {
+     "meeting": "cc-2022-04-18",
+     "item": "18",
+     "action": "first_reading"
+    },
+    {
+     "meeting": "cc-2022-05-02",
+     "item": "4",
+     "action": "second_reading"
+    }
+   ],
+   "equipment_approved": [
+    {
+     "as_written": "Matrice 210, cost $15,000, quantity 1",
+     "type": "dji-matrice-210",
+     "category": "c1",
+     "quantity": 1,
+     "cost": 15000,
+     "page": 8,
+     "source": "ord-2022-5"
+    },
+    {
+     "as_written": "Mavik II Enterprise, cost $5,000.00, quantity 1",
+     "type": "dji-mavic-2-enterprise",
+     "category": "c1",
+     "quantity": 1,
+     "cost": 5000,
+     "page": 8,
+     "source": "ord-2022-5"
+    },
+    {
+     "as_written": "Sky Hero Loki MkII, quantity 2, cost $10,000.00 (for kit of 2)",
+     "type": "sky-hero-loki-mk2",
+     "category": "c1",
+     "quantity": 2,
+     "cost": 10000,
+     "page": 8,
+     "source": "ord-2022-5"
+    }
+   ],
+   "sources": [
+    "ord-2022-5",
+    "minutes-2022-04-18",
+    "minutes-2022-05-02"
+   ],
+   "notes": "Introduced 5-0 on 4/18/2022 after a presentation; adopted on consent on 5/2/2022."
+  }
+ ],
+ "renewal_events": [
+  {
+   "id": "review-2023",
+   "meeting": "cc-2023-04-17",
+   "item": "14",
+   "instrument": "motion",
+   "annual_report": "report-cy2022",
+   "types_named": [],
+   "sources": [
+    "minutes-2023-04-17"
+   ],
+   "notes": "The Council's only yearly action on the ordinance: a consent motion approving the annual report. The item and the motion say nothing of renewing the ordinance."
+  },
+  {
+   "id": "review-2024",
+   "meeting": "cc-2024-03-04",
+   "item": "3",
+   "instrument": "motion",
+   "annual_report": "report-cy2023",
+   "types_named": [],
+   "sources": [
+    "minutes-2024-03-04"
+   ],
+   "notes": "The Council's only yearly action on the ordinance: a consent motion approving the annual report. The item and the motion say nothing of renewing the ordinance."
+  },
+  {
+   "id": "review-2025",
+   "meeting": "cc-2025-03-17",
+   "item": "7",
+   "instrument": "motion",
+   "annual_report": "report-cy2024",
+   "types_named": [],
+   "sources": [
+    "minutes-2025-03-17"
+   ],
+   "notes": "The Council's only yearly action on the ordinance: a consent motion approving the annual report. The item and the motion say nothing of renewing the ordinance."
+  },
+  {
+   "id": "review-2026",
+   "meeting": "cc-2026-03-16",
+   "item": "5",
+   "instrument": "motion",
+   "annual_report": "report-cy2025",
+   "types_named": [],
+   "sources": [
+    "minutes-2026-03-16"
+   ],
+   "notes": "The Council's only yearly action on the ordinance: a consent motion approving the annual report. The item and the motion say nothing of renewing the ordinance."
+  }
+ ],
+ "annual_reports": [
+  {
+   "id": "report-cy2022",
+   "year": 2022,
+   "released": "2023-03-30",
+   "submitted": {
+    "meeting": "cc-2023-04-17",
+    "item": "14"
+   },
+   "equipment_reported": [
+    {
+     "as_written": "Matrice 210",
+     "type": "dji-matrice-210",
+     "quantity": 1,
+     "cost": 15000,
+     "source": "report-2022",
+     "page": 82
+    },
+    {
+     "as_written": "Mavik II Enterprise",
+     "type": "dji-mavic-2-enterprise",
+     "quantity": 1,
+     "cost": 5000,
+     "source": "report-2022",
+     "page": 82
+    },
+    {
+     "as_written": "Sky Hero Loki MkII",
+     "type": "sky-hero-loki-mk2",
+     "quantity": 2,
+     "cost": "$10,000 (for 2)",
+     "source": "report-2022",
+     "page": 82
+    }
+   ],
+   "complaints": {
+    "source": "staff-2023-04-17",
+    "page": 80,
+    "quote": "no complaints related to military equipment were received by the Police Department"
+   },
+   "audits_violations": {
+    "source": "staff-2023-04-17",
+    "page": 80,
+    "quote": "There were no violations of department policy related to the deployment of military equipment by department personnel."
+   },
+   "sources": [
+    "report-2022",
+    "staff-2023-04-17",
+    "page-4614-2023-03-31"
+   ],
+   "notes": "Released: linked from page 4614 in the Wayback capture of 3/31/2023 (UTC)."
+  },
+  {
+   "id": "report-cy2023",
+   "year": 2023,
+   "submitted": {
+    "meeting": "cc-2024-03-04",
+    "item": "3"
+   },
+   "equipment_reported": [
+    {
+     "as_written": "Sky Hero Loki MkII",
+     "type": "sky-hero-loki-mk2",
+     "quantity": 2,
+     "source": "report-2023",
+     "page": 22
+    },
+    {
+     "as_written": "Matrice M300",
+     "type": "dji-matrice-300-rtk",
+     "quantity": 1,
+     "source": "report-2023",
+     "page": 22
+    },
+    {
+     "as_written": "Mavik Enterprise",
+     "type": null,
+     "quantity": 3,
+     "source": "report-2023",
+     "page": 22,
+     "notes": "Names no model; likely the adopted Mavic 2 Enterprise plus the two Mavic 3 Thermals bought in 2023."
+    },
+    {
+     "as_written": "Matrice M30",
+     "type": "dji-matrice-30t",
+     "quantity": 1,
+     "source": "report-2023",
+     "page": 22,
+     "notes": "Matched by the 3/20/2023 quote, which names the Matrice 30T."
+    }
+   ],
+   "complaints": {
+    "source": "staff-2024-03-04",
+    "page": 20,
+    "quote": "no complaints related to military equipment were received by the Police Department"
+   },
+   "audits_violations": {
+    "source": "staff-2024-03-04",
+    "page": 20,
+    "quote": "There were no violations of department policy related to the deployment of military equipment by department personnel."
+   },
+   "sources": [
+    "report-2023",
+    "staff-2024-03-04"
+   ]
+  },
+  {
+   "id": "report-cy2024",
+   "year": 2024,
+   "submitted": {
+    "meeting": "cc-2025-03-17",
+    "item": "7"
+   },
+   "equipment_reported": [
+    {
+     "as_written": "Matrice M30",
+     "type": "dji-matrice-30t",
+     "quantity": 1,
+     "cost": 15000,
+     "source": "report-2024",
+     "page": 98,
+     "notes": "Matched by the 3/20/2023 quote, which names the Matrice 30T."
+    },
+    {
+     "as_written": "DJ Mavik M3T/M2 Enterprise",
+     "type": null,
+     "quantity": 6,
+     "cost": 6500,
+     "source": "report-2024",
+     "page": 98,
+     "notes": "One row for two models: the Mavic 3 Thermal (M3T) and the adopted Mavic 2 Enterprise."
+    },
+    {
+     "as_written": "Skydio X10",
+     "type": "skydio-x10",
+     "quantity": 5,
+     "cost": 22000,
+     "source": "report-2024",
+     "page": 98
+    },
+    {
+     "as_written": "Sky Hero Loki MkII",
+     "type": "sky-hero-loki-mk2",
+     "quantity": 2,
+     "cost": 10000,
+     "source": "report-2024",
+     "page": 98
+    },
+    {
+     "as_written": "DJI Mavic Mini",
+     "type": null,
+     "quantity": 4,
+     "cost": 1200,
+     "source": "report-2024",
+     "page": 98,
+     "notes": "A product line with several generations and no model number."
+    },
+    {
+     "as_written": "DJI Avata",
+     "type": "dji-avata",
+     "quantity": 5,
+     "cost": 1200,
+     "source": "report-2024",
+     "page": 98
+    },
+    {
+     "as_written": "DJI Neo",
+     "type": "dji-neo",
+     "quantity": 1,
+     "cost": 400,
+     "source": "report-2024",
+     "page": 98
+    }
+   ],
+   "complaints": {
+    "source": "staff-2025-03-17",
+    "page": 96,
+    "quote": "no complaints related to military equipment were received by the Police Department"
+   },
+   "audits_violations": {
+    "source": "staff-2025-03-17",
+    "page": 96,
+    "quote": "There were no violations of department policy related to the deployment of military equipment by department personnel."
+   },
+   "sources": [
+    "report-2024",
+    "staff-2025-03-17"
+   ],
+   "notes": "The staff report says it was posted at least 30 days before the meeting; no capture of page 4614 between 11/12/2024 and 2/13/2026 exists to show it."
+  },
+  {
+   "id": "report-cy2025",
+   "year": 2025,
+   "released": "2026-02-12",
+   "submitted": {
+    "meeting": "cc-2026-03-16",
+    "item": "5"
+   },
+   "equipment_reported": [
+    {
+     "as_written": "Matrice M30",
+     "type": "dji-matrice-30t",
+     "quantity": 1,
+     "cost": 15000,
+     "source": "report-2025",
+     "page": 27,
+     "notes": "Matched by the 3/20/2023 quote, which names the Matrice 30T."
+    },
+    {
+     "as_written": "DJ Mavik M3T/M2 Enterprise",
+     "type": null,
+     "quantity": 6,
+     "cost": 6500,
+     "source": "report-2025",
+     "page": 27,
+     "notes": "One row for two models: the Mavic 3 Thermal (M3T) and the adopted Mavic 2 Enterprise."
+    },
+    {
+     "as_written": "Skydio X10",
+     "type": "skydio-x10",
+     "quantity": 5,
+     "cost": 22000,
+     "source": "report-2025",
+     "page": 27
+    },
+    {
+     "as_written": "Sky Hero Loki MkII",
+     "type": "sky-hero-loki-mk2",
+     "quantity": 2,
+     "cost": 10000,
+     "source": "report-2025",
+     "page": 27
+    },
+    {
+     "as_written": "DJI Mavic Mini",
+     "type": null,
+     "quantity": 4,
+     "cost": 1200,
+     "source": "report-2025",
+     "page": 27,
+     "notes": "A product line with several generations and no model number."
+    },
+    {
+     "as_written": "DJI Avata",
+     "type": "dji-avata",
+     "quantity": 5,
+     "cost": 1200,
+     "source": "report-2025",
+     "page": 27
+    },
+    {
+     "as_written": "DJI Neo",
+     "type": "dji-neo",
+     "quantity": 1,
+     "cost": 400,
+     "source": "report-2025",
+     "page": 27
+    }
+   ],
+   "complaints": {
+    "source": "staff-2026-03-16",
+    "page": 25,
+    "quote": "no formal complaints related to military equipment were filed with the Police Department"
+   },
+   "audits_violations": {
+    "source": "staff-2026-03-16",
+    "page": 25,
+    "quote": "There were no violations of department policy related to the deployment of military equipment by department personnel."
+   },
+   "sources": [
+    "report-2025",
+    "staff-2026-03-16",
+    "report-2025-posted",
+    "page-4614-2026-02-13"
+   ],
+   "notes": "Released: linked from page 4614 in the Wayback capture of 2/13/2026 00:38 UTC (2/12/2026 Pacific). The drone rows and prices repeat the 2024 report's."
+  }
+ ],
+ "equipment_units": [],
+ "equipment_events": [
+  {
+   "id": "program-2020",
+   "kind": "other",
+   "date": "2020-06-01",
+   "meeting": "cc-2020-06-01",
+   "equipment": [
+    {
+     "as_written": "DJI Matrice 300 RTK quadcopter",
+     "type": "dji-matrice-300-rtk",
+     "quantity": 1
+    },
+    {
+     "as_written": "DJI Mavic 2 Enterprise quadcopter",
+     "type": "dji-mavic-2-enterprise",
+     "quantity": 1
+    }
+   ],
+   "sources": [
+    {
+     "source": "staff-2020-06-01",
+     "page": 107
+    }
+   ],
+   "notes": "Informational report on the drone program, before AB 481. The 2022 policy lists a Matrice 210, not a 300 RTK."
+  },
+  {
+   "id": "axon-air-2023",
+   "kind": "contract",
+   "date": "2023-03-20",
+   "vendor": "Axon Enterprise, Inc.",
+   "amount": 110575.95,
+   "meeting": "cc-2023-03-20",
+   "equipment": [
+    {
+     "as_written": "AXON AIR, DJI MATRICE 30T (NA) SP PLUS",
+     "type": "dji-matrice-30t",
+     "quantity": 1,
+     "source": "quote-q438788",
+     "page": 109
+    },
+    {
+     "as_written": "MAVIC 3 THERMAL (NA)SP PLUS",
+     "type": "dji-mavic-3-thermal",
+     "quantity": 2,
+     "source": "quote-q438788",
+     "page": 109
+    }
+   ],
+   "sources": [
+    {
+     "source": "staff-2023-03-20",
+     "page": 103,
+     "quote": "The Police Department currently owns four (4) UAS devices."
+    },
+    {
+     "source": "quote-q438788",
+     "page": 109
+    },
+    {
+     "source": "minutes-2023-03-20",
+     "page": 9,
+     "quote": "Approve Amendment No. 2 to the master services and purchasing agreement with Axon Enterprise, Inc., to provide an unmanned aerial systems program for a five-year term in the amount of $110,575.95"
+    }
+   ],
+   "notes": "Approved by consent motion. Neither the staff report nor its attachment mentions AB 481 or the military equipment policy."
+  },
+  {
+   "id": "skydio-2024-10",
+   "kind": "contract",
+   "date": "2024-10-21",
+   "vendor": "Axon Enterprise, Inc.",
+   "amount": 83348.9,
+   "meeting": "cc-2024-10-21",
+   "equipment": [
+    {
+     "as_written": "Skydio X10",
+     "type": "skydio-x10",
+     "quantity": 1,
+     "source": "staff-2024-10-21",
+     "page": 263,
+     "notes": "Quantity from quote Q-552549 (one X10 starter kit), read from the image."
+    }
+   ],
+   "sources": [
+    {
+     "source": "staff-2024-10-21",
+     "page": 263
+    },
+    {
+     "source": "quote-q552549",
+     "page": 304
+    },
+    {
+     "source": "minutes-2024-10-21",
+     "page": 13,
+     "quote": "Approve Amendment No. 3 to the master services and purchasing agreement with Axon Enterprise, Inc., to provide additional equipment and software for the unmanned aerial systems program for a five-year term in the amount of $83,348.90"
+    }
+   ],
+   "notes": "Approved by consent motion, with the Remote Flight Deck software. No mention of AB 481 or the military equipment policy."
+  },
+  {
+   "id": "dfr-2024-12",
+   "kind": "contract",
+   "date": "2024-12-09",
+   "vendor": "Axon Enterprise, Inc.",
+   "amount": 7350052.13,
+   "meeting": "cc-2024-12-09",
+   "equipment": [
+    {
+     "as_written": "Skydio X10",
+     "type": "skydio-x10",
+     "quantity": 2,
+     "source": "quote-q623369",
+     "page": 188,
+     "notes": "Two X10 starter kits, read from the quote image."
+    },
+    {
+     "as_written": "docking stations",
+     "type": "skydio-dock-x10",
+     "quantity": 2,
+     "source": "quote-q623369",
+     "page": 188,
+     "notes": "Two X10 dock bundles, read from the quote image."
+    }
+   ],
+   "funding": "Unspent Axon operating funds, Real-Time Crime Center funds and the Byrne JAG grant for the first year; $200,000 a year from the Measure CC Fund requested for later years",
+   "sources": [
+    {
+     "source": "staff-2024-12-09",
+     "page": 148,
+     "quote": "as well as Drone as First Responder technology"
+    },
+    {
+     "source": "staff-2024-12-09",
+     "quote": "For future years, the department requests Council approval to allocate $200,000 annually from the Measure CC Fund."
+    },
+    {
+     "source": "quote-q623369",
+     "page": 188
+    },
+    {
+     "source": "minutes-2024-12-09",
+     "page": 3
+    }
+   ],
+   "notes": "A ten-year agreement for all of the Department's Axon products, approved by consent motion with Resolution No. 117 (2024) on the purchasing procedure. No mention of AB 481 or the military equipment policy."
+  },
+  {
+   "id": "pal-donation-2025",
+   "kind": "donation",
+   "date": "2025-03-17",
+   "date_basis": "scheduled",
+   "counterparty": "San Mateo Police Activities League",
+   "equipment": [
+    {
+     "as_written": "two UAS devices",
+     "type": null,
+     "quantity": 2,
+     "source": "staff-2025-03-17",
+     "page": 96
+    }
+   ],
+   "sources": [
+    {
+     "source": "staff-2025-03-17",
+     "page": 96,
+     "quote": "the Police Activities League (PAL) will receive a donation to include two UAS devices which will be used to offer educational and enrichment programs for local youth. These devices will be kept at the Police Department but will belong to PAL."
+    }
+   ],
+   "notes": "As the 2024 report's staff report states it; no Council item on the donation was found."
+  }
+ ],
+ "deployments": [
+  {
+   "id": "skydio-feed-2026",
+   "from": "2026-09-15",
+   "to": "2026-12-20",
+   "count": 662,
+   "equipment": [
+    {
+     "as_written": "Skydio (feed names no model)",
+     "type": null
+    }
+   ],
+   "purposes": [
+    {
+     "purpose": "Criminal Investigation",
+     "count": 206
+    },
+    {
+     "purpose": "Call for Service",
+     "count": 181
+    },
+    {
+     "purpose": "Test / Training Flight",
+     "count": 71
+    },
+    {
+     "purpose": "Missing Person / Welfare Check",
+     "count": 63
+    },
+    {
+     "purpose": "Fire / Mutual Aid",
+     "count": 37
+    },
+    {
+     "purpose": "Event Security",
+     "count": 33
+    },
+    {
+     "purpose": "Alarm",
+     "count": 19
+    },
+    {
+     "purpose": "Medical / Rescue",
+     "count": 18
+    },
+    {
+     "purpose": "(blank)",
+     "count": 14
+    },
+    {
+     "purpose": "Traffic / Parking",
+     "count": 12
+    },
+    {
+     "purpose": "other purposes",
+     "count": 8
+    }
+   ],
+   "sources": [
+    {
+     "source": "skydio-flights"
+    }
+   ],
+   "notes": "The public feed starts 9/15/2026. Counts as archived through 12/20/2026."
+  },
+  {
+   "id": "dfr-media-2025",
+   "from": "2025",
+   "to": "2025-11",
+   "count": 974,
+   "sources": [
+    {
+     "source": "media-release-2025-12-01",
+     "quote": "During the most recent reporting period, the DFR Program completed 974 flights in support of public safety operations."
+    }
+   ],
+   "notes": "The release does not give the period's dates; the dock program began in 2025."
+  },
+  {
+   "id": "annual-report-2025-flights",
+   "from": "2025-01-01",
+   "to": "2025-12-31",
+   "count": 2225,
+   "sources": [
+    {
+     "source": "smpd-annual-report-2025",
+     "page": 35,
+     "quote": "Drone Flights: 2,225"
+    }
+   ]
+  },
+  {
+   "id": "rtic-deck-flights",
+   "from": "2024",
+   "to": "2026-10",
+   "count": 3348,
+   "sources": [
+    {
+     "source": "rtic-deck-2026-10-05",
+     "quote": "3,348"
+    }
+   ],
+   "notes": "Total flights on the Department's 10/5/2026 slide, 2024 to 10/2026."
+  }
+ ],
+ "concerns": [],
+ "searches": [
+  {
+   "id": "search-approval-types",
+   "date": "2026-12-21",
+   "kind": "approval",
+   "looking_for": "Any Council approval, after Ordinance No. 2022-5, adding drone models to the military equipment use policy or amending it",
+   "elements": [
+    "policy_approved",
+    "acquisition_after_approval"
+   ],
+   "terms": [
+    "military equipment",
+    "AB 481",
+    "Assembly Bill 481",
+    "7070",
+    "7071",
+    "7072",
+    "drone",
+    "UAS",
+    "UAV",
+    "unmanned"
+   ],
+   "window": {
+    "from": "2021-09-30",
+    "to": "2026-11-21"
+   },
+   "places": [
+    {
+     "where": "meeting_portal",
+     "url": "https://sanmateo.primegov.com/public/portal",
+     "result": "found",
+     "coverage": {
+      "body": "City Council",
+      "meetings": 271,
+      "searched": 243,
+      "missing": [
+       "2021-10-27",
+       "2021-11-19",
+       "2022-01-04",
+       "2022-07-07",
+       "2023-05-22",
+       "2023-06-03",
+       "2023-06-04",
+       "2024-05-08",
+       "2025-05-09",
+       "2025-05-21",
+       "2025-05-22",
+       "2025-10-28",
+       "2025-12-01",
+       "2026-05-14",
+       "2026-08-13",
+       "2026-09-22",
+       "2026-10-05",
+       "2026-10-13",
+       "2026-10-19",
+       "2026-10-29",
+       "2026-11-02",
+       "2026-11-10",
+       "2026-11-16"
+      ],
+      "listed_from": "council-meetings-2026-12-21",
+      "checked_against": [
+       "minutes_chain"
+      ],
+      "text": "mixed"
+     }
+    },
+    {
+     "where": "municipal_code",
+     "url": "https://law.cityofsanmateo.org/",
+     "result": "found",
+     "capture": "law-library-2026-11-09"
+    },
+    {
+     "where": "web_search",
+     "query": "San Mateo Police Department military equipment policy amendment drones City Council ordinance AB 481",
+     "result": "found"
+    }
+   ],
+   "found": [
+    "ord-2022-5",
+    "minutes-2022-04-18",
+    "minutes-2022-05-02",
+    "minutes-2023-04-17",
+    "minutes-2024-03-04",
+    "minutes-2025-03-17",
+    "minutes-2026-03-16"
+   ],
+   "notes": "Statute terms hit only the 2022 introduction and adoption, the four annual-report consent items, and the later packets that carry those meetings' minutes for approval. The drone contracts of 3/20/2023, 10/21/2024 and 12/9/2024 hit the drone terms only. The 23 meetings without both texts are mostly closed-session special meetings, for which the clerk keeps no minutes, and the meetings of 9/22 to 11/16/2026, whose minutes had not been approved by 12/21/2026. The minutes chain names one date not on the list, 'March 3, 2026', in two packets; the meeting was on March 2."
+  },
+  {
+   "id": "search-complaint-route",
+   "date": "2026-12-21",
+   "kind": "complaint_channel",
+   "looking_for": "A published route for military equipment complaints or concerns",
+   "elements": [
+    "complaint_channel_published"
+   ],
+   "terms": [
+    "military equipment",
+    "AB 481",
+    "Assembly Bill 481",
+    "7070",
+    "7071",
+    "7072",
+    "complaint",
+    "concern"
+   ],
+   "places": [
+    {
+     "where": "agency_site",
+     "url": "https://www.cityofsanmateo.org/4614/Military-Equipment",
+     "result": "nothing",
+     "capture": "page-4614-2026-12-21"
+    },
+    {
+     "where": "agency_site_search",
+     "url": "https://www.cityofsanmateo.org/Search",
+     "query": "military equipment complaint",
+     "result": "error",
+     "capture": "city-site-search-2026-12-21"
+    },
+    {
+     "where": "wayback",
+     "url": "https://web.archive.org/web/*/cityofsanmateo.org/4614*",
+     "result": "found"
+    }
+   ],
+   "found": [
+    "page-4614-2022-03-20",
+    "page-4614-2023-03-31",
+    "page-4614-2026-02-13"
+   ],
+   "notes": "Page 4614 named an officer to contact in the captures of 3/2022, 3/2023 and 2/2026, and no one in those of 11/2023, 11/2024 and 12/2026. The site search renders by script, so it could not be read."
+  }
+ ],
+ "comparison": [
+  {
+   "by": "AFSC (American Friends Service Committee), Bay Area police military equipment map",
+   "url": "https://afsc.org/",
+   "as_of": "2023",
+   "values": {
+    "note": "Linked, not copied: AFSC's layer gives one drone count per agency from 2022-23 reports, with no models."
+   },
+   "notes": "Comparison only (decision recorded 12/17/2026); never sets a fact."
+  }
+ ],
+ "results": [
+  {
+   "element": "agency_covered",
+   "outcome": "met",
+   "facts": {
+    "kind": "city_pd"
+   },
+   "evidence": [
+    {
+     "source": "ord-2022-5",
+     "page": 1
+    }
+   ],
+   "checked": "2026-12-21"
+  },
+  {
+   "element": "equipment_in_scope",
+   "outcome": "met",
+   "facts": {
+    "types": [
+     "dji-matrice-210",
+     "dji-mavic-2-enterprise",
+     "sky-hero-loki-mk2",
+     "dji-matrice-300-rtk",
+     "dji-matrice-30t",
+     "dji-mavic-3-thermal",
+     "skydio-x10",
+     "skydio-dock-x10",
+     "skydio-r10",
+     "dji-avata",
+     "dji-neo"
+    ],
+    "untyped": [
+     "DJI Mavic Mini (4, report for 2024)",
+     "two UAS devices for PAL",
+     "Transcend Robotics ground robots (2)"
+    ],
+    "scope_of_this_file": "§ 7070(c)(1) aerial equipment only; robots, armored vehicles, launchers and rifles in Attachment A are not yet recorded."
+   },
+   "evidence": [
+    {
+     "source": "ord-2022-5",
+     "page": 8
+    },
+    {
+     "source": "report-2024",
+     "page": 98
+    },
+    {
+     "source": "rtic-deck-2026-10-05",
+     "quote": "R10 Interior – 5"
+    }
+   ],
+   "checked": "2026-12-21",
+   "notes": "Drones are first on the statute's list (§ 7070(c)(1)) and first on Attachment A, under 'MILITARY USE EQUIPMENT'."
+  },
+  {
+   "element": "policy_approved",
+   "subject": {
+    "type": "dji-matrice-210"
+   },
+   "outcome": "met",
+   "facts": {
+    "approval": "approve-2022"
+   },
+   "evidence": [
+    {
+     "source": "ord-2022-5",
+     "page": 8
+    }
+   ],
+   "checked": "2026-12-21"
+  },
+  {
+   "element": "policy_approved",
+   "subject": {
+    "type": "dji-mavic-2-enterprise"
+   },
+   "outcome": "met",
+   "facts": {
+    "approval": "approve-2022"
+   },
+   "evidence": [
+    {
+     "source": "ord-2022-5",
+     "page": 8
+    }
+   ],
+   "checked": "2026-12-21"
+  },
+  {
+   "element": "policy_approved",
+   "subject": {
+    "type": "sky-hero-loki-mk2"
+   },
+   "outcome": "met",
+   "facts": {
+    "approval": "approve-2022"
+   },
+   "evidence": [
+    {
+     "source": "ord-2022-5",
+     "page": 8
+    }
+   ],
+   "checked": "2026-12-21"
+  },
+  {
+   "element": "policy_approved",
+   "subject": {
+    "type": "dji-matrice-30t"
+   },
+   "outcome": "not_met",
+   "evidence": [
+    {
+     "source": "ord-2022-5",
+     "page": 8,
+     "quote": "i. Matrice 210, cost $15,000, quantity 1"
+    },
+    {
+     "source": "manual-2026-11-19",
+     "page": 915
+    },
+    {
+     "source": "quote-q438788",
+     "page": 109,
+     "quote": "AXON AIR, DJI MATRICE 30T (NA) SP PLUS"
+    },
+    {
+     "source": "report-2024",
+     "page": 98,
+     "quote": "Matrice M30"
+    }
+   ],
+   "searches": [
+    "search-approval-types"
+   ],
+   "checked": "2026-12-21",
+   "notes": "Named in no policy the Council approved: Attachment A lists the Matrice 210, Mavic II Enterprise and Loki MkII only, and so does the Department's manual of 11/19/2026."
+  },
+  {
+   "element": "policy_approved",
+   "subject": {
+    "type": "dji-mavic-3-thermal"
+   },
+   "outcome": "not_met",
+   "evidence": [
+    {
+     "source": "ord-2022-5",
+     "page": 8,
+     "quote": "i. Matrice 210, cost $15,000, quantity 1"
+    },
+    {
+     "source": "manual-2026-11-19",
+     "page": 915
+    },
+    {
+     "source": "quote-q438788",
+     "page": 109,
+     "quote": "MAVIC 3 THERMAL (NA)SP PLUS"
+    },
+    {
+     "source": "report-2024",
+     "page": 98,
+     "quote": "DJ Mavik M3T/M2 Enterprise"
+    }
+   ],
+   "searches": [
+    "search-approval-types"
+   ],
+   "checked": "2026-12-21",
+   "notes": "Named in no policy the Council approved: Attachment A lists the Matrice 210, Mavic II Enterprise and Loki MkII only, and so does the Department's manual of 11/19/2026."
+  },
+  {
+   "element": "policy_approved",
+   "subject": {
+    "type": "skydio-x10"
+   },
+   "outcome": "not_met",
+   "evidence": [
+    {
+     "source": "ord-2022-5",
+     "page": 8,
+     "quote": "i. Matrice 210, cost $15,000, quantity 1"
+    },
+    {
+     "source": "manual-2026-11-19",
+     "page": 915
+    },
+    {
+     "source": "staff-2024-10-21",
+     "page": 263
+    },
+    {
+     "source": "report-2024",
+     "page": 98,
+     "quote": "Skydio X10"
+    }
+   ],
+   "searches": [
+    "search-approval-types"
+   ],
+   "checked": "2026-12-21",
+   "notes": "Named in no policy the Council approved: Attachment A lists the Matrice 210, Mavic II Enterprise and Loki MkII only, and so does the Department's manual of 11/19/2026."
+  },
+  {
+   "element": "policy_approved",
+   "subject": {
+    "type": "skydio-dock-x10"
+   },
+   "outcome": "not_met",
+   "evidence": [
+    {
+     "source": "ord-2022-5",
+     "page": 8,
+     "quote": "i. Matrice 210, cost $15,000, quantity 1"
+    },
+    {
+     "source": "manual-2026-11-19",
+     "page": 915
+    },
+    {
+     "source": "quote-q623369",
+     "page": 188
+    },
+    {
+     "source": "rtic-deck-2026-10-05",
+     "quote": "X10 Docks – 3"
+    }
+   ],
+   "searches": [
+    "search-approval-types"
+   ],
+   "checked": "2026-12-21",
+   "notes": "Named in no policy the Council approved: Attachment A lists the Matrice 210, Mavic II Enterprise and Loki MkII only, and so does the Department's manual of 11/19/2026."
+  },
+  {
+   "element": "policy_approved",
+   "subject": {
+    "type": "skydio-r10"
+   },
+   "outcome": "not_met",
+   "evidence": [
+    {
+     "source": "ord-2022-5",
+     "page": 8,
+     "quote": "i. Matrice 210, cost $15,000, quantity 1"
+    },
+    {
+     "source": "manual-2026-11-19",
+     "page": 915
+    },
+    {
+     "source": "rtic-deck-2026-10-05",
+     "quote": "R10 Interior – 5"
+    }
+   ],
+   "searches": [
+    "search-approval-types"
+   ],
+   "checked": "2026-12-21",
+   "notes": "Named in no policy the Council approved: Attachment A lists the Matrice 210, Mavic II Enterprise and Loki MkII only, and so does the Department's manual of 11/19/2026."
+  },
+  {
+   "element": "policy_approved",
+   "subject": {
+    "type": "dji-avata"
+   },
+   "outcome": "not_met",
+   "evidence": [
+    {
+     "source": "ord-2022-5",
+     "page": 8,
+     "quote": "i. Matrice 210, cost $15,000, quantity 1"
+    },
+    {
+     "source": "manual-2026-11-19",
+     "page": 915
+    },
+    {
+     "source": "report-2024",
+     "page": 98,
+     "quote": "DJI Avata"
+    }
+   ],
+   "searches": [
+    "search-approval-types"
+   ],
+   "checked": "2026-12-21",
+   "notes": "Named in no policy the Council approved: Attachment A lists the Matrice 210, Mavic II Enterprise and Loki MkII only, and so does the Department's manual of 11/19/2026."
+  },
+  {
+   "element": "policy_approved",
+   "subject": {
+    "type": "dji-neo"
+   },
+   "outcome": "not_met",
+   "evidence": [
+    {
+     "source": "ord-2022-5",
+     "page": 8,
+     "quote": "i. Matrice 210, cost $15,000, quantity 1"
+    },
+    {
+     "source": "manual-2026-11-19",
+     "page": 915
+    },
+    {
+     "source": "report-2024",
+     "page": 98,
+     "quote": "DJI Neo"
+    }
+   ],
+   "searches": [
+    "search-approval-types"
+   ],
+   "checked": "2026-12-21",
+   "notes": "Named in no policy the Council approved: Attachment A lists the Matrice 210, Mavic II Enterprise and Loki MkII only, and so does the Department's manual of 11/19/2026."
+  },
+  {
+   "element": "policy_approved",
+   "subject": {
+    "type": "dji-matrice-300-rtk"
+   },
+   "outcome": "indeterminate",
+   "evidence": [
+    {
+     "source": "ord-2022-5",
+     "page": 8,
+     "quote": "i. Matrice 210, cost $15,000, quantity 1"
+    },
+    {
+     "source": "staff-2020-06-01",
+     "page": 107
+    },
+    {
+     "source": "report-2023",
+     "page": 22,
+     "quote": "Matrice M300"
+    }
+   ],
+   "checked": "2026-12-21",
+   "notes": "The 2020 report names a Matrice 300 RTK and the 2023 report a Matrice M300, where the adopted list names a Matrice 210. The 2023 total of seven adds up only if the M300 is the drone the policy calls Matrice 210."
+  },
+  {
+   "element": "approval_by_ordinance",
+   "subject": {
+    "id": "approve-2022"
+   },
+   "outcome": "met",
+   "facts": {
+    "instrument": "ordinance",
+    "number": "2022-5",
+    "readings": [
+     "2022-04-18",
+     "2022-05-02"
+    ],
+    "delegates_amendments_to_resolution": false
+   },
+   "evidence": [
+    {
+     "source": "ord-2022-5",
+     "page": 2,
+     "quote": "This ordinance was introduced on April 18, 2022, and adopted"
+    }
+   ],
+   "checked": "2026-12-21"
+  },
+  {
+   "element": "approval_regular_meeting",
+   "subject": {
+    "id": "approve-2022"
+   },
+   "outcome": "met",
+   "facts": {
+    "meeting_type": "regular",
+    "introduction": "New Business item 18, with a presentation",
+    "adoption_on_consent": true,
+    "public_comment": "taken at both; 'There were no questions. Public Comment: there were no speakers.' at introduction"
+   },
+   "evidence": [
+    {
+     "source": "minutes-2022-04-18",
+     "page": 6
+    },
+    {
+     "source": "minutes-2022-05-02",
+     "page": 1
+    }
+   ],
+   "checked": "2026-12-21"
+  },
+  {
+   "element": "proposed_policy_posted_30_days",
+   "subject": {
+    "id": "approve-2022"
+   },
+   "outcome": "met",
+   "facts": {
+    "proof_kind": "web_capture",
+    "earliest_proven_posting": "2022-03-19",
+    "agency_stated_posting": "2022-03-15"
+   },
+   "evidence": [
+    {
+     "source": "staff-2022-04-18",
+     "page": 488,
+     "quote": "The policy was posted on the San Mateo Police Department's page of the City website on March 15, 2022, in accordance with Government Code requiring publication at least 30 days prior to this meeting."
+    },
+    {
+     "source": "page-4614-2022-03-20",
+     "quote": "Draft Policy 709"
+    }
+   ],
+   "checked": "2026-12-21",
+   "notes": "The first capture (3/19/2022, 7:11 PM Pacific) already links the draft, 30 days before the 4/18/2022 hearing."
+  },
+  {
+   "element": "approval_findings",
+   "subject": {
+    "id": "approve-2022"
+   },
+   "outcome": "partial",
+   "facts": {
+    "A": "made",
+    "B": "made",
+    "C": "not_applicable (no purchase)",
+    "D": "not made"
+   },
+   "evidence": [
+    {
+     "source": "ord-2022-5",
+     "page": 1,
+     "quote": "(a) The military equipment identified in SMPD Policy 709 is necessary because there are no reasonable alternatives that can achieve the same objectives of officer and civilian safety."
+    },
+    {
+     "source": "staff-2022-04-18",
+     "page": 487,
+     "quote": "The Police Department is not requesting to purchase any new equipment."
+    }
+   ],
+   "checked": "2026-12-21",
+   "notes": "Section 3 makes findings (a) and (b) only. The Department had flown drones since 2020, so (D), that prior use complied, applied; no such finding was made."
+  },
+  {
+   "element": "legacy_process_started",
+   "outcome": "met",
+   "facts": {
+    "first_submission": "2022-04-18"
+   },
+   "evidence": [
+    {
+     "source": "minutes-2022-04-18",
+     "page": 6
+    }
+   ],
+   "checked": "2026-12-21"
+  },
+  {
+   "element": "legacy_cease_use",
+   "outcome": "met",
+   "facts": {
+    "approval": "2022-05-02"
+   },
+   "evidence": [
+    {
+     "source": "ord-2022-5",
+     "page": 2
+    }
+   ],
+   "checked": "2026-12-21",
+   "notes": "Approved 14 days after the first submission."
+  },
+  {
+   "element": "acquisition_after_approval",
+   "subject": {
+    "id": "axon-air-2023"
+   },
+   "outcome": "not_met",
+   "evidence": [
+    {
+     "source": "minutes-2023-03-20"
+    },
+    {
+     "source": "ord-2022-5",
+     "page": 8,
+     "quote": "i. Matrice 210, cost $15,000, quantity 1"
+    },
+    {
+     "source": "manual-2026-11-19",
+     "page": 915
+    }
+   ],
+   "searches": [
+    "search-approval-types"
+   ],
+   "checked": "2026-12-21",
+   "notes": "No approval covers these models at any date: the contract passed by consent motion, which adopted no military equipment ordinance, and the policy's drone list never changed."
+  },
+  {
+   "element": "acquisition_after_approval",
+   "subject": {
+    "id": "skydio-2024-10"
+   },
+   "outcome": "not_met",
+   "evidence": [
+    {
+     "source": "minutes-2024-10-21"
+    },
+    {
+     "source": "ord-2022-5",
+     "page": 8,
+     "quote": "i. Matrice 210, cost $15,000, quantity 1"
+    },
+    {
+     "source": "manual-2026-11-19",
+     "page": 915
+    }
+   ],
+   "searches": [
+    "search-approval-types"
+   ],
+   "checked": "2026-12-21",
+   "notes": "No approval covers these models at any date: the contract passed by consent motion, which adopted no military equipment ordinance, and the policy's drone list never changed."
+  },
+  {
+   "element": "acquisition_after_approval",
+   "subject": {
+    "id": "dfr-2024-12"
+   },
+   "outcome": "not_met",
+   "evidence": [
+    {
+     "source": "minutes-2024-12-09"
+    },
+    {
+     "source": "ord-2022-5",
+     "page": 8,
+     "quote": "i. Matrice 210, cost $15,000, quantity 1"
+    },
+    {
+     "source": "manual-2026-11-19",
+     "page": 915
+    }
+   ],
+   "searches": [
+    "search-approval-types"
+   ],
+   "checked": "2026-12-21",
+   "notes": "No approval covers these models at any date: the contract passed by consent motion, which adopted no military equipment ordinance, and the policy's drone list never changed."
+  },
+  {
+   "element": "policy_type_description",
+   "subject": {
+    "type": "dji-matrice-210"
+   },
+   "outcome": "met",
+   "evidence": [
+    {
+     "source": "ord-2022-5",
+     "page": 8
+    }
+   ],
+   "checked": "2026-12-21"
+  },
+  {
+   "element": "policy_quantity_sought",
+   "subject": {
+    "type": "dji-matrice-210"
+   },
+   "outcome": "not_met",
+   "evidence": [
+    {
+     "source": "ord-2022-5",
+     "page": 8
+    }
+   ],
+   "checked": "2026-12-21",
+   "notes": "Attachment A gives the quantity held, not a quantity sought."
+  },
+  {
+   "element": "policy_capabilities",
+   "subject": {
+    "type": "dji-matrice-210"
+   },
+   "outcome": "met",
+   "evidence": [
+    {
+     "source": "ord-2022-5",
+     "page": 8
+    }
+   ],
+   "checked": "2026-12-21"
+  },
+  {
+   "element": "policy_lifespan",
+   "subject": {
+    "type": "dji-matrice-210"
+   },
+   "outcome": "met",
+   "facts": {
+    "text": "All UAS equipment, 5-7 years",
+    "per_type": false
+   },
+   "evidence": [
+    {
+     "source": "ord-2022-5",
+     "page": 9
+    }
+   ],
+   "checked": "2026-12-21"
+  },
+  {
+   "element": "policy_manufacturer_description",
+   "subject": {
+    "type": "dji-matrice-210"
+   },
+   "outcome": "met",
+   "evidence": [
+    {
+     "source": "ord-2022-5",
+     "page": 8
+    }
+   ],
+   "checked": "2026-12-21"
+  },
+  {
+   "element": "policy_authorized_uses",
+   "subject": {
+    "type": "dji-matrice-210"
+   },
+   "outcome": "met",
+   "evidence": [
+    {
+     "source": "ord-2022-5",
+     "page": 8
+    }
+   ],
+   "checked": "2026-12-21"
+  },
+  {
+   "element": "policy_fiscal_impact",
+   "subject": {
+    "type": "dji-matrice-210"
+   },
+   "outcome": "partial",
+   "facts": {
+    "initial_cost": "per type",
+    "annual_cost": "Varies depending on replacement parts and re-occurring costs due to software associated with the drone program $1,000.00 to $2,500.00."
+   },
+   "evidence": [
+    {
+     "source": "ord-2022-5",
+     "page": 9
+    }
+   ],
+   "checked": "2026-12-21",
+   "notes": "Purchase cost per model; the annual cost is one range for the whole drone program."
+  },
+  {
+   "element": "policy_legal_rules",
+   "subject": {
+    "type": "dji-matrice-210"
+   },
+   "outcome": "met",
+   "evidence": [
+    {
+     "source": "ord-2022-5",
+     "page": 9
+    }
+   ],
+   "checked": "2026-12-21"
+  },
+  {
+   "element": "policy_training",
+   "subject": {
+    "type": "dji-matrice-210"
+   },
+   "outcome": "met",
+   "facts": {
+    "part_107": true
+   },
+   "evidence": [
+    {
+     "source": "ord-2022-5",
+     "page": 9
+    }
+   ],
+   "checked": "2026-12-21"
+  },
+  {
+   "element": "policy_type_description",
+   "subject": {
+    "type": "dji-mavic-2-enterprise"
+   },
+   "outcome": "met",
+   "evidence": [
+    {
+     "source": "ord-2022-5",
+     "page": 8
+    }
+   ],
+   "checked": "2026-12-21"
+  },
+  {
+   "element": "policy_quantity_sought",
+   "subject": {
+    "type": "dji-mavic-2-enterprise"
+   },
+   "outcome": "not_met",
+   "evidence": [
+    {
+     "source": "ord-2022-5",
+     "page": 8
+    }
+   ],
+   "checked": "2026-12-21",
+   "notes": "Attachment A gives the quantity held, not a quantity sought."
+  },
+  {
+   "element": "policy_capabilities",
+   "subject": {
+    "type": "dji-mavic-2-enterprise"
+   },
+   "outcome": "met",
+   "evidence": [
+    {
+     "source": "ord-2022-5",
+     "page": 8
+    }
+   ],
+   "checked": "2026-12-21"
+  },
+  {
+   "element": "policy_lifespan",
+   "subject": {
+    "type": "dji-mavic-2-enterprise"
+   },
+   "outcome": "met",
+   "facts": {
+    "text": "All UAS equipment, 5-7 years",
+    "per_type": false
+   },
+   "evidence": [
+    {
+     "source": "ord-2022-5",
+     "page": 9
+    }
+   ],
+   "checked": "2026-12-21"
+  },
+  {
+   "element": "policy_manufacturer_description",
+   "subject": {
+    "type": "dji-mavic-2-enterprise"
+   },
+   "outcome": "met",
+   "evidence": [
+    {
+     "source": "ord-2022-5",
+     "page": 8
+    }
+   ],
+   "checked": "2026-12-21"
+  },
+  {
+   "element": "policy_authorized_uses",
+   "subject": {
+    "type": "dji-mavic-2-enterprise"
+   },
+   "outcome": "met",
+   "evidence": [
+    {
+     "source": "ord-2022-5",
+     "page": 8
+    }
+   ],
+   "checked": "2026-12-21"
+  },
+  {
+   "element": "policy_fiscal_impact",
+   "subject": {
+    "type": "dji-mavic-2-enterprise"
+   },
+   "outcome": "partial",
+   "facts": {
+    "initial_cost": "per type",
+    "annual_cost": "Varies depending on replacement parts and re-occurring costs due to software associated with the drone program $1,000.00 to $2,500.00."
+   },
+   "evidence": [
+    {
+     "source": "ord-2022-5",
+     "page": 9
+    }
+   ],
+   "checked": "2026-12-21",
+   "notes": "Purchase cost per model; the annual cost is one range for the whole drone program."
+  },
+  {
+   "element": "policy_legal_rules",
+   "subject": {
+    "type": "dji-mavic-2-enterprise"
+   },
+   "outcome": "met",
+   "evidence": [
+    {
+     "source": "ord-2022-5",
+     "page": 9
+    }
+   ],
+   "checked": "2026-12-21"
+  },
+  {
+   "element": "policy_training",
+   "subject": {
+    "type": "dji-mavic-2-enterprise"
+   },
+   "outcome": "met",
+   "facts": {
+    "part_107": true
+   },
+   "evidence": [
+    {
+     "source": "ord-2022-5",
+     "page": 9
+    }
+   ],
+   "checked": "2026-12-21"
+  },
+  {
+   "element": "policy_type_description",
+   "subject": {
+    "type": "sky-hero-loki-mk2"
+   },
+   "outcome": "met",
+   "evidence": [
+    {
+     "source": "ord-2022-5",
+     "page": 8
+    }
+   ],
+   "checked": "2026-12-21"
+  },
+  {
+   "element": "policy_quantity_sought",
+   "subject": {
+    "type": "sky-hero-loki-mk2"
+   },
+   "outcome": "not_met",
+   "evidence": [
+    {
+     "source": "ord-2022-5",
+     "page": 8
+    }
+   ],
+   "checked": "2026-12-21",
+   "notes": "Attachment A gives the quantity held, not a quantity sought."
+  },
+  {
+   "element": "policy_capabilities",
+   "subject": {
+    "type": "sky-hero-loki-mk2"
+   },
+   "outcome": "met",
+   "evidence": [
+    {
+     "source": "ord-2022-5",
+     "page": 8
+    }
+   ],
+   "checked": "2026-12-21"
+  },
+  {
+   "element": "policy_lifespan",
+   "subject": {
+    "type": "sky-hero-loki-mk2"
+   },
+   "outcome": "met",
+   "facts": {
+    "text": "All UAS equipment, 5-7 years",
+    "per_type": false
+   },
+   "evidence": [
+    {
+     "source": "ord-2022-5",
+     "page": 9
+    }
+   ],
+   "checked": "2026-12-21"
+  },
+  {
+   "element": "policy_manufacturer_description",
+   "subject": {
+    "type": "sky-hero-loki-mk2"
+   },
+   "outcome": "met",
+   "evidence": [
+    {
+     "source": "ord-2022-5",
+     "page": 8
+    }
+   ],
+   "checked": "2026-12-21"
+  },
+  {
+   "element": "policy_authorized_uses",
+   "subject": {
+    "type": "sky-hero-loki-mk2"
+   },
+   "outcome": "met",
+   "evidence": [
+    {
+     "source": "ord-2022-5",
+     "page": 8
+    }
+   ],
+   "checked": "2026-12-21"
+  },
+  {
+   "element": "policy_fiscal_impact",
+   "subject": {
+    "type": "sky-hero-loki-mk2"
+   },
+   "outcome": "partial",
+   "facts": {
+    "initial_cost": "per type",
+    "annual_cost": "Varies depending on replacement parts and re-occurring costs due to software associated with the drone program $1,000.00 to $2,500.00."
+   },
+   "evidence": [
+    {
+     "source": "ord-2022-5",
+     "page": 9
+    }
+   ],
+   "checked": "2026-12-21",
+   "notes": "Purchase cost per model; the annual cost is one range for the whole drone program."
+  },
+  {
+   "element": "policy_legal_rules",
+   "subject": {
+    "type": "sky-hero-loki-mk2"
+   },
+   "outcome": "met",
+   "evidence": [
+    {
+     "source": "ord-2022-5",
+     "page": 9
+    }
+   ],
+   "checked": "2026-12-21"
+  },
+  {
+   "element": "policy_training",
+   "subject": {
+    "type": "sky-hero-loki-mk2"
+   },
+   "outcome": "met",
+   "facts": {
+    "part_107": true
+   },
+   "evidence": [
+    {
+     "source": "ord-2022-5",
+     "page": 9
+    }
+   ],
+   "checked": "2026-12-21"
+  },
+  {
+   "element": "policy_type_description",
+   "subject": {
+    "type": "dji-matrice-30t"
+   },
+   "outcome": "not_met",
+   "evidence": [
+    {
+     "source": "ord-2022-5",
+     "page": 8,
+     "quote": "i. Matrice 210, cost $15,000, quantity 1"
+    },
+    {
+     "source": "manual-2026-11-19",
+     "page": 915
+    }
+   ],
+   "checked": "2026-12-21",
+   "notes": "The model is in no version of the policy. Attachment A's class-wide text on uses, rules, training and lifespan is written for 'UAS', which the City may say covers it."
+  },
+  {
+   "element": "policy_quantity_sought",
+   "subject": {
+    "type": "dji-matrice-30t"
+   },
+   "outcome": "not_met",
+   "evidence": [
+    {
+     "source": "ord-2022-5",
+     "page": 8,
+     "quote": "i. Matrice 210, cost $15,000, quantity 1"
+    },
+    {
+     "source": "manual-2026-11-19",
+     "page": 915
+    }
+   ],
+   "checked": "2026-12-21",
+   "notes": "The model is in no version of the policy. Attachment A's class-wide text on uses, rules, training and lifespan is written for 'UAS', which the City may say covers it."
+  },
+  {
+   "element": "policy_capabilities",
+   "subject": {
+    "type": "dji-matrice-30t"
+   },
+   "outcome": "not_met",
+   "evidence": [
+    {
+     "source": "ord-2022-5",
+     "page": 8,
+     "quote": "i. Matrice 210, cost $15,000, quantity 1"
+    },
+    {
+     "source": "manual-2026-11-19",
+     "page": 915
+    }
+   ],
+   "checked": "2026-12-21",
+   "notes": "The model is in no version of the policy. Attachment A's class-wide text on uses, rules, training and lifespan is written for 'UAS', which the City may say covers it."
+  },
+  {
+   "element": "policy_lifespan",
+   "subject": {
+    "type": "dji-matrice-30t"
+   },
+   "outcome": "not_met",
+   "evidence": [
+    {
+     "source": "ord-2022-5",
+     "page": 8,
+     "quote": "i. Matrice 210, cost $15,000, quantity 1"
+    },
+    {
+     "source": "manual-2026-11-19",
+     "page": 915
+    }
+   ],
+   "checked": "2026-12-21",
+   "notes": "The model is in no version of the policy. Attachment A's class-wide text on uses, rules, training and lifespan is written for 'UAS', which the City may say covers it."
+  },
+  {
+   "element": "policy_manufacturer_description",
+   "subject": {
+    "type": "dji-matrice-30t"
+   },
+   "outcome": "not_met",
+   "evidence": [
+    {
+     "source": "ord-2022-5",
+     "page": 8,
+     "quote": "i. Matrice 210, cost $15,000, quantity 1"
+    },
+    {
+     "source": "manual-2026-11-19",
+     "page": 915
+    }
+   ],
+   "checked": "2026-12-21",
+   "notes": "The model is in no version of the policy. Attachment A's class-wide text on uses, rules, training and lifespan is written for 'UAS', which the City may say covers it."
+  },
+  {
+   "element": "policy_authorized_uses",
+   "subject": {
+    "type": "dji-matrice-30t"
+   },
+   "outcome": "not_met",
+   "evidence": [
+    {
+     "source": "ord-2022-5",
+     "page": 8,
+     "quote": "i. Matrice 210, cost $15,000, quantity 1"
+    },
+    {
+     "source": "manual-2026-11-19",
+     "page": 915
+    }
+   ],
+   "checked": "2026-12-21",
+   "notes": "The model is in no version of the policy. Attachment A's class-wide text on uses, rules, training and lifespan is written for 'UAS', which the City may say covers it."
+  },
+  {
+   "element": "policy_fiscal_impact",
+   "subject": {
+    "type": "dji-matrice-30t"
+   },
+   "outcome": "not_met",
+   "evidence": [
+    {
+     "source": "ord-2022-5",
+     "page": 8,
+     "quote": "i. Matrice 210, cost $15,000, quantity 1"
+    },
+    {
+     "source": "manual-2026-11-19",
+     "page": 915
+    }
+   ],
+   "checked": "2026-12-21",
+   "notes": "The model is in no version of the policy. Attachment A's class-wide text on uses, rules, training and lifespan is written for 'UAS', which the City may say covers it."
+  },
+  {
+   "element": "policy_legal_rules",
+   "subject": {
+    "type": "dji-matrice-30t"
+   },
+   "outcome": "not_met",
+   "evidence": [
+    {
+     "source": "ord-2022-5",
+     "page": 8,
+     "quote": "i. Matrice 210, cost $15,000, quantity 1"
+    },
+    {
+     "source": "manual-2026-11-19",
+     "page": 915
+    }
+   ],
+   "checked": "2026-12-21",
+   "notes": "The model is in no version of the policy. Attachment A's class-wide text on uses, rules, training and lifespan is written for 'UAS', which the City may say covers it."
+  },
+  {
+   "element": "policy_training",
+   "subject": {
+    "type": "dji-matrice-30t"
+   },
+   "outcome": "not_met",
+   "evidence": [
+    {
+     "source": "ord-2022-5",
+     "page": 8,
+     "quote": "i. Matrice 210, cost $15,000, quantity 1"
+    },
+    {
+     "source": "manual-2026-11-19",
+     "page": 915
+    }
+   ],
+   "checked": "2026-12-21",
+   "notes": "The model is in no version of the policy. Attachment A's class-wide text on uses, rules, training and lifespan is written for 'UAS', which the City may say covers it."
+  },
+  {
+   "element": "policy_type_description",
+   "subject": {
+    "type": "dji-mavic-3-thermal"
+   },
+   "outcome": "not_met",
+   "evidence": [
+    {
+     "source": "ord-2022-5",
+     "page": 8,
+     "quote": "i. Matrice 210, cost $15,000, quantity 1"
+    },
+    {
+     "source": "manual-2026-11-19",
+     "page": 915
+    }
+   ],
+   "checked": "2026-12-21",
+   "notes": "The model is in no version of the policy. Attachment A's class-wide text on uses, rules, training and lifespan is written for 'UAS', which the City may say covers it."
+  },
+  {
+   "element": "policy_quantity_sought",
+   "subject": {
+    "type": "dji-mavic-3-thermal"
+   },
+   "outcome": "not_met",
+   "evidence": [
+    {
+     "source": "ord-2022-5",
+     "page": 8,
+     "quote": "i. Matrice 210, cost $15,000, quantity 1"
+    },
+    {
+     "source": "manual-2026-11-19",
+     "page": 915
+    }
+   ],
+   "checked": "2026-12-21",
+   "notes": "The model is in no version of the policy. Attachment A's class-wide text on uses, rules, training and lifespan is written for 'UAS', which the City may say covers it."
+  },
+  {
+   "element": "policy_capabilities",
+   "subject": {
+    "type": "dji-mavic-3-thermal"
+   },
+   "outcome": "not_met",
+   "evidence": [
+    {
+     "source": "ord-2022-5",
+     "page": 8,
+     "quote": "i. Matrice 210, cost $15,000, quantity 1"
+    },
+    {
+     "source": "manual-2026-11-19",
+     "page": 915
+    }
+   ],
+   "checked": "2026-12-21",
+   "notes": "The model is in no version of the policy. Attachment A's class-wide text on uses, rules, training and lifespan is written for 'UAS', which the City may say covers it."
+  },
+  {
+   "element": "policy_lifespan",
+   "subject": {
+    "type": "dji-mavic-3-thermal"
+   },
+   "outcome": "not_met",
+   "evidence": [
+    {
+     "source": "ord-2022-5",
+     "page": 8,
+     "quote": "i. Matrice 210, cost $15,000, quantity 1"
+    },
+    {
+     "source": "manual-2026-11-19",
+     "page": 915
+    }
+   ],
+   "checked": "2026-12-21",
+   "notes": "The model is in no version of the policy. Attachment A's class-wide text on uses, rules, training and lifespan is written for 'UAS', which the City may say covers it."
+  },
+  {
+   "element": "policy_manufacturer_description",
+   "subject": {
+    "type": "dji-mavic-3-thermal"
+   },
+   "outcome": "not_met",
+   "evidence": [
+    {
+     "source": "ord-2022-5",
+     "page": 8,
+     "quote": "i. Matrice 210, cost $15,000, quantity 1"
+    },
+    {
+     "source": "manual-2026-11-19",
+     "page": 915
+    }
+   ],
+   "checked": "2026-12-21",
+   "notes": "The model is in no version of the policy. Attachment A's class-wide text on uses, rules, training and lifespan is written for 'UAS', which the City may say covers it."
+  },
+  {
+   "element": "policy_authorized_uses",
+   "subject": {
+    "type": "dji-mavic-3-thermal"
+   },
+   "outcome": "not_met",
+   "evidence": [
+    {
+     "source": "ord-2022-5",
+     "page": 8,
+     "quote": "i. Matrice 210, cost $15,000, quantity 1"
+    },
+    {
+     "source": "manual-2026-11-19",
+     "page": 915
+    }
+   ],
+   "checked": "2026-12-21",
+   "notes": "The model is in no version of the policy. Attachment A's class-wide text on uses, rules, training and lifespan is written for 'UAS', which the City may say covers it."
+  },
+  {
+   "element": "policy_fiscal_impact",
+   "subject": {
+    "type": "dji-mavic-3-thermal"
+   },
+   "outcome": "not_met",
+   "evidence": [
+    {
+     "source": "ord-2022-5",
+     "page": 8,
+     "quote": "i. Matrice 210, cost $15,000, quantity 1"
+    },
+    {
+     "source": "manual-2026-11-19",
+     "page": 915
+    }
+   ],
+   "checked": "2026-12-21",
+   "notes": "The model is in no version of the policy. Attachment A's class-wide text on uses, rules, training and lifespan is written for 'UAS', which the City may say covers it."
+  },
+  {
+   "element": "policy_legal_rules",
+   "subject": {
+    "type": "dji-mavic-3-thermal"
+   },
+   "outcome": "not_met",
+   "evidence": [
+    {
+     "source": "ord-2022-5",
+     "page": 8,
+     "quote": "i. Matrice 210, cost $15,000, quantity 1"
+    },
+    {
+     "source": "manual-2026-11-19",
+     "page": 915
+    }
+   ],
+   "checked": "2026-12-21",
+   "notes": "The model is in no version of the policy. Attachment A's class-wide text on uses, rules, training and lifespan is written for 'UAS', which the City may say covers it."
+  },
+  {
+   "element": "policy_training",
+   "subject": {
+    "type": "dji-mavic-3-thermal"
+   },
+   "outcome": "not_met",
+   "evidence": [
+    {
+     "source": "ord-2022-5",
+     "page": 8,
+     "quote": "i. Matrice 210, cost $15,000, quantity 1"
+    },
+    {
+     "source": "manual-2026-11-19",
+     "page": 915
+    }
+   ],
+   "checked": "2026-12-21",
+   "notes": "The model is in no version of the policy. Attachment A's class-wide text on uses, rules, training and lifespan is written for 'UAS', which the City may say covers it."
+  },
+  {
+   "element": "policy_type_description",
+   "subject": {
+    "type": "skydio-x10"
+   },
+   "outcome": "not_met",
+   "evidence": [
+    {
+     "source": "ord-2022-5",
+     "page": 8,
+     "quote": "i. Matrice 210, cost $15,000, quantity 1"
+    },
+    {
+     "source": "manual-2026-11-19",
+     "page": 915
+    }
+   ],
+   "checked": "2026-12-21",
+   "notes": "The model is in no version of the policy. Attachment A's class-wide text on uses, rules, training and lifespan is written for 'UAS', which the City may say covers it."
+  },
+  {
+   "element": "policy_quantity_sought",
+   "subject": {
+    "type": "skydio-x10"
+   },
+   "outcome": "not_met",
+   "evidence": [
+    {
+     "source": "ord-2022-5",
+     "page": 8,
+     "quote": "i. Matrice 210, cost $15,000, quantity 1"
+    },
+    {
+     "source": "manual-2026-11-19",
+     "page": 915
+    }
+   ],
+   "checked": "2026-12-21",
+   "notes": "The model is in no version of the policy. Attachment A's class-wide text on uses, rules, training and lifespan is written for 'UAS', which the City may say covers it."
+  },
+  {
+   "element": "policy_capabilities",
+   "subject": {
+    "type": "skydio-x10"
+   },
+   "outcome": "not_met",
+   "evidence": [
+    {
+     "source": "ord-2022-5",
+     "page": 8,
+     "quote": "i. Matrice 210, cost $15,000, quantity 1"
+    },
+    {
+     "source": "manual-2026-11-19",
+     "page": 915
+    }
+   ],
+   "checked": "2026-12-21",
+   "notes": "The model is in no version of the policy. Attachment A's class-wide text on uses, rules, training and lifespan is written for 'UAS', which the City may say covers it."
+  },
+  {
+   "element": "policy_lifespan",
+   "subject": {
+    "type": "skydio-x10"
+   },
+   "outcome": "not_met",
+   "evidence": [
+    {
+     "source": "ord-2022-5",
+     "page": 8,
+     "quote": "i. Matrice 210, cost $15,000, quantity 1"
+    },
+    {
+     "source": "manual-2026-11-19",
+     "page": 915
+    }
+   ],
+   "checked": "2026-12-21",
+   "notes": "The model is in no version of the policy. Attachment A's class-wide text on uses, rules, training and lifespan is written for 'UAS', which the City may say covers it."
+  },
+  {
+   "element": "policy_manufacturer_description",
+   "subject": {
+    "type": "skydio-x10"
+   },
+   "outcome": "not_met",
+   "evidence": [
+    {
+     "source": "ord-2022-5",
+     "page": 8,
+     "quote": "i. Matrice 210, cost $15,000, quantity 1"
+    },
+    {
+     "source": "manual-2026-11-19",
+     "page": 915
+    }
+   ],
+   "checked": "2026-12-21",
+   "notes": "The model is in no version of the policy. Attachment A's class-wide text on uses, rules, training and lifespan is written for 'UAS', which the City may say covers it."
+  },
+  {
+   "element": "policy_authorized_uses",
+   "subject": {
+    "type": "skydio-x10"
+   },
+   "outcome": "not_met",
+   "evidence": [
+    {
+     "source": "ord-2022-5",
+     "page": 8,
+     "quote": "i. Matrice 210, cost $15,000, quantity 1"
+    },
+    {
+     "source": "manual-2026-11-19",
+     "page": 915
+    }
+   ],
+   "checked": "2026-12-21",
+   "notes": "The model is in no version of the policy. Attachment A's class-wide text on uses, rules, training and lifespan is written for 'UAS', which the City may say covers it."
+  },
+  {
+   "element": "policy_fiscal_impact",
+   "subject": {
+    "type": "skydio-x10"
+   },
+   "outcome": "not_met",
+   "evidence": [
+    {
+     "source": "ord-2022-5",
+     "page": 8,
+     "quote": "i. Matrice 210, cost $15,000, quantity 1"
+    },
+    {
+     "source": "manual-2026-11-19",
+     "page": 915
+    }
+   ],
+   "checked": "2026-12-21",
+   "notes": "The model is in no version of the policy. Attachment A's class-wide text on uses, rules, training and lifespan is written for 'UAS', which the City may say covers it."
+  },
+  {
+   "element": "policy_legal_rules",
+   "subject": {
+    "type": "skydio-x10"
+   },
+   "outcome": "not_met",
+   "evidence": [
+    {
+     "source": "ord-2022-5",
+     "page": 8,
+     "quote": "i. Matrice 210, cost $15,000, quantity 1"
+    },
+    {
+     "source": "manual-2026-11-19",
+     "page": 915
+    }
+   ],
+   "checked": "2026-12-21",
+   "notes": "The model is in no version of the policy. Attachment A's class-wide text on uses, rules, training and lifespan is written for 'UAS', which the City may say covers it."
+  },
+  {
+   "element": "policy_training",
+   "subject": {
+    "type": "skydio-x10"
+   },
+   "outcome": "not_met",
+   "evidence": [
+    {
+     "source": "ord-2022-5",
+     "page": 8,
+     "quote": "i. Matrice 210, cost $15,000, quantity 1"
+    },
+    {
+     "source": "manual-2026-11-19",
+     "page": 915
+    }
+   ],
+   "checked": "2026-12-21",
+   "notes": "The model is in no version of the policy. Attachment A's class-wide text on uses, rules, training and lifespan is written for 'UAS', which the City may say covers it."
+  },
+  {
+   "element": "policy_type_description",
+   "subject": {
+    "type": "skydio-dock-x10"
+   },
+   "outcome": "not_met",
+   "evidence": [
+    {
+     "source": "ord-2022-5",
+     "page": 8,
+     "quote": "i. Matrice 210, cost $15,000, quantity 1"
+    },
+    {
+     "source": "manual-2026-11-19",
+     "page": 915
+    }
+   ],
+   "checked": "2026-12-21",
+   "notes": "The model is in no version of the policy. Attachment A's class-wide text on uses, rules, training and lifespan is written for 'UAS', which the City may say covers it."
+  },
+  {
+   "element": "policy_quantity_sought",
+   "subject": {
+    "type": "skydio-dock-x10"
+   },
+   "outcome": "not_met",
+   "evidence": [
+    {
+     "source": "ord-2022-5",
+     "page": 8,
+     "quote": "i. Matrice 210, cost $15,000, quantity 1"
+    },
+    {
+     "source": "manual-2026-11-19",
+     "page": 915
+    }
+   ],
+   "checked": "2026-12-21",
+   "notes": "The model is in no version of the policy. Attachment A's class-wide text on uses, rules, training and lifespan is written for 'UAS', which the City may say covers it."
+  },
+  {
+   "element": "policy_capabilities",
+   "subject": {
+    "type": "skydio-dock-x10"
+   },
+   "outcome": "not_met",
+   "evidence": [
+    {
+     "source": "ord-2022-5",
+     "page": 8,
+     "quote": "i. Matrice 210, cost $15,000, quantity 1"
+    },
+    {
+     "source": "manual-2026-11-19",
+     "page": 915
+    }
+   ],
+   "checked": "2026-12-21",
+   "notes": "The model is in no version of the policy. Attachment A's class-wide text on uses, rules, training and lifespan is written for 'UAS', which the City may say covers it."
+  },
+  {
+   "element": "policy_lifespan",
+   "subject": {
+    "type": "skydio-dock-x10"
+   },
+   "outcome": "not_met",
+   "evidence": [
+    {
+     "source": "ord-2022-5",
+     "page": 8,
+     "quote": "i. Matrice 210, cost $15,000, quantity 1"
+    },
+    {
+     "source": "manual-2026-11-19",
+     "page": 915
+    }
+   ],
+   "checked": "2026-12-21",
+   "notes": "The model is in no version of the policy. Attachment A's class-wide text on uses, rules, training and lifespan is written for 'UAS', which the City may say covers it."
+  },
+  {
+   "element": "policy_manufacturer_description",
+   "subject": {
+    "type": "skydio-dock-x10"
+   },
+   "outcome": "not_met",
+   "evidence": [
+    {
+     "source": "ord-2022-5",
+     "page": 8,
+     "quote": "i. Matrice 210, cost $15,000, quantity 1"
+    },
+    {
+     "source": "manual-2026-11-19",
+     "page": 915
+    }
+   ],
+   "checked": "2026-12-21",
+   "notes": "The model is in no version of the policy. Attachment A's class-wide text on uses, rules, training and lifespan is written for 'UAS', which the City may say covers it."
+  },
+  {
+   "element": "policy_authorized_uses",
+   "subject": {
+    "type": "skydio-dock-x10"
+   },
+   "outcome": "not_met",
+   "evidence": [
+    {
+     "source": "ord-2022-5",
+     "page": 8,
+     "quote": "i. Matrice 210, cost $15,000, quantity 1"
+    },
+    {
+     "source": "manual-2026-11-19",
+     "page": 915
+    }
+   ],
+   "checked": "2026-12-21",
+   "notes": "The model is in no version of the policy. Attachment A's class-wide text on uses, rules, training and lifespan is written for 'UAS', which the City may say covers it."
+  },
+  {
+   "element": "policy_fiscal_impact",
+   "subject": {
+    "type": "skydio-dock-x10"
+   },
+   "outcome": "not_met",
+   "evidence": [
+    {
+     "source": "ord-2022-5",
+     "page": 8,
+     "quote": "i. Matrice 210, cost $15,000, quantity 1"
+    },
+    {
+     "source": "manual-2026-11-19",
+     "page": 915
+    }
+   ],
+   "checked": "2026-12-21",
+   "notes": "The model is in no version of the policy. Attachment A's class-wide text on uses, rules, training and lifespan is written for 'UAS', which the City may say covers it."
+  },
+  {
+   "element": "policy_legal_rules",
+   "subject": {
+    "type": "skydio-dock-x10"
+   },
+   "outcome": "not_met",
+   "evidence": [
+    {
+     "source": "ord-2022-5",
+     "page": 8,
+     "quote": "i. Matrice 210, cost $15,000, quantity 1"
+    },
+    {
+     "source": "manual-2026-11-19",
+     "page": 915
+    }
+   ],
+   "checked": "2026-12-21",
+   "notes": "The model is in no version of the policy. Attachment A's class-wide text on uses, rules, training and lifespan is written for 'UAS', which the City may say covers it."
+  },
+  {
+   "element": "policy_training",
+   "subject": {
+    "type": "skydio-dock-x10"
+   },
+   "outcome": "not_met",
+   "evidence": [
+    {
+     "source": "ord-2022-5",
+     "page": 8,
+     "quote": "i. Matrice 210, cost $15,000, quantity 1"
+    },
+    {
+     "source": "manual-2026-11-19",
+     "page": 915
+    }
+   ],
+   "checked": "2026-12-21",
+   "notes": "The model is in no version of the policy. Attachment A's class-wide text on uses, rules, training and lifespan is written for 'UAS', which the City may say covers it."
+  },
+  {
+   "element": "policy_type_description",
+   "subject": {
+    "type": "skydio-r10"
+   },
+   "outcome": "not_met",
+   "evidence": [
+    {
+     "source": "ord-2022-5",
+     "page": 8,
+     "quote": "i. Matrice 210, cost $15,000, quantity 1"
+    },
+    {
+     "source": "manual-2026-11-19",
+     "page": 915
+    }
+   ],
+   "checked": "2026-12-21",
+   "notes": "The model is in no version of the policy. Attachment A's class-wide text on uses, rules, training and lifespan is written for 'UAS', which the City may say covers it."
+  },
+  {
+   "element": "policy_quantity_sought",
+   "subject": {
+    "type": "skydio-r10"
+   },
+   "outcome": "not_met",
+   "evidence": [
+    {
+     "source": "ord-2022-5",
+     "page": 8,
+     "quote": "i. Matrice 210, cost $15,000, quantity 1"
+    },
+    {
+     "source": "manual-2026-11-19",
+     "page": 915
+    }
+   ],
+   "checked": "2026-12-21",
+   "notes": "The model is in no version of the policy. Attachment A's class-wide text on uses, rules, training and lifespan is written for 'UAS', which the City may say covers it."
+  },
+  {
+   "element": "policy_capabilities",
+   "subject": {
+    "type": "skydio-r10"
+   },
+   "outcome": "not_met",
+   "evidence": [
+    {
+     "source": "ord-2022-5",
+     "page": 8,
+     "quote": "i. Matrice 210, cost $15,000, quantity 1"
+    },
+    {
+     "source": "manual-2026-11-19",
+     "page": 915
+    }
+   ],
+   "checked": "2026-12-21",
+   "notes": "The model is in no version of the policy. Attachment A's class-wide text on uses, rules, training and lifespan is written for 'UAS', which the City may say covers it."
+  },
+  {
+   "element": "policy_lifespan",
+   "subject": {
+    "type": "skydio-r10"
+   },
+   "outcome": "not_met",
+   "evidence": [
+    {
+     "source": "ord-2022-5",
+     "page": 8,
+     "quote": "i. Matrice 210, cost $15,000, quantity 1"
+    },
+    {
+     "source": "manual-2026-11-19",
+     "page": 915
+    }
+   ],
+   "checked": "2026-12-21",
+   "notes": "The model is in no version of the policy. Attachment A's class-wide text on uses, rules, training and lifespan is written for 'UAS', which the City may say covers it."
+  },
+  {
+   "element": "policy_manufacturer_description",
+   "subject": {
+    "type": "skydio-r10"
+   },
+   "outcome": "not_met",
+   "evidence": [
+    {
+     "source": "ord-2022-5",
+     "page": 8,
+     "quote": "i. Matrice 210, cost $15,000, quantity 1"
+    },
+    {
+     "source": "manual-2026-11-19",
+     "page": 915
+    }
+   ],
+   "checked": "2026-12-21",
+   "notes": "The model is in no version of the policy. Attachment A's class-wide text on uses, rules, training and lifespan is written for 'UAS', which the City may say covers it."
+  },
+  {
+   "element": "policy_authorized_uses",
+   "subject": {
+    "type": "skydio-r10"
+   },
+   "outcome": "not_met",
+   "evidence": [
+    {
+     "source": "ord-2022-5",
+     "page": 8,
+     "quote": "i. Matrice 210, cost $15,000, quantity 1"
+    },
+    {
+     "source": "manual-2026-11-19",
+     "page": 915
+    }
+   ],
+   "checked": "2026-12-21",
+   "notes": "The model is in no version of the policy. Attachment A's class-wide text on uses, rules, training and lifespan is written for 'UAS', which the City may say covers it."
+  },
+  {
+   "element": "policy_fiscal_impact",
+   "subject": {
+    "type": "skydio-r10"
+   },
+   "outcome": "not_met",
+   "evidence": [
+    {
+     "source": "ord-2022-5",
+     "page": 8,
+     "quote": "i. Matrice 210, cost $15,000, quantity 1"
+    },
+    {
+     "source": "manual-2026-11-19",
+     "page": 915
+    }
+   ],
+   "checked": "2026-12-21",
+   "notes": "The model is in no version of the policy. Attachment A's class-wide text on uses, rules, training and lifespan is written for 'UAS', which the City may say covers it."
+  },
+  {
+   "element": "policy_legal_rules",
+   "subject": {
+    "type": "skydio-r10"
+   },
+   "outcome": "not_met",
+   "evidence": [
+    {
+     "source": "ord-2022-5",
+     "page": 8,
+     "quote": "i. Matrice 210, cost $15,000, quantity 1"
+    },
+    {
+     "source": "manual-2026-11-19",
+     "page": 915
+    }
+   ],
+   "checked": "2026-12-21",
+   "notes": "The model is in no version of the policy. Attachment A's class-wide text on uses, rules, training and lifespan is written for 'UAS', which the City may say covers it."
+  },
+  {
+   "element": "policy_training",
+   "subject": {
+    "type": "skydio-r10"
+   },
+   "outcome": "not_met",
+   "evidence": [
+    {
+     "source": "ord-2022-5",
+     "page": 8,
+     "quote": "i. Matrice 210, cost $15,000, quantity 1"
+    },
+    {
+     "source": "manual-2026-11-19",
+     "page": 915
+    }
+   ],
+   "checked": "2026-12-21",
+   "notes": "The model is in no version of the policy. Attachment A's class-wide text on uses, rules, training and lifespan is written for 'UAS', which the City may say covers it."
+  },
+  {
+   "element": "policy_type_description",
+   "subject": {
+    "type": "dji-avata"
+   },
+   "outcome": "not_met",
+   "evidence": [
+    {
+     "source": "ord-2022-5",
+     "page": 8,
+     "quote": "i. Matrice 210, cost $15,000, quantity 1"
+    },
+    {
+     "source": "manual-2026-11-19",
+     "page": 915
+    }
+   ],
+   "checked": "2026-12-21",
+   "notes": "The model is in no version of the policy. Attachment A's class-wide text on uses, rules, training and lifespan is written for 'UAS', which the City may say covers it."
+  },
+  {
+   "element": "policy_quantity_sought",
+   "subject": {
+    "type": "dji-avata"
+   },
+   "outcome": "not_met",
+   "evidence": [
+    {
+     "source": "ord-2022-5",
+     "page": 8,
+     "quote": "i. Matrice 210, cost $15,000, quantity 1"
+    },
+    {
+     "source": "manual-2026-11-19",
+     "page": 915
+    }
+   ],
+   "checked": "2026-12-21",
+   "notes": "The model is in no version of the policy. Attachment A's class-wide text on uses, rules, training and lifespan is written for 'UAS', which the City may say covers it."
+  },
+  {
+   "element": "policy_capabilities",
+   "subject": {
+    "type": "dji-avata"
+   },
+   "outcome": "not_met",
+   "evidence": [
+    {
+     "source": "ord-2022-5",
+     "page": 8,
+     "quote": "i. Matrice 210, cost $15,000, quantity 1"
+    },
+    {
+     "source": "manual-2026-11-19",
+     "page": 915
+    }
+   ],
+   "checked": "2026-12-21",
+   "notes": "The model is in no version of the policy. Attachment A's class-wide text on uses, rules, training and lifespan is written for 'UAS', which the City may say covers it."
+  },
+  {
+   "element": "policy_lifespan",
+   "subject": {
+    "type": "dji-avata"
+   },
+   "outcome": "not_met",
+   "evidence": [
+    {
+     "source": "ord-2022-5",
+     "page": 8,
+     "quote": "i. Matrice 210, cost $15,000, quantity 1"
+    },
+    {
+     "source": "manual-2026-11-19",
+     "page": 915
+    }
+   ],
+   "checked": "2026-12-21",
+   "notes": "The model is in no version of the policy. Attachment A's class-wide text on uses, rules, training and lifespan is written for 'UAS', which the City may say covers it."
+  },
+  {
+   "element": "policy_manufacturer_description",
+   "subject": {
+    "type": "dji-avata"
+   },
+   "outcome": "not_met",
+   "evidence": [
+    {
+     "source": "ord-2022-5",
+     "page": 8,
+     "quote": "i. Matrice 210, cost $15,000, quantity 1"
+    },
+    {
+     "source": "manual-2026-11-19",
+     "page": 915
+    }
+   ],
+   "checked": "2026-12-21",
+   "notes": "The model is in no version of the policy. Attachment A's class-wide text on uses, rules, training and lifespan is written for 'UAS', which the City may say covers it."
+  },
+  {
+   "element": "policy_authorized_uses",
+   "subject": {
+    "type": "dji-avata"
+   },
+   "outcome": "not_met",
+   "evidence": [
+    {
+     "source": "ord-2022-5",
+     "page": 8,
+     "quote": "i. Matrice 210, cost $15,000, quantity 1"
+    },
+    {
+     "source": "manual-2026-11-19",
+     "page": 915
+    }
+   ],
+   "checked": "2026-12-21",
+   "notes": "The model is in no version of the policy. Attachment A's class-wide text on uses, rules, training and lifespan is written for 'UAS', which the City may say covers it."
+  },
+  {
+   "element": "policy_fiscal_impact",
+   "subject": {
+    "type": "dji-avata"
+   },
+   "outcome": "not_met",
+   "evidence": [
+    {
+     "source": "ord-2022-5",
+     "page": 8,
+     "quote": "i. Matrice 210, cost $15,000, quantity 1"
+    },
+    {
+     "source": "manual-2026-11-19",
+     "page": 915
+    }
+   ],
+   "checked": "2026-12-21",
+   "notes": "The model is in no version of the policy. Attachment A's class-wide text on uses, rules, training and lifespan is written for 'UAS', which the City may say covers it."
+  },
+  {
+   "element": "policy_legal_rules",
+   "subject": {
+    "type": "dji-avata"
+   },
+   "outcome": "not_met",
+   "evidence": [
+    {
+     "source": "ord-2022-5",
+     "page": 8,
+     "quote": "i. Matrice 210, cost $15,000, quantity 1"
+    },
+    {
+     "source": "manual-2026-11-19",
+     "page": 915
+    }
+   ],
+   "checked": "2026-12-21",
+   "notes": "The model is in no version of the policy. Attachment A's class-wide text on uses, rules, training and lifespan is written for 'UAS', which the City may say covers it."
+  },
+  {
+   "element": "policy_training",
+   "subject": {
+    "type": "dji-avata"
+   },
+   "outcome": "not_met",
+   "evidence": [
+    {
+     "source": "ord-2022-5",
+     "page": 8,
+     "quote": "i. Matrice 210, cost $15,000, quantity 1"
+    },
+    {
+     "source": "manual-2026-11-19",
+     "page": 915
+    }
+   ],
+   "checked": "2026-12-21",
+   "notes": "The model is in no version of the policy. Attachment A's class-wide text on uses, rules, training and lifespan is written for 'UAS', which the City may say covers it."
+  },
+  {
+   "element": "policy_type_description",
+   "subject": {
+    "type": "dji-neo"
+   },
+   "outcome": "not_met",
+   "evidence": [
+    {
+     "source": "ord-2022-5",
+     "page": 8,
+     "quote": "i. Matrice 210, cost $15,000, quantity 1"
+    },
+    {
+     "source": "manual-2026-11-19",
+     "page": 915
+    }
+   ],
+   "checked": "2026-12-21",
+   "notes": "The model is in no version of the policy. Attachment A's class-wide text on uses, rules, training and lifespan is written for 'UAS', which the City may say covers it."
+  },
+  {
+   "element": "policy_quantity_sought",
+   "subject": {
+    "type": "dji-neo"
+   },
+   "outcome": "not_met",
+   "evidence": [
+    {
+     "source": "ord-2022-5",
+     "page": 8,
+     "quote": "i. Matrice 210, cost $15,000, quantity 1"
+    },
+    {
+     "source": "manual-2026-11-19",
+     "page": 915
+    }
+   ],
+   "checked": "2026-12-21",
+   "notes": "The model is in no version of the policy. Attachment A's class-wide text on uses, rules, training and lifespan is written for 'UAS', which the City may say covers it."
+  },
+  {
+   "element": "policy_capabilities",
+   "subject": {
+    "type": "dji-neo"
+   },
+   "outcome": "not_met",
+   "evidence": [
+    {
+     "source": "ord-2022-5",
+     "page": 8,
+     "quote": "i. Matrice 210, cost $15,000, quantity 1"
+    },
+    {
+     "source": "manual-2026-11-19",
+     "page": 915
+    }
+   ],
+   "checked": "2026-12-21",
+   "notes": "The model is in no version of the policy. Attachment A's class-wide text on uses, rules, training and lifespan is written for 'UAS', which the City may say covers it."
+  },
+  {
+   "element": "policy_lifespan",
+   "subject": {
+    "type": "dji-neo"
+   },
+   "outcome": "not_met",
+   "evidence": [
+    {
+     "source": "ord-2022-5",
+     "page": 8,
+     "quote": "i. Matrice 210, cost $15,000, quantity 1"
+    },
+    {
+     "source": "manual-2026-11-19",
+     "page": 915
+    }
+   ],
+   "checked": "2026-12-21",
+   "notes": "The model is in no version of the policy. Attachment A's class-wide text on uses, rules, training and lifespan is written for 'UAS', which the City may say covers it."
+  },
+  {
+   "element": "policy_manufacturer_description",
+   "subject": {
+    "type": "dji-neo"
+   },
+   "outcome": "not_met",
+   "evidence": [
+    {
+     "source": "ord-2022-5",
+     "page": 8,
+     "quote": "i. Matrice 210, cost $15,000, quantity 1"
+    },
+    {
+     "source": "manual-2026-11-19",
+     "page": 915
+    }
+   ],
+   "checked": "2026-12-21",
+   "notes": "The model is in no version of the policy. Attachment A's class-wide text on uses, rules, training and lifespan is written for 'UAS', which the City may say covers it."
+  },
+  {
+   "element": "policy_authorized_uses",
+   "subject": {
+    "type": "dji-neo"
+   },
+   "outcome": "not_met",
+   "evidence": [
+    {
+     "source": "ord-2022-5",
+     "page": 8,
+     "quote": "i. Matrice 210, cost $15,000, quantity 1"
+    },
+    {
+     "source": "manual-2026-11-19",
+     "page": 915
+    }
+   ],
+   "checked": "2026-12-21",
+   "notes": "The model is in no version of the policy. Attachment A's class-wide text on uses, rules, training and lifespan is written for 'UAS', which the City may say covers it."
+  },
+  {
+   "element": "policy_fiscal_impact",
+   "subject": {
+    "type": "dji-neo"
+   },
+   "outcome": "not_met",
+   "evidence": [
+    {
+     "source": "ord-2022-5",
+     "page": 8,
+     "quote": "i. Matrice 210, cost $15,000, quantity 1"
+    },
+    {
+     "source": "manual-2026-11-19",
+     "page": 915
+    }
+   ],
+   "checked": "2026-12-21",
+   "notes": "The model is in no version of the policy. Attachment A's class-wide text on uses, rules, training and lifespan is written for 'UAS', which the City may say covers it."
+  },
+  {
+   "element": "policy_legal_rules",
+   "subject": {
+    "type": "dji-neo"
+   },
+   "outcome": "not_met",
+   "evidence": [
+    {
+     "source": "ord-2022-5",
+     "page": 8,
+     "quote": "i. Matrice 210, cost $15,000, quantity 1"
+    },
+    {
+     "source": "manual-2026-11-19",
+     "page": 915
+    }
+   ],
+   "checked": "2026-12-21",
+   "notes": "The model is in no version of the policy. Attachment A's class-wide text on uses, rules, training and lifespan is written for 'UAS', which the City may say covers it."
+  },
+  {
+   "element": "policy_training",
+   "subject": {
+    "type": "dji-neo"
+   },
+   "outcome": "not_met",
+   "evidence": [
+    {
+     "source": "ord-2022-5",
+     "page": 8,
+     "quote": "i. Matrice 210, cost $15,000, quantity 1"
+    },
+    {
+     "source": "manual-2026-11-19",
+     "page": 915
+    }
+   ],
+   "checked": "2026-12-21",
+   "notes": "The model is in no version of the policy. Attachment A's class-wide text on uses, rules, training and lifespan is written for 'UAS', which the City may say covers it."
+  },
+  {
+   "element": "policy_compliance_mechanisms",
+   "subject": {
+    "id": "p709-2022-adopted"
+   },
+   "outcome": "partial",
+   "facts": {
+    "overseer": "a Department member (coordinator); the Council receives the annual report",
+    "independent": false,
+    "sanctions_stated": false
+   },
+   "evidence": [
+    {
+     "source": "ord-2022-5",
+     "page": 4,
+     "quote": "The Chief of Police shall designate a member of this Department to act as the military equipment coordinator."
+    }
+   ],
+   "checked": "2026-12-21"
+  },
+  {
+   "element": "policy_public_complaints",
+   "subject": {
+    "id": "p709-2022-adopted"
+   },
+   "outcome": "not_met",
+   "facts": {
+    "submission": "assigned",
+    "response_commitment": "assigned"
+   },
+   "evidence": [
+    {
+     "source": "ord-2022-5",
+     "page": 4,
+     "quote": "(g) Establishing the procedure for a person to register a complaint or concern, or how that person may submit a question about the use of a type of military equipment, and how the Department will respond in a timely manner."
+    }
+   ],
+   "checked": "2026-12-21"
+  },
+  {
+   "element": "policy_posted",
+   "outcome": "partial",
+   "facts": {
+    "url": "https://www.cityofsanmateo.org/DocumentCenter/View/87368/Draft-Policy-709---Military-Equipment",
+    "found": true,
+    "complete": false
+   },
+   "evidence": [
+    {
+     "source": "page-4614-2026-12-21"
+    },
+    {
+     "source": "policy-file-87368",
+     "page": 15
+    }
+   ],
+   "checked": "2026-12-21",
+   "notes": "The linked file, created 3/9/2023, stops partway through Attachment A item 11. The full adopted text is in the law library, which page 4614 does not link. The Department's manual (Policy 706) stops at the same line."
+  },
+  {
+   "element": "complaint_channel_published",
+   "outcome": "partial",
+   "facts": {
+    "route": "form",
+    "scope": "general_complaints",
+    "as_written": "Write Kudos or Complaints"
+   },
+   "evidence": [
+    {
+     "source": "page-4614-2026-12-21"
+    }
+   ],
+   "searches": [
+    "search-complaint-route"
+   ],
+   "checked": "2026-12-21",
+   "notes": "Page 4614 names no contact or route for military equipment concerns; the site menu links the City's general 'Write Kudos or Complaints' page. Earlier versions of the page named an officer to contact (3/2022, 3/2023, 2/2026)."
+  },
+  {
+   "element": "exigent_bypass_clause",
+   "subject": {
+    "id": "p709-2022-adopted"
+   },
+   "outcome": "met",
+   "evidence": [
+    {
+     "source": "ord-2022-5",
+     "page": 5,
+     "quote": "In exigent circumstances and with the approval of the Chief of Police or his/her designee, the Police Department may acquire, borrow and/or use military equipment that is not included in this policy."
+    }
+   ],
+   "checked": "2026-12-21"
+  },
+  {
+   "element": "open_ended_uses",
+   "subject": {
+    "id": "p709-2022-adopted"
+   },
+   "outcome": "met",
+   "evidence": [
+    {
+     "source": "ord-2022-5",
+     "page": 8,
+     "quote": "Uses may include but are not limited to: search and rescue; suspect apprehension; crime scene documentation; tactical operations; scene security;"
+    }
+   ],
+   "checked": "2026-12-21"
+  },
+  {
+   "element": "posted_only_in_packet",
+   "outcome": "met",
+   "facts": {
+    "documents": [
+     {
+      "document": "report-cy2022",
+      "where_found": "4/17/2023 Council packet",
+      "agency_site_links": "404"
+     },
+     {
+      "document": "report-cy2023",
+      "where_found": "3/4/2024 Council packet",
+      "agency_site_links": "404"
+     },
+     {
+      "document": "report-cy2024",
+      "where_found": "3/17/2025 Council packet",
+      "agency_site_links": false
+     }
+    ]
+   },
+   "evidence": [
+    {
+     "source": "page-4614-2026-12-21"
+    },
+    {
+     "source": "report-2022-link-404"
+    },
+    {
+     "source": "report-2023-link-404"
+    }
+   ],
+   "checked": "2026-12-21"
+  },
+  {
+   "element": "report_on_time",
+   "subject": {
+    "id": "report-cy2022"
+   },
+   "outcome": "met",
+   "evidence": [
+    {
+     "source": "minutes-2023-04-17"
+    }
+   ],
+   "checked": "2026-12-21"
+  },
+  {
+   "element": "report_use_summary",
+   "subject": {
+    "id": "report-cy2022"
+   },
+   "outcome": "partial",
+   "evidence": [
+    {
+     "source": "report-2022",
+     "page": 82,
+     "quote": "UAS/Drones and robots were utilized to enhance the Department's mission of protecting lives and property when other means and resources are not available or less effective."
+    }
+   ],
+   "checked": "2026-12-21",
+   "notes": "One paragraph for all drones and robots, listing purposes with no counts and no model; the same words every year."
+  },
+  {
+   "element": "report_complaints",
+   "subject": {
+    "id": "report-cy2022"
+   },
+   "outcome": "met",
+   "evidence": [
+    {
+     "source": "staff-2023-04-17",
+     "page": 80
+    }
+   ],
+   "checked": "2026-12-21"
+  },
+  {
+   "element": "report_audits_violations",
+   "subject": {
+    "id": "report-cy2022"
+   },
+   "outcome": "met",
+   "evidence": [
+    {
+     "source": "staff-2023-04-17",
+     "page": 80,
+     "quote": "There were no violations of department policy related to the deployment of military equipment by department personnel."
+    }
+   ],
+   "checked": "2026-12-21"
+  },
+  {
+   "element": "report_costs",
+   "subject": {
+    "id": "report-cy2022"
+   },
+   "outcome": "partial",
+   "facts": {
+    "per_type": "acquisition cost per row",
+    "annual": "Varies. Ranges from $1000-$2500",
+    "funding": "operating budget",
+    "includes_personnel": false
+   },
+   "evidence": [
+    {
+     "source": "report-2022",
+     "page": 82
+    }
+   ],
+   "checked": "2026-12-21",
+   "notes": "No yearly total for any model and no personnel or training cost."
+  },
+  {
+   "element": "report_on_time",
+   "subject": {
+    "id": "report-cy2023"
+   },
+   "outcome": "met",
+   "evidence": [
+    {
+     "source": "minutes-2024-03-04"
+    }
+   ],
+   "checked": "2026-12-21"
+  },
+  {
+   "element": "report_use_summary",
+   "subject": {
+    "id": "report-cy2023"
+   },
+   "outcome": "partial",
+   "evidence": [
+    {
+     "source": "report-2023",
+     "page": 22,
+     "quote": "UAS/Drones and robots were utilized to enhance the Department's mission of protecting lives and property when other means and resources are not available or less effective."
+    }
+   ],
+   "checked": "2026-12-21",
+   "notes": "One paragraph for all drones and robots, listing purposes with no counts and no model; the same words every year."
+  },
+  {
+   "element": "report_complaints",
+   "subject": {
+    "id": "report-cy2023"
+   },
+   "outcome": "met",
+   "evidence": [
+    {
+     "source": "staff-2024-03-04",
+     "page": 20
+    }
+   ],
+   "checked": "2026-12-21"
+  },
+  {
+   "element": "report_audits_violations",
+   "subject": {
+    "id": "report-cy2023"
+   },
+   "outcome": "met",
+   "evidence": [
+    {
+     "source": "staff-2024-03-04",
+     "page": 20,
+     "quote": "There were no violations of department policy related to the deployment of military equipment by department personnel."
+    }
+   ],
+   "checked": "2026-12-21"
+  },
+  {
+   "element": "report_costs",
+   "subject": {
+    "id": "report-cy2023"
+   },
+   "outcome": "partial",
+   "facts": {
+    "per_type": "acquisition cost per row",
+    "annual": "Varies. Ranges from $1000-$2500",
+    "funding": "operating budget",
+    "includes_personnel": false
+   },
+   "evidence": [
+    {
+     "source": "report-2023",
+     "page": 22
+    }
+   ],
+   "checked": "2026-12-21",
+   "notes": "No yearly total for any model and no personnel or training cost."
+  },
+  {
+   "element": "report_on_time",
+   "subject": {
+    "id": "report-cy2024"
+   },
+   "outcome": "not_met",
+   "evidence": [
+    {
+     "source": "minutes-2025-03-17"
+    }
+   ],
+   "checked": "2026-12-21",
+   "notes": "Reached the Council 378 days after the previous report (decision annual_timing)."
+  },
+  {
+   "element": "report_use_summary",
+   "subject": {
+    "id": "report-cy2024"
+   },
+   "outcome": "partial",
+   "evidence": [
+    {
+     "source": "report-2024",
+     "page": 98,
+     "quote": "UAS/Drones and robots were utilized to enhance the Department's mission of protecting lives and property when other means and resources are not available or less effective."
+    }
+   ],
+   "checked": "2026-12-21",
+   "notes": "One paragraph for all drones and robots, listing purposes with no counts and no model; the same words every year."
+  },
+  {
+   "element": "report_complaints",
+   "subject": {
+    "id": "report-cy2024"
+   },
+   "outcome": "met",
+   "evidence": [
+    {
+     "source": "staff-2025-03-17",
+     "page": 96
+    }
+   ],
+   "checked": "2026-12-21"
+  },
+  {
+   "element": "report_audits_violations",
+   "subject": {
+    "id": "report-cy2024"
+   },
+   "outcome": "met",
+   "evidence": [
+    {
+     "source": "staff-2025-03-17",
+     "page": 96,
+     "quote": "There were no violations of department policy related to the deployment of military equipment by department personnel."
+    }
+   ],
+   "checked": "2026-12-21"
+  },
+  {
+   "element": "report_costs",
+   "subject": {
+    "id": "report-cy2024"
+   },
+   "outcome": "partial",
+   "facts": {
+    "per_type": "acquisition cost per row",
+    "annual": "Varies. Ranges from $1000-$2500",
+    "funding": "operating budget",
+    "includes_personnel": false
+   },
+   "evidence": [
+    {
+     "source": "report-2024",
+     "page": 98
+    }
+   ],
+   "checked": "2026-12-21",
+   "notes": "No yearly total for any model and no personnel or training cost."
+  },
+  {
+   "element": "report_on_time",
+   "subject": {
+    "id": "report-cy2025"
+   },
+   "outcome": "met",
+   "evidence": [
+    {
+     "source": "minutes-2026-03-16"
+    }
+   ],
+   "checked": "2026-12-21"
+  },
+  {
+   "element": "report_use_summary",
+   "subject": {
+    "id": "report-cy2025"
+   },
+   "outcome": "partial",
+   "evidence": [
+    {
+     "source": "report-2025",
+     "page": 27,
+     "quote": "UAS/Drones and robots were utilized to enhance the Department's mission of protecting lives and property when other means and resources are not available or less effective."
+    }
+   ],
+   "checked": "2026-12-21",
+   "notes": "One paragraph for all drones and robots, listing purposes with no counts and no model; the same words every year."
+  },
+  {
+   "element": "report_complaints",
+   "subject": {
+    "id": "report-cy2025"
+   },
+   "outcome": "met",
+   "evidence": [
+    {
+     "source": "staff-2026-03-16",
+     "page": 25
+    }
+   ],
+   "checked": "2026-12-21",
+   "notes": "Counts only 'formal' complaints."
+  },
+  {
+   "element": "report_audits_violations",
+   "subject": {
+    "id": "report-cy2025"
+   },
+   "outcome": "met",
+   "evidence": [
+    {
+     "source": "staff-2026-03-16",
+     "page": 25,
+     "quote": "There were no violations of department policy related to the deployment of military equipment by department personnel."
+    }
+   ],
+   "checked": "2026-12-21"
+  },
+  {
+   "element": "report_costs",
+   "subject": {
+    "id": "report-cy2025"
+   },
+   "outcome": "partial",
+   "facts": {
+    "per_type": "acquisition cost per row",
+    "annual": "Varies. Ranges from $1000-$2500",
+    "funding": "operating budget",
+    "includes_personnel": false
+   },
+   "evidence": [
+    {
+     "source": "report-2025",
+     "page": 27
+    }
+   ],
+   "checked": "2026-12-21",
+   "notes": "No yearly total for any model and no personnel or training cost."
+  },
+  {
+   "element": "report_quantity_possessed",
+   "subject": {
+    "id": "report-cy2022"
+   },
+   "outcome": "met",
+   "evidence": [
+    {
+     "source": "report-2022",
+     "page": 82
+    }
+   ],
+   "checked": "2026-12-21"
+  },
+  {
+   "element": "report_quantity_possessed",
+   "subject": {
+    "id": "report-cy2023"
+   },
+   "outcome": "partial",
+   "evidence": [
+    {
+     "source": "report-2023",
+     "page": 22
+    }
+   ],
+   "checked": "2026-12-21",
+   "notes": "'Mavik Enterprise', 3, names no model."
+  },
+  {
+   "element": "report_quantity_possessed",
+   "subject": {
+    "id": "report-cy2024"
+   },
+   "outcome": "partial",
+   "evidence": [
+    {
+     "source": "report-2024",
+     "page": 98
+    }
+   ],
+   "checked": "2026-12-21",
+   "notes": "'DJ Mavik M3T/M2 Enterprise' counts two models in one row, and 'DJI Mavic Mini' names no model."
+  },
+  {
+   "element": "report_quantity_possessed",
+   "subject": {
+    "id": "report-cy2024",
+    "type": "dji-mavic-3-thermal"
+   },
+   "outcome": "not_met",
+   "evidence": [
+    {
+     "source": "report-2024",
+     "page": 98,
+     "quote": "DJ Mavik M3T/M2 Enterprise"
+    }
+   ],
+   "checked": "2026-12-21",
+   "notes": "Counted together with another model in one row of six."
+  },
+  {
+   "element": "report_quantity_possessed",
+   "subject": {
+    "id": "report-cy2024",
+    "type": "dji-mavic-2-enterprise"
+   },
+   "outcome": "not_met",
+   "evidence": [
+    {
+     "source": "report-2024",
+     "page": 98,
+     "quote": "DJ Mavik M3T/M2 Enterprise"
+    }
+   ],
+   "checked": "2026-12-21",
+   "notes": "Counted together with another model in one row of six."
+  },
+  {
+   "element": "report_quantity_possessed",
+   "subject": {
+    "id": "report-cy2025"
+   },
+   "outcome": "partial",
+   "evidence": [
+    {
+     "source": "report-2025",
+     "page": 27
+    }
+   ],
+   "checked": "2026-12-21",
+   "notes": "'DJ Mavik M3T/M2 Enterprise' counts two models in one row, and 'DJI Mavic Mini' names no model."
+  },
+  {
+   "element": "report_quantity_possessed",
+   "subject": {
+    "id": "report-cy2025",
+    "type": "dji-mavic-3-thermal"
+   },
+   "outcome": "not_met",
+   "evidence": [
+    {
+     "source": "report-2025",
+     "page": 27
+    }
+   ],
+   "checked": "2026-12-21",
+   "notes": "Counted together with another model in one row of six."
+  },
+  {
+   "element": "report_quantity_possessed",
+   "subject": {
+    "id": "report-cy2025",
+    "type": "dji-mavic-2-enterprise"
+   },
+   "outcome": "not_met",
+   "evidence": [
+    {
+     "source": "report-2025",
+     "page": 27
+    }
+   ],
+   "checked": "2026-12-21",
+   "notes": "Counted together with another model in one row of six."
+  },
+  {
+   "element": "report_quantity_sought",
+   "subject": {
+    "id": "report-cy2022"
+   },
+   "outcome": "partial",
+   "evidence": [
+    {
+     "source": "staff-2023-04-17",
+     "page": 80,
+     "quote": "the Police Department does intend to acquire three (3) additional unmanned aerial system (UAS) devices in the current calendar year, as authorized by the City Council on March 20, 2023."
+    },
+    {
+     "source": "quote-q438788",
+     "page": 109
+    }
+   ],
+   "checked": "2026-12-21",
+   "notes": "A count with no model; the models are in the contract it names."
+  },
+  {
+   "element": "report_quantity_sought",
+   "subject": {
+    "id": "report-cy2023"
+   },
+   "outcome": "not_met",
+   "evidence": [
+    {
+     "source": "staff-2024-03-04",
+     "page": 20,
+     "quote": "In the current 2024 calendar year, the Police Department intends to acquire three additional UAS devices"
+    },
+    {
+     "source": "staff-2025-03-17",
+     "page": 96,
+     "quote": "The Police Department acquired seventeen unmanned aerial system (UAS) devices in 2024, largely as part of the effort to stand up the Real Time Information Center."
+    }
+   ],
+   "checked": "2026-12-21",
+   "notes": "Three devices with no model; seventeen were acquired in 2024."
+  },
+  {
+   "element": "report_quantity_sought",
+   "subject": {
+    "id": "report-cy2024"
+   },
+   "outcome": "met",
+   "evidence": [
+    {
+     "source": "staff-2025-03-17",
+     "page": 96,
+     "quote": "the Police Department does not have any plans to acquire additional military equipment"
+    },
+    {
+     "source": "staff-2026-03-16",
+     "page": 25,
+     "quote": "No new items of military equipment were acquired in 2025."
+    }
+   ],
+   "checked": "2026-12-21"
+  },
+  {
+   "element": "report_quantity_sought",
+   "subject": {
+    "id": "report-cy2025"
+   },
+   "outcome": "not_met",
+   "evidence": [
+    {
+     "source": "staff-2026-03-16",
+     "page": 25,
+     "quote": "the Police Department plans to retire three (3) unmanned aerial system (UAS) devices, and acquire four (4) new devices"
+    }
+   ],
+   "checked": "2026-12-21",
+   "notes": "A count with no model (decision type_is_model)."
+  },
+  {
+   "element": "report_posted",
+   "subject": {
+    "id": "report-cy2022"
+   },
+   "outcome": "not_met",
+   "evidence": [
+    {
+     "source": "page-4614-2026-12-21"
+    },
+    {
+     "source": "report-2022-link-404"
+    }
+   ],
+   "checked": "2026-12-21",
+   "notes": "Linked from page 4614 in 2023; the link returns 404 and the page no longer lists it."
+  },
+  {
+   "element": "report_posted",
+   "subject": {
+    "id": "report-cy2023"
+   },
+   "outcome": "not_met",
+   "evidence": [
+    {
+     "source": "page-4614-2026-12-21"
+    },
+    {
+     "source": "report-2023-link-404"
+    }
+   ],
+   "checked": "2026-12-21",
+   "notes": "Linked from page 4614 in 11/2024; the link returns 404 and the page no longer lists it."
+  },
+  {
+   "element": "report_posted",
+   "subject": {
+    "id": "report-cy2024"
+   },
+   "outcome": "not_met",
+   "evidence": [
+    {
+     "source": "page-4614-2026-12-21"
+    },
+    {
+     "source": "page-4614-2026-02-13"
+    }
+   ],
+   "checked": "2026-12-21",
+   "notes": "Not linked in any capture of page 4614; the page links only the 2025 report."
+  },
+  {
+   "element": "report_posted",
+   "subject": {
+    "id": "report-cy2025"
+   },
+   "outcome": "met",
+   "evidence": [
+    {
+     "source": "page-4614-2026-12-21"
+    },
+    {
+     "source": "report-2025-posted"
+    }
+   ],
+   "checked": "2026-12-21"
+  },
+  {
+   "element": "community_meeting",
+   "subject": {
+    "id": "report-cy2022"
+   },
+   "outcome": "indeterminate",
+   "facts": {
+    "was_governing_body_hearing": true,
+    "on_consent": true
+   },
+   "evidence": [
+    {
+     "source": "page-4614-2023-03-31",
+     "quote": "will be submitted to the City Council for consideration at their regular meeting of April 17, 2023, at which time members of the public may discuss and ask questions."
+    },
+    {
+     "source": "minutes-2023-04-17"
+    }
+   ],
+   "checked": "2026-12-21",
+   "notes": "No separate community meeting found. The page pointed the public to the Council's consent item, 18 days after release; whether a consent item allows open discussion is unsettled."
+  },
+  {
+   "element": "community_meeting",
+   "subject": {
+    "id": "report-cy2023"
+   },
+   "outcome": "indeterminate",
+   "facts": {
+    "was_governing_body_hearing": true,
+    "on_consent": true
+   },
+   "evidence": [
+    {
+     "source": "minutes-2024-03-04"
+    }
+   ],
+   "checked": "2026-12-21",
+   "notes": "No separate community meeting found; the Council heard the report on consent. Its release date is not proven, so the 30 days cannot be checked."
+  },
+  {
+   "element": "community_meeting",
+   "subject": {
+    "id": "report-cy2024"
+   },
+   "outcome": "indeterminate",
+   "facts": {
+    "was_governing_body_hearing": true,
+    "on_consent": true
+   },
+   "evidence": [
+    {
+     "source": "minutes-2025-03-17"
+    }
+   ],
+   "checked": "2026-12-21",
+   "notes": "No separate community meeting found; the Council heard the report on consent. Its release date is not proven, so the 30 days cannot be checked."
+  },
+  {
+   "element": "community_meeting",
+   "subject": {
+    "id": "report-cy2025"
+   },
+   "outcome": "not_met",
+   "facts": {
+    "was_governing_body_hearing": true,
+    "on_consent": true
+   },
+   "evidence": [
+    {
+     "source": "page-4614-2026-02-13",
+     "quote": "at which time members of the public may discuss and ask questions."
+    },
+    {
+     "source": "minutes-2026-03-16"
+    }
+   ],
+   "checked": "2026-12-21",
+   "notes": "No separate community meeting found. The Council hearing the page pointed to came at least 32 days after the report was released."
+  },
+  {
+   "element": "report_count_mismatch",
+   "subject": {
+    "id": "report-cy2025"
+   },
+   "outcome": "met",
+   "facts": {
+    "report_value": 24,
+    "other_value": 16,
+    "other_source": "smpd-annual-report-2025"
+   },
+   "evidence": [
+    {
+     "source": "report-2025",
+     "page": 27
+    },
+    {
+     "source": "smpd-annual-report-2025",
+     "page": 35,
+     "quote": "Drones: 16"
+    }
+   ],
+   "checked": "2026-12-21",
+   "notes": "The page does not say whether 16 counts every Department drone."
+  },
+  {
+   "element": "no_complaints_no_channel",
+   "subject": {
+    "id": "report-cy2024"
+   },
+   "outcome": "met",
+   "evidence": [
+    {
+     "source": "staff-2025-03-17",
+     "page": 96
+    },
+    {
+     "source": "page-4614-2024-11-12"
+    }
+   ],
+   "checked": "2026-12-21",
+   "notes": "The only capture of page 4614 in 2024 names no contact or route."
+  },
+  {
+   "element": "renewal_vote",
+   "subject": {
+    "id": "review-2023"
+   },
+   "outcome": "not_met",
+   "facts": {
+    "instrument": "motion",
+    "on_consent": true,
+    "action": "approve the report"
+   },
+   "evidence": [
+    {
+     "source": "minutes-2023-04-17",
+     "quote": "Approve the Annual Military Equipment Report per California Assembly Bill No. 481."
+    }
+   ],
+   "checked": "2026-12-21",
+   "notes": "A report approved with no vote on renewing the ordinance; the ordinance's Section 5 itself promises that vote."
+  },
+  {
+   "element": "renewal_per_type_determination",
+   "subject": {
+    "id": "review-2023"
+   },
+   "outcome": "not_met",
+   "evidence": [
+    {
+     "source": "minutes-2023-04-17"
+    }
+   ],
+   "checked": "2026-12-21",
+   "notes": "No determination on any type."
+  },
+  {
+   "element": "renewal_vote",
+   "subject": {
+    "id": "review-2024"
+   },
+   "outcome": "not_met",
+   "facts": {
+    "instrument": "motion",
+    "on_consent": true,
+    "action": "approve the report"
+   },
+   "evidence": [
+    {
+     "source": "minutes-2024-03-04",
+     "quote": "Approve the Annual Military Equipment Report per California State Assembly Bill No. 481."
+    }
+   ],
+   "checked": "2026-12-21",
+   "notes": "A report approved with no vote on renewing the ordinance; the ordinance's Section 5 itself promises that vote."
+  },
+  {
+   "element": "renewal_per_type_determination",
+   "subject": {
+    "id": "review-2024"
+   },
+   "outcome": "not_met",
+   "evidence": [
+    {
+     "source": "minutes-2024-03-04"
+    }
+   ],
+   "checked": "2026-12-21",
+   "notes": "No determination on any type."
+  },
+  {
+   "element": "renewal_vote",
+   "subject": {
+    "id": "review-2025"
+   },
+   "outcome": "not_met",
+   "facts": {
+    "instrument": "motion",
+    "on_consent": true,
+    "action": "approve the report"
+   },
+   "evidence": [
+    {
+     "source": "minutes-2025-03-17",
+     "quote": "Approve the Annual Military Equipment Report per California State Assembly Bill No. 481."
+    }
+   ],
+   "checked": "2026-12-21",
+   "notes": "A report approved with no vote on renewing the ordinance; the ordinance's Section 5 itself promises that vote."
+  },
+  {
+   "element": "renewal_per_type_determination",
+   "subject": {
+    "id": "review-2025"
+   },
+   "outcome": "not_met",
+   "evidence": [
+    {
+     "source": "minutes-2025-03-17"
+    }
+   ],
+   "checked": "2026-12-21",
+   "notes": "No determination on any type."
+  },
+  {
+   "element": "renewal_vote",
+   "subject": {
+    "id": "review-2026"
+   },
+   "outcome": "not_met",
+   "facts": {
+    "instrument": "motion",
+    "on_consent": true,
+    "action": "approve the report"
+   },
+   "evidence": [
+    {
+     "source": "minutes-2026-03-16",
+     "quote": "Approve the Annual Military Equipment Report per California State Assembly Bill No. 481."
+    }
+   ],
+   "checked": "2026-12-21",
+   "notes": "A report approved with no vote on renewing the ordinance; the ordinance's Section 5 itself promises that vote."
+  },
+  {
+   "element": "renewal_per_type_determination",
+   "subject": {
+    "id": "review-2026"
+   },
+   "outcome": "not_met",
+   "evidence": [
+    {
+     "source": "minutes-2026-03-16"
+    }
+   ],
+   "checked": "2026-12-21",
+   "notes": "No determination on any type."
+  }
+ ],
+ "notes": "Phase 7 test agency, checked 12/21/2026. Scope: drones (§ 7070(c)(1) aerial). Robots, vehicles, launchers, rifles and munitions in Attachment A are not yet recorded. Page numbers are compiled-packet pages unless the source says otherwise."
+}
