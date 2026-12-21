@@ -1,0 +1,520 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/none-below/sm-alpr/assets/ab481/schema/agency.schema.json",
+  "title": "AB 481 per-agency record",
+  "description": "One file per agency: assets/ab481/agencies/<county>/<key>.json. Records hold facts with their sources, not judgments: a policy is a reference to the document, the equipment a policy lists is the list as written, and the equipment we know about is every unit, listing and event that names a model. Results score rubric elements against those facts. A missing result means not_assessed; a not_found result cites the searches that found nothing. Values that come from rubric.json (element ids, evidence kinds, agency kinds, outcomes) and cross-references between ids are checked by scripts/ab481_store.py, not here.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "agency", "sources"],
+  "properties": {
+    "schema": {"const": "ab481-agency/1"},
+    "agency": {"$ref": "#/$defs/agency"},
+    "sources": {
+      "description": "Every document, page, dataset or response a fact rests on. Other sections cite these by id.",
+      "type": "array",
+      "items": {"$ref": "#/$defs/source"}
+    },
+    "meetings": {
+      "description": "Governing-body hearings, committee meetings and community engagement meetings.",
+      "type": "array",
+      "items": {"$ref": "#/$defs/meeting"}
+    },
+    "policy_versions": {
+      "description": "Each proposed or adopted military equipment use policy (rubric grain policy_version).",
+      "type": "array",
+      "items": {"$ref": "#/$defs/policy_version"}
+    },
+    "approval_events": {
+      "description": "Each governing-body action approving a policy (rubric grain approval_event).",
+      "type": "array",
+      "items": {"$ref": "#/$defs/approval_event"}
+    },
+    "renewal_events": {
+      "description": "Each annual renewal vote under § 7071(e) (rubric grain renewal_event).",
+      "type": "array",
+      "items": {"$ref": "#/$defs/renewal_event"}
+    },
+    "annual_reports": {
+      "description": "Each annual military equipment report (rubric grain annual_report).",
+      "type": "array",
+      "items": {"$ref": "#/$defs/annual_report"}
+    },
+    "equipment_units": {
+      "description": "Individual pieces of equipment the agency holds or held: one aircraft, dock or robot each. Room for serials, FAA registrations and call signs as they turn up.",
+      "type": "array",
+      "items": {"$ref": "#/$defs/equipment_unit"}
+    },
+    "equipment_events": {
+      "description": "Acquisition-side acts (rubric grain acquisition_event) and disposals: requests, grants, donations, solicitations, quotes, contracts, purchases, leases, loans, trials, demos, 1033 transfers, surplus sales.",
+      "type": "array",
+      "items": {"$ref": "#/$defs/equipment_event"}
+    },
+    "deployments": {
+      "description": "Sets of uses (rubric grain deployment), summarized per source: a flight-log dataset, a CAD export, another agency's report of a use here. Single flights stay in the source dataset.",
+      "type": "array",
+      "items": {"$ref": "#/$defs/deployment"}
+    },
+    "concerns": {
+      "description": "Complaints or concerns submitted to the agency about military equipment, with a dated receipt. Only those the sender agreed to publish.",
+      "type": "array",
+      "items": {"$ref": "#/$defs/concern"}
+    },
+    "searches": {
+      "description": "Each look for a record, including those that found nothing. A not_found result must cite at least one.",
+      "type": "array",
+      "items": {"$ref": "#/$defs/search"}
+    },
+    "comparison": {
+      "description": "Third-party compilations (AFSC, EFF Atlas, DRONERESPONDERS). Shown next to our records and used to find leads; never used to set a fact or a result.",
+      "type": "array",
+      "items": {"$ref": "#/$defs/comparison"}
+    },
+    "results": {
+      "description": "Rubric outcomes. One per (element, subject). Absent = not_assessed.",
+      "type": "array",
+      "items": {"$ref": "#/$defs/result"}
+    },
+    "notes": {"type": "string"}
+  },
+  "$defs": {
+    "id": {
+      "description": "Unique within the file. Lowercase letters, digits and hyphens.",
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$"
+    },
+    "agency_key": {
+      "description": "Another agency's file stem, unique statewide.",
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$"
+    },
+    "type_id": {
+      "description": "An equipment model in the catalog: assets/ab481/equipment/<id>.json.",
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$"
+    },
+    "date": {
+      "description": "YYYY, YYYY-MM or YYYY-MM-DD: only as precise as the record.",
+      "type": "string",
+      "pattern": "^[0-9]{4}(-[0-9]{2}(-[0-9]{2})?)?$"
+    },
+    "day": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},
+    "url": {"type": "string", "pattern": "^https?://"},
+    "refs": {"type": "array", "items": {"$ref": "#/$defs/id"}, "uniqueItems": true},
+    "cite": {
+      "description": "A pointer into one source.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source"],
+      "properties": {
+        "source": {"$ref": "#/$defs/id"},
+        "page": {"type": ["string", "integer"], "description": "Page number, or a section, timestamp or field name."},
+        "quote": {"type": "string", "description": "Exact text, as written."}
+      }
+    },
+    "cites": {"type": "array", "items": {"$ref": "#/$defs/cite"}},
+    "listing": {
+      "description": "One line of equipment as a record names it. as_written keeps the record's words; type is our match to the catalog, null until matched or when the record gives only a category.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["as_written", "type"],
+      "properties": {
+        "as_written": {"type": "string"},
+        "type": {"oneOf": [{"$ref": "#/$defs/type_id"}, {"type": "null"}]},
+        "category": {
+          "description": "The § 7070(c) paragraph the record files it under, as the record gives it, e.g. 'c1'.",
+          "type": "string",
+          "pattern": "^c[0-9]{1,2}$"
+        },
+        "quantity": {"type": ["integer", "string", "null"], "description": "A number, or the record's words when it gives none ('several')."},
+        "quantity_sought": {"type": ["integer", "string", "null"]},
+        "cost": {"type": ["number", "string", "null"]},
+        "uses": {
+          "description": "Use counts as the record gives them, by purpose.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["purpose"],
+            "properties": {
+              "purpose": {"type": "string"},
+              "count": {"type": ["integer", "null"]}
+            }
+          }
+        },
+        "page": {"type": ["string", "integer"]},
+        "source": {"$ref": "#/$defs/id"},
+        "notes": {"type": "string"}
+      }
+    },
+    "listings": {"type": "array", "items": {"$ref": "#/$defs/listing"}},
+    "agency": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["key", "name", "kind", "county", "agency_id", "governing_body"],
+      "properties": {
+        "key": {"$ref": "#/$defs/agency_key", "description": "Must equal the file stem."},
+        "name": {"type": "string"},
+        "agency_id": {
+          "description": "agency_registry.json UUID. null only until the agency is added to the registry (registry_note says why).",
+          "type": ["string", "null"],
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "registry_note": {"type": "string"},
+        "ori": {"type": "array", "items": {"type": "string", "pattern": "^[A-Z]{2}[0-9A-Z]{7}$"}},
+        "kind": {"type": "string", "description": "A key of rubric.json agency_kinds."},
+        "county": {"type": "string", "description": "County name without 'County', e.g. 'San Mateo'."},
+        "website": {"$ref": "#/$defs/url"},
+        "governing_body": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["name"],
+          "properties": {
+            "name": {"type": "string"},
+            "meeting_portal": {"type": "string", "description": "id in assets/meeting_portals.json, when the body's meetings are indexed there."}
+          }
+        },
+        "contracting_agency": {"$ref": "#/$defs/agency_key", "description": "For a contract_city: the agency it contracts with."},
+        "contract": {"$ref": "#/$defs/cites", "description": "For a contract_city: the contract for services."},
+        "notes": {"type": "string"}
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "kind", "title"],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "kind": {"type": "string", "description": "A key of rubric.json evidence_kinds."},
+        "title": {"type": "string"},
+        "date": {"$ref": "#/$defs/date", "description": "The date on the document itself."},
+        "url": {"$ref": "#/$defs/url", "description": "Where the document itself is served."},
+        "found_at": {"$ref": "#/$defs/url", "description": "The page or portal it was found through, when that differs (agency page, packet, PRA portal)."},
+        "published_by": {"$ref": "#/$defs/agency_key", "description": "When another agency produced it (kind other_agency_record)."},
+        "meeting": {"$ref": "#/$defs/id", "description": "The meeting whose agenda or packet it belongs to."},
+        "item": {"type": "string", "description": "Agenda item number in that meeting."},
+        "dataset": {
+          "description": "For a source that is a dataset already in this repo: its path, so the data is joined rather than copied.",
+          "type": "string"
+        },
+        "archive": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "wayback": {"$ref": "#/$defs/url"},
+            "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+            "bytes": {"type": "integer"},
+            "fetched": {"$ref": "#/$defs/day"}
+          }
+        },
+        "file_dates": {
+          "description": "Dates inside the file (kind file_metadata evidence, read from the copy with this sha256).",
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "created": {"type": "string"},
+            "modified": {"type": "string"}
+          }
+        },
+        "pra": {
+          "description": "For records obtained by a Public Records Act request.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["request"],
+          "properties": {
+            "request": {"type": "string", "description": "The agency's request number."},
+            "agency": {"$ref": "#/$defs/agency_key", "description": "Who answered, when not this agency."},
+            "filed": {"$ref": "#/$defs/day"},
+            "answered": {"$ref": "#/$defs/day"},
+            "response": {"enum": ["records", "no_records", "withheld", "partial", "pending"]}
+          }
+        },
+        "notes": {"type": "string"}
+      }
+    },
+    "meeting": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "body", "date", "type"],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "body": {"type": "string", "description": "City Council, Board of Supervisors, a committee, or the agency (community meeting)."},
+        "date": {"$ref": "#/$defs/day"},
+        "type": {"enum": ["regular", "special", "adjourned", "study_session", "committee", "community"]},
+        "portal_meeting": {"type": "string", "description": "The meeting's id on the body's meeting portal."},
+        "venue": {"type": "string"},
+        "time": {"type": "string"},
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["item", "title"],
+            "properties": {
+              "item": {"type": "string"},
+              "title": {"type": "string", "description": "As written on the agenda."},
+              "on_consent": {"type": "boolean"},
+              "public_comment": {"type": ["integer", "null"], "description": "Speakers or written comments on the item, if counted."},
+              "sources": {"$ref": "#/$defs/refs"}
+            }
+          }
+        },
+        "notice": {
+          "description": "For community meetings: how and when it was announced.",
+          "type": "array",
+          "items": {"$ref": "#/$defs/cite"}
+        },
+        "sources": {"$ref": "#/$defs/refs", "description": "Agenda, minutes, video, packet."},
+        "notes": {"type": "string"}
+      }
+    },
+    "policy_version": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "stage", "sources"],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "stage": {"enum": ["proposed", "adopted"]},
+        "title": {"type": "string"},
+        "number": {"type": "string", "description": "The agency's policy number, e.g. 'Policy 709'."},
+        "date": {"$ref": "#/$defs/date", "description": "Date on the document."},
+        "effective": {"$ref": "#/$defs/date"},
+        "approved_by": {"$ref": "#/$defs/id", "description": "approval_events id, for an adopted version."},
+        "supersedes": {"$ref": "#/$defs/id"},
+        "lexipol_release": {"type": "string", "description": "Lexipol release stamp, if the manual carries one."},
+        "sources": {"$ref": "#/$defs/refs"},
+        "equipment_listed": {"$ref": "#/$defs/listings", "description": "Every equipment line, as written."},
+        "notes": {"type": "string"}
+      }
+    },
+    "approval_event": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "kind", "instrument", "hearings"],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "kind": {"enum": ["initial", "amendment", "retroactive"]},
+        "policy_version": {"$ref": "#/$defs/id"},
+        "instrument": {"enum": ["ordinance", "urgency_ordinance", "resolution", "motion", "minute_order", "board_action", "unknown"]},
+        "number": {"type": "string", "description": "Ordinance or resolution number."},
+        "adopted": {"$ref": "#/$defs/day"},
+        "vote": {"type": "string", "description": "As recorded, e.g. '5-0' or '4-1 (Smith no)'."},
+        "delegates_amendments_to_resolution": {"type": "boolean"},
+        "hearings": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["meeting", "action"],
+            "properties": {
+              "meeting": {"$ref": "#/$defs/id"},
+              "item": {"type": "string"},
+              "action": {"enum": ["introduced", "first_reading", "second_reading", "adopted", "continued", "tabled", "rejected", "discussed"]}
+            }
+          }
+        },
+        "equipment_approved": {"$ref": "#/$defs/listings", "description": "What this action approved, as written in the instrument or staff report."},
+        "sources": {"$ref": "#/$defs/refs"},
+        "notes": {"type": "string"}
+      }
+    },
+    "renewal_event": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "meeting", "instrument"],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "meeting": {"$ref": "#/$defs/id"},
+        "item": {"type": "string"},
+        "instrument": {"enum": ["ordinance", "resolution", "motion", "minute_order", "board_action", "unknown"]},
+        "number": {"type": "string"},
+        "result": {"enum": ["renewed", "not_renewed", "modified"]},
+        "vote": {"type": "string"},
+        "annual_report": {"$ref": "#/$defs/id", "description": "The report it acted on, if it names one."},
+        "types_named": {"$ref": "#/$defs/listings", "description": "Each type the action names, with action per type in notes."},
+        "sources": {"$ref": "#/$defs/refs"},
+        "notes": {"type": "string"}
+      }
+    },
+    "annual_report": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "year", "sources"],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "year": {"type": "integer", "description": "The calendar year it covers."},
+        "released": {"$ref": "#/$defs/day", "description": "First proven public release."},
+        "submitted": {
+          "description": "Where it reached the governing body.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["meeting"],
+          "properties": {
+            "meeting": {"$ref": "#/$defs/id"},
+            "item": {"type": "string"}
+          }
+        },
+        "community_meeting": {"$ref": "#/$defs/id"},
+        "equipment_reported": {"$ref": "#/$defs/listings"},
+        "complaints": {"$ref": "#/$defs/cite", "description": "What the report says about complaints or concerns, quoted."},
+        "audits_violations": {"$ref": "#/$defs/cite"},
+        "sources": {"$ref": "#/$defs/refs"},
+        "notes": {"type": "string"}
+      }
+    },
+    "equipment_unit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "type", "sources"],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "type": {"oneOf": [{"$ref": "#/$defs/type_id"}, {"type": "null"}]},
+        "as_written": {"type": "string", "description": "How the first source names it, when type is not yet matched."},
+        "serial": {"type": "string"},
+        "faa_registration": {"type": "string"},
+        "callsign": {"type": "string", "description": "The agency's name for it in logs, e.g. 'ROVER31'."},
+        "acquired": {"$ref": "#/$defs/id", "description": "equipment_events id."},
+        "disposed": {"$ref": "#/$defs/id", "description": "equipment_events id."},
+        "first_seen": {"$ref": "#/$defs/date"},
+        "last_seen": {"$ref": "#/$defs/date"},
+        "sources": {"$ref": "#/$defs/cites"},
+        "notes": {"type": "string"}
+      }
+    },
+    "equipment_event": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "kind", "date", "sources"],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "kind": {"enum": ["2576a_request", "grant", "donation", "rfp", "quote", "proposal_response", "contract", "purchase", "lease", "loan", "trial", "demo", "delivery", "disposal", "transfer_out", "other"]},
+        "date": {"$ref": "#/$defs/date"},
+        "date_basis": {"enum": ["actual", "estimated", "scheduled"], "description": "estimated for a quote's projected delivery, for example."},
+        "equipment": {"$ref": "#/$defs/listings"},
+        "vendor": {"type": "string"},
+        "amount": {"type": ["number", "null"]},
+        "funding": {"type": "string"},
+        "counterparty": {"type": "string", "description": "Donor, grantor, buyer or lender."},
+        "meeting": {"$ref": "#/$defs/id", "description": "When a governing body acted on it."},
+        "sources": {"$ref": "#/$defs/cites"},
+        "notes": {"type": "string"}
+      }
+    },
+    "deployment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "from", "to", "sources"],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "by_agency": {"$ref": "#/$defs/agency_key", "description": "Another agency's use in this one's jurisdiction (collaboration). Omitted for own use."},
+        "from": {"$ref": "#/$defs/date"},
+        "to": {"$ref": "#/$defs/date"},
+        "count": {"type": ["integer", "null"]},
+        "units": {"$ref": "#/$defs/refs", "description": "equipment_units ids the source names."},
+        "equipment": {"$ref": "#/$defs/listings", "description": "Models the source names, when no unit is identified."},
+        "purposes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["purpose", "count"],
+            "properties": {"purpose": {"type": "string"}, "count": {"type": "integer"}}
+          }
+        },
+        "sources": {"$ref": "#/$defs/cites"},
+        "notes": {"type": "string"}
+      }
+    },
+    "concern": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "submitted", "route", "receipt"],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "submitted": {"$ref": "#/$defs/day"},
+        "route": {"enum": ["email", "web_form", "mail", "phone", "in_person", "public_comment"]},
+        "to": {"type": "string", "description": "The published address or form it went to."},
+        "receipt": {"$ref": "#/$defs/id", "description": "Source of kind submission_receipt."},
+        "about": {"$ref": "#/$defs/listings"},
+        "response": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["date", "source"],
+          "properties": {"date": {"$ref": "#/$defs/day"}, "source": {"$ref": "#/$defs/id"}}
+        },
+        "notes": {"type": "string"}
+      }
+    },
+    "search": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "date", "looking_for", "places"],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "date": {"$ref": "#/$defs/day"},
+        "looking_for": {"type": "string", "description": "What record would settle it, e.g. 'adopted policy', 'CY2024 annual report', 'ordinance approving the policy'."},
+        "elements": {"type": "array", "items": {"type": "string"}, "description": "Rubric element ids the search bears on."},
+        "window": {
+          "description": "The period of records searched.",
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {"from": {"$ref": "#/$defs/date"}, "to": {"$ref": "#/$defs/date"}}
+        },
+        "places": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["where", "result"],
+            "properties": {
+              "where": {"enum": ["agency_site", "agency_site_search", "governing_body_site", "meeting_portal", "lexipol", "web_search", "wayback", "dataset", "pra", "other"]},
+              "url": {"$ref": "#/$defs/url"},
+              "query": {"type": "string"},
+              "result": {"enum": ["found", "nothing", "blocked", "error"]},
+              "capture": {"$ref": "#/$defs/id", "description": "Source id of a capture of what was seen (kind web_capture or pra_response)."}
+            }
+          }
+        },
+        "found": {"$ref": "#/$defs/refs", "description": "Source ids it turned up."},
+        "confidence": {"enum": ["low", "medium", "high"], "description": "How sure the search is complete. Rules: README (phase 6)."},
+        "notes": {"type": "string"}
+      }
+    },
+    "comparison": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["by", "url", "as_of", "values"],
+      "properties": {
+        "by": {"type": "string", "description": "Who compiled it, e.g. 'AFSC'."},
+        "url": {"$ref": "#/$defs/url"},
+        "as_of": {"$ref": "#/$defs/date"},
+        "values": {"type": "object", "description": "Their values, as they give them. Linked, not copied wholesale."},
+        "notes": {"type": "string"}
+      }
+    },
+    "result": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["element", "outcome", "checked"],
+      "properties": {
+        "element": {"type": "string", "description": "rubric.json element id."},
+        "subject": {
+          "description": "What the result is for, by the element's grain: the id of a policy_version, approval_event, renewal_event, annual_report, equipment_event or deployment, and/or an equipment type. Omitted for grain agency.",
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "id": {"$ref": "#/$defs/id"},
+            "type": {"$ref": "#/$defs/type_id"}
+          }
+        },
+        "outcome": {"type": "string", "description": "A key of rubric.json outcomes other than not_assessed."},
+        "facts": {"type": "object", "description": "The element's records that are not already elsewhere in the file (quotes, judgments). Dates and counts stay where they are recorded; days late are computed at build."},
+        "evidence": {"$ref": "#/$defs/cites"},
+        "searches": {"$ref": "#/$defs/refs"},
+        "checked": {"$ref": "#/$defs/day"},
+        "notes": {"type": "string"}
+      }
+    }
+  }
+}

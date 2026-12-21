@@ -1,0 +1,23 @@
+{
+  "schema": "ab481-agency/1",
+  "agency": {
+    "key": "example-town",
+    "name": "Town of Example",
+    "agency_id": null,
+    "registry_note": "Fictional contract city for tests.",
+    "kind": "contract_city",
+    "county": "Example",
+    "governing_body": {"name": "Example Town Council"},
+    "contracting_agency": "example-county-so",
+    "contract": [{"source": "police-services-contract", "page": 1}]
+  },
+  "sources": [
+    {"id": "police-services-contract", "kind": "contract_for_services", "title": "Agreement for law enforcement services with the Sheriff", "date": "2020-07-01"}
+  ],
+  "results": [
+    {"element": "contract_city_policy", "outcome": "not_found", "searches": ["search-town-policy"], "checked": "2026-12-01"}
+  ],
+  "searches": [
+    {"id": "search-town-policy", "date": "2026-12-01", "looking_for": "the town's own military equipment policy", "elements": ["contract_city_policy"], "places": [{"where": "meeting_portal", "query": "military equipment", "result": "nothing"}]}
+  ]
+}
