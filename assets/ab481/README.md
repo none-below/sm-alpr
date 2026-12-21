@@ -7,7 +7,7 @@ listed equipment (drones are first on the list, § 7070(c)(1)). It also requires
 the policy 30 days before any hearing, an annual report, a community meeting, and an
 annual renewal vote.
 
-This folder holds the source library and, in later steps, per-agency compliance records.
+This folder holds the source library, the rubric, and per-agency compliance records.
 The first county is San Mateo; the layout is statewide so other counties can be added.
 
 ## Files
@@ -63,3 +63,96 @@ list's unstable paging and links each holder to an agency in the registry.
 
 Copies of the documents themselves are kept outside the repo. The sha256 values let
 anyone confirm a fresh download matches what was read.
+
+## Per-agency records
+
+Each agency gets one file, and each equipment model gets one file, so parallel
+ingests never edit the same file. A build step joins them for the page.
+
+```
+agencies/<county>/<key>.json   one agency (schema/agency.schema.json)
+equipment/<id>.json            one manufacturer model (schema/equipment.schema.json)
+```
+
+`<county>` is the county name in lowercase with hyphens (`san-mateo`). `<key>` is the
+agency's file name and must be unique statewide, because other files point to it:
+`<place>-pd` for a city police department, `<county>-county-so` for a sheriff,
+`<county>-county-da` and `<county>-county-probation`, and the bare place name for a
+contract city (`half-moon-bay`). Inside, `agency_id` links the record to
+`assets/agency_registry.json`. It is null only for an agency the registry doesn't
+have yet, with `registry_note` saying so.
+
+### What a file holds
+
+The files store facts and where they came from, not verdicts. Instead of "has a
+policy: true", the file has the policy document as a source and a `policy_versions`
+entry that cites it. Instead of "the policy lists the drones: true", the policy entry
+lists each equipment line as written, and the drones we know about come from every
+other record that names a model. The page compares the two.
+
+- `sources`: every document, page, dataset or records-request response a fact rests
+  on, with its URL, the page it was found through, its Wayback capture and the sha256
+  of our copy. Records obtained by request carry the request number and whether the
+  answer was records, no records or a withholding. Other sections cite sources by id,
+  with a page and the exact words where that matters.
+- `meetings`: hearings, committee meetings and community meetings, with agenda items,
+  whether an item was on consent, and their agendas, minutes and videos.
+- `policy_versions`, `approval_events`, `renewal_events`, `annual_reports`: one entry
+  per policy version, approval, renewal vote and yearly report. These are the rubric's
+  grains, so a result can point at exactly one of them.
+- `equipment_units`: single pieces of equipment, with room for serial numbers, FAA
+  registrations and call signs as they turn up.
+- `equipment_events`: quotes, grants, donations, purchases, trials, deliveries,
+  1033 transfers, surplus sales. A date taken from a quote's delivery schedule is
+  marked `estimated`.
+- `deployments`: uses summarized per source (a flight-log dataset, a CAD export,
+  another agency's report of a use here). Single flights stay in the dataset.
+- `concerns`: complaints or concerns sent to the agency, each with a dated receipt.
+  Only ones whose sender agreed to publish them go here.
+- `searches`: each time we looked for a record, where, with what query, and what
+  came back, including the searches that found nothing.
+- `comparison`: values from third-party compilations (AFSC, EFF's Atlas,
+  DRONERESPONDERS). Shown next to our records and used to find leads. They never set
+  a fact or a result.
+- `results`: rubric outcomes, one per element and subject.
+
+Every equipment line keeps the record's own words (`as_written`) and our match to
+the catalog (`type`). `type` stays null until the model is known, for example when a
+record says only "drones". Under AB 481 a type is a model number (§ 7070(f)), so the
+catalog is keyed by model.
+
+### Results
+
+A result names a rubric element, the subject it is about, an outcome, what it rests
+on, and the date it was checked. The subject depends on the element's grain: none for
+grain `agency`, a catalog model for `equipment_type`, or the id of a policy version,
+approval, renewal, report, equipment event or deployment. Elements marked `per_type`
+add a model to the subject.
+
+- No result means `not_assessed`. It is never stored.
+- `not_found` must cite the searches that found nothing. That is how "we haven't
+  looked" stays apart from "we looked and found nothing". How much searching a
+  `not_found` needs is phase 6's question.
+- `met`, `partial`, `not_met` and `indeterminate` must cite evidence.
+- `facts` holds only what the file doesn't already record elsewhere: quotes, and
+  readings like "the policy assigns the complaint procedure but doesn't state it".
+  Dates and counts stay where they are recorded, and days late are worked out at
+  build time, so a corrected date fixes every result that uses it.
+
+### Data that stays where it is
+
+Data the repo already archives is joined by `agency_id`, not copied: FAA Part 91
+waivers (`assets/faa.gov/part91_waivers/`), Skydio flight-log services
+(`assets/cloud.skydio.com/`), and meeting portals (`assets/meeting_portals.json`).
+When a result rests on one of these, a source points at it with `dataset`.
+
+### Checks
+
+`uv run python scripts/ab481_store.py` checks every file. JSON Schema checks each
+file's shape. The script then checks what a schema can't see: every id a record
+points to exists and is in the right section, values that come from `rubric.json`
+(element ids, outcomes, evidence kinds, agency kinds) are current, each result's
+subject fits its element's grain, and agency keys and registry ids resolve.
+`tests/test_ab481_store.py` runs it on a worked example: a fictional city, sheriff
+and contract town with fictional drone models, in `tests/fixtures/ab481/`. It uses
+every section, so it is the place to look for how a record is written.

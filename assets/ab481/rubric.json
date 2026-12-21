@@ -1,6 +1,6 @@
 {
   "schema": "ab481-rubric/1",
-  "updated": "2026-12-17",
+  "updated": "2026-12-21",
   "about": "The AB 481 requirements (Gov. Code §§ 7070–7072) broken into discrete elements that can each be checked against records for one agency. Each element names the statute text it comes from, who owes it (the agency or its governing body), what it is checked against (its grain), the records that can settle it, and how to decide it. Readings of unsettled points are listed under 'decisions' and referenced by id. Library ids in 'basis' point to library.json. Per-agency results are stored separately (see README).",
   "statute": "law/gov_7070-7075_2026-12-17.txt",
   "recording": "Results store the fine-grained facts (the instrument used, the meeting type, each date, days late, counts from each source), not just the outcome. The page reduces them for display (for example ordinance = green, resolution = yellow; or a true/false), and the reduction can change without re-checking anything. Elements list the facts to store under 'records'.",
@@ -233,6 +233,17 @@
       "basis": [],
       "status": "decided",
       "decided": "2026-12-17"
+    },
+    {
+      "id": "complaint_procedure_stated",
+      "question": "Does a policy that assigns someone to establish the complaint procedure meet § 7070(d)(7)?",
+      "decision": "No. § 7070(d)(7) requires the policy itself to state the procedure by which the public may submit complaints or concerns, and how the agency will ensure a timely response. A clause that only lists establishing that procedure among a coordinator's duties assigns the work but states no procedure. Each half (a way to submit, a response commitment) is recorded as stated, assigned or absent, and assigned scores as absent. A policy whose only text on the subject assigns both halves is not_met.",
+      "basis": [
+        "gov-7070",
+        "cadoj-2024-dle-13"
+      ],
+      "status": "decided",
+      "decided": "2026-12-21"
     }
   ],
   "groups": [
@@ -864,13 +875,15 @@
       "evidence": [
         "policy"
       ],
-      "test": "Both parts: a way to submit, and a response commitment. Either alone is partial.",
+      "test": "Both parts: a way to submit, and a response commitment. Either alone is partial. A clause that only assigns someone to establish a part does not state it (decision complaint_procedure_stated).",
       "automation": "assisted",
-      "decisions": [],
+      "decisions": [
+        "complaint_procedure_stated"
+      ],
       "records": [
-        "present: yes | partial | no",
-        "quote and page",
-        "figures given (quantity, lifespan, costs) where the element asks for them"
+        "submission: stated | assigned | absent",
+        "response_commitment: stated | assigned | absent",
+        "quote and page for each"
       ]
     },
     {
@@ -893,6 +906,33 @@
         "url",
         "found (yes/no)",
         "capture"
+      ]
+    },
+    {
+      "id": "complaint_channel_published",
+      "group": "policy",
+      "tier": "requirement",
+      "cite": "§ 7070(d)(7)",
+      "owner": "agency",
+      "grain": "agency",
+      "requirement": "The public can find a concrete way to submit a complaint or concern about military equipment: the procedure the policy must state exists where the public looks for it.",
+      "evidence": [
+        "agency_page",
+        "web_capture",
+        "policy"
+      ],
+      "test": "At each check, the agency's military equipment page or its posted policy names a concrete route for military equipment complaints or concerns (a form, email address, phone number or mailing address). A link only to the general personnel-complaint process, which never mentions military equipment, is partial. No route is not_met.",
+      "automation": "assisted",
+      "decisions": [
+        "complaint_procedure_stated"
+      ],
+      "records": [
+        "check_date",
+        "url",
+        "capture",
+        "route: form | email | phone | mail | in_person | none",
+        "scope: military_equipment | general_complaints | none",
+        "route text as written"
       ]
     },
     {
@@ -984,6 +1024,27 @@
         "present: yes | partial | no",
         "quote and page",
         "figures given (quantity, lifespan, costs) where the element asks for them"
+      ]
+    },
+    {
+      "id": "known_concern_reported",
+      "group": "report",
+      "tier": "requirement",
+      "cite": "§ 7072(a)(2); § 7070(d)(7)",
+      "owner": "agency",
+      "grain": "annual_report",
+      "requirement": "A complaint or concern the agency is known to have received during the year appears in that year's summary of complaints, and got a timely response.",
+      "evidence": [
+        "submission_receipt",
+        "annual_report"
+      ],
+      "test": "Only for concerns with a dated receipt showing the agency received them in the report's calendar year. The report summarizes the concern = met. The report says none were received, or leaves it out = not_met. No receipt, or none in that year = not_applicable. Record the response date for the timely-response half. A missing response is shown with the result but does not change it.",
+      "automation": "manual",
+      "decisions": [],
+      "records": [
+        "concern refs (submission date, route, receipt)",
+        "response_date",
+        "report quote and page"
       ]
     },
     {
@@ -1269,6 +1330,27 @@
         "where_found",
         "agency_site_links (yes/no)"
       ]
+    },
+    {
+      "id": "no_complaints_no_channel",
+      "group": "flags",
+      "tier": "flag",
+      "cite": "§ 7070(d)(7); § 7072(a)(2)",
+      "owner": "agency",
+      "grain": "annual_report",
+      "requirement": "The report says no complaints or concerns were received in a year when no published route existed for submitting them.",
+      "evidence": [
+        "annual_report",
+        "agency_page",
+        "web_capture"
+      ],
+      "test": "The report states no complaints or concerns for the year, and every check of complaint_channel_published within that year found no route or only the general complaint process. A zero with no route to complain is not evidence of no concerns.",
+      "automation": "auto",
+      "decisions": [],
+      "records": [
+        "report quote and page",
+        "complaint_channel_published checks in the year"
+      ]
     }
   ],
   "evidence_kinds": {
@@ -1298,6 +1380,7 @@
     "cad_record": "A dispatch (CAD) record.",
     "pra_response": "Records or a response produced under the Public Records Act, including a statement that no records exist.",
     "other_agency_record": "A record from a different agency (for example its annual report listing equipment it deployed here).",
-    "federal_property_record": "A federal surplus-property record (DLA LESO 1033 holdings or shipments file) naming the agency."
+    "federal_property_record": "A federal surplus-property record (DLA LESO 1033 holdings or shipments file) naming the agency.",
+    "submission_receipt": "A dated record that a complaint or concern reached the agency: a sent email with its delivery record, a form confirmation, a mail receipt, or the agency's acknowledgment."
   }
 }
