@@ -1,0 +1,42 @@
+{
+  "title": "Peregrine Sharing Framework, data-platform connections, and Axon ALPR retention and sharing settings",
+  "summary": "Opens by citing the Third-Party Data Sharing Authorization the Chief of Police signed with Peregrine Technologies on September 3, 2026, whose Section 1.A makes a written \"Sharing Framework\" a precondition to activating data sharing; Exhibit A of the County of San Mateo's Peregrine agreement, which lists the Department's sources as \"CAD; RMS; Axon Evidence; Axon LPR; and Skydio\"; and Axon's October 2, 2026 product-update email produced under W013585 (\"You can now share ALPR data with other Axon LPR customers\"). Covers January 1, 2026 to the search date, and treats records in the Department's own Flock, Axon and Peregrine accounts as Department records.\n\nItem 1 asks for the Sharing Framework in each version. Item 2 asks for records of the Department data sources connected to Peregrine, including any Flock or Axon source. Items 3 and 4 ask for any integration, API connection, credential or service account through which Peregrine or another outside platform receives data from, or searches through, the Department's Flock account (3) or Axon account (4). Item 5 asks for the ALPR read and hit retention periods configured in Axon since September 1, 2026. Items 6 and 7 ask for the lists of agencies the Department shares data with, or receives it from, through Axon (6) and Peregrine (7). Item 8 asks for Policy 463.8 requests, approvals or determinations for sharing through Axon or Peregrine. Items 9 and 10 ask for the designation of the Department's Peregrine Manager (Section 3.A) and the Manager's reviews of audit information (Section 3.F). Item 11 asks for any notice scheduling the community meeting on ALPRs that the City Council required on October 5, 2026 when it approved Amendment No. 1 to the Axon agreement.\n\nItems 1 and 8-10 quote the requirement each rests on and say what a \"no responsive records\" answer would mean. The request asks for records item by item as they become available.",
+  "tags": [
+    "axon-alpr",
+    "external-sharing",
+    "policy-463",
+    "council-authorization"
+  ],
+  "policy_promises": [
+    {
+      "policy": "Peregrine Third-Party Data Sharing Authorization (September 3, 2026), Section 1.A",
+      "quote": "The Sharing Framework is a precondition to enabling and implementing data sharing in the Peregrine Platform and must be finalized prior to the activation of the data sharing feature.",
+      "tests": "Whether a written Sharing Framework exists (item 1), and so whether sharing was activated with or without it."
+    },
+    {
+      "policy": "463.8 (September 11, 2026 version), Approval Criteria",
+      "quote": "Before approving a network-sharing relationship, the ALPR Program Administrator shall determine that: ... (e) A written agreement or documented authorization governing the network-sharing relationship has been executed and approved by the Department.",
+      "tests": "Whether any sharing through Axon or Peregrine went through a written Policy 463.8 request, approval or determination (item 8)."
+    },
+    {
+      "policy": "Peregrine Third-Party Data Sharing Authorization, Section 3.A",
+      "quote": "Agency shall designate an Authorized User with administrative privileges to govern its Law Enforcement Data-sharing policy (the 'Manager').",
+      "tests": "Whether the Department has a written designation of its Manager (item 9)."
+    },
+    {
+      "policy": "Peregrine Third-Party Data Sharing Authorization, Section 3.F",
+      "quote": "Manager (or their designees) will conduct routine reviews of all audit information.",
+      "tests": "Whether any review of Peregrine audit information has been recorded (item 10)."
+    }
+  ],
+  "prior_pra_refs": [
+    {
+      "ref": "W013585-100626",
+      "relation": "evidence-source",
+      "note": "Produced Axon's October 2, 2026 \"Axon ALPR Product Updates\" email to the Department, quoted in the request's opening."
+    }
+  ],
+  "filed_because": "To find out how the Department's ALPR and records data reach Peregrine and other outside platforms, which agencies the Department shares with through Axon and Peregrine, how long Axon keeps plate reads, and whether the written sharing controls that the Peregrine authorization and Policy 463.8 call for exist.",
+  "status_override": null,
+  "notes": "Filed 2026-12-20 9:53 PM on GovQA; auto-acknowledged and forwarded to department(s). 10-day determination due Wednesday 2026-12-30."
+}
