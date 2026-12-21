@@ -14,6 +14,14 @@ on:
       slugs:
         description: 'Specific slug(s) to crawl, space-separated. Bypasses --all/--batch/--max-age when set.'
         default: ''
+      delay:
+        description: 'Seconds between portal requests (--delay; jittered x0.7-1.3)'
+        type: number
+        default: 1
+      timeout:
+        description: 'Job timeout in minutes (GitHub max 360). A timeout skips the commit, so leave room past the crawl.'
+        type: number
+        default: 360
 
 concurrency:
   group: flock-refresh
@@ -29,6 +37,8 @@ jobs:
   refresh:
     environment: automation
     runs-on: ubuntu-24.04  # not -latest: Playwright 1.58 refuses ubuntu-26.04 ("does not support ffmpeg"), seen 2026-10-27
+    # Scheduled runs have no inputs and keep GitHub's 360-minute default.
+    timeout-minutes: ${{ inputs.timeout || 360 }}
     steps:
       - name: Free runner disk
         # The full checkout is ~10 GB (a 5 GB pack plus a working tree of raw
@@ -142,6 +152,8 @@ jobs:
         env:
           # Chrome writes a net-log here; kept below only if a navigation failed.
           FLOCK_NETLOG: /tmp/chrome-netlog.json
+          # Scheduled runs have no inputs, so this falls back to 1s.
+          CRAWL_DELAY: ${{ inputs.delay || 1 }}
         run: |
           # pipefail is load-bearing: without it `| tee` reports tee's exit
           # status and the crawler's non-zero "everything failed" code is
@@ -156,13 +168,13 @@ jobs:
             # shellcheck disable=SC2086
             uv run python scripts/flock_transparency.py crawl \
               ${{ inputs.slugs }} \
-              --delay 1 | tee /tmp/crawl.log || rc=$?
+              --delay "$CRAWL_DELAY" | tee /tmp/crawl.log || rc=$?
           else
             uv run python scripts/flock_transparency.py crawl \
               --all \
               --batch ${{ inputs.batch_size || '3' }} \
               --max-age ${{ inputs.max_age || '7' }} \
-              --delay 1 | tee /tmp/crawl.log || rc=$?
+              --delay "$CRAWL_DELAY" | tee /tmp/crawl.log || rc=$?
           fi
           echo "rc=$rc" >> "$GITHUB_OUTPUT"
           if grep -q "navigation failed" /tmp/crawl.log; then
