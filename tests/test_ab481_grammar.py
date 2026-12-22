@@ -9,7 +9,7 @@ scripts/verify_ab481_grammar.js generates thousands of them and checks the
 text; this runs it under pytest. Skipped when Node is unavailable (CI
 installs it).
 
-The Bay Area directory (docs/data/ab481_directory.json) and the statewide
+The researched directory (docs/data/ab481_directory.json) and the statewide
 file (docs/data/ab481_statewide.json, from scripts/ab481_statewide.py) are
 checked for records the page would render wrongly, and together they must
 place every incorporated city in California exactly once.
@@ -29,7 +29,8 @@ DIRECTORY = ROOT / "docs" / "data" / "ab481_directory.json"
 STATEWIDE = ROOT / "docs" / "data" / "ab481_statewide.json"
 PLACES = ROOT / "assets" / "census.gov" / "st06_ca_place2020.txt"
 TO_TYPES = {"email", "web_form", "contact_page", "mail", None}
-COUNTIES = {"Alameda", "Contra Costa", "Marin", "Napa", "San Francisco", "San Mateo", "Santa Clara", "Solano", "Sonoma"}
+# A county is researched (in the directory) or not (in the statewide file), never both.
+COUNTIES = {a["county"] for a in json.loads(DIRECTORY.read_text())["agencies"]}
 
 
 @pytest.mark.skipif(shutil.which("node") is None, reason="node not installed")
@@ -47,8 +48,8 @@ def test_directory_records_render_cleanly():
 
 
 def test_statewide_records_render_cleanly():
+    # Empty once every county is researched (tracker #69); kept for re-checks.
     agencies = json.loads(STATEWIDE.read_text())["agencies"]
-    assert agencies
     check_records(agencies)
     for a in agencies:
         # No addresses yet: the page says to use the contact page.

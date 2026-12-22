@@ -310,7 +310,7 @@
     }
   }
 
-  // ---- Directory: researched Bay Area addresses (data/ab481_directory.json)
+  // ---- Directory: researched addresses (data/ab481_directory.json)
   // and the rest of the state without addresses (data/ab481_statewide.json,
   // from scripts/ab481_statewide.py). Same record shape in both. ----
   // A "choice" is a place a resident might live: a city with its own police,
@@ -462,7 +462,7 @@
     if (!q.trim()) { hideResults(); return; }
     const hits = matches(q);
     if (!hits.length) {
-      list.append(el("li", { class: "none" }, "No Bay Area match. Fill in the fields below yourself."));
+      list.append(el("li", { class: "none" }, "No match. Fill in the fields below yourself."));
     }
     hits.forEach(({ c, i }, n) => {
       const li = el("li", { role: "option", id: `res-${n}`, "data-idx": String(i), "aria-selected": "false" },
@@ -536,7 +536,7 @@
     if (fromSearch) $("f-search").blur();
   }
 
-  // Before a department is picked (or outside the Bay Area): say where to
+  // Before a department is picked (or with no match): say where to
   // find the addresses instead of leaving the spot by the subject empty.
   function genericDest() {
     const d = $("dest-send");
