@@ -247,3 +247,16 @@ subject fits its element's grain, and agency keys and registry ids resolve.
 `tests/test_ab481_store.py` runs it on a worked example: a fictional city, sheriff
 and contract town with fictional drone models, in `tests/fixtures/ab481/`. It uses
 every section, so it is the place to look for how a record is written.
+
+`uv run python scripts/ab481_verify_quotes.py` checks that each `quote` is in the
+document its source names, on the cited page. It works from the record alone: it
+downloads each source from its `url` and keeps it only if the bytes match
+`archive.sha256`, or fetches a Wayback capture in its original bytes, then reads
+the text with pdftotext. A quote in a table cell matches when its words appear in
+order with the other columns' words between them. Pages that are images (scans,
+tables pasted as pictures) are read with tesseract, which may misread a letter
+but not a number. A source changed since it was recorded, a quote on another
+page, or a quote not found fails the run. `--docs DIR` uses local copies, matched
+by sha256, before downloading. It needs the network, so CI runs only its tests
+(`tests/test_ab481_verify_quotes.py`). Run it after any edit that adds or changes
+a quote.
