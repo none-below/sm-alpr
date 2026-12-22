@@ -19,8 +19,8 @@ import ab481_verify_quotes as vq  # noqa: E402
 
 
 def test_norm_ignores_typography_and_line_breaks():
-    assert vq.norm("the Department’s  mission – of\nprotect-\ning") == "the department's mission - of protecting"
-    assert vq.norm("ﬁrst") == "first"
+    assert vq.norm("the Department\u2019s  mission \u2013 of\nprotect-\ning") == "the department's mission - of protecting"
+    assert vq.norm("\ufb01rst") == "first"
 
 
 def test_table_match_reads_a_cell_across_interleaved_columns():
