@@ -17,8 +17,10 @@ const T = globalThis.AB481Text;
 const FULL = { AGENCY: "Springfield Police Department", BODY: "city council", PLACE: "Springfield", DATE: "December 18, 2026", YEAR: "2026", NAME: "Pat Example", CONTACT: "" };
 const BLANK = { AGENCY: "", BODY: "", PLACE: "", DATE: "December 18, 2026", YEAR: "2026", NAME: "", CONTACT: "" };
 const SHERIFF = { AGENCY: "Springfield County Sheriff's Office", BODY: "", PLACE: "", DATE: "December 18, 2026", YEAR: "2026", NAME: "Pat", CONTACT: "pat@example.com" };
-// Plus every agency in the Bay Area directory, as the finder fills it in.
-const DIR = require(path.join(__dirname, "..", "docs", "data", "ab481_directory.json"));
+// Plus every agency the finder can fill in: the Bay Area directory and the
+// rest of the state.
+const DIR = { agencies: ["ab481_directory.json", "ab481_statewide.json"]
+  .flatMap((f) => require(path.join(__dirname, "..", "docs", "data", f)).agencies) };
 const REAL = DIR.agencies.map((a) => ({ AGENCY: a.name, BODY: a.body, PLACE: a.place, DATE: "December 18, 2026", YEAR: "2026", NAME: "Pat", CONTACT: "" }));
 const FORMS = [FULL, BLANK, SHERIFF, ...REAL];
 const ASK_IDS = T.ASKS.map((a) => a.id);
@@ -142,6 +144,7 @@ for (let i = 0; i < 400; i++) {
     ["Napa Police Department", "Napa County"], ["Alameda Police Department", "Alameda County"],
     ["San Mateo Police Department", "San Mateo County SO"], ["Santa Clara Police Department", "Santa Clara County"],
     ["San Francisco Police Department", "San Francisco Sheriff"], ["Alameda Police Department", "Alameda County District Attorney"],
+    ["Kingsburg Police Department", "King City Police Department"], ["Coronado Police Department", "Corona Police Department"],
   ];
   for (const [a, b] of keep) if (!T.sameDepartment(a, b)) problems.push(["small edit clears addresses", a, b]);
   for (const [a, b] of clear) if (T.sameDepartment(a, b)) problems.push(["other department keeps addresses", a, b]);
