@@ -1,0 +1,3428 @@
+{
+  "crawled_slug": "san-mateo-ca-pd",
+  "crawled_name": "San Mateo CA PD",
+  "archived_date": "2026-12-22",
+  "whats_detected": "License Plates, Vehicles",
+  "whats_not_detected": "Facial recognition, People, Gender, Race",
+  "acceptable_use_policy": "Data is used for law enforcement purposes only. Data is owned by San Mateo CA PD and is never sold to 3rd parties.",
+  "prohibited_uses": "Immigration enforcement, traffic enforcement, harrassment or intimidation, usage based solely on a protected class (i.e. race, sex, religion), Personal use.",
+  "access_policy": "All system access requires a valid reason and is stored indefinitely.",
+  "hotlist_policy": "Hotlist hits are required to be human verified prior to action.",
+  "sharing_with_partners": "",
+  "sharing_restrictions": "",
+  "data_retention_days": 30,
+  "camera_count": 65,
+  "hotlists_alerted_on": "California SVS, NCMEC Amber Alert",
+  "vehicles_detected_30d": 1287537,
+  "hotlist_hits_30d": 3997,
+  "searches_30d": null,
+  "sharing_outbound": [
+    "Belmont CA PD",
+    "Brisbane CA PD",
+    "California Highway Patrol",
+    "East Palo Alto CA PD",
+    "Foster City CA PD",
+    "Hillsborough CA PD",
+    "Menlo Park CA PD",
+    "Palo Alto CA PD",
+    "San Bruno CA PD",
+    "San Mateo County CA SO",
+    "South San Francisco CA PD"
+  ],
+  "sharing_inbound": [],
+  "sharing_outbound_section_present": true,
+  "sharing_inbound_section_present": false,
+  "sharing_outbound_declared_none": false,
+  "overview": "San Mateo CA PD uses Flock Safety technology to capture objective evidence without compromising on individual privacy. San Mateo CA PD utilizes retroactive search to solve crimes after they've occurred. Additionally, San Mateo CA PD utilizes real time alerting of hotlist vehicles to capture wanted criminals. In an effort to ensure proper usage and guardrails are in place, they have made the below policies and usage statistics available to the public.\n\nCommunity Impact\nData & Usage Summary",
+  "policy_info": "San Mateo PD Full Policy Manual can be found at the following link: https://www.cityofsanmateo.org/DocumentCenter/View/79089/San-Mateo-PD-Policy-Manual",
+  "alpr_policy": "https://www.cityofsanmateo.org/DocumentCenter/View/107284/Automated-License-Plate-Readers-ALPRs-Policy-463",
+  "alpr_sop": "https://www.cityofsanmateo.org/DocumentCenter/View/102451/Automated-License-Plate-Reader-Operating-Procedure",
+  "additional_info": "",
+  "download_csv": "",
+  "search_audit": "Download to view searches performed over the last 30 days.\n\nDownload CSV\nMore Info",
+  "delivery_address": "",
+  "sharing_info": "",
+  "success_stories": "",
+  "disclaimer": "",
+  "california_svs": "",
+  "sb54": "",
+  "last_updated": "",
+  "restrictions_on_deployment": "",
+  "crawled_at": "2026-12-22T04:59:27.737046+00:00",
+  "search_audit_csv": [
+    {
+      "id": "89f53fb7-02f7-4ac5-a9e0-5903236c8fc2",
+      "userId": "***",
+      "searchDate": "2026-11-21T00:35:04.457Z",
+      "networkCount": "1",
+      "offenseType": "Larceny/Theft Offenses"
+    },
+    {
+      "id": "bed913d2-9edc-4569-a9d5-739701e67486",
+      "userId": "***",
+      "searchDate": "2026-11-21T00:44:32.299Z",
+      "networkCount": "553",
+      "offenseType": "Hit and Run/Car Accident"
+    },
+    {
+      "id": "c7290043-6a03-4af4-b29d-354bb62ef9bd",
+      "userId": "***",
+      "searchDate": "2026-11-21T00:44:44.443Z",
+      "networkCount": "553",
+      "offenseType": "Hit and Run/Car Accident"
+    },
+    {
+      "id": "d4221dc3-529f-47c9-a8eb-f4f80cddccff",
+      "userId": "***",
+      "searchDate": "2026-11-21T01:13:41.483Z",
+      "networkCount": "553",
+      "offenseType": "Hit and Run/Car Accident"
+    },
+    {
+      "id": "6f9f8c93-4618-4275-b036-51e07a7404ba",
+      "userId": "***",
+      "searchDate": "2026-11-21T01:16:14.669Z",
+      "networkCount": "553",
+      "offenseType": "Hit and Run/Car Accident"
+    },
+    {
+      "id": "6fc4da18-469f-4d90-a28d-45e961fbafe3",
+      "userId": "***",
+      "searchDate": "2026-11-21T07:58:03.870Z",
+      "networkCount": "553",
+      "offenseType": "Hit and Run/Car Accident"
+    },
+    {
+      "id": "2961e7b7-1ccd-43fe-acea-3d7706c5e69d",
+      "userId": "***",
+      "searchDate": "2026-11-21T20:33:37.373Z",
+      "networkCount": "3",
+      "offenseType": "Larceny/Theft Offenses"
+    },
+    {
+      "id": "9f0a26c0-a2db-4a29-b054-5253aff5d4e8",
+      "userId": "***",
+      "searchDate": "2026-11-22T01:02:34.737Z",
+      "networkCount": "2",
+      "offenseType": "Larceny/Theft Offenses"
+    },
+    {
+      "id": "b59e5c1a-780f-4838-99c0-62925ba532e2",
+      "userId": "***",
+      "searchDate": "2026-11-22T01:05:14.166Z",
+      "networkCount": "552",
+      "offenseType": "Wanted Person (Arrest Warrant/Fugitive)"
+    },
+    {
+      "id": "7ba54928-7f9b-4b9b-8292-0dcf02386047",
+      "userId": "***",
+      "searchDate": "2026-11-22T10:23:03.580Z",
+      "networkCount": "553",
+      "offenseType": "Criminal Motor Vehicle Offense (incl. Road Rage/Reckless)"
+    },
+    {
+      "id": "94261331-cb55-428b-8124-0653fb86d616",
+      "userId": "***",
+      "searchDate": "2026-11-22T19:30:09.117Z",
+      "networkCount": "553",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "f7c59042-7c84-4aed-87de-2056db3c188f",
+      "userId": "***",
+      "searchDate": "2026-11-22T19:39:51.533Z",
+      "networkCount": "1",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "553023a4-dbd9-4c70-a035-a348ffc401da",
+      "userId": "***",
+      "searchDate": "2026-11-22T19:43:05.481Z",
+      "networkCount": "3",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "b0bf901b-ac3c-47e7-a656-fdbe04289ee6",
+      "userId": "***",
+      "searchDate": "2026-11-22T20:06:20.217Z",
+      "networkCount": "553",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "4ef81cbe-c101-4bff-89f5-48000dc9c4ee",
+      "userId": "***",
+      "searchDate": "2026-11-22T20:16:39.378Z",
+      "networkCount": "3",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "e2cea6f8-2b41-43b9-b8b1-34e7104f4f1b",
+      "userId": "***",
+      "searchDate": "2026-11-22T20:41:24.086Z",
+      "networkCount": "553",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "758768e0-c041-47aa-bb07-e32b04ecc39d",
+      "userId": "***",
+      "searchDate": "2026-11-22T21:00:05.083Z",
+      "networkCount": "3",
+      "offenseType": "Larceny/Theft Offenses"
+    },
+    {
+      "id": "60033de3-ec5a-45b2-bcfd-771a30f18319",
+      "userId": "***",
+      "searchDate": "2026-11-22T21:58:40.879Z",
+      "networkCount": "3",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "d4c94bb5-6961-436f-90c8-8cd68f14c168",
+      "userId": "***",
+      "searchDate": "2026-11-22T22:00:31.617Z",
+      "networkCount": "553",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "33503bd7-7ffc-430b-b10a-da58873d974f",
+      "userId": "***",
+      "searchDate": "2026-11-22T23:03:26.280Z",
+      "networkCount": "553",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "ffc60981-d7bc-4021-a495-e2ffd8e5e572",
+      "userId": "***",
+      "searchDate": "2026-11-22T23:34:53.941Z",
+      "networkCount": "553",
+      "offenseType": "Hit and Run/Car Accident"
+    },
+    {
+      "id": "37db0b73-8198-4443-8b4a-6182f3f1b3a2",
+      "userId": "***",
+      "searchDate": "2026-11-23T00:22:05.101Z",
+      "networkCount": "553",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "e7d65774-0779-4f24-bc1f-054bd652eaed",
+      "userId": "***",
+      "searchDate": "2026-11-23T00:32:41.916Z",
+      "networkCount": "553",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "a9bc109f-70ec-4ed9-a96e-02c52bdbd5e8",
+      "userId": "***",
+      "searchDate": "2026-11-23T00:46:25.669Z",
+      "networkCount": "10",
+      "offenseType": "Robbery"
+    },
+    {
+      "id": "b0d12513-fde8-4f77-9c89-f7e6ae6844ef",
+      "userId": "***",
+      "searchDate": "2026-11-23T01:19:50.455Z",
+      "networkCount": "3",
+      "offenseType": "Robbery"
+    },
+    {
+      "id": "baed6df6-f371-429c-8aa2-53e075a602e9",
+      "userId": "***",
+      "searchDate": "2026-11-23T01:21:38.049Z",
+      "networkCount": "1",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "b50b8c9e-cbaf-44fd-b38b-3f8043a0a4fa",
+      "userId": "***",
+      "searchDate": "2026-11-23T04:09:04.408Z",
+      "networkCount": "3",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "1e8f4c0d-0a2e-438a-99f8-d1673da7d2aa",
+      "userId": "***",
+      "searchDate": "2026-11-23T06:44:31.339Z",
+      "networkCount": "3",
+      "offenseType": "Larceny/Theft Offenses"
+    },
+    {
+      "id": "14b42db3-99b3-43ff-aeb7-0f5d46748e2f",
+      "userId": "***",
+      "searchDate": "2026-11-23T21:59:22.227Z",
+      "networkCount": "553",
+      "offenseType": "Sex Offenses"
+    },
+    {
+      "id": "cc181911-d91a-4282-b07e-b491e4d6012d",
+      "userId": "***",
+      "searchDate": "2026-11-23T22:00:02.567Z",
+      "networkCount": "553",
+      "offenseType": "Sex Offenses"
+    },
+    {
+      "id": "f53271c4-d956-4f4f-a9eb-139997028828",
+      "userId": "***",
+      "searchDate": "2026-11-24T01:11:28.262Z",
+      "networkCount": "553",
+      "offenseType": "Criminal Motor Vehicle Offense (incl. Road Rage/Reckless)"
+    },
+    {
+      "id": "69a46bd0-a528-4b66-a3e5-0f7ff8e9771b",
+      "userId": "***",
+      "searchDate": "2026-11-24T01:22:41.971Z",
+      "networkCount": "553",
+      "offenseType": "Criminal Motor Vehicle Offense (incl. Road Rage/Reckless)"
+    },
+    {
+      "id": "ad1f320f-751a-40e5-b887-20d1aa24c889",
+      "userId": "***",
+      "searchDate": "2026-11-24T01:24:03.420Z",
+      "networkCount": "3",
+      "offenseType": "Hit and Run/Car Accident"
+    },
+    {
+      "id": "77fb6d32-0c3d-44d5-977e-76d7b5605bd9",
+      "userId": "***",
+      "searchDate": "2026-11-24T02:14:44.992Z",
+      "networkCount": "3",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "8e7898cd-deb9-4df3-b7fd-a85631313992",
+      "userId": "***",
+      "searchDate": "2026-11-24T14:02:19.000Z",
+      "networkCount": "3",
+      "offenseType": "Hit and Run/Car Accident"
+    },
+    {
+      "id": "1e501728-b5cd-4877-ad59-d535a0084b24",
+      "userId": "***",
+      "searchDate": "2026-11-24T17:26:48.928Z",
+      "networkCount": "552",
+      "offenseType": "Wanted Person (Arrest Warrant/Fugitive)"
+    },
+    {
+      "id": "9c5f2897-3236-425d-9819-de2c8eaf5c13",
+      "userId": "***",
+      "searchDate": "2026-11-24T18:11:03.905Z",
+      "networkCount": "0",
+      "offenseType": "Wanted Person (Arrest Warrant/Fugitive)"
+    },
+    {
+      "id": "b4cd345a-00a4-4a36-b027-849cc3a93381",
+      "userId": "***",
+      "searchDate": "2026-11-24T18:23:52.874Z",
+      "networkCount": "1",
+      "offenseType": "Destruction/Damage/Vandalism of Property"
+    },
+    {
+      "id": "2a195fc0-0d35-4d5f-9eec-dd9b5e8851a6",
+      "userId": "***",
+      "searchDate": "2026-11-24T21:14:32.757Z",
+      "networkCount": "3",
+      "offenseType": "Wanted Person (Arrest Warrant/Fugitive)"
+    },
+    {
+      "id": "80e06a40-9aab-4987-a2b5-b74d00c54be5",
+      "userId": "***",
+      "searchDate": "2026-11-25T00:00:58.326Z",
+      "networkCount": "3",
+      "offenseType": "Hit and Run/Car Accident"
+    },
+    {
+      "id": "615bbffe-106d-4150-932b-2ee7feee48f0",
+      "userId": "***",
+      "searchDate": "2026-11-25T02:06:30.941Z",
+      "networkCount": "3",
+      "offenseType": "Missing/Endangered Person/Runaway"
+    },
+    {
+      "id": "1b6bbf26-f9ff-408b-9bc4-1ebbad0247a7",
+      "userId": "***",
+      "searchDate": "2026-11-25T02:32:22.092Z",
+      "networkCount": "550",
+      "offenseType": "Missing/Endangered Person/Runaway"
+    },
+    {
+      "id": "983a8855-4d04-4224-829e-5f058c31820a",
+      "userId": "***",
+      "searchDate": "2026-11-25T06:22:57.464Z",
+      "networkCount": "550",
+      "offenseType": "Destruction/Damage/Vandalism of Property"
+    },
+    {
+      "id": "3e0748f9-4b7e-4ce0-b961-ea8d72da3f98",
+      "userId": "***",
+      "searchDate": "2026-11-25T06:52:39.870Z",
+      "networkCount": "3",
+      "offenseType": "Robbery"
+    },
+    {
+      "id": "c1378de0-36f7-4e12-a492-d47c96d2ee1f",
+      "userId": "***",
+      "searchDate": "2026-11-25T07:23:57.074Z",
+      "networkCount": "549",
+      "offenseType": "Wanted Person (Arrest Warrant/Fugitive)"
+    },
+    {
+      "id": "ee191e71-ac05-4f46-882b-8274415a93d7",
+      "userId": "***",
+      "searchDate": "2026-11-25T07:24:08.037Z",
+      "networkCount": "549",
+      "offenseType": "Wanted Person (Arrest Warrant/Fugitive)"
+    },
+    {
+      "id": "4d2b3163-c1e8-4eb7-a4fe-1e1384c40aea",
+      "userId": "***",
+      "searchDate": "2026-11-25T07:26:02.647Z",
+      "networkCount": "46",
+      "offenseType": "Wanted Person (Arrest Warrant/Fugitive)"
+    },
+    {
+      "id": "14379a97-391b-4852-8809-6977d94c2b9c",
+      "userId": "***",
+      "searchDate": "2026-11-25T07:30:09.361Z",
+      "networkCount": "3",
+      "offenseType": "Wanted Person (Arrest Warrant/Fugitive)"
+    },
+    {
+      "id": "e4a1b8dc-8e82-4c23-9d0b-770ba0f0f024",
+      "userId": "***",
+      "searchDate": "2026-11-25T08:01:23.021Z",
+      "networkCount": "549",
+      "offenseType": "Wanted Person (Arrest Warrant/Fugitive)"
+    },
+    {
+      "id": "3ed930a1-0f8e-4bb4-9b55-b99af06c0d3e",
+      "userId": "***",
+      "searchDate": "2026-11-25T11:10:32.235Z",
+      "networkCount": "2",
+      "offenseType": "Robbery"
+    },
+    {
+      "id": "4dd1b1f7-474f-4416-9883-bd767a556cb6",
+      "userId": "***",
+      "searchDate": "2026-11-25T18:47:40.585Z",
+      "networkCount": "3",
+      "offenseType": "Wanted Person (Arrest Warrant/Fugitive)"
+    },
+    {
+      "id": "3879b659-643a-4252-b48b-fff1d731f76e",
+      "userId": "***",
+      "searchDate": "2026-11-25T18:54:28.837Z",
+      "networkCount": "3",
+      "offenseType": "Wanted Person (Arrest Warrant/Fugitive)"
+    },
+    {
+      "id": "544e9dac-fd79-45fd-8d3e-f55d0c561f2f",
+      "userId": "***",
+      "searchDate": "2026-11-26T00:45:23.341Z",
+      "networkCount": "550",
+      "offenseType": "Hit and Run/Car Accident"
+    },
+    {
+      "id": "3521e78a-2586-4c9c-8674-d3f0166b63d8",
+      "userId": "***",
+      "searchDate": "2026-11-26T01:30:29.694Z",
+      "networkCount": "3",
+      "offenseType": "Assault/Battery Offenses"
+    },
+    {
+      "id": "891b51d0-424b-408a-83e0-b0234c7d4d38",
+      "userId": "***",
+      "searchDate": "2026-11-26T02:02:39.134Z",
+      "networkCount": "2",
+      "offenseType": "Criminal Motor Vehicle Offense (incl. Road Rage/Reckless)"
+    },
+    {
+      "id": "cf9bbaf8-e6d2-4f25-bedc-954734917a99",
+      "userId": "***",
+      "searchDate": "2026-11-26T02:57:44.312Z",
+      "networkCount": "550",
+      "offenseType": "Drugs/Narcotics"
+    },
+    {
+      "id": "b9eec237-6bb6-49fd-88b3-d21400f95a43",
+      "userId": "***",
+      "searchDate": "2026-11-26T03:25:57.232Z",
+      "networkCount": "549",
+      "offenseType": "Wanted Person (Arrest Warrant/Fugitive)"
+    },
+    {
+      "id": "ea56d8a3-7a88-4db6-bb61-88ca8f32c79e",
+      "userId": "***",
+      "searchDate": "2026-11-26T03:42:16.481Z",
+      "networkCount": "550",
+      "offenseType": "Drugs/Narcotics"
+    },
+    {
+      "id": "e4fc3488-790b-4deb-bb09-97d2a533dcb2",
+      "userId": "***",
+      "searchDate": "2026-11-26T03:52:44.509Z",
+      "networkCount": "549",
+      "offenseType": "Wanted Person (Arrest Warrant/Fugitive)"
+    },
+    {
+      "id": "7f88bf1e-f483-4ca8-acf4-0b6ab5565aad",
+      "userId": "***",
+      "searchDate": "2026-11-26T04:08:47.566Z",
+      "networkCount": "550",
+      "offenseType": "Drugs/Narcotics"
+    },
+    {
+      "id": "a0473b21-5704-44f3-87df-6800622e898c",
+      "userId": "***",
+      "searchDate": "2026-11-26T07:12:22.564Z",
+      "networkCount": "1",
+      "offenseType": "Hit and Run/Car Accident"
+    },
+    {
+      "id": "98f6e302-393d-4ac4-af4d-11543933f47a",
+      "userId": "***",
+      "searchDate": "2026-11-26T07:15:21.337Z",
+      "networkCount": "550",
+      "offenseType": "Hit and Run/Car Accident"
+    },
+    {
+      "id": "f723f1c4-7070-4d79-812f-93df5a76a5d7",
+      "userId": "***",
+      "searchDate": "2026-11-26T18:23:22.377Z",
+      "networkCount": "3",
+      "offenseType": "Assault/Battery Offenses (Domestic)"
+    },
+    {
+      "id": "90e60e47-0cbf-4898-b23d-97c25b3df9c2",
+      "userId": "***",
+      "searchDate": "2026-11-26T19:28:18.058Z",
+      "networkCount": "3",
+      "offenseType": "Hit and Run/Car Accident"
+    },
+    {
+      "id": "089384e7-f965-42b9-9e6f-484b97b651b1",
+      "userId": "***",
+      "searchDate": "2026-11-26T19:34:31.428Z",
+      "networkCount": "549",
+      "offenseType": "Assault/Battery Offenses (Domestic)"
+    },
+    {
+      "id": "6678f8f6-42c8-4fcb-8f2f-9704423510c1",
+      "userId": "***",
+      "searchDate": "2026-11-26T20:21:38.345Z",
+      "networkCount": "549",
+      "offenseType": "Assault/Battery Offenses (Domestic)"
+    },
+    {
+      "id": "11abc200-68c2-4144-bb12-5cba38ff9a68",
+      "userId": "***",
+      "searchDate": "2026-11-26T21:54:01.254Z",
+      "networkCount": "549",
+      "offenseType": "Assault/Battery Offenses (Domestic)"
+    },
+    {
+      "id": "a180eab1-1e6f-4e47-9bd5-9a00149acedc",
+      "userId": "***",
+      "searchDate": "2026-11-26T22:01:06.234Z",
+      "networkCount": "549",
+      "offenseType": "Assault/Battery Offenses (Domestic)"
+    },
+    {
+      "id": "d1d315d6-110b-4d67-8a2c-ec569806c1a7",
+      "userId": "***",
+      "searchDate": "2026-11-26T23:40:23.516Z",
+      "networkCount": "549",
+      "offenseType": "Assault/Battery Offenses (Domestic)"
+    },
+    {
+      "id": "201ac119-b35b-4e7a-9704-4d6dbb9ac1b4",
+      "userId": "***",
+      "searchDate": "2026-11-27T02:12:37.500Z",
+      "networkCount": "549",
+      "offenseType": "Assault/Battery Offenses (Domestic)"
+    },
+    {
+      "id": "e632462c-52c4-4f57-9ce6-37018fef3216",
+      "userId": "***",
+      "searchDate": "2026-11-27T03:00:44.880Z",
+      "networkCount": "549",
+      "offenseType": "Assault/Battery Offenses (Domestic)"
+    },
+    {
+      "id": "1d33f84b-6476-43b2-921c-1ac9dcefd2de",
+      "userId": "***",
+      "searchDate": "2026-11-27T03:09:34.465Z",
+      "networkCount": "549",
+      "offenseType": "Assault/Battery Offenses (Domestic)"
+    },
+    {
+      "id": "86e95f27-33a1-42e2-a22a-b8b0803c73f8",
+      "userId": "***",
+      "searchDate": "2026-11-27T03:09:57.510Z",
+      "networkCount": "549",
+      "offenseType": "Assault/Battery Offenses (Domestic)"
+    },
+    {
+      "id": "27967d04-fe46-46bf-8801-708bea048416",
+      "userId": "***",
+      "searchDate": "2026-11-27T03:19:42.717Z",
+      "networkCount": "3",
+      "offenseType": "Assault/Battery Offenses (Domestic)"
+    },
+    {
+      "id": "99414d44-1493-42b1-bbdb-31c3c732068a",
+      "userId": "***",
+      "searchDate": "2026-11-27T04:06:57.959Z",
+      "networkCount": "550",
+      "offenseType": "Larceny/Theft Offenses"
+    },
+    {
+      "id": "c865784f-137e-43f2-acc4-5b0374e8bccb",
+      "userId": "***",
+      "searchDate": "2026-11-27T09:19:00.685Z",
+      "networkCount": "549",
+      "offenseType": "Assault/Battery Offenses (Domestic)"
+    },
+    {
+      "id": "d1585066-b0cb-4382-87d3-a6c0109d9cec",
+      "userId": "***",
+      "searchDate": "2026-11-27T18:31:16.632Z",
+      "networkCount": "3",
+      "offenseType": "Assault/Battery Offenses (Domestic)"
+    },
+    {
+      "id": "a3c906f7-61fe-4026-adc0-37710634aad7",
+      "userId": "***",
+      "searchDate": "2026-11-28T01:32:26.061Z",
+      "networkCount": "3",
+      "offenseType": "Larceny/Theft Offenses"
+    },
+    {
+      "id": "608197c6-5d6f-4a66-b700-e81ccf0ee061",
+      "userId": "***",
+      "searchDate": "2026-11-28T04:54:13.938Z",
+      "networkCount": "550",
+      "offenseType": "Homicide/Death Investigation"
+    },
+    {
+      "id": "d2232337-d32b-424d-80ec-3cac8d808735",
+      "userId": "***",
+      "searchDate": "2026-11-28T08:55:32.544Z",
+      "networkCount": "3",
+      "offenseType": "Robbery"
+    },
+    {
+      "id": "3dbb2339-8470-4494-976b-7c75503ea3de",
+      "userId": "***",
+      "searchDate": "2026-11-28T09:19:11.582Z",
+      "networkCount": "3",
+      "offenseType": "Robbery"
+    },
+    {
+      "id": "a3f49076-d0ea-4ada-859e-88fa8351ff73",
+      "userId": "***",
+      "searchDate": "2026-11-28T09:19:24.884Z",
+      "networkCount": "3",
+      "offenseType": "Robbery"
+    },
+    {
+      "id": "68c15aa8-d124-4445-98bd-287da787567e",
+      "userId": "***",
+      "searchDate": "2026-11-28T09:26:02.408Z",
+      "networkCount": "539",
+      "offenseType": "Alcohol Offenses (Non-DUI)"
+    },
+    {
+      "id": "7978f68c-66b7-4dfe-b632-745192dd47d2",
+      "userId": "***",
+      "searchDate": "2026-11-28T10:07:10.378Z",
+      "networkCount": "1",
+      "offenseType": "Alcohol Offenses (Non-DUI)"
+    },
+    {
+      "id": "5a7562e4-812c-42f8-86b8-4630340f26a0",
+      "userId": "***",
+      "searchDate": "2026-11-28T10:21:30.892Z",
+      "networkCount": "548",
+      "offenseType": "Driving Under the Influence (DUI/DWI/OWI/OVI)"
+    },
+    {
+      "id": "47f1bbd0-a78b-4aca-9fa2-c36d8a4b9207",
+      "userId": "***",
+      "searchDate": "2026-11-28T11:09:15.645Z",
+      "networkCount": "1",
+      "offenseType": "Alcohol Offenses (Non-DUI)"
+    },
+    {
+      "id": "651a6c3f-a132-451e-8c44-6cee43c3c6c8",
+      "userId": "***",
+      "searchDate": "2026-11-28T15:06:08.738Z",
+      "networkCount": "3",
+      "offenseType": "Disorderly Conduct/Disturbance"
+    },
+    {
+      "id": "57a118ac-b074-4d09-9eda-48b40838d709",
+      "userId": "***",
+      "searchDate": "2026-11-28T15:06:20.474Z",
+      "networkCount": "3",
+      "offenseType": "Welfare Check"
+    },
+    {
+      "id": "d648ee13-2ae3-4fdb-93d1-939163ad1c65",
+      "userId": "***",
+      "searchDate": "2026-11-28T17:21:11.987Z",
+      "networkCount": "549",
+      "offenseType": "Financial Crime (Embezzlement/Fraud)"
+    },
+    {
+      "id": "c89f1f3d-af3b-46ab-a2f3-bae56672d79d",
+      "userId": "***",
+      "searchDate": "2026-11-29T00:32:17.130Z",
+      "networkCount": "3",
+      "offenseType": "Wanted Person (Arrest Warrant/Fugitive)"
+    },
+    {
+      "id": "a8765630-5091-40fc-9ec3-c111eecee6bd",
+      "userId": "***",
+      "searchDate": "2026-11-29T01:05:04.208Z",
+      "networkCount": "549",
+      "offenseType": "Wanted Person (Arrest Warrant/Fugitive)"
+    },
+    {
+      "id": "71d574e0-b8c5-45c7-b5f6-7e5fa48603c9",
+      "userId": "***",
+      "searchDate": "2026-11-29T02:01:19.772Z",
+      "networkCount": "549",
+      "offenseType": "Wanted Person (Arrest Warrant/Fugitive)"
+    },
+    {
+      "id": "fcf5e6db-2e1a-4aa8-8c3e-8fb96be1ffc9",
+      "userId": "***",
+      "searchDate": "2026-11-29T03:05:21.552Z",
+      "networkCount": "549",
+      "offenseType": "Wanted Person (Arrest Warrant/Fugitive)"
+    },
+    {
+      "id": "6c5cea91-60a2-49f5-9a3d-8d61b2099c61",
+      "userId": "***",
+      "searchDate": "2026-11-29T04:08:14.832Z",
+      "networkCount": "549",
+      "offenseType": "Wanted Person (Arrest Warrant/Fugitive)"
+    },
+    {
+      "id": "15f94e85-7fee-42c3-862c-65f534273d31",
+      "userId": "***",
+      "searchDate": "2026-11-29T05:09:19.230Z",
+      "networkCount": "549",
+      "offenseType": "Wanted Person (Arrest Warrant/Fugitive)"
+    },
+    {
+      "id": "2ba921a9-854c-4c99-a926-d27cc136e539",
+      "userId": "***",
+      "searchDate": "2026-11-29T08:53:47.638Z",
+      "networkCount": "3",
+      "offenseType": "Driving Under the Influence (DUI/DWI/OWI/OVI)"
+    },
+    {
+      "id": "bbbdeca5-9249-4b62-8945-4573bdd0cf3d",
+      "userId": "***",
+      "searchDate": "2026-11-29T09:01:45.968Z",
+      "networkCount": "548",
+      "offenseType": "Driving Under the Influence (DUI/DWI/OWI/OVI)"
+    },
+    {
+      "id": "4ef3975f-c355-4545-98ac-5304a7629193",
+      "userId": "***",
+      "searchDate": "2026-11-29T23:52:41.097Z",
+      "networkCount": "3",
+      "offenseType": "Wanted Person (Arrest Warrant/Fugitive)"
+    },
+    {
+      "id": "a435d105-f60b-4178-9e5d-fd1d7f62ce40",
+      "userId": "***",
+      "searchDate": "2026-11-30T00:15:26.691Z",
+      "networkCount": "3",
+      "offenseType": "Wanted Person (Arrest Warrant/Fugitive)"
+    },
+    {
+      "id": "24b695c2-13f7-4847-8a27-ec006b39c80a",
+      "userId": "***",
+      "searchDate": "2026-11-30T00:34:52.043Z",
+      "networkCount": "550",
+      "offenseType": "Stolen Property Offenses"
+    },
+    {
+      "id": "b45dcb35-2d8c-4790-b076-ccf8a5a0cdd3",
+      "userId": "***",
+      "searchDate": "2026-11-30T01:10:27.471Z",
+      "networkCount": "3",
+      "offenseType": "Wanted Person (Arrest Warrant/Fugitive)"
+    },
+    {
+      "id": "38512111-ce38-4788-8456-040e61549393",
+      "userId": "***",
+      "searchDate": "2026-11-30T04:27:33.893Z",
+      "networkCount": "544",
+      "offenseType": "Disorderly Conduct/Disturbance"
+    },
+    {
+      "id": "a381fd5e-f36a-45bc-bb7e-3a0fa30c2ff9",
+      "userId": "***",
+      "searchDate": "2026-11-30T17:42:59.871Z",
+      "networkCount": "538",
+      "offenseType": "Material Witness"
+    },
+    {
+      "id": "3f6ab63b-7cb3-4817-9d5f-cdb06849fc8d",
+      "userId": "***",
+      "searchDate": "2026-11-30T18:53:41.202Z",
+      "networkCount": "538",
+      "offenseType": "Material Witness"
+    },
+    {
+      "id": "2b693e4c-a194-4887-903f-4f4987f9b1f1",
+      "userId": "***",
+      "searchDate": "2026-11-30T23:42:04.815Z",
+      "networkCount": "3",
+      "offenseType": "Protective/Protection Order"
+    },
+    {
+      "id": "f8480a6e-9175-47bd-95e1-b94a4341c0ed",
+      "userId": "***",
+      "searchDate": "2026-12-01T01:05:33.733Z",
+      "networkCount": "3",
+      "offenseType": "Wanted Person (Arrest Warrant/Fugitive)"
+    },
+    {
+      "id": "1af86a11-a981-4646-81ab-eedf1d21628d",
+      "userId": "***",
+      "searchDate": "2026-12-01T02:00:18.716Z",
+      "networkCount": "549",
+      "offenseType": "Wanted Person (Arrest Warrant/Fugitive)"
+    },
+    {
+      "id": "4f3d58f1-c00a-428c-9b8e-6488cd0a20b4",
+      "userId": "***",
+      "searchDate": "2026-12-01T02:04:35.722Z",
+      "networkCount": "3",
+      "offenseType": "Wanted Person (Arrest Warrant/Fugitive)"
+    },
+    {
+      "id": "958a14a4-1aee-4c9f-b4ac-36785833333c",
+      "userId": "***",
+      "searchDate": "2026-12-01T03:00:40.346Z",
+      "networkCount": "549",
+      "offenseType": "Wanted Person (Arrest Warrant/Fugitive)"
+    },
+    {
+      "id": "0ff60b0d-ec1c-4bd2-b9d6-881efbe8d2d6",
+      "userId": "***",
+      "searchDate": "2026-12-01T20:46:46.952Z",
+      "networkCount": "538",
+      "offenseType": "Material Witness"
+    },
+    {
+      "id": "e11f9158-dc30-4738-be12-243bac58ed6c",
+      "userId": "***",
+      "searchDate": "2026-12-01T22:28:22.284Z",
+      "networkCount": "550",
+      "offenseType": "Sex Offenses"
+    },
+    {
+      "id": "76157d8c-2e93-4d1a-b8d4-ef30710e6e92",
+      "userId": "***",
+      "searchDate": "2026-12-01T23:50:38.023Z",
+      "networkCount": "549",
+      "offenseType": "Wanted Person (Arrest Warrant/Fugitive)"
+    },
+    {
+      "id": "953b1273-2ea3-4a4b-b89b-dcd47f80ebd2",
+      "userId": "***",
+      "searchDate": "2026-12-01T23:53:53.914Z",
+      "networkCount": "549",
+      "offenseType": "Wanted Person (Arrest Warrant/Fugitive)"
+    },
+    {
+      "id": "47eaf660-a6a1-4f0b-8236-4833aa275b54",
+      "userId": "***",
+      "searchDate": "2026-12-02T00:07:24.829Z",
+      "networkCount": "549",
+      "offenseType": "Wanted Person (Arrest Warrant/Fugitive)"
+    },
+    {
+      "id": "67499a9e-810b-415f-9308-e18f577b0357",
+      "userId": "***",
+      "searchDate": "2026-12-02T01:54:00.167Z",
+      "networkCount": "549",
+      "offenseType": "Wanted Person (Arrest Warrant/Fugitive)"
+    },
+    {
+      "id": "7dbff489-bd88-4bc0-8959-20f7d7f23bdc",
+      "userId": "***",
+      "searchDate": "2026-12-02T02:04:03.290Z",
+      "networkCount": "549",
+      "offenseType": "Wanted Person (Arrest Warrant/Fugitive)"
+    },
+    {
+      "id": "18e619f4-0dda-4333-b7c6-6e97881beb2e",
+      "userId": "***",
+      "searchDate": "2026-12-02T02:04:57.738Z",
+      "networkCount": "550",
+      "offenseType": "Larceny/Theft Offenses"
+    },
+    {
+      "id": "4a1fba93-2a93-4b1d-889a-e4d250b17274",
+      "userId": "***",
+      "searchDate": "2026-12-02T02:16:28.283Z",
+      "networkCount": "3",
+      "offenseType": "Larceny/Theft Offenses"
+    },
+    {
+      "id": "aa507744-15e5-4552-826e-b4a57e0805f6",
+      "userId": "***",
+      "searchDate": "2026-12-02T02:21:57.287Z",
+      "networkCount": "1",
+      "offenseType": "Larceny/Theft Offenses"
+    },
+    {
+      "id": "923e1581-ced4-4c2f-9166-77ac940c6297",
+      "userId": "***",
+      "searchDate": "2026-12-02T02:23:30.632Z",
+      "networkCount": "550",
+      "offenseType": "Larceny/Theft Offenses"
+    },
+    {
+      "id": "3256437c-6662-4e27-a148-4976ab30807b",
+      "userId": "***",
+      "searchDate": "2026-12-02T02:35:42.521Z",
+      "networkCount": "10",
+      "offenseType": "Wanted Person (Arrest Warrant/Fugitive)"
+    },
+    {
+      "id": "0d0ae3c7-c947-46f6-a280-a0ebc97ba26f",
+      "userId": "***",
+      "searchDate": "2026-12-02T02:42:07.269Z",
+      "networkCount": "550",
+      "offenseType": "Larceny/Theft Offenses"
+    },
+    {
+      "id": "c5477c36-bd02-4c8a-9d6b-05610a6b92a9",
+      "userId": "***",
+      "searchDate": "2026-12-02T03:01:37.706Z",
+      "networkCount": "550",
+      "offenseType": "Larceny/Theft Offenses"
+    },
+    {
+      "id": "6a6dd94b-e3a8-405c-9063-2c44a1f682fa",
+      "userId": "***",
+      "searchDate": "2026-12-02T03:01:38.178Z",
+      "networkCount": "549",
+      "offenseType": "Wanted Person (Arrest Warrant/Fugitive)"
+    },
+    {
+      "id": "308ef3cb-f75e-4a98-ab99-b04dd41fd464",
+      "userId": "***",
+      "searchDate": "2026-12-02T03:09:08.681Z",
+      "networkCount": "550",
+      "offenseType": "Larceny/Theft Offenses"
+    },
+    {
+      "id": "55996ff0-d4f6-43d2-b73a-fadf5d78e810",
+      "userId": "***",
+      "searchDate": "2026-12-02T03:23:41.432Z",
+      "networkCount": "550",
+      "offenseType": "Larceny/Theft Offenses"
+    },
+    {
+      "id": "fe1b17a0-4d95-476d-afc9-351524158415",
+      "userId": "***",
+      "searchDate": "2026-12-02T04:21:30.265Z",
+      "networkCount": "549",
+      "offenseType": "Wanted Person (Arrest Warrant/Fugitive)"
+    },
+    {
+      "id": "c1e96b28-51af-47e9-be64-07c707ff0772",
+      "userId": "***",
+      "searchDate": "2026-12-02T08:11:28.634Z",
+      "networkCount": "550",
+      "offenseType": "Larceny/Theft Offenses"
+    },
+    {
+      "id": "977fa119-65da-4183-a16c-a19443ce9501",
+      "userId": "***",
+      "searchDate": "2026-12-02T18:19:48.074Z",
+      "networkCount": "538",
+      "offenseType": "Material Witness"
+    },
+    {
+      "id": "9216c523-c1e3-44f6-ac17-c1ffaba8c682",
+      "userId": "***",
+      "searchDate": "2026-12-02T18:41:32.799Z",
+      "networkCount": "3",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "1e58189e-aa36-4054-8d22-8dc8902a72fe",
+      "userId": "***",
+      "searchDate": "2026-12-02T19:24:43.077Z",
+      "networkCount": "51",
+      "offenseType": "Wanted Person (Arrest Warrant/Fugitive)"
+    },
+    {
+      "id": "bfe2124e-9d64-4f03-a10c-3b6a7a472940",
+      "userId": "***",
+      "searchDate": "2026-12-02T20:02:58.271Z",
+      "networkCount": "51",
+      "offenseType": "Wanted Person (Arrest Warrant/Fugitive)"
+    },
+    {
+      "id": "d61e1ef3-6262-4514-8f7d-aeaf8c858d9c",
+      "userId": "***",
+      "searchDate": "2026-12-02T23:04:45.786Z",
+      "networkCount": "536",
+      "offenseType": "Material Witness"
+    },
+    {
+      "id": "45fc8b43-8e30-4874-a3e9-63160fc7a1d0",
+      "userId": "***",
+      "searchDate": "2026-12-02T23:08:50.932Z",
+      "networkCount": "548",
+      "offenseType": "Larceny/Theft Offenses"
+    },
+    {
+      "id": "ae5ebbf4-5258-4a79-bc3f-5e2cf417f170",
+      "userId": "***",
+      "searchDate": "2026-12-02T23:12:33.576Z",
+      "networkCount": "536",
+      "offenseType": "Material Witness"
+    },
+    {
+      "id": "489064db-60a8-42d2-9f91-1c42ed9b6580",
+      "userId": "***",
+      "searchDate": "2026-12-02T23:27:03.375Z",
+      "networkCount": "547",
+      "offenseType": "Wanted Person (Arrest Warrant/Fugitive)"
+    },
+    {
+      "id": "c5177b37-6f90-4c76-8a54-d93754ee1971",
+      "userId": "***",
+      "searchDate": "2026-12-02T23:34:37.415Z",
+      "networkCount": "548",
+      "offenseType": "Criminal Motor Vehicle Offense (incl. Road Rage/Reckless)"
+    },
+    {
+      "id": "2517b768-fb38-4388-949e-df504a2f171c",
+      "userId": "***",
+      "searchDate": "2026-12-03T00:05:39.311Z",
+      "networkCount": "548",
+      "offenseType": "Criminal Motor Vehicle Offense (incl. Road Rage/Reckless)"
+    },
+    {
+      "id": "71811c36-0b93-4923-b004-36296df97142",
+      "userId": "***",
+      "searchDate": "2026-12-03T00:09:47.733Z",
+      "networkCount": "548",
+      "offenseType": "Drugs/Narcotics"
+    },
+    {
+      "id": "ad832c1a-bb51-4c1d-ad0e-6a9625deffd0",
+      "userId": "***",
+      "searchDate": "2026-12-03T00:13:00.864Z",
+      "networkCount": "3",
+      "offenseType": "Destruction/Damage/Vandalism of Property"
+    },
+    {
+      "id": "1726f200-a69a-4209-902f-4291b358cc5a",
+      "userId": "***",
+      "searchDate": "2026-12-03T01:03:25.716Z",
+      "networkCount": "3",
+      "offenseType": "Hit and Run/Car Accident"
+    },
+    {
+      "id": "76359dca-cb13-49f7-b1dd-b4461d699241",
+      "userId": "***",
+      "searchDate": "2026-12-03T02:27:07.124Z",
+      "networkCount": "3",
+      "offenseType": "Hit and Run/Car Accident"
+    },
+    {
+      "id": "e37aebe0-9a08-432a-a163-d29eeff135e6",
+      "userId": "***",
+      "searchDate": "2026-12-03T03:41:55.675Z",
+      "networkCount": "3",
+      "offenseType": "Drugs/Narcotics"
+    },
+    {
+      "id": "c4a3084a-8f90-43ff-bdcf-57ee5373b30a",
+      "userId": "***",
+      "searchDate": "2026-12-03T04:06:39.030Z",
+      "networkCount": "548",
+      "offenseType": "Larceny/Theft Offenses"
+    },
+    {
+      "id": "4c44e1da-60fe-44d2-94ce-efc95a0c41dc",
+      "userId": "***",
+      "searchDate": "2026-12-03T05:20:01.718Z",
+      "networkCount": "548",
+      "offenseType": "Larceny/Theft Offenses"
+    },
+    {
+      "id": "aea98571-23a6-4c42-a39f-a0e1f35496fa",
+      "userId": "***",
+      "searchDate": "2026-12-03T05:34:35.751Z",
+      "networkCount": "0",
+      "offenseType": "Destruction/Damage/Vandalism of Property"
+    },
+    {
+      "id": "e08875b0-dc41-4855-8c2c-d7375e56aa5e",
+      "userId": "***",
+      "searchDate": "2026-12-03T09:15:45.812Z",
+      "networkCount": "3",
+      "offenseType": "Larceny/Theft Offenses"
+    },
+    {
+      "id": "6b539e4f-a199-4196-91f5-d4bdd788187a",
+      "userId": "***",
+      "searchDate": "2026-12-03T09:31:17.549Z",
+      "networkCount": "3",
+      "offenseType": "Traffic Infraction"
+    },
+    {
+      "id": "470bfd46-0e15-473a-8878-11f21a40f018",
+      "userId": "***",
+      "searchDate": "2026-12-03T10:19:45.878Z",
+      "networkCount": "548",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "7d63d9e7-3299-428e-af2c-c7624d4b79c4",
+      "userId": "***",
+      "searchDate": "2026-12-03T10:29:43.107Z",
+      "networkCount": "548",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "b2561220-ea73-4f19-8872-df74ab85de5d",
+      "userId": "***",
+      "searchDate": "2026-12-03T11:02:44.295Z",
+      "networkCount": "548",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "91f4fe6c-391e-43a9-a115-137d2a283a96",
+      "userId": "***",
+      "searchDate": "2026-12-03T12:06:09.894Z",
+      "networkCount": "548",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "7f67164f-33b3-4efe-93a2-ca987d8463ef",
+      "userId": "***",
+      "searchDate": "2026-12-03T13:49:30.494Z",
+      "networkCount": "548",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "f25ef041-8c1e-40f0-aa90-04694e0c0191",
+      "userId": "***",
+      "searchDate": "2026-12-03T15:17:28.861Z",
+      "networkCount": "536",
+      "offenseType": "Material Witness"
+    },
+    {
+      "id": "31c29424-b560-42e2-a060-b6a71d353294",
+      "userId": "***",
+      "searchDate": "2026-12-03T16:37:12.883Z",
+      "networkCount": "548",
+      "offenseType": "Sex Offenses"
+    },
+    {
+      "id": "d94f8350-8967-4df6-a5d1-07fd0506e17f",
+      "userId": "***",
+      "searchDate": "2026-12-03T17:59:25.802Z",
+      "networkCount": "3",
+      "offenseType": "Protective/Protection Order"
+    },
+    {
+      "id": "83e2a0d4-66a9-4dab-b1ba-20b0d0128865",
+      "userId": "***",
+      "searchDate": "2026-12-03T18:00:58.385Z",
+      "networkCount": "2",
+      "offenseType": "Protective/Protection Order"
+    },
+    {
+      "id": "e817ea62-02bc-4eb3-8bac-244eda55dfc3",
+      "userId": "***",
+      "searchDate": "2026-12-03T18:07:08.090Z",
+      "networkCount": "3",
+      "offenseType": "Material Witness"
+    },
+    {
+      "id": "845f3b26-6e10-40cc-ab36-4ecc7e78cba7",
+      "userId": "***",
+      "searchDate": "2026-12-03T18:32:34.121Z",
+      "networkCount": "548",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "3c30c2a8-86c2-4ffa-967d-48a9e6cc4d17",
+      "userId": "***",
+      "searchDate": "2026-12-03T18:51:40.719Z",
+      "networkCount": "3",
+      "offenseType": "Stolen Property Offenses"
+    },
+    {
+      "id": "c53be56d-3967-4780-ae6a-48d38d56b9fb",
+      "userId": "***",
+      "searchDate": "2026-12-03T19:00:32.299Z",
+      "networkCount": "547",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "5a48e0ed-4ebd-4f47-9762-68ba764306b7",
+      "userId": "***",
+      "searchDate": "2026-12-03T19:03:38.398Z",
+      "networkCount": "546",
+      "offenseType": "Wanted Person (Arrest Warrant/Fugitive)"
+    },
+    {
+      "id": "7ba0e854-d2ee-454d-a037-f2154f175047",
+      "userId": "***",
+      "searchDate": "2026-12-03T19:41:21.492Z",
+      "networkCount": "3",
+      "offenseType": "Assault/Battery Offenses (Domestic)"
+    },
+    {
+      "id": "6440fbca-d110-49c3-bdee-41bbc5461c76",
+      "userId": "***",
+      "searchDate": "2026-12-03T19:50:40.125Z",
+      "networkCount": "546",
+      "offenseType": "Wanted Person (Arrest Warrant/Fugitive)"
+    },
+    {
+      "id": "c0bf291c-f03f-4d3f-8f9c-369f29867ab5",
+      "userId": "***",
+      "searchDate": "2026-12-03T20:39:47.971Z",
+      "networkCount": "546",
+      "offenseType": "Wanted Person (Arrest Warrant/Fugitive)"
+    },
+    {
+      "id": "a80cae05-0432-40aa-ada7-bf08e9d97fe2",
+      "userId": "***",
+      "searchDate": "2026-12-03T21:31:05.641Z",
+      "networkCount": "546",
+      "offenseType": "Wanted Person (Arrest Warrant/Fugitive)"
+    },
+    {
+      "id": "11223c16-4b1e-47a2-b141-13405fa8c828",
+      "userId": "***",
+      "searchDate": "2026-12-03T22:42:58.494Z",
+      "networkCount": "546",
+      "offenseType": "Larceny/Theft Offenses"
+    },
+    {
+      "id": "bc1ee0b7-95ea-4127-922a-6336b2bf6640",
+      "userId": "***",
+      "searchDate": "2026-12-04T00:02:37.652Z",
+      "networkCount": "546",
+      "offenseType": "Robbery, Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "0af09398-eb7f-4a4e-a8be-be237503e245",
+      "userId": "***",
+      "searchDate": "2026-12-04T00:50:57.009Z",
+      "networkCount": "545",
+      "offenseType": "Financial Crime (Embezzlement/Fraud)"
+    },
+    {
+      "id": "5661fd2f-b08c-4d5d-b20c-99b7f2a5c2f6",
+      "userId": "***",
+      "searchDate": "2026-12-04T01:02:46.617Z",
+      "networkCount": "545",
+      "offenseType": "Financial Crime (Embezzlement/Fraud)"
+    },
+    {
+      "id": "22a24312-95fe-4676-9787-c28a4abce4bd",
+      "userId": "***",
+      "searchDate": "2026-12-04T01:27:38.522Z",
+      "networkCount": "3",
+      "offenseType": "Larceny/Theft Offenses"
+    },
+    {
+      "id": "bb6581c4-9158-4598-84f5-ffc40aef1bbf",
+      "userId": "***",
+      "searchDate": "2026-12-04T01:29:34.703Z",
+      "networkCount": "546",
+      "offenseType": "Larceny/Theft Offenses"
+    },
+    {
+      "id": "1e3e6232-a5bc-4ebd-93e4-79a3d710d8c6",
+      "userId": "***",
+      "searchDate": "2026-12-04T06:32:50.988Z",
+      "networkCount": "546",
+      "offenseType": "Drugs/Narcotics"
+    },
+    {
+      "id": "e4160aad-32a0-4edb-b136-7c6e85704211",
+      "userId": "***",
+      "searchDate": "2026-12-04T07:16:45.193Z",
+      "networkCount": "546",
+      "offenseType": "Burglary/Breaking & Entering"
+    },
+    {
+      "id": "23bc1d58-7cee-4245-9f65-bad32206b2bc",
+      "userId": "***",
+      "searchDate": "2026-12-04T07:17:46.787Z",
+      "networkCount": "3",
+      "offenseType": "Burglary/Breaking & Entering"
+    },
+    {
+      "id": "6d88607b-2713-4e52-9f0e-380af12a8f91",
+      "userId": "***",
+      "searchDate": "2026-12-04T07:27:34.638Z",
+      "networkCount": "546",
+      "offenseType": "Burglary/Breaking & Entering"
+    },
+    {
+      "id": "921f5f97-ac87-4010-be6f-0dcd624c0a87",
+      "userId": "***",
+      "searchDate": "2026-12-04T07:35:14.128Z",
+      "networkCount": "1",
+      "offenseType": "Burglary/Breaking & Entering"
+    },
+    {
+      "id": "c29eeb84-4add-4c89-911b-859e3daf3165",
+      "userId": "***",
+      "searchDate": "2026-12-04T07:51:53.017Z",
+      "networkCount": "546",
+      "offenseType": "Larceny/Theft Offenses"
+    },
+    {
+      "id": "0b31ecbf-518f-4ee9-821a-8697ac13ca5c",
+      "userId": "***",
+      "searchDate": "2026-12-04T08:01:46.008Z",
+      "networkCount": "3",
+      "offenseType": "Wanted Person (Arrest Warrant/Fugitive)"
+    },
+    {
+      "id": "b1413545-8fec-4e65-9472-d10871de1bec",
+      "userId": "***",
+      "searchDate": "2026-12-04T08:02:26.855Z",
+      "networkCount": "3",
+      "offenseType": "Wanted Person (Arrest Warrant/Fugitive)"
+    },
+    {
+      "id": "bfc43f39-1ce1-4586-a7c1-612902efcec1",
+      "userId": "***",
+      "searchDate": "2026-12-04T14:28:59.593Z",
+      "networkCount": "3",
+      "offenseType": "Wanted Person (Arrest Warrant/Fugitive)"
+    },
+    {
+      "id": "e89918a8-9229-4e69-aad9-2adf78bfdfbb",
+      "userId": "***",
+      "searchDate": "2026-12-04T15:33:11.171Z",
+      "networkCount": "545",
+      "offenseType": "Wanted Person (Arrest Warrant/Fugitive)"
+    },
+    {
+      "id": "9cb73c51-dc7e-4517-b818-99b4f31035f3",
+      "userId": "***",
+      "searchDate": "2026-12-04T17:11:51.711Z",
+      "networkCount": "545",
+      "offenseType": "Wanted Person (Arrest Warrant/Fugitive)"
+    },
+    {
+      "id": "34970aea-25e0-46d2-a83b-55a18c651d3d",
+      "userId": "***",
+      "searchDate": "2026-12-04T18:45:57.954Z",
+      "networkCount": "3",
+      "offenseType": "Assault/Battery Offenses"
+    },
+    {
+      "id": "85155b99-e1ad-452e-84b1-fa9f5263462e",
+      "userId": "***",
+      "searchDate": "2026-12-04T20:27:57.676Z",
+      "networkCount": "538",
+      "offenseType": "Disturbing Public Peace/Riot"
+    },
+    {
+      "id": "4e35387e-50f2-47fe-82bc-d94d822179ce",
+      "userId": "***",
+      "searchDate": "2026-12-04T22:02:44.355Z",
+      "networkCount": "542",
+      "offenseType": "Wanted Person (Arrest Warrant/Fugitive)"
+    },
+    {
+      "id": "54bf12e4-3dc1-4fc2-89cb-8d2e7005ec6a",
+      "userId": "***",
+      "searchDate": "2026-12-04T23:50:37.815Z",
+      "networkCount": "542",
+      "offenseType": "Wanted Person (Arrest Warrant/Fugitive)"
+    },
+    {
+      "id": "20c62e3d-3148-4758-96e9-b156a711c232",
+      "userId": "***",
+      "searchDate": "2026-12-05T00:23:18.479Z",
+      "networkCount": "3",
+      "offenseType": "Welfare Check"
+    },
+    {
+      "id": "1a2338db-251d-448a-b1e7-44c16e295b04",
+      "userId": "***",
+      "searchDate": "2026-12-05T00:40:41.258Z",
+      "networkCount": "543",
+      "offenseType": "Hit and Run/Car Accident"
+    },
+    {
+      "id": "8dc797d3-6493-4cc3-ad90-48870e119e5a",
+      "userId": "***",
+      "searchDate": "2026-12-05T00:56:34.472Z",
+      "networkCount": "542",
+      "offenseType": "Wanted Person (Arrest Warrant/Fugitive)"
+    },
+    {
+      "id": "0e9be9b4-3c7a-4f0d-bb4a-bafb7de67a06",
+      "userId": "***",
+      "searchDate": "2026-12-05T01:05:29.718Z",
+      "networkCount": "543",
+      "offenseType": "Hit and Run/Car Accident"
+    },
+    {
+      "id": "ee5fc8e5-53ff-4a2a-9c13-335cd390e392",
+      "userId": "***",
+      "searchDate": "2026-12-05T01:23:23.492Z",
+      "networkCount": "542",
+      "offenseType": "Wanted Person (Arrest Warrant/Fugitive)"
+    },
+    {
+      "id": "7c365800-49f9-4833-bf69-694fbe57c845",
+      "userId": "***",
+      "searchDate": "2026-12-05T01:33:57.621Z",
+      "networkCount": "3",
+      "offenseType": "Stolen Property Offenses"
+    },
+    {
+      "id": "46ef573e-6e68-46f5-af72-5ae6d9d49755",
+      "userId": "***",
+      "searchDate": "2026-12-05T02:13:28.439Z",
+      "networkCount": "3",
+      "offenseType": "Wanted Person (Arrest Warrant/Fugitive)"
+    },
+    {
+      "id": "3499f149-94a5-40ed-8a6f-7788b03129bc",
+      "userId": "***",
+      "searchDate": "2026-12-05T02:15:57.784Z",
+      "networkCount": "542",
+      "offenseType": "Wanted Person (Arrest Warrant/Fugitive)"
+    },
+    {
+      "id": "1998af0f-92cd-4a98-957f-2efb428eab9e",
+      "userId": "***",
+      "searchDate": "2026-12-05T02:23:26.124Z",
+      "networkCount": "542",
+      "offenseType": "Wanted Person (Arrest Warrant/Fugitive)"
+    },
+    {
+      "id": "440a309d-f15a-4f40-b21f-8b0dfd6a7596",
+      "userId": "***",
+      "searchDate": "2026-12-05T02:49:11.598Z",
+      "networkCount": "543",
+      "offenseType": "Larceny/Theft Offenses"
+    },
+    {
+      "id": "60c19b23-d55e-4365-90f1-b21f26966e12",
+      "userId": "***",
+      "searchDate": "2026-12-05T02:51:37.641Z",
+      "networkCount": "543",
+      "offenseType": "Larceny/Theft Offenses"
+    },
+    {
+      "id": "a1e1a890-6a47-4aad-aba4-a872544217c6",
+      "userId": "***",
+      "searchDate": "2026-12-05T03:33:14.459Z",
+      "networkCount": "543",
+      "offenseType": "Burglary/Breaking & Entering"
+    },
+    {
+      "id": "62dca3ad-4ee0-4cd1-bf5d-034500c9943e",
+      "userId": "***",
+      "searchDate": "2026-12-05T04:03:06.359Z",
+      "networkCount": "543",
+      "offenseType": "Burglary/Breaking & Entering"
+    },
+    {
+      "id": "0cf3c50b-bd4b-401d-9215-b21ac884962e",
+      "userId": "***",
+      "searchDate": "2026-12-05T04:45:06.928Z",
+      "networkCount": "3",
+      "offenseType": "Wanted Person (Arrest Warrant/Fugitive)"
+    },
+    {
+      "id": "4e6272ba-0a4d-42a4-8136-59815e37bf32",
+      "userId": "***",
+      "searchDate": "2026-12-05T05:46:35.426Z",
+      "networkCount": "542",
+      "offenseType": "Wanted Person (Arrest Warrant/Fugitive)"
+    },
+    {
+      "id": "356b2da4-255c-4f2b-8883-155a98de77b7",
+      "userId": "***",
+      "searchDate": "2026-12-05T05:50:25.114Z",
+      "networkCount": "542",
+      "offenseType": "Wanted Person (Arrest Warrant/Fugitive)"
+    },
+    {
+      "id": "613e1782-8795-4938-aa99-2b73e395aad4",
+      "userId": "***",
+      "searchDate": "2026-12-05T05:53:16.869Z",
+      "networkCount": "3",
+      "offenseType": "Wanted Person (Arrest Warrant/Fugitive)"
+    },
+    {
+      "id": "9c3de2bf-7386-4205-a751-d537c1bbdb0c",
+      "userId": "***",
+      "searchDate": "2026-12-05T05:58:44.699Z",
+      "networkCount": "3",
+      "offenseType": "Robbery"
+    },
+    {
+      "id": "a3d5daad-f0d3-4163-81f9-cd4edaed73dc",
+      "userId": "***",
+      "searchDate": "2026-12-05T06:01:56.913Z",
+      "networkCount": "3",
+      "offenseType": "Robbery"
+    },
+    {
+      "id": "8bd84eec-ff5b-47c6-8ef7-ebe957bdd5db",
+      "userId": "***",
+      "searchDate": "2026-12-05T06:13:06.738Z",
+      "networkCount": "542",
+      "offenseType": "Human Trafficking, Wanted Person (Arrest Warrant/Fugitive)"
+    },
+    {
+      "id": "7e271c13-428b-455c-b64c-b530e915f85a",
+      "userId": "***",
+      "searchDate": "2026-12-05T06:15:15.390Z",
+      "networkCount": "6",
+      "offenseType": "Burglary/Breaking & Entering"
+    },
+    {
+      "id": "15f81334-3f2b-42a6-8670-d3ba15967b00",
+      "userId": "***",
+      "searchDate": "2026-12-05T06:21:23.383Z",
+      "networkCount": "543",
+      "offenseType": "Burglary/Breaking & Entering"
+    },
+    {
+      "id": "05d6c834-070d-414e-b014-a6b3666040fa",
+      "userId": "***",
+      "searchDate": "2026-12-05T06:33:36.383Z",
+      "networkCount": "3",
+      "offenseType": "Wanted Person (Arrest Warrant/Fugitive)"
+    },
+    {
+      "id": "987d3fa9-19a3-4665-9956-858b225f5f23",
+      "userId": "***",
+      "searchDate": "2026-12-05T06:42:09.607Z",
+      "networkCount": "542",
+      "offenseType": "Wanted Person (Arrest Warrant/Fugitive)"
+    },
+    {
+      "id": "695ff90b-2c94-49b9-9161-07ad08e1a26b",
+      "userId": "***",
+      "searchDate": "2026-12-05T06:46:50.896Z",
+      "networkCount": "1",
+      "offenseType": "Burglary/Breaking & Entering"
+    },
+    {
+      "id": "ad4841ff-61b7-41f8-85ab-b83c84ffd316",
+      "userId": "***",
+      "searchDate": "2026-12-05T06:52:56.160Z",
+      "networkCount": "1",
+      "offenseType": "Burglary/Breaking & Entering"
+    },
+    {
+      "id": "280d4893-604e-45fe-bfba-2a3f8fa1532b",
+      "userId": "***",
+      "searchDate": "2026-12-05T07:00:43.149Z",
+      "networkCount": "1",
+      "offenseType": "Burglary/Breaking & Entering"
+    },
+    {
+      "id": "6c9be4da-1db3-4f20-ad89-09dcdaa76430",
+      "userId": "***",
+      "searchDate": "2026-12-05T07:17:31.321Z",
+      "networkCount": "543",
+      "offenseType": "Burglary/Breaking & Entering"
+    },
+    {
+      "id": "2fb9bd6c-6504-43e1-9e95-fc0426ba3603",
+      "userId": "***",
+      "searchDate": "2026-12-05T08:00:07.726Z",
+      "networkCount": "1",
+      "offenseType": "Burglary/Breaking & Entering"
+    },
+    {
+      "id": "cbd44eef-5c5e-4e68-a3df-def301012f6f",
+      "userId": "***",
+      "searchDate": "2026-12-05T08:06:07.520Z",
+      "networkCount": "3",
+      "offenseType": "Wanted Person (Arrest Warrant/Fugitive)"
+    },
+    {
+      "id": "3b8f1552-ea2b-47ff-a136-f4cea519959b",
+      "userId": "***",
+      "searchDate": "2026-12-05T09:15:03.157Z",
+      "networkCount": "543",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "0923b166-5ccf-4e58-9e10-c83a804c6bfc",
+      "userId": "***",
+      "searchDate": "2026-12-05T09:48:29.695Z",
+      "networkCount": "3",
+      "offenseType": "Robbery"
+    },
+    {
+      "id": "8037dfce-59f4-47aa-b3a6-17e5227aaf9f",
+      "userId": "***",
+      "searchDate": "2026-12-05T09:49:32.564Z",
+      "networkCount": "3",
+      "offenseType": "Wanted Person (Arrest Warrant/Fugitive)"
+    },
+    {
+      "id": "a851ec98-3178-4b13-a0de-4f1950449dd3",
+      "userId": "***",
+      "searchDate": "2026-12-05T12:45:12.633Z",
+      "networkCount": "543",
+      "offenseType": "Stolen Property Offenses"
+    },
+    {
+      "id": "b9151161-bd4c-4f46-92d2-69b95c7b59f7",
+      "userId": "***",
+      "searchDate": "2026-12-05T13:02:15.662Z",
+      "networkCount": "543",
+      "offenseType": "Stolen Property Offenses"
+    },
+    {
+      "id": "427d8cb5-2bd1-4023-80a9-483395dd0514",
+      "userId": "***",
+      "searchDate": "2026-12-05T19:24:59.307Z",
+      "networkCount": "3",
+      "offenseType": "Welfare Check"
+    },
+    {
+      "id": "57e008d5-ecb9-4230-b49d-29719fc256fe",
+      "userId": "***",
+      "searchDate": "2026-12-05T19:25:22.718Z",
+      "networkCount": "540",
+      "offenseType": "Welfare Check"
+    },
+    {
+      "id": "26ff1f03-3a8c-4af9-b955-c6e663704c20",
+      "userId": "***",
+      "searchDate": "2026-12-05T21:45:06.363Z",
+      "networkCount": "3",
+      "offenseType": "Curfew/Loitering/Vagrancy Violations"
+    },
+    {
+      "id": "c231c6bc-6fc3-4a60-ab3a-6dc65b3cfe70",
+      "userId": "***",
+      "searchDate": "2026-12-05T22:20:29.238Z",
+      "networkCount": "3",
+      "offenseType": "Curfew/Loitering/Vagrancy Violations"
+    },
+    {
+      "id": "1ae4a6e6-95bc-4e20-b7a9-e1f747b99525",
+      "userId": "***",
+      "searchDate": "2026-12-06T00:18:11.962Z",
+      "networkCount": "1",
+      "offenseType": "Burglary/Breaking & Entering"
+    },
+    {
+      "id": "6680a7cf-649c-489b-a4e9-95af6846c3c1",
+      "userId": "***",
+      "searchDate": "2026-12-06T00:24:09.356Z",
+      "networkCount": "3",
+      "offenseType": "Drugs/Narcotics"
+    },
+    {
+      "id": "4a5c2237-5906-4da8-bca1-78ca7648291c",
+      "userId": "***",
+      "searchDate": "2026-12-06T00:39:35.733Z",
+      "networkCount": "537",
+      "offenseType": "Curfew/Loitering/Vagrancy Violations"
+    },
+    {
+      "id": "bb09941d-f83c-4e0f-b944-cf0289c9a71c",
+      "userId": "***",
+      "searchDate": "2026-12-06T01:00:24.616Z",
+      "networkCount": "9",
+      "offenseType": "Curfew/Loitering/Vagrancy Violations"
+    },
+    {
+      "id": "aa7b6ac6-417f-448a-92ab-4885d06dbd3c",
+      "userId": "***",
+      "searchDate": "2026-12-06T02:47:46.341Z",
+      "networkCount": "1",
+      "offenseType": "Burglary/Breaking & Entering"
+    },
+    {
+      "id": "fab7eaf9-1797-4818-ae44-f440f1970dec",
+      "userId": "***",
+      "searchDate": "2026-12-06T03:03:10.086Z",
+      "networkCount": "1",
+      "offenseType": "Burglary/Breaking & Entering"
+    },
+    {
+      "id": "d05d44f6-2015-4396-859f-2390f735f97a",
+      "userId": "***",
+      "searchDate": "2026-12-06T04:11:48.986Z",
+      "networkCount": "3",
+      "offenseType": "Burglary/Breaking & Entering"
+    },
+    {
+      "id": "e0b17e81-f404-4458-949e-9f2b881a2170",
+      "userId": "***",
+      "searchDate": "2026-12-06T05:05:19.010Z",
+      "networkCount": "3",
+      "offenseType": "Burglary/Breaking & Entering"
+    },
+    {
+      "id": "ccbc8d08-d781-4514-8453-7f233b0baaaa",
+      "userId": "***",
+      "searchDate": "2026-12-06T05:58:34.893Z",
+      "networkCount": "543",
+      "offenseType": "Missing/Endangered Person/Runaway"
+    },
+    {
+      "id": "967eace0-2ea6-4c3f-8848-ba98c9073254",
+      "userId": "***",
+      "searchDate": "2026-12-06T05:59:54.575Z",
+      "networkCount": "543",
+      "offenseType": "Weapons Offense (Guns/Shots Fired)"
+    },
+    {
+      "id": "221bf956-1678-44a4-b936-9a38360a391a",
+      "userId": "***",
+      "searchDate": "2026-12-06T06:05:22.928Z",
+      "networkCount": "543",
+      "offenseType": "Missing/Endangered Person/Runaway"
+    },
+    {
+      "id": "0a3a4021-b657-4e6f-a742-3928fd692041",
+      "userId": "***",
+      "searchDate": "2026-12-06T06:08:31.638Z",
+      "networkCount": "542",
+      "offenseType": "Wanted Person (Arrest Warrant/Fugitive)"
+    },
+    {
+      "id": "fe753c97-a0df-42c1-949d-eabef49c37ad",
+      "userId": "***",
+      "searchDate": "2026-12-06T06:25:18.854Z",
+      "networkCount": "2",
+      "offenseType": "Burglary/Breaking & Entering"
+    },
+    {
+      "id": "235b8cf9-65f0-4744-9424-2737b4d42c3d",
+      "userId": "***",
+      "searchDate": "2026-12-06T07:16:17.402Z",
+      "networkCount": "3",
+      "offenseType": "Burglary/Breaking & Entering"
+    },
+    {
+      "id": "7246a3aa-c4fb-4846-bcdd-17d7423a926f",
+      "userId": "***",
+      "searchDate": "2026-12-06T08:33:27.196Z",
+      "networkCount": "543",
+      "offenseType": "Human Trafficking"
+    },
+    {
+      "id": "514fd925-894d-4d58-b333-d786759de624",
+      "userId": "***",
+      "searchDate": "2026-12-06T10:46:15.680Z",
+      "networkCount": "543",
+      "offenseType": "Missing/Endangered Person/Runaway"
+    },
+    {
+      "id": "2c081b58-e573-4634-9969-18263565a06b",
+      "userId": "***",
+      "searchDate": "2026-12-06T11:34:56.078Z",
+      "networkCount": "543",
+      "offenseType": "Assault/Battery Offenses (Domestic)"
+    },
+    {
+      "id": "aab6e5ed-4d99-4684-ac61-f2d491f3576b",
+      "userId": "***",
+      "searchDate": "2026-12-06T21:12:06.656Z",
+      "networkCount": "3",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "f78e6e73-4eed-4b12-bf10-ca37810f06c1",
+      "userId": "***",
+      "searchDate": "2026-12-07T02:45:53.915Z",
+      "networkCount": "543",
+      "offenseType": "Larceny/Theft Offenses"
+    },
+    {
+      "id": "114d6ed6-799b-42e1-a81e-85582cf2fbaf",
+      "userId": "***",
+      "searchDate": "2026-12-07T02:47:22.899Z",
+      "networkCount": "543",
+      "offenseType": "Larceny/Theft Offenses"
+    },
+    {
+      "id": "8942b6d1-e36c-4e7f-96e8-6bcb5bb64baa",
+      "userId": "***",
+      "searchDate": "2026-12-07T03:34:18.532Z",
+      "networkCount": "543",
+      "offenseType": "Larceny/Theft Offenses"
+    },
+    {
+      "id": "f265a828-e364-46d9-8221-4a43c54cf45d",
+      "userId": "***",
+      "searchDate": "2026-12-07T05:17:27.411Z",
+      "networkCount": "543",
+      "offenseType": "Assault/Battery Offenses"
+    },
+    {
+      "id": "ad63b1e7-3e77-45c9-972b-f53d7bd9b20b",
+      "userId": "***",
+      "searchDate": "2026-12-08T09:34:40.395Z",
+      "networkCount": "3",
+      "offenseType": "Obstructing the Police (Fleeing/Eluding)"
+    },
+    {
+      "id": "ead90226-d38c-4f85-9d8b-246881df5d3f",
+      "userId": "***",
+      "searchDate": "2026-12-08T09:51:01.540Z",
+      "networkCount": "543",
+      "offenseType": "Criminal Motor Vehicle Offense (incl. Road Rage/Reckless)"
+    },
+    {
+      "id": "e2accb99-c00f-4314-a5f9-eb5799d4e835",
+      "userId": "***",
+      "searchDate": "2026-12-08T10:01:52.227Z",
+      "networkCount": "543",
+      "offenseType": "Criminal Motor Vehicle Offense (incl. Road Rage/Reckless)"
+    },
+    {
+      "id": "dd2e20f9-d5ba-4aeb-9989-31da6853f64f",
+      "userId": "***",
+      "searchDate": "2026-12-08T10:17:01.842Z",
+      "networkCount": "1",
+      "offenseType": "Larceny/Theft Offenses"
+    },
+    {
+      "id": "b8a27f5b-5ca9-44e0-bd5b-6511389c4ee8",
+      "userId": "***",
+      "searchDate": "2026-12-08T10:31:45.550Z",
+      "networkCount": "543",
+      "offenseType": "Burglary/Breaking & Entering"
+    },
+    {
+      "id": "041fd53e-5d03-4459-8668-b30b2908c50d",
+      "userId": "***",
+      "searchDate": "2026-12-08T11:01:44.885Z",
+      "networkCount": "6",
+      "offenseType": "Larceny/Theft Offenses"
+    },
+    {
+      "id": "db98014a-162a-46b0-bfa7-8b83f3ffa7b0",
+      "userId": "***",
+      "searchDate": "2026-12-08T11:06:36.864Z",
+      "networkCount": "543",
+      "offenseType": "Burglary/Breaking & Entering"
+    },
+    {
+      "id": "ae6929d3-0179-42e8-95f3-2bd233a219a2",
+      "userId": "***",
+      "searchDate": "2026-12-08T11:39:00.264Z",
+      "networkCount": "543",
+      "offenseType": "Burglary/Breaking & Entering"
+    },
+    {
+      "id": "b66ef3cf-1b7f-4e05-ace9-bce34083e42b",
+      "userId": "***",
+      "searchDate": "2026-12-08T12:00:51.684Z",
+      "networkCount": "543",
+      "offenseType": "Burglary/Breaking & Entering"
+    },
+    {
+      "id": "2ea74009-9221-476b-b50a-c1086f9cdf84",
+      "userId": "***",
+      "searchDate": "2026-12-08T12:01:15.700Z",
+      "networkCount": "543",
+      "offenseType": "Burglary/Breaking & Entering"
+    },
+    {
+      "id": "bd515378-3727-41de-917c-879bb965f567",
+      "userId": "***",
+      "searchDate": "2026-12-08T12:04:44.419Z",
+      "networkCount": "543",
+      "offenseType": "Larceny/Theft Offenses"
+    },
+    {
+      "id": "48d3f927-2305-4366-acd3-f2821cd2a855",
+      "userId": "***",
+      "searchDate": "2026-12-08T16:04:38.768Z",
+      "networkCount": "543",
+      "offenseType": "Burglary/Breaking & Entering"
+    },
+    {
+      "id": "f0b78207-a0a3-4e5d-a449-209f7c849ebb",
+      "userId": "***",
+      "searchDate": "2026-12-08T17:00:17.171Z",
+      "networkCount": "543",
+      "offenseType": "Burglary/Breaking & Entering"
+    },
+    {
+      "id": "7ad16d1a-e00e-48b7-9ff6-5045e5b6d9cb",
+      "userId": "***",
+      "searchDate": "2026-12-08T17:26:01.625Z",
+      "networkCount": "543",
+      "offenseType": "Driving Under the Influence (DUI/DWI/OWI/OVI)"
+    },
+    {
+      "id": "bdc335cc-dd06-499c-afb5-c775dd4cdeb4",
+      "userId": "***",
+      "searchDate": "2026-12-08T17:46:34.579Z",
+      "networkCount": "3",
+      "offenseType": "Hit and Run/Car Accident"
+    },
+    {
+      "id": "c2d1933a-67c0-474e-8caa-526cbe5cda18",
+      "userId": "***",
+      "searchDate": "2026-12-08T18:52:18.344Z",
+      "networkCount": "540",
+      "offenseType": "Burglary/Breaking & Entering"
+    },
+    {
+      "id": "3e7237b9-b52a-4824-a505-9f7189512486",
+      "userId": "***",
+      "searchDate": "2026-12-08T19:58:35.106Z",
+      "networkCount": "540",
+      "offenseType": "Larceny/Theft Offenses"
+    },
+    {
+      "id": "e2deafe6-f87d-49e7-9cdf-4e4a28e4089d",
+      "userId": "***",
+      "searchDate": "2026-12-08T23:37:56.273Z",
+      "networkCount": "540",
+      "offenseType": "Burglary/Breaking & Entering"
+    },
+    {
+      "id": "c5a1bd36-2012-4db3-a396-272fd90e2f4c",
+      "userId": "***",
+      "searchDate": "2026-12-08T23:57:50.592Z",
+      "networkCount": "539",
+      "offenseType": "Wanted Person (Arrest Warrant/Fugitive)"
+    },
+    {
+      "id": "c8d9e914-9a81-441c-a047-9e1a90f2413c",
+      "userId": "***",
+      "searchDate": "2026-12-09T00:02:20.454Z",
+      "networkCount": "539",
+      "offenseType": "Wanted Person (Arrest Warrant/Fugitive)"
+    },
+    {
+      "id": "63520742-ca6a-4ae7-87d7-b85e19a4813d",
+      "userId": "***",
+      "searchDate": "2026-12-09T00:18:23.627Z",
+      "networkCount": "539",
+      "offenseType": "Financial Crime (Embezzlement/Fraud)"
+    },
+    {
+      "id": "7726c7f7-3620-4925-87d2-20392fa70df0",
+      "userId": "***",
+      "searchDate": "2026-12-09T01:02:09.372Z",
+      "networkCount": "539",
+      "offenseType": "Wanted Person (Arrest Warrant/Fugitive)"
+    },
+    {
+      "id": "eece7f28-1fd0-4c6e-b384-51ed7339ee74",
+      "userId": "***",
+      "searchDate": "2026-12-09T01:20:12.003Z",
+      "networkCount": "3",
+      "offenseType": "Wanted Person (Arrest Warrant/Fugitive)"
+    },
+    {
+      "id": "2c116b3d-dcf7-4025-a9db-cb4d4e7cb38f",
+      "userId": "***",
+      "searchDate": "2026-12-09T02:00:01.755Z",
+      "networkCount": "539",
+      "offenseType": "Wanted Person (Arrest Warrant/Fugitive)"
+    },
+    {
+      "id": "5171199b-335b-42cf-b75f-227b3204e286",
+      "userId": "***",
+      "searchDate": "2026-12-09T02:06:09.372Z",
+      "networkCount": "3",
+      "offenseType": "Wanted Person (Arrest Warrant/Fugitive)"
+    },
+    {
+      "id": "cff44103-6fd9-48dd-9488-0438317a2cfa",
+      "userId": "***",
+      "searchDate": "2026-12-09T02:15:48.725Z",
+      "networkCount": "3",
+      "offenseType": "Driving Under the Influence (DUI/DWI/OWI/OVI)"
+    },
+    {
+      "id": "efd9aae1-d63c-42c9-be1d-bd77154c409c",
+      "userId": "***",
+      "searchDate": "2026-12-09T03:00:47.810Z",
+      "networkCount": "539",
+      "offenseType": "Wanted Person (Arrest Warrant/Fugitive)"
+    },
+    {
+      "id": "319237c0-d6d6-4471-ab5d-1738b31121ed",
+      "userId": "***",
+      "searchDate": "2026-12-09T03:32:01.626Z",
+      "networkCount": "3",
+      "offenseType": "Wanted Person (Arrest Warrant/Fugitive)"
+    },
+    {
+      "id": "cbb6b494-b76c-4d1c-8b60-ba76fa62caaf",
+      "userId": "***",
+      "searchDate": "2026-12-09T03:41:46.877Z",
+      "networkCount": "3",
+      "offenseType": "Larceny/Theft Offenses"
+    },
+    {
+      "id": "2a0ca1be-76e0-48b2-897c-6e38ef2eedf5",
+      "userId": "***",
+      "searchDate": "2026-12-09T04:00:24.743Z",
+      "networkCount": "539",
+      "offenseType": "Wanted Person (Arrest Warrant/Fugitive)"
+    },
+    {
+      "id": "f4e5d800-ad62-41e9-9792-5c264fbc5721",
+      "userId": "***",
+      "searchDate": "2026-12-09T04:00:35.445Z",
+      "networkCount": "3",
+      "offenseType": "Wanted Person (Arrest Warrant/Fugitive)"
+    },
+    {
+      "id": "c9785678-1b38-45e0-b2e7-5bdfd3327c9c",
+      "userId": "***",
+      "searchDate": "2026-12-09T04:47:29.529Z",
+      "networkCount": "540",
+      "offenseType": "Burglary/Breaking & Entering"
+    },
+    {
+      "id": "beb00ccc-b71f-4c7c-9060-192df794912f",
+      "userId": "***",
+      "searchDate": "2026-12-09T05:01:52.849Z",
+      "networkCount": "539",
+      "offenseType": "Wanted Person (Arrest Warrant/Fugitive)"
+    },
+    {
+      "id": "97123bfd-74d6-4096-8bbf-33f9d522d807",
+      "userId": "***",
+      "searchDate": "2026-12-09T05:04:06.187Z",
+      "networkCount": "4",
+      "offenseType": "Burglary/Breaking & Entering"
+    },
+    {
+      "id": "ac19b5eb-0258-4c91-b53f-fc36dac61c2e",
+      "userId": "***",
+      "searchDate": "2026-12-09T05:27:28.245Z",
+      "networkCount": "539",
+      "offenseType": "Wanted Person (Arrest Warrant/Fugitive)"
+    },
+    {
+      "id": "39df6bdb-23ab-40e7-8ca4-a086e6f3fafd",
+      "userId": "***",
+      "searchDate": "2026-12-09T06:04:40.947Z",
+      "networkCount": "2",
+      "offenseType": "Alcohol Offenses (Non-DUI)"
+    },
+    {
+      "id": "ceac534b-78c6-4da0-9fcb-1b54b428f0d1",
+      "userId": "***",
+      "searchDate": "2026-12-09T06:17:33.771Z",
+      "networkCount": "539",
+      "offenseType": "Wanted Person (Arrest Warrant/Fugitive)"
+    },
+    {
+      "id": "27cda3bd-6756-4904-99cc-06b94c4e79fb",
+      "userId": "***",
+      "searchDate": "2026-12-09T06:20:22.457Z",
+      "networkCount": "3",
+      "offenseType": "Wanted Person (Arrest Warrant/Fugitive)"
+    },
+    {
+      "id": "28234b9e-3089-4065-b410-3b2b5344bd8d",
+      "userId": "***",
+      "searchDate": "2026-12-09T06:44:30.690Z",
+      "networkCount": "3",
+      "offenseType": "Driving Under the Influence (DUI/DWI/OWI/OVI)"
+    },
+    {
+      "id": "856faf4a-5bd0-4b29-8dc9-7f989cfe5a5f",
+      "userId": "***",
+      "searchDate": "2026-12-09T07:04:55.362Z",
+      "networkCount": "539",
+      "offenseType": "Wanted Person (Arrest Warrant/Fugitive)"
+    },
+    {
+      "id": "6b3ee6e5-de2e-479c-bb35-041da7fdfde8",
+      "userId": "***",
+      "searchDate": "2026-12-09T12:13:27.202Z",
+      "networkCount": "3",
+      "offenseType": "Burglary/Breaking & Entering"
+    },
+    {
+      "id": "9f9350f7-0e75-48d9-8613-5e749e5b6037",
+      "userId": "***",
+      "searchDate": "2026-12-09T12:15:56.307Z",
+      "networkCount": "540",
+      "offenseType": "Burglary/Breaking & Entering"
+    },
+    {
+      "id": "ee3b83b6-baf1-4cd5-aae0-8df9b4c5b48a",
+      "userId": "***",
+      "searchDate": "2026-12-09T16:01:26.408Z",
+      "networkCount": "540",
+      "offenseType": "Burglary/Breaking & Entering"
+    },
+    {
+      "id": "3e7f705b-5344-492f-b92f-dc9d790bf97b",
+      "userId": "***",
+      "searchDate": "2026-12-09T18:39:45.183Z",
+      "networkCount": "540",
+      "offenseType": "Burglary/Breaking & Entering"
+    },
+    {
+      "id": "6a07cd5e-48b0-4867-b627-8b3281f97b6d",
+      "userId": "***",
+      "searchDate": "2026-12-09T19:44:29.569Z",
+      "networkCount": "537",
+      "offenseType": "Wanted Person (Arrest Warrant/Fugitive)"
+    },
+    {
+      "id": "33a4501c-5292-4eb7-8822-4e484d8f846a",
+      "userId": "***",
+      "searchDate": "2026-12-09T21:02:59.774Z",
+      "networkCount": "537",
+      "offenseType": "Wanted Person (Arrest Warrant/Fugitive)"
+    },
+    {
+      "id": "fba61474-26c7-4a83-a4a4-3ab889425c70",
+      "userId": "***",
+      "searchDate": "2026-12-09T21:24:33.866Z",
+      "networkCount": "538",
+      "offenseType": "Sex Offenses"
+    },
+    {
+      "id": "c8ea3630-33d7-4a4b-a343-22341ada7df9",
+      "userId": "***",
+      "searchDate": "2026-12-09T21:39:52.703Z",
+      "networkCount": "538",
+      "offenseType": "Sex Offenses"
+    },
+    {
+      "id": "192d3215-bca5-4222-971b-719632771a97",
+      "userId": "***",
+      "searchDate": "2026-12-09T21:49:50.856Z",
+      "networkCount": "3",
+      "offenseType": "Larceny/Theft Offenses"
+    },
+    {
+      "id": "f7944581-61d9-4fd1-95c9-84c8ae8395d2",
+      "userId": "***",
+      "searchDate": "2026-12-09T23:38:55.530Z",
+      "networkCount": "3",
+      "offenseType": "Wanted Person (Arrest Warrant/Fugitive)"
+    },
+    {
+      "id": "cbaaa14e-dc40-4303-8c16-742001e4ba2f",
+      "userId": "***",
+      "searchDate": "2026-12-10T00:05:37.741Z",
+      "networkCount": "537",
+      "offenseType": "Wanted Person (Arrest Warrant/Fugitive)"
+    },
+    {
+      "id": "252574a7-1a8f-4d5e-a5ae-c8c2d5061486",
+      "userId": "***",
+      "searchDate": "2026-12-10T00:11:33.133Z",
+      "networkCount": "3",
+      "offenseType": "Wanted Person (Arrest Warrant/Fugitive)"
+    },
+    {
+      "id": "89f77267-6817-4588-85f7-d77108058369",
+      "userId": "***",
+      "searchDate": "2026-12-10T00:44:01.985Z",
+      "networkCount": "3",
+      "offenseType": "Larceny/Theft Offenses"
+    },
+    {
+      "id": "7949feba-385c-4098-987e-dbf551c10b32",
+      "userId": "***",
+      "searchDate": "2026-12-10T01:06:26.398Z",
+      "networkCount": "3",
+      "offenseType": "Wanted Person (Arrest Warrant/Fugitive)"
+    },
+    {
+      "id": "5feb538e-55b1-4a8a-b009-9b4173905742",
+      "userId": "***",
+      "searchDate": "2026-12-10T01:38:22.201Z",
+      "networkCount": "3",
+      "offenseType": "Burglary/Breaking & Entering"
+    },
+    {
+      "id": "1b2705a8-4845-4b6e-bdd7-8f516fbef9b4",
+      "userId": "***",
+      "searchDate": "2026-12-10T02:00:24.114Z",
+      "networkCount": "537",
+      "offenseType": "Wanted Person (Arrest Warrant/Fugitive)"
+    },
+    {
+      "id": "d504a680-d973-4ee3-8d4b-dd51470d672a",
+      "userId": "***",
+      "searchDate": "2026-12-10T02:03:44.429Z",
+      "networkCount": "20",
+      "offenseType": "Burglary/Breaking & Entering"
+    },
+    {
+      "id": "37d9d926-73fd-4d28-9343-437963387b3b",
+      "userId": "***",
+      "searchDate": "2026-12-10T04:05:14.536Z",
+      "networkCount": "538",
+      "offenseType": "Burglary/Breaking & Entering"
+    },
+    {
+      "id": "96e751fa-83bf-4ddb-8752-e1a49cac70e8",
+      "userId": "***",
+      "searchDate": "2026-12-10T04:18:12.605Z",
+      "networkCount": "14",
+      "offenseType": "Hit and Run/Car Accident"
+    },
+    {
+      "id": "1f868d3a-45f1-4136-90fd-bcfc251b45ed",
+      "userId": "***",
+      "searchDate": "2026-12-10T04:27:10.198Z",
+      "networkCount": "3",
+      "offenseType": "Hit and Run/Car Accident"
+    },
+    {
+      "id": "d2b1589d-6bce-4efc-a13f-a096f44d8749",
+      "userId": "***",
+      "searchDate": "2026-12-10T04:35:17.968Z",
+      "networkCount": "3",
+      "offenseType": "Larceny/Theft Offenses"
+    },
+    {
+      "id": "e6d52f0b-0f3b-4157-a654-0698e1bd0938",
+      "userId": "***",
+      "searchDate": "2026-12-10T04:51:13.695Z",
+      "networkCount": "538",
+      "offenseType": "Burglary/Breaking & Entering"
+    },
+    {
+      "id": "b9f6ad10-a6eb-40ee-a69b-a70a34e6c81b",
+      "userId": "***",
+      "searchDate": "2026-12-10T05:24:52.631Z",
+      "networkCount": "538",
+      "offenseType": "Burglary/Breaking & Entering"
+    },
+    {
+      "id": "88cc80da-afd8-495a-bc98-d611f2839309",
+      "userId": "***",
+      "searchDate": "2026-12-10T05:40:31.375Z",
+      "networkCount": "492",
+      "offenseType": "Burglary/Breaking & Entering"
+    },
+    {
+      "id": "e773213f-8c8a-4b57-89e1-71242b21c18a",
+      "userId": "***",
+      "searchDate": "2026-12-10T06:09:32.456Z",
+      "networkCount": "3",
+      "offenseType": "Wanted Person (Arrest Warrant/Fugitive)"
+    },
+    {
+      "id": "10ca1cb8-bd0c-4599-8927-115edd692902",
+      "userId": "***",
+      "searchDate": "2026-12-10T06:18:26.744Z",
+      "networkCount": "538",
+      "offenseType": "Stolen Property Offenses"
+    },
+    {
+      "id": "15b68f06-1f9c-47bd-813c-e5594fe96c2e",
+      "userId": "***",
+      "searchDate": "2026-12-10T10:31:02.294Z",
+      "networkCount": "538",
+      "offenseType": "Assault/Battery Offenses (Domestic)"
+    },
+    {
+      "id": "c0c79375-0e02-4493-9acc-2c40578dea29",
+      "userId": "***",
+      "searchDate": "2026-12-10T14:47:43.896Z",
+      "networkCount": "538",
+      "offenseType": "Sex Offenses"
+    },
+    {
+      "id": "edb1ef67-635e-43ad-a0c6-18ddb9315356",
+      "userId": "***",
+      "searchDate": "2026-12-10T15:07:00.757Z",
+      "networkCount": "538",
+      "offenseType": "Sex Offenses"
+    },
+    {
+      "id": "73566130-749f-44f8-954a-68b2975f1d4b",
+      "userId": "***",
+      "searchDate": "2026-12-10T17:07:53.895Z",
+      "networkCount": "538",
+      "offenseType": "Burglary/Breaking & Entering"
+    },
+    {
+      "id": "b1468eb2-0666-4909-8718-c8c2db8c2c26",
+      "userId": "***",
+      "searchDate": "2026-12-10T18:19:56.667Z",
+      "networkCount": "538",
+      "offenseType": "Sex Offenses"
+    },
+    {
+      "id": "c08d4d24-b4d8-49a4-aca2-1017410077c0",
+      "userId": "***",
+      "searchDate": "2026-12-10T22:58:11.720Z",
+      "networkCount": "538",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "ca23d136-d477-4e80-bdc9-dacda371fa37",
+      "userId": "***",
+      "searchDate": "2026-12-10T23:38:27.206Z",
+      "networkCount": "3",
+      "offenseType": "Wanted Person (Arrest Warrant/Fugitive)"
+    },
+    {
+      "id": "18f54e7f-f759-4a1a-be4d-715c68bbfb5c",
+      "userId": "***",
+      "searchDate": "2026-12-11T00:23:34.221Z",
+      "networkCount": "1",
+      "offenseType": "Hit and Run/Car Accident"
+    },
+    {
+      "id": "e223d196-a604-409b-8d29-03a1b071dd19",
+      "userId": "***",
+      "searchDate": "2026-12-11T00:34:44.102Z",
+      "networkCount": "538",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "3242b3e8-e4c6-45a4-a9bf-c23466efa34e",
+      "userId": "***",
+      "searchDate": "2026-12-11T00:53:47.941Z",
+      "networkCount": "533",
+      "offenseType": "Illegal Dumping/Littering"
+    },
+    {
+      "id": "e36a0583-a566-48a8-802b-822f00475a99",
+      "userId": "***",
+      "searchDate": "2026-12-11T05:02:09.095Z",
+      "networkCount": "538",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "43b23338-63e8-405e-bb2d-e0f356437128",
+      "userId": "***",
+      "searchDate": "2026-12-11T07:25:44.427Z",
+      "networkCount": "538",
+      "offenseType": "Stolen Property Offenses"
+    },
+    {
+      "id": "d1017a2f-e2b3-4e65-88f7-bda4386e05d8",
+      "userId": "***",
+      "searchDate": "2026-12-11T09:56:18.797Z",
+      "networkCount": "538",
+      "offenseType": "Larceny/Theft Offenses"
+    },
+    {
+      "id": "0b5179ed-682f-449d-975e-cd287a874f9e",
+      "userId": "***",
+      "searchDate": "2026-12-11T09:57:38.846Z",
+      "networkCount": "538",
+      "offenseType": "Stolen Property Offenses"
+    },
+    {
+      "id": "1726e805-9156-4da0-bcb9-13c60cff5ed1",
+      "userId": "***",
+      "searchDate": "2026-12-11T10:05:13.129Z",
+      "networkCount": "538",
+      "offenseType": "Stolen Property Offenses"
+    },
+    {
+      "id": "3fb88df6-0afd-4072-87a8-efcc2cd196ca",
+      "userId": "***",
+      "searchDate": "2026-12-11T11:08:24.633Z",
+      "networkCount": "1",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "e38e14f1-5c35-4eaf-a923-a0e5be2f6482",
+      "userId": "***",
+      "searchDate": "2026-12-11T11:47:47.847Z",
+      "networkCount": "538",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "d7c7fd8d-de81-43f8-ad0a-3e0484170b90",
+      "userId": "***",
+      "searchDate": "2026-12-11T11:59:27.737Z",
+      "networkCount": "3",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "31073de9-efda-46d9-bf2b-bc310089626a",
+      "userId": "***",
+      "searchDate": "2026-12-11T12:00:52.433Z",
+      "networkCount": "46",
+      "offenseType": "Stolen Property Offenses"
+    },
+    {
+      "id": "d400cedd-4c2c-4509-95b0-0712be3e581f",
+      "userId": "***",
+      "searchDate": "2026-12-11T12:01:07.226Z",
+      "networkCount": "538",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "1a032780-9958-42fe-b211-cf354cf2a2df",
+      "userId": "***",
+      "searchDate": "2026-12-11T12:01:22.590Z",
+      "networkCount": "538",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "b51b9e47-f04b-416c-bade-9ec6c125f550",
+      "userId": "***",
+      "searchDate": "2026-12-11T12:03:05.136Z",
+      "networkCount": "7",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "438919ed-3ac3-461d-8d6f-adc79cc02a5b",
+      "userId": "***",
+      "searchDate": "2026-12-11T20:18:03.218Z",
+      "networkCount": "535",
+      "offenseType": "Larceny/Theft Offenses"
+    },
+    {
+      "id": "fef94b1b-eda6-4658-8ed4-a4f851d0106a",
+      "userId": "***",
+      "searchDate": "2026-12-11T21:56:59.807Z",
+      "networkCount": "3",
+      "offenseType": "Wanted Person (Arrest Warrant/Fugitive)"
+    },
+    {
+      "id": "c3c7a68b-1ca7-474b-b4ad-51b36641caa1",
+      "userId": "***",
+      "searchDate": "2026-12-12T08:40:19.483Z",
+      "networkCount": "3",
+      "offenseType": "Assault/Battery Offenses"
+    },
+    {
+      "id": "e53794f6-afc0-4cf2-816f-eefd17be3d7c",
+      "userId": "***",
+      "searchDate": "2026-12-12T10:35:29.230Z",
+      "networkCount": "3",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "0e1cf447-f1f4-4255-89a0-5889b182d28d",
+      "userId": "***",
+      "searchDate": "2026-12-12T10:37:21.141Z",
+      "networkCount": "535",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "64a3c2a4-29e3-4063-801d-bc88af0009df",
+      "userId": "***",
+      "searchDate": "2026-12-12T12:56:44.867Z",
+      "networkCount": "9",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "522dce10-58bf-4d6f-944b-9c4fc8a28670",
+      "userId": "***",
+      "searchDate": "2026-12-12T14:13:07.800Z",
+      "networkCount": "535",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "64645977-e3b3-4580-9c9c-ff99dd4aeaf0",
+      "userId": "***",
+      "searchDate": "2026-12-12T19:00:35.764Z",
+      "networkCount": "3",
+      "offenseType": "Criminal Motor Vehicle Offense (incl. Road Rage/Reckless)"
+    },
+    {
+      "id": "d958029b-fd3f-45f8-a444-da9e085da503",
+      "userId": "***",
+      "searchDate": "2026-12-12T21:42:36.378Z",
+      "networkCount": "3",
+      "offenseType": "Destruction/Damage/Vandalism of Property"
+    },
+    {
+      "id": "bc051ba8-5c09-4966-ad8a-750aa1cbc108",
+      "userId": "***",
+      "searchDate": "2026-12-13T00:07:16.559Z",
+      "networkCount": "533",
+      "offenseType": "Terrorism/Terroristic Threats"
+    },
+    {
+      "id": "8a018990-38e8-4390-a280-e7057cd58394",
+      "userId": "***",
+      "searchDate": "2026-12-13T02:22:06.085Z",
+      "networkCount": "534",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "e038cbcc-2bf1-4027-9d55-a71a3f11f4d9",
+      "userId": "***",
+      "searchDate": "2026-12-13T02:26:05.839Z",
+      "networkCount": "534",
+      "offenseType": "Assault/Battery Offenses (Domestic)"
+    },
+    {
+      "id": "a1845a9f-fd34-42d1-9450-c8251cb2f13e",
+      "userId": "***",
+      "searchDate": "2026-12-13T16:32:02.196Z",
+      "networkCount": "3",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "c1933403-1b7b-4b46-b4f2-f6dce6f3fad5",
+      "userId": "***",
+      "searchDate": "2026-12-13T18:48:36.084Z",
+      "networkCount": "533",
+      "offenseType": "Wanted Person (Arrest Warrant/Fugitive)"
+    },
+    {
+      "id": "5992543b-d7e4-4d72-ac71-45b0a422c913",
+      "userId": "***",
+      "searchDate": "2026-12-13T19:23:30.413Z",
+      "networkCount": "534",
+      "offenseType": "Destruction/Damage/Vandalism of Property"
+    },
+    {
+      "id": "1c60e52c-71bd-4fff-a39c-cbc9a58fa1f3",
+      "userId": "***",
+      "searchDate": "2026-12-13T22:29:02.783Z",
+      "networkCount": "0",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "98985669-e27c-46e7-a096-dd48c579eb98",
+      "userId": "***",
+      "searchDate": "2026-12-13T23:37:59.271Z",
+      "networkCount": "534",
+      "offenseType": "Destruction/Damage/Vandalism of Property"
+    },
+    {
+      "id": "696efb22-3a99-457e-b25d-6ec77e730d66",
+      "userId": "***",
+      "searchDate": "2026-12-14T06:33:51.803Z",
+      "networkCount": "3",
+      "offenseType": "Stolen Property Offenses"
+    },
+    {
+      "id": "111a6edc-f238-4af8-b51c-e85f2dc886f6",
+      "userId": "***",
+      "searchDate": "2026-12-14T06:40:06.295Z",
+      "networkCount": "534",
+      "offenseType": "Larceny/Theft Offenses"
+    },
+    {
+      "id": "4ef62253-925d-4361-b422-ee50e6c0c92e",
+      "userId": "***",
+      "searchDate": "2026-12-14T07:29:28.818Z",
+      "networkCount": "3",
+      "offenseType": "Weapons Offense (Guns/Shots Fired)"
+    },
+    {
+      "id": "15e9d4ac-d169-491a-b075-fa8146018db7",
+      "userId": "***",
+      "searchDate": "2026-12-14T07:30:09.733Z",
+      "networkCount": "534",
+      "offenseType": "Assault/Battery Offenses"
+    },
+    {
+      "id": "3e43d48b-b3b1-4b5b-9d17-23250c9d393a",
+      "userId": "***",
+      "searchDate": "2026-12-14T07:58:42.999Z",
+      "networkCount": "534",
+      "offenseType": "Homicide/Death Investigation"
+    },
+    {
+      "id": "ef1c0560-1c26-47ed-9a5e-936f08bd0a6d",
+      "userId": "***",
+      "searchDate": "2026-12-14T08:02:25.466Z",
+      "networkCount": "534",
+      "offenseType": "Weapons Offense (Guns/Shots Fired)"
+    },
+    {
+      "id": "da61d94f-4f94-4067-af61-87db1e01dcc4",
+      "userId": "***",
+      "searchDate": "2026-12-14T08:02:58.073Z",
+      "networkCount": "534",
+      "offenseType": "Assault/Battery Offenses"
+    },
+    {
+      "id": "8b7966a8-d71e-4408-930b-fc95acf8090f",
+      "userId": "***",
+      "searchDate": "2026-12-14T08:03:36.889Z",
+      "networkCount": "534",
+      "offenseType": "Homicide/Death Investigation"
+    },
+    {
+      "id": "6e883b69-f6c7-426e-8133-4e8797a2ff33",
+      "userId": "***",
+      "searchDate": "2026-12-14T08:08:23.906Z",
+      "networkCount": "534",
+      "offenseType": "Homicide/Death Investigation"
+    },
+    {
+      "id": "dcc56bf9-c052-4ec3-a08f-9938b6b589bd",
+      "userId": "***",
+      "searchDate": "2026-12-14T08:22:33.586Z",
+      "networkCount": "3",
+      "offenseType": "Assault/Battery Offenses"
+    },
+    {
+      "id": "0129567a-42a7-4ba5-8822-413938453993",
+      "userId": "***",
+      "searchDate": "2026-12-14T08:25:53.613Z",
+      "networkCount": "3",
+      "offenseType": "Weapons Offense (Guns/Shots Fired)"
+    },
+    {
+      "id": "911d295c-cb10-409a-9976-a2b411bf8bb3",
+      "userId": "***",
+      "searchDate": "2026-12-14T09:05:25.398Z",
+      "networkCount": "534",
+      "offenseType": "Weapons Offense (Guns/Shots Fired)"
+    },
+    {
+      "id": "233dcf4f-2936-41ac-b481-d557bdfde663",
+      "userId": "***",
+      "searchDate": "2026-12-14T10:21:31.199Z",
+      "networkCount": "3",
+      "offenseType": "Weapons Offense (Guns/Shots Fired)"
+    },
+    {
+      "id": "414abc42-ac93-47ad-b95c-1a0b90fb81e4",
+      "userId": "***",
+      "searchDate": "2026-12-14T11:24:16.113Z",
+      "networkCount": "489",
+      "offenseType": "Weapons Offense (Guns/Shots Fired)"
+    },
+    {
+      "id": "cae852ab-674c-4449-99af-14628391f2d5",
+      "userId": "***",
+      "searchDate": "2026-12-14T11:46:37.120Z",
+      "networkCount": "3",
+      "offenseType": "Weapons Offense (Guns/Shots Fired)"
+    },
+    {
+      "id": "3e79726a-906f-46ec-bd0a-5915274dbccd",
+      "userId": "***",
+      "searchDate": "2026-12-14T12:06:16.853Z",
+      "networkCount": "3",
+      "offenseType": "Weapons Offense (Guns/Shots Fired)"
+    },
+    {
+      "id": "92d2058a-1c1e-4e70-8399-a191a3b1ffda",
+      "userId": "***",
+      "searchDate": "2026-12-14T12:24:18.499Z",
+      "networkCount": "3",
+      "offenseType": "Weapons Offense (Guns/Shots Fired)"
+    },
+    {
+      "id": "7e756f24-cf63-452d-a513-9177cf1b58cb",
+      "userId": "***",
+      "searchDate": "2026-12-14T13:40:35.087Z",
+      "networkCount": "3",
+      "offenseType": "Weapons Offense (Guns/Shots Fired)"
+    },
+    {
+      "id": "c0c71503-3619-4d9d-a2e8-91884bb72572",
+      "userId": "***",
+      "searchDate": "2026-12-14T18:19:50.809Z",
+      "networkCount": "534",
+      "offenseType": "Weapons Offense (Guns/Shots Fired)"
+    },
+    {
+      "id": "ec511c33-f875-403a-994d-a743e7f183a5",
+      "userId": "***",
+      "searchDate": "2026-12-14T23:45:38.465Z",
+      "networkCount": "533",
+      "offenseType": "Wanted Person (Arrest Warrant/Fugitive)"
+    },
+    {
+      "id": "551b3fb1-d6dd-4ad2-8dca-e1bb4d34f57f",
+      "userId": "***",
+      "searchDate": "2026-12-15T00:02:58.084Z",
+      "networkCount": "533",
+      "offenseType": "Wanted Person (Arrest Warrant/Fugitive)"
+    },
+    {
+      "id": "014cbc17-fa78-4a90-89c5-2be9c2415e90",
+      "userId": "***",
+      "searchDate": "2026-12-15T03:25:40.705Z",
+      "networkCount": "533",
+      "offenseType": "Wanted Person (Arrest Warrant/Fugitive)"
+    },
+    {
+      "id": "1c2107a1-18dd-4b13-a632-1eae2422f65b",
+      "userId": "***",
+      "searchDate": "2026-12-15T03:27:21.963Z",
+      "networkCount": "534",
+      "offenseType": "Assault/Battery Offenses (Domestic)"
+    },
+    {
+      "id": "ab73d02d-0f20-4282-a77d-1c2247cd031f",
+      "userId": "***",
+      "searchDate": "2026-12-15T04:47:46.413Z",
+      "networkCount": "3",
+      "offenseType": "Weapons Offense (Guns/Shots Fired)"
+    },
+    {
+      "id": "4b40c643-d228-4a15-85a9-5dd1ed08663b",
+      "userId": "***",
+      "searchDate": "2026-12-15T05:12:43.452Z",
+      "networkCount": "533",
+      "offenseType": "Wanted Person (Arrest Warrant/Fugitive)"
+    },
+    {
+      "id": "0d9bcbda-ced8-4c59-92a6-7ab6b19b6ba3",
+      "userId": "***",
+      "searchDate": "2026-12-15T09:47:08.290Z",
+      "networkCount": "534",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "961cacd6-6b68-4cad-bb2b-c9c34d79b28b",
+      "userId": "***",
+      "searchDate": "2026-12-15T09:47:36.822Z",
+      "networkCount": "3",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "52a44833-c9f1-430a-8e4f-7e7dcc7ace90",
+      "userId": "***",
+      "searchDate": "2026-12-15T09:49:26.587Z",
+      "networkCount": "534",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "b49ab2ec-347c-4043-8f60-6e9cb396209f",
+      "userId": "***",
+      "searchDate": "2026-12-15T09:55:14.014Z",
+      "networkCount": "3",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "d795464e-5017-4504-8ffe-a226a69f08c5",
+      "userId": "***",
+      "searchDate": "2026-12-15T20:02:05.338Z",
+      "networkCount": "3",
+      "offenseType": "Sex Offenses"
+    },
+    {
+      "id": "db28b94a-e028-44fa-9275-1a8c486eeda1",
+      "userId": "***",
+      "searchDate": "2026-12-15T23:49:41.248Z",
+      "networkCount": "533",
+      "offenseType": "Wanted Person (Arrest Warrant/Fugitive)"
+    },
+    {
+      "id": "3ad58471-e27a-457b-b78a-632b4f2ebbdc",
+      "userId": "***",
+      "searchDate": "2026-12-16T00:10:31.420Z",
+      "networkCount": "533",
+      "offenseType": "Wanted Person (Arrest Warrant/Fugitive)"
+    },
+    {
+      "id": "3ac2b548-89bd-43e5-8ff7-cb5d89be4475",
+      "userId": "***",
+      "searchDate": "2026-12-16T00:35:32.000Z",
+      "networkCount": "493",
+      "offenseType": "Traffic Infraction"
+    },
+    {
+      "id": "94177b60-645f-4e82-ba06-4c0543043020",
+      "userId": "***",
+      "searchDate": "2026-12-16T00:42:45.875Z",
+      "networkCount": "530",
+      "offenseType": "Counterfeiting/Forgery"
+    },
+    {
+      "id": "4bb35116-8e90-4669-b1b9-121ac6c60d13",
+      "userId": "***",
+      "searchDate": "2026-12-16T01:00:18.292Z",
+      "networkCount": "533",
+      "offenseType": "Wanted Person (Arrest Warrant/Fugitive)"
+    },
+    {
+      "id": "7a9e6285-b36e-45ab-b5e8-c6882fa2b16c",
+      "userId": "***",
+      "searchDate": "2026-12-16T02:38:57.294Z",
+      "networkCount": "533",
+      "offenseType": "Wanted Person (Arrest Warrant/Fugitive)"
+    },
+    {
+      "id": "42957651-ac37-4629-a761-994f45416f5a",
+      "userId": "***",
+      "searchDate": "2026-12-16T03:41:49.959Z",
+      "networkCount": "533",
+      "offenseType": "Wanted Person (Arrest Warrant/Fugitive)"
+    },
+    {
+      "id": "1485e2cc-672a-4f9c-abbc-e92742167ea7",
+      "userId": "***",
+      "searchDate": "2026-12-16T03:56:27.822Z",
+      "networkCount": "533",
+      "offenseType": "Wanted Person (Arrest Warrant/Fugitive)"
+    },
+    {
+      "id": "b3ca3b7c-f34f-458e-8cf5-011fda1efe5a",
+      "userId": "***",
+      "searchDate": "2026-12-16T05:22:46.274Z",
+      "networkCount": "533",
+      "offenseType": "Wanted Person (Arrest Warrant/Fugitive)"
+    },
+    {
+      "id": "432dd440-3fd3-4ea0-9283-a8aeeed31f37",
+      "userId": "***",
+      "searchDate": "2026-12-16T05:23:23.939Z",
+      "networkCount": "3",
+      "offenseType": "Larceny/Theft Offenses"
+    },
+    {
+      "id": "d42a6399-b615-4a2e-8c3c-de3ce60bc4a9",
+      "userId": "***",
+      "searchDate": "2026-12-16T07:10:02.635Z",
+      "networkCount": "3",
+      "offenseType": "Criminal Motor Vehicle Offense (incl. Road Rage/Reckless)"
+    },
+    {
+      "id": "3ec44f92-1bc2-4732-bea8-60362ff28463",
+      "userId": "***",
+      "searchDate": "2026-12-16T07:41:32.978Z",
+      "networkCount": "533",
+      "offenseType": "Wanted Person (Arrest Warrant/Fugitive)"
+    },
+    {
+      "id": "cccce5a5-d0e8-4d2f-af60-a5bec9ec2fe2",
+      "userId": "***",
+      "searchDate": "2026-12-16T08:50:11.367Z",
+      "networkCount": "3",
+      "offenseType": "Larceny/Theft Offenses"
+    },
+    {
+      "id": "ce9adb33-68f9-41cc-badd-6861cb04e3ba",
+      "userId": "***",
+      "searchDate": "2026-12-16T08:53:08.645Z",
+      "networkCount": "3",
+      "offenseType": "Larceny/Theft Offenses"
+    },
+    {
+      "id": "17fe582f-e7cc-4358-ac61-2685f65b1f35",
+      "userId": "***",
+      "searchDate": "2026-12-16T09:02:09.671Z",
+      "networkCount": "3",
+      "offenseType": "Larceny/Theft Offenses"
+    },
+    {
+      "id": "fdc801e9-76c1-46e1-b30b-e7a388135484",
+      "userId": "***",
+      "searchDate": "2026-12-16T12:02:09.043Z",
+      "networkCount": "3",
+      "offenseType": "Criminal Motor Vehicle Offense (incl. Road Rage/Reckless)"
+    },
+    {
+      "id": "59868553-2b67-4a45-85b5-8a6fb718e887",
+      "userId": "***",
+      "searchDate": "2026-12-16T12:05:07.415Z",
+      "networkCount": "1",
+      "offenseType": "Burglary/Breaking & Entering"
+    },
+    {
+      "id": "21f3ffc3-c18e-4ccb-b317-58c495814543",
+      "userId": "***",
+      "searchDate": "2026-12-16T13:43:13.738Z",
+      "networkCount": "534",
+      "offenseType": "Burglary/Breaking & Entering"
+    },
+    {
+      "id": "ab3cb06b-4cee-4541-8045-46ed0545365e",
+      "userId": "***",
+      "searchDate": "2026-12-16T15:43:31.265Z",
+      "networkCount": "534",
+      "offenseType": "Sex Offenses"
+    },
+    {
+      "id": "bfcd35e9-dbf5-4c1a-9eb4-2ae2ec3a6453",
+      "userId": "***",
+      "searchDate": "2026-12-16T22:28:17.116Z",
+      "networkCount": "3",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "b3083707-21c4-4353-ac09-2db2c56c13c9",
+      "userId": "***",
+      "searchDate": "2026-12-16T23:37:07.864Z",
+      "networkCount": "533",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "442f065d-f8c8-4cfb-96b3-33d06c7cc94f",
+      "userId": "***",
+      "searchDate": "2026-12-16T23:41:57.888Z",
+      "networkCount": "3",
+      "offenseType": "Wanted Person (Arrest Warrant/Fugitive)"
+    },
+    {
+      "id": "34ac5d3a-d107-4f4d-96c5-e566651192a8",
+      "userId": "***",
+      "searchDate": "2026-12-16T23:44:53.687Z",
+      "networkCount": "533",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "bfb5835c-8a5c-4ddf-b091-5b9339ca5ba4",
+      "userId": "***",
+      "searchDate": "2026-12-16T23:52:32.915Z",
+      "networkCount": "3",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "911ac197-1adf-42f6-9a61-a75d015b6ad7",
+      "userId": "***",
+      "searchDate": "2026-12-16T23:53:14.818Z",
+      "networkCount": "533",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "d30c1592-79a3-4c5b-ad20-6a04ea4396e2",
+      "userId": "***",
+      "searchDate": "2026-12-17T00:09:12.353Z",
+      "networkCount": "533",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "3e636851-f92b-4e84-b08b-c04ed0c199b1",
+      "userId": "***",
+      "searchDate": "2026-12-17T00:36:50.488Z",
+      "networkCount": "3",
+      "offenseType": "Wanted Person (Arrest Warrant/Fugitive)"
+    },
+    {
+      "id": "c8f1b7f4-6c0d-4080-8c25-60e00d536d32",
+      "userId": "***",
+      "searchDate": "2026-12-17T01:00:27.955Z",
+      "networkCount": "532",
+      "offenseType": "Wanted Person (Arrest Warrant/Fugitive)"
+    },
+    {
+      "id": "56c7a578-370f-424a-90ce-d19e1347fbcb",
+      "userId": "***",
+      "searchDate": "2026-12-17T02:39:56.291Z",
+      "networkCount": "3",
+      "offenseType": "Wanted Person (Arrest Warrant/Fugitive)"
+    },
+    {
+      "id": "d7d7b165-e242-4c37-a8cc-2e2b863fff9c",
+      "userId": "***",
+      "searchDate": "2026-12-17T02:59:59.686Z",
+      "networkCount": "3",
+      "offenseType": "Wanted Person (Arrest Warrant/Fugitive)"
+    },
+    {
+      "id": "c531112e-3124-4713-a640-ae3b15d0030b",
+      "userId": "***",
+      "searchDate": "2026-12-17T04:08:08.128Z",
+      "networkCount": "533",
+      "offenseType": "Burglary/Breaking & Entering"
+    },
+    {
+      "id": "31a56629-84e1-411d-b543-71d9ded5da43",
+      "userId": "***",
+      "searchDate": "2026-12-17T04:43:00.745Z",
+      "networkCount": "3",
+      "offenseType": "Wanted Person (Arrest Warrant/Fugitive)"
+    },
+    {
+      "id": "6b995cb9-8069-4b7a-afd4-3309173fe509",
+      "userId": "***",
+      "searchDate": "2026-12-17T04:48:58.031Z",
+      "networkCount": "3",
+      "offenseType": "Wanted Person (Arrest Warrant/Fugitive)"
+    },
+    {
+      "id": "943823f1-eb8e-4b5a-9d61-d5454648b5f3",
+      "userId": "***",
+      "searchDate": "2026-12-17T05:09:08.143Z",
+      "networkCount": "532",
+      "offenseType": "Wanted Person (Arrest Warrant/Fugitive)"
+    },
+    {
+      "id": "7f9858f1-3812-408c-a67c-e3fab9b2ab95",
+      "userId": "***",
+      "searchDate": "2026-12-17T05:37:02.657Z",
+      "networkCount": "532",
+      "offenseType": "Wanted Person (Arrest Warrant/Fugitive)"
+    },
+    {
+      "id": "70172fcb-71b4-4ee3-8f7d-5511ff650603",
+      "userId": "***",
+      "searchDate": "2026-12-17T05:52:13.413Z",
+      "networkCount": "3",
+      "offenseType": "Financial Crime (Embezzlement/Fraud)"
+    },
+    {
+      "id": "2fc5b171-eded-4e1f-95e4-5c1d4b9b4559",
+      "userId": "***",
+      "searchDate": "2026-12-17T06:11:18.859Z",
+      "networkCount": "532",
+      "offenseType": "Wanted Person (Arrest Warrant/Fugitive)"
+    },
+    {
+      "id": "40983f44-cfbc-4edd-9fb1-d969467f0cbc",
+      "userId": "***",
+      "searchDate": "2026-12-17T08:00:15.574Z",
+      "networkCount": "3",
+      "offenseType": "Wanted Person (Arrest Warrant/Fugitive)"
+    },
+    {
+      "id": "1306968b-71df-4cdd-ae40-e1ba6003e745",
+      "userId": "***",
+      "searchDate": "2026-12-17T19:43:15.576Z",
+      "networkCount": "533",
+      "offenseType": "Burglary/Breaking & Entering"
+    },
+    {
+      "id": "85f3260f-4362-41d7-b88b-3e282271fc43",
+      "userId": "***",
+      "searchDate": "2026-12-17T23:01:35.297Z",
+      "networkCount": "532",
+      "offenseType": "Wanted Person (Arrest Warrant/Fugitive)"
+    },
+    {
+      "id": "07310fba-5181-4bab-b3d3-866c11f226d1",
+      "userId": "***",
+      "searchDate": "2026-12-18T01:37:17.934Z",
+      "networkCount": "532",
+      "offenseType": "Wanted Person (Arrest Warrant/Fugitive)"
+    },
+    {
+      "id": "33d7e325-9eb4-4c14-b192-1973ebc0966f",
+      "userId": "***",
+      "searchDate": "2026-12-18T01:48:02.176Z",
+      "networkCount": "533",
+      "offenseType": "Indecent Exposure/Lewd"
+    },
+    {
+      "id": "25bcedbf-1352-4d37-a27d-81640ba829e9",
+      "userId": "***",
+      "searchDate": "2026-12-18T03:30:55.343Z",
+      "networkCount": "530",
+      "offenseType": "Welfare Check"
+    },
+    {
+      "id": "c9c9b95c-52f2-4a36-844b-57a667654cf1",
+      "userId": "***",
+      "searchDate": "2026-12-18T03:40:49.756Z",
+      "networkCount": "533",
+      "offenseType": "Hit and Run/Car Accident"
+    },
+    {
+      "id": "21acd003-4a5c-4523-ad50-9627c8619be4",
+      "userId": "***",
+      "searchDate": "2026-12-18T04:47:35.329Z",
+      "networkCount": "533",
+      "offenseType": "Robbery"
+    },
+    {
+      "id": "406be5cd-7144-4281-ae6e-db77ee07d272",
+      "userId": "***",
+      "searchDate": "2026-12-18T07:26:02.322Z",
+      "networkCount": "532",
+      "offenseType": "Wanted Person (Arrest Warrant/Fugitive)"
+    },
+    {
+      "id": "1b12d144-2b93-4e89-8832-9900745f3732",
+      "userId": "***",
+      "searchDate": "2026-12-18T07:29:46.165Z",
+      "networkCount": "533",
+      "offenseType": "Larceny/Theft Offenses"
+    },
+    {
+      "id": "c13561dd-f53c-47fd-98ac-d8e0630e4dfc",
+      "userId": "***",
+      "searchDate": "2026-12-18T13:32:23.199Z",
+      "networkCount": "1",
+      "offenseType": "Stolen Property Offenses"
+    },
+    {
+      "id": "87712d90-c79b-4fb7-bf34-9ce486e1763b",
+      "userId": "***",
+      "searchDate": "2026-12-18T17:39:43.583Z",
+      "networkCount": "532",
+      "offenseType": "Wanted Person (Arrest Warrant/Fugitive)"
+    },
+    {
+      "id": "aa765537-b93b-4eab-b175-ee1cd8f30c93",
+      "userId": "***",
+      "searchDate": "2026-12-18T18:57:16.406Z",
+      "networkCount": "3",
+      "offenseType": "Welfare Check"
+    },
+    {
+      "id": "20b0972a-a851-48a2-b8e3-1fc1f10cec20",
+      "userId": "***",
+      "searchDate": "2026-12-18T19:32:59.668Z",
+      "networkCount": "1",
+      "offenseType": "Hit and Run/Car Accident"
+    },
+    {
+      "id": "6d3d5776-b3ef-43bc-b92b-d60e8d108a53",
+      "userId": "***",
+      "searchDate": "2026-12-18T19:43:03.716Z",
+      "networkCount": "3",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "98ffb4b2-fcfa-4008-b542-9a1b68c6d8e9",
+      "userId": "***",
+      "searchDate": "2026-12-18T20:01:02.792Z",
+      "networkCount": "1",
+      "offenseType": "Hit and Run/Car Accident"
+    },
+    {
+      "id": "8922522c-4dd1-4469-b733-1da0228dbf7e",
+      "userId": "***",
+      "searchDate": "2026-12-18T21:17:29.531Z",
+      "networkCount": "3",
+      "offenseType": "Child Abuse/Neglect"
+    },
+    {
+      "id": "9feae6d1-40bc-4e1f-945d-3c8f701ee97d",
+      "userId": "***",
+      "searchDate": "2026-12-19T00:04:51.472Z",
+      "networkCount": "532",
+      "offenseType": "Wanted Person (Arrest Warrant/Fugitive)"
+    },
+    {
+      "id": "af879e77-524f-456b-9be1-1aa27ba16b4b",
+      "userId": "***",
+      "searchDate": "2026-12-19T01:07:46.858Z",
+      "networkCount": "3",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "fd89ee21-481d-4a4c-9226-aaacb1a8141b",
+      "userId": "***",
+      "searchDate": "2026-12-19T01:26:24.770Z",
+      "networkCount": "487",
+      "offenseType": "Wanted Person (Arrest Warrant/Fugitive)"
+    },
+    {
+      "id": "74900752-e75c-4bea-b8f9-724603f2d89d",
+      "userId": "***",
+      "searchDate": "2026-12-19T01:27:22.452Z",
+      "networkCount": "533",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "1bd0477c-252d-450e-a41a-bfb32d52ddd8",
+      "userId": "***",
+      "searchDate": "2026-12-19T02:25:30.909Z",
+      "networkCount": "487",
+      "offenseType": "Wanted Person (Arrest Warrant/Fugitive)"
+    },
+    {
+      "id": "7af6ea68-05d2-46c6-bab6-aaf25ef4ac98",
+      "userId": "***",
+      "searchDate": "2026-12-19T02:36:47.774Z",
+      "networkCount": "533",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "797d15e4-d695-4b7e-9237-94e42e67864c",
+      "userId": "***",
+      "searchDate": "2026-12-19T03:22:44.077Z",
+      "networkCount": "533",
+      "offenseType": "Homicide/Death Investigation"
+    },
+    {
+      "id": "11038613-38a8-4b07-b801-0ab91dac4f3b",
+      "userId": "***",
+      "searchDate": "2026-12-19T03:47:00.482Z",
+      "networkCount": "487",
+      "offenseType": "Wanted Person (Arrest Warrant/Fugitive)"
+    },
+    {
+      "id": "182542a7-764b-435a-8712-483ca0a649c9",
+      "userId": "***",
+      "searchDate": "2026-12-19T04:09:25.782Z",
+      "networkCount": "487",
+      "offenseType": "Wanted Person (Arrest Warrant/Fugitive)"
+    },
+    {
+      "id": "e11e93cb-1465-4a2d-9e67-40de7045ed13",
+      "userId": "***",
+      "searchDate": "2026-12-19T04:13:44.673Z",
+      "networkCount": "533",
+      "offenseType": "Larceny/Theft Offenses"
+    },
+    {
+      "id": "74b3f355-bff9-41b8-8f13-965f3acf3900",
+      "userId": "***",
+      "searchDate": "2026-12-19T05:14:52.964Z",
+      "networkCount": "533",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "a56b33cc-b266-48ae-8f1e-90636c525fc5",
+      "userId": "***",
+      "searchDate": "2026-12-19T05:15:55.583Z",
+      "networkCount": "487",
+      "offenseType": "Wanted Person (Arrest Warrant/Fugitive)"
+    },
+    {
+      "id": "4784e658-8386-4679-a8b0-299f583ce816",
+      "userId": "***",
+      "searchDate": "2026-12-19T05:30:50.154Z",
+      "networkCount": "532",
+      "offenseType": "Wanted Person (Arrest Warrant/Fugitive)"
+    },
+    {
+      "id": "45555088-a01c-49b4-9c43-7b1ebbd5767f",
+      "userId": "***",
+      "searchDate": "2026-12-19T06:00:33.711Z",
+      "networkCount": "532",
+      "offenseType": "Wanted Person (Arrest Warrant/Fugitive)"
+    },
+    {
+      "id": "f9445ea9-39be-490d-a4d8-11e785c544a5",
+      "userId": "***",
+      "searchDate": "2026-12-19T06:18:00.294Z",
+      "networkCount": "487",
+      "offenseType": "Wanted Person (Arrest Warrant/Fugitive)"
+    },
+    {
+      "id": "2cdef77a-00cb-4429-aacf-8c895a6bfc6c",
+      "userId": "***",
+      "searchDate": "2026-12-19T07:03:27.053Z",
+      "networkCount": "487",
+      "offenseType": "Wanted Person (Arrest Warrant/Fugitive)"
+    },
+    {
+      "id": "c7652dbe-d621-41cf-adee-7abca38cb47a",
+      "userId": "***",
+      "searchDate": "2026-12-19T07:24:39.438Z",
+      "networkCount": "533",
+      "offenseType": "Hit and Run/Car Accident"
+    },
+    {
+      "id": "c5818224-bc31-4e42-b47d-8430e747165c",
+      "userId": "***",
+      "searchDate": "2026-12-19T07:51:07.732Z",
+      "networkCount": "533",
+      "offenseType": "Larceny/Theft Offenses"
+    },
+    {
+      "id": "9ae7e1c3-b0b5-43d1-830a-ca9f73b7919b",
+      "userId": "***",
+      "searchDate": "2026-12-19T08:12:05.415Z",
+      "networkCount": "487",
+      "offenseType": "Wanted Person (Arrest Warrant/Fugitive)"
+    },
+    {
+      "id": "db8e8f4f-71ab-4266-b120-54f8649e468e",
+      "userId": "***",
+      "searchDate": "2026-12-19T08:15:12.007Z",
+      "networkCount": "533",
+      "offenseType": "Larceny/Theft Offenses"
+    },
+    {
+      "id": "1809b7db-7e35-4945-80ec-335d9719d24e",
+      "userId": "***",
+      "searchDate": "2026-12-19T08:29:46.852Z",
+      "networkCount": "533",
+      "offenseType": "Drugs/Narcotics"
+    },
+    {
+      "id": "f84a1256-616c-4243-b040-edf8ea9271bf",
+      "userId": "***",
+      "searchDate": "2026-12-19T11:20:24.780Z",
+      "networkCount": "533",
+      "offenseType": "Homicide/Death Investigation"
+    },
+    {
+      "id": "b2e25cc3-228e-4ae5-a5df-06e54c53472c",
+      "userId": "***",
+      "searchDate": "2026-12-19T12:21:06.720Z",
+      "networkCount": "533",
+      "offenseType": "Assault/Battery Offenses (Domestic)"
+    },
+    {
+      "id": "0acd6961-8310-42eb-adfd-dbc140aec106",
+      "userId": "***",
+      "searchDate": "2026-12-19T12:35:20.847Z",
+      "networkCount": "533",
+      "offenseType": "Assault/Battery Offenses (Domestic)"
+    },
+    {
+      "id": "5eee9f51-4832-425a-9705-f20f43e12736",
+      "userId": "***",
+      "searchDate": "2026-12-19T15:32:40.552Z",
+      "networkCount": "533",
+      "offenseType": "Homicide/Death Investigation"
+    },
+    {
+      "id": "1a57fb30-375a-4482-b10d-fad7809a43e2",
+      "userId": "***",
+      "searchDate": "2026-12-19T19:19:42.863Z",
+      "networkCount": "3",
+      "offenseType": "Drugs/Narcotics"
+    },
+    {
+      "id": "6213aee1-c3b2-42b3-8269-eded64065a5c",
+      "userId": "***",
+      "searchDate": "2026-12-19T19:26:04.770Z",
+      "networkCount": "532",
+      "offenseType": "Wanted Person (Arrest Warrant/Fugitive)"
+    },
+    {
+      "id": "8ae6fc67-9c0a-4d89-9cc9-c8694a3099fa",
+      "userId": "***",
+      "searchDate": "2026-12-19T20:29:45.222Z",
+      "networkCount": "3",
+      "offenseType": "Hit and Run/Car Accident"
+    },
+    {
+      "id": "bdd2ce1a-20e3-4d99-bb42-2779b9f11c43",
+      "userId": "***",
+      "searchDate": "2026-12-19T21:57:31.318Z",
+      "networkCount": "3",
+      "offenseType": "Larceny/Theft Offenses"
+    },
+    {
+      "id": "ae77284c-3ae1-4256-b9fd-6e66376273cd",
+      "userId": "***",
+      "searchDate": "2026-12-19T23:16:34.059Z",
+      "networkCount": "3",
+      "offenseType": "Hit and Run/Car Accident"
+    },
+    {
+      "id": "97774e28-e0d8-4142-9674-5ae78d8ae7f5",
+      "userId": "***",
+      "searchDate": "2026-12-19T23:31:18.925Z",
+      "networkCount": "3",
+      "offenseType": "Wanted Person (Arrest Warrant/Fugitive)"
+    },
+    {
+      "id": "43a80d65-7015-43a1-8ae4-299d392468d2",
+      "userId": "***",
+      "searchDate": "2026-12-19T23:45:11.632Z",
+      "networkCount": "3",
+      "offenseType": "Hit and Run/Car Accident"
+    },
+    {
+      "id": "524e2f6a-f0a8-42df-9155-f25efc3326b2",
+      "userId": "***",
+      "searchDate": "2026-12-20T00:11:51.809Z",
+      "networkCount": "533",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "db663965-a3ea-4251-ab9e-3bd0b4347d88",
+      "userId": "***",
+      "searchDate": "2026-12-20T03:11:21.469Z",
+      "networkCount": "532",
+      "offenseType": "Wanted Person (Arrest Warrant/Fugitive)"
+    },
+    {
+      "id": "2962c165-9c8e-46a1-a428-6f7a801ac792",
+      "userId": "***",
+      "searchDate": "2026-12-20T06:55:40.148Z",
+      "networkCount": "533",
+      "offenseType": "Hit and Run/Car Accident"
+    },
+    {
+      "id": "1faa3198-19e9-487d-8911-3d08c1771003",
+      "userId": "***",
+      "searchDate": "2026-12-20T07:43:18.542Z",
+      "networkCount": "1",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "2e51c41b-8981-48a4-b807-f5bb66a46644",
+      "userId": "***",
+      "searchDate": "2026-12-20T07:48:02.657Z",
+      "networkCount": "1",
+      "offenseType": "Stolen Property Offenses"
+    },
+    {
+      "id": "0fcf6ca6-1adb-4245-ac0d-b43e65c25ea8",
+      "userId": "***",
+      "searchDate": "2026-12-20T07:48:56.442Z",
+      "networkCount": "1",
+      "offenseType": "Burglary/Breaking & Entering"
+    },
+    {
+      "id": "fc96332d-cc66-4f28-8c10-48050c898014",
+      "userId": "***",
+      "searchDate": "2026-12-20T14:12:28.497Z",
+      "networkCount": "3",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "6fc011ce-8890-44da-a6c2-a5869cd5de20",
+      "userId": "***",
+      "searchDate": "2026-12-20T14:12:36.531Z",
+      "networkCount": "533",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "38b49f51-a882-4a5d-9f7d-fb51144d5a70",
+      "userId": "***",
+      "searchDate": "2026-12-20T14:14:36.841Z",
+      "networkCount": "3",
+      "offenseType": "Motor Vehicle Theft/Stolen"
+    },
+    {
+      "id": "88a91e7f-2e81-4a57-a35a-9435888ff66a",
+      "userId": "***",
+      "searchDate": "2026-12-20T18:28:24.213Z",
+      "networkCount": "3",
+      "offenseType": "Wanted Person (Arrest Warrant/Fugitive)"
+    },
+    {
+      "id": "c4466e16-bceb-4d41-9155-c59a6fb5318c",
+      "userId": "***",
+      "searchDate": "2026-12-20T22:34:28.548Z",
+      "networkCount": "3",
+      "offenseType": "Stolen Property Offenses"
+    }
+  ],
+  "integrity": {
+    "search_audit_csv": {
+      "row_count": 480,
+      "date_resets": 0,
+      "date_ordering": "ascending",
+      "duplicate_ids": 0,
+      "date_span": {
+        "first": "2026-11-21T00:35:04.457000+00:00",
+        "last": "2026-12-20T22:34:28.548000+00:00",
+        "min": "2026-11-21T00:35:04.457000+00:00",
+        "max": "2026-12-20T22:34:28.548000+00:00"
+      }
+    }
+  }
+}
