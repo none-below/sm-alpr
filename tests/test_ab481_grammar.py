@@ -105,7 +105,9 @@ def check_records(agencies):
         # The To line is shown as written: no research notes in it.
         assert "(" not in a["to"], name
         if a["to_type"] == "email":
-            assert re.fullmatch(r"[^@\s]+@[^@\s]+\.[a-z]+", a["to"], re.I), name
+            # One address, or several joined by ", " (pasted as is into To).
+            for addr in a["to"].split(", "):
+                assert re.fullmatch(r"[^@\s]+@[^@\s]+\.[a-z]+", addr, re.I), name
         if a["to_type"] in ("web_form", "contact_page"):
             assert a["to"].startswith("https://"), name
             # "Paste the email into this form" can't point at a PDF.
