@@ -1,0 +1,92 @@
+{
+  "url": "https://techcrunch.com/2019/01/22/police-alpr-license-plate-readers-accessible-internet/",
+  "source_domain": "techcrunch.com",
+  "tier": 2,
+  "stance": "neutral",
+  "title": "Police license plate readers are still exposed on the internet | TechCrunch",
+  "byline": "Zack Whittaker",
+  "published_at": "2019-01-22T23:26:49+00:00",
+  "fetched_at": "2026-12-23T17:14:41Z",
+  "discovered_by": "bing:alpr",
+  "scanner_verdict": "REVIEW REQUIRED \u2014 78 pts, HIGH/CRITICAL findings",
+  "scanner_score": 78,
+  "content_hash": "f94387b1cc53fa882cb73397292405596bcc86e4ad3d7939e1bc295b81df7b4a",
+  "paths": {
+    "html": "assets/articles/techcrunch.com/2019-01-22-police-alpr-license-plate-readers-accessible-internet_0c41aa8c.html",
+    "meta": "assets/articles/techcrunch.com/2019-01-22-police-alpr-license-plate-readers-accessible-internet_0c41aa8c.meta.json",
+    "pdf": "assets/articles/techcrunch.com/2019-01-22-police-alpr-license-plate-readers-accessible-internet_0c41aa8c.pdf",
+    "txt": "assets/articles/techcrunch.com/2019-01-22-police-alpr-license-plate-readers-accessible-internet_0c41aa8c.txt"
+  },
+  "wayback_url": "https://web.archive.org/web/20261223171454/https://techcrunch.com/2026/12/22/ftc-sues-roblox-for-allegedly-deceiving-parents-about-child-safety/?sidebar=b",
+  "wayback_timestamp": "20261223171454",
+  "wayback_source": "saved",
+  "pdf_status": "rendered",
+  "tags": [
+    "genre:investigative",
+    "incident:data-breach",
+    "scope:national"
+  ],
+  "agencies": [
+    "14b510e3-7bde-5474-8249-6ef49a16cfc5",
+    "3cfdc81a-c68b-5345-ae80-55cc2a06aea4",
+    "10755517-b5ce-5a1e-9e1e-e213b52d3b52",
+    "54d9a871-939f-51f6-ac86-476544b30a8c"
+  ],
+  "agency_candidates": [
+    {
+      "agency_id": "14b510e3-7bde-5474-8249-6ef49a16cfc5",
+      "display_name": "San Francisco CA PD",
+      "state": "CA",
+      "score": 2.717,
+      "matched_forms": [
+        "San Francisco"
+      ]
+    },
+    {
+      "agency_id": "3cfdc81a-c68b-5345-ae80-55cc2a06aea4",
+      "display_name": "City of Commerce CA (LASD)",
+      "state": "CA",
+      "score": 2.633,
+      "matched_forms": [
+        "Commerce"
+      ]
+    },
+    {
+      "agency_id": "10755517-b5ce-5a1e-9e1e-e213b52d3b52",
+      "display_name": "Commerce TX ISD PD",
+      "state": "TX",
+      "score": 2.633,
+      "matched_forms": [
+        "Commerce"
+      ]
+    },
+    {
+      "agency_id": "54d9a871-939f-51f6-ac86-476544b30a8c",
+      "display_name": "TX - Commerce PD",
+      "state": "TX",
+      "score": 2.633,
+      "matched_forms": [
+        "Commerce"
+      ]
+    }
+  ],
+  "primary_subject_agency_ids": [],
+  "summary": "TechCrunch found more than 150 ALPR devices from multiple manufacturers exposed on the internet, many with default passwords, echoing warnings researchers have made for years. The piece discusses devices from PIPS, MissionALPR, Genetec, and open-source OpenALPR, and notes an Orinda case where a resident turned public-records camera images into a searchable plate database.",
+  "key_quotes": [
+    {
+      "quote": "In the course of a week, TechCrunch found more than 150 ALPR devices from several manufacturers connected to and searchable on the internet.",
+      "paragraph_idx": 9
+    },
+    {
+      "quote": "What we tend to find is that law enforcement will get sold this technology and see it as a one-time investment, but don't invest in cybersecurity to protect the information or the devices themselves.",
+      "paragraph_idx": 10
+    },
+    {
+      "quote": "Starting next year, California law will ban internet-connected devices manufactured or sold in the state if they contain a weak or default password that isn't unique to each device.",
+      "paragraph_idx": 19
+    }
+  ],
+  "curation_status": "enriched",
+  "curated_at": "2026-12-23T17:23:11Z",
+  "article_id": "art_0c41aa8cd3d9"
+}
