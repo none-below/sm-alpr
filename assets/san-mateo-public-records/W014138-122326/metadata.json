@@ -1,0 +1,45 @@
+{
+  "title": "Follow-up to W014005/W014006: the records the Department said it \"collected\", and the GovQA logs for both requests",
+  "summary": "Follows up on W014005-120126 (FAA airspace authorizations and drone airspace settings) and W014006-120126 (records for eleven drone flights on 2026-11-30). The Department closed both on 2026-12-11 with letters saying \"responsive records have been collected\" and \"These records are available on the San Mateo Records Request Portal\", but no files were posted under either. The request says it does not replace or narrow the two earlier requests.\n\n- Item 1: the records described as collected in the 2026-12-11 response to W014005-120126.\n- Item 2: the records described as collected in the 2026-12-11 response to W014006-120126.\n- Item 3: the GovQA audit history (activity log) for W014005-120126, from 2026-12-01 to the date of the search.\n- Item 4: the GovQA audit history (activity log) for W014006-120126, for the same period.\n\nIt notes that a \"no responsive records\" answer to item 1 or 2 would conflict with the closing letters, and that the City has already produced GovQA audit history logs for 30 earlier requests under W012790-052526. If the collected records are held outside the portal (a working folder, an email or the City's e-discovery tool), it asks that they be produced from there. Native format; legal authority and the names and titles of those responsible for any denial.",
+  "tags": [
+    "pra-process",
+    "uas"
+  ],
+  "policy_promises": [
+    {
+      "policy": "Department closing letters for W014005-120126 and W014006-120126 (2026-12-11)",
+      "quote": "responsive records have been collected. These records are available on the San Mateo Records Request Portal.",
+      "tests": "Will the Department produce the records it said it collected (items 1 and 2)? The request notes that a \"no responsive records\" answer would conflict with the letters."
+    },
+    {
+      "policy": "Gov. Code § 7922.530(a)",
+      "quote": "shall make the records promptly available to any person",
+      "tests": "Records the Department says it already collected need no further search; how long does it take to make them available?"
+    }
+  ],
+  "prior_pra_refs": [
+    {
+      "ref": "W014005-120126",
+      "relation": "follow-up",
+      "note": "Closed 2026-12-11 as \"collected\" and \"available on the portal\" with no files posted. Item 1 asks for those records; item 3 asks for its GovQA log."
+    },
+    {
+      "ref": "W014006-120126",
+      "relation": "follow-up",
+      "note": "Closed 2026-12-11 with the same letter and no files posted. Item 2 asks for those records; item 4 asks for its GovQA log."
+    },
+    {
+      "ref": "W014139-122326",
+      "relation": "companion",
+      "note": "Filed the same minute. Asks for the internal handling of the requester's 2026-12-12 email to Lt. Riccardi and 2026-12-18 portal messages, and for communications referring to W014005/W014006."
+    },
+    {
+      "ref": "W012790-052526",
+      "relation": "evidence-source",
+      "note": "The City produced GovQA Audit_History logs for 30 earlier requests under W012790, showing the record type in items 3 and 4 exists and can be exported."
+    }
+  ],
+  "filed_because": "W014005-120126 and W014006-120126 were closed on their due date with letters saying the responsive records had been collected and were on the portal, but nothing was posted. A direct email to Lt. Riccardi on 2026-12-12 and portal messages on 2026-12-18 got no reply and no files. This request asks for the collected records themselves, plus the GovQA activity logs, which record document uploads, releases and status changes and so show what was done with the two requests.",
+  "status_override": "awaiting_initial",
+  "notes": "Filed 2026-12-23 (portal receipt 12/23/2026 1:21 AM); auto-acknowledged and forwarded to department(s) for processing. Filed the same minute as companion W014139-122326. Statutory determination due 2027-01-02, a Saturday, so in practice Monday 2027-01-04.\n\nstatus_override set to \"awaiting_initial\" because the request text quotes the parent requests' closure language."
+}
