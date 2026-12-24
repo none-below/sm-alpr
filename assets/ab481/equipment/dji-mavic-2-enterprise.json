@@ -1,0 +1,28 @@
+{
+ "schema": "ab481-equipment/1",
+ "id": "dji-mavic-2-enterprise",
+ "manufacturer": "DJI",
+ "model": "Mavic 2 Enterprise",
+ "aliases": [
+  "Mavic II Enterprise",
+  "Mavik II Enterprise",
+  "M2E",
+  "M2 Enterprise"
+ ],
+ "kind": "aircraft",
+ "category": "c1",
+ "released": "2018",
+ "restrictions": [
+  {
+   "what": "FCC Covered List: no new equipment authorizations for DJI models; authorized models may still be sold and used",
+   "from": "2025-12-22",
+   "url": "https://www.fcc.gov/supplychain/coveredlist"
+  },
+  {
+   "what": "American Security Drone Act: no federal money to buy or operate",
+   "from": "2025-12-22",
+   "url": "https://www.congress.gov/bill/118th-congress/house-bill/2670"
+  }
+ ],
+ "notes": "The Mavic 2 Enterprise Dual and Advanced are separate models."
+}

@@ -1,0 +1,25 @@
+{
+ "schema": "ab481-equipment/1",
+ "id": "dji-matrice-300-rtk",
+ "manufacturer": "DJI",
+ "model": "Matrice 300 RTK",
+ "aliases": [
+  "M300",
+  "Matrice M300"
+ ],
+ "kind": "aircraft",
+ "category": "c1",
+ "released": "2020",
+ "restrictions": [
+  {
+   "what": "FCC Covered List: no new equipment authorizations for DJI models; authorized models may still be sold and used",
+   "from": "2025-12-22",
+   "url": "https://www.fcc.gov/supplychain/coveredlist"
+  },
+  {
+   "what": "American Security Drone Act: no federal money to buy or operate",
+   "from": "2025-12-22",
+   "url": "https://www.congress.gov/bill/118th-congress/house-bill/2670"
+  }
+ ]
+}

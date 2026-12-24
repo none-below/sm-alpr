@@ -270,12 +270,14 @@
     {
       "id": "annual_report_absence",
       "question": "Does a closed agenda and minutes search prove an annual report was never submitted?",
-      "decision": "Not alone. § 7072(a) requires the agency to 'submit' the report to the governing body but does not require an agenda item, and a report can reach the body as a memo outside any meeting. A missing report scores not_met on report_on_time only when the closed search is joined by the custodian's dated no-records determination for the report and its transmittal. With the closed search alone it is not_found at high confidence.",
+      "decision": "Yes, shown with a caveat. A complete agenda and minutes search of the governing body for the year (a closed set, decision absence_closed_set) that finds no report scores not_met on report_on_time, without a records request. § 7072(a) requires only that the agency 'submit' the report to the governing body, and a report could reach the body as a memo outside any meeting, so the page shows each such not_met with the caveat below. A custodian's dated no-records determination for the report and its transmittal confirms the result and drops the caveat. We do not file records requests only to obtain one.",
+      "caveat": "Found on no agenda or in any minutes of the governing body for the year. The law requires only that the report be submitted to the governing body, which could be done by a memo outside a meeting, but most agencies put the report on a meeting agenda. No records request has confirmed that none exists.",
       "basis": [
         "gov-7072",
         "gov-54954.2"
       ],
-      "status": "proposed"
+      "status": "decided",
+      "decided": "2026-12-21"
     }
   ],
   "groups": [
