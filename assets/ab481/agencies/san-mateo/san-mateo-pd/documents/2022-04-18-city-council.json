@@ -1,0 +1,38 @@
+{
+  "schema": "ab481-document/1",
+  "meeting": {
+    "id": "2022-04-18-city-council",
+    "body": "City Council",
+    "date": "2022-04-18",
+    "type": "regular",
+    "portal_meeting": "1126",
+    "items": [
+      {
+        "item": "18",
+        "title": "Ordinance Introduction – Military Equipment Policy",
+        "on_consent": false,
+        "public_comment": 0
+      }
+    ]
+  },
+  "documents": [
+    {
+      "id": "2022-04-18-minutes",
+      "kind": "minutes",
+      "title": "Council minutes, April 18, 2022",
+      "date": "2022-04-18",
+      "url": "https://sanmateo.primegov.com/Public/CompiledDocument?meetingTemplateId=5443&compileOutputType=1",
+      "archive": {"sha256": "428f8e1ef88d171012ec52f3c8eb19bfc4f5518154b2e92943f30afe3bb9828c", "fetched": "2026-12-13"}
+    }
+  ],
+  "says": {
+    "approval_events": [
+      {
+        "id": "approve-2022",
+        "hearings": [{"meeting": "2022-04-18-city-council", "item": "18", "action": "first_reading"}],
+        "cites": [{"page": 6}],
+        "notes": "Introduced 5-0 on 4/18/2022 after a presentation."
+      }
+    ]
+  }
+}

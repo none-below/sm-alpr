@@ -6,10 +6,9 @@
 The fixture under tests/fixtures/ab481/ is a fictional city, county sheriff and
 contract town with fictional drone models. It uses every section of the agency
 schema, so it doubles as the README's worked example. Each break test changes
-one thing and expects the checker to name it.
+one thing in one file and expects the checker to name it.
 """
 
-import copy
 import json
 import shutil
 import sys
@@ -22,7 +21,13 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import ab481_store as store  # noqa: E402
 
 FIXTURE = ROOT / "tests" / "fixtures" / "ab481"
-CITY = "agencies/example/example-city-pd/2026-12-01_record.json"
+CITY = "agencies/example/example-city-pd"
+ORDINANCE = "documents/2022-04-18-ordinance-2022-05.json"
+REPORT = "documents/2025-04-01-report-2024.json"
+FLIGHTS = "documents/2026-12-01-flights-2025.json"
+RENEWAL_MEETING = "documents/2025-04-21-city-council.json"
+ANSWER = "documents/2026-11-20-pra-26-101-answer.json"
+SEARCH = "documents/2026-12-01-search-{}.json"
 
 
 @pytest.fixture
@@ -47,19 +52,20 @@ def edit(root, rel, fn):
     p.write_text(json.dumps(rec))
 
 
-def result(rec, element, **subject):
-    for r in rec["results"]:
+def result(f, element, **subject):
+    for r in f["results"]:
         if r["element"] == element and (r.get("subject") or {}) == subject:
             return r
     raise KeyError(element)
 
 
+def city():
+    """The example city's record."""
+    return store.load_agency(FIXTURE / CITY)
+
+
 def search(rec, sid):
-    return next(s for s in rec["searches"] if s["id"] == sid)
-
-
-def source(rec, sid):
-    return next(s for s in rec["sources"] if s["id"] == sid)
+    return next(s for s in rec["searches"] if s["id"] == f"2026-12-01-search-{sid}")
 
 
 def test_example_is_clean(tree):
@@ -101,153 +107,200 @@ def test_sections_cover_schema():
     assert with_ids == set(store.SECTIONS)
 
 
+def says(f, section, i=0):
+    return f["says"][section][i]
+
+
 BREAKS = [
-    # (what, edit to the city's record, text the error must contain)
-    ("not_found without searches",
-     lambda r: result(r, "complaint_channel_published").pop("searches"),
+    # (what, file under the city's folder, edit to it, text the error must contain)
+    ("not_found without searches", "findings/agency.json",
+     lambda f: result(f, "complaint_channel_published").pop("searches"),
      "not_found must cite the searches"),
-    ("met without evidence",
-     lambda r: result(r, "policy_posted").pop("evidence"),
+    ("met without evidence", "findings/agency.json",
+     lambda f: result(f, "policy_posted").pop("evidence"),
      "met must cite evidence"),
-    ("not_assessed stored",
-     lambda r: result(r, "policy_posted").update(outcome="not_assessed"),
+    ("not_assessed stored", "findings/agency.json",
+     lambda f: result(f, "policy_posted").update(outcome="not_assessed"),
      "leave not_assessed out"),
-    ("dangling source",
-     lambda r: r["policy_versions"][0]["sources"].append("no-such-doc"),
+    ("dangling source", ORDINANCE,
+     lambda f: says(f, "policy_versions").update(cites=[{"source": "no-such-doc"}]),
      "'no-such-doc' not found"),
-    ("id in the wrong section",
-     lambda r: r["annual_reports"][0]["submitted"].update(meeting="report-2024"),
+    ("id in the wrong section", REPORT,
+     lambda f: says(f, "annual_reports")["submitted"].update(meeting="2025-04-01-report-2024"),
      "is in sources, expected meetings"),
-    ("subject outside its grain",
-     lambda r: result(r, "renewal_vote", id="renew-2025")["subject"].update(id="approve-2022"),
-     "is in approval_events, expected renewal_events"),
-    ("agency-grain result with a subject",
-     lambda r: result(r, "policy_posted").update(subject={"id": "p706-2022-adopted"}),
+    ("subject outside its grain", "findings/renew-2025.json",
+     lambda f: f["results"][0].update(element="approval_findings"),
+     "is in renewal_events, expected approval_events"),
+    ("agency-grain result with a subject", "findings/p706-2022-adopted.json",
+     lambda f: f["results"][0].update(element="policy_posted"),
      "grain agency takes no subject"),
-    ("type subject on a non-per-type element",
-     lambda r: result(r, "renewal_vote", id="renew-2025")["subject"].update(type="acme-hawk-2"),
+    ("type subject on a non-per-type element", "findings/renew-2025.json",
+     lambda f: f["results"][0]["subject"].update(type="acme-hawk-2"),
      "not per_type"),
-    ("type not in the catalog",
-     lambda r: r["equipment_units"][0].update(type="acme-falcon"),
+    ("type not in the catalog", FLIGHTS,
+     lambda f: says(f, "equipment_units").update(type="acme-falcon"),
      "'acme-falcon' is not in the equipment catalog"),
-    ("could_be not in the catalog",
-     lambda r: r["equipment_counts"][0]["equipment"][1].update(could_be=["acme-falcon"]),
+    ("could_be not in the catalog", FLIGHTS,
+     lambda f: says(f, "equipment_counts")["equipment"][1].update(could_be=["acme-falcon"]),
      "could_be 'acme-falcon' is not in the equipment catalog"),
-    ("could_be on a matched line",
-     lambda r: r["equipment_counts"][0]["equipment"][0].update(could_be=["acme-nest"]),
+    ("could_be on a matched line", FLIGHTS,
+     lambda f: says(f, "equipment_counts")["equipment"][0].update(could_be=["acme-nest"]),
      "has both type and could_be"),
-    ("a count with neither total nor list",
-     lambda r: [r["equipment_counts"][0].pop(k) for k in ("total", "equipment")],
+    ("a count with neither total nor list", FLIGHTS,
+     lambda f: [says(f, "equipment_counts").pop(k) for k in ("total", "equipment")],
      "give the record's total"),
-    ("unknown element",
-     lambda r: r["results"].append({"element": "made_up", "outcome": "met", "checked": "2026-12-01"}),
+    ("unknown element", "findings/agency.json",
+     lambda f: f["results"].append({"element": "made_up", "outcome": "met", "checked": "2026-12-01"}),
      "element is not in the rubric"),
-    ("same result twice",
-     lambda r: r["results"].append(copy.deepcopy(result(r, "policy_posted"))),
+    ("same result twice", "findings/agency.json",
+     lambda f: f["results"].append(dict(result(f, "policy_posted"))),
      "a second result for the same element"),
-    ("id reused across sections",
-     lambda r: r["meetings"][0].update(id="report-2024"),
+    ("id reused across sections", ORDINANCE,
+     lambda f: says(f, "policy_versions").update(id="2025-04-01-report-2024"),
      "used twice"),
-    ("unknown evidence kind",
-     lambda r: r["sources"][0].update(kind="rumor"),
+    ("unknown evidence kind", REPORT,
+     lambda f: f["document"].update(kind="rumor"),
      "not in rubric evidence_kinds"),
-    ("receipt that is not a receipt",
-     lambda r: r["concerns"][0].update(receipt="report-2024"),
+    ("receipt that is not a receipt", "documents/2026-06-01-concern-email.json",
+     lambda f: says(f, "concerns").update(receipt="2025-04-01-report-2024"),
      "is not a submission_receipt source"),
-    ("key differs from file name",
-     lambda r: r["agency"].update(key="other-city-pd"),
+    ("key differs from folder name", "agency.json",
+     lambda f: f["agency"].update(key="other-city-pd"),
      "does not match folder name"),
-    ("wrong county folder",
-     lambda r: r["agency"].update(county="San Mateo"),
+    ("wrong county folder", "agency.json",
+     lambda f: f["agency"].update(county="San Mateo"),
      "belongs in agencies/san-mateo/"),
-    ("null agency_id without a note",
-     lambda r: r["agency"].pop("registry_note"),
+    ("null agency_id without a note", "agency.json",
+     lambda f: f["agency"].pop("registry_note"),
      "registry_note"),
-    ("two reports for one year",
-     lambda r: r["annual_reports"].append(dict(r["annual_reports"][0], id="report-cy2024-b")),
+    ("two reports for one year", REPORT,
+     lambda f: f["says"]["annual_reports"].append(dict(says(f, "annual_reports"), id="report-cy2024-b")),
      "a second report for 2024"),
-    ("other agency without a file",
-     lambda r: r["deployments"][0].update(by_agency="nowhere-pd"),
+    ("other agency without a file", FLIGHTS,
+     lambda f: says(f, "deployments").update(by_agency="nowhere-pd"),
      "'nowhere-pd' has no agency folder"),
+    # Files and what they hold.
+    ("file named for another document", REPORT,
+     lambda f: f["document"].update(id="2025-04-01-report"),
+     "does not match the file name"),
+    ("file name without its document's date", REPORT,
+     lambda f: f["document"].update(date="2025-04-02"),
+     "the name must start with its date, 2025-04-02"),
+    ("document with no date", REPORT,
+     lambda f: f["document"].pop("date"),
+     "give the document's date"),
+    ("minutes not named for their meeting's date", RENEWAL_MEETING,
+     lambda f: f["documents"][0].update(id="2025-05-05-minutes"),
+     "must start with the meeting's date"),
+    ("a meeting listing its own sources", RENEWAL_MEETING,
+     lambda f: f["meeting"].update(sources=["2025-04-21-minutes"]),
+     "worked out from its documents"),
+    ("a document on an item the agenda doesn't have", "documents/2022-04-04-staff-report.json",
+     lambda f: f["document"].update(item="99"),
+     "lists no item '99'"),
+    ("a file holding two things", REPORT,
+     lambda f: f.update(search={"id": "x", "date": "2025-04-01", "kind": "policy", "looking_for": "x", "places": []}),
+     "is valid under each of"),
+    ("a meeting file that doesn't say which document", RENEWAL_MEETING,
+     lambda f: f["documents"].append({"id": "2025-04-21-video", "kind": "meeting_video", "title": "Video", "date": "2025-04-21"}),
+     "name one in source"),
+    ("typed sources in place of cites", REPORT,
+     lambda f: says(f, "annual_reports").update(sources=[]),
+     "should not be valid under"),
+    ("two documents that disagree", "documents/2022-04-18-city-council.json",
+     lambda f: says(f, "approval_events").update(adopted="2022-04-19"),
+     "adopted differs from 2022-04-18-city-council.json"),
+    ("a finding in another subject's file", "findings/agency.json",
+     lambda f: f["results"].append({"element": "renewal_vote", "subject": {"id": "renew-2025"}, "outcome": "met",
+                                    "evidence": [{"source": "2025-04-21-minutes"}], "checked": "2026-12-01"}),
+     "belongs in findings/renew-2025.json"),
+    ("a finding typed as calculated", "findings/agency.json",
+     lambda f: result(f, "policy_posted").update(calculated=True),
+     "should not be valid under"),
     # Negatives: how a search earns not_found, and absence proving not_met.
-    ("search of an unknown kind",
-     lambda r: search(r, "search-complaint-route").update(kind="hunch"),
+    ("search of an unknown kind", SEARCH.format("complaint-route"),
+     lambda f: f["search"].update(kind="hunch"),
      "kind 'hunch' is not in negatives.json kinds"),
-    ("search element outside its kind",
-     lambda r: search(r, "search-complaint-route")["elements"].append("renewal_vote"),
+    ("search element outside its kind", SEARCH.format("complaint-route"),
+     lambda f: f["search"]["elements"].append("renewal_vote"),
      "not one of kind 'complaint_channel'"),
-    ("period search without a year",
-     lambda r: search(r, "search-renewal-2023").pop("year"),
+    ("period search without a year", SEARCH.format("renewal-2023"),
+     lambda f: f["search"].pop("year"),
      "give the year sought"),
-    ("not_found on a search missing a required place",
-     lambda r: search(r, "search-complaint-route")["places"].pop(),
+    ("not_found on a search missing a required place", SEARCH.format("complaint-route"),
+     lambda f: f["search"]["places"].pop(),
      "no answer from agency_site_search"),
-    ("not_found on an uncaptured page that showed nothing",
-     lambda r: search(r, "search-complaint-route")["places"][0].pop("capture"),
+    ("not_found on an uncaptured page that showed nothing", SEARCH.format("complaint-route"),
+     lambda f: f["search"]["places"][0].pop("capture"),
      "no answer from agency_site"),
-    ("not_found on a search missing a term",
-     lambda r: search(r, "search-complaint-route")["terms"].remove("complaint"),
+    ("not_found on a search missing a term", SEARCH.format("complaint-route"),
+     lambda f: f["search"]["terms"].remove("complaint"),
      "terms not run: complaint"),
-    ("not_found on a short window",
-     lambda r: search(r, "search-report-2023")["window"].update(to="2025-06"),
+    ("not_found on a short window", SEARCH.format("report-2023"),
+     lambda f: f["search"]["window"].update(to="2025-06"),
      "window ends before"),
-    ("not_found on a search for another year",
-     lambda r: result(r, "report_posted", year=2023)["subject"].update(year=2022),
-     "not_found needs a search of this element"),
-    ("not_met by absence with a gap in the meeting list",
-     lambda r: search(r, "search-renewal-2023")["places"][0]["coverage"].update(missing=["2024-03-04"]),
+    ("not_met by absence with a gap in the meeting list", SEARCH.format("renewal-2023"),
+     lambda f: f["search"]["places"][0]["coverage"].update(missing=["2024-03-04"]),
      "needs a search whose kind lets absence prove it"),
-    ("not_met by absence with an unchecked meeting list",
-     lambda r: search(r, "search-renewal-2023")["places"][0]["coverage"].pop("checked_against"),
+    ("not_met by absence with an unchecked meeting list", SEARCH.format("renewal-2023"),
+     lambda f: f["search"]["places"][0]["coverage"].pop("checked_against"),
      "needs a search whose kind lets absence prove it"),
-    ("missing report as not_met with the meeting list unchecked for gaps",
-     lambda r: search(r, "search-report-2023")["places"][2]["coverage"].pop("checked_against"),
+    ("missing report as not_met with the meeting list unchecked for gaps", SEARCH.format("report-2023"),
+     lambda f: f["search"]["places"][2]["coverage"].pop("checked_against"),
      "needs a search whose kind lets absence prove it"),
-    ("missing report as not_met with meetings left unsearched",
-     lambda r: search(r, "search-report-2023")["places"][2]["coverage"].update(searched=90),
+    ("missing report as not_met with meetings left unsearched", SEARCH.format("report-2023"),
+     lambda f: f["search"]["places"][2]["coverage"].update(searched=90),
      "needs a search whose kind lets absence prove it"),
-    ("not_met by absence for an element absence can't prove",
-     lambda r: r["results"].append({"element": "report_posted", "subject": {"year": 2023}, "outcome": "not_met",
-                                    "searches": ["search-report-2023"], "checked": "2026-12-01"}),
+    ("not_met by absence for an element absence can't prove", "findings/missing-2023.json",
+     lambda f: result(f, "report_posted", year=2023).update(outcome="not_met"),
      "needs a search whose kind lets absence prove it"),
-    ("pra place disagreeing with the answer",
-     lambda r: source(r, "pra-26-101-answer").update(pra={"request": "26-101", "response": "pending"}),
+    ("pra place disagreeing with the answer", ANSWER,
+     lambda f: f["document"].update(pra={"request": "26-101", "response": "pending"}),
      "the answer is pending"),
-    ("answer_form on an answer with records",
-     lambda r: source(r, "pra-26-101-answer")["pra"].update(response="records"),
+    ("answer_form on an answer with records", ANSWER,
+     lambda f: f["document"]["pra"].update(response="records"),
      "answer_form applies only to response no_records"),
-    ("pra place without the answer",
-     lambda r: search(r, "search-report-2023")["places"][-1].pop("capture"),
+    ("pra place without the answer", SEARCH.format("report-2023"),
+     lambda f: f["search"]["places"][-1].pop("capture"),
      "a pra place needs capture"),
-    ("year subject for a report on file",
-     lambda r: result(r, "report_posted", year=2023)["subject"].update(year=2024),
-     "a report for 2024 is on file"),
-    ("year subject with met",
-     lambda r: result(r, "report_posted", year=2023).update(outcome="met", evidence=[{"source": "report-2024"}]),
+    ("year subject for a report on file", REPORT,
+     lambda f: says(f, "annual_reports").update(year=2023),
+     "a report for 2023 is on file"),
+    ("year subject with met", "findings/missing-2023.json",
+     lambda f: result(f, "report_posted", year=2023).update(outcome="met", evidence=[{"source": "2025-04-01-report-2024"}]),
      "only not_found or not_met"),
-    ("year subject on another grain",
-     lambda r: result(r, "complaint_channel_published").update(subject={"year": 2023}),
+    ("year subject on another grain", "findings/missing-2023.json",
+     lambda f: result(f, "report_posted", year=2023).update(element="policy_posted"),
      "subject.year is only for grains"),
-    ("year and id together",
-     lambda r: result(r, "report_posted", year=2023)["subject"].update(id="report-cy2024"),
+    ("year and id together", "findings/report-cy2024.json",
+     lambda f: f["results"][0].update(subject={"id": "report-cy2024", "year": 2023}),
      "not both"),
-    ("coverage list that is not a source",
-     lambda r: search(r, "search-renewal-2023")["places"][0]["coverage"].update(listed_from="cc-2022-04-04"),
+    ("coverage list that is not a source", SEARCH.format("renewal-2023"),
+     lambda f: f["search"]["places"][0]["coverage"].update(listed_from="2022-04-04-city-council"),
      "is in meetings, expected sources"),
-    # Shape errors come from the JSON Schema.
-    ("bad date", lambda r: r["meetings"][0].update(date="4/4/2022"), "meetings/0/date"),
-    ("unknown field", lambda r: r["agency"].update(slug="x"), "Additional properties"),
-    ("boolean instead of reference",
-     lambda r: r["policy_versions"][1].update(sources=True),
-     "policy_versions/1/sources"),
+    # Shape errors come from the JSON Schema, in the file or once assembled.
+    ("bad date", RENEWAL_MEETING, lambda f: f["meeting"].update(date="4/21/2025"), "meeting/date"),
+    ("unknown field", "agency.json", lambda f: f["agency"].update(slug="x"), "Additional properties"),
+    ("unknown field in what a document says", REPORT,
+     lambda f: says(f, "annual_reports").update(sent="yes"), "annual_reports/report-cy2024: Additional properties"),
+    ("unknown section", REPORT, lambda f: f["says"].update(results=[]), "Additional properties"),
 ]
 
 
-@pytest.mark.parametrize("what,fn,expect", BREAKS, ids=[b[0] for b in BREAKS])
-def test_break_is_caught(tree, what, fn, expect):
-    edit(tree, CITY, fn)
+@pytest.mark.parametrize("what,rel,fn,expect", BREAKS, ids=[b[0] for b in BREAKS])
+def test_break_is_caught(tree, what, rel, fn, expect):
+    edit(tree, f"{CITY}/{rel}", fn)
     errors = run(tree)
     assert any(expect in e for e in errors), errors
+
+
+def test_not_found_needs_a_search_of_that_year(tree):
+    for r in ("report_on_time", "renewal_vote"):  # leave only the finding under test
+        edit(tree, f"{CITY}/findings/missing-2023.json", lambda f: f["results"].remove(result(f, r, year=2023)))
+    edit(tree, f"{CITY}/findings/missing-2023.json", lambda f: result(f, "report_posted", year=2023)["subject"].update(year=2022))
+    p = tree / CITY / "findings"
+    (p / "missing-2023.json").rename(p / "missing-2022.json")
+    assert any("not_found needs a search of this element" in e for e in run(tree)), run(tree)
 
 
 def test_contract_city_needs_its_agency(tree):
@@ -261,120 +314,126 @@ def test_equipment_id_matches_file(tree):
     assert any("does not match file name" in e for e in run(tree))
 
 
-LAYER = {"schema": "ab481-layer/1", "about": "test"}
-
-
-def test_later_layer_replaces_whole_entries():
-    """The fixture's second layer restates one unit; the rest of the record is untouched."""
-    base = json.loads((FIXTURE / CITY).read_text())
-    rec = store.load_agency((FIXTURE / CITY).parent)
-    units = {u["id"]: u for u in rec["equipment_units"]}
-    assert units["unit-hawk-t"]["serial"] == "AH2T-0007"
-    assert units["unit-hawk-a"] == base["equipment_units"][0]
-    assert [u["id"] for u in rec["equipment_units"]] == [u["id"] for u in base["equipment_units"]]
-    assert rec["results"] == base["results"]
-    assert rec["schema"] == "ab481-agency/1" and "about" not in rec
-
-
-def test_layers_merge_in_stamp_order():
-    def note(x):
-        return {**LAYER, "notes": x}
-
-    layers = [("2026-12-02T1830Z_b.json", note("third")), ("2026-12-01_z.json", note("first")),
-              ("2026-12-02_c.json", note("second"))]
-    assert store.merge_layers(layers) == ({"schema": "ab481-agency/1", "notes": "third"}, [])
-    # An entry is replaced whole: a field the later layer leaves out is gone.
-    old = {**LAYER, "results": [{"element": "e", "subject": {"id": "x"}, "outcome": "met", "notes": "old"},
-                                {"element": "e", "subject": {"id": "y"}, "outcome": "met"}]}
-    new = {**LAYER, "results": [{"element": "e", "subject": {"id": "x"}, "outcome": "not_met"}]}
-    rec, errors = store.merge_layers([("2026-12-01_a.json", old), ("2026-12-02_a.json", new)])
-    assert errors == []
-    assert rec["results"] == [{"element": "e", "subject": {"id": "x"}, "outcome": "not_met"}, old["results"][1]]
-
-
-def test_layer_removes_an_entry():
-    a = {**LAYER, "deployments": [{"id": "d1"}, {"id": "d2"}], "results": [{"element": "e", "outcome": "met"}]}
-    b = {**LAYER, "remove": [{"section": "deployments", "id": "d1", "why": "counted twice"},
-                             {"section": "results", "element": "e", "why": "wrong element"}]}
-    rec, errors = store.merge_layers([("2026-12-01_a.json", a), ("2026-12-02_b.json", b)])
-    assert errors == [] and rec["deployments"] == [{"id": "d2"}] and rec["results"] == []
-    _, errors = store.merge_layers([("2026-12-01_a.json", LAYER), ("2026-12-02_b.json", b)])
-    assert any("no deployments entry d1" in e for e in errors), errors
-
-
-def test_same_stamp_layers_may_not_set_one_entry(tree):
-    """Nothing would say which of the two lands on top."""
-    folder = (tree / CITY).parent
-    rec = json.loads((tree / CITY).read_text())
-    clash = {**LAYER, "deployments": rec["deployments"]}
-    (folder / "2026-12-01_again.json").write_text(json.dumps(clash))
-    assert any("same stamp" in e for e in run(tree)), run(tree)
-    (folder / "2026-12-01_again.json").rename(folder / "2026-12-01T2330Z_again.json")
-    assert run(tree) == []
-
-
-def test_layer_file_rules(tree):
-    folder = (tree / CITY).parent
-    p = folder / "notes.json"
-    p.write_text(json.dumps({**LAYER, "notes": "x"}))
-    assert any("name must be YYYY-MM-DD_topic.json" in e for e in run(tree))
-    p.rename(folder / "2026-12-20_notes.json")
-    assert run(tree) == []
-    edit(tree, (folder / "2026-12-20_notes.json").relative_to(tree), lambda r: r.pop("about"))
-    assert any("'about' is a required property" in e for e in run(tree))
-    (folder / "2026-12-20_notes.json").rename(folder.parent / "example-city-pd.json")
+def test_folder_holds_only_the_three_kinds_of_file(tree):
+    folder = tree / CITY
+    (folder / "notes.json").write_text("{}")
+    assert any("holds agency.json, documents/ and findings/" in e for e in run(tree))
+    (folder / "notes.json").rename(folder.parent / "example-city-pd.json")
     assert any("agency files go in a folder" in e for e in run(tree))
+    (folder.parent / "example-city-pd.json").unlink()
+    (folder / "agency.json").unlink()
+    assert any("no agency.json" in e for e in run(tree))
 
 
-def test_layer_schema_follows_agency_schema():
-    """A layer can hold every section of the record, by reference to the one definition."""
-    schemas = {n: json.loads((store.AB481 / "schema" / f"{n}.schema.json").read_text()) for n in ("agency", "layer")}
-    extra = {"schema", "about", "remove"}
-    assert set(schemas["layer"]["properties"]) - extra == set(schemas["agency"]["properties"]) - {"schema"}
-    for k in set(schemas["layer"]["properties"]) - extra:
-        assert schemas["layer"]["properties"][k] == {"$ref": f"agency.schema.json#/properties/{k}"}
-    arrays = {k for k, v in schemas["agency"]["properties"].items() if v.get("type") == "array"}
-    assert set(schemas["layer"]["properties"]["remove"]["items"]["properties"]["section"]["enum"]) == arrays
+def test_documents_add_to_one_entry_and_keep_who_said_what():
+    """The approval: the ordinance gives the instrument, each meeting its hearing, the minutes the vote."""
+    a = city()["approval_events"][0]
+    assert [c["source"] for c in a["sources"]] == ["2022-04-04-minutes", "2022-04-18-minutes", "2022-04-18-ordinance-2022-05"]
+    assert [h["action"] for h in a["hearings"]] == ["first_reading", "second_reading"]
+    assert a["said_by"]["instrument"]["source"] == "2022-04-18-ordinance-2022-05"
+    assert a["said_by"]["vote"]["source"] == "2022-04-18-minutes"
+    # A later flight export adds a serial number to a drone an earlier one named.
+    unit = next(u for u in city()["equipment_units"] if u["id"] == "unit-hawk-t")
+    assert (unit["serial"], unit["said_by"]["serial"]["source"]) == ("AH2T-0007", "2026-12-15-flights-export")
+    assert unit["said_by"]["callsign"] == {"source": "2026-12-01-flights-2025", "page": "Vehicle"}
+
+
+def test_meeting_documents_are_worked_out():
+    m = next(m for m in city()["meetings"] if m["id"] == "2022-04-04-city-council")
+    assert m["sources"] == ["2022-04-04-minutes"]
+    assert m["items"][0]["sources"] == ["2022-04-04-staff-report"]
+
+
+def doc(name, **event):
+    """A document that says something about one contract."""
+    return f"{name}.json", {"schema": "ab481-document/1",
+                            "document": {"id": name, "kind": "contract", "title": name, "date": name[:10]},
+                            "says": {"equipment_events": [{"id": "buy", **event}]}}
+
+
+def test_a_later_document_fills_in_a_contract_line():
+    """A staff report names the model; the quote found later gives the number."""
+    staff = doc("2024-03-04-staff", kind="contract", date="2024-03-04", vendor="Acme",
+                equipment=[{"as_written": "Hawk II", "type": "acme-hawk-2", "page": 3}], cites=[{"page": 2}])
+    quote = doc("2024-04-01-quote", vendor="Acme", equipment=[{"as_written": "HAWK II KIT", "type": "acme-hawk-2", "quantity": 2, "page": 9},
+                                                              {"as_written": "NEST", "type": "acme-nest", "quantity": 1}])
+    rec, errors = store.assemble({"agency": {}}, [quote, staff], [])  # order given doesn't matter
+    assert errors == []
+    e = rec["equipment_events"][0]
+    assert e["equipment"][0] == {"as_written": "Hawk II", "type": "acme-hawk-2", "page": 3, "source": "2024-03-04-staff",
+                                 "quantity": 2, "said_by": {"quantity": {"source": "2024-04-01-quote", "page": 9}}}
+    assert e["equipment"][1]["source"] == "2024-04-01-quote"
+    assert e["said_by"]["vendor"] == {"source": "2024-03-04-staff", "page": 2}
+    assert [c["source"] for c in e["sources"]] == ["2024-03-04-staff", "2024-04-01-quote"]
+
+
+def test_documents_that_disagree_are_an_error():
+    a = doc("2024-03-04-staff", amount=100, equipment=[{"as_written": "Hawk II", "type": "acme-hawk-2", "quantity": 1}])
+    b = doc("2024-04-01-quote", amount=120, equipment=[{"as_written": "Hawk II", "type": "acme-hawk-2", "quantity": 2}])
+    errors = store.assemble({"agency": {}}, [a, b], [])[1]
+    assert any("amount differs from 2024-03-04-staff" in e for e in errors), errors
+    assert any("acme-hawk-2 quantity differs from 2024-03-04-staff" in e for e in errors), errors
+
+
+def test_every_document_leads_to_its_file():
+    folder = FIXTURE / CITY
+    files, rec = store.document_files(folder), city()
+    assert set(files) == {x["id"] for sec in ("sources", "meetings", "searches") for x in rec[sec]}
+    assert all((folder / f).is_file() for f in files.values())
+    assert files["2022-04-18-minutes"] == "documents/2022-04-18-city-council.json"
+
+
+def test_file_schemas_follow_agency_schema():
+    """A document can speak to every section of the record that isn't a file of its own."""
+    schemas = {n: json.loads((store.AB481 / "schema" / f"{n}.schema.json").read_text()) for n in ("agency", "document", "info")}
+    assert tuple(schemas["document"]["properties"]["says"]["properties"]) == store.SAYS
+    assert set(store.SAYS) | {"sources", "meetings", "searches"} == set(store.SECTIONS)
+    assert set(schemas["info"]["properties"]) <= set(schemas["agency"]["properties"])
+    defs = schemas["agency"]["$defs"]
+    lists = {k for d in defs.values() for k, v in d.get("properties", {}).items() if v.get("$ref") == "#/$defs/listings"}
+    assert lists == store.LINE_LISTS
 
 
 def test_registry_id_must_exist(tree):
     reg = tree / "registry.json"
     reg.write_text(json.dumps([{"agency_id": "00000000-0000-0000-0000-000000000001"}]))
-    edit(tree, CITY, lambda r: r["agency"].update(agency_id="00000000-0000-0000-0000-000000000002"))
+    edit(tree, f"{CITY}/agency.json", lambda r: r["agency"].update(agency_id="00000000-0000-0000-0000-000000000002"))
     errors = store.check_all(tree, registry_path=reg)
     assert any("is not in agency_registry.json" in e for e in errors), errors
+
+
+def grades(rec):
+    return {k.removeprefix("2026-12-01-search-"): g for k, g in store.grade_searches(rec, store.load_negatives()).items()}
 
 
 def test_example_search_grades():
     """The worked example shows each grade: a closed and confirmed report search,
     a closed renewal search, a sweep, and a stopped search kept at low."""
-    rec = json.loads((FIXTURE / CITY).read_text())
-    g = store.grade_searches(rec, store.load_negatives())
-    assert g["search-report-2023"] | {"gaps": []} == {
+    g = grades(city())
+    assert g["report-2023"] == {
         "level": "high", "closed": True, "confirmed": True, "proves_absence": True, "caveat": None, "gaps": []}
-    assert g["search-renewal-2023"]["proves_absence"] and not g["search-renewal-2023"]["confirmed"]
-    assert g["search-complaint-route"]["level"] == "medium"
-    assert g["search-renewal-2024"]["level"] == "low"
-    assert any("no answer from" in x for x in g["search-renewal-2024"]["gaps"])
+    assert g["renewal-2023"]["proves_absence"] and not g["renewal-2023"]["confirmed"]
+    assert g["complaint-route"]["level"] == g["approvals"]["level"] == "medium"
+    assert g["renewal-2024"]["level"] == "low"
+    assert any("no answer from" in x for x in g["renewal-2024"]["gaps"])
 
 
 def test_confirmation_alone_does_not_close():
     """A no-records determination raises the grade but closes no meeting record,
     so a kind needing a closed set still can't prove absence on it."""
-    rec = json.loads((FIXTURE / CITY).read_text())
-    s = search(rec, "search-report-2023")
-    s["places"][2].pop("coverage")
-    g = store.grade_searches(rec, store.load_negatives())["search-report-2023"]
+    rec = city()
+    search(rec, "report-2023")["places"][2].pop("coverage")
+    g = grades(rec)["report-2023"]
     assert (g["level"], g["closed"], g["confirmed"], g["proves_absence"]) == ("high", False, True, False)
 
 
 def test_closed_set_alone_proves_missing_report_with_caveat():
     """Decision annual_report_absence: a closed agenda and minutes search proves a
     report missing without a records request, and the page shows the caveat."""
-    rec = json.loads((FIXTURE / CITY).read_text())
-    s = search(rec, "search-report-2023")
+    rec = city()
+    s = search(rec, "report-2023")
     s["places"] = [pl for pl in s["places"] if pl["where"] != "pra"]
-    g = store.grade_searches(rec, store.load_negatives())["search-report-2023"]
+    g = grades(rec)["report-2023"]
     assert (g["level"], g["closed"], g["confirmed"], g["proves_absence"]) == ("high", True, False, True)
     assert g["caveat"] == "annual_report_absence"
     rubric = store.load_rubric()

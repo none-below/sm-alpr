@@ -1,0 +1,23 @@
+{
+  "schema": "ab481-document/1",
+  "document": {
+    "id": "2022-06-01-invoice-77",
+    "kind": "purchase_record",
+    "title": "Invoice INV-77 for two Hawk II kits",
+    "date": "2022-06-01",
+    "url": "https://example.primegov.com/item/1003"
+  },
+  "says": {
+    "equipment_events": [
+      {
+        "id": "purchase-2022",
+        "kind": "purchase",
+        "date": "2022-06-01",
+        "vendor": "Acme Aerial",
+        "amount": 9800,
+        "equipment": [{"as_written": "Hawk II kit", "type": "acme-hawk-2", "quantity": 2}],
+        "cites": [{"page": 1}]
+      }
+    ]
+  }
+}

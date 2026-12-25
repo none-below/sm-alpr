@@ -1,0 +1,72 @@
+{
+  "schema": "ab481-findings/1",
+  "results": [
+    {
+      "element": "agency_covered",
+      "outcome": "met",
+      "facts": {"kind": "city_pd"},
+      "evidence": [{"source": "2022-05-02-ordinance-2022-5", "page": 1}],
+      "checked": "2026-12-21"
+    },
+    {
+      "element": "legacy_process_started",
+      "outcome": "met",
+      "facts": {"first_submission": "2022-04-18"},
+      "evidence": [{"source": "2022-04-18-minutes", "page": 6}],
+      "checked": "2026-12-21"
+    },
+    {
+      "element": "legacy_cease_use",
+      "outcome": "met",
+      "facts": {"approval": "2022-05-02"},
+      "evidence": [{"source": "2022-05-02-ordinance-2022-5", "page": 2}],
+      "checked": "2026-12-21",
+      "notes": "Approved 14 days after the first submission."
+    },
+    {
+      "element": "policy_posted",
+      "outcome": "partial",
+      "facts": {
+        "url": "https://www.cityofsanmateo.org/DocumentCenter/View/87368/Draft-Policy-709---Military-Equipment",
+        "found": true,
+        "complete": false
+      },
+      "evidence": [{"source": "2026-12-21-page-4614"}, {"source": "2023-03-09-policy-file-87368", "page": 15}],
+      "checked": "2026-12-21",
+      "notes": "The linked file, created 3/9/2023, stops partway through Attachment A item 11. The full adopted text is in the law library, which page 4614 does not link. The Department's manual (Policy 706) stops at the same line."
+    },
+    {
+      "element": "complaint_channel_published",
+      "outcome": "partial",
+      "facts": {"route": "form", "scope": "general_complaints", "as_written": "Write Kudos or Complaints"},
+      "evidence": [
+        {"source": "2026-12-21-page-4614"},
+        {"source": "2022-03-20-page-4614"},
+        {"source": "2023-03-31-page-4614"},
+        {"source": "2023-11-14-page-4614"},
+        {"source": "2024-11-12-page-4614"},
+        {"source": "2026-02-13-page-4614"}
+      ],
+      "searches": ["2026-12-21-search-complaint-route"],
+      "checked": "2026-12-21",
+      "notes": "Page 4614 names no contact or route for military equipment concerns; the site menu links the City's general 'Write Kudos or Complaints' page. The page named an officer to contact in the captures of 3/2022, 3/2023 and 2/2026, and no one in those of 11/2023 and 11/2024."
+    },
+    {
+      "element": "posted_only_in_packet",
+      "outcome": "met",
+      "facts": {
+        "documents": [
+          {"document": "report-cy2022", "where_found": "4/17/2023 Council packet", "agency_site_links": "404"},
+          {"document": "report-cy2023", "where_found": "3/4/2024 Council packet", "agency_site_links": "404"},
+          {"document": "report-cy2024", "where_found": "3/17/2025 Council packet", "agency_site_links": false}
+        ]
+      },
+      "evidence": [
+        {"source": "2026-12-21-page-4614"},
+        {"source": "2026-12-21-report-2022-link"},
+        {"source": "2026-12-21-report-2023-link"}
+      ],
+      "checked": "2026-12-21"
+    }
+  ]
+}

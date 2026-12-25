@@ -1,0 +1,40 @@
+{
+  "schema": "ab481-document/1",
+  "document": {
+    "id": "2023-04-17-report-2022",
+    "kind": "annual_report",
+    "title": "2022 Annual Military Equipment Report (Attachment 1 to item 14)",
+    "date": "2023-04-17",
+    "url": "https://sanmateo.primegov.com/Public/CompiledDocument?meetingTemplateId=6827&compileOutputType=1",
+    "meeting": "2023-04-17-city-council",
+    "item": "14",
+    "archive": {"sha256": "1e64a0391030ff752c3cb34c35b3d32612ddfc0372823961e78619fe7f6f5934", "fetched": "2026-12-13"}
+  },
+  "says": {
+    "annual_reports": [
+      {
+        "id": "report-cy2022",
+        "year": 2022,
+        "submitted": {"meeting": "2023-04-17-city-council", "item": "14"},
+        "equipment_reported": [
+          {"as_written": "Matrice 210", "type": "dji-matrice-210", "quantity": 1, "cost": 15000, "page": 82},
+          {
+            "as_written": "Mavik II Enterprise",
+            "type": "dji-mavic-2-enterprise",
+            "quantity": 1,
+            "cost": 5000,
+            "page": 82
+          },
+          {
+            "as_written": "Sky Hero Loki MkII",
+            "type": "sky-hero-loki-mk2",
+            "quantity": 2,
+            "cost": "$10,000 (for 2)",
+            "page": 82
+          }
+        ],
+        "cites": [{"page": 82}]
+      }
+    ]
+  }
+}

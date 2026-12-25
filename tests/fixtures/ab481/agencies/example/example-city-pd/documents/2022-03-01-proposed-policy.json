@@ -1,0 +1,37 @@
+{
+  "schema": "ab481-document/1",
+  "document": {
+    "id": "2022-03-01-proposed-policy",
+    "kind": "policy",
+    "title": "Proposed Policy 706, Military Equipment",
+    "date": "2022-03-01",
+    "url": "https://pd.example.gov/docs/706-proposed.pdf",
+    "found_at": "https://pd.example.gov/ab481",
+    "archive": {
+      "wayback": "https://web.archive.org/web/20220305000000/https://pd.example.gov/docs/706-proposed.pdf",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000001",
+      "fetched": "2026-12-01"
+    },
+    "file_dates": {"created": "2022-03-01T09:00:00-08:00"}
+  },
+  "says": {
+    "policy_versions": [
+      {
+        "id": "p706-2022-proposed",
+        "stage": "proposed",
+        "title": "Policy 706, Military Equipment",
+        "number": "Policy 706",
+        "date": "2022-03-01",
+        "equipment_listed": [
+          {
+            "as_written": "Acme Hawk II unmanned aircraft (2)",
+            "type": "acme-hawk-2",
+            "category": "c1",
+            "quantity": 2,
+            "page": 4
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "schema": "ab481-findings/1",
+  "results": [
+    {
+      "element": "policy_compliance_mechanisms",
+      "subject": {"id": "p709-2022-adopted"},
+      "outcome": "partial",
+      "facts": {
+        "overseer": "a Department member (coordinator); the Council receives the annual report",
+        "independent": false,
+        "sanctions_stated": false
+      },
+      "evidence": [
+        {
+          "source": "2022-05-02-ordinance-2022-5",
+          "page": 4,
+          "quote": "The Chief of Police shall designate a member of this Department to act as the military equipment coordinator."
+        }
+      ],
+      "checked": "2026-12-21"
+    },
+    {
+      "element": "policy_public_complaints",
+      "subject": {"id": "p709-2022-adopted"},
+      "outcome": "not_met",
+      "facts": {"submission": "assigned", "response_commitment": "assigned"},
+      "evidence": [
+        {
+          "source": "2022-05-02-ordinance-2022-5",
+          "page": 4,
+          "quote": "(g) Establishing the procedure for a person to register a complaint or concern, or how that person may submit a question about the use of a type of military equipment, and how the Department will respond in a timely manner."
+        }
+      ],
+      "checked": "2026-12-21"
+    },
+    {
+      "element": "exigent_bypass_clause",
+      "subject": {"id": "p709-2022-adopted"},
+      "outcome": "met",
+      "evidence": [
+        {
+          "source": "2022-05-02-ordinance-2022-5",
+          "page": 5,
+          "quote": "In exigent circumstances and with the approval of the Chief of Police or his/her designee, the Police Department may acquire, borrow and/or use military equipment that is not included in this policy."
+        }
+      ],
+      "checked": "2026-12-21"
+    },
+    {
+      "element": "open_ended_uses",
+      "subject": {"id": "p709-2022-adopted"},
+      "outcome": "met",
+      "evidence": [
+        {
+          "source": "2022-05-02-ordinance-2022-5",
+          "page": 8,
+          "quote": "Uses may include but are not limited to: search and rescue; suspect apprehension; crime scene documentation; tactical operations; scene security;"
+        }
+      ],
+      "checked": "2026-12-21"
+    }
+  ]
+}

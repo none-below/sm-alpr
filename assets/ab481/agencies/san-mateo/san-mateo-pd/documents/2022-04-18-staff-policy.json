@@ -1,0 +1,54 @@
+{
+  "schema": "ab481-document/1",
+  "document": {
+    "id": "2022-04-18-staff-policy",
+    "kind": "staff_report",
+    "title": "Agenda report for item 18: introduction of the military equipment ordinance, with draft Policy 709 and AB 481 attached",
+    "date": "2022-04-18",
+    "url": "https://sanmateo.primegov.com/Public/CompiledDocument?meetingTemplateId=5444&compileOutputType=1",
+    "meeting": "2022-04-18-city-council",
+    "item": "18",
+    "archive": {"sha256": "5e25b7047d0d2f528077b86945369138482f25b14fb275ca1b8849baa5c0116b", "fetched": "2026-12-13"}
+  },
+  "says": {
+    "policy_versions": [
+      {
+        "id": "p709-2022-proposed",
+        "stage": "proposed",
+        "title": "Draft Policy 709, Military Equipment",
+        "number": "Policy 709",
+        "date": "2022-03-15",
+        "equipment_listed": [
+          {
+            "as_written": "Matrice 210, cost $15,000, quantity 1",
+            "type": "dji-matrice-210",
+            "category": "c1",
+            "quantity": 1,
+            "cost": 15000
+          },
+          {
+            "as_written": "Mavik II Enterprise, cost $5,000.00, quantity 1",
+            "type": "dji-mavic-2-enterprise",
+            "category": "c1",
+            "quantity": 1,
+            "cost": 5000
+          },
+          {
+            "as_written": "Sky Hero Loki MkII, quantity 2, cost $10,000.00 (for kit of 2)",
+            "type": "sky-hero-loki-mk2",
+            "category": "c1",
+            "quantity": 2,
+            "cost": 10000
+          }
+        ],
+        "cites": [
+          {
+            "page": 488,
+            "quote": "The policy was posted on the San Mateo Police Department's page of the City website on March 15, 2022, in accordance with Government Code requiring publication at least 30 days prior to this meeting."
+          }
+        ],
+        "notes": "Attached to this report as Exhibit A to the proposed ordinance."
+      }
+    ]
+  }
+}

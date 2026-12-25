@@ -1,0 +1,30 @@
+{
+  "schema": "ab481-document/1",
+  "search": {
+    "id": "2026-12-01-search-approvals",
+    "date": "2026-12-01",
+    "kind": "approval",
+    "looking_for": "any Council approval adding drone models to Policy 706",
+    "elements": ["policy_approved", "acquisition_after_approval"],
+    "terms": ["military equipment", "AB 481", "Assembly Bill 481", "7070", "7071", "7072", "drone", "UAS", "UAV", "unmanned"],
+    "window": {"from": "2021-09", "to": "2026-11"},
+    "places": [
+      {
+        "where": "meeting_portal",
+        "url": "https://example.primegov.com/",
+        "result": "found",
+        "coverage": {
+          "body": "City Council",
+          "meetings": 128,
+          "searched": 126,
+          "missing": ["2023-07-05", "2024-08-12"],
+          "listed_from": "2026-12-01-council-meetings",
+          "text": "native"
+        }
+      },
+      {"where": "web_search", "query": "Example City Council military equipment policy drones", "result": "found"}
+    ],
+    "found": ["2022-04-18-ordinance-2022-05"],
+    "notes": "Two closed-session meetings have no minutes, so this is a full search and not a complete one."
+  }
+}

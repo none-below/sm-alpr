@@ -1,0 +1,394 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# SPDX-FileCopyrightText: 2026 zero-below
+"""
+AB 481 findings that follow from the documents alone.
+
+An agency's documents say two things that settle most of the rubric: which
+equipment models have been seen (a quote, an annual report, a slide, a flight
+log), and which models the governing body approved. calculate() compares them
+each time it runs, so a new document changes every finding it bears on and
+nothing here is ever stored:
+
+  equipment_in_scope          every model seen, with the first record of it
+  policy_approved             each model seen, against the approved lists
+  policy_* (per model)        a model in no adopted policy has none of its items
+  acquisition_after_approval  each request, quote or purchase, against the date
+                              its models were approved
+  use_within_approval         flights by models nobody had approved
+  approval_by_ordinance       the instrument each approval used
+  report_on_time              days from the approval or the last report
+  report_quantity_possessed   whether each line of a report names one model
+                              and a number
+
+"Not approved" is a claim that something is missing, so it takes a full search
+of the governing body's records (kind approval in negatives.json) that runs up
+to the date in question. Short of that the finding is indeterminate.
+
+What takes reading, such as whether a report's paragraph is a summary of use, is
+typed in findings/ (see ab481_store.py). A typed finding may also overrule a
+calculated one, and has to say why (`overrides`).
+"""
+
+from datetime import date
+
+LAW_IN_FORCE = "2022-01-01"  # AB 481 (Stats. 2021, ch. 406) took effect
+# equipment_events kinds that seek or get equipment (§ 7071(a)(1)(A)-(C), (F), (G)).
+SEEKING = {"2576a_request", "grant", "donation", "rfp", "quote", "proposal_response", "contract", "purchase",
+           "lease", "loan", "trial", "demo", "delivery"}
+ORDINANCE = {"ordinance", "urgency_ordinance"}
+
+
+def result_key(r: dict) -> tuple:
+    """What a result is about: one outcome is allowed per key."""
+    s = r.get("subject") or {}
+    return r["element"], s.get("id"), s.get("year"), s.get("type")
+
+
+# --- dates as precise as the record: YYYY, YYYY-MM or YYYY-MM-DD ------------
+
+def first_day(d: str) -> str:
+    return d + "-01-01"[len(d) - 4:] if len(d) < 10 else d
+
+
+def last_day(d: str) -> str:
+    return d + "-12-31"[len(d) - 4:] if len(d) < 10 else d
+
+
+def us_date(d: str) -> str:
+    y, *rest = d.split("-")
+    return "/".join([str(int(x)) for x in rest] + [y])
+
+
+def year_after(d: str) -> date:
+    x = date.fromisoformat(d)
+    return date(x.year + 1, 2, 28) if (x.month, x.day) == (2, 29) else x.replace(year=x.year + 1)
+
+
+# --- what the documents say --------------------------------------------------
+
+def model_name(m: str, catalog: dict) -> str:
+    return f"{catalog[m]['manufacturer']} {catalog[m]['model']}"
+
+
+def series(names, joiner="and") -> str:
+    a = list(names)
+    return f" {joiner} ".join(a) if len(a) < 3 else f"{', '.join(a[:-1])} {joiner} {a[-1]}"
+
+
+def candidates(line: dict) -> list[str]:
+    """The catalog models a line may stand for: one when it is matched."""
+    return [line["type"]] if line.get("type") else line.get("could_be", [])
+
+
+def quoted(line: dict) -> str:
+    return f"“{line['as_written']}”"
+
+
+def cite_of(line: dict, fallback: list | None = None) -> dict | None:
+    if line.get("source"):
+        return {k: line[k] for k in ("source", "page") if k in line}
+    return plain(fallback[0]) if fallback else None
+
+
+def plain(c: dict) -> dict:
+    """A cite without its quote, which was picked for another point."""
+    return {k: c[k] for k in ("source", "page") if k in c}
+
+
+def plain_cites(items) -> list[dict]:
+    """One plain cite per place, in order."""
+    out = []
+    for c in items:
+        if c and plain(c) not in out:
+            out.append(plain(c))
+    return out
+
+
+def adopted_events(rec: dict) -> list[dict]:
+    return sorted((a for a in rec.get("approval_events", []) if a.get("adopted")), key=lambda a: a["adopted"])
+
+
+def approved_lines(a: dict, rec: dict) -> list[dict]:
+    """The equipment an approval covers. The policy it adopted fills in a list or a
+    quantity the approval's own entry leaves out."""
+    policy = next((p.get("equipment_listed", []) for p in rec.get("policy_versions", [])
+                   if p["id"] == a.get("policy_version")), [])
+    if not a.get("equipment_approved"):
+        return policy
+    qty = {ln["type"]: ln["quantity"] for ln in policy if ln["type"] and ln.get("quantity") is not None}
+    return [ln if ln.get("quantity") is not None or ln["type"] not in qty else {**ln, "quantity": qty[ln["type"]]}
+            for ln in a["equipment_approved"]]
+
+
+def approvals(rec: dict) -> dict[str, dict]:
+    """Model -> the first approval that lists it: {date, id, cite}."""
+    out: dict[str, dict] = {}
+    for a in adopted_events(rec):
+        for ln in approved_lines(a, rec):
+            if ln["type"]:
+                out.setdefault(ln["type"], {"date": a["adopted"], "id": a["id"], "cite": cite_of(ln, a.get("sources"))})
+    return out
+
+
+def meeting_date(rec: dict, meeting: str | None) -> str | None:
+    return next((m["date"] for m in rec.get("meetings", []) if m["id"] == meeting), None)
+
+
+def report_date(r: dict, rec: dict) -> str | None:
+    """When a report reached the governing body, else when it was released."""
+    return meeting_date(rec, (r.get("submitted") or {}).get("meeting")) or r.get("released")
+
+
+def sightings(rec: dict) -> list[dict]:
+    """Every line of every record that names equipment the agency had, used or sought.
+
+    models is what the line may stand for; matched, whether it names exactly one.
+    An approval's own list is not a sighting: it says what is allowed, not what is there.
+    """
+    out = []
+
+    def add(lines, on, what, sources):
+        for ln in lines or []:
+            if candidates(ln):
+                out.append({"models": candidates(ln), "matched": bool(ln.get("type")), "date": on, "what": what,
+                            "n": ln.get("quantity"), "as_written": ln.get("as_written"), "cite": cite_of(ln, sources)})
+
+    dates = {s["id"]: s.get("date") for s in rec.get("sources", [])}
+    for e in rec.get("equipment_events", []):
+        if e["kind"] in SEEKING:
+            add(e.get("equipment"), e["date"], e["kind"], e["sources"])
+    for q in rec.get("equipment_counts", []):
+        add(q.get("equipment"), q["date"], q["says"], q["sources"])
+    for r in rec.get("annual_reports", []):
+        add(r.get("equipment_reported"), report_date(r, rec) or str(r["year"]), "report", r["sources"])
+    units = {u["id"]: u for u in rec.get("equipment_units", [])}
+    for u in units.values():
+        add([u], u.get("first_seen") or dates.get(u["sources"][0]["source"]) or "", "unit", u["sources"])
+    for d in rec.get("deployments", []):
+        if not d.get("by_agency"):
+            add(d.get("equipment"), d["from"], "flights", d["sources"])
+    return sorted(out, key=lambda s: s["date"])
+
+
+def report_gaps(rec: dict) -> list[dict]:
+    """Each report that reached the governing body, with the days since the approval or
+    the report before it (decision annual_timing)."""
+    prev = next((a["adopted"] for a in adopted_events(rec)), None)
+    since, out = "approval", []
+    for r in sorted(rec.get("annual_reports", []), key=lambda r: r["year"]):
+        on = meeting_date(rec, (r.get("submitted") or {}).get("meeting"))
+        if not on:
+            continue
+        if prev:
+            out.append({"report": r, "date": on, "since": since, "due": year_after(prev).isoformat(),
+                        "days": (date.fromisoformat(on) - date.fromisoformat(prev)).days})
+        prev, since = on, "report"
+    return out
+
+
+# --- findings ----------------------------------------------------------------
+
+def calculate(rec: dict, *, rubric: dict, catalog: dict, grades: dict) -> list[dict]:
+    """Every finding the documents settle, each with the records it rests on.
+    grades is ab481_store.grade_searches(rec, negatives)."""
+    out: list[dict] = []
+    body = rec["agency"]["governing_body"]["name"]
+    approved = approvals(rec)
+    # A person's ruling on a model, which the findings that build on it follow.
+    ruled = {r["subject"]["type"]: r["outcome"] for r in rec.get("results", []) if r["element"] == "policy_approved"}
+    seen = [s for s in sightings(rec) if last_day(s["date"]) >= LAW_IN_FORCE]
+    # A line that could be either of two models is evidence of neither by itself.
+    first: dict[str, dict] = {}
+    exact = set()
+    for s in seen:
+        if len(s["models"]) == 1:
+            first.setdefault(s["models"][0], s)
+            if s["matched"]:
+                exact.add(s["models"][0])
+
+    def name(m):
+        return model_name(m, catalog)
+
+    def add(element, subject, outcome, evidence, **more):
+        out.append({"element": element, **({"subject": subject} if subject else {}), "outcome": outcome,
+                    "calculated": True, **{k: v for k, v in more.items() if v},
+                    "evidence": plain_cites(evidence)})
+
+    def searched(element: str, on: str) -> list[str]:
+        """Full searches for an approval that cover the period up to `on`."""
+        return [s["id"] for s in rec.get("searches", [])
+                if s["kind"] == "approval" and element in s.get("elements", [])
+                and grades[s["id"]]["level"] in ("medium", "high")
+                and last_day((s.get("window") or {}).get("to") or "0000") >= last_day(on)[:10]]
+
+    # Where the approved lists are printed, for a claim that they leave something out.
+    policies = [p for p in rec.get("policy_versions", []) if p["stage"] == "adopted"]
+    lists = [cite_of(p["equipment_listed"][0], p["sources"]) for p in policies if p.get("equipment_listed")]
+    if not lists:
+        lists = [a["cite"] for a in approved.values()]
+    only = f"The approved list has the {series(name(m) for m in approved)} only." if approved \
+        else "No approved policy that lists equipment was found."
+    unsearched = f"The {body}'s records haven't been fully searched for one."
+
+    # Equipment in scope, and whether each model is approved.
+    models = sorted(set(approved) | set(first), key=lambda m: (first[m]["date"] if m in first else "", name(m)))
+    if models:
+        add("equipment_in_scope", None, "met",
+            [first[m]["cite"] if m in first else approved[m]["cite"] for m in models], facts={"types": models})
+    unlisted = []
+    for m in models:
+        if m in approved:
+            add("policy_approved", {"type": m}, "met", [approved[m]["cite"]], facts={"approval": approved[m]["id"]})
+            continue
+        looks = searched("policy_approved", first[m]["date"])
+        loose = "" if m in exact else \
+            f" The records name it only as {quoted(first[m])}, with no model number."
+        if looks:
+            if ruled.get(m, "not_met") == "not_met":
+                unlisted.append(m)
+            add("policy_approved", {"type": m}, "not_met", [*lists, first[m]["cite"]], searches=looks,
+                notes=f"Named in no policy the {body} approved. {only}{loose}")
+        else:
+            add("policy_approved", {"type": m}, "indeterminate", [*lists, first[m]["cite"]],
+                notes=f"No approval on file lists it. {unsearched}{loose}")
+
+    # The policy's items for a model it doesn't list.
+    if policies:
+        class_text = " ".join(dict.fromkeys(p["class_wide_text"] for p in policies if p.get("class_wide_text")))
+        for el in rubric["elements"]:
+            if el["group"] == "policy" and el["grain"] == "equipment_type":
+                for m in unlisted:
+                    add(el["id"], {"type": m}, "not_met", lists or policies[0]["sources"],
+                        notes=f"The model is in no version of the policy.{' ' + class_text if class_text else ''}")
+
+    def standing(m: str, start: str, end: str, element: str):
+        """True: approved by `start`. False: not approved by `end`. None: can't tell."""
+        if m in ruled and ruled[m] not in ("met", "not_met"):
+            return None
+        a = approved.get(m)
+        if a:
+            return True if a["date"] <= first_day(start) else False if a["date"] > last_day(end) else None
+        return False if searched(element, end) else None
+
+    for e in rec.get("equipment_events", []):
+        if e["kind"] not in SEEKING or last_day(e["date"]) < LAW_IN_FORCE:
+            continue
+        mine = list(dict.fromkeys(c[0] for ln in e.get("equipment", []) if len(c := candidates(ln)) == 1))
+        if not mine:
+            continue
+        ok = {m: standing(m, e["date"], e["date"], "acquisition_after_approval") for m in mine}
+        never = [m for m in mine if m not in approved]
+        late = [m for m in mine if ok[m] is False and m in approved]
+        notes = []
+        if missing := [m for m in never if ok[m] is False]:
+            notes.append(f"No approval lists the {series((name(m) for m in missing), 'or the')}.")
+        if unknown := [m for m in never if ok[m] is None]:
+            notes.append(f"No approval on file lists the {series((name(m) for m in unknown), 'or the')}. {unsearched}")
+        for m in late:
+            on, then = approved[m]["date"], e["date"]
+            gap = f" {(date.fromisoformat(on) - date.fromisoformat(then)).days} days later," if len(then) == 10 else ""
+            notes.append(f"The {name(m)} was approved{gap} on {us_date(on)}.")
+        if notes and e["kind"] in ("trial", "demo"):
+            notes.append("A trial counts as acquiring it (decision trials_are_acquisition).")
+        add("acquisition_after_approval", {"id": e["id"]}, combine(ok.values()),
+            [*e["sources"], *[approved[m]["cite"] for m in mine if m in approved], *(lists if never else [])],
+            searches=searched("acquisition_after_approval", e["date"]) if never else [], notes=" ".join(notes))
+
+    # Flights by a model nobody had approved. Whether an approved model's flights kept
+    # to the approved uses takes reading, so those get no finding here.
+    units = {u["id"]: u for u in rec.get("equipment_units", [])}
+    for d in rec.get("deployments", []):
+        if d.get("by_agency") or last_day(d["to"]) < LAW_IN_FORCE:
+            continue
+        lines = [*d.get("equipment", []), *(units[u] for u in d.get("units", []))]
+        mine = list(dict.fromkeys(c[0] for ln in lines if len(c := candidates(ln)) == 1))
+        ok = {m: standing(m, d["from"], d["to"], "policy_approved") for m in mine}
+        if bad := [m for m in mine if ok[m] is False]:
+            add("use_within_approval", {"id": d["id"]}, combine(ok.values()), [*d["sources"], *lists],
+                searches=searched("policy_approved", d["to"]),
+                notes=f"No approval covered the {series((name(m) for m in bad), 'or the')} when it was flown.")
+
+    for a in rec.get("approval_events", []):
+        how = a["instrument"]
+        add("approval_by_ordinance", {"id": a["id"]},
+            "met" if how in ORDINANCE else "indeterminate" if how == "unknown" else "not_met",
+            [(a.get("said_by") or {}).get("instrument")] if (a.get("said_by") or {}).get("instrument")
+            else a.get("sources", []), facts={"instrument": how, **({"number": a["number"]} if a.get("number") else {})},
+            notes="" if how in ORDINANCE or how == "unknown" else f"Approved by {how.replace('_', ' ')}.")
+
+    for g in report_gaps(rec):
+        r, late = g["report"], g["date"] > g["due"]
+        held = next(m for m in rec["meetings"] if m["id"] == r["submitted"]["meeting"])
+        kinds = {s["id"]: s["kind"] for s in rec["sources"]}
+        proof = [{"source": s} for s in held.get("sources", []) if kinds.get(s) == "minutes"]
+        add("report_on_time", {"id": r["id"]}, "not_met" if late else "met", proof or r["sources"],
+            facts={k: g[k] for k in ("days", "since", "due")},
+            notes=f"Reached the {body} {g['days']} days after the "
+                  f"{'previous report' if g['since'] == 'report' else 'approval'} (decision annual_timing)." if late else "")
+
+    for r in rec.get("annual_reports", []):
+        lines = r.get("equipment_reported", [])
+        if not lines:
+            continue
+        vague = [ln for ln in lines if not ln["type"]]
+        blank = [ln for ln in lines if ln["type"] and not isinstance(ln.get("quantity"), int)]
+        notes = []
+        if vague:
+            notes.append(f"{series(map(quoted, vague))} {'does' if len(vague) == 1 else 'do'}n't name one model.")
+        if blank:
+            notes.append(f"No number is given for {series(map(quoted, blank))}.")
+        bad = len(vague) + len(blank)
+        add("report_quantity_possessed", {"id": r["id"]},
+            "met" if not bad else "not_met" if bad == len(lines) else "partial",
+            [cite_of(ln, r["sources"]) for ln in lines], notes=" ".join(notes))
+    return out
+
+
+def combine(oks) -> str:
+    """One outcome for several models' True / False / None."""
+    oks = list(oks)
+    if all(oks):
+        return "met"
+    if any(oks):
+        return "partial"
+    return "not_met" if False in oks else "indeterminate"
+
+
+def findings(rec: dict, **kw) -> list[dict]:
+    """The typed findings, plus every calculated one they don't overrule."""
+    typed = rec.get("results", [])
+    taken = {result_key(r) for r in typed}
+    return typed + [r for r in calculate(rec, **kw) if result_key(r) not in taken]
+
+
+def override_errors(rec: dict, **kw) -> list[str]:
+    """A typed finding on a point the documents already settle has to say why it
+    overrules them; one that claims to overrule something has to have a target."""
+    done = {result_key(r) for r in calculate(rec, **kw)}
+    out = []
+    for r in rec.get("results", []):
+        where = f"result {' '.join(str(x) for x in result_key(r) if x is not None)}"
+        if result_key(r) in done and not r.get("overrides"):
+            out.append(f"{where}: this is calculated from the documents. Remove it, or say why it's wrong in overrides")
+        elif result_key(r) not in done and r.get("overrides"):
+            out.append(f"{where}: has overrides, but nothing is calculated for it")
+    return out
+
+
+def cited_sources(obj, known) -> list[str]:
+    """Every source id in a piece of data, in order of first use: the documents a
+    view built from that data rests on."""
+    out: dict[str, None] = {}
+
+    def walk(o):
+        if isinstance(o, dict):
+            for v in o.values():
+                walk(v)
+        elif isinstance(o, list):
+            for v in o:
+                walk(v)
+        elif isinstance(o, str) and o in known:
+            out[o] = None
+    walk(obj)
+    return list(out)

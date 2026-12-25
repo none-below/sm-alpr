@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/none-below/sm-alpr/assets/ab481/schema/document.schema.json",
+  "title": "AB 481 document file (documents/<date>-<name>.json)",
+  "description": "One published document and what it says. A file holds one of: a document (policy, ordinance, staff report, quote, contract, annual report, web page as captured, dashboard query, records-request answer), a meeting with its own agenda, minutes and video, or a search we ran. The file name is the document's date and a short name, and is its id everywhere. scripts/ab481_store.py puts an agency's files together and checks the result against agency.schema.json, which defines every field.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema"],
+  "properties": {
+    "schema": {"const": "ab481-document/1"},
+    "document": {"$ref": "agency.schema.json#/$defs/source"},
+    "meeting": {"$ref": "agency.schema.json#/$defs/meeting", "description": "Leave sources out: they are the documents below, and any document file that names this meeting."},
+    "documents": {"type": "array", "items": {"$ref": "agency.schema.json#/$defs/source"}, "description": "With meeting: its own agenda, minutes and video."},
+    "search": {"$ref": "agency.schema.json#/$defs/search"},
+    "says": {
+      "description": "What the document says, by section of the record. An entry names what it is about by id; several documents can add to one id. Give only what this document itself says.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "policy_versions": {"$ref": "#/$defs/entries"},
+        "approval_events": {"$ref": "#/$defs/entries"},
+        "renewal_events": {"$ref": "#/$defs/entries"},
+        "annual_reports": {"$ref": "#/$defs/entries"},
+        "equipment_units": {"$ref": "#/$defs/entries"},
+        "equipment_counts": {"$ref": "#/$defs/entries"},
+        "equipment_events": {"$ref": "#/$defs/entries"},
+        "deployments": {"$ref": "#/$defs/entries"},
+        "concerns": {"$ref": "#/$defs/entries"}
+      }
+    }
+  },
+  "oneOf": [{"required": ["document"]}, {"required": ["meeting"]}, {"required": ["search"]}],
+  "dependentRequired": {"documents": ["meeting"]},
+  "$defs": {
+    "entries": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "description": "Fields as agency.schema.json defines them for the section, checked once assembled. Equipment lines and quotes take this document as their source unless they name another.",
+        "type": "object",
+        "required": ["id"],
+        "not": {"anyOf": [{"required": ["sources"]}, {"required": ["said_by"]}]},
+        "properties": {
+          "id": {"$ref": "agency.schema.json#/$defs/id"},
+          "source": {"$ref": "agency.schema.json#/$defs/id", "description": "Needed in a meeting file with several documents: which one says this."},
+          "cites": {
+            "description": "Where in the document, and its words.",
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "source": {"$ref": "agency.schema.json#/$defs/id"},
+                "page": {"$ref": "agency.schema.json#/$defs/cite/properties/page"},
+                "quote": {"$ref": "agency.schema.json#/$defs/cite/properties/quote"}
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -7,21 +7,27 @@ AB 481 per-agency records: load and check.
 Layout (see assets/ab481/README.md):
   assets/ab481/
     rubric.json                   elements, outcomes, grains, evidence kinds
-    schema/layer.schema.json      shape of one layer file
-    schema/agency.schema.json     shape of an agency's merged record
-    schema/equipment.schema.json  shape of one equipment type
-    agencies/<county>/<key>/<stamp>_<topic>.json
-                                  one agency, as dated layers; <county> is the
-                                  county name lowercased with hyphens
+    schema/                       JSON Schemas for the files below and the record
     equipment/<id>.json           one file per manufacturer model
+    agencies/<county>/<key>/      one agency; <county> is lowercase with hyphens
+      agency.json                 who the agency is
+      documents/<date>-<name>.json  one published document, meeting or search each,
+                                  with what it says
+      findings/<subject>.json     what takes a person's reading, with its evidence
 
-An agency's record is its layers laid over each other in stamp order
-(merge_layers). Entries match by id, results by element and subject, and a
-later layer's entry replaces the earlier one whole. So an update is a new small
-file, and parallel ingests never edit the same one.
+A document file is named for its document: the date on it, then a short name.
+That name is also the id every cite uses, so any claim leads to one file and
+that file to the original. assemble() puts an agency's files together into one
+record: when several documents describe the same thing (a quote, a staff report
+and the minutes for one contract), each adds what it says, and the record keeps
+which said what (`sources`, `said_by`). Two documents that disagree on a field
+are an error, never a silent choice.
 
-JSON Schema checks each layer's shape and the merged record's. check_agency()
-adds what a schema can't see, on the merged record:
+Findings that follow from the documents are not stored. ab481_findings.py works
+them out on every run.
+
+JSON Schema checks the shape of each file and of the assembled record.
+check_agency() adds what a schema can't see:
 every id a record points to exists, and in the right section; values that come
 from rubric.json (element ids, outcomes, evidence kinds, agency kinds) are
 current; a result's subject matches its element's grain; agency keys and
@@ -34,10 +40,11 @@ rests only on searches needs one whose kind lets absence prove it. The grade
 is computed here and by the page, never stored.
 
   uv run python scripts/ab481_store.py                      # check everything, exit 1 on errors
-  uv run python scripts/ab481_store.py --show san-mateo-pd  # print one merged record
+  uv run python scripts/ab481_store.py --show san-mateo-pd  # print one record, findings included
 """
 
 import argparse
+import copy
 import json
 import re
 import sys
@@ -45,6 +52,9 @@ from datetime import date, timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+import ab481_findings as fnd  # noqa: E402
+
 AB481 = ROOT / "assets" / "ab481"
 REGISTRY = ROOT / "assets" / "agency_registry.json"
 
@@ -77,10 +87,12 @@ NEEDS_EVIDENCE = {"met", "partial", "not_met", "indeterminate"}
 # Grains whose record can be missing: a result names the year instead of an id.
 YEAR_GRAINS = {"annual_report", "renewal_event"}
 
-
-# YYYY-MM-DD_topic.json, or YYYY-MM-DDTHHMMZ_topic.json (UTC) when a second layer
-# of the same day has to land on top of the first.
-LAYER_NAME = re.compile(r"(\d{4}-\d{2}-\d{2})(?:T(\d{4})Z)?_([a-z0-9][a-z0-9-]*)\.json")
+# Sections a document's `says` can add to. Meetings, searches and the documents
+# themselves are files of their own.
+SAYS = tuple(x for x in SECTIONS if x not in ("sources", "meetings", "searches"))
+# Lists of equipment lines, and single cites, that name the document they come from.
+LINE_LISTS = {"equipment", "equipment_listed", "equipment_reported", "equipment_approved", "types_named", "about"}
+CITE_FIELDS = {"complaints", "audits_violations", "response"}
 
 
 def county_dir(county: str) -> str:
@@ -108,90 +120,177 @@ def load_equipment(root: Path = AB481) -> dict[str, dict]:
 
 
 def agency_paths(root: Path = AB481) -> list[Path]:
-    """Each agency's folder of layers."""
+    """Each agency's folder."""
     d = root / "agencies"
     return sorted(p for p in d.glob("*/*") if p.is_dir()) if d.is_dir() else []
 
 
-def layer_stamp(name: str) -> str | None:
-    """Sort key from a layer's file name; a bare date is the start of that day."""
-    m = LAYER_NAME.fullmatch(name)
-    return f"{m[1]}T{m[2] or '0000'}Z" if m else None
+class _Assembly:
+    """One agency's record, put together from its files."""
 
+    def __init__(self):
+        self.errors: list[str] = []
+        self.entries: dict[str, dict[str, dict]] = {}
+        self.set_by: dict[tuple, str] = {}  # (section, id, field) -> file
 
-def entry_key(section: str, item: dict) -> tuple:
-    """What makes two entries the same entry, so the later one replaces the earlier."""
-    if section == "results":
-        subj = item.get("subject") or {}
-        return item["element"], subj.get("id"), subj.get("year"), subj.get("type")
-    return (item["by"],) if section == "comparison" else (item["id"],)
-
-
-def merge_layers(layers: list[tuple[str, dict]]) -> tuple[dict, list[str]]:
-    """Lay (file name, layer) pairs over each other in stamp order.
-
-    Returns the merged record and any problems: a bad file name, one entry set by
-    two layers with the same stamp (their order would be arbitrary), an entry
-    listed twice in one layer, or a removal of something that isn't there.
-    """
-    errors = [f"{n}: name must be YYYY-MM-DD_topic.json or YYYY-MM-DDTHHMMZ_topic.json"
-              for n, _ in layers if layer_stamp(n) is None]
-    single: dict[str, object] = {}
-    sections: dict[str, dict[tuple, dict]] = {}
-    set_by: dict[tuple, tuple[str, str]] = {}  # (section, *key) -> (stamp, file) that last set it
-
-    def claim(slot: tuple, stamp: str, name: str):
-        prev = set_by.get(slot)
-        label = " ".join(str(x) for x in slot if x is not None)
-        if prev and prev[1] == name:
-            # results: check_agency's wording, so one message covers both cases
-            errors.append(f"{name}: {label}: " + ("a second result for the same element and subject"
-                          if slot[0] == "results" else "used twice"))
-        elif prev and prev[0] == stamp:
-            errors.append(f"{name}: {label} is also set by {prev[1]}, which has the same stamp")
-        set_by[slot] = (stamp, name)
-
-    for name, layer in sorted(((n, x) for n, x in layers if layer_stamp(n)), key=lambda t: (layer_stamp(t[0]), t[0])):
-        stamp = layer_stamp(name)
-        for field, value in layer.items():
-            if field in ("schema", "about", "remove"):
+    def say(self, name: str, sec: str, item: dict, default: str | None):
+        """Add what one document says about one entry."""
+        where = f"{name}: {sec} {item['id']}"
+        src = item.get("source") or default
+        if src is None:
+            self.errors.append(f"{where}: this file holds no document, or several; name one in source")
+            return
+        cites = [{"source": src, **c} for c in item.get("cites") or [{}]]
+        entry = self.entries.setdefault(sec, {}).setdefault(item["id"], {"id": item["id"]})
+        if sec != "concerns":
+            entry.setdefault("sources", []).extend(c for c in cites if c not in entry.get("sources", []))
+        for field, value in copy.deepcopy(item).items():
+            if field in ("id", "source", "cites"):
                 continue
-            if not isinstance(value, list):
-                claim((field,), stamp, name)
-                single[field] = value
+            slot = (sec, item["id"], field)
+            if field in LINE_LISTS:
+                for ln in value:
+                    ln.setdefault("source", src)
+                if field in entry and sec == "equipment_events":
+                    self.merge_lines(where, entry[field], value, slot)
+                    continue
+            elif field in CITE_FIELDS:
+                value.setdefault("source", src)
+            elif field == "hearings":
+                entry.setdefault(field, []).extend(value)
                 continue
-            entries = sections.setdefault(field, {})
-            for item in value:
-                key = entry_key(field, item)
-                claim((field, *key), stamp, name)
-                entries[key] = item
-        for gone in layer.get("remove", []):
-            key = entry_key(gone["section"], gone)
-            if sections.get(gone["section"], {}).pop(key, None) is None:
-                errors.append(f"{name}: remove: no {gone['section']} entry {' '.join(str(k) for k in key if k)}")
-            else:
-                claim((gone["section"], *key), stamp, name)
+            elif field == "notes":
+                entry[field] = f"{entry[field]} {value}" if field in entry else value
+                continue
+            elif field not in entry and sec != "concerns":
+                entry.setdefault("said_by", {})[field] = fnd.plain(cites[0])
+            if field not in entry:
+                entry[field] = value
+                self.set_by[slot] = name
+            elif entry[field] != value:
+                self.errors.append(f"{where}: {field} differs from {self.set_by[slot]}. Keep the one that's right "
+                                   "and put the other in that document's notes")
 
-    rec = {"schema": "ab481-agency/1", **({"agency": single.pop("agency")} if "agency" in single else {})}
-    rec.update({sec: list(items.values()) for sec, items in sections.items()})
-    rec.update(single)
-    return rec, errors
+    def merge_lines(self, where: str, have: list, new: list, slot: tuple):
+        """Two documents list one contract's equipment: a later one fills in what the
+        first left out, such as the quantity a staff report doesn't give."""
+        for ln in new:
+            old = next((o for o in have if (ln["type"] and o["type"] == ln["type"])
+                        or (not ln["type"] and o["as_written"] == ln["as_written"])), None)
+            if old is None:
+                have.append(ln)
+                continue
+            for k, v in ln.items():
+                if k in ("as_written", "type", "source", "page", "notes"):
+                    continue
+                if k not in old:
+                    old[k] = v
+                    old.setdefault("said_by", {})[k] = fnd.cite_of(ln)
+                elif old[k] != v:
+                    self.errors.append(f"{where}: {ln['type']} {k} differs from {old['source']}. Keep the one that's "
+                                       "right and put the other in that document's notes")
 
 
-def load_layers(folder: Path) -> list[tuple[str, dict]]:
-    return [(p.name, load_json(p)) for p in sorted(folder.glob("*.json"))]
+def subject_name(r: dict) -> str:
+    """The findings file a typed result belongs in: the id or model it is about."""
+    s = r.get("subject") or {}
+    return s.get("id") or s.get("type") or (f"missing-{s['year']}" if s.get("year") else "agency")
+
+
+def assemble(info: dict, documents: list[tuple[str, dict]], findings: list[tuple[str, dict]]) -> tuple[dict, list[str]]:
+    """One agency's record from its files, and any problems: a file misnamed for what
+    it holds, or two documents that say different things about one field."""
+    asm = _Assembly()
+    err = asm.errors.append
+    sources, meetings, searches = [], [], []
+    for name, f in sorted(documents, key=lambda t: t[0]):
+        head = copy.deepcopy(next(f[k] for k in ("document", "meeting", "search") if k in f))
+        day = head.get("date")
+        if f"{head['id']}.json" != name:
+            err(f"{name}: id {head['id']!r} does not match the file name")
+        if not day:
+            err(f"{name}: give the document's date (the day it was read, for a page or dashboard)")
+        elif not head["id"].startswith(f"{day}-"):
+            err(f"{name}: the name must start with its date, {day}")
+        own = []
+        if "document" in f:
+            own = [head]
+        elif "search" in f:
+            searches.append(head)
+        else:
+            if head.get("sources") or any(it.get("sources") for it in head.get("items", [])):
+                err(f"{name}: a meeting's sources are worked out from its documents; leave them out")
+            own = [{**d, "meeting": head["id"]} for d in copy.deepcopy(f.get("documents", []))]
+            for d in own:
+                if not d["id"].startswith(f"{day}-"):
+                    err(f"{name}: document {d['id']!r} must start with the meeting's date, {day}")
+            head["sources"] = [d["id"] for d in own]
+            meetings.append(head)
+        sources += own
+        for sec, items in f.get("says", {}).items():
+            for item in items:
+                asm.say(name, sec, item, own[0]["id"] if len(own) == 1 else None)
+                if sec == "concerns" and own and own[0]["kind"] == "submission_receipt":
+                    asm.entries[sec][item["id"]].setdefault("receipt", own[0]["id"])
+
+    # A meeting item's documents are the ones that say they belong to it.
+    by_id = {m["id"]: m for m in meetings}
+    for s in sources:
+        m = by_id.get(s.get("meeting"))
+        if m is None or s["id"] in m["sources"]:
+            continue
+        if not s.get("item"):
+            m["sources"].append(s["id"])
+        elif it := next((it for it in m.get("items", []) if it["item"] == s["item"]), None):
+            it.setdefault("sources", []).append(s["id"])
+        else:
+            err(f"{s['id']}.json: meeting {m['id']} lists no item {s['item']!r}")
+
+    results = []
+    for name, f in sorted(findings, key=lambda t: t[0]):
+        for r in f["results"]:
+            if f"{subject_name(r)}.json" != name:
+                err(f"{name}: a finding about {subject_name(r)} belongs in findings/{subject_name(r)}.json")
+            results.append(r)
+
+    rec = {"schema": "ab481-agency/1", **{k: v for k, v in info.items() if k != "schema"},
+           "sources": sorted(sources, key=lambda s: s["id"]), "meetings": meetings, "searches": searches}
+    rec.update({sec: list(asm.entries[sec].values()) for sec in SAYS if sec in asm.entries})
+    rec["results"] = results
+    return {k: v for k, v in rec.items() if v != [] or k == "sources"}, asm.errors
+
+
+def load_files(folder: Path) -> tuple[dict, list[tuple[str, dict]], list[tuple[str, dict]]]:
+    """(agency.json, documents, findings), the last two as (file name, contents)."""
+    def read(sub):
+        return [(p.name, load_json(p)) for p in sorted((folder / sub).glob("*.json"))]
+    return load_json(folder / "agency.json"), read("documents"), read("findings")
 
 
 def load_agency(folder: Path) -> dict:
-    """One agency's merged record."""
-    rec, errors = merge_layers(load_layers(folder))
+    """One agency's record as its files give it: typed findings only."""
+    rec, errors = assemble(*load_files(folder))
     if errors:
         raise ValueError(f"{folder}: " + "; ".join(errors))
     return rec
 
 
+def with_findings(rec: dict, rubric: dict, catalog: dict, negatives: dict) -> dict:
+    """The record with every finding the documents settle worked out and added."""
+    return {**rec, "results": fnd.findings(rec, rubric=rubric, catalog=catalog, grades=grade_searches(rec, negatives))}
+
+
+def document_files(folder: Path) -> dict[str, str]:
+    """Document, meeting or search id -> the file that records it, relative to the agency's folder."""
+    out = {}
+    for name, f in load_files(folder)[1]:
+        for x in [*(f[k] for k in ("document", "meeting", "search") if k in f), *f.get("documents", [])]:
+            out[x["id"]] = f"documents/{name}"
+    return out
+
+
 def load_agencies(root: Path = AB481) -> dict[str, dict]:
-    """Agency key -> merged record. Keys are folder names, unique statewide."""
+    """Agency key -> record. Keys are folder names, unique statewide."""
     out = {}
     for p in agency_paths(root):
         if p.name in out:
@@ -231,7 +330,7 @@ def check_agency(
     repo_root: Path = ROOT,
     negatives: dict | None = None,
 ) -> list[str]:
-    """Cross-reference checks for one agency's merged record; path is its folder.
+    """Cross-reference checks for one agency's record; path is its folder.
     Assumes the record already passed the JSON Schema (shape), so fields are the
     right types."""
     c = _Checker(str(path))
@@ -290,12 +389,17 @@ def check_agency(
             if ln.get("could_be") and ln["type"] is not None:
                 c.err(f"{what}: {ln['as_written']!r} has both type and could_be; could_be is for unmatched lines")
             ref(ln.get("source"), "sources", what)
+            cites((ln.get("said_by") or {}).values(), what)
 
     def agency_ref(value, what):
         if value is not None and value not in agency_keys:
             c.err(f"{what}: agency {value!r} has no agency folder")
 
     cites(ag.get("contract"), "agency.contract")
+
+    for sec in SAYS:
+        for x in rec.get(sec, []):
+            cites((x.get("said_by") or {}).values(), f"{sec} {x['id']}")
 
     evidence_kinds = rubric["evidence_kinds"]
     for s in rec.get("sources", []):
@@ -317,7 +421,7 @@ def check_agency(
 
     for p in rec.get("policy_versions", []):
         w = f"policy_version {p['id']}"
-        refs(p["sources"], "sources", w)
+        cites(p["sources"], w)
         ref(p.get("approved_by"), "approval_events", w)
         ref(p.get("supersedes"), "policy_versions", w)
         listings(p.get("equipment_listed"), w)
@@ -328,14 +432,14 @@ def check_agency(
         for h in a["hearings"]:
             ref(h["meeting"], "meetings", w)
         listings(a.get("equipment_approved"), w)
-        refs(a.get("sources"), "sources", w)
+        cites(a.get("sources"), w)
 
     for r in rec.get("renewal_events", []):
         w = f"renewal_event {r['id']}"
         ref(r["meeting"], "meetings", w)
         ref(r.get("annual_report"), "annual_reports", w)
         listings(r.get("types_named"), w)
-        refs(r.get("sources"), "sources", w)
+        cites(r.get("sources"), w)
 
     years = set()
     for r in rec.get("annual_reports", []):
@@ -343,7 +447,7 @@ def check_agency(
         if r["year"] in years:
             c.err(f"{w}: a second report for {r['year']} (record amendments in notes or sources)")
         years.add(r["year"])
-        refs(r["sources"], "sources", w)
+        cites(r["sources"], w)
         ref((r.get("submitted") or {}).get("meeting"), "meetings", w)
         ref(r.get("community_meeting"), "meetings", w)
         listings(r.get("equipment_reported"), w)
@@ -439,7 +543,7 @@ def check_agency(
             continue
         if r["outcome"] not in outcomes:
             c.err(f"{w}: outcome {r['outcome']!r} is not allowed (leave not_assessed out)")
-        key = (r["element"], subj.get("id"), subj.get("year"), subj.get("type"))
+        key = fnd.result_key(r)
         if key in seen:
             c.err(f"{w}: a second result for the same element and subject")
         seen.add(key)
@@ -505,14 +609,6 @@ def check_agency(
     return c.errors
 
 
-def _window_lo(d: str) -> str:
-    return d + "-01-01"[len(d) - 4:] if len(d) < 10 else d
-
-
-def _window_hi(d: str) -> str:
-    return d + "-12-31"[len(d) - 4:] if len(d) < 10 else d
-
-
 def assess_search(s: dict, negatives: dict, sources: dict) -> dict:
     """Grade one search against its kind in negatives.json.
 
@@ -532,9 +628,9 @@ def assess_search(s: dict, negatives: dict, sources: dict) -> dict:
     if kind["window"] != "current":
         start = negatives["law_window_start"] if kind["window"] == "since_law" else f"{s.get('year', 9999)}-01-01"
         need_to = (date.fromisoformat(s["date"]) - timedelta(days=negatives["portal_lag_days"])).isoformat()
-        if not win.get("from") or _window_lo(win["from"]) > start:
+        if not win.get("from") or fnd.first_day(win["from"]) > start:
             gaps.append(f"window starts after {start}")
-        if not win.get("to") or _window_hi(win["to"]) < need_to:
+        if not win.get("to") or fnd.last_day(win["to"]) < need_to:
             gaps.append(f"window ends before {need_to}")
 
     # Terms.
@@ -586,7 +682,7 @@ def assess_search(s: dict, negatives: dict, sources: dict) -> dict:
 
 
 def grade_searches(rec: dict, negatives: dict) -> dict[str, dict]:
-    """Search id -> assess_search() for one merged record. The page uses this too."""
+    """Search id -> assess_search() for one record. The page uses this too."""
     sources = {s["id"]: s for s in rec.get("sources", [])}
     return {s["id"]: assess_search(s, negatives, sources) for s in rec.get("searches", [])}
 
@@ -595,21 +691,27 @@ def _validators(schema_dir: Path) -> dict:
     import jsonschema  # dev dependency; only the checks need it
     from referencing import Registry, Resource  # installed with jsonschema
 
-    schemas = {n: load_json(schema_dir / f"{n}.schema.json") for n in ("agency", "layer", "equipment")}
-    # layer.schema.json points into agency.schema.json by $id.
+    names = ("agency", "info", "document", "findings", "equipment")
+    schemas = {n: load_json(schema_dir / f"{n}.schema.json") for n in names}
+    # The file schemas point into agency.schema.json by $id.
     reg = Registry().with_resources((s["$id"], Resource.from_contents(s)) for s in schemas.values())
     return {n: jsonschema.Draft202012Validator(s, registry=reg) for n, s in schemas.items()}
 
 
 def _schema_errors(validator, rec, path) -> list[str]:
-    return [
-        f"{path}: {'/'.join(map(str, e.absolute_path)) or '(top)'}: {e.message}"
-        for e in sorted(validator.iter_errors(rec), key=lambda e: list(map(str, e.absolute_path)))
-    ]
+    def where(e):
+        """The path to the error, naming an entry by id rather than by its place in a list."""
+        at, out = rec, []
+        for step in e.absolute_path:
+            at = at[step]
+            out.append(str(at["id"]) if isinstance(step, int) and isinstance(at, dict) and "id" in at else str(step))
+        return "/".join(out) or "(top)"
+    return [f"{path}: {where(e)}: {e.message}"
+            for e in sorted(validator.iter_errors(rec), key=lambda e: list(map(str, e.absolute_path)))]
 
 
 def check_all(root: Path = AB481, registry_path: Path = REGISTRY, repo_root: Path = ROOT) -> list[str]:
-    """Every error in the store: each file's shape, then the merge, then cross-references."""
+    """Every error in the store: each file's shape, then the assembled record's, then cross-references."""
     rubric = load_rubric(root)
     negatives = load_negatives(root)
     errors = []
@@ -622,8 +724,13 @@ def check_all(root: Path = AB481, registry_path: Path = REGISTRY, repo_root: Pat
         errors += errs or check_equipment(rec, p)
         catalog[p.stem] = rec
 
+    folder = "agencies/<county>/<key>/"
     for p in sorted((root / "agencies").glob("*/*.json")):
-        errors.append(f"{p}: agency files go in a folder: agencies/<county>/<key>/<stamp>_<topic>.json")
+        errors.append(f"{p}: agency files go in a folder: {folder}")
+    for p in sorted((root / "agencies").glob("*/*/**/*.json")):
+        inside = p.relative_to(root / "agencies").parts[2:]
+        if inside != ("agency.json",) and not (len(inside) == 2 and inside[0] in ("documents", "findings")):
+            errors.append(f"{p}: {folder} holds agency.json, documents/ and findings/")
     paths = agency_paths(root)
     names = [p.name for p in paths]
     for k in {n for n in names if names.count(n) > 1}:
@@ -631,32 +738,39 @@ def check_all(root: Path = AB481, registry_path: Path = REGISTRY, repo_root: Pat
     keys = set(names)
     registry = registry_ids(registry_path) if registry_path.exists() else None
     for p in paths:
-        layers = load_layers(p)
-        errs = [e for name, layer in layers for e in _schema_errors(validators["layer"], layer, p / name)]
-        if not errs:
-            rec, problems = merge_layers(layers)
-            errors += [f"{p}/{e}" for e in problems]
-            errs = _schema_errors(validators["agency"], rec, p)
-        if errs:
-            errors += errs
+        if not (p / "agency.json").exists():
+            errors.append(f"{p}: no agency.json")
             continue
-        errors += check_agency(
-            rec, p, rubric=rubric, catalog=catalog, agency_keys=keys, registry=registry, repo_root=repo_root,
-            negatives=negatives,
-        )
+        info, documents, findings = load_files(p)
+        errs = _schema_errors(validators["info"], info, p / "agency.json")
+        errs += [e for n, f in documents for e in _schema_errors(validators["document"], f, p / "documents" / n)]
+        errs += [e for n, f in findings for e in _schema_errors(validators["findings"], f, p / "findings" / n)]
+        if not errs:
+            rec, problems = assemble(info, documents, findings)
+            errs = [f"{p}/{e}" for e in problems] + _schema_errors(validators["agency"], rec, p)
+        kw = dict(rubric=rubric, catalog=catalog, agency_keys=keys, registry=registry, repo_root=repo_root,
+                  negatives=negatives)
+        errs = errs or check_agency(rec, p, **kw)
+        if not errs and negatives:
+            # The calculated findings answer to the same rules as the typed ones.
+            calc = dict(rubric=rubric, catalog=catalog, grades=grade_searches(rec, negatives))
+            errs = [f"{p}: {e}" for e in fnd.override_errors(rec, **calc)] \
+                or check_agency({**rec, "results": fnd.findings(rec, **calc)}, p, **kw)
+        errors += errs
     return errors
 
 
 def main() -> int:
     ap = argparse.ArgumentParser(description="Check the AB 481 per-agency store.")
-    ap.add_argument("--show", metavar="KEY", help="print one agency's merged record instead")
+    ap.add_argument("--show", metavar="KEY", help="print one agency's record instead, findings included")
     a = ap.parse_args()
     if a.show:
         folder = next((p for p in agency_paths() if p.name == a.show), None)
         if folder is None:
             print(f"no agency folder {a.show!r}", file=sys.stderr)
             return 1
-        print(json.dumps(load_agency(folder), ensure_ascii=False, indent=2))
+        rec = with_findings(load_agency(folder), load_rubric(), load_equipment(), load_negatives())
+        print(json.dumps(rec, ensure_ascii=False, indent=2))
         return 0
     errors = check_all()
     for e in errors:

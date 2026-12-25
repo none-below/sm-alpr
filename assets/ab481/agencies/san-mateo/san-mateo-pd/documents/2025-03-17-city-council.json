@@ -1,0 +1,43 @@
+{
+  "schema": "ab481-document/1",
+  "meeting": {
+    "id": "2025-03-17-city-council",
+    "body": "City Council",
+    "date": "2025-03-17",
+    "type": "regular",
+    "portal_meeting": "1931",
+    "items": [
+      {
+        "item": "7",
+        "title": "Approve the Annual Military Equipment Report per California State Assembly Bill No. 481.",
+        "on_consent": true,
+        "public_comment": 0
+      }
+    ]
+  },
+  "documents": [
+    {
+      "id": "2025-03-17-minutes",
+      "kind": "minutes",
+      "title": "Council minutes, March 17, 2025, as placed for approval in the April 7, 2025 packet",
+      "date": "2025-03-17",
+      "url": "https://sanmateo.primegov.com/Public/CompiledDocument?meetingTemplateId=9465&compileOutputType=1",
+      "archive": {"sha256": "6ea3dbc8bad4ae1d243eee4b0e638d56effc1b7527737f239e600948edc2a915", "fetched": "2026-12-13"},
+      "notes": "Pages 25 to 26 of the 4/7/2025 compiled packet."
+    }
+  ],
+  "says": {
+    "renewal_events": [
+      {
+        "id": "review-2025",
+        "meeting": "2025-03-17-city-council",
+        "item": "7",
+        "instrument": "motion",
+        "annual_report": "report-cy2024",
+        "types_named": [],
+        "cites": [{"quote": "Approve the Annual Military Equipment Report per California State Assembly Bill No. 481."}],
+        "notes": "The Council's only yearly action on the ordinance: a consent motion approving the annual report. The item and the motion say nothing of renewing the ordinance."
+      }
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema": "ab481-findings/1",
+  "results": [
+    {
+      "element": "report_on_time",
+      "subject": {"year": 2023},
+      "outcome": "not_met",
+      "searches": ["2026-12-01-search-report-2023"],
+      "checked": "2026-12-01",
+      "notes": "No CY2023 report: on no council agenda or minutes in the window, and the custodian says none exists."
+    },
+    {
+      "element": "report_posted",
+      "subject": {"year": 2023},
+      "outcome": "not_found",
+      "searches": ["2026-12-01-search-report-2023"],
+      "checked": "2026-12-01"
+    },
+    {
+      "element": "renewal_vote",
+      "subject": {"year": 2023},
+      "outcome": "not_met",
+      "searches": ["2026-12-01-search-renewal-2023"],
+      "checked": "2026-12-01"
+    }
+  ]
+}

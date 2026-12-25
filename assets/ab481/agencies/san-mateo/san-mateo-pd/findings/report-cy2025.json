@@ -1,0 +1,102 @@
+{
+  "schema": "ab481-findings/1",
+  "results": [
+    {
+      "element": "report_use_summary",
+      "subject": {"id": "report-cy2025"},
+      "outcome": "partial",
+      "evidence": [
+        {
+          "source": "2026-03-16-report-2025",
+          "page": 27,
+          "quote": "UAS/Drones and robots were utilized to enhance the Department's mission of protecting lives and property when other means and resources are not available or less effective."
+        }
+      ],
+      "checked": "2026-12-21",
+      "notes": "One paragraph for all drones and robots, listing purposes with no counts and no model; the same words every year."
+    },
+    {
+      "element": "report_complaints",
+      "subject": {"id": "report-cy2025"},
+      "outcome": "met",
+      "evidence": [{"source": "2026-03-16-staff-annual-report", "page": 25}],
+      "checked": "2026-12-21",
+      "notes": "Counts only 'formal' complaints."
+    },
+    {
+      "element": "report_audits_violations",
+      "subject": {"id": "report-cy2025"},
+      "outcome": "met",
+      "evidence": [
+        {
+          "source": "2026-03-16-staff-annual-report",
+          "page": 25,
+          "quote": "There were no violations of department policy related to the deployment of military equipment by department personnel."
+        }
+      ],
+      "checked": "2026-12-21"
+    },
+    {
+      "element": "report_costs",
+      "subject": {"id": "report-cy2025"},
+      "outcome": "partial",
+      "facts": {
+        "per_type": "acquisition cost per row",
+        "annual": "Varies. Ranges from $1000-$2500",
+        "funding": "operating budget",
+        "includes_personnel": false
+      },
+      "evidence": [{"source": "2026-03-16-report-2025", "page": 27}],
+      "checked": "2026-12-21",
+      "notes": "No yearly total for any model and no personnel or training cost."
+    },
+    {
+      "element": "report_quantity_sought",
+      "subject": {"id": "report-cy2025"},
+      "outcome": "not_met",
+      "evidence": [
+        {
+          "source": "2026-03-16-staff-annual-report",
+          "page": 25,
+          "quote": "the Police Department plans to retire three (3) unmanned aerial system (UAS) devices, and acquire four (4) new devices"
+        }
+      ],
+      "checked": "2026-12-21",
+      "notes": "A count with no model (decision type_is_model)."
+    },
+    {
+      "element": "report_posted",
+      "subject": {"id": "report-cy2025"},
+      "outcome": "met",
+      "evidence": [{"source": "2026-12-21-page-4614"}, {"source": "2026-02-12-report-2025-posted"}],
+      "checked": "2026-12-21"
+    },
+    {
+      "element": "community_meeting",
+      "subject": {"id": "report-cy2025"},
+      "outcome": "not_met",
+      "facts": {"was_governing_body_hearing": true, "on_consent": true},
+      "evidence": [
+        {
+          "source": "2026-02-13-page-4614",
+          "quote": "at which time members of the public may discuss and ask questions."
+        },
+        {"source": "2026-03-16-minutes"}
+      ],
+      "checked": "2026-12-21",
+      "notes": "No separate community meeting found. The Council hearing the page pointed to came at least 32 days after the report was released."
+    },
+    {
+      "element": "report_count_mismatch",
+      "subject": {"id": "report-cy2025"},
+      "outcome": "met",
+      "facts": {"report_value": 24, "other_value": 16, "other_source": "2026-02-23-department-annual-report"},
+      "evidence": [
+        {"source": "2026-03-16-report-2025", "page": 27},
+        {"source": "2026-02-23-department-annual-report", "page": 35, "quote": "Drones: 16"}
+      ],
+      "checked": "2026-12-21",
+      "notes": "The page does not say whether 16 counts every Department drone."
+    }
+  ]
+}

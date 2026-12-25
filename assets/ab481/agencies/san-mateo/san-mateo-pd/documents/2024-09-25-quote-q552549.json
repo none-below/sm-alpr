@@ -1,0 +1,33 @@
+{
+  "schema": "ab481-document/1",
+  "document": {
+    "id": "2024-09-25-quote-q552549",
+    "kind": "purchase_record",
+    "title": "Axon quote Q-552549 (Attachment B to item 16)",
+    "date": "2024-09-25",
+    "url": "https://sanmateo.primegov.com/Public/CompiledDocument?meetingTemplateId=8020&compileOutputType=1",
+    "meeting": "2024-10-21-city-council",
+    "item": "16",
+    "archive": {"sha256": "7ea1dc4e957a83af28703554e1877d278a36cedbeb194e42a665b35a72909afb", "fetched": "2026-12-13"},
+    "notes": "Printed sideways as outlines with no text layer; read from the image."
+  },
+  "says": {
+    "equipment_events": [
+      {
+        "id": "skydio-2024-10",
+        "vendor": "Axon Enterprise, Inc.",
+        "amount": 83348.9,
+        "equipment": [
+          {
+            "as_written": "AXON AIR - SKYDIO X10 STARTER KIT 2.4/5GHZ CELL IR",
+            "type": "skydio-x10",
+            "quantity": 1,
+            "page": 306,
+            "notes": "Read from the quote image."
+          }
+        ],
+        "cites": [{"page": 304}]
+      }
+    ]
+  }
+}

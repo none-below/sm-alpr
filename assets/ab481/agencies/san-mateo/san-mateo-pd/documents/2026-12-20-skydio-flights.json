@@ -1,0 +1,36 @@
+{
+  "schema": "ab481-document/1",
+  "document": {
+    "id": "2026-12-20-skydio-flights",
+    "kind": "flight_log",
+    "title": "San Mateo Police Department Skydio flight feed (public ArcGIS layer)",
+    "date": "2026-12-20",
+    "url": "https://services7.arcgis.com/mnhQTdIYDA7UoY2l/arcgis/rest/services/513083d4-ca53-4a0d-a555-03ab785b594c-production/FeatureServer",
+    "dataset": "assets/cloud.skydio.com/513083d4-ca53-4a0d-a555-03ab785b594c/"
+  },
+  "says": {
+    "deployments": [
+      {
+        "id": "skydio-feed-2026",
+        "from": "2026-09-15",
+        "to": "2026-12-20",
+        "count": 665,
+        "equipment": [{"as_written": "Skydio (feed names no model)", "type": null}],
+        "purposes": [
+          {"purpose": "Criminal Investigation", "count": 206},
+          {"purpose": "Call for Service", "count": 183},
+          {"purpose": "Test / Training Flight", "count": 71},
+          {"purpose": "Missing Person / Welfare Check", "count": 63},
+          {"purpose": "Fire / Mutual Aid", "count": 37},
+          {"purpose": "Event Security", "count": 33},
+          {"purpose": "Alarm", "count": 20},
+          {"purpose": "Medical / Rescue", "count": 18},
+          {"purpose": "(blank)", "count": 14},
+          {"purpose": "Traffic / Parking", "count": 12},
+          {"purpose": "Vacation Check", "count": 8}
+        ],
+        "notes": "The public feed starts 9/15/2026. Flights through 12/20/2026, from our archived copy."
+      }
+    ]
+  }
+}

@@ -84,6 +84,7 @@ def test_san_mateo_counts(built):
     # 2 Loki; "M3T/M2 Enterprise" x6; and M30, X10 x5, Mavic Mini x4, Avata x5, Neo
     assert points["report-cy2025"]["tally"] == {"approved": 2, "unclear": 6, "not_approved": 16}
     assert points["count-2023-03"]["tally"] == {"unstated": 4}
+    assert a["checks"]["policy_approved"]["tally"] == {"met": 3, "not_met": 8, "indeterminate": 1}
     assert [(u["names"], u["n"]) for u in a["fleet"]["later"]] == [(["Skydio R10"], 5)]
     assert [y.get("days") for y in a["years"]] == [350, 322, 378, 364]
     x10 = next(m for m in a["models"] if m["id"] == "skydio-x10")
@@ -105,17 +106,45 @@ def test_every_cited_source_is_shipped(built):
                 assert (ROOT / "docs" / m["photo"]["file"]).is_file(), m["id"]
 
 
+def test_sections_list_exactly_the_documents_they_use(built):
+    """Read back from the shipped data: whatever a section's data cites is in its list, and nothing else is."""
+    data = {
+        "drones": ["fleet"], "years": ["years"], "policy": ["policy_versions", "approval_events"], "meetings": ["timeline"],
+        "flights": ["deployments", "flight_feed", "waivers"], "all": ["results"],
+    }
+    for key, a in built[1].items():
+        ids = set(a["sources"]) | {s["id"] for s in a["searches"]}
+        for section, parts in data.items():
+            text = json.dumps([a[p] for p in parts])
+            assert {i for i in ids if f'"{i}"' in text} == set(a["sections"][section]), (key, section)
+        used = set().union(*a["sections"].values())
+        assert used <= ids and set(a["sources"]) <= used, (key, set(a["sources"]) - used)
+        for s in a["sources"].values():
+            assert (ROOT / s["file"]).exists() and s["date"] and s["title"], s["id"]
+
+
+def test_page_names_every_section():
+    js = (ROOT / "docs" / "js" / "ab481_report.js").read_text()
+    table = js[js.index("const SECTION = {"):]
+    named = set(re.findall(r"(\w+): \"", table[:table.index("};")]))
+    src = (ROOT / "scripts" / "build_ab481_report.py").read_text()
+    block = src[src.index("    shown = {"):]
+    assert named == set(re.findall(r'^        "(\w+)":', block[:block.index("\n    }")], re.M))
+    for k in named - {"all"}:  # its findings each list their own evidence
+        assert f'sourcesFor("{k}")' in js, k
+
+
 def test_fixture_agencies_build(tmp_path):
     """The worked example uses every section, a missing report year and a contract town."""
     rubric = store.load_rubric()
     fixture = ROOT / "tests" / "fixtures" / "ab481"
-    kw = {"negatives": store.load_negatives(), "catalog": store.load_equipment(fixture), "waivers": {}}
+    kw = {"rubric": rubric, "negatives": store.load_negatives(), "catalog": store.load_equipment(fixture), "waivers": {}}
     city, sheriff, town = (rep.build_agency(fixture / "agencies" / "example" / k, **kw)
                            for k in ("example-city-pd", "example-county-so", "example-town"))
     years = {y["year"]: y for y in city["years"]}
     assert years[2023]["submitted"] is None and years[2023]["checks"]["report_on_time"] == "not_met"
     assert years[2024]["submitted"] == "2025-04-21"
-    assert city["updated"] == "2026-12-15"
+    assert city["checked"] == "2026-12-01"
     # The approval gives no quantity; the policy version it adopted does.
     assert "quantity" not in city["approval_events"][0]["equipment_approved"][0]
     assert (city["fleet"]["approved"]["total"], city["fleet"]["approved"]["uncounted"]) == (2, 0)

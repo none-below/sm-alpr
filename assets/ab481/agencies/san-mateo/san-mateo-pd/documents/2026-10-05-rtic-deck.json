@@ -1,0 +1,40 @@
+{
+  "schema": "ab481-document/1",
+  "document": {
+    "id": "2026-10-05-rtic-deck",
+    "kind": "pra_response",
+    "title": "Police Department presentation to the 10/5/2026 Council study session on the Real Time Information Center",
+    "date": "2026-10-05",
+    "item": "1",
+    "dataset": "assets/san-mateo-public-records/W013663-101526/REAL_TIME_INFORMATION_CENTER.pdf",
+    "archive": {"sha256": "a5387757aec7d0d914a418af1391ea82d84bf4dc38953a21768e974528ee92cc", "fetched": "2026-10-16"},
+    "pra": {"request": "W013663", "answered": "2026-10-16", "response": "records"}
+  },
+  "says": {
+    "equipment_counts": [
+      {
+        "id": "count-2026-10",
+        "date": "2026-10-05",
+        "says": "has",
+        "covers": "part",
+        "equipment": [
+          {"as_written": "X10 Docks – 3", "type": "skydio-dock-x10", "quantity": 3, "page": 36},
+          {"as_written": "X10 Field Deployed – 3", "type": "skydio-x10", "quantity": 3, "page": 36},
+          {"as_written": "R10 Interior – 5", "type": "skydio-r10", "quantity": 5, "page": 36}
+        ],
+        "cites": [{"page": 36}],
+        "notes": "The slide covers the Drone as First Responder program only, not the Department's other drones. Each dock launches an X10."
+      }
+    ],
+    "deployments": [
+      {
+        "id": "rtic-deck-flights",
+        "from": "2024",
+        "to": "2026-10",
+        "count": 3348,
+        "cites": [{"page": 46, "quote": "3,348"}],
+        "notes": "Total flights on the Department's 10/5/2026 slide, 2024 to 10/2026."
+      }
+    ]
+  }
+}

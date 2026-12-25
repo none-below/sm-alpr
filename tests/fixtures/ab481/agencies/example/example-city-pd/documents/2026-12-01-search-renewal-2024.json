@@ -1,0 +1,15 @@
+{
+  "schema": "ab481-document/1",
+  "search": {
+    "id": "2026-12-01-search-renewal-2024",
+    "date": "2026-12-01",
+    "kind": "renewal",
+    "year": 2024,
+    "looking_for": "the 2024 renewal vote",
+    "elements": ["renewal_vote"],
+    "terms": ["military equipment"],
+    "window": {"from": "2024-01", "to": "2024-12"},
+    "places": [{"where": "meeting_portal", "url": "https://example.primegov.com/", "result": "blocked"}],
+    "notes": "Stopped early: the portal refused the search. Kept as a record of the look; it grades low and supports no result."
+  }
+}

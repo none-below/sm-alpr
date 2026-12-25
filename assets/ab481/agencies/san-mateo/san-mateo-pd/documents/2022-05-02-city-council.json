@@ -1,0 +1,40 @@
+{
+  "schema": "ab481-document/1",
+  "meeting": {
+    "id": "2022-05-02-city-council",
+    "body": "City Council",
+    "date": "2022-05-02",
+    "type": "regular",
+    "portal_meeting": "1171",
+    "items": [
+      {
+        "item": "4",
+        "title": "Ordinance Adoption – Military Equipment Policy",
+        "on_consent": true,
+        "public_comment": 0
+      }
+    ]
+  },
+  "documents": [
+    {
+      "id": "2022-05-02-minutes",
+      "kind": "minutes",
+      "title": "Council minutes, May 2, 2022",
+      "date": "2022-05-02",
+      "url": "https://sanmateo.primegov.com/Public/CompiledDocument?meetingTemplateId=5668&compileOutputType=1",
+      "archive": {"sha256": "b44107d532543651c1bbf450aefc3d765def4c7c5937c889a66900a35a888fa0", "fetched": "2026-12-13"}
+    }
+  ],
+  "says": {
+    "approval_events": [
+      {
+        "id": "approve-2022",
+        "adopted": "2022-05-02",
+        "vote": "3-0 (Goethals and Rodriguez absent)",
+        "hearings": [{"meeting": "2022-05-02-city-council", "item": "4", "action": "second_reading"}],
+        "cites": [{"page": 1}],
+        "notes": "Adopted on consent on 5/2/2022."
+      }
+    ]
+  }
+}

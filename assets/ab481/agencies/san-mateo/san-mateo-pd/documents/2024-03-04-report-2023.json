@@ -1,0 +1,43 @@
+{
+  "schema": "ab481-document/1",
+  "document": {
+    "id": "2024-03-04-report-2023",
+    "kind": "annual_report",
+    "title": "Annual Military Equipment Report for 2023 (attachment to item 3)",
+    "date": "2024-03-04",
+    "url": "https://sanmateo.primegov.com/Public/CompiledDocument?meetingTemplateId=7895&compileOutputType=1",
+    "meeting": "2024-03-04-city-council",
+    "item": "3",
+    "archive": {"sha256": "aef1a284fe9db03fe6dcf36435de25afcc4731b7a874a401faba205c4cf7e017", "fetched": "2026-12-13"},
+    "notes": "The table is a picture in the packet, with a scrambled text layer; counts read from the image."
+  },
+  "says": {
+    "annual_reports": [
+      {
+        "id": "report-cy2023",
+        "year": 2023,
+        "submitted": {"meeting": "2024-03-04-city-council", "item": "3"},
+        "equipment_reported": [
+          {"as_written": "Sky Hero Loki MkII", "type": "sky-hero-loki-mk2", "quantity": 2, "page": 22},
+          {"as_written": "Matrice M300", "type": "dji-matrice-300-rtk", "quantity": 1, "page": 22},
+          {
+            "as_written": "Mavik Enterprise",
+            "type": null,
+            "could_be": ["dji-mavic-2-enterprise", "dji-mavic-3-thermal"],
+            "quantity": 3,
+            "page": 22,
+            "notes": "Names no model; likely the adopted Mavic 2 Enterprise plus the two Mavic 3 Thermals bought in 2023."
+          },
+          {
+            "as_written": "Matrice M30",
+            "type": "dji-matrice-30t",
+            "quantity": 1,
+            "page": 22,
+            "notes": "Matched by the 3/20/2023 quote, which names the Matrice 30T."
+          }
+        ],
+        "cites": [{"page": 22}]
+      }
+    ]
+  }
+}

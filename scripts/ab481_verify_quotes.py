@@ -2,8 +2,9 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # SPDX-FileCopyrightText: 2026 zero-below
 """
-AB 481 quote check: confirm that every `quote` in an agency's merged record is
-in the document it cites, on the page it cites.
+AB 481 quote check: confirm that every `quote` in an agency's record, and every
+equipment line's `as_written`, is in the document it cites, on the page it cites.
+The findings compare those lines, so a misread model name would carry through.
 
   uv run python scripts/ab481_verify_quotes.py                 # every agency
   uv run python scripts/ab481_verify_quotes.py san-mateo-pd    # one or more, by key
@@ -28,7 +29,8 @@ page is a section name or absent), most exact first:
   ocr     tesseract on the page image, only when the text layer lacks most of
           the quote's words (a scan, a table printed as an image). A misread
           letter passes; every number must match. With no page cited, documents
-          up to OCR_MAX_PAGES long are read whole. Needs pdftoppm and tesseract;
+          up to OCR_MAX_PAGES long are read whole. A page printed sideways is
+          turned. Needs pdftoppm and tesseract;
           --no-ocr to skip.
 A quote found only on another page is reported with that page.
 
@@ -50,6 +52,7 @@ import sys
 import tempfile
 import unicodedata
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from html.parser import HTMLParser
 from pathlib import Path
 
@@ -62,6 +65,7 @@ USER_AGENT = "sm-alpr ab481_verify_quotes (public-records research; github.com/n
 TABLE_GAP = 40  # most other-column words allowed between two quote words
 OCR_RATIO = 0.9  # share of the quote's characters OCR text must match
 OCR_MAX_PAGES = 20  # with no page cited, OCR documents up to this long
+WORKERS = 4  # documents read at once
 FAIL = {"missing", "wrong_page", "changed"}
 
 _TRANS = str.maketrans({
@@ -278,21 +282,22 @@ class Docs:
         return len(self._pdf_pages(path, "raw"))
 
     def text(self, path: Path, page: int | None, mode: str) -> str:
-        """mode: raw or layout (pdftotext), ocr (tesseract on the page image)."""
+        """mode: raw or layout (pdftotext), ocr or turned (tesseract on the page image,
+        as printed or set upright first)."""
         if path.suffix.lower() != ".pdf":
             raw = read_bytes(path)
             return html_text(raw) if path.suffix.lower() in (".html", ".htm") else raw.decode("utf-8", "replace")
-        if mode == "ocr":
+        if mode in ("ocr", "turned"):
             key = (path, page, mode)
             if key not in self._text:
-                self._text[key] = self._ocr(path, page) if page else ""
+                self._text[key] = self._ocr(path, page, mode == "turned") if page else ""
             return self._text[key]
         pages = self._pdf_pages(path, mode)
         if page is None:
             return "\n".join(pages)
         return pages[page - 1] if 1 <= page <= len(pages) else ""
 
-    def _ocr(self, path: Path, page: int) -> str:
+    def _ocr(self, path: Path, page: int, turn: bool) -> str:
         with tempfile.TemporaryDirectory() as td:
             stem = Path(td) / "page"
             subprocess.run(["pdftoppm", "-r", "300", "-gray", "-png", "-f", str(page), "-l", str(page),
@@ -300,7 +305,8 @@ class Docs:
             img = stem.with_suffix(".png")
             if not img.exists():
                 return ""
-            return subprocess.run(["tesseract", str(img), "-", "--psm", "4"],
+            # 4 keeps a table's rows together; 1 first works out which way up the page is.
+            return subprocess.run(["tesseract", str(img), "-", "--psm", "1" if turn else "4"],
                                   capture_output=True, text=True).stdout
 
 
@@ -315,24 +321,28 @@ def find(docs: Docs, path: Path, page: int | None, quote: str, ocr: bool = True)
     if path.suffix.lower() != ".pdf" or not (ocr and docs.ocr):
         return None
     # OCR only text the text layer lacks (a scan, a table printed as an image).
-    # If the layer has most of the quote's words, the miss is in the quote.
+    # If the text layer has most of the quote's words, the miss is in the quote.
     qw = {_bare(w) for w in words(quote)} - {""}
     have = {_bare(w) for w in words(docs.text(path, page, "raw"))}
     if qw and len(qw & have) >= 0.5 * len(qw):
         return None
     # OCR the cited page; with no page, every page of a short document
     pages = [page] if page else (range(1, docs.page_count(path) + 1) if docs.page_count(path) <= OCR_MAX_PAGES else [])
-    if any(fuzzy_match(quote, t) or table_match(quote, t) for t in (docs.text(path, p, "ocr") for p in pages)):
-        return "ocr"
+    for mode in ("ocr", "turned"):
+        if any(fuzzy_match(quote, t) or table_match(quote, t) for t in (docs.text(path, p, mode) for p in pages)):
+            return "ocr"
     return None
 
 
 def cites(rec: dict):
-    """(where, cite) for every object with a source and a string quote."""
+    """(where, cite) for every object with a source and a string quote, and for every
+    equipment line matched to a model, whose words are its as_written."""
     def walk(o, where):
         if isinstance(o, dict):
             if isinstance(o.get("source"), str) and isinstance(o.get("quote"), str):
                 yield where, o
+            elif isinstance(o.get("source"), str) and "as_written" in o and (o.get("type") or o.get("could_be")):
+                yield where, {"source": o["source"], "page": o.get("page"), "quote": o["as_written"]}
             for v in o.values():
                 yield from walk(v, where)
         elif isinstance(o, list):
@@ -351,32 +361,39 @@ def check_record(key: str, rec: dict, docs: Docs) -> list[dict]:
     sources = {s["id"]: s for s in rec.get("sources", [])}
     located: dict[str, tuple[Path | None, str]] = {}
     rows = []
+    by_file: dict[Path, list[dict]] = {}
     for where, c in cites(rec):
-        sid, quote, page = c["source"], c["quote"], c.get("page")
-        row = {"agency": key, "where": where, "source": sid, "page": page, "quote": quote}
+        sid = c["source"]
+        row = {"agency": key, "where": where, "source": sid, "page": c.get("page"), "quote": c["quote"]}
         rows.append(row)
         if sid not in sources:
             row["status"] = "error: unknown source"
             continue
         if sid not in located:
             located[sid] = docs.locate(sources[sid])
-        doc, st = located[sid]
-        if doc is None:
-            row["status"] = st
-            continue
-        pg = page if isinstance(page, int) else None
-        how = find(docs, doc, pg, quote)
-        if how:
-            row["status"] = "changed" if st == "changed" else how
-            continue
-        if pg and doc.suffix.lower() == ".pdf":
-            hits = [p for p in range(1, docs.page_count(doc) + 1)
-                    if p != pg and find(docs, doc, p, quote, ocr=False)]
-            if hits:
-                row["status"], row["found_on"] = "wrong_page", hits
-                continue
-        row["status"] = "changed" if st == "changed" else "missing"
+        doc, row["status"] = located[sid]
+        if doc:
+            by_file.setdefault(doc, []).append(row)
+    # One document per worker, so no page is read twice.
+    with ThreadPoolExecutor(WORKERS) as pool:
+        list(pool.map(lambda t: [check_row(docs, t[0], r) for r in t[1]], by_file.items()))
     return rows
+
+
+def check_row(docs: Docs, doc: Path, row: dict) -> None:
+    """Set the row's status from the document, given how it was located (ok or changed)."""
+    changed = row["status"] == "changed"
+    page, quote = row["page"], row["quote"]
+    pg = page if isinstance(page, int) else None
+    if how := find(docs, doc, pg, quote):
+        row["status"] = "changed" if changed else how
+        return
+    if pg and doc.suffix.lower() == ".pdf":
+        hits = [p for p in range(1, docs.page_count(doc) + 1) if p != pg and find(docs, doc, p, quote, ocr=False)]
+        if hits:
+            row["status"], row["found_on"] = "wrong_page", hits
+            return
+    row["status"] = "changed" if changed else "missing"
 
 
 def main() -> int:

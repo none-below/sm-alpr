@@ -1,0 +1,44 @@
+{
+  "schema": "ab481-document/1",
+  "document": {
+    "id": "2025-03-17-staff-annual-report",
+    "kind": "staff_report",
+    "title": "Agenda report for consent item 7: the annual military equipment report for 2024",
+    "date": "2025-03-17",
+    "url": "https://sanmateo.primegov.com/Public/CompiledDocument?meetingTemplateId=9455&compileOutputType=1",
+    "meeting": "2025-03-17-city-council",
+    "item": "7",
+    "archive": {"sha256": "5b0f770e95d335e049fea4d02e0146901771cf4b96b0f6c332adba54089f7f6f", "fetched": "2026-12-13"}
+  },
+  "says": {
+    "equipment_events": [
+      {
+        "id": "pal-donation-2025",
+        "kind": "donation",
+        "date": "2025-03-17",
+        "date_basis": "scheduled",
+        "counterparty": "San Mateo Police Activities League",
+        "equipment": [{"as_written": "two UAS devices", "type": null, "quantity": 2, "page": 96}],
+        "cites": [
+          {
+            "page": 96,
+            "quote": "the Police Activities League (PAL) will receive a donation to include two UAS devices which will be used to offer educational and enrichment programs for local youth. These devices will be kept at the Police Department but will belong to PAL."
+          }
+        ],
+        "notes": "As the 2024 report's staff report states it; no Council item on the donation was found."
+      }
+    ],
+    "annual_reports": [
+      {
+        "id": "report-cy2024",
+        "complaints": {"page": 96, "quote": "no complaints related to military equipment were received by the Police Department"},
+        "audits_violations": {
+          "page": 96,
+          "quote": "There were no violations of department policy related to the deployment of military equipment by department personnel."
+        },
+        "cites": [{"page": 96}],
+        "notes": "The staff report says it was posted at least 30 days before the meeting; no capture of page 4614 between 11/12/2024 and 2/13/2026 exists to show it."
+      }
+    ]
+  }
+}

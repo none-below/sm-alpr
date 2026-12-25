@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/none-below/sm-alpr/assets/ab481/schema/info.schema.json",
+  "title": "AB 481 agency file (agency.json)",
+  "description": "Who an agency is. What its documents say is in documents/, one file each.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "agency"],
+  "properties": {
+    "schema": {"const": "ab481-info/1"},
+    "agency": {"$ref": "agency.schema.json#/$defs/agency"},
+    "checked": {"$ref": "agency.schema.json#/properties/checked"},
+    "notes": {"type": "string", "description": "Scope of the record: what has been looked at and what hasn't."},
+    "comparison": {"$ref": "agency.schema.json#/properties/comparison"}
+  }
+}

@@ -7,19 +7,21 @@ Build docs/data/ab481/ for docs/ab481_report.html, the per-agency AB 481
 
   docs/data/ab481/index.json   every agency on file with its headline checks,
                                plus the rubric text the page shows
-  docs/data/ab481/<key>.json   one agency: its merged record and the views
-                               worked out from it below
+  docs/data/ab481/<key>.json   one agency: its record, its findings and the views
+                               worked out from them below
 
-Input is the store under assets/ab481/ (scripts/ab481_store.py merges each
-agency's layers), joined by agency_id to data kept elsewhere in the repo: FAA
-Part 91 waivers and the public Skydio flight feeds. Nothing here is a new fact.
-The store records what documents say; this script counts and compares:
+Input is the store under assets/ab481/ (scripts/ab481_store.py puts each agency's
+document files together, scripts/ab481_findings.py works out what they settle),
+joined by agency_id to data kept elsewhere in the repo: FAA Part 91 waivers and the
+public Skydio flight feeds. Nothing here is a new fact. The store records what
+documents say; this script counts and compares:
 
   fleet     drones approved vs. drones reported at each date, one entry per
             unit, each marked approved / not_approved / unclear / unstated / before
   checks    each rubric element's outcomes, tallied over its subjects
   years     each year's report, posting, community meeting and renewal vote
   timeline  the governing body's meetings on the subject, with links
+  sections  for each section of the page, the documents its data came from
 
 Usage:
   uv run python scripts/build_ab481_report.py
@@ -34,42 +36,21 @@ from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
+import ab481_findings as fnd  # noqa: E402
 import ab481_store as store  # noqa: E402
 
 OUT = ROOT / "docs" / "data" / "ab481"
 WAIVERS = ROOT / "assets" / "faa.gov" / "part91_waivers"
 SKYDIO = ROOT / "assets" / "cloud.skydio.com"
-LAW_IN_FORCE = "2022-01-01"  # AB 481 (Stats. 2021, ch. 406) took effect
+LAW_IN_FORCE = fnd.LAW_IN_FORCE
 
 # policy_approved outcome -> how a unit of that model is drawn
 STATE = {"met": "approved", "not_met": "not_approved"}
 
 
-def day(d: str | None) -> date | None:
-    """A full date, or None for a year or month alone."""
-    return date.fromisoformat(d) if d and len(d) == 10 else None
-
-
-def approved_lines(a: dict, rec: dict) -> list[dict]:
-    """The equipment an approval covers. The policy it adopted fills in a list or a
-    quantity the approval's own entry leaves out."""
-    policy = next((p.get("equipment_listed", []) for p in rec.get("policy_versions", [])
-                   if p["id"] == a.get("policy_version")), [])
-    if not a.get("equipment_approved"):
-        return policy
-    qty = {ln["type"]: ln["quantity"] for ln in policy if ln["type"] and ln.get("quantity") is not None}
-    return [ln if ln.get("quantity") is not None or ln["type"] not in qty else {**ln, "quantity": qty[ln["type"]]}
-            for ln in a["equipment_approved"]]
-
-
-def approvals(rec: dict) -> dict[str, str]:
+def approval_dates(rec: dict) -> dict[str, str]:
     """Model -> date of the first approval that lists it."""
-    out: dict[str, str] = {}
-    for a in sorted(rec.get("approval_events", []), key=lambda a: a["adopted"]):
-        for ln in approved_lines(a, rec):
-            if ln["type"]:
-                out.setdefault(ln["type"], a["adopted"])
-    return out
+    return {m: a["date"] for m, a in fnd.approvals(rec).items()}
 
 
 def model_states(rec: dict) -> dict[str, str]:
@@ -85,7 +66,7 @@ def line_state(line: dict, on: str, states: dict, approved_on: dict) -> str:
     """How to mark the units on one equipment line of a record dated `on`."""
     if on < LAW_IN_FORCE:
         return "before"
-    models = [line["type"]] if line["type"] else line.get("could_be", [])
+    models = fnd.candidates(line)
     found = set()
     for m in models:
         # A model matched only through could_be may have no result of its own; it is
@@ -97,22 +78,19 @@ def line_state(line: dict, on: str, states: dict, approved_on: dict) -> str:
     return found.pop() if len(found) == 1 else "unclear"
 
 
-def model_name(m: str, catalog: dict) -> str:
-    return f"{catalog[m]['manufacturer']} {catalog[m]['model']}"
-
-
 def units(lines: list[dict], on: str, states: dict, approved_on: dict, catalog: dict) -> tuple[list, list]:
     """(aircraft lines, dock lines). Docks launch drones and aren't counted as drones."""
     air, docks = [], []
     for ln in lines:
-        models = [ln["type"]] if ln["type"] else ln.get("could_be", [])
+        models = fnd.candidates(ln)
         row = {
             "as_written": ln["as_written"],
             "n": ln["quantity"] if isinstance(ln.get("quantity"), int) else None,
             "models": models,
-            "names": [model_name(m, catalog) for m in models],
+            "names": [fnd.model_name(m, catalog) for m in models],
             "matched": ln["type"] is not None,
             "state": line_state(ln, on, states, approved_on),
+            "cite": fnd.cite_of(ln),
         }
         kinds = {catalog[m]["kind"] for m in models}
         if kinds <= {"aircraft"}:
@@ -123,8 +101,7 @@ def units(lines: list[dict], on: str, states: dict, approved_on: dict, catalog: 
 
 
 def fleet(rec: dict, catalog: dict) -> dict:
-    states, approved_on = model_states(rec), approvals(rec)
-    meetings = {m["id"]: m for m in rec.get("meetings", [])}
+    states, approved_on = model_states(rec), approval_dates(rec)
 
     def point(on, what, lines, cite, **extra):
         air, docks = units(lines, on, states, approved_on, catalog)
@@ -140,17 +117,14 @@ def fleet(rec: dict, catalog: dict) -> dict:
                 "uncounted": sum(u["n"] is None for u in air), "tally": dict(tally), "cite": cite, **extra}
 
     points = []
-    for a in rec.get("approval_events", []):
-        src = (a.get("sources") or [None])[0]
-        lines = approved_lines(a, rec)
-        page = next((ln["page"] for ln in lines if ln.get("source") == src and "page" in ln), None)
-        points.append(point(a["adopted"], "approval", lines, {"source": src, "page": page}, id=a["id"]))
+    for a in fnd.adopted_events(rec):
+        lines = fnd.approved_lines(a, rec)
+        points.append(point(a["adopted"], "approval", lines,
+                            fnd.cite_of(lines[0] if lines else {}, a.get("sources")), id=a["id"]))
     for r in rec.get("annual_reports", []):
-        lines = r.get("equipment_reported", [])
-        on = (meetings.get((r.get("submitted") or {}).get("meeting")) or {}).get("date") or r.get("released")
+        lines, on = r.get("equipment_reported", []), fnd.report_date(r, rec)
         if on and lines:
-            points.append(point(on, "report", lines, {k: lines[0].get(k) for k in ("source", "page")},
-                                id=r["id"], year=r["year"]))
+            points.append(point(on, "report", lines, fnd.cite_of(lines[0], r["sources"]), id=r["id"], year=r["year"]))
     for q in rec.get("equipment_counts", []):
         points.append(point(q["date"], q["says"], q.get("equipment", []), q["sources"][0], id=q["id"],
                             covers=q["covers"], notes=q.get("notes"), total=q.get("total")))
@@ -158,8 +132,8 @@ def fleet(rec: dict, catalog: dict) -> dict:
 
     # The policy's list as it stands, and the newest report's.
     in_policy: dict[str, dict] = {}
-    for a in sorted(rec.get("approval_events", []), key=lambda a: a["adopted"]):
-        for ln in approved_lines(a, rec):
+    for a in fnd.adopted_events(rec):
+        for ln in fnd.approved_lines(a, rec):
             in_policy[ln["type"] or ln["as_written"]] = ln
     lines = list(in_policy.values())
     air, _ = units(lines, date.max.isoformat(), states, approved_on, catalog)
@@ -180,38 +154,25 @@ def fleet(rec: dict, catalog: dict) -> dict:
 
 def models(rec: dict, catalog: dict) -> list[dict]:
     """One row per model named anywhere in the record: when it first appears, and its policy status."""
-    states, approved_on = model_states(rec), approvals(rec)
-    meetings = {m["id"]: m for m in rec.get("meetings", [])}
+    states, approved_on = model_states(rec), approval_dates(rec)
+    rows = [{"models": fnd.candidates(ln), "matched": bool(ln["type"]), "date": a["adopted"], "what": "approval",
+             "n": ln.get("quantity"), "as_written": ln["as_written"], "cite": fnd.cite_of(ln, a.get("sources"))}
+            for a in fnd.adopted_events(rec) for ln in fnd.approved_lines(a, rec)]
     seen: dict[str, list] = {}
-
-    def add(lines, on, what, cite=None):
-        for ln in lines or []:
-            for m in [ln["type"]] if ln["type"] else ln.get("could_be", []):
-                seen.setdefault(m, []).append({
-                    "date": on, "what": what, "n": ln.get("quantity"), "matched": ln["type"] is not None,
-                    "as_written": ln["as_written"],
-                    "cite": {"source": ln["source"], "page": ln.get("page")} if ln.get("source") else cite})
-
-    for a in rec.get("approval_events", []):
-        add(approved_lines(a, rec), a["adopted"], "approval")
-    for e in rec.get("equipment_events", []):
-        add(e.get("equipment"), e["date"], e["kind"], e["sources"][0])
-    for q in rec.get("equipment_counts", []):
-        add(q.get("equipment"), q["date"], q["says"], q["sources"][0])
-    for r in rec.get("annual_reports", []):
-        on = (meetings.get((r.get("submitted") or {}).get("meeting")) or {}).get("date") or r.get("released")
-        add(r.get("equipment_reported"), on or str(r["year"]), "report")
+    for row in rows + fnd.sightings(rec):
+        for m in row["models"]:
+            seen.setdefault(m, []).append({k: v for k, v in row.items() if k != "models"})
 
     policy = [r for r in rec.get("results", []) if r["element"].startswith("policy_")
               and r["element"] != "policy_approved" and set(r.get("subject") or {}) == {"type"}]
     out = []
     for m, rows in seen.items():
-        rows.sort(key=lambda r: (r["date"], r["what"] == "other"))
+        rows.sort(key=lambda r: r["date"])
         mine = [r for r in policy if r["subject"]["type"] == m]
         # The newest annual report that lists it; a later slide may count only one program.
         last = next((r for r in reversed(rows) if r["what"] == "report"), rows[-1])
         out.append({
-            "id": m, "name": model_name(m, catalog), "kind": catalog[m]["kind"], "photo": catalog[m].get("photo"),
+            "id": m, "name": fnd.model_name(m, catalog), "kind": catalog[m]["kind"], "photo": catalog[m].get("photo"),
             "state": states.get(m) or ("approved" if m in approved_on else "not_approved"),
             "assessed": m in states,
             "first": rows[0], "last": last, "matched": any(r["matched"] for r in rows),
@@ -225,7 +186,7 @@ def checks(rec: dict) -> dict[str, dict]:
     """Element -> its outcomes counted over subjects, and one dot color for them."""
     by: dict[str, dict] = {}
     for r in rec.get("results", []):
-        by.setdefault(r["element"], {})[store.entry_key("results", r)] = r["outcome"]
+        by.setdefault(r["element"], {})[fnd.result_key(r)] = r["outcome"]
     out = {}
     for el, found in by.items():
         # A report scored as a whole and again for a model or two is still one report.
@@ -257,23 +218,21 @@ def years(rec: dict) -> list[dict]:
         yr = next((r["year"] for r in reports.values() if r["id"] == v.get("annual_report")), None)
         votes[yr or int(meetings[v["meeting"]]["date"][:4]) - 1] = v
     missing = {r["subject"]["year"] for r in rec.get("results", []) if (r.get("subject") or {}).get("year")}
+    gaps = {g["report"]["year"]: g for g in fnd.report_gaps(rec)}
 
-    prev = min((a["adopted"] for a in rec.get("approval_events", [])), default=None)
-    after = "approval"
     out = []
     for yr in sorted(set(reports) | set(votes) | missing):
         rep, vote = reports.get(yr), votes.get(yr)
         m = meetings.get(((rep or {}).get("submitted") or {}).get("meeting"))
-        row = {"year": yr, "submitted": m and m["date"], "meeting": m and m["id"], "checks": {}}
-        if m and day(prev) and day(m["date"]):
-            row["days"], row["since"] = (day(m["date"]) - day(prev)).days, after
-        if m:
-            prev, after = m["date"], "report"
-        for el in ("report_on_time", "report_posted", "community_meeting"):
-            r = results.get((el, rep["id"] if rep else yr))
-            row["checks"][el] = r["outcome"] if r else "not_assessed"
-        r = results.get(("renewal_vote", vote["id"] if vote else yr))
-        row["checks"]["renewal_vote"] = r["outcome"] if r else "not_assessed"
+        lines = (rep or {}).get("equipment_reported") or [{}]
+        row = {"year": yr, "submitted": m and m["date"], "meeting": m and m["id"],
+               "cite": rep and fnd.cite_of(lines[0], rep["sources"]), "checks": {}, "evidence": []}
+        if yr in gaps:
+            row |= {k: gaps[yr][k] for k in ("days", "since")}
+        for el, of in (("report_on_time", rep), ("report_posted", rep), ("community_meeting", rep), ("renewal_vote", vote)):
+            r = results.get((el, of["id"] if of else yr)) or {}
+            row["checks"][el] = r.get("outcome", "not_assessed")
+            row["evidence"] += [*r.get("evidence", []), *r.get("searches", [])]
         out.append(row)
     return out
 
@@ -302,9 +261,16 @@ def timeline(rec: dict) -> list[dict]:
             if events and row["kind"] == "other":
                 row["kind"] = "purchase"
                 row["purchases"] = [{"id": e["id"], "kind": e["kind"], "vendor": e.get("vendor"),
-                                     "amount": e.get("amount"), "equipment": e.get("equipment", [])} for e in events]
+                                     "amount": e.get("amount"), "equipment": e.get("equipment", []),
+                                     "cite": (e.get("said_by") or {}).get("amount")} for e in events]
             out.append(row)
     return sorted(out, key=lambda r: r["date"])
+
+
+def joined_source(rec: dict, dataset: str, new: dict) -> dict:
+    """The record's own entry for a dataset kept elsewhere in the repo, or one made for it, so
+    that a view built on joined data names its document like any other."""
+    return next((s for s in rec.get("sources", []) if s.get("dataset") == dataset), {**new, "dataset": dataset})
 
 
 def skydio_feed(agency_id: str | None) -> dict | None:
@@ -335,40 +301,81 @@ def load_waivers() -> dict[str, list]:
         if w.get("agency_id"):
             out.setdefault(w["agency_id"], []).append(
                 {k: w.get(k) for k in ("waiver_number", "regulation", "issued", "expires", "pdf_url")}
-                | {"wayback": (w.get("wayback") or {}).get("url")})
+                | {"wayback": (w.get("wayback") or {}).get("url"), "dataset": str(p.relative_to(ROOT))})
     return out
 
 
-def build_agency(folder: Path, *, negatives: dict, catalog: dict, waivers: dict) -> dict:
-    rec = store.load_agency(folder)
+def build_agency(folder: Path, *, rubric: dict, negatives: dict, catalog: dict, waivers: dict) -> dict:
+    typed = store.load_agency(folder)
+    rec = store.with_findings(typed, rubric, catalog, negatives)
     aid = rec["agency"]["agency_id"]
+    results = rec["results"]
+    files = store.document_files(folder)
+    base = str(folder.relative_to(ROOT)) if folder.is_relative_to(ROOT) else folder.name
+    sources = {s["id"]: {**s, "file": f"{base}/{files[s['id']]}"} for s in rec.get("sources", [])}
+
+    def joined(dataset, **new):
+        s = joined_source(rec, dataset, new)
+        sources.setdefault(s["id"], {**s, "file": dataset})
+        return s["id"]
+
     feed = skydio_feed(aid)
+    if feed:
+        feed["source"] = joined(feed["dataset"], id=f"{feed['to']}-skydio-flights", kind="flight_log", date=feed["to"],
+                                title=f"{rec['agency']['name']} Skydio flight feed (public ArcGIS layer)")
+        # The archive keeps growing after the day a record of the feed was written.
+        sources[feed["source"]]["date"] = feed["to"]
+    held = sorted(waivers.get(aid, []), key=lambda w: w["issued"] or "")
+    held = [{**w, "source": joined(w["dataset"], id=f"{w['issued']}-faa-{w['waiver_number'].lower()}", kind="faa_waiver",
+                                   date=w["issued"], url=w["pdf_url"],
+                                   title=f"FAA Certificate of Waiver {w['waiver_number']}")} for w in held]
+    searches = [{**s, "grade": g, "file": f"{base}/{files[s['id']]}"} for s, g in
+                zip(rec.get("searches", []), store.grade_searches(rec, negatives).values(), strict=True)]
     used = {ln["type"] for ln in (r for s in rec.values() if isinstance(s, list) for r in _lines(s)) if ln["type"]}
-    return {
-        "agency": rec["agency"],
-        "notes": rec.get("notes"),
-        "checked": max((r["checked"] for r in rec.get("results", [])), default=None),
-        "updated": max(store.layer_stamp(p.name)[:10] for p in folder.glob("*.json")),
-        "folder": str(folder.relative_to(ROOT)) if folder.is_relative_to(ROOT) else folder.name,
-        "sources": {s["id"]: s for s in rec.get("sources", [])},
-        "checks": checks(rec),
+    views = {
         "fleet": fleet(rec, catalog),
         "models": models(rec, catalog),
-        "model_names": {m: model_name(m, catalog) for m in used | set(model_states(rec))},
         "years": years(rec),
         "timeline": timeline(rec),
         "policy_versions": rec.get("policy_versions", []),
         "approval_events": rec.get("approval_events", []),
-        "annual_reports": rec.get("annual_reports", []),
-        "renewal_events": rec.get("renewal_events", []),
-        "equipment_events": rec.get("equipment_events", []),
         # The feed's own totals are fresher than a count typed into the record.
         "deployments": [d for d in rec.get("deployments", []) if not (feed and _from_skydio(d, rec))],
         "flight_feed": feed,
-        "waivers": sorted(waivers.get(aid, []), key=lambda w: w["issued"] or ""),
-        "searches": [{**s, "grade": g} for s, g in
-                     zip(rec.get("searches", []), store.grade_searches(rec, negatives).values(), strict=True)],
-        "results": rec.get("results", []),
+        "waivers": held,
+        "searches": searches,
+        "results": results,
+    }
+    # What each section of the page is built from. Worked out from the very data the
+    # section shows, so a section can't use a document it doesn't list.
+    headline = [r for r in results if r["element"] in rubric["headline"]]
+    per_model = [r for r in results if (r.get("subject") or {}).get("type") and r["element"].startswith("policy_")]
+    shown = {
+        "drones": views["fleet"],
+        "checks": headline,
+        "years": views["years"],
+        "models": [views["models"], per_model],
+        "policy": [views["policy_versions"], views["approval_events"]],
+        "meetings": views["timeline"],
+        "flights": [views["deployments"], feed, held],
+        "all": results,
+        "searches": searches,
+    }
+    known = {*sources, *(s["id"] for s in searches)}
+    return {
+        "agency": rec["agency"],
+        "notes": rec.get("notes"),
+        "checked": rec.get("checked"),
+        "folder": base,
+        "sources": sources,
+        # A search is a source for the findings resting on it, not for the list of searches.
+        "sections": {k: fnd.cited_sources(v, set(sources) if k == "searches" else known) for k, v in shown.items()},
+        "checks": checks(rec),
+        "model_names": {m: fnd.model_name(m, catalog) for m in used | set(model_states(rec))},
+        "annual_reports": rec.get("annual_reports", []),
+        "renewal_events": rec.get("renewal_events", []),
+        "equipment_events": rec.get("equipment_events", []),
+        **views,
     }
 
 
@@ -397,7 +404,7 @@ def build(root: Path = store.AB481, out: Path = OUT) -> dict:
         old.unlink()
     agencies = []
     for folder in store.agency_paths(root):
-        a = build_agency(folder, negatives=negatives, catalog=catalog, waivers=waivers)
+        a = build_agency(folder, rubric=rubric, negatives=negatives, catalog=catalog, waivers=waivers)
         _write(out / f"{folder.name}.json", a)
         reported = next((p for p in a["fleet"]["points"] if p.get("id") == a["fleet"]["latest"]), None)
         agencies.append({"key": folder.name, "name": a["agency"]["name"], "county": a["agency"]["county"],

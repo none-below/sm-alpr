@@ -1,0 +1,52 @@
+{
+  "schema": "ab481-document/1",
+  "document": {
+    "id": "2026-11-19-policy-manual",
+    "kind": "policy",
+    "title": "San Mateo PD Policy Manual on the City site (Lexipol release 2026/11/19): Policy 706, Military Equipment",
+    "date": "2026-11-19",
+    "url": "https://www.cityofsanmateo.org/DocumentCenter/View/79089/San-Mateo-PD-Policy-Manual",
+    "archive": {"sha256": "9d6e8d539323873e61cba19892f688af3ee9540ef4a36ff653a81e9873e2db38", "fetched": "2026-12-13"},
+    "notes": "932 pages. Policy 706 starts on page 622; its Attachment A drone entry is on page 915. The same file on 12/4/2026 and 12/13/2026."
+  },
+  "says": {
+    "policy_versions": [
+      {
+        "id": "p706-2026-manual",
+        "stage": "adopted",
+        "title": "Policy 706, Military Equipment, in the Department's policy manual",
+        "number": "Policy 706",
+        "date": "2026-11-19",
+        "supersedes": "p709-2022-adopted",
+        "lexipol_release": "2026/11/19",
+        "equipment_listed": [
+          {
+            "as_written": "Matrice 210, cost $15,000, quantity 1",
+            "type": "dji-matrice-210",
+            "category": "c1",
+            "quantity": 1,
+            "cost": 15000,
+            "page": 915
+          },
+          {
+            "as_written": "Mavik II Enterprise, cost $5,000.00, quantity 1",
+            "type": "dji-mavic-2-enterprise",
+            "category": "c1",
+            "quantity": 1,
+            "cost": 5000,
+            "page": 915
+          },
+          {
+            "as_written": "Sky Hero Loki MkII, quantity 2, cost $10,000.00 (for kit of 2)",
+            "type": "sky-hero-loki-mk2",
+            "category": "c1",
+            "quantity": 2,
+            "cost": 10000,
+            "page": 915
+          }
+        ],
+        "notes": "The Department's current text, renumbered from 709. No Council action approving any change to the policy was found. Its drone list is still the 2022 one."
+      }
+    ]
+  }
+}

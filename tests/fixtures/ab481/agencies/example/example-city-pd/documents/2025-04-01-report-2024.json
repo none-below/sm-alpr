@@ -1,0 +1,32 @@
+{
+  "schema": "ab481-document/1",
+  "document": {
+    "id": "2025-04-01-report-2024",
+    "kind": "annual_report",
+    "title": "2024 Military Equipment Annual Report",
+    "date": "2025-04-01",
+    "url": "https://pd.example.gov/docs/ab481-report-2024.pdf",
+    "found_at": "https://pd.example.gov/ab481"
+  },
+  "says": {
+    "annual_reports": [
+      {
+        "id": "report-cy2024",
+        "year": 2024,
+        "released": "2025-04-01",
+        "submitted": {"meeting": "2025-04-21-city-council", "item": "5"},
+        "equipment_reported": [
+          {
+            "as_written": "Hawk II drone",
+            "type": "acme-hawk-2",
+            "quantity": 2,
+            "cost": 4200,
+            "uses": [{"purpose": "Search for missing person", "count": 3}, {"purpose": "Calls for service", "count": 41}],
+            "page": 2
+          }
+        ],
+        "complaints": {"page": 3, "quote": "No complaints were received."}
+      }
+    ]
+  }
+}

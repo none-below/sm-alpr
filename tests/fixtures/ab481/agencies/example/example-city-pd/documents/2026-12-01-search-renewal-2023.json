@@ -1,0 +1,29 @@
+{
+  "schema": "ab481-document/1",
+  "search": {
+    "id": "2026-12-01-search-renewal-2023",
+    "date": "2026-12-01",
+    "kind": "renewal",
+    "year": 2023,
+    "looking_for": "the 2023 renewal vote",
+    "elements": ["renewal_vote"],
+    "terms": ["military equipment", "AB 481", "Assembly Bill 481", "7070", "7071", "7072"],
+    "window": {"from": "2023-01", "to": "2026-11"},
+    "places": [
+      {
+        "where": "meeting_portal",
+        "url": "https://example.primegov.com/",
+        "result": "nothing",
+        "coverage": {
+          "body": "City Council",
+          "meetings": 94,
+          "searched": 94,
+          "missing": [],
+          "listed_from": "2026-12-01-council-meetings",
+          "checked_against": ["regular_schedule", "minutes_chain"],
+          "text": "native"
+        }
+      }
+    ]
+  }
+}

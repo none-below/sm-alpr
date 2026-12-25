@@ -1,0 +1,23 @@
+{
+  "schema": "ab481-document/1",
+  "document": {
+    "id": "2022-01-10-trial-agreement",
+    "kind": "contract",
+    "title": "No-cost trial agreement with Acme Aerial",
+    "date": "2022-01-10",
+    "url": "https://pd.example.gov/docs/trial-agreement.pdf"
+  },
+  "says": {
+    "equipment_events": [
+      {
+        "id": "trial-2022",
+        "kind": "trial",
+        "date": "2022-01-15",
+        "vendor": "Acme Aerial",
+        "amount": 0,
+        "equipment": [{"as_written": "Hawk II kit", "type": "acme-hawk-2", "quantity": 2}],
+        "cites": [{"page": 1}]
+      }
+    ]
+  }
+}

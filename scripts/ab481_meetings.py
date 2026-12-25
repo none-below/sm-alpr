@@ -4,7 +4,7 @@
 """
 AB 481 meeting search: list every meeting of a governing body on a PrimeGov
 portal, search each one's agenda and minutes text for the negatives.json
-terms, and check the list for gaps. The output is what an agency layer's
+terms, and check the list for gaps. The output is what an agency's
 search cites as its meeting place `coverage` (assets/ab481/README.md,
 "Proving a negative").
 

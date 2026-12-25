@@ -1,0 +1,63 @@
+{
+  "schema": "ab481-document/1",
+  "document": {
+    "id": "2026-03-16-report-2025",
+    "kind": "annual_report",
+    "title": "Annual Military Equipment Report for 2025 (Exhibit A to item 5)",
+    "date": "2026-03-16",
+    "url": "https://sanmateo.primegov.com/Public/CompiledDocument?meetingTemplateId=10575&compileOutputType=1",
+    "meeting": "2026-03-16-city-council",
+    "item": "5",
+    "archive": {"sha256": "b893e80ede1f1e1b44cbe93d97b40711eb333f448460d752d18da315f5ed2850", "fetched": "2026-12-13"},
+    "notes": "The table's text layer does not decode; counts read from the image."
+  },
+  "says": {
+    "annual_reports": [
+      {
+        "id": "report-cy2025",
+        "year": 2025,
+        "submitted": {"meeting": "2026-03-16-city-council", "item": "5"},
+        "equipment_reported": [
+          {
+            "as_written": "Matrice M30",
+            "type": "dji-matrice-30t",
+            "quantity": 1,
+            "cost": 15000,
+            "page": 27,
+            "notes": "Matched by the 3/20/2023 quote, which names the Matrice 30T."
+          },
+          {
+            "as_written": "DJ Mavik M3T/M2 Enterprise",
+            "type": null,
+            "could_be": ["dji-mavic-3-thermal", "dji-mavic-2-enterprise"],
+            "quantity": 6,
+            "cost": 6500,
+            "page": 27,
+            "notes": "One row for two models: the Mavic 3 Thermal (M3T) and the adopted Mavic 2 Enterprise."
+          },
+          {"as_written": "Skydio X10", "type": "skydio-x10", "quantity": 5, "cost": 22000, "page": 27},
+          {
+            "as_written": "Sky Hero Loki MkII",
+            "type": "sky-hero-loki-mk2",
+            "quantity": 2,
+            "cost": 10000,
+            "page": 27
+          },
+          {
+            "as_written": "DJI Mavic Mini",
+            "type": null,
+            "could_be": ["dji-mavic-mini"],
+            "quantity": 4,
+            "cost": 1200,
+            "page": 27,
+            "notes": "A product line with several generations and no model number."
+          },
+          {"as_written": "DJI Avata", "type": "dji-avata", "quantity": 5, "cost": 1200, "page": 27},
+          {"as_written": "DJI Neo", "type": "dji-neo", "quantity": 1, "cost": 400, "page": 27}
+        ],
+        "cites": [{"page": 27}],
+        "notes": "The drone rows and prices repeat the 2024 report's."
+      }
+    ]
+  }
+}

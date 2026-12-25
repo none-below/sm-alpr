@@ -1,0 +1,30 @@
+{
+  "schema": "ab481-document/1",
+  "meeting": {
+    "id": "2022-04-18-city-council",
+    "body": "City Council",
+    "date": "2022-04-18",
+    "type": "regular",
+    "portal_meeting": "1002",
+    "items": [{"item": "4c", "title": "Second reading, Ordinance 2022-05", "on_consent": true}]
+  },
+  "documents": [
+    {
+      "id": "2022-04-18-minutes",
+      "kind": "minutes",
+      "title": "Council minutes, April 18, 2022",
+      "date": "2022-04-18",
+      "url": "https://example.primegov.com/minutes/1002"
+    }
+  ],
+  "says": {
+    "approval_events": [
+      {
+        "id": "approve-2022",
+        "adopted": "2022-04-18",
+        "vote": "5-0",
+        "hearings": [{"meeting": "2022-04-18-city-council", "item": "4c", "action": "second_reading"}]
+      }
+    ]
+  }
+}

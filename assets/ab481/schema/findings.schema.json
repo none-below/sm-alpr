@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/none-below/sm-alpr/assets/ab481/schema/findings.schema.json",
+  "title": "AB 481 findings file (findings/<subject>.json)",
+  "description": "Findings that take a person's reading, for one subject: a policy version, approval, report, renewal, equipment event or model by id, 'agency', or 'missing-<year>' for a year with no report or vote. Findings the documents settle by themselves are worked out by scripts/ab481_findings.py and never typed here, except to overrule one (overrides).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "results"],
+  "properties": {
+    "schema": {"const": "ab481-findings/1"},
+    "results": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "agency.schema.json#/$defs/result",
+        "required": ["checked"],
+        "not": {"required": ["calculated"]}
+      }
+    }
+  }
+}
