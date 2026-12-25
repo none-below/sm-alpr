@@ -180,3 +180,34 @@ def test_api_senders_bodies_and_attachments():
     assert "Requesterson" not in text and "\r" not in text
     assert "muckrock.com/respond" not in text
     assert "cid:" not in text and "Jen Records Unit" in c[2]["body"]
+
+
+def test_bare_respond_link_removed():
+    raw = {**API_RAW, "communications": API_RAW["communications"] + [
+        api_comm(4, 7, "2026-10-08T10:00:00-04:00",
+                 "Thanks\r\nView request history, upload responsive documents, and report problems here:\r\n"
+                 "https://www.muckrock.com/respond/2496798/\r\nFiled via MuckRock.com"),
+    ]}
+    text = ms.thread_text(ms.redact(ms.parse_api(raw, URL, ms.date.fromisoformat("2026-10-09"))))
+    assert "muckrock.com/respond" not in text
+    assert "[MuckRock upload link removed]" in text
+
+
+def test_leaking_attachment_held_back(tmp_path, monkeypatch):
+    folder, hold = tmp_path / "muckrock-1", tmp_path / "hold"
+    folder.mkdir()
+    bodies = {"echo.csv": b"Name: Pat Requesterson\nEmail: 1-2@requests.muckrock.com\n", "letter.csv": b"Records attached.\n"}
+
+    def fake_curl(cmd, check):
+        Path(cmd[cmd.index("-o") + 1]).write_bytes(bodies[Path(cmd[-1]).name])
+
+    monkeypatch.setattr(ms.subprocess, "run", fake_curl)
+    req = {"communications": [
+        {"from": "Pat", "attachments": []},
+        {"from": "Agency", "attachments": [{"url": f"https://cdn.muckrock.com/{n}"} for n in bodies]},
+    ]}
+    leak = [ms.ROUTING_ADDR_RE, ms.RESPOND_LINK_RE, ms.re.compile(r"\bRequesterson\b", ms.re.I)]
+    saved = ms.download_attachments(req, folder, "Pat", leak, hold)
+    assert saved == [folder / "letter.csv"]
+    assert not (folder / "echo.csv").exists()
+    assert (hold / "muckrock-1__echo.csv").exists()

@@ -20,6 +20,9 @@ Redactions, applied to everything written:
     requester; their full name becomes their first name. No name is hardcoded.
   - MuckRock upload links (agency-facing, carry an access token) and
     *@requests.muckrock.com routing addresses.
+  - An agency attachment can't be redacted in place, so one whose text has
+    the surname, a routing address or an upload link (an echo of the request
+    form, say) is held back: moved next to --save-html's copy, else deleted.
 Cloudflare-obfuscated addresses ("[email protected]") are decoded first, so
 agency addresses read as sent.
 
@@ -68,6 +71,8 @@ CFEMAIL_RE = re.compile(
     r'<(a|span)\b[^>]*data-cfemail="([0-9a-fA-F]+)"[^>]*>.*?</\1>', re.S
 )
 UPLOAD_LINK_RE = re.compile(r"(Upload documents directly:)\s*\S+")
+# The same agency-facing link without that label, e.g. after "upload responsive documents ... here:" (#230172).
+RESPOND_LINK_RE = re.compile(r"https?://(?:www\.)?muckrock\.com/respond/\d+/?")
 SENDGRID_RE = re.compile(r"https?://\S*sendgrid\.net\S*")
 ROUTING_ADDR_RE = re.compile(r"[\w.+-]+@requests\.muckrock\.com", re.I)
 
@@ -311,6 +316,7 @@ def redact(req: dict) -> dict:
         if not isinstance(s, str):
             return s
         s = UPLOAD_LINK_RE.sub(r"\1 [MuckRock upload link removed]", s)
+        s = RESPOND_LINK_RE.sub("[MuckRock upload link removed]", s)
         s = SENDGRID_RE.sub("[link removed]", s)
         s = ROUTING_ADDR_RE.sub("[MuckRock request address]", s)
         for rx, rep in subs:
@@ -397,7 +403,20 @@ def render_pdf(req: dict, captured_at: str, source: str, out: Path) -> None:
     writer.close()
 
 
-def download_attachments(req: dict, folder: Path, requester_first: str) -> list[Path]:
+def attachment_text(path: Path) -> str:
+    """Text to screen an attachment with: the PDF text layer, else the raw bytes."""
+    if path.suffix.lower() == ".pdf":
+        with fitz.open(path) as doc:
+            return "\n".join(page.get_text() for page in doc)
+    return path.read_bytes().decode("latin-1")
+
+
+def download_attachments(
+    req: dict, folder: Path, requester_first: str, leak_res: list[re.Pattern], hold_dir: Path | None,
+) -> list[Path]:
+    """Fetch the agency's attachments. The thread redactions can't be applied inside an attachment, so one whose text
+    matches leak_res (an agency echo of the request form, say, with the requester's surname or MuckRock's routing
+    address) is kept out of the repo: moved to hold_dir if given, else deleted."""
     saved = []
     for c in req["communications"]:
         if c["from"] == requester_first:
@@ -409,6 +428,16 @@ def download_attachments(req: dict, folder: Path, requester_first: str) -> list[
             dest = folder / name
             if not dest.exists():
                 subprocess.run(["curl", "-sS", "-f", "-A", USER_AGENT, "-o", str(dest), a["url"]], check=True)
+            text = attachment_text(dest)
+            if any(rx.search(text) for rx in leak_res):
+                if hold_dir:
+                    hold_dir.mkdir(parents=True, exist_ok=True)
+                    dest.replace(hold_dir / f"{folder.name}__{name}")
+                else:
+                    dest.unlink()
+                print(f"  held back {name}: it carries the requester's surname or a MuckRock routing/upload link",
+                      file=sys.stderr)
+                continue
             saved.append(dest)
     return saved
 
@@ -443,7 +472,11 @@ def snapshot(
     pdf = folder / f"MuckRock_{rid}_Thread.pdf"
     render_pdf(req, captured_at, source.format(source_sha), pdf)
     first = req["communications"][0]["from"] if req["communications"] else ""
-    attachments = download_attachments(req, folder, first)
+    full = parsed["communications"][0]["from"].strip() if parsed["communications"] else ""
+    leak_res = [ROUTING_ADDR_RE, RESPOND_LINK_RE, UPLOAD_LINK_RE]
+    if len(full.split()) >= 2:
+        leak_res.append(re.compile(rf"\b{re.escape(full.split()[-1])}\b", re.I))
+    attachments = download_attachments(req, folder, first, leak_res, save_html)
     meta = {
         "platform": "muckrock",
         **{k: req[k] for k in ("muckrock_id", "url", "title", "agency", "agency_tracking_number", "status", "dates", "overdue")},

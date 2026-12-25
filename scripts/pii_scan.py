@@ -161,6 +161,12 @@ ALLOWED_EMAIL_DOMAINS = {
     # OCR variant of flocksafety.com: a Flock install contact on the Caltrans
     # permits' contractor pages reads ".eom".
     "flocksafety.eom",
+    # Records-staff and clerk office addresses in the agencies' own replies to the
+    # 12/2026 Flock audit-log MuckRock batch (assets/public-records/<city>/muckrock-230*/).
+    "antiochca.gov",  # antioch, Police records tech signature
+    "pacifica.gov",  # pacifica, City Clerk office
+    "riovistapd.com",  # rio-vista, PD records inbox
+    "sausalito.gov",  # sausalito, City Clerk inbox
 }
 
 # Known public phone numbers from published City of San Mateo records.
@@ -209,6 +215,13 @@ ALLOWED_PHONES = {
     # as an exhibit to the outbound letter under assets/public-records/bscc/1150-23/.
     "6505227620",
     "6505227601",
+    # Office lines in the agencies' own replies to the 12/2026 Flock audit-log
+    # MuckRock batch (assets/public-records/<city>/muckrock-230*/).
+    "6507520500",  # atherton, Deputy City Clerk signature
+    "6509978300",  # colma, Town Hall main line
+    "6507387307",  # pacifica, City Clerk office
+    "6508778518",  # south-san-francisco, City Clerk letterhead phone
+    "6508296641",  # south-san-francisco, City Clerk letterhead fax
 }
 
 # ── Patterns ──
