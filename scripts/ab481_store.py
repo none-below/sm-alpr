@@ -66,6 +66,7 @@ SECTIONS = (
     "renewal_events",
     "annual_reports",
     "equipment_units",
+    "equipment_counts",
     "equipment_events",
     "deployments",
     "concerns",
@@ -283,6 +284,11 @@ def check_agency(
         for ln in items or []:
             if ln["type"] is not None and ln["type"] not in catalog:
                 c.err(f"{what}: type {ln['type']!r} is not in the equipment catalog")
+            for t in ln.get("could_be", []):
+                if t not in catalog:
+                    c.err(f"{what}: could_be {t!r} is not in the equipment catalog")
+            if ln.get("could_be") and ln["type"] is not None:
+                c.err(f"{what}: {ln['as_written']!r} has both type and could_be; could_be is for unmatched lines")
             ref(ln.get("source"), "sources", what)
 
     def agency_ref(value, what):
@@ -352,6 +358,13 @@ def check_agency(
         ref(u.get("acquired"), "equipment_events", w)
         ref(u.get("disposed"), "equipment_events", w)
         cites(u["sources"], w)
+
+    for q in rec.get("equipment_counts", []):
+        w = f"equipment_count {q['id']}"
+        if "total" not in q and not q.get("equipment"):
+            c.err(f"{w}: give the record's total, its equipment list, or both")
+        listings(q.get("equipment"), w)
+        cites(q["sources"], w)
 
     for e in rec.get("equipment_events", []):
         w = f"equipment_event {e['id']}"

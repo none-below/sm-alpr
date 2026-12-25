@@ -44,6 +44,11 @@
       "type": "array",
       "items": {"$ref": "#/$defs/equipment_unit"}
     },
+    "equipment_counts": {
+      "description": "How much equipment a record says the agency had or planned at a date, when the record is not an annual report (those have equipment_reported): staff reports, slides, department publications.",
+      "type": "array",
+      "items": {"$ref": "#/$defs/equipment_count"}
+    },
     "equipment_events": {
       "description": "Acquisition-side acts (rubric grain acquisition_event) and disposals: requests, grants, donations, solicitations, quotes, contracts, purchases, leases, loans, trials, demos, 1033 transfers, surplus sales.",
       "type": "array",
@@ -120,6 +125,13 @@
       "properties": {
         "as_written": {"type": "string"},
         "type": {"oneOf": [{"$ref": "#/$defs/type_id"}, {"type": "null"}]},
+        "could_be": {
+          "description": "With type null: every catalog model the line may stand for, when the record narrows it down ('M3T/M2 Enterprise', or a product line with no model number). Leave out when nothing narrows it.",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {"$ref": "#/$defs/type_id"}
+        },
         "category": {
           "description": "The § 7070(c) paragraph the record files it under, as the record gives it, e.g. 'c1'.",
           "type": "string",
@@ -379,6 +391,21 @@
         "disposed": {"$ref": "#/$defs/id", "description": "equipment_events id."},
         "first_seen": {"$ref": "#/$defs/date"},
         "last_seen": {"$ref": "#/$defs/date"},
+        "sources": {"$ref": "#/$defs/cites"},
+        "notes": {"type": "string"}
+      }
+    },
+    "equipment_count": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "date", "says", "covers", "sources"],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "date": {"$ref": "#/$defs/date"},
+        "says": {"enum": ["has", "plans"], "description": "Whether the record says the agency had this equipment or meant to get it."},
+        "covers": {"enum": ["all", "part", "unstated"], "description": "Whether the record says it counts every drone the agency had, only some (one program), or doesn't say."},
+        "total": {"type": "integer", "description": "The record's own total, when it gives one without a list."},
+        "equipment": {"$ref": "#/$defs/listings"},
         "sources": {"$ref": "#/$defs/cites"},
         "notes": {"type": "string"}
       }

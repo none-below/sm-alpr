@@ -51,6 +51,19 @@
         }
       }
     },
+    "photo": {
+      "description": "A freely licensed photo of the model, shown as an example of it, not as the agency's own aircraft. file is relative to docs/ and resized from source_url.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["file", "author", "license", "source_url"],
+      "properties": {
+        "file": {"type": "string", "pattern": "^img/ab481/[a-z0-9-]+\\.jpg$"},
+        "author": {"type": "string"},
+        "license": {"type": "string"},
+        "license_url": {"type": "string", "pattern": "^https?://"},
+        "source_url": {"type": "string", "pattern": "^https?://"}
+      }
+    },
     "sources": {
       "description": "Manufacturer pages, spec sheets or FCC records for the facts above.",
       "type": "array",

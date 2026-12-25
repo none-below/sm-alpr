@@ -64,6 +64,9 @@
     {"id": "unit-hawk-a", "type": "acme-hawk-2", "serial": "AH2-0001", "callsign": "EAGLE1", "acquired": "purchase-2022", "first_seen": "2022-04", "sources": [{"source": "flights-2025", "page": "Vehicle"}]},
     {"id": "unit-hawk-t", "type": "acme-hawk-2-thermal", "callsign": "EAGLE3", "first_seen": "2025-01", "sources": [{"source": "flights-2025", "page": "Vehicle"}]}
   ],
+  "equipment_counts": [
+    {"id": "count-2025-website", "date": "2025-06-01", "says": "has", "covers": "part", "total": 3, "equipment": [{"as_written": "Hawk II", "type": "acme-hawk-2", "quantity": 2}, {"as_written": "Hawk (thermal or standard)", "type": null, "could_be": ["acme-hawk-2-thermal", "acme-hawk-2"], "quantity": 1}], "sources": [{"source": "flights-2025"}]}
+  ],
   "equipment_events": [
     {"id": "trial-2022", "kind": "trial", "date": "2022-01-15", "vendor": "Acme Aerial", "amount": 0, "equipment": [{"as_written": "Hawk II kit", "type": "acme-hawk-2", "quantity": 2}], "sources": [{"source": "trial-agreement", "page": 1}]},
     {"id": "purchase-2022", "kind": "purchase", "date": "2022-06-01", "vendor": "Acme Aerial", "amount": 9800, "equipment": [{"as_written": "Hawk II kit", "type": "acme-hawk-2", "quantity": 2}], "sources": [{"source": "invoice-2022", "page": 1}]}

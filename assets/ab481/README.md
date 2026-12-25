@@ -127,6 +127,8 @@ other record that names a model. The page compares the two.
 - `policy_versions`, `approval_events`, `renewal_events`, `annual_reports`: one entry
   per policy version, approval, renewal vote and yearly report. These are the rubric's
   grains, so a result can point at exactly one of them.
+- `equipment_counts`: how many the agency said it had or planned at a date, from records
+  other than its annual reports, with whether the count covers everything.
 - `equipment_units`: single pieces of equipment, with room for serial numbers, FAA
   registrations and call signs as they turn up.
 - `equipment_events`: quotes, grants, donations, purchases, trials, deliveries,
@@ -259,6 +261,23 @@ Data the repo already archives is joined by `agency_id`, not copied: FAA Part 91
 waivers (`assets/faa.gov/part91_waivers/`), Skydio flight-log services
 (`assets/cloud.skydio.com/`), and meeting portals (`assets/meeting_portals.json`).
 When a result rests on one of these, a source points at it with `dataset`.
+
+### The report page
+
+`scripts/build_ab481_report.py` builds `docs/data/ab481/` for
+`docs/ab481_report.html?agency=<key>`. It counts and compares what the records say and
+adds no facts of its own. It draws one icon per drone, marked by whether its model is in
+the approved policy:
+
+- a line with a `type` takes the model's `policy_approved` result;
+- a line with no `type` but a `could_be` list is marked only when every candidate has the
+  same answer, and otherwise shows as unsettled ("M3T/M2 Enterprise" is one approved model
+  and one that isn't);
+- a bare total ("owns four UAS devices") shows as counted with no model given.
+
+`equipment_counts` records those other counts: staff reports, slides and department
+publications that say how many drones the agency had or planned. Docks are listed but not
+counted as drones.
 
 ### Checks
 

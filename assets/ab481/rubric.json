@@ -318,6 +318,7 @@
   "elements": [
     {
       "id": "agency_covered",
+      "label": "Agency covered by the law",
       "group": "scope",
       "tier": "gate",
       "cite": "§ 7070(a), (b); § 7071(f)",
@@ -342,6 +343,7 @@
     },
     {
       "id": "equipment_in_scope",
+      "label": "Equipment covered by the law",
       "group": "scope",
       "tier": "gate",
       "cite": "§ 7070(c); § 7071(a)(1)",
@@ -371,6 +373,7 @@
     },
     {
       "id": "contract_city_policy",
+      "label": "City's own policy",
       "group": "scope",
       "tier": "optional",
       "cite": "§ 7071(f)",
@@ -398,6 +401,7 @@
     },
     {
       "id": "policy_approved",
+      "label": "Model in an approved policy",
       "group": "approval",
       "tier": "requirement",
       "cite": "§ 7071(a)(1)",
@@ -426,6 +430,7 @@
     },
     {
       "id": "approval_by_ordinance",
+      "label": "Approved by ordinance",
       "group": "approval",
       "tier": "requirement",
       "cite": "§ 7071(a)(1)",
@@ -452,6 +457,7 @@
     },
     {
       "id": "approval_regular_meeting",
+      "label": "Heard at a regular public meeting",
       "group": "approval",
       "tier": "requirement",
       "cite": "§ 7071(a)(1), (c)",
@@ -475,6 +481,7 @@
     },
     {
       "id": "proposed_policy_posted_30_days",
+      "label": "Draft policy posted 30 days before the hearing",
       "group": "approval",
       "tier": "requirement",
       "cite": "§ 7071(b)",
@@ -504,6 +511,7 @@
     },
     {
       "id": "approval_findings",
+      "label": "Required findings made",
       "group": "approval",
       "tier": "requirement",
       "cite": "§ 7071(d)(1)(A)–(D)",
@@ -531,6 +539,7 @@
     },
     {
       "id": "acquisition_after_approval",
+      "label": "Approved before it was bought",
       "group": "approval",
       "tier": "requirement",
       "cite": "§ 7071(a)(1)(A)–(C), (F), (G)",
@@ -562,6 +571,7 @@
     },
     {
       "id": "use_within_approval",
+      "label": "Used as approved",
       "group": "approval",
       "tier": "requirement",
       "cite": "§ 7071(a)(1)(E)",
@@ -586,6 +596,7 @@
     },
     {
       "id": "collaboration_approved",
+      "label": "Outside agencies' equipment approved",
       "group": "approval",
       "tier": "requirement",
       "cite": "§ 7071(a)(1)(D)",
@@ -613,6 +624,7 @@
     },
     {
       "id": "legacy_process_started",
+      "label": "Approval sought by May 1, 2022",
       "group": "approval",
       "tier": "requirement",
       "cite": "§ 7071(a)(2)",
@@ -637,6 +649,7 @@
     },
     {
       "id": "legacy_cease_use",
+      "label": "Approved within 180 days, or use stopped",
       "group": "approval",
       "tier": "requirement",
       "cite": "§ 7071(a)(2)",
@@ -664,6 +677,7 @@
     },
     {
       "id": "policy_type_description",
+      "label": "Description",
       "group": "policy",
       "tier": "requirement",
       "cite": "§ 7070(d)(1)",
@@ -688,6 +702,7 @@
     },
     {
       "id": "policy_quantity_sought",
+      "label": "Quantity sought",
       "group": "policy",
       "tier": "requirement",
       "cite": "§ 7070(d)(1)",
@@ -712,6 +727,7 @@
     },
     {
       "id": "policy_capabilities",
+      "label": "Capabilities",
       "group": "policy",
       "tier": "requirement",
       "cite": "§ 7070(d)(1)",
@@ -736,6 +752,7 @@
     },
     {
       "id": "policy_lifespan",
+      "label": "Expected lifespan",
       "group": "policy",
       "tier": "requirement",
       "cite": "§ 7070(d)(1)",
@@ -760,6 +777,7 @@
     },
     {
       "id": "policy_manufacturer_description",
+      "label": "Manufacturer's description",
       "group": "policy",
       "tier": "requirement",
       "cite": "§ 7070(d)(1)",
@@ -784,6 +802,7 @@
     },
     {
       "id": "policy_authorized_uses",
+      "label": "Authorized uses",
       "group": "policy",
       "tier": "requirement",
       "cite": "§ 7070(d)(2)",
@@ -808,6 +827,7 @@
     },
     {
       "id": "policy_fiscal_impact",
+      "label": "Costs",
       "group": "policy",
       "tier": "requirement",
       "cite": "§ 7070(d)(3)",
@@ -832,6 +852,7 @@
     },
     {
       "id": "policy_legal_rules",
+      "label": "Legal and procedural rules",
       "group": "policy",
       "tier": "requirement",
       "cite": "§ 7070(d)(4)",
@@ -854,6 +875,7 @@
     },
     {
       "id": "policy_training",
+      "label": "Required training",
       "group": "policy",
       "tier": "requirement",
       "cite": "§ 7070(d)(5)",
@@ -876,6 +898,7 @@
     },
     {
       "id": "policy_compliance_mechanisms",
+      "label": "Oversight and enforcement",
       "group": "policy",
       "tier": "requirement",
       "cite": "§ 7070(d)(6)",
@@ -897,6 +920,7 @@
     },
     {
       "id": "policy_public_complaints",
+      "label": "Complaint procedure",
       "group": "policy",
       "tier": "requirement",
       "cite": "§ 7070(d)(7)",
@@ -923,6 +947,7 @@
     },
     {
       "id": "policy_posted",
+      "label": "Policy posted on the agency's website",
       "group": "policy",
       "tier": "requirement",
       "cite": "§ 7071(d)(2)",
@@ -945,6 +970,7 @@
     },
     {
       "id": "complaint_channel_published",
+      "label": "Published way to submit a complaint",
       "group": "policy",
       "tier": "requirement",
       "cite": "§ 7070(d)(7)",
@@ -972,6 +998,7 @@
     },
     {
       "id": "report_on_time",
+      "label": "Report made within a year of the last",
       "group": "report",
       "tier": "requirement",
       "cite": "§ 7072(a)",
@@ -999,6 +1026,7 @@
     },
     {
       "id": "report_posted",
+      "label": "Report posted on the agency's website",
       "group": "report",
       "tier": "requirement",
       "cite": "§ 7072(a)",
@@ -1021,6 +1049,7 @@
     },
     {
       "id": "report_use_summary",
+      "label": "How the equipment was used",
       "group": "report",
       "tier": "requirement",
       "cite": "§ 7072(a)(1)",
@@ -1044,6 +1073,7 @@
     },
     {
       "id": "report_complaints",
+      "label": "Complaints received",
       "group": "report",
       "tier": "requirement",
       "cite": "§ 7072(a)(2)",
@@ -1065,6 +1095,7 @@
     },
     {
       "id": "known_concern_reported",
+      "label": "Known concerns included",
       "group": "report",
       "tier": "requirement",
       "cite": "§ 7072(a)(2); § 7070(d)(7)",
@@ -1086,6 +1117,7 @@
     },
     {
       "id": "report_audits_violations",
+      "label": "Audits and policy violations",
       "group": "report",
       "tier": "requirement",
       "cite": "§ 7072(a)(3)",
@@ -1107,6 +1139,7 @@
     },
     {
       "id": "report_costs",
+      "label": "Yearly cost",
       "group": "report",
       "tier": "requirement",
       "cite": "§ 7072(a)(4)",
@@ -1128,6 +1161,7 @@
     },
     {
       "id": "report_quantity_possessed",
+      "label": "Quantity on hand",
       "group": "report",
       "tier": "requirement",
       "cite": "§ 7072(a)(5)",
@@ -1149,6 +1183,7 @@
     },
     {
       "id": "report_quantity_sought",
+      "label": "Quantity to be acquired next year",
       "group": "report",
       "tier": "requirement",
       "cite": "§ 7072(a)(6)",
@@ -1175,6 +1210,7 @@
     },
     {
       "id": "community_meeting",
+      "label": "Community meeting within 30 days",
       "group": "report",
       "tier": "requirement",
       "cite": "§ 7072(b)",
@@ -1203,6 +1239,7 @@
     },
     {
       "id": "renewal_vote",
+      "label": "Yearly vote on renewing the policy",
       "group": "renewal",
       "tier": "requirement",
       "cite": "§ 7071(e)(1)",
@@ -1234,6 +1271,7 @@
     },
     {
       "id": "renewal_per_type_determination",
+      "label": "Yearly finding on each model",
       "group": "renewal",
       "tier": "requirement",
       "cite": "§ 7071(e)(2)",
@@ -1260,6 +1298,7 @@
     },
     {
       "id": "exigent_bypass_clause",
+      "label": "Policy allows use without approval",
       "group": "flags",
       "tier": "flag",
       "cite": "§ 7071(a)(1)",
@@ -1282,6 +1321,7 @@
     },
     {
       "id": "open_ended_uses",
+      "label": "Open-ended list of uses",
       "group": "flags",
       "tier": "flag",
       "cite": "§ 7070(d)(2); § 7071(a)(1)(E)",
@@ -1302,6 +1342,7 @@
     },
     {
       "id": "prior_use_finding_unsupported",
+      "label": "Unsupported finding on past use",
       "group": "flags",
       "tier": "flag",
       "cite": "§ 7071(d)(1)(D)",
@@ -1324,6 +1365,7 @@
     },
     {
       "id": "report_count_mismatch",
+      "label": "Report's count differs from other records",
       "group": "flags",
       "tier": "flag",
       "cite": "§ 7072(a)(1), (a)(5)",
@@ -1349,6 +1391,7 @@
     },
     {
       "id": "posted_only_in_packet",
+      "label": "Document available only in a meeting packet",
       "group": "flags",
       "tier": "flag",
       "cite": "§ 7071(b), (d)(2); § 7072(a)",
@@ -1372,6 +1415,7 @@
     },
     {
       "id": "no_complaints_no_channel",
+      "label": "\"No complaints\" with no way to complain",
       "group": "flags",
       "tier": "flag",
       "cite": "§ 7070(d)(7); § 7072(a)(2)",

@@ -286,7 +286,7 @@ jobs:
         run: uv run pytest tests/test_faa_waivers.py -v
 
       - name: Check AB 481 per-agency records
-        run: uv run pytest tests/test_ab481_store.py tests/test_ab481_verify_quotes.py -v
+        run: uv run pytest tests/test_ab481_store.py tests/test_ab481_verify_quotes.py tests/test_ab481_report.py -v
 
       - name: Run Makefile artifact-hygiene tests
         run: uv run pytest tests/test_make_clean_covers_artifacts.py -v

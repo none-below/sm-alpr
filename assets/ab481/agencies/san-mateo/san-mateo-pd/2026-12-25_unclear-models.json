@@ -1,0 +1,249 @@
+{
+  "schema": "ab481-layer/1",
+  "about": "Which models the report lines that don't name one could be. Restates the 2023, 2024 and 2025 report entries with could_be added; nothing else in them changes.",
+  "annual_reports": [
+    {
+      "id": "report-cy2023",
+      "year": 2023,
+      "submitted": {
+        "meeting": "cc-2024-03-04",
+        "item": "3"
+      },
+      "equipment_reported": [
+        {
+          "as_written": "Sky Hero Loki MkII",
+          "type": "sky-hero-loki-mk2",
+          "quantity": 2,
+          "source": "report-2023",
+          "page": 22
+        },
+        {
+          "as_written": "Matrice M300",
+          "type": "dji-matrice-300-rtk",
+          "quantity": 1,
+          "source": "report-2023",
+          "page": 22
+        },
+        {
+          "as_written": "Mavik Enterprise",
+          "type": null,
+          "could_be": [
+            "dji-mavic-2-enterprise",
+            "dji-mavic-3-thermal"
+          ],
+          "quantity": 3,
+          "source": "report-2023",
+          "page": 22,
+          "notes": "Names no model; likely the adopted Mavic 2 Enterprise plus the two Mavic 3 Thermals bought in 2023."
+        },
+        {
+          "as_written": "Matrice M30",
+          "type": "dji-matrice-30t",
+          "quantity": 1,
+          "source": "report-2023",
+          "page": 22,
+          "notes": "Matched by the 3/20/2023 quote, which names the Matrice 30T."
+        }
+      ],
+      "complaints": {
+        "source": "staff-2024-03-04",
+        "page": 20,
+        "quote": "no complaints related to military equipment were received by the Police Department"
+      },
+      "audits_violations": {
+        "source": "staff-2024-03-04",
+        "page": 20,
+        "quote": "There were no violations of department policy related to the deployment of military equipment by department personnel."
+      },
+      "sources": [
+        "report-2023",
+        "staff-2024-03-04"
+      ]
+    },
+    {
+      "id": "report-cy2024",
+      "year": 2024,
+      "submitted": {
+        "meeting": "cc-2025-03-17",
+        "item": "7"
+      },
+      "equipment_reported": [
+        {
+          "as_written": "Matrice M30",
+          "type": "dji-matrice-30t",
+          "quantity": 1,
+          "cost": 15000,
+          "source": "report-2024",
+          "page": 98,
+          "notes": "Matched by the 3/20/2023 quote, which names the Matrice 30T."
+        },
+        {
+          "as_written": "DJ Mavik M3T/M2 Enterprise",
+          "type": null,
+          "could_be": [
+            "dji-mavic-3-thermal",
+            "dji-mavic-2-enterprise"
+          ],
+          "quantity": 6,
+          "cost": 6500,
+          "source": "report-2024",
+          "page": 98,
+          "notes": "One row for two models: the Mavic 3 Thermal (M3T) and the adopted Mavic 2 Enterprise."
+        },
+        {
+          "as_written": "Skydio X10",
+          "type": "skydio-x10",
+          "quantity": 5,
+          "cost": 22000,
+          "source": "report-2024",
+          "page": 98
+        },
+        {
+          "as_written": "Sky Hero Loki MkII",
+          "type": "sky-hero-loki-mk2",
+          "quantity": 2,
+          "cost": 10000,
+          "source": "report-2024",
+          "page": 98
+        },
+        {
+          "as_written": "DJI Mavic Mini",
+          "type": null,
+          "could_be": [
+            "dji-mavic-mini"
+          ],
+          "quantity": 4,
+          "cost": 1200,
+          "source": "report-2024",
+          "page": 98,
+          "notes": "A product line with several generations and no model number."
+        },
+        {
+          "as_written": "DJI Avata",
+          "type": "dji-avata",
+          "quantity": 5,
+          "cost": 1200,
+          "source": "report-2024",
+          "page": 98
+        },
+        {
+          "as_written": "DJI Neo",
+          "type": "dji-neo",
+          "quantity": 1,
+          "cost": 400,
+          "source": "report-2024",
+          "page": 98
+        }
+      ],
+      "complaints": {
+        "source": "staff-2025-03-17",
+        "page": 96,
+        "quote": "no complaints related to military equipment were received by the Police Department"
+      },
+      "audits_violations": {
+        "source": "staff-2025-03-17",
+        "page": 96,
+        "quote": "There were no violations of department policy related to the deployment of military equipment by department personnel."
+      },
+      "sources": [
+        "report-2024",
+        "staff-2025-03-17"
+      ],
+      "notes": "The staff report says it was posted at least 30 days before the meeting; no capture of page 4614 between 11/12/2024 and 2/13/2026 exists to show it."
+    },
+    {
+      "id": "report-cy2025",
+      "year": 2025,
+      "released": "2026-02-12",
+      "submitted": {
+        "meeting": "cc-2026-03-16",
+        "item": "5"
+      },
+      "equipment_reported": [
+        {
+          "as_written": "Matrice M30",
+          "type": "dji-matrice-30t",
+          "quantity": 1,
+          "cost": 15000,
+          "source": "report-2025",
+          "page": 27,
+          "notes": "Matched by the 3/20/2023 quote, which names the Matrice 30T."
+        },
+        {
+          "as_written": "DJ Mavik M3T/M2 Enterprise",
+          "type": null,
+          "could_be": [
+            "dji-mavic-3-thermal",
+            "dji-mavic-2-enterprise"
+          ],
+          "quantity": 6,
+          "cost": 6500,
+          "source": "report-2025",
+          "page": 27,
+          "notes": "One row for two models: the Mavic 3 Thermal (M3T) and the adopted Mavic 2 Enterprise."
+        },
+        {
+          "as_written": "Skydio X10",
+          "type": "skydio-x10",
+          "quantity": 5,
+          "cost": 22000,
+          "source": "report-2025",
+          "page": 27
+        },
+        {
+          "as_written": "Sky Hero Loki MkII",
+          "type": "sky-hero-loki-mk2",
+          "quantity": 2,
+          "cost": 10000,
+          "source": "report-2025",
+          "page": 27
+        },
+        {
+          "as_written": "DJI Mavic Mini",
+          "type": null,
+          "could_be": [
+            "dji-mavic-mini"
+          ],
+          "quantity": 4,
+          "cost": 1200,
+          "source": "report-2025",
+          "page": 27,
+          "notes": "A product line with several generations and no model number."
+        },
+        {
+          "as_written": "DJI Avata",
+          "type": "dji-avata",
+          "quantity": 5,
+          "cost": 1200,
+          "source": "report-2025",
+          "page": 27
+        },
+        {
+          "as_written": "DJI Neo",
+          "type": "dji-neo",
+          "quantity": 1,
+          "cost": 400,
+          "source": "report-2025",
+          "page": 27
+        }
+      ],
+      "complaints": {
+        "source": "staff-2026-03-16",
+        "page": 25,
+        "quote": "no formal complaints related to military equipment were filed with the Police Department"
+      },
+      "audits_violations": {
+        "source": "staff-2026-03-16",
+        "page": 25,
+        "quote": "There were no violations of department policy related to the deployment of military equipment by department personnel."
+      },
+      "sources": [
+        "report-2025",
+        "staff-2026-03-16",
+        "report-2025-posted",
+        "page-4614-2026-02-13"
+      ],
+      "notes": "Released: linked from page 4614 in the Wayback capture of 2/13/2026 00:38 UTC (2/12/2026 Pacific). The drone rows and prices repeat the 2024 report's."
+    }
+  ]
+}

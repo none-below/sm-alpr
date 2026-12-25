@@ -43,6 +43,9 @@
     "equipment_units": {
       "$ref": "agency.schema.json#/properties/equipment_units"
     },
+    "equipment_counts": {
+      "$ref": "agency.schema.json#/properties/equipment_counts"
+    },
     "equipment_events": {
       "$ref": "agency.schema.json#/properties/equipment_events"
     },
@@ -85,6 +88,7 @@
               "renewal_events",
               "annual_reports",
               "equipment_units",
+              "equipment_counts",
               "equipment_events",
               "deployments",
               "concerns",

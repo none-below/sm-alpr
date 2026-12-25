@@ -1,0 +1,97 @@
+{
+  "schema": "ab481-layer/1",
+  "about": "How many drones the Department said it had or planned, from records other than its annual reports.",
+  "equipment_counts": [
+    {
+      "id": "plan-2020",
+      "date": "2020-06-01",
+      "says": "plans",
+      "covers": "all",
+      "equipment": [
+        {
+          "as_written": "DJI Matrice 300 RTK quadcopter",
+          "type": "dji-matrice-300-rtk",
+          "quantity": 1
+        },
+        {
+          "as_written": "DJI Mavic 2 Enterprise quadcopter",
+          "type": "dji-mavic-2-enterprise",
+          "quantity": 1
+        }
+      ],
+      "sources": [
+        {
+          "source": "staff-2020-06-01",
+          "page": 107,
+          "quote": "Essential aircraft includes purchasing a DJI Matrice 300 RTK quadcopter"
+        }
+      ],
+      "notes": "Staff planned a minimum of two aircraft to start the program."
+    },
+    {
+      "id": "count-2023-03",
+      "date": "2023-03-20",
+      "says": "has",
+      "covers": "all",
+      "total": 4,
+      "sources": [
+        {
+          "source": "staff-2023-03-20",
+          "page": 103,
+          "quote": "The Police Department currently owns four (4) UAS devices."
+        }
+      ]
+    },
+    {
+      "id": "count-2026-02",
+      "date": "2026-02-23",
+      "says": "has",
+      "covers": "unstated",
+      "total": 16,
+      "sources": [
+        {
+          "source": "smpd-annual-report-2025",
+          "page": 35,
+          "quote": "Drones: 16"
+        }
+      ],
+      "notes": "On the Real Time Information Center page, under the Drone as First Responder program. It does not say whether the count covers every Department drone."
+    },
+    {
+      "id": "count-2026-10",
+      "date": "2026-10-05",
+      "says": "has",
+      "covers": "part",
+      "equipment": [
+        {
+          "as_written": "X10 Docks – 3",
+          "type": "skydio-dock-x10",
+          "quantity": 3,
+          "source": "rtic-deck-2026-10-05",
+          "page": 35
+        },
+        {
+          "as_written": "X10 Field Deployed – 3",
+          "type": "skydio-x10",
+          "quantity": 3,
+          "source": "rtic-deck-2026-10-05",
+          "page": 35
+        },
+        {
+          "as_written": "R10 Interior – 5",
+          "type": "skydio-r10",
+          "quantity": 5,
+          "source": "rtic-deck-2026-10-05",
+          "page": 35
+        }
+      ],
+      "sources": [
+        {
+          "source": "rtic-deck-2026-10-05",
+          "page": 35
+        }
+      ],
+      "notes": "The slide covers the Drone as First Responder program only, not the Department's other drones. Each dock launches an X10."
+    }
+  ]
+}
