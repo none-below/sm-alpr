@@ -1,0 +1,440 @@
+{
+  "schema": "ab481-layer/1",
+  "about": "The annual report for 2025: the document, the Council item it went to, and that year's review of the ordinance.",
+  "sources": [
+    {
+      "id": "staff-2026-03-16",
+      "kind": "staff_report",
+      "title": "Agenda report for consent item 5: the annual military equipment report for 2025",
+      "date": "2026-03-16",
+      "url": "https://sanmateo.primegov.com/Public/CompiledDocument?meetingTemplateId=10575&compileOutputType=1",
+      "archive": {
+        "sha256": "b893e80ede1f1e1b44cbe93d97b40711eb333f448460d752d18da315f5ed2850",
+        "fetched": "2026-12-13"
+      },
+      "meeting": "cc-2026-03-16",
+      "item": "5"
+    },
+    {
+      "id": "report-2025",
+      "kind": "annual_report",
+      "title": "Annual Military Equipment Report for 2025 (Exhibit A to item 5)",
+      "date": "2026-03-16",
+      "url": "https://sanmateo.primegov.com/Public/CompiledDocument?meetingTemplateId=10575&compileOutputType=1",
+      "archive": {
+        "sha256": "b893e80ede1f1e1b44cbe93d97b40711eb333f448460d752d18da315f5ed2850",
+        "fetched": "2026-12-13"
+      },
+      "meeting": "cc-2026-03-16",
+      "item": "5",
+      "notes": "The table's text layer does not decode; counts read from the image."
+    },
+    {
+      "id": "agenda-2026-03-16",
+      "kind": "agenda",
+      "title": "Council agenda, March 16, 2026: consent calendar statement and item 5",
+      "date": "2026-03-16",
+      "url": "https://sanmateo.primegov.com/Public/CompiledDocument?meetingTemplateId=10575&compileOutputType=1",
+      "archive": {
+        "sha256": "b893e80ede1f1e1b44cbe93d97b40711eb333f448460d752d18da315f5ed2850",
+        "fetched": "2026-12-13"
+      },
+      "meeting": "cc-2026-03-16"
+    },
+    {
+      "id": "minutes-2026-03-16",
+      "kind": "minutes",
+      "title": "Council minutes, March 16, 2026",
+      "date": "2026-03-16",
+      "url": "https://sanmateo.primegov.com/Public/CompiledDocument?meetingTemplateId=10574&compileOutputType=1",
+      "archive": {
+        "sha256": "11e01ec9e2383f3a76e76d5338cef1a94be2d9b8aeb6a3a7fee5a5b71373506e",
+        "fetched": "2026-12-13"
+      },
+      "meeting": "cc-2026-03-16"
+    },
+    {
+      "id": "report-2025-posted",
+      "kind": "annual_report",
+      "title": "2025 Annual Military Equipment Report as posted on page 4614 (DocumentCenter 102010)",
+      "date": "2026-02-12",
+      "url": "https://www.cityofsanmateo.org/DocumentCenter/View/102010/Military-Equipment-Annual-Report---2025-Calendar-Year",
+      "found_at": "https://www.cityofsanmateo.org/4614/Military-Equipment",
+      "archive": {
+        "wayback": "https://web.archive.org/web/20261221231800/https://www.cityofsanmateo.org/DocumentCenter/View/102010/Military-Equipment-Annual-Report---2025-Calendar-Year",
+        "sha256": "dc614a59a293bf0c661d9ecd5509856c654bb6d4073f17dbcd73a0af63cdcf5d",
+        "fetched": "2026-12-13"
+      }
+    }
+  ],
+  "meetings": [
+    {
+      "id": "cc-2026-03-16",
+      "body": "City Council",
+      "date": "2026-03-16",
+      "type": "regular",
+      "portal_meeting": "2155",
+      "items": [
+        {
+          "item": "5",
+          "title": "AB 481 Annual Military Equipment Report",
+          "on_consent": true,
+          "public_comment": 0,
+          "sources": [
+            "staff-2026-03-16",
+            "report-2025"
+          ]
+        }
+      ],
+      "sources": [
+        "agenda-2026-03-16",
+        "minutes-2026-03-16"
+      ]
+    }
+  ],
+  "renewal_events": [
+    {
+      "id": "review-2026",
+      "meeting": "cc-2026-03-16",
+      "item": "5",
+      "instrument": "motion",
+      "annual_report": "report-cy2025",
+      "types_named": [],
+      "sources": [
+        "minutes-2026-03-16"
+      ],
+      "notes": "The Council's only yearly action on the ordinance: a consent motion approving the annual report. The item and the motion say nothing of renewing the ordinance."
+    }
+  ],
+  "annual_reports": [
+    {
+      "id": "report-cy2025",
+      "year": 2025,
+      "released": "2026-02-12",
+      "submitted": {
+        "meeting": "cc-2026-03-16",
+        "item": "5"
+      },
+      "equipment_reported": [
+        {
+          "as_written": "Matrice M30",
+          "type": "dji-matrice-30t",
+          "quantity": 1,
+          "cost": 15000,
+          "source": "report-2025",
+          "page": 27,
+          "notes": "Matched by the 3/20/2023 quote, which names the Matrice 30T."
+        },
+        {
+          "as_written": "DJ Mavik M3T/M2 Enterprise",
+          "type": null,
+          "quantity": 6,
+          "cost": 6500,
+          "source": "report-2025",
+          "page": 27,
+          "notes": "One row for two models: the Mavic 3 Thermal (M3T) and the adopted Mavic 2 Enterprise."
+        },
+        {
+          "as_written": "Skydio X10",
+          "type": "skydio-x10",
+          "quantity": 5,
+          "cost": 22000,
+          "source": "report-2025",
+          "page": 27
+        },
+        {
+          "as_written": "Sky Hero Loki MkII",
+          "type": "sky-hero-loki-mk2",
+          "quantity": 2,
+          "cost": 10000,
+          "source": "report-2025",
+          "page": 27
+        },
+        {
+          "as_written": "DJI Mavic Mini",
+          "type": null,
+          "quantity": 4,
+          "cost": 1200,
+          "source": "report-2025",
+          "page": 27,
+          "notes": "A product line with several generations and no model number."
+        },
+        {
+          "as_written": "DJI Avata",
+          "type": "dji-avata",
+          "quantity": 5,
+          "cost": 1200,
+          "source": "report-2025",
+          "page": 27
+        },
+        {
+          "as_written": "DJI Neo",
+          "type": "dji-neo",
+          "quantity": 1,
+          "cost": 400,
+          "source": "report-2025",
+          "page": 27
+        }
+      ],
+      "complaints": {
+        "source": "staff-2026-03-16",
+        "page": 25,
+        "quote": "no formal complaints related to military equipment were filed with the Police Department"
+      },
+      "audits_violations": {
+        "source": "staff-2026-03-16",
+        "page": 25,
+        "quote": "There were no violations of department policy related to the deployment of military equipment by department personnel."
+      },
+      "sources": [
+        "report-2025",
+        "staff-2026-03-16",
+        "report-2025-posted",
+        "page-4614-2026-02-13"
+      ],
+      "notes": "Released: linked from page 4614 in the Wayback capture of 2/13/2026 00:38 UTC (2/12/2026 Pacific). The drone rows and prices repeat the 2024 report's."
+    }
+  ],
+  "results": [
+    {
+      "element": "report_on_time",
+      "subject": {
+        "id": "report-cy2025"
+      },
+      "outcome": "met",
+      "evidence": [
+        {
+          "source": "minutes-2026-03-16"
+        }
+      ],
+      "checked": "2026-12-21"
+    },
+    {
+      "element": "report_use_summary",
+      "subject": {
+        "id": "report-cy2025"
+      },
+      "outcome": "partial",
+      "evidence": [
+        {
+          "source": "report-2025",
+          "page": 27,
+          "quote": "UAS/Drones and robots were utilized to enhance the Department's mission of protecting lives and property when other means and resources are not available or less effective."
+        }
+      ],
+      "checked": "2026-12-21",
+      "notes": "One paragraph for all drones and robots, listing purposes with no counts and no model; the same words every year."
+    },
+    {
+      "element": "report_complaints",
+      "subject": {
+        "id": "report-cy2025"
+      },
+      "outcome": "met",
+      "evidence": [
+        {
+          "source": "staff-2026-03-16",
+          "page": 25
+        }
+      ],
+      "checked": "2026-12-21",
+      "notes": "Counts only 'formal' complaints."
+    },
+    {
+      "element": "report_audits_violations",
+      "subject": {
+        "id": "report-cy2025"
+      },
+      "outcome": "met",
+      "evidence": [
+        {
+          "source": "staff-2026-03-16",
+          "page": 25,
+          "quote": "There were no violations of department policy related to the deployment of military equipment by department personnel."
+        }
+      ],
+      "checked": "2026-12-21"
+    },
+    {
+      "element": "report_costs",
+      "subject": {
+        "id": "report-cy2025"
+      },
+      "outcome": "partial",
+      "facts": {
+        "per_type": "acquisition cost per row",
+        "annual": "Varies. Ranges from $1000-$2500",
+        "funding": "operating budget",
+        "includes_personnel": false
+      },
+      "evidence": [
+        {
+          "source": "report-2025",
+          "page": 27
+        }
+      ],
+      "checked": "2026-12-21",
+      "notes": "No yearly total for any model and no personnel or training cost."
+    },
+    {
+      "element": "report_quantity_possessed",
+      "subject": {
+        "id": "report-cy2025"
+      },
+      "outcome": "partial",
+      "evidence": [
+        {
+          "source": "report-2025",
+          "page": 27
+        }
+      ],
+      "checked": "2026-12-21",
+      "notes": "'DJ Mavik M3T/M2 Enterprise' counts two models in one row, and 'DJI Mavic Mini' names no model."
+    },
+    {
+      "element": "report_quantity_possessed",
+      "subject": {
+        "id": "report-cy2025",
+        "type": "dji-mavic-3-thermal"
+      },
+      "outcome": "not_met",
+      "evidence": [
+        {
+          "source": "report-2025",
+          "page": 27
+        }
+      ],
+      "checked": "2026-12-21",
+      "notes": "Counted together with another model in one row of six."
+    },
+    {
+      "element": "report_quantity_possessed",
+      "subject": {
+        "id": "report-cy2025",
+        "type": "dji-mavic-2-enterprise"
+      },
+      "outcome": "not_met",
+      "evidence": [
+        {
+          "source": "report-2025",
+          "page": 27
+        }
+      ],
+      "checked": "2026-12-21",
+      "notes": "Counted together with another model in one row of six."
+    },
+    {
+      "element": "report_quantity_sought",
+      "subject": {
+        "id": "report-cy2025"
+      },
+      "outcome": "not_met",
+      "evidence": [
+        {
+          "source": "staff-2026-03-16",
+          "page": 25,
+          "quote": "the Police Department plans to retire three (3) unmanned aerial system (UAS) devices, and acquire four (4) new devices"
+        }
+      ],
+      "checked": "2026-12-21",
+      "notes": "A count with no model (decision type_is_model)."
+    },
+    {
+      "element": "report_posted",
+      "subject": {
+        "id": "report-cy2025"
+      },
+      "outcome": "met",
+      "evidence": [
+        {
+          "source": "page-4614-2026-12-21"
+        },
+        {
+          "source": "report-2025-posted"
+        }
+      ],
+      "checked": "2026-12-21"
+    },
+    {
+      "element": "community_meeting",
+      "subject": {
+        "id": "report-cy2025"
+      },
+      "outcome": "not_met",
+      "facts": {
+        "was_governing_body_hearing": true,
+        "on_consent": true
+      },
+      "evidence": [
+        {
+          "source": "page-4614-2026-02-13",
+          "quote": "at which time members of the public may discuss and ask questions."
+        },
+        {
+          "source": "minutes-2026-03-16"
+        }
+      ],
+      "checked": "2026-12-21",
+      "notes": "No separate community meeting found. The Council hearing the page pointed to came at least 32 days after the report was released."
+    },
+    {
+      "element": "report_count_mismatch",
+      "subject": {
+        "id": "report-cy2025"
+      },
+      "outcome": "met",
+      "facts": {
+        "report_value": 24,
+        "other_value": 16,
+        "other_source": "smpd-annual-report-2025"
+      },
+      "evidence": [
+        {
+          "source": "report-2025",
+          "page": 27
+        },
+        {
+          "source": "smpd-annual-report-2025",
+          "page": 35,
+          "quote": "Drones: 16"
+        }
+      ],
+      "checked": "2026-12-21",
+      "notes": "The page does not say whether 16 counts every Department drone."
+    },
+    {
+      "element": "renewal_vote",
+      "subject": {
+        "id": "review-2026"
+      },
+      "outcome": "not_met",
+      "facts": {
+        "instrument": "motion",
+        "on_consent": true,
+        "action": "approve the report"
+      },
+      "evidence": [
+        {
+          "source": "minutes-2026-03-16",
+          "quote": "Approve the Annual Military Equipment Report per California State Assembly Bill No. 481."
+        }
+      ],
+      "checked": "2026-12-21",
+      "notes": "A report approved with no vote on renewing the ordinance; the ordinance's Section 5 itself promises that vote."
+    },
+    {
+      "element": "renewal_per_type_determination",
+      "subject": {
+        "id": "review-2026"
+      },
+      "outcome": "not_met",
+      "evidence": [
+        {
+          "source": "minutes-2026-03-16"
+        }
+      ],
+      "checked": "2026-12-21",
+      "notes": "No determination on any type."
+    }
+  ]
+}

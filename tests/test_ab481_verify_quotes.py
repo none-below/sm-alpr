@@ -9,7 +9,6 @@ finds an HTML source by sha256 in a --docs directory.
 
 import gzip
 import hashlib
-import json
 import sys
 from pathlib import Path
 
@@ -70,8 +69,6 @@ def test_record_quotes_checked_against_a_local_copy(tmp_path):
             {"element": "c", "evidence": [{"source": "live", "quote": "anything"}]},
         ],
     }
-    path = tmp_path / "rec.json"
-    path.write_text(json.dumps(rec))
-    rows = vq.check_record(path, vq.Docs(tmp_path / "cache", [docs], fetch=False, ocr=False))
+    rows = vq.check_record("example-pd", rec, vq.Docs(tmp_path / "cache", [docs], fetch=False, ocr=False))
     assert [r["status"] for r in rows] == ["exact", "missing", "no_copy"]
     assert rows[1]["where"] == "results[1] b"

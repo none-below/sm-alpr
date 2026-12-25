@@ -1,0 +1,433 @@
+{
+  "schema": "ab481-layer/1",
+  "about": "The annual report for 2024: the document, the Council item it went to, and that year's review of the ordinance.",
+  "sources": [
+    {
+      "id": "staff-2025-03-17",
+      "kind": "staff_report",
+      "title": "Agenda report for consent item 7: the annual military equipment report for 2024",
+      "date": "2025-03-17",
+      "url": "https://sanmateo.primegov.com/Public/CompiledDocument?meetingTemplateId=9455&compileOutputType=1",
+      "archive": {
+        "sha256": "5b0f770e95d335e049fea4d02e0146901771cf4b96b0f6c332adba54089f7f6f",
+        "fetched": "2026-12-13"
+      },
+      "meeting": "cc-2025-03-17",
+      "item": "7"
+    },
+    {
+      "id": "report-2024",
+      "kind": "annual_report",
+      "title": "Annual Military Equipment Report for Calendar Year 2024 (attachment to item 7)",
+      "date": "2025-03-17",
+      "url": "https://sanmateo.primegov.com/Public/CompiledDocument?meetingTemplateId=9455&compileOutputType=1",
+      "archive": {
+        "sha256": "5b0f770e95d335e049fea4d02e0146901771cf4b96b0f6c332adba54089f7f6f",
+        "fetched": "2026-12-13"
+      },
+      "meeting": "cc-2025-03-17",
+      "item": "7"
+    },
+    {
+      "id": "minutes-2025-03-17",
+      "kind": "minutes",
+      "title": "Council minutes, March 17, 2025, as placed for approval in the April 7, 2025 packet",
+      "date": "2025-03-17",
+      "url": "https://sanmateo.primegov.com/Public/CompiledDocument?meetingTemplateId=9465&compileOutputType=1",
+      "archive": {
+        "sha256": "6ea3dbc8bad4ae1d243eee4b0e638d56effc1b7527737f239e600948edc2a915",
+        "fetched": "2026-12-13"
+      },
+      "meeting": "cc-2025-03-17",
+      "notes": "Pages 25 to 26 of the 4/7/2025 compiled packet."
+    }
+  ],
+  "meetings": [
+    {
+      "id": "cc-2025-03-17",
+      "body": "City Council",
+      "date": "2025-03-17",
+      "type": "regular",
+      "portal_meeting": "1931",
+      "items": [
+        {
+          "item": "7",
+          "title": "Approve the Annual Military Equipment Report per California State Assembly Bill No. 481.",
+          "on_consent": true,
+          "public_comment": 0,
+          "sources": [
+            "staff-2025-03-17",
+            "report-2024"
+          ]
+        }
+      ],
+      "sources": [
+        "minutes-2025-03-17"
+      ]
+    }
+  ],
+  "renewal_events": [
+    {
+      "id": "review-2025",
+      "meeting": "cc-2025-03-17",
+      "item": "7",
+      "instrument": "motion",
+      "annual_report": "report-cy2024",
+      "types_named": [],
+      "sources": [
+        "minutes-2025-03-17"
+      ],
+      "notes": "The Council's only yearly action on the ordinance: a consent motion approving the annual report. The item and the motion say nothing of renewing the ordinance."
+    }
+  ],
+  "annual_reports": [
+    {
+      "id": "report-cy2024",
+      "year": 2024,
+      "submitted": {
+        "meeting": "cc-2025-03-17",
+        "item": "7"
+      },
+      "equipment_reported": [
+        {
+          "as_written": "Matrice M30",
+          "type": "dji-matrice-30t",
+          "quantity": 1,
+          "cost": 15000,
+          "source": "report-2024",
+          "page": 98,
+          "notes": "Matched by the 3/20/2023 quote, which names the Matrice 30T."
+        },
+        {
+          "as_written": "DJ Mavik M3T/M2 Enterprise",
+          "type": null,
+          "quantity": 6,
+          "cost": 6500,
+          "source": "report-2024",
+          "page": 98,
+          "notes": "One row for two models: the Mavic 3 Thermal (M3T) and the adopted Mavic 2 Enterprise."
+        },
+        {
+          "as_written": "Skydio X10",
+          "type": "skydio-x10",
+          "quantity": 5,
+          "cost": 22000,
+          "source": "report-2024",
+          "page": 98
+        },
+        {
+          "as_written": "Sky Hero Loki MkII",
+          "type": "sky-hero-loki-mk2",
+          "quantity": 2,
+          "cost": 10000,
+          "source": "report-2024",
+          "page": 98
+        },
+        {
+          "as_written": "DJI Mavic Mini",
+          "type": null,
+          "quantity": 4,
+          "cost": 1200,
+          "source": "report-2024",
+          "page": 98,
+          "notes": "A product line with several generations and no model number."
+        },
+        {
+          "as_written": "DJI Avata",
+          "type": "dji-avata",
+          "quantity": 5,
+          "cost": 1200,
+          "source": "report-2024",
+          "page": 98
+        },
+        {
+          "as_written": "DJI Neo",
+          "type": "dji-neo",
+          "quantity": 1,
+          "cost": 400,
+          "source": "report-2024",
+          "page": 98
+        }
+      ],
+      "complaints": {
+        "source": "staff-2025-03-17",
+        "page": 96,
+        "quote": "no complaints related to military equipment were received by the Police Department"
+      },
+      "audits_violations": {
+        "source": "staff-2025-03-17",
+        "page": 96,
+        "quote": "There were no violations of department policy related to the deployment of military equipment by department personnel."
+      },
+      "sources": [
+        "report-2024",
+        "staff-2025-03-17"
+      ],
+      "notes": "The staff report says it was posted at least 30 days before the meeting; no capture of page 4614 between 11/12/2024 and 2/13/2026 exists to show it."
+    }
+  ],
+  "equipment_events": [
+    {
+      "id": "pal-donation-2025",
+      "kind": "donation",
+      "date": "2025-03-17",
+      "date_basis": "scheduled",
+      "counterparty": "San Mateo Police Activities League",
+      "equipment": [
+        {
+          "as_written": "two UAS devices",
+          "type": null,
+          "quantity": 2,
+          "source": "staff-2025-03-17",
+          "page": 96
+        }
+      ],
+      "sources": [
+        {
+          "source": "staff-2025-03-17",
+          "page": 96,
+          "quote": "the Police Activities League (PAL) will receive a donation to include two UAS devices which will be used to offer educational and enrichment programs for local youth. These devices will be kept at the Police Department but will belong to PAL."
+        }
+      ],
+      "notes": "As the 2024 report's staff report states it; no Council item on the donation was found."
+    }
+  ],
+  "results": [
+    {
+      "element": "report_on_time",
+      "subject": {
+        "id": "report-cy2024"
+      },
+      "outcome": "not_met",
+      "evidence": [
+        {
+          "source": "minutes-2025-03-17"
+        }
+      ],
+      "checked": "2026-12-21",
+      "notes": "Reached the Council 378 days after the previous report (decision annual_timing)."
+    },
+    {
+      "element": "report_use_summary",
+      "subject": {
+        "id": "report-cy2024"
+      },
+      "outcome": "partial",
+      "evidence": [
+        {
+          "source": "report-2024",
+          "page": 98,
+          "quote": "UAS/Drones and robots were utilized to enhance the Department's mission of protecting lives and property when other means and resources are not available or less effective."
+        }
+      ],
+      "checked": "2026-12-21",
+      "notes": "One paragraph for all drones and robots, listing purposes with no counts and no model; the same words every year."
+    },
+    {
+      "element": "report_complaints",
+      "subject": {
+        "id": "report-cy2024"
+      },
+      "outcome": "met",
+      "evidence": [
+        {
+          "source": "staff-2025-03-17",
+          "page": 96
+        }
+      ],
+      "checked": "2026-12-21"
+    },
+    {
+      "element": "report_audits_violations",
+      "subject": {
+        "id": "report-cy2024"
+      },
+      "outcome": "met",
+      "evidence": [
+        {
+          "source": "staff-2025-03-17",
+          "page": 96,
+          "quote": "There were no violations of department policy related to the deployment of military equipment by department personnel."
+        }
+      ],
+      "checked": "2026-12-21"
+    },
+    {
+      "element": "report_costs",
+      "subject": {
+        "id": "report-cy2024"
+      },
+      "outcome": "partial",
+      "facts": {
+        "per_type": "acquisition cost per row",
+        "annual": "Varies. Ranges from $1000-$2500",
+        "funding": "operating budget",
+        "includes_personnel": false
+      },
+      "evidence": [
+        {
+          "source": "report-2024",
+          "page": 98
+        }
+      ],
+      "checked": "2026-12-21",
+      "notes": "No yearly total for any model and no personnel or training cost."
+    },
+    {
+      "element": "report_quantity_possessed",
+      "subject": {
+        "id": "report-cy2024"
+      },
+      "outcome": "partial",
+      "evidence": [
+        {
+          "source": "report-2024",
+          "page": 98
+        }
+      ],
+      "checked": "2026-12-21",
+      "notes": "'DJ Mavik M3T/M2 Enterprise' counts two models in one row, and 'DJI Mavic Mini' names no model."
+    },
+    {
+      "element": "report_quantity_possessed",
+      "subject": {
+        "id": "report-cy2024",
+        "type": "dji-mavic-3-thermal"
+      },
+      "outcome": "not_met",
+      "evidence": [
+        {
+          "source": "report-2024",
+          "page": 98,
+          "quote": "DJ Mavik M3T/M2 Enterprise"
+        }
+      ],
+      "checked": "2026-12-21",
+      "notes": "Counted together with another model in one row of six."
+    },
+    {
+      "element": "report_quantity_possessed",
+      "subject": {
+        "id": "report-cy2024",
+        "type": "dji-mavic-2-enterprise"
+      },
+      "outcome": "not_met",
+      "evidence": [
+        {
+          "source": "report-2024",
+          "page": 98,
+          "quote": "DJ Mavik M3T/M2 Enterprise"
+        }
+      ],
+      "checked": "2026-12-21",
+      "notes": "Counted together with another model in one row of six."
+    },
+    {
+      "element": "report_quantity_sought",
+      "subject": {
+        "id": "report-cy2024"
+      },
+      "outcome": "met",
+      "evidence": [
+        {
+          "source": "staff-2025-03-17",
+          "page": 96,
+          "quote": "the Police Department does not have any plans to acquire additional military equipment"
+        },
+        {
+          "source": "staff-2026-03-16",
+          "page": 25,
+          "quote": "No new items of military equipment were acquired in 2025."
+        }
+      ],
+      "checked": "2026-12-21"
+    },
+    {
+      "element": "report_posted",
+      "subject": {
+        "id": "report-cy2024"
+      },
+      "outcome": "not_met",
+      "evidence": [
+        {
+          "source": "page-4614-2026-12-21"
+        },
+        {
+          "source": "page-4614-2026-02-13"
+        }
+      ],
+      "checked": "2026-12-21",
+      "notes": "Not linked in any capture of page 4614; the page links only the 2025 report."
+    },
+    {
+      "element": "community_meeting",
+      "subject": {
+        "id": "report-cy2024"
+      },
+      "outcome": "indeterminate",
+      "facts": {
+        "was_governing_body_hearing": true,
+        "on_consent": true
+      },
+      "evidence": [
+        {
+          "source": "minutes-2025-03-17"
+        }
+      ],
+      "checked": "2026-12-21",
+      "notes": "No separate community meeting found; the Council heard the report on consent. Its release date is not proven, so the 30 days cannot be checked."
+    },
+    {
+      "element": "no_complaints_no_channel",
+      "subject": {
+        "id": "report-cy2024"
+      },
+      "outcome": "met",
+      "evidence": [
+        {
+          "source": "staff-2025-03-17",
+          "page": 96
+        },
+        {
+          "source": "page-4614-2024-11-12"
+        }
+      ],
+      "checked": "2026-12-21",
+      "notes": "The only capture of page 4614 in 2024 names no contact or route."
+    },
+    {
+      "element": "renewal_vote",
+      "subject": {
+        "id": "review-2025"
+      },
+      "outcome": "not_met",
+      "facts": {
+        "instrument": "motion",
+        "on_consent": true,
+        "action": "approve the report"
+      },
+      "evidence": [
+        {
+          "source": "minutes-2025-03-17",
+          "quote": "Approve the Annual Military Equipment Report per California State Assembly Bill No. 481."
+        }
+      ],
+      "checked": "2026-12-21",
+      "notes": "A report approved with no vote on renewing the ordinance; the ordinance's Section 5 itself promises that vote."
+    },
+    {
+      "element": "renewal_per_type_determination",
+      "subject": {
+        "id": "review-2025"
+      },
+      "outcome": "not_met",
+      "evidence": [
+        {
+          "source": "minutes-2025-03-17"
+        }
+      ],
+      "checked": "2026-12-21",
+      "notes": "No determination on any type."
+    }
+  ]
+}

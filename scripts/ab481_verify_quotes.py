@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # SPDX-FileCopyrightText: 2026 zero-below
 """
-AB 481 quote check: confirm that every `quote` in an agency file is in the
-document it cites, on the page it cites.
+AB 481 quote check: confirm that every `quote` in an agency's merged record is
+in the document it cites, on the page it cites.
 
-  uv run python scripts/ab481_verify_quotes.py                 # every agency file
-  uv run python scripts/ab481_verify_quotes.py assets/ab481/agencies/san-mateo/san-mateo-pd.json
+  uv run python scripts/ab481_verify_quotes.py                 # every agency
+  uv run python scripts/ab481_verify_quotes.py san-mateo-pd    # one or more, by key
   uv run python scripts/ab481_verify_quotes.py --docs ~/pdfs   # use local copies first
 
 ab481_store.py checks that a cite names a real source. This checks the text.
@@ -53,8 +53,9 @@ import urllib.request
 from html.parser import HTMLParser
 from pathlib import Path
 
+import ab481_store as store
+
 ROOT = Path(__file__).resolve().parent.parent
-AGENCIES = ROOT / "assets" / "ab481" / "agencies"
 CACHE = Path.home() / ".cache" / "sm-alpr" / "ab481-docs"
 USER_AGENT = "sm-alpr ab481_verify_quotes (public-records research; github.com/none-below/sm-alpr)"
 
@@ -346,15 +347,13 @@ def cites(rec: dict):
             yield from walk(x, f"{sec}[{i}] {label}".strip())
 
 
-def check_record(path: Path, docs: Docs) -> list[dict]:
-    rec = json.loads(path.read_text())
+def check_record(key: str, rec: dict, docs: Docs) -> list[dict]:
     sources = {s["id"]: s for s in rec.get("sources", [])}
     located: dict[str, tuple[Path | None, str]] = {}
     rows = []
     for where, c in cites(rec):
         sid, quote, page = c["source"], c["quote"], c.get("page")
-        row = {"file": str(path.relative_to(ROOT)) if path.is_relative_to(ROOT) else str(path),
-               "where": where, "source": sid, "page": page, "quote": quote}
+        row = {"agency": key, "where": where, "source": sid, "page": page, "quote": quote}
         rows.append(row)
         if sid not in sources:
             row["status"] = "error: unknown source"
@@ -382,7 +381,7 @@ def check_record(path: Path, docs: Docs) -> list[dict]:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("records", nargs="*", type=Path, help="agency files (default: all)")
+    ap.add_argument("agencies", nargs="*", help="agency keys, e.g. san-mateo-pd (default: all)")
     ap.add_argument("--cache", type=Path, default=CACHE)
     ap.add_argument("--docs", type=Path, action="append", default=[],
                     help="a directory of local copies, matched by sha256 (repeatable)")
@@ -396,8 +395,12 @@ def main() -> int:
         print("needs pdftotext (poppler)", file=sys.stderr)
         return 2
     docs = Docs(a.cache, a.docs, not a.no_fetch, not a.no_ocr)
-    paths = [p.resolve() for p in a.records] or sorted(AGENCIES.rglob("*.json"))
-    rows = [r for p in paths for r in check_record(p, docs)]
+    records = store.load_agencies()
+    unknown = [k for k in a.agencies if k not in records]
+    if unknown:
+        print(f"no agency folder for {', '.join(unknown)}", file=sys.stderr)
+        return 2
+    rows = [r for k in a.agencies or records for r in check_record(k, records[k], docs)]
 
     if a.json:
         print(json.dumps(rows, indent=1))
@@ -405,7 +408,7 @@ def main() -> int:
         # one line per distinct (source, page, quote), however many cites repeat it
         groups: dict[tuple, list[dict]] = {}
         for r in rows:
-            groups.setdefault((r["file"], r["source"], str(r["page"]), r["quote"]), []).append(r)
+            groups.setdefault((r["agency"], r["source"], str(r["page"]), r["quote"]), []).append(r)
         for (_, sid, page, quote), rs in groups.items():
             st = rs[0]["status"]
             if st in ("exact", "table", "ocr") and not a.verbose:

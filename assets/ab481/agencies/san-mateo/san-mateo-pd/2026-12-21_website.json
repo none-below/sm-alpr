@@ -1,0 +1,198 @@
+{
+  "schema": "ab481-layer/1",
+  "about": "What the City's military equipment page linked, by capture date, and the search for a complaint route.",
+  "sources": [
+    {
+      "id": "page-4614-2023-03-31",
+      "kind": "web_capture",
+      "title": "City page 4614, Military Equipment, Wayback capture (links the 2022 report)",
+      "date": "2023-03-31",
+      "url": "https://web.archive.org/web/20230331061041/https://www.cityofsanmateo.org/4614/Military-Equipment",
+      "notes": "06:10 UTC, which is 11:10 PM Pacific on 3/30/2023."
+    },
+    {
+      "id": "page-4614-2023-11-14",
+      "kind": "web_capture",
+      "title": "City page 4614, Military Equipment, Wayback capture",
+      "date": "2023-11-14",
+      "url": "https://web.archive.org/web/20231114114841/https://www.cityofsanmateo.org/4614/Military-Equipment"
+    },
+    {
+      "id": "page-4614-2024-11-12",
+      "kind": "web_capture",
+      "title": "City page 4614, Military Equipment, Wayback capture (links only the 2023 report)",
+      "date": "2024-11-12",
+      "url": "https://web.archive.org/web/20241112182503/https://www.cityofsanmateo.org/4614/Military-Equipment"
+    },
+    {
+      "id": "page-4614-2026-02-13",
+      "kind": "web_capture",
+      "title": "City page 4614, Military Equipment, Wayback capture (links only the 2025 report)",
+      "date": "2026-02-13",
+      "url": "https://web.archive.org/web/20260213003815/https://www.cityofsanmateo.org/4614/Military-Equipment",
+      "notes": "00:38 UTC, which is 4:38 PM Pacific on 2/12/2026."
+    },
+    {
+      "id": "page-4614-2026-12-21",
+      "kind": "web_capture",
+      "title": "City page 4614, Military Equipment, as fetched and saved to the Wayback Machine",
+      "date": "2026-12-21",
+      "url": "https://web.archive.org/web/20261221231721/https://www.cityofsanmateo.org/4614/Military-Equipment",
+      "found_at": "https://www.cityofsanmateo.org/4614/Military-Equipment",
+      "archive": {
+        "wayback": "https://web.archive.org/web/20261221231721/https://www.cityofsanmateo.org/4614/Military-Equipment",
+        "sha256": "d95fca7c3ba81a36fec9f6ec899bc5f81c176d179bb1ba7eb7521a550df479d7",
+        "fetched": "2026-12-21"
+      },
+      "notes": "Links the Military Equipment Policy (DocumentCenter 87368) and the 2025 report (102010) only. Its only complaint link is the site menu's general 'Write Kudos or Complaints' page (/4338)."
+    },
+    {
+      "id": "policy-file-87368",
+      "kind": "policy",
+      "title": "The file page 4614 links as the Military Equipment Policy (DocumentCenter 87368)",
+      "date": "2023-03-09",
+      "url": "https://www.cityofsanmateo.org/DocumentCenter/View/87368/Draft-Policy-709---Military-Equipment",
+      "found_at": "https://www.cityofsanmateo.org/4614/Military-Equipment",
+      "archive": {
+        "wayback": "https://web.archive.org/web/20261221231739/https://www.cityofsanmateo.org/DocumentCenter/View/87368/Policy-709---Military-Equipment?bidId=",
+        "sha256": "218dc48d4afc2a5b7b3674677c70deda63661941d7ce9f1b094c4d098cd02a7b",
+        "fetched": "2026-12-13"
+      },
+      "file_dates": {
+        "created": "2023-03-09"
+      },
+      "notes": "15 pages. Stops partway through Attachment A item 11 (40mm launchers), at 11.a.ii; the adopted text goes on (Ordinance No. 2022-5, page 17)."
+    },
+    {
+      "id": "city-site-search-2026-12-21",
+      "kind": "web_capture",
+      "title": "City site search for 'military equipment', 'military equipment complaint' and 'AB 481'",
+      "date": "2026-12-21",
+      "url": "https://www.cityofsanmateo.org/Search?searchPhrase=military%20equipment",
+      "notes": "The search page fills its results by script; fetched without one it shows none, so this is not a capture of an empty result."
+    }
+  ],
+  "searches": [
+    {
+      "id": "search-complaint-route",
+      "date": "2026-12-21",
+      "kind": "complaint_channel",
+      "looking_for": "A published route for military equipment complaints or concerns",
+      "elements": [
+        "complaint_channel_published"
+      ],
+      "terms": [
+        "military equipment",
+        "AB 481",
+        "Assembly Bill 481",
+        "7070",
+        "7071",
+        "7072",
+        "complaint",
+        "concern"
+      ],
+      "places": [
+        {
+          "where": "agency_site",
+          "url": "https://www.cityofsanmateo.org/4614/Military-Equipment",
+          "result": "nothing",
+          "capture": "page-4614-2026-12-21"
+        },
+        {
+          "where": "agency_site_search",
+          "url": "https://www.cityofsanmateo.org/Search",
+          "query": "military equipment complaint",
+          "result": "error",
+          "capture": "city-site-search-2026-12-21"
+        },
+        {
+          "where": "wayback",
+          "url": "https://web.archive.org/web/*/cityofsanmateo.org/4614*",
+          "result": "found"
+        }
+      ],
+      "found": [
+        "page-4614-2022-03-20",
+        "page-4614-2023-03-31",
+        "page-4614-2026-02-13"
+      ],
+      "notes": "Page 4614 named an officer to contact in the captures of 3/2022, 3/2023 and 2/2026, and no one in those of 11/2023, 11/2024 and 12/2026. The site search renders by script, so it could not be read."
+    }
+  ],
+  "results": [
+    {
+      "element": "policy_posted",
+      "outcome": "partial",
+      "facts": {
+        "url": "https://www.cityofsanmateo.org/DocumentCenter/View/87368/Draft-Policy-709---Military-Equipment",
+        "found": true,
+        "complete": false
+      },
+      "evidence": [
+        {
+          "source": "page-4614-2026-12-21"
+        },
+        {
+          "source": "policy-file-87368",
+          "page": 15
+        }
+      ],
+      "checked": "2026-12-21",
+      "notes": "The linked file, created 3/9/2023, stops partway through Attachment A item 11. The full adopted text is in the law library, which page 4614 does not link. The Department's manual (Policy 706) stops at the same line."
+    },
+    {
+      "element": "complaint_channel_published",
+      "outcome": "partial",
+      "facts": {
+        "route": "form",
+        "scope": "general_complaints",
+        "as_written": "Write Kudos or Complaints"
+      },
+      "evidence": [
+        {
+          "source": "page-4614-2026-12-21"
+        }
+      ],
+      "searches": [
+        "search-complaint-route"
+      ],
+      "checked": "2026-12-21",
+      "notes": "Page 4614 names no contact or route for military equipment concerns; the site menu links the City's general 'Write Kudos or Complaints' page. Earlier versions of the page named an officer to contact (3/2022, 3/2023, 2/2026)."
+    },
+    {
+      "element": "posted_only_in_packet",
+      "outcome": "met",
+      "facts": {
+        "documents": [
+          {
+            "document": "report-cy2022",
+            "where_found": "4/17/2023 Council packet",
+            "agency_site_links": "404"
+          },
+          {
+            "document": "report-cy2023",
+            "where_found": "3/4/2024 Council packet",
+            "agency_site_links": "404"
+          },
+          {
+            "document": "report-cy2024",
+            "where_found": "3/17/2025 Council packet",
+            "agency_site_links": false
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "source": "page-4614-2026-12-21"
+        },
+        {
+          "source": "report-2022-link-404"
+        },
+        {
+          "source": "report-2023-link-404"
+        }
+      ],
+      "checked": "2026-12-21"
+    }
+  ]
+}

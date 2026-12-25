@@ -1,0 +1,140 @@
+{
+  "schema": "ab481-layer/1",
+  "about": "The March 2023 drone contract.",
+  "sources": [
+    {
+      "id": "staff-2023-03-20",
+      "kind": "council_item",
+      "title": "Agenda report for consent item 12: Axon Air drone program, Amendment No. 2 to the Axon agreement",
+      "date": "2023-03-20",
+      "url": "https://sanmateo.primegov.com/Public/CompiledDocument?meetingTemplateId=6807&compileOutputType=1",
+      "archive": {
+        "sha256": "6ddef2945f2362e74258c48163933dd6d838366c39109db7b4c2f346188c7fb2",
+        "fetched": "2026-12-13"
+      },
+      "meeting": "cc-2023-03-20",
+      "item": "12"
+    },
+    {
+      "id": "quote-q438788",
+      "kind": "purchase_record",
+      "title": "Axon quote Q-438788, part of Amendment No. 2: pricing table with drone models and quantities",
+      "date": "2023-01-26",
+      "url": "https://sanmateo.primegov.com/Public/CompiledDocument?meetingTemplateId=6807&compileOutputType=1",
+      "archive": {
+        "sha256": "6ddef2945f2362e74258c48163933dd6d838366c39109db7b4c2f346188c7fb2",
+        "fetched": "2026-12-13"
+      },
+      "meeting": "cc-2023-03-20",
+      "item": "12"
+    },
+    {
+      "id": "minutes-2023-03-20",
+      "kind": "minutes",
+      "title": "Council minutes, March 20, 2023, as placed for approval in the April 3, 2023 packet",
+      "date": "2023-03-20",
+      "url": "https://sanmateo.primegov.com/Public/CompiledDocument?meetingTemplateId=6817&compileOutputType=1",
+      "archive": {
+        "sha256": "fe2f3cf669de383b170dd156f703b6b43fe3e362dccfad3daa421e984bf15b97",
+        "fetched": "2026-12-13"
+      },
+      "meeting": "cc-2023-03-20",
+      "notes": "Pages 8 to 9 of the 4/3/2023 compiled packet; PrimeGov lists no separate minutes file for 3/20/2023."
+    }
+  ],
+  "meetings": [
+    {
+      "id": "cc-2023-03-20",
+      "body": "City Council",
+      "date": "2023-03-20",
+      "type": "regular",
+      "portal_meeting": "1401",
+      "items": [
+        {
+          "item": "12",
+          "title": "Axon Air Unmanned Aerial Systems Program",
+          "on_consent": true,
+          "public_comment": 0,
+          "sources": [
+            "staff-2023-03-20",
+            "quote-q438788"
+          ]
+        }
+      ],
+      "sources": [
+        "minutes-2023-03-20"
+      ]
+    }
+  ],
+  "equipment_events": [
+    {
+      "id": "axon-air-2023",
+      "kind": "contract",
+      "date": "2023-03-20",
+      "vendor": "Axon Enterprise, Inc.",
+      "amount": 110575.95,
+      "meeting": "cc-2023-03-20",
+      "equipment": [
+        {
+          "as_written": "AXON AIR, DJI MATRICE 30T (NA) SP PLUS",
+          "type": "dji-matrice-30t",
+          "quantity": 1,
+          "source": "quote-q438788",
+          "page": 109
+        },
+        {
+          "as_written": "MAVIC 3 THERMAL (NA)SP PLUS",
+          "type": "dji-mavic-3-thermal",
+          "quantity": 2,
+          "source": "quote-q438788",
+          "page": 109
+        }
+      ],
+      "sources": [
+        {
+          "source": "staff-2023-03-20",
+          "page": 103,
+          "quote": "The Police Department currently owns four (4) UAS devices."
+        },
+        {
+          "source": "quote-q438788",
+          "page": 109
+        },
+        {
+          "source": "minutes-2023-03-20",
+          "page": 9,
+          "quote": "Approve Amendment No. 2 to the master services and purchasing agreement with Axon Enterprise, Inc., to provide an unmanned aerial systems program for a five-year term in the amount of $110,575.95"
+        }
+      ],
+      "notes": "Approved by consent motion. Neither the staff report nor its attachment mentions AB 481 or the military equipment policy."
+    }
+  ],
+  "results": [
+    {
+      "element": "acquisition_after_approval",
+      "subject": {
+        "id": "axon-air-2023"
+      },
+      "outcome": "not_met",
+      "evidence": [
+        {
+          "source": "minutes-2023-03-20"
+        },
+        {
+          "source": "ord-2022-5",
+          "page": 8,
+          "quote": "i. Matrice 210, cost $15,000, quantity 1"
+        },
+        {
+          "source": "manual-2026-11-19",
+          "page": 915
+        }
+      ],
+      "searches": [
+        "search-approval-types"
+      ],
+      "checked": "2026-12-21",
+      "notes": "No approval covers these models at any date: the contract passed by consent motion, which adopted no military equipment ordinance, and the policy's drone list never changed."
+    }
+  ]
+}

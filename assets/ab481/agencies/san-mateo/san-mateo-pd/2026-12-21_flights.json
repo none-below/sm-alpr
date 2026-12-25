@@ -1,0 +1,190 @@
+{
+  "schema": "ab481-layer/1",
+  "about": "Flight counts from the Department's own publications and its public Skydio feed, with its FAA waivers.",
+  "sources": [
+    {
+      "id": "smpd-annual-report-2025",
+      "kind": "agency_page",
+      "title": "Police Department 2025 Annual Report: Real Time Information Center page",
+      "date": "2026-02-23",
+      "url": "https://www.cityofsanmateo.org/DocumentCenter/View/102082",
+      "archive": {
+        "sha256": "1c999936e57156da289fb5c4441e637a9b6547d45875060f0c12f5a2dc80f163",
+        "fetched": "2026-12-13"
+      },
+      "file_dates": {
+        "created": "2026-02-23"
+      },
+      "notes": "Page 35 of 40."
+    },
+    {
+      "id": "media-release-2025-12-01",
+      "kind": "agency_page",
+      "title": "Police Department media release 20251201-088 on the Real Time Information Center",
+      "date": "2025-12-01",
+      "url": "https://web.archive.org/web/20260831081943/https://www.cityofsanmateo.org/DocumentCenter/View/99846/120125---San-Mateo-Police-Department-Recognizes-Success-of-Real-Time-Information-Center-RTIC",
+      "notes": "The City's own link returned 404 on 12/13/2026; the Wayback copy is the same file."
+    },
+    {
+      "id": "rtic-deck-2026-10-05",
+      "kind": "pra_response",
+      "title": "Police Department presentation to the 10/5/2026 Council study session on the Real Time Information Center",
+      "date": "2026-10-05",
+      "dataset": "assets/san-mateo-public-records/W013663-101526/REAL_TIME_INFORMATION_CENTER.pdf",
+      "archive": {
+        "sha256": "a5387757aec7d0d914a418af1391ea82d84bf4dc38953a21768e974528ee92cc",
+        "fetched": "2026-10-16"
+      },
+      "pra": {
+        "request": "W013663",
+        "answered": "2026-10-16",
+        "response": "records"
+      }
+    },
+    {
+      "id": "faa-91113-2025-00163",
+      "kind": "faa_waiver",
+      "title": "FAA Certificate of Waiver 91.113-2025-00163",
+      "date": "2025-08-06",
+      "dataset": "assets/faa.gov/part91_waivers/91.113-2025-00163.json"
+    },
+    {
+      "id": "faa-91113-2026-00187",
+      "kind": "faa_waiver",
+      "title": "FAA Certificate of Waiver 91.113-2026-00187 (flights beyond the pilot's line of sight)",
+      "date": "2026-03-11",
+      "dataset": "assets/faa.gov/part91_waivers/91.113-2026-00187.json"
+    },
+    {
+      "id": "skydio-flights",
+      "kind": "flight_log",
+      "title": "San Mateo Police Department Skydio flight feed (public ArcGIS layer)",
+      "url": "https://services7.arcgis.com/mnhQTdIYDA7UoY2l/arcgis/rest/services/513083d4-ca53-4a0d-a555-03ab785b594c-production/FeatureServer",
+      "dataset": "assets/cloud.skydio.com/513083d4-ca53-4a0d-a555-03ab785b594c/"
+    }
+  ],
+  "meetings": [
+    {
+      "id": "cc-2026-10-05",
+      "body": "City Council",
+      "date": "2026-10-05",
+      "type": "study_session",
+      "portal_meeting": "2286",
+      "items": [
+        {
+          "item": "1",
+          "title": "Real Time Information Center study session",
+          "sources": [
+            "rtic-deck-2026-10-05"
+          ]
+        }
+      ],
+      "notes": "Informational; no action."
+    }
+  ],
+  "deployments": [
+    {
+      "id": "skydio-feed-2026",
+      "from": "2026-09-15",
+      "to": "2026-12-20",
+      "count": 662,
+      "equipment": [
+        {
+          "as_written": "Skydio (feed names no model)",
+          "type": null
+        }
+      ],
+      "purposes": [
+        {
+          "purpose": "Criminal Investigation",
+          "count": 206
+        },
+        {
+          "purpose": "Call for Service",
+          "count": 181
+        },
+        {
+          "purpose": "Test / Training Flight",
+          "count": 71
+        },
+        {
+          "purpose": "Missing Person / Welfare Check",
+          "count": 63
+        },
+        {
+          "purpose": "Fire / Mutual Aid",
+          "count": 37
+        },
+        {
+          "purpose": "Event Security",
+          "count": 33
+        },
+        {
+          "purpose": "Alarm",
+          "count": 19
+        },
+        {
+          "purpose": "Medical / Rescue",
+          "count": 18
+        },
+        {
+          "purpose": "(blank)",
+          "count": 14
+        },
+        {
+          "purpose": "Traffic / Parking",
+          "count": 12
+        },
+        {
+          "purpose": "other purposes",
+          "count": 8
+        }
+      ],
+      "sources": [
+        {
+          "source": "skydio-flights"
+        }
+      ],
+      "notes": "The public feed starts 9/15/2026. Counts as archived through 12/20/2026."
+    },
+    {
+      "id": "dfr-media-2025",
+      "from": "2025",
+      "to": "2025-11",
+      "count": 974,
+      "sources": [
+        {
+          "source": "media-release-2025-12-01",
+          "quote": "During the most recent reporting period, the DFR Program completed 974 flights in support of public safety operations."
+        }
+      ],
+      "notes": "The release does not give the period's dates; the dock program began in 2025."
+    },
+    {
+      "id": "annual-report-2025-flights",
+      "from": "2025-01-01",
+      "to": "2025-12-31",
+      "count": 2225,
+      "sources": [
+        {
+          "source": "smpd-annual-report-2025",
+          "page": 35,
+          "quote": "Drone Flights: 2,225"
+        }
+      ]
+    },
+    {
+      "id": "rtic-deck-flights",
+      "from": "2024",
+      "to": "2026-10",
+      "count": 3348,
+      "sources": [
+        {
+          "source": "rtic-deck-2026-10-05",
+          "quote": "3,348"
+        }
+      ],
+      "notes": "Total flights on the Department's 10/5/2026 slide, 2024 to 10/2026."
+    }
+  ]
+}

@@ -1,0 +1,445 @@
+{
+  "schema": "ab481-layer/1",
+  "about": "The military equipment policy: the 2022 draft, its two Council hearings, Ordinance 2022-5 and the adopted text.",
+  "sources": [
+    {
+      "id": "staff-2022-04-18",
+      "kind": "staff_report",
+      "title": "Agenda report for item 18: introduction of the military equipment ordinance, with draft Policy 709 and AB 481 attached",
+      "date": "2022-04-18",
+      "url": "https://sanmateo.primegov.com/Public/CompiledDocument?meetingTemplateId=5444&compileOutputType=1",
+      "archive": {
+        "sha256": "5e25b7047d0d2f528077b86945369138482f25b14fb275ca1b8849baa5c0116b",
+        "fetched": "2026-12-13"
+      },
+      "meeting": "cc-2022-04-18",
+      "item": "18"
+    },
+    {
+      "id": "minutes-2022-04-18",
+      "kind": "minutes",
+      "title": "Council minutes, April 18, 2022",
+      "date": "2022-04-18",
+      "url": "https://sanmateo.primegov.com/Public/CompiledDocument?meetingTemplateId=5443&compileOutputType=1",
+      "archive": {
+        "sha256": "428f8e1ef88d171012ec52f3c8eb19bfc4f5518154b2e92943f30afe3bb9828c",
+        "fetched": "2026-12-13"
+      },
+      "meeting": "cc-2022-04-18"
+    },
+    {
+      "id": "ord-2022-5",
+      "kind": "ordinance",
+      "title": "Ordinance No. 2022-5, approving Policy 709 (Military Equipment) and its Attachment A, as adopted",
+      "date": "2022-05-02",
+      "url": "https://law.cityofsanmateo.org/us/ca/cities/san-mateo/ordinances/2022/adopted/2022-5.pdf",
+      "found_at": "https://law.cityofsanmateo.org/us/ca/cities/san-mateo/ordinances/2022/5",
+      "archive": {
+        "sha256": "86c8619c6c416cdd8a4274685bca3f82d563657a5f4e784d39dabdb029b6e683",
+        "fetched": "2026-12-13"
+      }
+    },
+    {
+      "id": "minutes-2022-05-02",
+      "kind": "minutes",
+      "title": "Council minutes, May 2, 2022",
+      "date": "2022-05-02",
+      "url": "https://sanmateo.primegov.com/Public/CompiledDocument?meetingTemplateId=5668&compileOutputType=1",
+      "archive": {
+        "sha256": "b44107d532543651c1bbf450aefc3d765def4c7c5937c889a66900a35a888fa0",
+        "fetched": "2026-12-13"
+      },
+      "meeting": "cc-2022-05-02"
+    },
+    {
+      "id": "page-4614-2022-03-20",
+      "kind": "web_capture",
+      "title": "City page 4614, Military Equipment, Wayback capture (links Draft Policy 709)",
+      "date": "2022-03-20",
+      "url": "https://web.archive.org/web/20220320021117/https://www.cityofsanmateo.org/4614/Military-Equipment",
+      "notes": "02:11 UTC, which is 7:11 PM Pacific on 3/19/2022."
+    }
+  ],
+  "meetings": [
+    {
+      "id": "cc-2022-04-18",
+      "body": "City Council",
+      "date": "2022-04-18",
+      "type": "regular",
+      "portal_meeting": "1126",
+      "items": [
+        {
+          "item": "18",
+          "title": "Ordinance Introduction – Military Equipment Policy",
+          "on_consent": false,
+          "public_comment": 0,
+          "sources": [
+            "staff-2022-04-18"
+          ]
+        }
+      ],
+      "sources": [
+        "minutes-2022-04-18"
+      ]
+    },
+    {
+      "id": "cc-2022-05-02",
+      "body": "City Council",
+      "date": "2022-05-02",
+      "type": "regular",
+      "portal_meeting": "1171",
+      "items": [
+        {
+          "item": "4",
+          "title": "Ordinance Adoption – Military Equipment Policy",
+          "on_consent": true,
+          "public_comment": 0
+        }
+      ],
+      "sources": [
+        "minutes-2022-05-02"
+      ]
+    }
+  ],
+  "policy_versions": [
+    {
+      "id": "p709-2022-proposed",
+      "stage": "proposed",
+      "title": "Draft Policy 709, Military Equipment",
+      "number": "Policy 709",
+      "date": "2022-03-15",
+      "sources": [
+        "staff-2022-04-18",
+        "page-4614-2022-03-20"
+      ],
+      "equipment_listed": [
+        {
+          "as_written": "Matrice 210, cost $15,000, quantity 1",
+          "type": "dji-matrice-210",
+          "category": "c1",
+          "quantity": 1,
+          "cost": 15000,
+          "source": "staff-2022-04-18"
+        },
+        {
+          "as_written": "Mavik II Enterprise, cost $5,000.00, quantity 1",
+          "type": "dji-mavic-2-enterprise",
+          "category": "c1",
+          "quantity": 1,
+          "cost": 5000,
+          "source": "staff-2022-04-18"
+        },
+        {
+          "as_written": "Sky Hero Loki MkII, quantity 2, cost $10,000.00 (for kit of 2)",
+          "type": "sky-hero-loki-mk2",
+          "category": "c1",
+          "quantity": 2,
+          "cost": 10000,
+          "source": "staff-2022-04-18"
+        }
+      ],
+      "notes": "Posted on page 4614 on 3/15/2022 per the 4/18/2022 staff report; attached to that report as Exhibit A to the proposed ordinance."
+    },
+    {
+      "id": "p709-2022-adopted",
+      "stage": "adopted",
+      "title": "Policy 709, Military Equipment (Exhibit A to Ordinance No. 2022-5)",
+      "number": "Policy 709",
+      "date": "2022-05-02",
+      "effective": "2022-06-01",
+      "approved_by": "approve-2022",
+      "supersedes": "p709-2022-proposed",
+      "sources": [
+        "ord-2022-5"
+      ],
+      "equipment_listed": [
+        {
+          "as_written": "Matrice 210, cost $15,000, quantity 1",
+          "type": "dji-matrice-210",
+          "category": "c1",
+          "quantity": 1,
+          "cost": 15000,
+          "page": 8,
+          "source": "ord-2022-5"
+        },
+        {
+          "as_written": "Mavik II Enterprise, cost $5,000.00, quantity 1",
+          "type": "dji-mavic-2-enterprise",
+          "category": "c1",
+          "quantity": 1,
+          "cost": 5000,
+          "page": 8,
+          "source": "ord-2022-5"
+        },
+        {
+          "as_written": "Sky Hero Loki MkII, quantity 2, cost $10,000.00 (for kit of 2)",
+          "type": "sky-hero-loki-mk2",
+          "category": "c1",
+          "quantity": 2,
+          "cost": 10000,
+          "page": 8,
+          "source": "ord-2022-5"
+        }
+      ]
+    }
+  ],
+  "approval_events": [
+    {
+      "id": "approve-2022",
+      "kind": "initial",
+      "policy_version": "p709-2022-adopted",
+      "instrument": "ordinance",
+      "number": "2022-5",
+      "adopted": "2022-05-02",
+      "vote": "3-0 (Goethals and Rodriguez absent)",
+      "delegates_amendments_to_resolution": false,
+      "hearings": [
+        {
+          "meeting": "cc-2022-04-18",
+          "item": "18",
+          "action": "first_reading"
+        },
+        {
+          "meeting": "cc-2022-05-02",
+          "item": "4",
+          "action": "second_reading"
+        }
+      ],
+      "equipment_approved": [
+        {
+          "as_written": "Matrice 210, cost $15,000, quantity 1",
+          "type": "dji-matrice-210",
+          "category": "c1",
+          "quantity": 1,
+          "cost": 15000,
+          "page": 8,
+          "source": "ord-2022-5"
+        },
+        {
+          "as_written": "Mavik II Enterprise, cost $5,000.00, quantity 1",
+          "type": "dji-mavic-2-enterprise",
+          "category": "c1",
+          "quantity": 1,
+          "cost": 5000,
+          "page": 8,
+          "source": "ord-2022-5"
+        },
+        {
+          "as_written": "Sky Hero Loki MkII, quantity 2, cost $10,000.00 (for kit of 2)",
+          "type": "sky-hero-loki-mk2",
+          "category": "c1",
+          "quantity": 2,
+          "cost": 10000,
+          "page": 8,
+          "source": "ord-2022-5"
+        }
+      ],
+      "sources": [
+        "ord-2022-5",
+        "minutes-2022-04-18",
+        "minutes-2022-05-02"
+      ],
+      "notes": "Introduced 5-0 on 4/18/2022 after a presentation; adopted on consent on 5/2/2022."
+    }
+  ],
+  "results": [
+    {
+      "element": "approval_by_ordinance",
+      "subject": {
+        "id": "approve-2022"
+      },
+      "outcome": "met",
+      "facts": {
+        "instrument": "ordinance",
+        "number": "2022-5",
+        "readings": [
+          "2022-04-18",
+          "2022-05-02"
+        ],
+        "delegates_amendments_to_resolution": false
+      },
+      "evidence": [
+        {
+          "source": "ord-2022-5",
+          "page": 2,
+          "quote": "This ordinance was introduced on April 18, 2022, and adopted"
+        }
+      ],
+      "checked": "2026-12-21"
+    },
+    {
+      "element": "approval_regular_meeting",
+      "subject": {
+        "id": "approve-2022"
+      },
+      "outcome": "met",
+      "facts": {
+        "meeting_type": "regular",
+        "introduction": "New Business item 18, with a presentation",
+        "adoption_on_consent": true,
+        "public_comment": "taken at both; 'There were no questions. Public Comment: there were no speakers.' at introduction"
+      },
+      "evidence": [
+        {
+          "source": "minutes-2022-04-18",
+          "page": 6
+        },
+        {
+          "source": "minutes-2022-05-02",
+          "page": 1
+        }
+      ],
+      "checked": "2026-12-21"
+    },
+    {
+      "element": "proposed_policy_posted_30_days",
+      "subject": {
+        "id": "approve-2022"
+      },
+      "outcome": "met",
+      "facts": {
+        "proof_kind": "web_capture",
+        "earliest_proven_posting": "2022-03-19",
+        "agency_stated_posting": "2022-03-15"
+      },
+      "evidence": [
+        {
+          "source": "staff-2022-04-18",
+          "page": 488,
+          "quote": "The policy was posted on the San Mateo Police Department's page of the City website on March 15, 2022, in accordance with Government Code requiring publication at least 30 days prior to this meeting."
+        },
+        {
+          "source": "page-4614-2022-03-20",
+          "quote": "Draft Policy 709"
+        }
+      ],
+      "checked": "2026-12-21",
+      "notes": "The first capture (3/19/2022, 7:11 PM Pacific) already links the draft, 30 days before the 4/18/2022 hearing."
+    },
+    {
+      "element": "approval_findings",
+      "subject": {
+        "id": "approve-2022"
+      },
+      "outcome": "partial",
+      "facts": {
+        "A": "made",
+        "B": "made",
+        "C": "not_applicable (no purchase)",
+        "D": "not made"
+      },
+      "evidence": [
+        {
+          "source": "ord-2022-5",
+          "page": 1,
+          "quote": "(a) The military equipment identified in SMPD Policy 709 is necessary because there are no reasonable alternatives that can achieve the same objectives of officer and civilian safety."
+        },
+        {
+          "source": "staff-2022-04-18",
+          "page": 487,
+          "quote": "The Police Department is not requesting to purchase any new equipment."
+        }
+      ],
+      "checked": "2026-12-21",
+      "notes": "Section 3 makes findings (a) and (b) only. The Department had flown drones since 2020, so (D), that prior use complied, applied; no such finding was made."
+    },
+    {
+      "element": "legacy_process_started",
+      "outcome": "met",
+      "facts": {
+        "first_submission": "2022-04-18"
+      },
+      "evidence": [
+        {
+          "source": "minutes-2022-04-18",
+          "page": 6
+        }
+      ],
+      "checked": "2026-12-21"
+    },
+    {
+      "element": "legacy_cease_use",
+      "outcome": "met",
+      "facts": {
+        "approval": "2022-05-02"
+      },
+      "evidence": [
+        {
+          "source": "ord-2022-5",
+          "page": 2
+        }
+      ],
+      "checked": "2026-12-21",
+      "notes": "Approved 14 days after the first submission."
+    },
+    {
+      "element": "policy_compliance_mechanisms",
+      "subject": {
+        "id": "p709-2022-adopted"
+      },
+      "outcome": "partial",
+      "facts": {
+        "overseer": "a Department member (coordinator); the Council receives the annual report",
+        "independent": false,
+        "sanctions_stated": false
+      },
+      "evidence": [
+        {
+          "source": "ord-2022-5",
+          "page": 4,
+          "quote": "The Chief of Police shall designate a member of this Department to act as the military equipment coordinator."
+        }
+      ],
+      "checked": "2026-12-21"
+    },
+    {
+      "element": "policy_public_complaints",
+      "subject": {
+        "id": "p709-2022-adopted"
+      },
+      "outcome": "not_met",
+      "facts": {
+        "submission": "assigned",
+        "response_commitment": "assigned"
+      },
+      "evidence": [
+        {
+          "source": "ord-2022-5",
+          "page": 4,
+          "quote": "(g) Establishing the procedure for a person to register a complaint or concern, or how that person may submit a question about the use of a type of military equipment, and how the Department will respond in a timely manner."
+        }
+      ],
+      "checked": "2026-12-21"
+    },
+    {
+      "element": "exigent_bypass_clause",
+      "subject": {
+        "id": "p709-2022-adopted"
+      },
+      "outcome": "met",
+      "evidence": [
+        {
+          "source": "ord-2022-5",
+          "page": 5,
+          "quote": "In exigent circumstances and with the approval of the Chief of Police or his/her designee, the Police Department may acquire, borrow and/or use military equipment that is not included in this policy."
+        }
+      ],
+      "checked": "2026-12-21"
+    },
+    {
+      "element": "open_ended_uses",
+      "subject": {
+        "id": "p709-2022-adopted"
+      },
+      "outcome": "met",
+      "evidence": [
+        {
+          "source": "ord-2022-5",
+          "page": 8,
+          "quote": "Uses may include but are not limited to: search and rescue; suspect apprehension; crime scene documentation; tactical operations; scene security;"
+        }
+      ],
+      "checked": "2026-12-21"
+    }
+  ]
+}

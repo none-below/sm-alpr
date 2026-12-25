@@ -70,26 +70,49 @@ anyone confirm a fresh download matches what was read.
 
 ## Per-agency records
 
-Each agency gets one file, and each equipment model gets one file, so parallel
-ingests never edit the same file. A build step joins them for the page.
+Each agency gets a folder of small dated files, called layers, and each equipment
+model gets one file. Laying an agency's layers over each other in date order gives its
+full record, so an update is a new small file, and parallel ingests never edit the same
+one. A build step joins the records for the page.
 
 ```
-agencies/<county>/<key>.json   one agency (schema/agency.schema.json)
-equipment/<id>.json            one manufacturer model (schema/equipment.schema.json)
+agencies/<county>/<key>/<stamp>_<topic>.json   one layer (schema/layer.schema.json)
+equipment/<id>.json                            one manufacturer model (schema/equipment.schema.json)
 ```
 
 `<county>` is the county name in lowercase with hyphens (`san-mateo`). `<key>` is the
-agency's file name and must be unique statewide, because other files point to it:
+agency's folder name and must be unique statewide, because other records point to it:
 `<place>-pd` for a city police department, `<county>-county-so` for a sheriff,
 `<county>-county-da` and `<county>-county-probation`, and the bare place name for a
 contract city (`half-moon-bay`). Inside, `agency_id` links the record to
 `assets/agency_registry.json`. It is null only for an agency the registry doesn't
 have yet, with `registry_note` saying so.
 
-### What a file holds
+### Layers
 
-The files store facts and where they came from, not verdicts. Instead of "has a
-policy: true", the file has the policy document as a source and a `policy_versions`
+`<stamp>` is the date the layer was written, `YYYY-MM-DD`, or `YYYY-MM-DDTHHMMZ` (UTC)
+for a second layer the same day that has to land on top of the first. `<topic>` says what
+it covers: `policy-2022`, `report-2025`, `model-skydio-x10`. Each layer has an `about`
+line saying what it records or changes and why, plus any of the record's sections.
+
+- An entry replaces an earlier layer's entry with the same `id`. A result replaces the
+  earlier one for the same element and subject, and a comparison the earlier one `by` the
+  same compiler. `agency` and `notes` are replaced as a whole.
+- Entries are replaced whole, never field by field, so each one can be read and checked on
+  its own. To change one field, restate the entry with the change.
+- `remove` takes out an entry that shouldn't be there, with `why`.
+- Two layers with the same stamp can't set the same entry, because nothing would say which
+  one lands on top. The checker rejects it.
+
+To update an agency, add a layer; leave the old ones as they are, so the folder shows what
+was known when. A new annual report, for example, is one layer with its sources, the
+meeting, the `annual_reports` entry and its results. `uv run python
+scripts/ab481_store.py --show <key>` prints the merged record.
+
+### What a record holds
+
+The layers store facts and where they came from, not verdicts. Instead of "has a
+policy: true", the record has the policy document as a source and a `policy_versions`
 entry that cites it. Instead of "the policy lists the drones: true", the policy entry
 lists each equipment line as written, and the drones we know about come from every
 other record that names a model. The page compares the two.
@@ -159,7 +182,7 @@ add a model to the subject.
 ### Proving a negative
 
 `negatives.json` sets how hard to look before saying a record isn't there. Each
-search in an agency file names a `kind` (policy, approval, renewal, annual_report,
+search in an agency's record names a `kind` (policy, approval, renewal, annual_report,
 community_meeting, complaint_channel, equipment). The kind gives the places that
 must answer, the search terms that must be run, and the period the search must
 cover. The checker grades each search from what it actually covered. The grade is
@@ -213,7 +236,7 @@ minutes of ..." date must be a listed meeting. Draft minutes printed in a later
 packet count as that meeting's minutes. It writes
 `meeting_searches/<portal>/<date>_<body>.json`: the API responses' sha256, every
 meeting with where its text came from, the term counts and matching lines, and the
-chain's leftovers. An agency file cites that file as the search's `listed_from`
+chain's leftovers. An agency layer cites that file as the search's `listed_from`
 source and copies the counts. Hits are leads to read, not results.
 
 ```
@@ -239,8 +262,8 @@ When a result rests on one of these, a source points at it with `dataset`.
 
 ### Checks
 
-`uv run python scripts/ab481_store.py` checks every file. JSON Schema checks each
-file's shape. The script then checks what a schema can't see: every id a record
+`uv run python scripts/ab481_store.py` checks every agency. JSON Schema checks the shape
+of each layer and of the merged record. The script then checks what a schema can't see: every id a record
 points to exists and is in the right section, values that come from `rubric.json`
 (element ids, outcomes, evidence kinds, agency kinds) are current, each result's
 subject fits its element's grain, and agency keys and registry ids resolve.

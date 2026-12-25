@@ -1,0 +1,331 @@
+{
+  "schema": "ab481-layer/1",
+  "about": "The annual report for 2022: the document, the Council item it went to, and that year's review of the ordinance.",
+  "sources": [
+    {
+      "id": "staff-2023-04-17",
+      "kind": "staff_report",
+      "title": "Agenda report for consent item 14: the annual military equipment report for 2022",
+      "date": "2023-04-17",
+      "url": "https://sanmateo.primegov.com/Public/CompiledDocument?meetingTemplateId=6827&compileOutputType=1",
+      "archive": {
+        "sha256": "1e64a0391030ff752c3cb34c35b3d32612ddfc0372823961e78619fe7f6f5934",
+        "fetched": "2026-12-13"
+      },
+      "meeting": "cc-2023-04-17",
+      "item": "14"
+    },
+    {
+      "id": "report-2022",
+      "kind": "annual_report",
+      "title": "2022 Annual Military Equipment Report (Attachment 1 to item 14)",
+      "date": "2023-04-17",
+      "url": "https://sanmateo.primegov.com/Public/CompiledDocument?meetingTemplateId=6827&compileOutputType=1",
+      "archive": {
+        "sha256": "1e64a0391030ff752c3cb34c35b3d32612ddfc0372823961e78619fe7f6f5934",
+        "fetched": "2026-12-13"
+      },
+      "meeting": "cc-2023-04-17",
+      "item": "14"
+    },
+    {
+      "id": "minutes-2023-04-17",
+      "kind": "minutes",
+      "title": "Council minutes, April 17, 2023",
+      "date": "2023-04-17",
+      "url": "https://sanmateo.primegov.com/Public/CompiledDocument?meetingTemplateId=6826&compileOutputType=1",
+      "archive": {
+        "sha256": "16f3b8caa54efd7906d5c473877d7c703597c9361f8d76ea4e1c6c24da6f76a8",
+        "fetched": "2026-12-13"
+      },
+      "meeting": "cc-2023-04-17"
+    },
+    {
+      "id": "report-2022-link-404",
+      "kind": "web_capture",
+      "title": "The 2022 report's page-4614 link (DocumentCenter 90409) returns 404",
+      "date": "2026-12-21",
+      "url": "https://www.cityofsanmateo.org/DocumentCenter/View/90409",
+      "notes": "Also 404 on 12/13/2026. Our copy of the response headers is kept locally."
+    }
+  ],
+  "meetings": [
+    {
+      "id": "cc-2023-04-17",
+      "body": "City Council",
+      "date": "2023-04-17",
+      "type": "regular",
+      "portal_meeting": "1405",
+      "items": [
+        {
+          "item": "14",
+          "title": "Approve the Annual Military Equipment Report per California Assembly Bill No. 481.",
+          "on_consent": true,
+          "public_comment": 0,
+          "sources": [
+            "staff-2023-04-17",
+            "report-2022"
+          ]
+        }
+      ],
+      "sources": [
+        "minutes-2023-04-17"
+      ]
+    }
+  ],
+  "renewal_events": [
+    {
+      "id": "review-2023",
+      "meeting": "cc-2023-04-17",
+      "item": "14",
+      "instrument": "motion",
+      "annual_report": "report-cy2022",
+      "types_named": [],
+      "sources": [
+        "minutes-2023-04-17"
+      ],
+      "notes": "The Council's only yearly action on the ordinance: a consent motion approving the annual report. The item and the motion say nothing of renewing the ordinance."
+    }
+  ],
+  "annual_reports": [
+    {
+      "id": "report-cy2022",
+      "year": 2022,
+      "released": "2023-03-30",
+      "submitted": {
+        "meeting": "cc-2023-04-17",
+        "item": "14"
+      },
+      "equipment_reported": [
+        {
+          "as_written": "Matrice 210",
+          "type": "dji-matrice-210",
+          "quantity": 1,
+          "cost": 15000,
+          "source": "report-2022",
+          "page": 82
+        },
+        {
+          "as_written": "Mavik II Enterprise",
+          "type": "dji-mavic-2-enterprise",
+          "quantity": 1,
+          "cost": 5000,
+          "source": "report-2022",
+          "page": 82
+        },
+        {
+          "as_written": "Sky Hero Loki MkII",
+          "type": "sky-hero-loki-mk2",
+          "quantity": 2,
+          "cost": "$10,000 (for 2)",
+          "source": "report-2022",
+          "page": 82
+        }
+      ],
+      "complaints": {
+        "source": "staff-2023-04-17",
+        "page": 80,
+        "quote": "no complaints related to military equipment were received by the Police Department"
+      },
+      "audits_violations": {
+        "source": "staff-2023-04-17",
+        "page": 80,
+        "quote": "There were no violations of department policy related to the deployment of military equipment by department personnel."
+      },
+      "sources": [
+        "report-2022",
+        "staff-2023-04-17",
+        "page-4614-2023-03-31"
+      ],
+      "notes": "Released: linked from page 4614 in the Wayback capture of 3/31/2023 (UTC)."
+    }
+  ],
+  "results": [
+    {
+      "element": "report_on_time",
+      "subject": {
+        "id": "report-cy2022"
+      },
+      "outcome": "met",
+      "evidence": [
+        {
+          "source": "minutes-2023-04-17"
+        }
+      ],
+      "checked": "2026-12-21"
+    },
+    {
+      "element": "report_use_summary",
+      "subject": {
+        "id": "report-cy2022"
+      },
+      "outcome": "partial",
+      "evidence": [
+        {
+          "source": "report-2022",
+          "page": 82,
+          "quote": "UAS/Drones and robots were utilized to enhance the Department's mission of protecting lives and property when other means and resources are not available or less effective."
+        }
+      ],
+      "checked": "2026-12-21",
+      "notes": "One paragraph for all drones and robots, listing purposes with no counts and no model; the same words every year."
+    },
+    {
+      "element": "report_complaints",
+      "subject": {
+        "id": "report-cy2022"
+      },
+      "outcome": "met",
+      "evidence": [
+        {
+          "source": "staff-2023-04-17",
+          "page": 80
+        }
+      ],
+      "checked": "2026-12-21"
+    },
+    {
+      "element": "report_audits_violations",
+      "subject": {
+        "id": "report-cy2022"
+      },
+      "outcome": "met",
+      "evidence": [
+        {
+          "source": "staff-2023-04-17",
+          "page": 80,
+          "quote": "There were no violations of department policy related to the deployment of military equipment by department personnel."
+        }
+      ],
+      "checked": "2026-12-21"
+    },
+    {
+      "element": "report_costs",
+      "subject": {
+        "id": "report-cy2022"
+      },
+      "outcome": "partial",
+      "facts": {
+        "per_type": "acquisition cost per row",
+        "annual": "Varies. Ranges from $1000-$2500",
+        "funding": "operating budget",
+        "includes_personnel": false
+      },
+      "evidence": [
+        {
+          "source": "report-2022",
+          "page": 82
+        }
+      ],
+      "checked": "2026-12-21",
+      "notes": "No yearly total for any model and no personnel or training cost."
+    },
+    {
+      "element": "report_quantity_possessed",
+      "subject": {
+        "id": "report-cy2022"
+      },
+      "outcome": "met",
+      "evidence": [
+        {
+          "source": "report-2022",
+          "page": 82
+        }
+      ],
+      "checked": "2026-12-21"
+    },
+    {
+      "element": "report_quantity_sought",
+      "subject": {
+        "id": "report-cy2022"
+      },
+      "outcome": "partial",
+      "evidence": [
+        {
+          "source": "staff-2023-04-17",
+          "page": 80,
+          "quote": "the Police Department does intend to acquire three (3) additional unmanned aerial system (UAS) devices in the current calendar year, as authorized by the City Council on March 20, 2023."
+        },
+        {
+          "source": "quote-q438788",
+          "page": 109
+        }
+      ],
+      "checked": "2026-12-21",
+      "notes": "A count with no model; the models are in the contract it names."
+    },
+    {
+      "element": "report_posted",
+      "subject": {
+        "id": "report-cy2022"
+      },
+      "outcome": "not_met",
+      "evidence": [
+        {
+          "source": "page-4614-2026-12-21"
+        },
+        {
+          "source": "report-2022-link-404"
+        }
+      ],
+      "checked": "2026-12-21",
+      "notes": "Linked from page 4614 in 2023; the link returns 404 and the page no longer lists it."
+    },
+    {
+      "element": "community_meeting",
+      "subject": {
+        "id": "report-cy2022"
+      },
+      "outcome": "indeterminate",
+      "facts": {
+        "was_governing_body_hearing": true,
+        "on_consent": true
+      },
+      "evidence": [
+        {
+          "source": "page-4614-2023-03-31",
+          "quote": "will be submitted to the City Council for consideration at their regular meeting of April 17, 2023, at which time members of the public may discuss and ask questions."
+        },
+        {
+          "source": "minutes-2023-04-17"
+        }
+      ],
+      "checked": "2026-12-21",
+      "notes": "No separate community meeting found. The page pointed the public to the Council's consent item, 18 days after release; whether a consent item allows open discussion is unsettled."
+    },
+    {
+      "element": "renewal_vote",
+      "subject": {
+        "id": "review-2023"
+      },
+      "outcome": "not_met",
+      "facts": {
+        "instrument": "motion",
+        "on_consent": true,
+        "action": "approve the report"
+      },
+      "evidence": [
+        {
+          "source": "minutes-2023-04-17",
+          "quote": "Approve the Annual Military Equipment Report per California Assembly Bill No. 481."
+        }
+      ],
+      "checked": "2026-12-21",
+      "notes": "A report approved with no vote on renewing the ordinance; the ordinance's Section 5 itself promises that vote."
+    },
+    {
+      "element": "renewal_per_type_determination",
+      "subject": {
+        "id": "review-2023"
+      },
+      "outcome": "not_met",
+      "evidence": [
+        {
+          "source": "minutes-2023-04-17"
+        }
+      ],
+      "checked": "2026-12-21",
+      "notes": "No determination on any type."
+    }
+  ]
+}

@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/none-below/sm-alpr/assets/ab481/schema/agency.schema.json",
   "title": "AB 481 per-agency record",
-  "description": "One file per agency: assets/ab481/agencies/<county>/<key>.json. Records hold facts with their sources, not judgments: a policy is a reference to the document, the equipment a policy lists is the list as written, and the equipment we know about is every unit, listing and event that names a model. Results score rubric elements against those facts. A missing result means not_assessed; a not_found result cites the searches that found nothing. Values that come from rubric.json (element ids, evidence kinds, agency kinds, outcomes) and cross-references between ids are checked by scripts/ab481_store.py, not here.",
+  "description": "One agency's record, merged from the layers in assets/ab481/agencies/<county>/<key>/ (layer.schema.json). Records hold facts with their sources, not judgments: a policy is a reference to the document, the equipment a policy lists is the list as written, and the equipment we know about is every unit, listing and event that names a model. Results score rubric elements against those facts. A missing result means not_assessed; a not_found result cites the searches that found nothing. Values that come from rubric.json (element ids, evidence kinds, agency kinds, outcomes) and cross-references between ids are checked by scripts/ab481_store.py, not here.",
   "type": "object",
   "additionalProperties": false,
   "required": ["schema", "agency", "sources"],
@@ -78,7 +78,7 @@
   },
   "$defs": {
     "id": {
-      "description": "Unique within the file. Lowercase letters, digits and hyphens.",
+      "description": "Unique within the agency's record. Lowercase letters, digits and hyphens.",
       "type": "string",
       "pattern": "^[a-z0-9][a-z0-9-]*$"
     },

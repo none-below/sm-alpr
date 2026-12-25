@@ -1,0 +1,88 @@
+{
+  "schema": "ab481-layer/1",
+  "about": "The agency, the scope of this record, and which equipment it covers.",
+  "agency": {
+    "key": "san-mateo-pd",
+    "name": "San Mateo Police Department",
+    "agency_id": "847ce8af-3e88-59ca-90f3-d621db6f31f6",
+    "ori": [
+      "CA0411600"
+    ],
+    "kind": "city_pd",
+    "county": "San Mateo",
+    "website": "https://www.cityofsanmateo.org/4614/Military-Equipment",
+    "governing_body": {
+      "name": "City Council",
+      "meeting_portal": "san-mateo-ca"
+    }
+  },
+  "comparison": [
+    {
+      "by": "AFSC (American Friends Service Committee), Bay Area police military equipment map",
+      "url": "https://afsc.org/",
+      "as_of": "2023",
+      "values": {
+        "note": "Linked, not copied: AFSC's layer gives one drone count per agency from 2022-23 reports, with no models."
+      },
+      "notes": "Comparison only (decision recorded 12/17/2026); never sets a fact."
+    }
+  ],
+  "results": [
+    {
+      "element": "agency_covered",
+      "outcome": "met",
+      "facts": {
+        "kind": "city_pd"
+      },
+      "evidence": [
+        {
+          "source": "ord-2022-5",
+          "page": 1
+        }
+      ],
+      "checked": "2026-12-21"
+    },
+    {
+      "element": "equipment_in_scope",
+      "outcome": "met",
+      "facts": {
+        "types": [
+          "dji-matrice-210",
+          "dji-mavic-2-enterprise",
+          "sky-hero-loki-mk2",
+          "dji-matrice-300-rtk",
+          "dji-matrice-30t",
+          "dji-mavic-3-thermal",
+          "skydio-x10",
+          "skydio-dock-x10",
+          "skydio-r10",
+          "dji-avata",
+          "dji-neo"
+        ],
+        "untyped": [
+          "DJI Mavic Mini (4, report for 2024)",
+          "two UAS devices for PAL",
+          "Transcend Robotics ground robots (2)"
+        ],
+        "scope_of_this_file": "§ 7070(c)(1) aerial equipment only; robots, armored vehicles, launchers and rifles in Attachment A are not yet recorded."
+      },
+      "evidence": [
+        {
+          "source": "ord-2022-5",
+          "page": 8
+        },
+        {
+          "source": "report-2024",
+          "page": 98
+        },
+        {
+          "source": "rtic-deck-2026-10-05",
+          "quote": "R10 Interior – 5"
+        }
+      ],
+      "checked": "2026-12-21",
+      "notes": "Drones are first on the statute's list (§ 7070(c)(1)) and first on Attachment A, under 'MILITARY USE EQUIPMENT'."
+    }
+  ],
+  "notes": "Phase 7 test agency, checked 12/21/2026. Scope: drones (§ 7070(c)(1) aerial). Robots, vehicles, launchers, rifles and munitions in Attachment A are not yet recorded. Page numbers are compiled-packet pages unless the source says otherwise."
+}

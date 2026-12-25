@@ -1,0 +1,162 @@
+{
+  "schema": "ab481-layer/1",
+  "about": "What the policy says about the DJI Mavic 2 Enterprise, element by element.",
+  "results": [
+    {
+      "element": "policy_approved",
+      "subject": {
+        "type": "dji-mavic-2-enterprise"
+      },
+      "outcome": "met",
+      "facts": {
+        "approval": "approve-2022"
+      },
+      "evidence": [
+        {
+          "source": "ord-2022-5",
+          "page": 8
+        }
+      ],
+      "checked": "2026-12-21"
+    },
+    {
+      "element": "policy_type_description",
+      "subject": {
+        "type": "dji-mavic-2-enterprise"
+      },
+      "outcome": "met",
+      "evidence": [
+        {
+          "source": "ord-2022-5",
+          "page": 8
+        }
+      ],
+      "checked": "2026-12-21"
+    },
+    {
+      "element": "policy_quantity_sought",
+      "subject": {
+        "type": "dji-mavic-2-enterprise"
+      },
+      "outcome": "not_met",
+      "evidence": [
+        {
+          "source": "ord-2022-5",
+          "page": 8
+        }
+      ],
+      "checked": "2026-12-21",
+      "notes": "Attachment A gives the quantity held, not a quantity sought."
+    },
+    {
+      "element": "policy_capabilities",
+      "subject": {
+        "type": "dji-mavic-2-enterprise"
+      },
+      "outcome": "met",
+      "evidence": [
+        {
+          "source": "ord-2022-5",
+          "page": 8
+        }
+      ],
+      "checked": "2026-12-21"
+    },
+    {
+      "element": "policy_lifespan",
+      "subject": {
+        "type": "dji-mavic-2-enterprise"
+      },
+      "outcome": "met",
+      "facts": {
+        "text": "All UAS equipment, 5-7 years",
+        "per_type": false
+      },
+      "evidence": [
+        {
+          "source": "ord-2022-5",
+          "page": 9
+        }
+      ],
+      "checked": "2026-12-21"
+    },
+    {
+      "element": "policy_manufacturer_description",
+      "subject": {
+        "type": "dji-mavic-2-enterprise"
+      },
+      "outcome": "met",
+      "evidence": [
+        {
+          "source": "ord-2022-5",
+          "page": 8
+        }
+      ],
+      "checked": "2026-12-21"
+    },
+    {
+      "element": "policy_authorized_uses",
+      "subject": {
+        "type": "dji-mavic-2-enterprise"
+      },
+      "outcome": "met",
+      "evidence": [
+        {
+          "source": "ord-2022-5",
+          "page": 8
+        }
+      ],
+      "checked": "2026-12-21"
+    },
+    {
+      "element": "policy_fiscal_impact",
+      "subject": {
+        "type": "dji-mavic-2-enterprise"
+      },
+      "outcome": "partial",
+      "facts": {
+        "initial_cost": "per type",
+        "annual_cost": "Varies depending on replacement parts and re-occurring costs due to software associated with the drone program $1,000.00 to $2,500.00."
+      },
+      "evidence": [
+        {
+          "source": "ord-2022-5",
+          "page": 9
+        }
+      ],
+      "checked": "2026-12-21",
+      "notes": "Purchase cost per model; the annual cost is one range for the whole drone program."
+    },
+    {
+      "element": "policy_legal_rules",
+      "subject": {
+        "type": "dji-mavic-2-enterprise"
+      },
+      "outcome": "met",
+      "evidence": [
+        {
+          "source": "ord-2022-5",
+          "page": 9
+        }
+      ],
+      "checked": "2026-12-21"
+    },
+    {
+      "element": "policy_training",
+      "subject": {
+        "type": "dji-mavic-2-enterprise"
+      },
+      "outcome": "met",
+      "facts": {
+        "part_107": true
+      },
+      "evidence": [
+        {
+          "source": "ord-2022-5",
+          "page": 9
+        }
+      ],
+      "checked": "2026-12-21"
+    }
+  ]
+}

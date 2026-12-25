@@ -1,0 +1,114 @@
+{
+  "schema": "ab481-layer/1",
+  "about": "The search of Council records for any approval of drones after Ordinance 2022-5.",
+  "sources": [
+    {
+      "id": "council-meetings-2026-12-21",
+      "kind": "web_capture",
+      "title": "City Council meetings 9/30/2021 to 11/21/2026 from the PrimeGov public API, with each one's agenda and minutes text searched",
+      "date": "2026-12-21",
+      "url": "https://sanmateo.primegov.com/api/v2/PublicPortal/ListArchivedMeetings?year=2026",
+      "dataset": "assets/ab481/meeting_searches/san-mateo-ca/2026-12-21_city-council.json",
+      "notes": "Written by scripts/ab481_meetings.py; the sha256 of each year's API response is in the file."
+    },
+    {
+      "id": "law-library-2026-11-09",
+      "kind": "ordinance",
+      "title": "City law library source (cityofsanmateo/law-xml), codified through Ordinance No. 2026-09",
+      "date": "2026-11-09",
+      "url": "https://github.com/cityofsanmateo/law-xml",
+      "notes": "Commit d871b3113939cc725703019a24995a45ab438ae4. Ordinance No. 2022-5 is the only ordinance that mentions military equipment."
+    }
+  ],
+  "searches": [
+    {
+      "id": "search-approval-types",
+      "date": "2026-12-21",
+      "kind": "approval",
+      "looking_for": "Any Council approval, after Ordinance No. 2022-5, adding drone models to the military equipment use policy or amending it",
+      "elements": [
+        "policy_approved",
+        "acquisition_after_approval"
+      ],
+      "terms": [
+        "military equipment",
+        "AB 481",
+        "Assembly Bill 481",
+        "7070",
+        "7071",
+        "7072",
+        "drone",
+        "UAS",
+        "UAV",
+        "unmanned"
+      ],
+      "window": {
+        "from": "2021-09-30",
+        "to": "2026-11-21"
+      },
+      "places": [
+        {
+          "where": "meeting_portal",
+          "url": "https://sanmateo.primegov.com/public/portal",
+          "result": "found",
+          "coverage": {
+            "body": "City Council",
+            "meetings": 271,
+            "searched": 243,
+            "missing": [
+              "2021-10-27",
+              "2021-11-19",
+              "2022-01-04",
+              "2022-07-07",
+              "2023-05-22",
+              "2023-06-03",
+              "2023-06-04",
+              "2024-05-08",
+              "2025-05-09",
+              "2025-05-21",
+              "2025-05-22",
+              "2025-10-28",
+              "2025-12-01",
+              "2026-05-14",
+              "2026-08-13",
+              "2026-09-22",
+              "2026-10-05",
+              "2026-10-13",
+              "2026-10-19",
+              "2026-10-29",
+              "2026-11-02",
+              "2026-11-10",
+              "2026-11-16"
+            ],
+            "listed_from": "council-meetings-2026-12-21",
+            "checked_against": [
+              "minutes_chain"
+            ],
+            "text": "mixed"
+          }
+        },
+        {
+          "where": "municipal_code",
+          "url": "https://law.cityofsanmateo.org/",
+          "result": "found",
+          "capture": "law-library-2026-11-09"
+        },
+        {
+          "where": "web_search",
+          "query": "San Mateo Police Department military equipment policy amendment drones City Council ordinance AB 481",
+          "result": "found"
+        }
+      ],
+      "found": [
+        "ord-2022-5",
+        "minutes-2022-04-18",
+        "minutes-2022-05-02",
+        "minutes-2023-04-17",
+        "minutes-2024-03-04",
+        "minutes-2025-03-17",
+        "minutes-2026-03-16"
+      ],
+      "notes": "Statute terms hit only the 2022 introduction and adoption, the four annual-report consent items, and the later packets that carry those meetings' minutes for approval. The drone contracts of 3/20/2023, 10/21/2024 and 12/9/2024 hit the drone terms only. The 23 meetings without both texts are mostly closed-session special meetings, for which the clerk keeps no minutes, and the meetings of 9/22 to 11/16/2026, whose minutes had not been approved by 12/21/2026. The minutes chain names one date not on the list, 'March 3, 2026', in two packets; the meeting was on March 2."
+    }
+  ]
+}

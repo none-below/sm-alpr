@@ -22,7 +22,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import ab481_store as store  # noqa: E402
 
 FIXTURE = ROOT / "tests" / "fixtures" / "ab481"
-CITY = "agencies/example/example-city-pd.json"
+CITY = "agencies/example/example-city-pd/2026-12-01_record.json"
 
 
 @pytest.fixture
@@ -147,7 +147,7 @@ BREAKS = [
      "is not a submission_receipt source"),
     ("key differs from file name",
      lambda r: r["agency"].update(key="other-city-pd"),
-     "does not match file name"),
+     "does not match folder name"),
     ("wrong county folder",
      lambda r: r["agency"].update(county="San Mateo"),
      "belongs in agencies/san-mateo/"),
@@ -159,7 +159,7 @@ BREAKS = [
      "a second report for 2024"),
     ("other agency without a file",
      lambda r: r["deployments"][0].update(by_agency="nowhere-pd"),
-     "'nowhere-pd' has no agency file"),
+     "'nowhere-pd' has no agency folder"),
     # Negatives: how a search earns not_found, and absence proving not_met.
     ("search of an unknown kind",
      lambda r: search(r, "search-complaint-route").update(kind="hunch"),
@@ -242,14 +242,90 @@ def test_break_is_caught(tree, what, fn, expect):
 
 
 def test_contract_city_needs_its_agency(tree):
-    (tree / "agencies/example/example-county-so.json").unlink()
+    shutil.rmtree(tree / "agencies/example/example-county-so")
     errors = run(tree)
-    assert any("contracting_agency 'example-county-so' has no agency file" in e for e in errors), errors
+    assert any("contracting_agency 'example-county-so' has no agency folder" in e for e in errors), errors
 
 
 def test_equipment_id_matches_file(tree):
     edit(tree, "equipment/acme-nest.json", lambda r: r.update(id="acme-nest-2"))
     assert any("does not match file name" in e for e in run(tree))
+
+
+LAYER = {"schema": "ab481-layer/1", "about": "test"}
+
+
+def test_later_layer_replaces_whole_entries():
+    """The fixture's second layer restates one unit; the rest of the record is untouched."""
+    base = json.loads((FIXTURE / CITY).read_text())
+    rec = store.load_agency((FIXTURE / CITY).parent)
+    units = {u["id"]: u for u in rec["equipment_units"]}
+    assert units["unit-hawk-t"]["serial"] == "AH2T-0007"
+    assert units["unit-hawk-a"] == base["equipment_units"][0]
+    assert [u["id"] for u in rec["equipment_units"]] == [u["id"] for u in base["equipment_units"]]
+    assert rec["results"] == base["results"]
+    assert rec["schema"] == "ab481-agency/1" and "about" not in rec
+
+
+def test_layers_merge_in_stamp_order():
+    def note(x):
+        return {**LAYER, "notes": x}
+
+    layers = [("2026-12-02T1830Z_b.json", note("third")), ("2026-12-01_z.json", note("first")),
+              ("2026-12-02_c.json", note("second"))]
+    assert store.merge_layers(layers) == ({"schema": "ab481-agency/1", "notes": "third"}, [])
+    # An entry is replaced whole: a field the later layer leaves out is gone.
+    old = {**LAYER, "results": [{"element": "e", "subject": {"id": "x"}, "outcome": "met", "notes": "old"},
+                                {"element": "e", "subject": {"id": "y"}, "outcome": "met"}]}
+    new = {**LAYER, "results": [{"element": "e", "subject": {"id": "x"}, "outcome": "not_met"}]}
+    rec, errors = store.merge_layers([("2026-12-01_a.json", old), ("2026-12-02_a.json", new)])
+    assert errors == []
+    assert rec["results"] == [{"element": "e", "subject": {"id": "x"}, "outcome": "not_met"}, old["results"][1]]
+
+
+def test_layer_removes_an_entry():
+    a = {**LAYER, "deployments": [{"id": "d1"}, {"id": "d2"}], "results": [{"element": "e", "outcome": "met"}]}
+    b = {**LAYER, "remove": [{"section": "deployments", "id": "d1", "why": "counted twice"},
+                             {"section": "results", "element": "e", "why": "wrong element"}]}
+    rec, errors = store.merge_layers([("2026-12-01_a.json", a), ("2026-12-02_b.json", b)])
+    assert errors == [] and rec["deployments"] == [{"id": "d2"}] and rec["results"] == []
+    _, errors = store.merge_layers([("2026-12-01_a.json", LAYER), ("2026-12-02_b.json", b)])
+    assert any("no deployments entry d1" in e for e in errors), errors
+
+
+def test_same_stamp_layers_may_not_set_one_entry(tree):
+    """Nothing would say which of the two lands on top."""
+    folder = (tree / CITY).parent
+    rec = json.loads((tree / CITY).read_text())
+    clash = {**LAYER, "deployments": rec["deployments"]}
+    (folder / "2026-12-01_again.json").write_text(json.dumps(clash))
+    assert any("same stamp" in e for e in run(tree)), run(tree)
+    (folder / "2026-12-01_again.json").rename(folder / "2026-12-01T2330Z_again.json")
+    assert run(tree) == []
+
+
+def test_layer_file_rules(tree):
+    folder = (tree / CITY).parent
+    p = folder / "notes.json"
+    p.write_text(json.dumps({**LAYER, "notes": "x"}))
+    assert any("name must be YYYY-MM-DD_topic.json" in e for e in run(tree))
+    p.rename(folder / "2026-12-20_notes.json")
+    assert run(tree) == []
+    edit(tree, (folder / "2026-12-20_notes.json").relative_to(tree), lambda r: r.pop("about"))
+    assert any("'about' is a required property" in e for e in run(tree))
+    (folder / "2026-12-20_notes.json").rename(folder.parent / "example-city-pd.json")
+    assert any("agency files go in a folder" in e for e in run(tree))
+
+
+def test_layer_schema_follows_agency_schema():
+    """A layer can hold every section of the record, by reference to the one definition."""
+    schemas = {n: json.loads((store.AB481 / "schema" / f"{n}.schema.json").read_text()) for n in ("agency", "layer")}
+    extra = {"schema", "about", "remove"}
+    assert set(schemas["layer"]["properties"]) - extra == set(schemas["agency"]["properties"]) - {"schema"}
+    for k in set(schemas["layer"]["properties"]) - extra:
+        assert schemas["layer"]["properties"][k] == {"$ref": f"agency.schema.json#/properties/{k}"}
+    arrays = {k for k, v in schemas["agency"]["properties"].items() if v.get("type") == "array"}
+    assert set(schemas["layer"]["properties"]["remove"]["items"]["properties"]["section"]["enum"]) == arrays
 
 
 def test_registry_id_must_exist(tree):

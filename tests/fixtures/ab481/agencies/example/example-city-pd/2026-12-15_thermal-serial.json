@@ -1,0 +1,10 @@
+{
+  "schema": "ab481-layer/1",
+  "about": "The thermal Hawk's serial number, from the city's flight export of 12/15/2026. Replaces the unit entry of 12/1.",
+  "sources": [
+    {"id": "flights-export-2026-12-15", "kind": "flight_log", "title": "Flight export with serial numbers", "date": "2026-12-15", "url": "https://data.example.gov/flights-2026-12-15.csv"}
+  ],
+  "equipment_units": [
+    {"id": "unit-hawk-t", "type": "acme-hawk-2-thermal", "serial": "AH2T-0007", "callsign": "EAGLE3", "first_seen": "2025-01", "sources": [{"source": "flights-2025", "page": "Vehicle"}, {"source": "flights-export-2026-12-15"}]}
+  ]
+}

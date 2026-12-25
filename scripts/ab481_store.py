@@ -7,16 +7,21 @@ AB 481 per-agency records: load and check.
 Layout (see assets/ab481/README.md):
   assets/ab481/
     rubric.json                   elements, outcomes, grains, evidence kinds
-    schema/agency.schema.json     shape of one agency file
+    schema/layer.schema.json      shape of one layer file
+    schema/agency.schema.json     shape of an agency's merged record
     schema/equipment.schema.json  shape of one equipment type
-    agencies/<county>/<key>.json  one file per agency; <county> is the county
-                                  name lowercased with hyphens ("san-mateo")
+    agencies/<county>/<key>/<stamp>_<topic>.json
+                                  one agency, as dated layers; <county> is the
+                                  county name lowercased with hyphens
     equipment/<id>.json           one file per manufacturer model
 
-One file per agency and per model, so parallel ingests never edit the same
-file. A build step joins them for the page.
+An agency's record is its layers laid over each other in stamp order
+(merge_layers). Entries match by id, results by element and subject, and a
+later layer's entry replaces the earlier one whole. So an update is a new small
+file, and parallel ingests never edit the same one.
 
-JSON Schema checks each file's shape. check() adds what a schema can't see:
+JSON Schema checks each layer's shape and the merged record's. check_agency()
+adds what a schema can't see, on the merged record:
 every id a record points to exists, and in the right section; values that come
 from rubric.json (element ids, outcomes, evidence kinds, agency kinds) are
 current; a result's subject matches its element's grain; agency keys and
@@ -28,9 +33,11 @@ determination). A not_found result needs a sweep-level search; a not_met that
 rests only on searches needs one whose kind lets absence prove it. The grade
 is computed here and by the page, never stored.
 
-  uv run python scripts/ab481_store.py          # check everything, exit 1 on errors
+  uv run python scripts/ab481_store.py                      # check everything, exit 1 on errors
+  uv run python scripts/ab481_store.py --show san-mateo-pd  # print one merged record
 """
 
+import argparse
 import json
 import re
 import sys
@@ -70,6 +77,11 @@ NEEDS_EVIDENCE = {"met", "partial", "not_met", "indeterminate"}
 YEAR_GRAINS = {"annual_report", "renewal_event"}
 
 
+# YYYY-MM-DD_topic.json, or YYYY-MM-DDTHHMMZ_topic.json (UTC) when a second layer
+# of the same day has to land on top of the first.
+LAYER_NAME = re.compile(r"(\d{4}-\d{2}-\d{2})(?:T(\d{4})Z)?_([a-z0-9][a-z0-9-]*)\.json")
+
+
 def county_dir(county: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", county.lower()).strip("-")
 
@@ -95,17 +107,95 @@ def load_equipment(root: Path = AB481) -> dict[str, dict]:
 
 
 def agency_paths(root: Path = AB481) -> list[Path]:
+    """Each agency's folder of layers."""
     d = root / "agencies"
-    return sorted(d.glob("*/*.json")) if d.is_dir() else []
+    return sorted(p for p in d.glob("*/*") if p.is_dir()) if d.is_dir() else []
+
+
+def layer_stamp(name: str) -> str | None:
+    """Sort key from a layer's file name; a bare date is the start of that day."""
+    m = LAYER_NAME.fullmatch(name)
+    return f"{m[1]}T{m[2] or '0000'}Z" if m else None
+
+
+def entry_key(section: str, item: dict) -> tuple:
+    """What makes two entries the same entry, so the later one replaces the earlier."""
+    if section == "results":
+        subj = item.get("subject") or {}
+        return item["element"], subj.get("id"), subj.get("year"), subj.get("type")
+    return (item["by"],) if section == "comparison" else (item["id"],)
+
+
+def merge_layers(layers: list[tuple[str, dict]]) -> tuple[dict, list[str]]:
+    """Lay (file name, layer) pairs over each other in stamp order.
+
+    Returns the merged record and any problems: a bad file name, one entry set by
+    two layers with the same stamp (their order would be arbitrary), an entry
+    listed twice in one layer, or a removal of something that isn't there.
+    """
+    errors = [f"{n}: name must be YYYY-MM-DD_topic.json or YYYY-MM-DDTHHMMZ_topic.json"
+              for n, _ in layers if layer_stamp(n) is None]
+    single: dict[str, object] = {}
+    sections: dict[str, dict[tuple, dict]] = {}
+    set_by: dict[tuple, tuple[str, str]] = {}  # (section, *key) -> (stamp, file) that last set it
+
+    def claim(slot: tuple, stamp: str, name: str):
+        prev = set_by.get(slot)
+        label = " ".join(str(x) for x in slot if x is not None)
+        if prev and prev[1] == name:
+            # results: check_agency's wording, so one message covers both cases
+            errors.append(f"{name}: {label}: " + ("a second result for the same element and subject"
+                          if slot[0] == "results" else "used twice"))
+        elif prev and prev[0] == stamp:
+            errors.append(f"{name}: {label} is also set by {prev[1]}, which has the same stamp")
+        set_by[slot] = (stamp, name)
+
+    for name, layer in sorted(((n, x) for n, x in layers if layer_stamp(n)), key=lambda t: (layer_stamp(t[0]), t[0])):
+        stamp = layer_stamp(name)
+        for field, value in layer.items():
+            if field in ("schema", "about", "remove"):
+                continue
+            if not isinstance(value, list):
+                claim((field,), stamp, name)
+                single[field] = value
+                continue
+            entries = sections.setdefault(field, {})
+            for item in value:
+                key = entry_key(field, item)
+                claim((field, *key), stamp, name)
+                entries[key] = item
+        for gone in layer.get("remove", []):
+            key = entry_key(gone["section"], gone)
+            if sections.get(gone["section"], {}).pop(key, None) is None:
+                errors.append(f"{name}: remove: no {gone['section']} entry {' '.join(str(k) for k in key if k)}")
+            else:
+                claim((gone["section"], *key), stamp, name)
+
+    rec = {"schema": "ab481-agency/1", **({"agency": single.pop("agency")} if "agency" in single else {})}
+    rec.update({sec: list(items.values()) for sec, items in sections.items()})
+    rec.update(single)
+    return rec, errors
+
+
+def load_layers(folder: Path) -> list[tuple[str, dict]]:
+    return [(p.name, load_json(p)) for p in sorted(folder.glob("*.json"))]
+
+
+def load_agency(folder: Path) -> dict:
+    """One agency's merged record."""
+    rec, errors = merge_layers(load_layers(folder))
+    if errors:
+        raise ValueError(f"{folder}: " + "; ".join(errors))
+    return rec
 
 
 def load_agencies(root: Path = AB481) -> dict[str, dict]:
-    """Agency key -> record. Keys are file stems, unique statewide."""
+    """Agency key -> merged record. Keys are folder names, unique statewide."""
     out = {}
     for p in agency_paths(root):
-        if p.stem in out:
-            raise ValueError(f"agency key {p.stem} used twice ({p})")
-        out[p.stem] = load_json(p)
+        if p.name in out:
+            raise ValueError(f"agency key {p.name} used twice ({p})")
+        out[p.name] = load_agency(p)
     return out
 
 
@@ -140,14 +230,15 @@ def check_agency(
     repo_root: Path = ROOT,
     negatives: dict | None = None,
 ) -> list[str]:
-    """Cross-reference checks for one agency file. Assumes the file already
-    passed the JSON Schema (shape), so fields are the right types."""
+    """Cross-reference checks for one agency's merged record; path is its folder.
+    Assumes the record already passed the JSON Schema (shape), so fields are the
+    right types."""
     c = _Checker(str(path))
     ag = rec["agency"]
 
     # Identity and placement.
-    if ag["key"] != path.stem:
-        c.err(f"agency.key {ag['key']!r} does not match file name")
+    if ag["key"] != path.name:
+        c.err(f"agency.key {ag['key']!r} does not match folder name")
     if county_dir(ag["county"]) != path.parent.name:
         c.err(f"county {ag['county']!r} belongs in agencies/{county_dir(ag['county'])}/")
     if ag["kind"] not in rubric["agency_kinds"]:
@@ -155,14 +246,14 @@ def check_agency(
     if ag["kind"] == "contract_city" and not ag.get("contracting_agency"):
         c.err("a contract_city needs contracting_agency")
     if ag.get("contracting_agency") and ag["contracting_agency"] not in agency_keys:
-        c.err(f"contracting_agency {ag['contracting_agency']!r} has no agency file")
+        c.err(f"contracting_agency {ag['contracting_agency']!r} has no agency folder")
     if ag["agency_id"] is None:
         if not ag.get("registry_note"):
             c.err("agency_id is null: say why in registry_note")
     elif registry is not None and ag["agency_id"] not in registry:
         c.err(f"agency_id {ag['agency_id']} is not in agency_registry.json")
 
-    # One id namespace per file, so a bare id is never ambiguous.
+    # One id namespace per agency, so a bare id is never ambiguous.
     section_of: dict[str, str] = {}
     for sec in SECTIONS:
         for item in rec.get(sec, []):
@@ -196,7 +287,7 @@ def check_agency(
 
     def agency_ref(value, what):
         if value is not None and value not in agency_keys:
-            c.err(f"{what}: agency {value!r} has no agency file")
+            c.err(f"{what}: agency {value!r} has no agency folder")
 
     cites(ag.get("contract"), "agency.contract")
 
@@ -482,9 +573,19 @@ def assess_search(s: dict, negatives: dict, sources: dict) -> dict:
 
 
 def grade_searches(rec: dict, negatives: dict) -> dict[str, dict]:
-    """Search id -> assess_search() for one agency file. The page uses this too."""
+    """Search id -> assess_search() for one merged record. The page uses this too."""
     sources = {s["id"]: s for s in rec.get("sources", [])}
     return {s["id"]: assess_search(s, negatives, sources) for s in rec.get("searches", [])}
+
+
+def _validators(schema_dir: Path) -> dict:
+    import jsonschema  # dev dependency; only the checks need it
+    from referencing import Registry, Resource  # installed with jsonschema
+
+    schemas = {n: load_json(schema_dir / f"{n}.schema.json") for n in ("agency", "layer", "equipment")}
+    # layer.schema.json points into agency.schema.json by $id.
+    reg = Registry().with_resources((s["$id"], Resource.from_contents(s)) for s in schemas.values())
+    return {n: jsonschema.Draft202012Validator(s, registry=reg) for n, s in schemas.items()}
 
 
 def _schema_errors(validator, rec, path) -> list[str]:
@@ -495,16 +596,11 @@ def _schema_errors(validator, rec, path) -> list[str]:
 
 
 def check_all(root: Path = AB481, registry_path: Path = REGISTRY, repo_root: Path = ROOT) -> list[str]:
-    """Every error in the store: schema shape first, then cross-references."""
-    import jsonschema  # dev dependency; only the checks need it
-
+    """Every error in the store: each file's shape, then the merge, then cross-references."""
     rubric = load_rubric(root)
     negatives = load_negatives(root)
     errors = []
-    validators = {
-        name: jsonschema.Draft202012Validator(load_json(root / "schema" / f"{name}.schema.json"))
-        for name in ("agency", "equipment")
-    }
+    validators = _validators(root / "schema")
 
     catalog = {}
     for p in sorted((root / "equipment").glob("*.json")) if (root / "equipment").is_dir() else []:
@@ -513,15 +609,21 @@ def check_all(root: Path = AB481, registry_path: Path = REGISTRY, repo_root: Pat
         errors += errs or check_equipment(rec, p)
         catalog[p.stem] = rec
 
+    for p in sorted((root / "agencies").glob("*/*.json")):
+        errors.append(f"{p}: agency files go in a folder: agencies/<county>/<key>/<stamp>_<topic>.json")
     paths = agency_paths(root)
-    stems = [p.stem for p in paths]
-    for k in {s for s in stems if stems.count(s) > 1}:
-        errors.append(f"agency key {k!r} is used by more than one file")
-    keys = set(stems)
+    names = [p.name for p in paths]
+    for k in {n for n in names if names.count(n) > 1}:
+        errors.append(f"agency key {k!r} is used by more than one folder")
+    keys = set(names)
     registry = registry_ids(registry_path) if registry_path.exists() else None
     for p in paths:
-        rec = load_json(p)
-        errs = _schema_errors(validators["agency"], rec, p)
+        layers = load_layers(p)
+        errs = [e for name, layer in layers for e in _schema_errors(validators["layer"], layer, p / name)]
+        if not errs:
+            rec, problems = merge_layers(layers)
+            errors += [f"{p}/{e}" for e in problems]
+            errs = _schema_errors(validators["agency"], rec, p)
         if errs:
             errors += errs
             continue
@@ -533,11 +635,21 @@ def check_all(root: Path = AB481, registry_path: Path = REGISTRY, repo_root: Pat
 
 
 def main() -> int:
+    ap = argparse.ArgumentParser(description="Check the AB 481 per-agency store.")
+    ap.add_argument("--show", metavar="KEY", help="print one agency's merged record instead")
+    a = ap.parse_args()
+    if a.show:
+        folder = next((p for p in agency_paths() if p.name == a.show), None)
+        if folder is None:
+            print(f"no agency folder {a.show!r}", file=sys.stderr)
+            return 1
+        print(json.dumps(load_agency(folder), ensure_ascii=False, indent=2))
+        return 0
     errors = check_all()
     for e in errors:
         print(e, file=sys.stderr)
     n_ag, n_eq = len(agency_paths()), len(load_equipment())
-    print(f"{n_ag} agency files, {n_eq} equipment types, {len(errors)} errors")
+    print(f"{n_ag} agencies, {n_eq} equipment types, {len(errors)} errors")
     return 1 if errors else 0
 
 
