@@ -1,0 +1,35 @@
+{
+  "schema": "ab481-document/1",
+  "document": {
+    "id": "2026-02-23-department-annual-report",
+    "kind": "agency_page",
+    "title": "Police Department 2025 Annual Report: Real Time Information Center page",
+    "date": "2026-02-23",
+    "url": "https://www.cityofsanmateo.org/DocumentCenter/View/102082",
+    "archive": {"sha256": "1c999936e57156da289fb5c4441e637a9b6547d45875060f0c12f5a2dc80f163", "fetched": "2026-12-13"},
+    "file_dates": {"created": "2026-02-23"},
+    "notes": "Page 35 of 40."
+  },
+  "says": {
+    "equipment_counts": [
+      {
+        "id": "count-2026-02",
+        "date": "2026-02-23",
+        "says": "has",
+        "covers": "unstated",
+        "total": 16,
+        "cites": [{"page": 35, "quote": "Drones: 16"}],
+        "notes": "On the Real Time Information Center page, under the Drone as First Responder program. It does not say whether the count covers every Department drone."
+      }
+    ],
+    "deployments": [
+      {
+        "id": "annual-report-2025-flights",
+        "from": "2025-01-01",
+        "to": "2025-12-31",
+        "count": 2225,
+        "cites": [{"page": 35, "quote": "Drone Flights: 2,225"}]
+      }
+    ]
+  }
+}

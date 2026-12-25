@@ -1,0 +1,23 @@
+{
+  "schema": "ab481-document/1",
+  "search": {
+    "id": "2026-12-01-search-town-policy",
+    "date": "2026-12-01",
+    "kind": "policy",
+    "looking_for": "the town's own military equipment policy",
+    "elements": ["contract_city_policy"],
+    "terms": ["military equipment", "AB 481", "Assembly Bill 481", "7070", "7071", "7072"],
+    "window": {"from": "2021-09", "to": "2026-11"},
+    "places": [
+      {
+        "where": "agency_site",
+        "url": "https://town.example.gov/public-safety",
+        "result": "nothing",
+        "capture": "2026-12-01-town-site"
+      },
+      {"where": "web_search", "query": "\"Town of Example\" \"military equipment\"", "result": "nothing"},
+      {"where": "meeting_portal", "query": "military equipment", "result": "nothing"},
+      {"where": "wayback", "url": "https://web.archive.org/web/*/town.example.gov/*", "result": "nothing"}
+    ]
+  }
+}

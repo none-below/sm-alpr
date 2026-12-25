@@ -1,0 +1,40 @@
+{
+  "schema": "ab481-document/1",
+  "meeting": {
+    "id": "2023-03-20-city-council",
+    "body": "City Council",
+    "date": "2023-03-20",
+    "type": "regular",
+    "portal_meeting": "1401",
+    "items": [{"item": "12", "title": "Axon Air Unmanned Aerial Systems Program", "on_consent": true, "public_comment": 0}]
+  },
+  "documents": [
+    {
+      "id": "2023-03-20-minutes",
+      "kind": "minutes",
+      "title": "Council minutes, March 20, 2023, as placed for approval in the April 3, 2023 packet",
+      "date": "2023-03-20",
+      "url": "https://sanmateo.primegov.com/Public/CompiledDocument?meetingTemplateId=6817&compileOutputType=1",
+      "archive": {"sha256": "fe2f3cf669de383b170dd156f703b6b43fe3e362dccfad3daa421e984bf15b97", "fetched": "2026-12-13"},
+      "notes": "Pages 8 to 9 of the 4/3/2023 compiled packet; PrimeGov lists no separate minutes file for 3/20/2023."
+    }
+  ],
+  "says": {
+    "equipment_events": [
+      {
+        "id": "axon-air-2023",
+        "kind": "contract",
+        "date": "2023-03-20",
+        "amount": 110575.95,
+        "meeting": "2023-03-20-city-council",
+        "cites": [
+          {
+            "page": 9,
+            "quote": "Approve Amendment No. 2 to the master services and purchasing agreement with Axon Enterprise, Inc., to provide an unmanned aerial systems program for a five-year term in the amount of $110,575.95"
+          }
+        ],
+        "notes": "Approved by consent motion. Neither the staff report nor its attachment mentions AB 481 or the military equipment policy."
+      }
+    ]
+  }
+}

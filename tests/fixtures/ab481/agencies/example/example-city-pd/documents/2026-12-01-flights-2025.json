@@ -1,0 +1,59 @@
+{
+  "schema": "ab481-document/1",
+  "document": {
+    "id": "2026-12-01-flights-2025",
+    "kind": "flight_log",
+    "title": "Example City drone flight export, 2025",
+    "date": "2026-12-01",
+    "url": "https://services.arcgis.com/example/arcgis/rest/services/Drone_Flights_2025/FeatureServer/0",
+    "archive": {"sha256": "0000000000000000000000000000000000000000000000000000000000000002", "fetched": "2026-12-01"}
+  },
+  "says": {
+    "equipment_units": [
+      {
+        "id": "unit-hawk-a",
+        "type": "acme-hawk-2",
+        "serial": "AH2-0001",
+        "callsign": "EAGLE1",
+        "acquired": "purchase-2022",
+        "first_seen": "2022-04",
+        "cites": [{"page": "Vehicle"}]
+      },
+      {
+        "id": "unit-hawk-t",
+        "type": "acme-hawk-2-thermal",
+        "callsign": "EAGLE3",
+        "first_seen": "2025-01",
+        "cites": [{"page": "Vehicle"}]
+      }
+    ],
+    "equipment_counts": [
+      {
+        "id": "count-2025-website",
+        "date": "2025-06-01",
+        "says": "has",
+        "covers": "part",
+        "total": 3,
+        "equipment": [
+          {"as_written": "Hawk II", "type": "acme-hawk-2", "quantity": 2},
+          {
+            "as_written": "Hawk (thermal or standard)",
+            "type": null,
+            "could_be": ["acme-hawk-2-thermal", "acme-hawk-2"],
+            "quantity": 1
+          }
+        ]
+      }
+    ],
+    "deployments": [
+      {
+        "id": "flights-own-2025",
+        "from": "2025-01-01",
+        "to": "2025-12-31",
+        "count": 120,
+        "units": ["unit-hawk-a", "unit-hawk-t"],
+        "purposes": [{"purpose": "Calls for service", "count": 110}, {"purpose": "Training", "count": 10}]
+      }
+    ]
+  }
+}

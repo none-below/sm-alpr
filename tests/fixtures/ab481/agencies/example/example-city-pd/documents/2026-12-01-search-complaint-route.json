@@ -1,0 +1,26 @@
+{
+  "schema": "ab481-document/1",
+  "search": {
+    "id": "2026-12-01-search-complaint-route",
+    "date": "2026-12-01",
+    "kind": "complaint_channel",
+    "looking_for": "a published route for military equipment complaints",
+    "elements": ["complaint_channel_published"],
+    "terms": ["military equipment", "AB 481", "Assembly Bill 481", "7070", "7071", "7072", "complaint", "concern"],
+    "places": [
+      {
+        "where": "agency_site",
+        "url": "https://pd.example.gov/ab481",
+        "result": "nothing",
+        "capture": "2026-12-01-ab481-page"
+      },
+      {
+        "where": "agency_site_search",
+        "url": "https://pd.example.gov/search",
+        "query": "military equipment complaint",
+        "result": "nothing",
+        "capture": "2026-12-01-site-search-complaint"
+      }
+    ]
+  }
+}

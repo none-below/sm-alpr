@@ -1,0 +1,41 @@
+{
+  "schema": "ab481-document/1",
+  "meeting": {
+    "id": "2024-12-09-city-council",
+    "body": "City Council",
+    "date": "2024-12-09",
+    "type": "regular",
+    "portal_meeting": "1652",
+    "items": [
+      {
+        "item": "13",
+        "title": "Axon Master Services and Purchasing Agreement",
+        "on_consent": true,
+        "public_comment": 0
+      }
+    ]
+  },
+  "documents": [
+    {
+      "id": "2024-12-09-minutes",
+      "kind": "minutes",
+      "title": "Council minutes, December 9, 2024",
+      "date": "2024-12-09",
+      "url": "https://sanmateo.primegov.com/Public/CompiledDocument?meetingTemplateId=8059&compileOutputType=1",
+      "archive": {"sha256": "2b2156ebff82ad8df00ce1f3671141840b8b035a2e9b2890949d5c54416fb381", "fetched": "2026-12-13"}
+    }
+  ],
+  "says": {
+    "equipment_events": [
+      {
+        "id": "dfr-2024-12",
+        "kind": "contract",
+        "date": "2024-12-09",
+        "amount": 7350052.13,
+        "meeting": "2024-12-09-city-council",
+        "cites": [{"page": 3}],
+        "notes": "A ten-year agreement for all of the Department's Axon products, approved by consent motion with Resolution No. 117 (2024) on the purchasing procedure. No mention of AB 481 or the military equipment policy."
+      }
+    ]
+  }
+}

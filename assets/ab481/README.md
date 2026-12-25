@@ -70,40 +70,96 @@ anyone confirm a fresh download matches what was read.
 
 ## Per-agency records
 
-Each agency gets one file, and each equipment model gets one file, so parallel
-ingests never edit the same file. A build step joins them for the page.
+Each agency gets a folder with one small file per published document, and each equipment
+model gets one file. A document is anything that can be dated and pointed to: a meeting, a
+policy, an ordinance, a staff report, a vendor quote or contract, an annual report, a web
+page on the day it was saved, a dashboard on the day it was read, a records-request answer,
+an FAA waiver, or a search we ran ourselves. The file says what that document says, so every
+claim leads to one file and that file to the original.
 
 ```
-agencies/<county>/<key>.json   one agency (schema/agency.schema.json)
-equipment/<id>.json            one manufacturer model (schema/equipment.schema.json)
+agencies/<county>/<key>/agency.json                    who the agency is (schema/info.schema.json)
+agencies/<county>/<key>/documents/<date>-<name>.json   one document and what it says (schema/document.schema.json)
+agencies/<county>/<key>/findings/<subject>.json        what takes a person's reading (schema/findings.schema.json)
+equipment/<id>.json                                    one manufacturer model (schema/equipment.schema.json)
 ```
 
 `<county>` is the county name in lowercase with hyphens (`san-mateo`). `<key>` is the
-agency's file name and must be unique statewide, because other files point to it:
+agency's folder name and must be unique statewide, because other records point to it:
 `<place>-pd` for a city police department, `<county>-county-so` for a sheriff,
 `<county>-county-da` and `<county>-county-probation`, and the bare place name for a
-contract city (`half-moon-bay`). Inside, `agency_id` links the record to
+contract city (`half-moon-bay`). Inside `agency.json`, `agency_id` links the record to
 `assets/agency_registry.json`. It is null only for an agency the registry doesn't
-have yet, with `registry_note` saying so.
+have yet, with `registry_note` saying so. `checked` is the day someone last looked for new
+documents.
 
-### What a file holds
+### Document files
+
+`<date>` is the date on the document, or the day it was read for a page or dashboard that
+has none. The file name without `.json` is the document's id, and every cite uses it:
+`{"source": "2023-01-26-quote-q438788", "page": 109}`.
+
+A file holds one of three things:
+
+- `document`: a document's title, kind, date, URL, the sha256 of our copy, and the meeting
+  and agenda item it was part of, if any.
+- `meeting`: a meeting and its agenda items, with its own agenda, minutes and video under
+  `documents`. Staff reports and attachments are files of their own that name the meeting.
+- `search`: a look for a record, including one that found nothing.
+
+`says` is what the document says, sorted into the record's sections. Several documents can
+speak to one thing by using the same id. For a contract, the quote lists the drones, the
+staff report names the vendor, and the minutes give the vote and the amount. `cites` gives
+the page and the exact words.
+
+```json
+{
+  "schema": "ab481-document/1",
+  "document": {"id": "2022-06-01-invoice-77", "kind": "purchase_record", "title": "Invoice INV-77 for two Hawk II kits",
+               "date": "2022-06-01", "url": "https://example.primegov.com/item/1003"},
+  "says": {
+    "equipment_events": [
+      {"id": "purchase-2022", "kind": "purchase", "date": "2022-06-01", "vendor": "Acme Aerial", "amount": 9800,
+       "equipment": [{"as_written": "Hawk II kit", "type": "acme-hawk-2", "quantity": 2}], "cites": [{"page": 1}]}
+    ]
+  }
+}
+```
+
+**To add a document, add its file.** Nothing else needs editing. A quote found years later
+goes in at its own date, and the models, findings, counts, dates and lists of sources on the
+page follow on the next build. `tests/test_ab481_findings.py` does exactly that and checks each one.
+
+- Record only what the document itself says. Its contradiction with another document is what
+  the page is for.
+- When two documents give different values for the same field of the same thing, the checker
+  stops and names both. Keep the right one and put the other in that document's `notes`.
+- A later document can fill in what an earlier one left out, down to a single line's
+  quantity. The record keeps which document gave each field (`said_by`).
+- To fix a mistake, edit the file it's in. Git keeps the old version.
+
+`uv run python scripts/ab481_store.py --show <key>` prints the whole record as assembled,
+findings included.
+
+### What a record holds
 
 The files store facts and where they came from, not verdicts. Instead of "has a
-policy: true", the file has the policy document as a source and a `policy_versions`
+policy: true", the record has the policy document and a `policy_versions`
 entry that cites it. Instead of "the policy lists the drones: true", the policy entry
 lists each equipment line as written, and the drones we know about come from every
-other record that names a model. The page compares the two.
+other document that names a model. The findings compare the two.
 
 - `sources`: every document, page, dataset or records-request response a fact rests
   on, with its URL, the page it was found through, its Wayback capture and the sha256
   of our copy. Records obtained by request carry the request number and whether the
-  answer was records, no records or a withholding. Other sections cite sources by id,
-  with a page and the exact words where that matters.
+  answer was records, no records or a withholding.
 - `meetings`: hearings, committee meetings and community meetings, with agenda items,
   whether an item was on consent, and their agendas, minutes and videos.
 - `policy_versions`, `approval_events`, `renewal_events`, `annual_reports`: one entry
   per policy version, approval, renewal vote and yearly report. These are the rubric's
   grains, so a result can point at exactly one of them.
+- `equipment_counts`: how many the agency said it had or planned at a date, from records
+  other than its annual reports, with whether the count covers everything.
 - `equipment_units`: single pieces of equipment, with room for serial numbers, FAA
   registrations and call signs as they turn up.
 - `equipment_events`: quotes, grants, donations, purchases, trials, deliveries,
@@ -120,20 +176,44 @@ other record that names a model. The page compares the two.
 - `comparison`: values from third-party compilations (AFSC, EFF's Atlas,
   DRONERESPONDERS). Shown next to our records and used to find leads. They never set
   a fact or a result.
-- `results`: rubric outcomes, one per element and subject.
+- `results`: rubric outcomes, one per element and subject: the typed findings and the
+  calculated ones together.
 
 Every equipment line keeps the record's own words (`as_written`) and our match to
 the catalog (`type`). `type` stays null until the model is known, for example when a
 record says only "drones". Under AB 481 a type is a model number (§ 7070(f)), so the
 catalog is keyed by model.
 
-### Results
+### Findings
 
-A result names a rubric element, the subject it is about, an outcome, what it rests
-on, and the date it was checked. The subject depends on the element's grain: none for
-grain `agency`, a catalog model for `equipment_type`, or the id of a policy version,
-approval, renewal, report, equipment event or deployment. Elements marked `per_type`
-add a model to the subject.
+A finding names a rubric element, the subject it is about, an outcome, and what it rests on.
+The subject depends on the element's grain: none for grain `agency`, a catalog model for
+`equipment_type`, or the id of a policy version, approval, renewal, report, equipment event
+or deployment. Elements marked `per_type` add a model to the subject.
+
+**Most findings are calculated, never stored.** `scripts/ab481_findings.py` works them out from
+the documents on every run. Each line of each document that names equipment the agency had,
+used or sought is a sighting. The approved lists say what is allowed. Comparing the two gives:
+
+- which models are in an approved policy, and which policy items a missing model lacks;
+- whether each request, quote or purchase came after its models were approved;
+- flights by a model nobody had approved;
+- whether each approval was by ordinance;
+- the days between reports;
+- whether each line of an annual report names one model and a number.
+
+"Not approved" says something is missing, so it takes a full search of the governing body's
+records up to that date (see "Proving a negative"). Without one the finding is `indeterminate`.
+A line that could be either of two models is evidence of neither. Records from before 2022,
+when the law took effect, are left out.
+
+**Findings that take reading are typed**, in `findings/`, one file per subject and named for it:
+a policy version, approval, report or renewal by id, a model, `agency`, or `missing-<year>`.
+Whether a paragraph counts as a summary of use is one of these. The page marks them "our
+reading". Each has the date it was `checked`. The checker rejects a typed finding that repeats
+a calculated one. To overrule a calculation, type the finding with `overrides` saying why, and
+the findings that build on it follow. San Mateo's Matrice 300 RTK is an example: no approved
+list names it, but it may be the drone the list calls a Matrice 210.
 
 - No result means `not_assessed`. It is never stored.
 - `not_found` must cite a search that found nothing and reached the sweep (see
@@ -159,7 +239,7 @@ add a model to the subject.
 ### Proving a negative
 
 `negatives.json` sets how hard to look before saying a record isn't there. Each
-search in an agency file names a `kind` (policy, approval, renewal, annual_report,
+search in an agency's record names a `kind` (policy, approval, renewal, annual_report,
 community_meeting, complaint_channel, equipment). The kind gives the places that
 must answer, the search terms that must be run, and the period the search must
 cover. The checker grades each search from what it actually covered. The grade is
@@ -213,8 +293,8 @@ minutes of ..." date must be a listed meeting. Draft minutes printed in a later
 packet count as that meeting's minutes. It writes
 `meeting_searches/<portal>/<date>_<body>.json`: the API responses' sha256, every
 meeting with where its text came from, the term counts and matching lines, and the
-chain's leftovers. An agency file cites that file as the search's `listed_from`
-source and copies the counts. Hits are leads to read, not results.
+chain's leftovers. It gets a document file, which the agency's search names in
+`listed_from`, with the counts copied. Hits are leads to read, not results.
 
 ```
 uv run python scripts/ab481_meetings.py --city sanmateo --committee 1 \
@@ -235,28 +315,51 @@ two texts, so a set that runs up to the search date rarely closes.
 Data the repo already archives is joined by `agency_id`, not copied: FAA Part 91
 waivers (`assets/faa.gov/part91_waivers/`), Skydio flight-log services
 (`assets/cloud.skydio.com/`), and meeting portals (`assets/meeting_portals.json`).
-When a result rests on one of these, a source points at it with `dataset`.
+When a finding rests on one of these, a document file points at it with `dataset`. The page
+gives any it joins without one an entry of its own, so nothing on it is unsourced.
+
+### The report page
+
+`scripts/build_ab481_report.py` builds `docs/data/ab481/` for
+`docs/ab481_report.html?agency=<key>`. It counts and compares what the records say and
+adds no facts of its own. Every deploy runs it, so the page always reflects the files as
+they are. Under each section it lists the documents that section used. The list is read
+from the section's own data, so a document can't be used without being listed.
+
+It draws one icon per drone, marked by whether its model is in the approved policy:
+
+- a line with a `type` takes the model's `policy_approved` finding;
+- a line with no `type` but a `could_be` list is marked only when every candidate has the
+  same answer, and otherwise shows as unsettled ("M3T/M2 Enterprise" is one approved model
+  and one that isn't);
+- a bare total ("owns four UAS devices") shows as counted with no model given.
+
+`equipment_counts` records those other counts: staff reports, slides and department
+publications that say how many drones the agency had or planned. Docks are listed but not
+counted as drones.
 
 ### Checks
 
-`uv run python scripts/ab481_store.py` checks every file. JSON Schema checks each
-file's shape. The script then checks what a schema can't see: every id a record
+`uv run python scripts/ab481_store.py` checks every agency. JSON Schema checks the shape
+of each file and of the assembled record. The script then checks what a schema can't see:
+each file is named for its document and date, no two documents disagree, every id a record
 points to exists and is in the right section, values that come from `rubric.json`
-(element ids, outcomes, evidence kinds, agency kinds) are current, each result's
+(element ids, outcomes, evidence kinds, agency kinds) are current, each finding's
 subject fits its element's grain, and agency keys and registry ids resolve.
 `tests/test_ab481_store.py` runs it on a worked example: a fictional city, sheriff
 and contract town with fictional drone models, in `tests/fixtures/ab481/`. It uses
 every section, so it is the place to look for how a record is written.
 
-`uv run python scripts/ab481_verify_quotes.py` checks that each `quote` is in the
-document its source names, on the cited page. It works from the record alone: it
+`uv run python scripts/ab481_verify_quotes.py` checks that each `quote`, and each equipment
+line's `as_written`, is in the document its source names, on the cited page. The findings
+compare those lines, so a wrong model name would carry straight through. It works from the record alone: it
 downloads each source from its `url` and keeps it only if the bytes match
 `archive.sha256`, or fetches a Wayback capture in its original bytes, then reads
 the text with pdftotext. A quote in a table cell matches when its words appear in
 order with the other columns' words between them. Pages that are images (scans,
-tables pasted as pictures) are read with tesseract, which may misread a letter
+tables pasted as pictures, sideways pages) are read with tesseract, which may misread a letter
 but not a number. A source changed since it was recorded, a quote on another
 page, or a quote not found fails the run. `--docs DIR` uses local copies, matched
 by sha256, before downloading. It needs the network, so CI runs only its tests
 (`tests/test_ab481_verify_quotes.py`). Run it after any edit that adds or changes
-a quote.
+a quote or an equipment line.

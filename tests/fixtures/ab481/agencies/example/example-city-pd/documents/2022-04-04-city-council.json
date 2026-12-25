@@ -1,0 +1,35 @@
+{
+  "schema": "ab481-document/1",
+  "meeting": {
+    "id": "2022-04-04-city-council",
+    "body": "City Council",
+    "date": "2022-04-04",
+    "type": "regular",
+    "portal_meeting": "1001",
+    "items": [
+      {
+        "item": "7",
+        "title": "Introduce ordinance approving Military Equipment Use Policy 706",
+        "on_consent": false,
+        "public_comment": 2
+      }
+    ]
+  },
+  "documents": [
+    {
+      "id": "2022-04-04-minutes",
+      "kind": "minutes",
+      "title": "Council minutes, April 4, 2022",
+      "date": "2022-04-04",
+      "url": "https://example.primegov.com/minutes/1001"
+    }
+  ],
+  "says": {
+    "approval_events": [
+      {
+        "id": "approve-2022",
+        "hearings": [{"meeting": "2022-04-04-city-council", "item": "7", "action": "first_reading"}]
+      }
+    ]
+  }
+}

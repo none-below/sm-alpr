@@ -1,0 +1,46 @@
+{
+  "schema": "ab481-document/1",
+  "meeting": {
+    "id": "2024-10-21-city-council",
+    "body": "City Council",
+    "date": "2024-10-21",
+    "type": "regular",
+    "portal_meeting": "1644",
+    "items": [
+      {
+        "item": "16",
+        "title": "Unmanned Aerial Systems Program – Amendment",
+        "on_consent": true,
+        "public_comment": 0
+      }
+    ]
+  },
+  "documents": [
+    {
+      "id": "2024-10-21-minutes",
+      "kind": "minutes",
+      "title": "Council minutes, October 21, 2024, as placed for approval in the December 9, 2024 packet",
+      "date": "2024-10-21",
+      "url": "https://sanmateo.primegov.com/Public/CompiledDocument?meetingTemplateId=8060&compileOutputType=1",
+      "archive": {"sha256": "8c7d7ea138399395df0ec70ba67bca18c0b3cffd91ae05f3502cf85650bd4517", "fetched": "2026-12-13"}
+    }
+  ],
+  "says": {
+    "equipment_events": [
+      {
+        "id": "skydio-2024-10",
+        "kind": "contract",
+        "date": "2024-10-21",
+        "amount": 83348.9,
+        "meeting": "2024-10-21-city-council",
+        "cites": [
+          {
+            "page": 13,
+            "quote": "Approve Amendment No. 3 to the master services and purchasing agreement with Axon Enterprise, Inc., to provide additional equipment and software for the unmanned aerial systems program for a five-year term in the amount of $83,348.90"
+          }
+        ],
+        "notes": "Approved by consent motion, with the Remote Flight Deck software. No mention of AB 481 or the military equipment policy."
+      }
+    ]
+  }
+}

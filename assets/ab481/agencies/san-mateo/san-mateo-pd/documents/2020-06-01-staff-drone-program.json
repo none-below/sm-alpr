@@ -1,0 +1,29 @@
+{
+  "schema": "ab481-document/1",
+  "document": {
+    "id": "2020-06-01-staff-drone-program",
+    "kind": "council_item",
+    "title": "Agenda report and attachments: proposed drone program (informational)",
+    "date": "2020-06-01",
+    "url": "https://sanmateo.primegov.com/Public/CompiledDocument?meetingTemplateId=2184&compileOutputType=1",
+    "meeting": "2020-06-01-city-council",
+    "item": "informational",
+    "archive": {"sha256": "56eb93a6aaceaa3b2d1132129c8eb88674a772e009d94f9ee60092e53b197102", "fetched": "2026-12-13"}
+  },
+  "says": {
+    "equipment_counts": [
+      {
+        "id": "plan-2020",
+        "date": "2020-06-01",
+        "says": "plans",
+        "covers": "all",
+        "equipment": [
+          {"as_written": "DJI Matrice 300 RTK quadcopter", "type": "dji-matrice-300-rtk", "quantity": 1},
+          {"as_written": "DJI Mavic 2 Enterprise quadcopter", "type": "dji-mavic-2-enterprise", "quantity": 1}
+        ],
+        "cites": [{"page": 107, "quote": "Essential aircraft includes purchasing a DJI Matrice 300 RTK quadcopter"}],
+        "notes": "Staff planned a minimum of two aircraft to start the program."
+      }
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "schema": "ab481-document/1",
+  "document": {
+    "id": "2026-06-01-concern-email",
+    "kind": "submission_receipt",
+    "title": "Emailed concern about drone use, with delivery record",
+    "date": "2026-06-01"
+  },
+  "says": {
+    "concerns": [
+      {
+        "id": "concern-2026-06",
+        "submitted": "2026-06-01",
+        "route": "email",
+        "to": "chief@pd.example.gov",
+        "about": [{"as_written": "drones", "type": null}]
+      }
+    ]
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "schema": "ab481-document/1",
+  "search": {
+    "id": "2026-12-01-search-report-2023",
+    "date": "2026-12-01",
+    "kind": "annual_report",
+    "year": 2023,
+    "looking_for": "2023 annual military equipment report",
+    "elements": ["report_on_time", "report_posted"],
+    "terms": ["military equipment", "AB 481", "Assembly Bill 481", "7070", "7071", "7072"],
+    "window": {"from": "2023-01", "to": "2026-11"},
+    "places": [
+      {
+        "where": "agency_site",
+        "url": "https://pd.example.gov/ab481",
+        "result": "nothing",
+        "capture": "2026-12-01-ab481-page"
+      },
+      {
+        "where": "agency_site_search",
+        "url": "https://pd.example.gov/search",
+        "query": "military equipment",
+        "result": "nothing",
+        "capture": "2026-12-01-site-search"
+      },
+      {
+        "where": "meeting_portal",
+        "url": "https://example.primegov.com/",
+        "result": "nothing",
+        "coverage": {
+          "body": "City Council",
+          "meetings": 94,
+          "searched": 94,
+          "missing": [],
+          "listed_from": "2026-12-01-council-meetings",
+          "checked_against": ["regular_schedule", "minutes_chain"],
+          "text": "native"
+        }
+      },
+      {"where": "wayback", "url": "https://web.archive.org/web/*/pd.example.gov/ab481*", "result": "nothing"},
+      {"where": "pra", "result": "nothing", "capture": "2026-11-20-pra-26-101-answer"}
+    ],
+    "found": ["2025-04-01-report-2024"],
+    "notes": "Every council meeting from January 2023 through November 2026, agendas and minutes. The CY2024 report turned up; no CY2023 report, and the custodian's answer says none exists."
+  }
+}

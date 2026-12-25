@@ -56,7 +56,7 @@ BUILD_FILES := \
 	docs/data/document_index.json \
 	docs/data/sb34_policies.json \
 	assets/transparency.flocksafety.com/.sharing_graph_full.json
-BUILD_DIRS := docs/data/audit docs/data/history
+BUILD_DIRS := docs/data/audit docs/data/history docs/data/ab481
 # Gitignored docs/ artifacts built by the deploy workflow (.github/workflows/
 # deploy.yml) rather than by `make build`: build_contract_map.py and
 # build_articles_data.py. Nothing in the test suite reads them, so they stay out
@@ -87,6 +87,7 @@ build: ## Force-rebuild all site/data artifacts + findings PDF
 	uv run python scripts/build_scoreboard.py
 	uv run python scripts/build_report_data.py
 	uv run python scripts/build_sb34_policies.py
+	uv run python scripts/build_ab481_report.py
 	uv run python scripts/build_justifications.py
 	uv run python scripts/build_dashboard.py
 	uv run python scripts/build_audit_check_manifest.py

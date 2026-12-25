@@ -1,0 +1,12 @@
+{
+  "schema": "ab481-document/1",
+  "document": {
+    "id": "2026-12-21-council-meetings",
+    "kind": "web_capture",
+    "title": "City Council meetings 9/30/2021 to 11/21/2026 from the PrimeGov public API, with each one's agenda and minutes text searched",
+    "date": "2026-12-21",
+    "url": "https://sanmateo.primegov.com/api/v2/PublicPortal/ListArchivedMeetings?year=2026",
+    "dataset": "assets/ab481/meeting_searches/san-mateo-ca/2026-12-21_city-council.json",
+    "notes": "Written by scripts/ab481_meetings.py; the sha256 of each year's API response is in the file."
+  }
+}

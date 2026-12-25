@@ -1,0 +1,54 @@
+{
+  "schema": "ab481-findings/1",
+  "results": [
+    {
+      "element": "approval_regular_meeting",
+      "subject": {"id": "approve-2022"},
+      "outcome": "met",
+      "facts": {
+        "meeting_type": "regular",
+        "introduction": "New Business item 18, with a presentation",
+        "adoption_on_consent": true,
+        "public_comment": "taken at both; 'There were no questions. Public Comment: there were no speakers.' at introduction"
+      },
+      "evidence": [{"source": "2022-04-18-minutes", "page": 6}, {"source": "2022-05-02-minutes", "page": 1}],
+      "checked": "2026-12-21"
+    },
+    {
+      "element": "proposed_policy_posted_30_days",
+      "subject": {"id": "approve-2022"},
+      "outcome": "met",
+      "facts": {"proof_kind": "web_capture", "earliest_proven_posting": "2022-03-19", "agency_stated_posting": "2022-03-15"},
+      "evidence": [
+        {
+          "source": "2022-04-18-staff-policy",
+          "page": 488,
+          "quote": "The policy was posted on the San Mateo Police Department's page of the City website on March 15, 2022, in accordance with Government Code requiring publication at least 30 days prior to this meeting."
+        },
+        {"source": "2022-03-20-page-4614", "quote": "Draft Policy 709"}
+      ],
+      "checked": "2026-12-21",
+      "notes": "The first capture (3/19/2022, 7:11 PM Pacific) already links the draft, 30 days before the 4/18/2022 hearing."
+    },
+    {
+      "element": "approval_findings",
+      "subject": {"id": "approve-2022"},
+      "outcome": "partial",
+      "facts": {"A": "made", "B": "made", "C": "not_applicable (no purchase)", "D": "not made"},
+      "evidence": [
+        {
+          "source": "2022-05-02-ordinance-2022-5",
+          "page": 1,
+          "quote": "(a) The military equipment identified in SMPD Policy 709 is necessary because there are no reasonable alternatives that can achieve the same objectives of officer and civilian safety."
+        },
+        {
+          "source": "2022-04-18-staff-policy",
+          "page": 487,
+          "quote": "The Police Department is not requesting to purchase any new equipment."
+        }
+      ],
+      "checked": "2026-12-21",
+      "notes": "Section 3 makes findings (a) and (b) only. The Department had flown drones since 2020, so (D), that prior use complied, applied; no such finding was made."
+    }
+  ]
+}

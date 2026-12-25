@@ -1,0 +1,91 @@
+{
+  "schema": "ab481-findings/1",
+  "results": [
+    {
+      "element": "report_use_summary",
+      "subject": {"id": "report-cy2022"},
+      "outcome": "partial",
+      "evidence": [
+        {
+          "source": "2023-04-17-report-2022",
+          "page": 82,
+          "quote": "UAS/Drones and robots were utilized to enhance the Department's mission of protecting lives and property when other means and resources are not available or less effective."
+        }
+      ],
+      "checked": "2026-12-21",
+      "notes": "One paragraph for all drones and robots, listing purposes with no counts and no model; the same words every year."
+    },
+    {
+      "element": "report_complaints",
+      "subject": {"id": "report-cy2022"},
+      "outcome": "met",
+      "evidence": [{"source": "2023-04-17-staff-annual-report", "page": 80}],
+      "checked": "2026-12-21"
+    },
+    {
+      "element": "report_audits_violations",
+      "subject": {"id": "report-cy2022"},
+      "outcome": "met",
+      "evidence": [
+        {
+          "source": "2023-04-17-staff-annual-report",
+          "page": 80,
+          "quote": "There were no violations of department policy related to the deployment of military equipment by department personnel."
+        }
+      ],
+      "checked": "2026-12-21"
+    },
+    {
+      "element": "report_costs",
+      "subject": {"id": "report-cy2022"},
+      "outcome": "partial",
+      "facts": {
+        "per_type": "acquisition cost per row",
+        "annual": "Varies. Ranges from $1000-$2500",
+        "funding": "operating budget",
+        "includes_personnel": false
+      },
+      "evidence": [{"source": "2023-04-17-report-2022", "page": 82}],
+      "checked": "2026-12-21",
+      "notes": "No yearly total for any model and no personnel or training cost."
+    },
+    {
+      "element": "report_quantity_sought",
+      "subject": {"id": "report-cy2022"},
+      "outcome": "partial",
+      "evidence": [
+        {
+          "source": "2023-04-17-staff-annual-report",
+          "page": 80,
+          "quote": "the Police Department does intend to acquire three (3) additional unmanned aerial system (UAS) devices in the current calendar year, as authorized by the City Council on March 20, 2023."
+        },
+        {"source": "2023-01-26-quote-q438788", "page": 109}
+      ],
+      "checked": "2026-12-21",
+      "notes": "A count with no model; the models are in the contract it names."
+    },
+    {
+      "element": "report_posted",
+      "subject": {"id": "report-cy2022"},
+      "outcome": "not_met",
+      "evidence": [{"source": "2026-12-21-page-4614"}, {"source": "2026-12-21-report-2022-link"}],
+      "checked": "2026-12-21",
+      "notes": "Linked from page 4614 in 2023; the link returns 404 and the page no longer lists it."
+    },
+    {
+      "element": "community_meeting",
+      "subject": {"id": "report-cy2022"},
+      "outcome": "indeterminate",
+      "facts": {"was_governing_body_hearing": true, "on_consent": true},
+      "evidence": [
+        {
+          "source": "2023-03-31-page-4614",
+          "quote": "will be submitted to the City Council for consideration at their regular meeting of April 17, 2023, at which time members of the public may discuss and ask questions."
+        },
+        {"source": "2023-04-17-minutes"}
+      ],
+      "checked": "2026-12-21",
+      "notes": "No separate community meeting found. The page pointed the public to the Council's consent item, 18 days after release; whether a consent item allows open discussion is unsettled."
+    }
+  ]
+}

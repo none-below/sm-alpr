@@ -1,0 +1,25 @@
+{
+  "schema": "ab481-findings/1",
+  "results": [
+    {
+      "element": "agency_covered",
+      "outcome": "met",
+      "facts": {"kind": "city_pd"},
+      "evidence": [{"source": "2022-04-18-ordinance-2022-05"}],
+      "checked": "2026-12-01"
+    },
+    {
+      "element": "complaint_channel_published",
+      "outcome": "not_found",
+      "facts": {"route": "none", "scope": "none"},
+      "searches": ["2026-12-01-search-complaint-route"],
+      "checked": "2026-12-01"
+    },
+    {
+      "element": "policy_posted",
+      "outcome": "met",
+      "evidence": [{"source": "2026-12-01-ab481-page"}],
+      "checked": "2026-12-01"
+    }
+  ]
+}

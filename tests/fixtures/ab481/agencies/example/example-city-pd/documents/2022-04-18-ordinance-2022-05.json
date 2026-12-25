@@ -1,0 +1,42 @@
+{
+  "schema": "ab481-document/1",
+  "document": {
+    "id": "2022-04-18-ordinance-2022-05",
+    "kind": "ordinance",
+    "title": "Ordinance 2022-05, approving Policy 706",
+    "date": "2022-04-18",
+    "url": "https://example.primegov.com/item/1002"
+  },
+  "says": {
+    "policy_versions": [
+      {
+        "id": "p706-2022-adopted",
+        "stage": "adopted",
+        "title": "Policy 706, Military Equipment",
+        "number": "Policy 706",
+        "effective": "2022-05-18",
+        "approved_by": "approve-2022",
+        "supersedes": "p706-2022-proposed",
+        "equipment_listed": [
+          {
+            "as_written": "Acme Hawk II unmanned aircraft (2)",
+            "type": "acme-hawk-2",
+            "category": "c1",
+            "quantity": 2
+          }
+        ]
+      }
+    ],
+    "approval_events": [
+      {
+        "id": "approve-2022",
+        "kind": "initial",
+        "policy_version": "p706-2022-adopted",
+        "instrument": "ordinance",
+        "number": "2022-05",
+        "adopted": "2022-04-18",
+        "equipment_approved": [{"as_written": "Acme Hawk II unmanned aircraft", "type": "acme-hawk-2"}]
+      }
+    ]
+  }
+}

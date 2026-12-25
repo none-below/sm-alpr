@@ -1,0 +1,27 @@
+{
+  "schema": "ab481-findings/1",
+  "results": [
+    {
+      "element": "renewal_vote",
+      "subject": {"id": "review-2026"},
+      "outcome": "not_met",
+      "facts": {"instrument": "motion", "on_consent": true, "action": "approve the report"},
+      "evidence": [
+        {
+          "source": "2026-03-16-minutes",
+          "quote": "Approve the Annual Military Equipment Report per California State Assembly Bill No. 481."
+        }
+      ],
+      "checked": "2026-12-21",
+      "notes": "A report approved with no vote on renewing the ordinance; the ordinance's Section 5 itself promises that vote."
+    },
+    {
+      "element": "renewal_per_type_determination",
+      "subject": {"id": "review-2026"},
+      "outcome": "not_met",
+      "evidence": [{"source": "2026-03-16-minutes"}],
+      "checked": "2026-12-21",
+      "notes": "No determination on any type."
+    }
+  ]
+}

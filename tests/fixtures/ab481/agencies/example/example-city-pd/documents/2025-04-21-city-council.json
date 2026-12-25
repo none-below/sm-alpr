@@ -1,0 +1,34 @@
+{
+  "schema": "ab481-document/1",
+  "meeting": {
+    "id": "2025-04-21-city-council",
+    "body": "City Council",
+    "date": "2025-04-21",
+    "type": "regular",
+    "items": [{"item": "5", "title": "2024 Military Equipment Report and annual renewal", "on_consent": true}]
+  },
+  "documents": [
+    {
+      "id": "2025-04-21-minutes",
+      "kind": "minutes",
+      "title": "Council minutes, April 21, 2025",
+      "date": "2025-04-21",
+      "url": "https://example.primegov.com/minutes/2001"
+    }
+  ],
+  "says": {
+    "renewal_events": [
+      {
+        "id": "renew-2025",
+        "meeting": "2025-04-21-city-council",
+        "item": "5",
+        "instrument": "resolution",
+        "number": "2025-31",
+        "result": "renewed",
+        "vote": "5-0",
+        "annual_report": "report-cy2024",
+        "types_named": [{"as_written": "Hawk II", "type": "acme-hawk-2"}]
+      }
+    ]
+  }
+}

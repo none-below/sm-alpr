@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/none-below/sm-alpr/assets/ab481/schema/agency.schema.json",
   "title": "AB 481 per-agency record",
-  "description": "One file per agency: assets/ab481/agencies/<county>/<key>.json. Records hold facts with their sources, not judgments: a policy is a reference to the document, the equipment a policy lists is the list as written, and the equipment we know about is every unit, listing and event that names a model. Results score rubric elements against those facts. A missing result means not_assessed; a not_found result cites the searches that found nothing. Values that come from rubric.json (element ids, evidence kinds, agency kinds, outcomes) and cross-references between ids are checked by scripts/ab481_store.py, not here.",
+  "description": "One agency's record, assembled from the files in assets/ab481/agencies/<county>/<key>/ (info, document and findings schemas). Records hold facts with their sources, not judgments: a policy is a reference to the document, the equipment a policy lists is the list as written, and the equipment we know about is every unit, listing and event that names a model. Results score rubric elements against those facts. A missing result means not_assessed; a not_found result cites the searches that found nothing. Values that come from rubric.json (element ids, evidence kinds, agency kinds, outcomes) and cross-references between ids are checked by scripts/ab481_store.py, not here.",
   "type": "object",
   "additionalProperties": false,
   "required": ["schema", "agency", "sources"],
@@ -44,6 +44,11 @@
       "type": "array",
       "items": {"$ref": "#/$defs/equipment_unit"}
     },
+    "equipment_counts": {
+      "description": "How much equipment a record says the agency had or planned at a date, when the record is not an annual report (those have equipment_reported): staff reports, slides, department publications.",
+      "type": "array",
+      "items": {"$ref": "#/$defs/equipment_count"}
+    },
     "equipment_events": {
       "description": "Acquisition-side acts (rubric grain acquisition_event) and disposals: requests, grants, donations, solicitations, quotes, contracts, purchases, leases, loans, trials, demos, 1033 transfers, surplus sales.",
       "type": "array",
@@ -74,11 +79,12 @@
       "type": "array",
       "items": {"$ref": "#/$defs/result"}
     },
+    "checked": {"$ref": "#/$defs/day", "description": "When someone last looked for new documents."},
     "notes": {"type": "string"}
   },
   "$defs": {
     "id": {
-      "description": "Unique within the file. Lowercase letters, digits and hyphens.",
+      "description": "Unique within the agency's record. Lowercase letters, digits and hyphens.",
       "type": "string",
       "pattern": "^[a-z0-9][a-z0-9-]*$"
     },
@@ -112,6 +118,11 @@
       }
     },
     "cites": {"type": "array", "items": {"$ref": "#/$defs/cite"}},
+    "said_by": {
+      "description": "Worked out when the record is assembled: for each field, the document it came from.",
+      "type": "object",
+      "additionalProperties": {"$ref": "#/$defs/cite"}
+    },
     "listing": {
       "description": "One line of equipment as a record names it. as_written keeps the record's words; type is our match to the catalog, null until matched or when the record gives only a category.",
       "type": "object",
@@ -120,6 +131,13 @@
       "properties": {
         "as_written": {"type": "string"},
         "type": {"oneOf": [{"$ref": "#/$defs/type_id"}, {"type": "null"}]},
+        "could_be": {
+          "description": "With type null: every catalog model the line may stand for, when the record narrows it down ('M3T/M2 Enterprise', or a product line with no model number). Leave out when nothing narrows it.",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {"$ref": "#/$defs/type_id"}
+        },
         "category": {
           "description": "The § 7070(c) paragraph the record files it under, as the record gives it, e.g. 'c1'.",
           "type": "string",
@@ -142,6 +160,7 @@
           }
         },
         "page": {"type": ["string", "integer"]},
+        "said_by": {"$ref": "#/$defs/said_by", "description": "Fields filled in from another document than the line's own source."},
         "source": {"$ref": "#/$defs/id"},
         "notes": {"type": "string"}
       }
@@ -283,8 +302,10 @@
         "approved_by": {"$ref": "#/$defs/id", "description": "approval_events id, for an adopted version."},
         "supersedes": {"$ref": "#/$defs/id"},
         "lexipol_release": {"type": "string", "description": "Lexipol release stamp, if the manual carries one."},
-        "sources": {"$ref": "#/$defs/refs"},
+        "sources": {"$ref": "#/$defs/cites"},
+        "said_by": {"$ref": "#/$defs/said_by"},
         "equipment_listed": {"$ref": "#/$defs/listings", "description": "Every equipment line, as written."},
+        "class_wide_text": {"type": "string", "description": "One sentence for the page, when parts of the policy are written for a whole class rather than per model: which parts, and what the agency may say they cover. Shown with every finding that a model is missing from the policy."},
         "notes": {"type": "string"}
       }
     },
@@ -316,7 +337,8 @@
           }
         },
         "equipment_approved": {"$ref": "#/$defs/listings", "description": "What this action approved, as written in the instrument or staff report."},
-        "sources": {"$ref": "#/$defs/refs"},
+        "sources": {"$ref": "#/$defs/cites"},
+        "said_by": {"$ref": "#/$defs/said_by"},
         "notes": {"type": "string"}
       }
     },
@@ -334,7 +356,8 @@
         "vote": {"type": "string"},
         "annual_report": {"$ref": "#/$defs/id", "description": "The report it acted on, if it names one."},
         "types_named": {"$ref": "#/$defs/listings", "description": "Each type the action names, with action per type in notes."},
-        "sources": {"$ref": "#/$defs/refs"},
+        "sources": {"$ref": "#/$defs/cites"},
+        "said_by": {"$ref": "#/$defs/said_by"},
         "notes": {"type": "string"}
       }
     },
@@ -360,7 +383,8 @@
         "equipment_reported": {"$ref": "#/$defs/listings"},
         "complaints": {"$ref": "#/$defs/cite", "description": "What the report says about complaints or concerns, quoted."},
         "audits_violations": {"$ref": "#/$defs/cite"},
-        "sources": {"$ref": "#/$defs/refs"},
+        "sources": {"$ref": "#/$defs/cites"},
+        "said_by": {"$ref": "#/$defs/said_by"},
         "notes": {"type": "string"}
       }
     },
@@ -380,6 +404,23 @@
         "first_seen": {"$ref": "#/$defs/date"},
         "last_seen": {"$ref": "#/$defs/date"},
         "sources": {"$ref": "#/$defs/cites"},
+        "said_by": {"$ref": "#/$defs/said_by"},
+        "notes": {"type": "string"}
+      }
+    },
+    "equipment_count": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "date", "says", "covers", "sources"],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "date": {"$ref": "#/$defs/date"},
+        "says": {"enum": ["has", "plans"], "description": "Whether the record says the agency had this equipment or meant to get it."},
+        "covers": {"enum": ["all", "part", "unstated"], "description": "Whether the record says it counts every drone the agency had, only some (one program), or doesn't say."},
+        "total": {"type": "integer", "description": "The record's own total, when it gives one without a list."},
+        "equipment": {"$ref": "#/$defs/listings"},
+        "sources": {"$ref": "#/$defs/cites"},
+        "said_by": {"$ref": "#/$defs/said_by"},
         "notes": {"type": "string"}
       }
     },
@@ -399,6 +440,7 @@
         "counterparty": {"type": "string", "description": "Donor, grantor, buyer or lender."},
         "meeting": {"$ref": "#/$defs/id", "description": "When a governing body acted on it."},
         "sources": {"$ref": "#/$defs/cites"},
+        "said_by": {"$ref": "#/$defs/said_by"},
         "notes": {"type": "string"}
       }
     },
@@ -424,6 +466,7 @@
           }
         },
         "sources": {"$ref": "#/$defs/cites"},
+        "said_by": {"$ref": "#/$defs/said_by"},
         "notes": {"type": "string"}
       }
     },
@@ -516,7 +559,8 @@
     "result": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["element", "outcome", "checked"],
+      "required": ["element", "outcome"],
+      "anyOf": [{"required": ["checked"]}, {"required": ["calculated"]}],
       "properties": {
         "element": {"type": "string", "description": "rubric.json element id."},
         "subject": {
@@ -534,6 +578,8 @@
         "evidence": {"$ref": "#/$defs/cites"},
         "searches": {"$ref": "#/$defs/refs"},
         "checked": {"$ref": "#/$defs/day"},
+        "calculated": {"const": true, "description": "Set by ab481_findings.py on findings worked out from the documents. Never typed."},
+        "overrides": {"type": "string", "description": "On a typed finding for a point the documents settle: why the calculated answer is wrong here."},
         "notes": {"type": "string"}
       }
     }

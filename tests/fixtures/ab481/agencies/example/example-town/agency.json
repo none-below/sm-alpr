@@ -1,0 +1,15 @@
+{
+  "schema": "ab481-info/1",
+  "agency": {
+    "key": "example-town",
+    "name": "Town of Example",
+    "agency_id": null,
+    "registry_note": "Fictional contract city for tests.",
+    "kind": "contract_city",
+    "county": "Example",
+    "governing_body": {"name": "Example Town Council"},
+    "contracting_agency": "example-county-so",
+    "contract": [{"source": "2020-07-01-police-services-contract", "page": 1}]
+  },
+  "checked": "2026-12-01"
+}

@@ -9,7 +9,6 @@ finds an HTML source by sha256 in a --docs directory.
 
 import gzip
 import hashlib
-import json
 import sys
 from pathlib import Path
 
@@ -69,9 +68,12 @@ def test_record_quotes_checked_against_a_local_copy(tmp_path):
             {"element": "b", "evidence": [{"source": "page", "quote": "submitted to the City Council on April 18, 2023"}]},
             {"element": "c", "evidence": [{"source": "live", "quote": "anything"}]},
         ],
+        # An equipment line is checked too, once it's matched to a model.
+        "equipment_counts": [{"id": "n", "equipment": [
+            {"as_written": "City Council", "type": "acme-a", "source": "page"},
+            {"as_written": "City Councils", "type": None, "could_be": ["acme-a"], "source": "page"},
+            {"as_written": "drones", "type": None, "source": "page"}]}],
     }
-    path = tmp_path / "rec.json"
-    path.write_text(json.dumps(rec))
-    rows = vq.check_record(path, vq.Docs(tmp_path / "cache", [docs], fetch=False, ocr=False))
-    assert [r["status"] for r in rows] == ["exact", "missing", "no_copy"]
+    rows = vq.check_record("example-pd", rec, vq.Docs(tmp_path / "cache", [docs], fetch=False, ocr=False))
+    assert [r["status"] for r in rows] == ["exact", "missing", "no_copy", "exact", "missing"]
     assert rows[1]["where"] == "results[1] b"

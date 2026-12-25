@@ -1,0 +1,23 @@
+{
+  "schema": "ab481-info/1",
+  "agency": {
+    "key": "example-city-pd",
+    "name": "Example City Police Department",
+    "agency_id": null,
+    "registry_note": "Fictional agency for tests and the README's worked example.",
+    "ori": ["CA0999900"],
+    "kind": "city_pd",
+    "county": "Example",
+    "website": "https://pd.example.gov/",
+    "governing_body": {"name": "Example City Council"}
+  },
+  "checked": "2026-12-01",
+  "comparison": [
+    {
+      "by": "Example Compiler",
+      "url": "https://compiler.example.org/ca-drones",
+      "as_of": "2023",
+      "values": {"drones": 3}
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "schema": "ab481-document/1",
+  "document": {
+    "id": "2023-01-26-quote-q438788",
+    "kind": "purchase_record",
+    "title": "Axon quote Q-438788, part of Amendment No. 2: pricing table with drone models and quantities",
+    "date": "2023-01-26",
+    "url": "https://sanmateo.primegov.com/Public/CompiledDocument?meetingTemplateId=6807&compileOutputType=1",
+    "meeting": "2023-03-20-city-council",
+    "item": "12",
+    "archive": {"sha256": "6ddef2945f2362e74258c48163933dd6d838366c39109db7b4c2f346188c7fb2", "fetched": "2026-12-13"}
+  },
+  "says": {
+    "equipment_events": [
+      {
+        "id": "axon-air-2023",
+        "vendor": "Axon Enterprise, Inc.",
+        "equipment": [
+          {
+            "as_written": "AXON AIR, DJI MATRICE 30T (NA) SP PLUS",
+            "type": "dji-matrice-30t",
+            "quantity": 1,
+            "page": 109
+          },
+          {"as_written": "MAVIC 3 THERMAL (NA)SP PLUS", "type": "dji-mavic-3-thermal", "quantity": 2, "page": 109}
+        ],
+        "cites": [{"page": 109}]
+      }
+    ]
+  }
+}

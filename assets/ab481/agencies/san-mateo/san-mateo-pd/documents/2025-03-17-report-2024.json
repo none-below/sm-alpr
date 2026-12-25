@@ -1,0 +1,61 @@
+{
+  "schema": "ab481-document/1",
+  "document": {
+    "id": "2025-03-17-report-2024",
+    "kind": "annual_report",
+    "title": "Annual Military Equipment Report for Calendar Year 2024 (attachment to item 7)",
+    "date": "2025-03-17",
+    "url": "https://sanmateo.primegov.com/Public/CompiledDocument?meetingTemplateId=9455&compileOutputType=1",
+    "meeting": "2025-03-17-city-council",
+    "item": "7",
+    "archive": {"sha256": "5b0f770e95d335e049fea4d02e0146901771cf4b96b0f6c332adba54089f7f6f", "fetched": "2026-12-13"}
+  },
+  "says": {
+    "annual_reports": [
+      {
+        "id": "report-cy2024",
+        "year": 2024,
+        "submitted": {"meeting": "2025-03-17-city-council", "item": "7"},
+        "equipment_reported": [
+          {
+            "as_written": "Matrice M30",
+            "type": "dji-matrice-30t",
+            "quantity": 1,
+            "cost": 15000,
+            "page": 98,
+            "notes": "Matched by the 3/20/2023 quote, which names the Matrice 30T."
+          },
+          {
+            "as_written": "DJ Mavik M3T/M2 Enterprise",
+            "type": null,
+            "could_be": ["dji-mavic-3-thermal", "dji-mavic-2-enterprise"],
+            "quantity": 6,
+            "cost": 6500,
+            "page": 98,
+            "notes": "One row for two models: the Mavic 3 Thermal (M3T) and the adopted Mavic 2 Enterprise."
+          },
+          {"as_written": "Skydio X10", "type": "skydio-x10", "quantity": 5, "cost": 22000, "page": 98},
+          {
+            "as_written": "Sky Hero Loki MkII",
+            "type": "sky-hero-loki-mk2",
+            "quantity": 2,
+            "cost": 10000,
+            "page": 98
+          },
+          {
+            "as_written": "DJI Mavic Mini",
+            "type": null,
+            "could_be": ["dji-mavic-mini"],
+            "quantity": 4,
+            "cost": 1200,
+            "page": 98,
+            "notes": "A product line with several generations and no model number."
+          },
+          {"as_written": "DJI Avata", "type": "dji-avata", "quantity": 5, "cost": 1200, "page": 98},
+          {"as_written": "DJI Neo", "type": "dji-neo", "quantity": 1, "cost": 400, "page": 98}
+        ],
+        "cites": [{"page": 98}]
+      }
+    ]
+  }
+}
