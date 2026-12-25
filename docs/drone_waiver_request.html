@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Is your police drone program following its FAA waiver?</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Fill-in public records requests that check whether a police or fire drone program is following the conditions of its FAA waiver. Pick your agency and the waiver number and condition numbers fill in.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://gc.zgo.at https://none-below.goatcounter.com;">
+<link rel="stylesheet" href="css/shared.css">
+<style>
+  :root { --border: #ccc; --border-light: #e5e7eb; --muted: #666; --accent: #2563eb; }
+  body {
+    margin: 0;
+    background: #f3f4f6;
+    font-family: -apple-system, Helvetica, Arial, sans-serif;
+    color: #111;
+    padding: 30px 12px;
+  }
+  .toolbar { max-width: 8.5in; margin: 0 auto 12px auto; display: flex; gap: 12px; padding: 0 8px; flex-wrap: wrap; }
+  .toolbar a {
+    font-size: 13px; padding: 6px 12px; border-radius: 6px; text-decoration: none;
+    border: 1px solid #d1d5db; background: white; color: #111;
+  }
+  .toolbar a:hover { background: #eff6ff; }
+  .page {
+    max-width: 8.5in; margin: 0 auto; background: white; padding: 0.5in;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1); font-size: 11pt; line-height: 1.5; box-sizing: border-box;
+  }
+  h1 { font-size: 19pt; margin: 0 0 4px 0; border-bottom: 2px solid #111; padding-bottom: 8px; }
+  .subtitle { font-size: 10.5pt; color: var(--muted); margin: 6px 0 18px 0; }
+  h2 { font-size: 13pt; margin: 26px 0 8px 0; border-bottom: 1px solid var(--border); padding-bottom: 4px; }
+  h3 { font-size: 11pt; margin: 18px 0 6px 0; }
+  p { margin: 6px 0; }
+  a { color: #1d4ed8; }
+  .muted { color: var(--muted); }
+  ol.steps { padding-left: 22px; }
+  ol.steps li { margin: 6px 0; }
+  .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 16px; margin: 10px 0 4px 0; }
+  .fields label { display: block; font-size: 9.5pt; font-weight: 600; color: #374151; }
+  .hint { font-weight: 400; color: var(--muted); }
+  .fields input, .fields textarea {
+    width: 100%; box-sizing: border-box; font: inherit; font-size: 10.5pt;
+    padding: 5px 8px; border: 1px solid #d1d5db; border-radius: 4px; margin-top: 2px;
+  }
+  .fields .wide { grid-column: 1 / -1; }
+  .finder { margin: 8px 0 14px 0; padding: 10px 12px; border: 1px solid var(--border-light); border-radius: 6px; background: #f9fafb; }
+  .finder label { display: block; font-size: 9.5pt; font-weight: 600; color: #374151; }
+  .combo { position: relative; margin-top: 4px; }
+  .combo input { width: 100%; box-sizing: border-box; font: inherit; font-size: 10.5pt; padding: 6px 8px; border: 1px solid #d1d5db; border-radius: 4px; }
+  .results { position: absolute; z-index: 5; left: 0; right: 0; margin: 2px 0 0 0; padding: 4px 0; list-style: none; background: white; border: 1px solid #d1d5db; border-radius: 4px; box-shadow: 0 4px 12px rgba(0,0,0,0.12); max-height: 280px; overflow-y: auto; }
+  .results li { padding: 5px 10px; cursor: pointer; font-size: 10pt; }
+  .results li .sub { color: var(--muted); font-size: 9pt; margin-left: 6px; }
+  .results li[aria-selected="true"], .results li:hover { background: #eff6ff; }
+  .results li.none { color: var(--muted); cursor: default; }
+  .pickers { margin-top: 8px; font-size: 9.5pt; color: var(--muted); display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .finder select { font: inherit; font-size: 10.5pt; padding: 5px 8px; border: 1px solid #d1d5db; border-radius: 4px; margin-top: 4px; max-width: 100%; }
+  .out { margin-top: 10px; }
+  .out label { font-size: 9.5pt; font-weight: 600; color: #374151; }
+  .out input, .out textarea {
+    width: 100%; box-sizing: border-box; font-family: ui-monospace, Menlo, Consolas, monospace;
+    font-size: 10pt; padding: 8px; border: 1px solid #d1d5db; border-radius: 4px; margin-top: 2px;
+  }
+  .out textarea { min-height: 340px; line-height: 1.45; }
+  .row { display: flex; gap: 10px; align-items: center; margin: 6px 0 14px 0; flex-wrap: wrap; }
+  button.copy {
+    font: inherit; font-size: 10pt; padding: 5px 12px; border-radius: 6px; cursor: pointer;
+    border: 1px solid #93c5fd; background: #eff6ff; color: #1e3a8a;
+  }
+  button.copy:hover { background: #dbeafe; }
+  .status { font-size: 9.5pt; color: var(--muted); }
+  .privacy { font-size: 9.5pt; color: var(--muted); margin: 6px 0 0; }
+  .blanks { font-size: 9.5pt; color: #92400e; background: #fffbeb; border: 1px solid #fcd34d; border-radius: 4px; padding: 6px 10px; margin: 6px 0; }
+  .blanks[hidden] { display: none; }
+  .footer { margin-top: 26px; padding-top: 8px; border-top: 1px solid var(--border-light); font-size: 9pt; color: var(--muted); }
+  .footer a { color: var(--muted); }
+  @media (max-width: 720px) {
+    body { padding: 12px 6px; }
+    .page { padding: 20px 14px; }
+    .fields { grid-template-columns: 1fr; }
+  }
+  .fields select { width: 100%; box-sizing: border-box; font: inherit; font-size: 10.5pt; padding: 5px 8px; border: 1px solid #d1d5db; border-radius: 4px; margin-top: 2px; background: white; }
+  .info { margin: 8px 0; font-size: 10pt; }
+  .info[hidden] { display: none; }
+  .info div { margin: 3px 0; }
+  .info .src { color: var(--muted); font-size: 9pt; }
+  .info .flag { color: #374151; }
+  .out + .out { margin-top: 22px; }
+  .table-wrap { overflow-x: auto; }
+  table { border-collapse: collapse; font-size: 10pt; margin: 8px 0; width: 100%; }
+  th, td { border: 1px solid var(--border-light); padding: 5px 8px; text-align: left; vertical-align: top; }
+  th { background: #f9fafb; }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <a href="index.html">Investigation home</a>
+</div>
+
+<div class="page">
+<h1>Is your police drone program following its FAA waiver?</h1>
+<p class="subtitle">Two fill-in public records requests for residents and reporters. You don't need an aviation background.</p>
+
+<h2>What this checks</h2>
+<p>Police and fire departments that fly drones beyond the pilot's sight usually do it under an FAA waiver (14 CFR 91.113). The FAA uses a few standard templates, so most departments have nearly the same conditions: keep a list of pilots, keep a list of drones, log flight times, report near misses.</p>
+<p>The FAA also publishes a map of altitude ceilings around airports, in squares about half a mile across. A department needs a second FAA permission to fly above the ceiling. In a square marked <strong>0 feet</strong>, that means every flight.</p>
+<p>The FAA publishes the waivers but not the second permissions, so the way to see one is to ask. <strong>A flight in a 0-foot square isn't a violation by itself.</strong> The department may have the permission.</p>
+
+<h2>How to use it</h2>
+<ol class="steps">
+  <li><strong>Pick your agency.</strong> Its waiver number and the condition numbers fill in.</li>
+  <li><strong>Look at the map.</strong> Compare the <a href="https://udds-faa.opendata.arcgis.com" target="_blank" rel="noopener">FAA's facility map</a> with your department's published drone flights, if it has a page for them. Pick a day with flights near an airport.</li>
+  <li><strong>Send Request A.</strong> It asks for the permissions and the lists the waiver requires, which are a handful of documents.</li>
+  <li><strong>Send Request B separately.</strong> It asks about one day of flights. Logs can take longer, and this way they don't hold up Request A.</li>
+  <li><strong>Compare what comes back</strong> with the table at the bottom of this page.</li>
+</ol>
+
+<h2>Build your requests</h2>
+<noscript><p><strong>This builder needs JavaScript.</strong></p></noscript>
+<div id="finder" class="finder">
+  <label for="f-search">Find your agency <span class="hint">(police, sheriff, fire and others on the FAA's list)</span></label>
+  <div class="combo">
+    <input id="f-search" type="search" placeholder="Type a city, county or agency" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="f-results">
+    <ul id="f-results" class="results" role="listbox" hidden></ul>
+  </div>
+  <div class="pickers">or choose:
+    <select id="f-state" aria-label="State"><option value="">State…</option></select>
+    <select id="f-pick" aria-label="Agency" disabled><option value="">Agency…</option></select>
+  </div>
+</div>
+<p id="as-of" class="privacy"></p>
+<div class="fields">
+  <div><label for="f-agency">Agency</label><input id="f-agency" autocomplete="off"></div>
+  <div><label for="f-law">Public records law</label><input id="f-law" list="law-list" autocomplete="off"><datalist id="law-list"></datalist></div>
+  <div class="wide"><label for="f-waiver">Waiver <span class="hint">(newest first; older ones may still be in force)</span></label><select id="f-waiver" disabled></select>
+    <div id="waiver-info" class="info" hidden></div></div>
+  <div><label for="f-day">Day of flights to ask about <span class="hint">(for Request B)</span></label><input id="f-day" type="date"></div>
+  <div><label for="f-ids">Flight IDs from that day <span class="hint">(optional, if the agency publishes them)</span></label><input id="f-ids" autocomplete="off"></div>
+  <div><label for="f-name">Your name</label><input id="f-name" autocomplete="name"></div>
+  <div><label for="f-contact">Contact info <span class="hint">(email or phone)</span></label><input id="f-contact" autocomplete="off"></div>
+</div>
+<p class="muted">Not on the list? The department may fly only under the FAA's ordinary drone rules (Part 107), under an older FAA certificate, or under another agency's waiver. Type its name in the Agency field. The requests still work, without the items that cite a waiver.</p>
+<p class="privacy">This page runs on your computer. Nothing you type here is sent to us or saved.</p>
+
+<h2>Your requests</h2>
+<div id="send" class="info" hidden></div>
+<div class="out">
+  <label for="o-a">Request A: permissions and required lists <span class="hint">(you can edit it here, but do it last: changing a field above rebuilds it)</span></label>
+  <p id="blanks-a" class="blanks" hidden></p>
+  <textarea id="o-a" spellcheck="true"></textarea>
+  <div class="row"><button class="copy" type="button" data-target="o-a">Copy Request A</button></div>
+</div>
+<div class="out">
+  <label for="o-b">Request B: one day of flights</label>
+  <p id="blanks-b" class="blanks" hidden></p>
+  <textarea id="o-b" spellcheck="true"></textarea>
+  <div class="row"><button class="copy" type="button" data-target="o-b">Copy Request B</button><span id="copy-status" class="status" aria-live="polite"></span></div>
+</div>
+<p class="muted">A few states answer only their own residents. If yours does, say in the request that you live there.</p>
+
+<h2>Reading the answers</h2>
+<div class="table-wrap"><table>
+<tr><th>What comes back</th><th>What it means</th><th>Next step</th></tr>
+<tr><td>A permission covering the 0-foot squares, dated before the flights</td><td>The flights were allowed, if its conditions were met.</td><td>Read it. It has its own rules on altitude, area and notifying the tower. Ask for the notices it requires.</td></tr>
+<tr><td>A permission dated after some of the flights</td><td>The earlier flights need another explanation.</td><td>Ask what covered the earlier dates.</td></tr>
+<tr><td>Only the waiver</td><td>The department is saying it has no second permission.</td><td>Compare that with the flight logs, and ask the FAA for its copies through a <a href="https://www.faa.gov/foia" target="_blank" rel="noopener">FOIA request</a>.</td></tr>
+<tr><td>A Special Governmental Interest (SGI) approval</td><td>The FAA approved an emergency flight.</td><td>Check that its dates and area match the flights.</td></tr>
+<tr><td>"No responsive records" for a list the waiver requires</td><td>The department says a record it has to keep doesn't exist.</td><td>Ask in writing who keeps it.</td></tr>
+<tr><td>A general letter that skips some items</td><td>Those items haven't been answered.</td><td>Ask for a response to each numbered item.</td></tr>
+</table></div>
+
+<h2>What this can't show</h2>
+<ul>
+  <li>Published flight maps usually leave out altitude. Only the logs can show whether a drone stayed under its limit, which is usually 200 feet when it's out of the pilot's sight.</li>
+  <li>A department can also fly under Part 107 with its own airspace approval. Item 1 of Request A is worded to catch that.</li>
+  <li>The FAA updates the map. Check its date against the date of the flight.</li>
+  <li>GPS drifts, so don't count a flight that only clips the edge of a square.</li>
+  <li>The FAA decides whether a waiver was violated. Describe what the records show, and ask.</li>
+</ul>
+
+<h2>Sources</h2>
+<p>Agencies and waivers: the FAA's list of <a href="https://www.faa.gov/uas/advanced_operations/part_91_waivers/waivers_issued" target="_blank" rel="noopener">Part 91 waivers issued</a>. We read the condition numbers and quotes from each waiver by software, so check them against the PDF before you send.</p>
+
+<div class="footer">
+  Nothing you type here leaves your browser. This is not legal advice. <a href="https://github.com/none-below/sm-alpr">Source repository</a> on GitHub.
+</div>
+</div>
+
+<script src="js/drone_waiver_text.js"></script>
+<script src="js/drone_waiver_request.js"></script>
+<script data-goatcounter="https://none-below.goatcounter.com/count"
+        async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
