@@ -5,8 +5,8 @@
 // Builds both records requests from docs/js/drone_waiver_text.js for every
 // agency and waiver in docs/data/faa_waivers.json and checks the text a
 // requester would paste: no blanks once the form is filled, items numbered in
-// order, each item citing the right waiver condition, and no argument about what
-// an answer would mean. Exits 1 on any problem.
+// order, each item citing the right waiver condition and giving an example of the
+// record, and no argument about what an answer would mean. Exits 1 on any problem.
 // Run by tests/test_drone_waiver_request.py.
 
 "use strict";
@@ -27,6 +27,8 @@ function common(who, text, blanksOk) {
   if (/ {2}|\b(the|of|by) \1\b|\.\.(?!\.)(?<!\.\.\.)|""/i.test(text)) bad(who, "doubled word, space or punctuation");
   const items = [...text.matchAll(/^(\d+)\. (.*)$/gm)];
   items.forEach((m, i) => { if (Number(m[1]) !== i + 1) bad(who, `item ${m[1]} out of order`); });
+  for (const m of items) if (!m[2].includes("For example, ")) bad(who, `item ${m[1]} has no example`);
+  if (!text.includes("They don't limit the request")) bad(who, "examples could be read as limits");
   if (/rests on|would mean/.test(text)) bad(who, "argues instead of asking");
   return items.map((m) => m[2]);
 }
