@@ -88,7 +88,7 @@ def provisions(raw):
 def quote(kind, text):
     """The part of a provision worth quoting."""
     if kind == "grid":
-        m = re.search(r"^.*?for any flights:", text)
+        m = re.search(r"^.*?for any flights?:", text)
         b = re.search(r"\bb\. (above the UASFM[^,;]*)", text)
         if m and b:
             return [m[0], "b. " + b[1].strip()]
@@ -118,7 +118,8 @@ def conditions(raw):
                 if p not in full:
                     raise ValueError(f"{kind} quote not in certificate: {p[:80]}")
             out[kind]["q"] = " ... ".join(parts)
-    if "grid" not in out:
+    # A few waivers are custom-written, with no ceiling-map condition to cite.
+    if "grid" not in out or "UASFM" not in out["grid"]["q"]:
         return None
     out["supplemental"] = bool(re.search("supplemental Certificate of Authorization", full))
     return out

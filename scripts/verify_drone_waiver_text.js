@@ -55,6 +55,13 @@ for (const a of doc.agencies) {
   }
 }
 
+// A quote cut off partway through a list ("..., or d") or on a joining word.
+doc.conditions.forEach((c, i) => {
+  for (const k of ["grid", "pilots", "drones", "time"]) {
+    if (c[k] && /(\b[a-z]|[,;:]|\b(or|and|the|of|to|for))$/.test(c[k].q)) bad(`condition set ${i}`, `${k} quote is cut off: ...${c[k].q.slice(-40)}`);
+  }
+});
+
 // Blank form, unlisted agency, and a date before any waiver.
 common("blank A", T.requestA({}, null, null), true);
 common("blank B", T.requestB({}, "", "", null, null), true);

@@ -63,7 +63,7 @@
     const c = condOf(w);
     box.append(el("div", {}, link(w.pdf, `Read waiver ${w.number}`), ` (PDF, faa.gov). Issued ${prettyDate(w.issued)}, expires ${prettyDate(w.expires)}.`));
     if (!c) {
-      box.append(el("div", { class: "flag" }, "We couldn't read this waiver's conditions, so Request A leaves out the items that cite them."));
+      box.append(el("div", { class: "flag" }, "This waiver's conditions don't match the FAA's usual wording, so Request A leaves out the items that cite them. Read the PDF to see what it requires."));
       return;
     }
     const bits = [`flying above the map ceiling: ${c.grid.sp}`, c.pilots && `pilot list: ${c.pilots.sp}`, c.drones && `drone list: ${c.drones.sp}`,

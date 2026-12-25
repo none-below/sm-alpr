@@ -56,6 +56,19 @@ def test_conditions_numbers_and_quotes():
     assert c["supplemental"] is False
 
 
+def test_december_2026_ceiling_wording_stops_at_the_map_line():
+    text = ("A Certificate of Authorization (CoA) must be obtained through CAPS, at https://caps.faa.gov/coaportal, for any flight:\n"
+            "a. above 400 Feet AGL in Class G airspace,\nb. above the UASFM altitude value,\nc. in controlled airspace where UASFMs are not published/applicable, or\n"
+            "d. VLOS or BVLOS, within controlled airspace of some airports;")
+    c = fd.conditions(certificate(swap={12: text}))
+    assert c["grid"]["q"].endswith("for any flight: ... b. above the UASFM altitude value")
+
+
+def test_custom_waiver_without_the_ceiling_map_gives_no_conditions():
+    text = "An airspace authorization must be obtained through CAPS/CADZ, at https://caps.faa.gov/coaportal, for any flights: a. outside the area defined in Annex A;"
+    assert fd.conditions(certificate(swap={12: text})) is None
+
+
 def test_other_ceiling_wording_is_quoted_whole():
     text = "For all requests above the UASFM altitudes, the proponent must apply for a COA at https://caps.faa.gov/coaportal;"
     c = fd.conditions(certificate(swap={12: text}))
