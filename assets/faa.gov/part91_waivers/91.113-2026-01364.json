@@ -1,0 +1,35 @@
+{
+  "waiver_number": "91.113-2026-01364",
+  "issued": "2026-12-18",
+  "expires": "2030-12-31",
+  "holder": "Loveland Police Department",
+  "city": "Loveland",
+  "state": "CO",
+  "regulation": "91.113",
+  "pdf_url": "https://www.faa.gov/sites/faa.gov/files/91-113-2026-01364-Loveland%20Police%20Department-CoW.pdf",
+  "first_seen": "2026-12-25",
+  "removed": null,
+  "agency_id": "4671f34c-d1a6-5eca-9d02-1d62c10e8844",
+  "ori": [
+    "CO0350400"
+  ],
+  "match": "name+role+state",
+  "pdf": {
+    "sha256": "15887f1d1d89470165dc35833b4adc3789e5913734c3d360f309804c0025480b",
+    "bytes": 254234,
+    "fetched": "2026-12-25",
+    "last_modified": "Fri, 18 Dec 2026 16:38:57 GMT"
+  },
+  "events": [
+    {
+      "date": "2026-12-25",
+      "event": "listed"
+    },
+    {
+      "date": "2026-12-25",
+      "event": "linked",
+      "agency_id": "4671f34c-d1a6-5eca-9d02-1d62c10e8844",
+      "basis": "name+role+state"
+    }
+  ]
+}
