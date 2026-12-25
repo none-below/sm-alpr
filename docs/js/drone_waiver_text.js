@@ -48,10 +48,6 @@
       .toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
   }
 
-  // The newest waiver in force on a date. `waivers` is newest first.
-  const waiverOn = (waivers, iso) => waivers.find((w) => w.issued <= iso && !(w.expires && w.expires < iso)) || null;
-
-  const NONE = (what) => `A "no responsive records" answer would mean ${what}.`;
   const CLOSE = "Please provide the records electronically, in their native format where there is one. If you withhold any record or part of one, please identify the legal authority for each withholding. If there is a charge, please tell me the amount before doing the work.";
 
   function sign(f) {
@@ -66,35 +62,25 @@
   // f: agency, law, name, contact. w: {number} or null. c: its conditions or null.
   function requestA(f, w, c) {
     const { agency, law } = opening(f);
+    const under = (k) => `under Special Provision ${c[k].sp} of that waiver`;
+    const cite = w && c;
     const items = [
-      "Each FAA certificate of waiver or authorization (FAA Form 7711-1) and each other FAA airspace authorization the agency has held for drone operations, current or expired, including attachments and operating-area maps.",
+      `Each FAA certificate of waiver or authorization (FAA Form 7711-1) and each other FAA airspace authorization the agency has held for drone operations, current or expired, including attachments and operating-area maps.${cite ? ` This includes any authorization obtained under Special Provision ${c.grid.sp} of Waiver No. ${w.number}.` : ""}`,
       "The application submitted to the FAA for each record in item 1.",
     ];
-    const why = [];
-    const no = w && c ? `Waiver No. ${w.number}` : "";
-    if (no) {
-      why.push(`Item 1 rests on Special Provision ${c.grid.sp} of ${no}: "${c.grid.q}". If the only record produced for item 1 is the waiver itself, that would mean the agency holds no separate FAA authorization to fly above the published facility-map altitudes.`);
-      const required = [
-        ["pilots", `The current list of pilots used in operations under ${no}.`],
-        ["drones", `The current list of drones, by registration number, used in operations under ${no}.`],
-        ["time", `The record of flight times under ${no}, including the monthly totals.`],
-      ];
-      for (const [k, item] of required) {
-        if (!c[k]) continue;
-        items.push(item);
-        why.push(`Item ${items.length} rests on Special Provision ${c[k].sp}: "${c[k].q}". ${NONE("this required record does not exist")}`);
-      }
-      if (c.report) items.push(`Each report or log entry made under Special Provision ${c.report.sp} of ${no} about a drone coming within 500 feet of an occupied aircraft, or about a loss of control.`);
-    }
+    if (cite && c.pilots) items.push(`The current list of pilots kept ${under("pilots")}.`);
+    if (cite && c.drones) items.push(`The current list of drones, by registration number, kept ${under("drones")}.`);
+    if (cite && c.time) items.push(`The record of flight times kept ${under("time")}, including the monthly totals.`);
+    if (cite && c.report) items.push(`Each report or log entry made ${under("report")} about a drone coming within 500 feet of an occupied aircraft, or about a loss of control.`);
     items.push("The airspace and geofence settings currently in effect for the agency's drones and docks, including any that apply FAA facility-map altitudes (an export, screenshot, configuration record, or more than one).");
     return [
       `Under ${law}, I request the following records about drone operations by the ${agency}.`,
-      ...items.map((t, i) => `${i + 1}. ${t}`), ...why, CLOSE, ...sign(f),
+      ...items.map((t, i) => `${i + 1}. ${t}`), CLOSE, ...sign(f),
     ].join("\n\n");
   }
 
-  // day: ISO date of the flights. w/c: the waiver in force that day, or null.
-  function requestB(f, day, ids, w, c) {
+  // day: ISO date of the flights. ids: flight IDs from that day, if any.
+  function requestB(f, day, ids) {
     const { agency, law } = opening(f);
     const on = prettyDate(day) || "[DATE]";
     const known = (ids || "").split(/[\s,;]+/).filter(Boolean);
@@ -105,11 +91,8 @@
       "3. Each Special Governmental Interest (SGI) request the agency submitted to the FAA for any of these flights, and the FAA's response.",
       `4. Each NOTAM request the agency made for drone operations on ${on}, and the NOTAM issued in response.`,
     ];
-    if (w && c && c.sgi && prettyDate(day)) {
-      out.push(`Item 3 rests on Special Provision ${c.sgi.sp} of Waiver No. ${w.number}, which sends emergency flights beyond the waiver's limits through the FAA's Special Governmental Interest process. ${NONE("the agency did not request that approval for any of these flights")}`);
-    }
     return [...out, CLOSE, ...sign(f)].join("\n\n");
   }
 
-  root.DroneWaiverText = { LAWS, kind, lawFor, prettyDate, waiverOn, requestA, requestB };
+  root.DroneWaiverText = { LAWS, kind, lawFor, prettyDate, requestA, requestB };
 })(typeof window !== "undefined" ? window : globalThis);

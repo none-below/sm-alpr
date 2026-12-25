@@ -9,7 +9,7 @@
 (function () {
   "use strict";
 
-  const { LAWS, kind, lawFor, prettyDate, waiverOn, requestA, requestB } = window.DroneWaiverText;
+  const { LAWS, kind, lawFor, prettyDate, requestA, requestB } = window.DroneWaiverText;
   const $ = (id) => document.getElementById(id);
   const val = (id) => $(id).value.trim();
 
@@ -39,10 +39,8 @@
   function sync() {
     const f = { agency: val("f-agency"), law: val("f-law"), name: val("f-name"), contact: val("f-contact") };
     const w = pickedWaiver();
-    const day = $("f-day").value;
-    const onDay = current && day ? waiverOn(current.waivers, day) : null;
     $("o-a").value = requestA(f, w, condOf(w));
-    $("o-b").value = requestB(f, day, val("f-ids"), onDay, condOf(onDay));
+    $("o-b").value = requestB(f, $("f-day").value, val("f-ids"));
     showWaiver(w);
     showBlanks();
   }
@@ -66,9 +64,10 @@
       box.append(el("div", { class: "flag" }, "This waiver's conditions don't match the FAA's usual wording, so Request A leaves out the items that cite them. Read the PDF to see what it requires."));
       return;
     }
-    const bits = [`flying above the map ceiling: ${c.grid.sp}`, c.pilots && `pilot list: ${c.pilots.sp}`, c.drones && `drone list: ${c.drones.sp}`,
-      c.time && `flight times: ${c.time.sp}`, c.report && `near misses: ${c.report.sp}`, c.sgi && `emergencies: ${c.sgi.sp}`].filter(Boolean);
-    box.append(el("div", { class: "src" }, `Special Provision numbers: ${bits.join("; ")}.`));
+    const rows = [["grid", "flying above the map ceiling"], ["pilots", "pilot list"], ["drones", "drone list"], ["time", "flight times"],
+      ["report", "near misses and loss of control"], ["sgi", "emergency flights beyond the waiver's limits"]].filter(([k]) => c[k]);
+    box.append(el("details", {}, el("summary", {}, "What this waiver says about each item"),
+      el("ul", {}, ...rows.map(([k, what]) => el("li", {}, `Special Provision ${c[k].sp}, ${what}${c[k].q ? `: "${c[k].q}"` : ""}`)))));
     if (c.supplemental) box.append(el("div", { class: "flag" }, "This waiver says the separate permission must be a \"supplemental Certificate of Authorization that specifically references\" it, so look for the waiver number on whatever you get back."));
   }
 
