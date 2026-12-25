@@ -37,6 +37,9 @@ Usage:
   uv run python scripts/muckrock_snapshot.py --agency san-jose <request-url> [<request-url> ...]
   uv run python scripts/muckrock_snapshot.py --agency smcso --save-html <dir> <request-url>
   uv run python scripts/muckrock_snapshot.py --agency smcso --api --save-html <dir> <request-url>
+
+If the login can't read the requester's user record (api_v2 answers 404),
+--requester-name supplies the full name the surname redaction needs.
 """
 
 import argparse
@@ -115,7 +118,21 @@ def api_json(url: str, token: str | None = None, body: dict | None = None):
         return json.loads(r.read())
 
 
-def fetch_api(url: str) -> tuple[dict, str]:
+def requester_full_name(user_id: int, token: str) -> str:
+    """The requester's full name, which the surname redaction needs."""
+    try:
+        return api_json(f"{API_ROOT}users/{user_id}/", token)["full_name"]
+    except urllib.error.HTTPError as e:
+        if e.code != 404:
+            raise
+    # api_v2 shows a user's record to some logins and answers 404 to others.
+    raise SystemExit(
+        f"users/{user_id}/ is 404 for this login, so the requester's surname can't be redacted;"
+        " pass it with --requester-name"
+    )
+
+
+def fetch_api(url: str, requester_name: str | None = None) -> tuple[dict, str]:
     """The request from api_v2, parsed, plus the raw responses as one JSON string."""
     m = REQUEST_ID_RE.search(url)
     if not m:
@@ -136,7 +153,7 @@ def fetch_api(url: str) -> tuple[dict, str]:
         "request": foia,
         "communications": comms,
         "files": files,
-        "requester": api_json(f"{API_ROOT}users/{foia['user']}/", token)["full_name"],
+        "requester": requester_name or requester_full_name(foia["user"], token),
         "agency": api_json(f"{API_ROOT}agencies/{foia['agency']}/", token)["name"],
     }
     raw_text = json.dumps(raw, ensure_ascii=False, sort_keys=True, indent=1)
@@ -396,9 +413,12 @@ def download_attachments(req: dict, folder: Path, requester_first: str) -> list[
     return saved
 
 
-def snapshot(url: str, agency: str, root: Path, save_html: Path | None, force: bool, use_api: bool = False) -> Path | None:
+def snapshot(
+    url: str, agency: str, root: Path, save_html: Path | None, force: bool,
+    use_api: bool = False, requester_name: str | None = None,
+) -> Path | None:
     if use_api:
-        parsed, page = fetch_api(url)
+        parsed, page = fetch_api(url, requester_name)
         sha_key, suffix, source = "api_sha256", "json", "MuckRock's api_v2 (raw response sha256 {})"
     else:
         page = fetch(url)
@@ -453,9 +473,15 @@ def main() -> int:
     ap.add_argument("--save-html", type=Path, help="also keep the raw page here (outside the repo: it carries tokens)")
     ap.add_argument("--force", action="store_true", help="rewrite even if the thread is unchanged")
     ap.add_argument("--api", action="store_true", help=f"read from api_v2 with {CREDENTIALS} instead of the page")
+    ap.add_argument(
+        "--requester-name",
+        help="with --api: the requester's full name, for when the login can't read their user record",
+    )
     args = ap.parse_args()
+    if args.requester_name and not args.api:
+        ap.error("--requester-name only applies with --api (the page names the requester itself)")
     for url in args.urls:
-        snapshot(url, args.agency, args.root, args.save_html, args.force, args.api)
+        snapshot(url, args.agency, args.root, args.save_html, args.force, args.api, args.requester_name)
     return 0
 
 
