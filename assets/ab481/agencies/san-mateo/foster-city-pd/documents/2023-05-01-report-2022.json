@@ -1,0 +1,50 @@
+{
+  "schema": "ab481-document/1",
+  "document": {
+    "id": "2023-05-01-report-2022",
+    "kind": "annual_report",
+    "title": "Military Equipment Use Annual Report for 2022 (Attachment 2 to item 10.1)",
+    "date": "2023-05-01",
+    "url": "https://fostercity.primegov.com/Public/CompiledDocument?meetingTemplateId=4862&compileOutputType=1",
+    "meeting": "2023-05-01-city-council",
+    "item": "10.1",
+    "archive": {"sha256": "d8b74cb7bb5890fad17fb5960e0248e87c9536ff655f22e4cf7ab7b6c5d18514", "fetched": "2026-12-25"},
+    "notes": "A wide table; the counts were checked against the page image. “SMPD” is the San Mateo Police Department, which takes part in the same SWAT team. Its drones aren't counted here as ones Foster City wants."
+  },
+  "says": {
+    "annual_reports": [
+      {
+        "id": "report-2022",
+        "year": 2022,
+        "submitted": {"meeting": "2023-05-01-city-council", "item": "10.1"},
+        "equipment_reported": [
+          {
+            "as_written": "Matrice 210",
+            "type": "dji-matrice-210",
+            "category": "c1",
+            "quantity": 1,
+            "owner": "the North Central Regional SWAT team (NCR SWAT)",
+            "page": 237
+          },
+          {
+            "as_written": "Mavic ll Enterprise",
+            "type": "dji-mavic-2-enterprise",
+            "category": "c1",
+            "quantity": 1,
+            "owner": "the North Central Regional SWAT team (NCR SWAT)",
+            "page": 237
+          },
+          {
+            "as_written": "Sky Hero Loki Mkll",
+            "type": "sky-hero-loki-mk2",
+            "category": "c1",
+            "quantity": 2,
+            "owner": "the North Central Regional SWAT team (NCR SWAT)",
+            "page": 237
+          }
+        ],
+        "cites": [{"page": 237}]
+      }
+    ]
+  }
+}

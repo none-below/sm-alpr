@@ -1,0 +1,34 @@
+{
+  "schema": "ab481-document/1",
+  "document": {
+    "id": "2026-12-14-report-proposed",
+    "kind": "web_capture",
+    "title": "“2026 annual military report - Proposed - Updated 12-2026”, on the City's website",
+    "date": "2026-12-14",
+    "url": "https://web.archive.org/web/20261221092203/https://www.fostercity.org/DocumentCenter/View/5908/2026-annual-military-report---Proposed---Updated-12-2026",
+    "found_at": "https://www.fostercity.org/DocumentCenter/View/5908/2026-annual-military-report---Proposed---Updated-12-2026",
+    "archive": {
+      "wayback": "https://web.archive.org/web/20261221092203/https://www.fostercity.org/DocumentCenter/View/5908/2026-annual-military-report---Proposed---Updated-12-2026",
+      "sha256": "4463987dbf4b1c8dd6a039c1c15f06e120e56bbff7966fca766e947886299feb",
+      "fetched": "2026-12-21"
+    },
+    "file_dates": {"modified": "2026-12-14"},
+    "notes": "A draft that hasn't gone to the Council. Saved on 12/21/2026."
+  },
+  "says": {
+    "equipment_counts": [
+      {
+        "id": "plan-2026-12",
+        "date": "2026-12-14",
+        "says": "plans",
+        "covers": "part",
+        "equipment": [
+          {"as_written": "Skydio X10", "type": "skydio-x10", "category": "c1", "quantity": 2, "page": 1},
+          {"as_written": "Skydio R10", "type": "skydio-r10", "category": "c1", "quantity": 1, "page": 1}
+        ],
+        "cites": [{"page": 1, "quote": "FCPD Intends to acquire three (3) UAS devices during this year"}],
+        "notes": "The draft puts these three in its column for drones the department has. The same rows say it intends to acquire them, and we found no record of a purchase, so they're counted here as planned."
+      }
+    ]
+  }
+}

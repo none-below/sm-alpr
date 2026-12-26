@@ -1,0 +1,89 @@
+{
+  "schema": "ab481-findings/1",
+  "results": [
+    {
+      "element": "approval_regular_meeting",
+      "subject": {"id": "approve-2022"},
+      "outcome": "met",
+      "facts": {
+        "meeting_type": "regular",
+        "introduction": "regular agenda item 9.1, with a staff presentation",
+        "adoption_on_consent": true
+      },
+      "evidence": [{"source": "2022-05-02-minutes", "page": 2}, {"source": "2022-04-18-minutes", "page": 4}],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "proposed_policy_posted_30_days",
+      "subject": {"id": "approve-2022"},
+      "outcome": "met",
+      "facts": {
+        "proof_kind": "web_capture",
+        "earliest_proven_posting": "2022-03-19",
+        "agency_stated_posting": "2022-03-18",
+        "hearing_date": "2022-04-18",
+        "days_before_hearing": 31
+      },
+      "evidence": [
+        {
+          "source": "2022-04-18-staff-policy",
+          "page": 175,
+          "quote": "by posting the policy being proposed tonight, to its public website, on March 18, 2022"
+        },
+        {"source": "2022-03-19-policy-709-posted", "page": 1},
+        {"source": "2023-05-14-page-ab481", "quote": "Equipment List AB 481"}
+      ],
+      "checked": "2026-12-25",
+      "notes": "The City says it posted the policy on 3/18/2022, 31 days before the first hearing. A copy saved on 3/19/2022, 30 days before, has the policy but not the drone list, which the City's page later linked as a file of its own. We found no copy of the list from 2022."
+    },
+    {
+      "element": "approval_findings",
+      "subject": {"id": "approve-2022"},
+      "outcome": "met",
+      "facts": {"A": "made", "B": "made", "C": "not applicable (no purchase)", "D": "made"},
+      "evidence": [
+        {
+          "source": "2022-04-18-staff-policy",
+          "page": 184,
+          "quote": "is necessary because there is no reasonable alternative that can achieve the same objective of officer and civilian safety"
+        },
+        {
+          "source": "2022-04-18-staff-policy",
+          "page": 184,
+          "quote": "will safeguard the public’s welfare, safety, civil rights, and civil liberties"
+        },
+        {
+          "source": "2022-04-18-staff-policy",
+          "page": 184,
+          "quote": "The Foster City Police Department is not proposing to purchase any military equipment, as defined in AB 481, at this time."
+        },
+        {
+          "source": "2022-04-18-staff-policy",
+          "page": 185,
+          "quote": "complied with applicable policies in effect at the time of the use"
+        }
+      ],
+      "checked": "2026-12-25",
+      "notes": "The Council also found that the department wasn't proposing to buy any equipment, so the one about cost didn't apply."
+    },
+    {
+      "element": "prior_use_finding_unsupported",
+      "subject": {"id": "approve-2022"},
+      "outcome": "met",
+      "evidence": [
+        {
+          "source": "2022-04-18-staff-policy",
+          "page": 176,
+          "quote": "The equipment under Government Code 7070(c) was used in compliance with the various applicable and existing policies of the Foster City Police Department."
+        },
+        {
+          "source": "2022-04-18-staff-policy",
+          "page": 185,
+          "quote": "complied with applicable policies in effect at the time of the use"
+        }
+      ],
+      "checked": "2026-12-25",
+      "notes": "The Council found that past use had followed the rules. The staff report says so in one sentence. It gives no count of uses and names no audit or review."
+    }
+  ]
+}

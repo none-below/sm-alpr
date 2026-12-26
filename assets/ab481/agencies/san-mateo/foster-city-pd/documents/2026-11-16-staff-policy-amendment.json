@@ -1,0 +1,46 @@
+{
+  "schema": "ab481-document/1",
+  "document": {
+    "id": "2026-11-16-staff-policy-amendment",
+    "kind": "staff_report",
+    "title": "Staff report for item 8.3: amending Policy 709 to add three drones",
+    "date": "2026-11-16",
+    "url": "https://pub-fostercity.escribemeetings.com/filestream.ashx?DocumentId=2715",
+    "meeting": "2026-11-16-city-council",
+    "item": "8.3",
+    "archive": {"sha256": "7617a194c1f966ce7c8942c7ee143c0109592e795e481983ea1e8b02a093840d", "fetched": "2026-12-25"}
+  },
+  "says": {
+    "equipment_counts": [
+      {
+        "id": "plan-2026-11",
+        "date": "2026-11-16",
+        "says": "plans",
+        "covers": "part",
+        "equipment": [
+          {
+            "as_written": "Skydio X10 DFR Systems (Quantity: 2)",
+            "type": "skydio-x10",
+            "category": "c1",
+            "quantity": 2,
+            "page": 473
+          },
+          {
+            "as_written": "Skydio R10 Portable Interior Drone (Quantity: 1)",
+            "type": "skydio-r10",
+            "category": "c1",
+            "quantity": 1,
+            "page": 474
+          }
+        ],
+        "cites": [
+          {
+            "page": 473,
+            "quote": "This update to the Military Equipment Policy would authorize the Department to seek funds for and acquire Drones to be stored and used by the Department."
+          }
+        ],
+        "notes": "The first drones of the department's own. Staff took the item off the agenda, so the Council didn't vote."
+      }
+    ]
+  }
+}

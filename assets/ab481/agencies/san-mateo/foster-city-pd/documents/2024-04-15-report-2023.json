@@ -1,0 +1,54 @@
+{
+  "schema": "ab481-document/1",
+  "document": {
+    "id": "2024-04-15-report-2023",
+    "kind": "annual_report",
+    "title": "Military Equipment Use Annual Report for 2023 (Attachment 2 to item 6.2)",
+    "date": "2024-04-15",
+    "url": "https://fostercity.primegov.com/Public/CompiledDocument?meetingTemplateId=5478&compileOutputType=1",
+    "meeting": "2024-04-15-city-council",
+    "item": "6.2",
+    "archive": {"sha256": "cb02a1af6221ffa536857846f760927a2de08034dbb9e6bbd6df851f9c57e25c", "fetched": "2026-12-25"},
+    "notes": "A wide table; the counts were checked against the page image. “SMPD” is the San Mateo Police Department. Its drones aren't counted here as ones Foster City wants."
+  },
+  "says": {
+    "annual_reports": [
+      {
+        "id": "report-2023",
+        "year": 2023,
+        "submitted": {"meeting": "2024-04-15-city-council", "item": "6.2"},
+        "equipment_reported": [
+          {
+            "as_written": "Matrice 300 / Matrice M30",
+            "type": null,
+            "could_be": ["dji-matrice-300-rtk", "dji-matrice-30"],
+            "category": "c1",
+            "quantity": 2,
+            "owner": "the North Central Regional SWAT team (NCR SWAT)",
+            "page": 29,
+            "notes": "One row for two models, with one count."
+          },
+          {
+            "as_written": "Mavik Enterprise",
+            "type": null,
+            "could_be": ["dji-mavic-2-enterprise"],
+            "category": "c1",
+            "quantity": 3,
+            "owner": "the North Central Regional SWAT team (NCR SWAT)",
+            "page": 29,
+            "notes": "No model number. The equipment list in the same packet has three “Mavik II Enterprise”."
+          },
+          {
+            "as_written": "Sky Hero Loki Mkll",
+            "type": "sky-hero-loki-mk2",
+            "category": "c1",
+            "quantity": 2,
+            "owner": "the North Central Regional SWAT team (NCR SWAT)",
+            "page": 29
+          }
+        ],
+        "cites": [{"page": 29}]
+      }
+    ]
+  }
+}
