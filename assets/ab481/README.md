@@ -333,6 +333,30 @@ Closed-session-only special meetings have an agenda but no minutes, and minutes
 appear only when approved, often months later. Both leave a meeting short of the
 two texts, so a set that runs up to the search date rarely closes.
 
+**A Legistar portal that refuses scripts.** `scripts/legistar_wayback.py` builds the
+meeting list and texts from the Internet Archive's existing captures and contacts
+nothing else. The Archive saves many county and city Legistar sites often, so most
+agendas, minutes and meeting pages are already there. Two things to know:
+
+- The Archive's list has holes. Give the script the body's Granicus index page
+  (`--also-listed`), which lists every meeting; one the Archive has nothing for then
+  counts as missing in the coverage.
+- A meeting page's action and result columns show how a vote went, but they aren't
+  minutes. Cite the minutes for a vote.
+
+```
+uv run python scripts/legistar_wayback.py --client sanmateocounty \
+    --body-file BOARD_OF_SUPERVISORS --from 2021-09-30 --to 2026-12-24 \
+    --mirror <folder outside the repo> --also-listed <saved Granicus page>
+uv run python scripts/ab481_meetings.py --list <folder>/list.json --mirror <folder> \
+    --body "Board of Supervisors" --portal san-mateo-county \
+    --from 2021-09-30 --to 2026-12-24
+```
+
+`--agenda-only` downloads agendas instead of full packets when searching a PrimeGov
+portal. That is enough to see whether an item was ever on an agenda, as when checking a
+contract city whose police are the county sheriff.
+
 ### Data that stays where it is
 
 Data the repo already archives is joined by `agency_id`, not copied: FAA Part 91
