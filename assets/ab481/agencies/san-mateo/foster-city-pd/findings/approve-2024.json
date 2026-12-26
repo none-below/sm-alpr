@@ -1,0 +1,81 @@
+{
+  "schema": "ab481-findings/1",
+  "results": [
+    {
+      "element": "approval_regular_meeting",
+      "subject": {"id": "approve-2024"},
+      "outcome": "met",
+      "facts": {"meeting_type": "regular", "adoption_on_consent": true},
+      "evidence": [{"source": "2024-04-15-minutes", "page": 2}],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "proposed_policy_posted_30_days",
+      "subject": {"id": "approve-2024"},
+      "outcome": "not_met",
+      "facts": {
+        "proof_kind": "agency_statement",
+        "agency_stated_posting": "2024-03-20",
+        "hearing_date": "2024-04-15",
+        "days_before_hearing": 26
+      },
+      "evidence": [
+        {"source": "2024-04-15-staff-annual-report", "page": 19, "quote": "on March 20, 2024"},
+        {"source": "2024-04-15-policy-709", "page": 44},
+        {"source": "2022-04-18-staff-policy", "page": 202},
+        {"source": "2024-04-15-minutes", "page": 2}
+      ],
+      "checked": "2026-12-25",
+      "notes": "By the City's own date, the policy was posted 26 days before the meeting. The policy's wording was the same as in 2022, but its drone list was new."
+    },
+    {
+      "element": "approval_findings",
+      "subject": {"id": "approve-2024"},
+      "outcome": "met",
+      "facts": {"A": "made", "B": "made", "C": "not applicable (no purchase)", "D": "made"},
+      "evidence": [
+        {
+          "source": "2024-04-15-staff-annual-report",
+          "page": 27,
+          "quote": "is necessary because there is no reasonable alternative that can achieve the same objective of officer and civilian safety"
+        },
+        {
+          "source": "2024-04-15-staff-annual-report",
+          "page": 27,
+          "quote": "will safeguard the public’s welfare, safety, civil rights, and civil liberties"
+        },
+        {
+          "source": "2024-04-15-staff-annual-report",
+          "page": 27,
+          "quote": "is not proposing to purchase any military equipment, as defined in AB 481, at this time"
+        },
+        {
+          "source": "2024-04-15-staff-annual-report",
+          "page": 27,
+          "quote": "complied with applicable policies in effect at the time of the use"
+        }
+      ],
+      "checked": "2026-12-25",
+      "notes": "The Council also found that the department wasn't proposing to buy any equipment, so the one about cost didn't apply."
+    },
+    {
+      "element": "prior_use_finding_unsupported",
+      "subject": {"id": "approve-2024"},
+      "outcome": "not_met",
+      "evidence": [
+        {
+          "source": "2024-04-15-staff-annual-report",
+          "page": 27,
+          "quote": "complied with applicable policies in effect at the time of the use"
+        },
+        {
+          "source": "2024-04-15-staff-annual-report",
+          "page": 24,
+          "quote": "Although the Department did not deploy any such equipment, nor did NCR SWAT"
+        }
+      ],
+      "checked": "2026-12-25",
+      "notes": "The staff report says neither the department nor NCR SWAT used any that year, so there was no use to review."
+    }
+  ]
+}

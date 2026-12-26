@@ -1,0 +1,26 @@
+{
+  "schema": "ab481-info/1",
+  "agency": {
+    "key": "foster-city-pd",
+    "name": "Foster City Police Department",
+    "agency_id": "c7534013-784e-5c7b-8acb-b88b2ad8dfbe",
+    "ori": ["CA0412000"],
+    "kind": "city_pd",
+    "county": "San Mateo",
+    "website": "https://www.fostercity.org/583/AB-481-Military-Equipment-and-Use-Policy",
+    "governing_body": {"name": "City Council", "meeting_portal": "foster-city-ca"}
+  },
+  "checked": "2026-12-25",
+  "notes": "Scope: drones (§ 7070(c)(1) aerial). Robots, vehicles, rifles, launchers and munitions on the equipment lists are not yet recorded. Every drone on the approved lists belongs to NCR SWAT, a regional team the department takes part in, so those lines have an `owner`. Page numbers are PDF pages of the compiled packet unless the source says otherwise.",
+  "comparison": [
+    {
+      "by": "AFSC (American Friends Service Committee), Bay Area police military equipment map",
+      "url": "https://afsc.org/",
+      "as_of": "2023",
+      "values": {
+        "note": "Linked, not copied: AFSC's layer gives one drone count per agency from 2022-23 reports, with no models."
+      },
+      "notes": "Comparison only (decision recorded 12/17/2026); never sets a fact."
+    }
+  ]
+}

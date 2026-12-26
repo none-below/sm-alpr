@@ -1,0 +1,75 @@
+{
+  "schema": "ab481-findings/1",
+  "results": [
+    {
+      "element": "policy_type_description",
+      "subject": {"type": "skydio-x10"},
+      "outcome": "met",
+      "evidence": [{"source": "2026-05-04-policy-709", "page": 59}],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "policy_quantity_sought",
+      "subject": {"type": "skydio-x10"},
+      "outcome": "not_met",
+      "evidence": [{"source": "2026-05-04-policy-709", "page": 59}],
+      "checked": "2026-12-25",
+      "notes": "The list says how many the SWAT team has. It doesn't give a number anyone wants to get."
+    },
+    {
+      "element": "policy_capabilities",
+      "subject": {"type": "skydio-x10"},
+      "outcome": "met",
+      "evidence": [{"source": "2026-05-04-policy-709", "page": 59}],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "policy_lifespan",
+      "subject": {"type": "skydio-x10"},
+      "outcome": "met",
+      "facts": {"text": "All UAS equipment, 5-7 years", "per_type": false},
+      "evidence": [{"source": "2026-05-04-policy-709", "page": 59}],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "policy_manufacturer_description",
+      "subject": {"type": "skydio-x10"},
+      "outcome": "met",
+      "evidence": [{"source": "2026-05-04-policy-709", "page": 59}],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "policy_authorized_uses",
+      "subject": {"type": "skydio-x10"},
+      "outcome": "met",
+      "evidence": [{"source": "2026-05-04-policy-709", "page": 60}],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "policy_fiscal_impact",
+      "subject": {"type": "skydio-x10"},
+      "outcome": "met",
+      "facts": {
+        "initial_cost": "per model",
+        "annual_cost": "None. Equipment owned, maintained, and operated by another agency."
+      },
+      "evidence": [{"source": "2026-05-04-policy-709", "page": 60}],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "policy_legal_rules",
+      "subject": {"type": "skydio-x10"},
+      "outcome": "met",
+      "evidence": [{"source": "2026-05-04-policy-709", "page": 60}],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "policy_training",
+      "subject": {"type": "skydio-x10"},
+      "outcome": "met",
+      "facts": {"part_107": true},
+      "evidence": [{"source": "2026-05-04-policy-709", "page": 60}],
+      "checked": "2026-12-25"
+    }
+  ]
+}

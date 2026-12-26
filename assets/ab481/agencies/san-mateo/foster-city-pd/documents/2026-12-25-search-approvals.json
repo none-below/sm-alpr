@@ -1,0 +1,54 @@
+{
+  "schema": "ab481-document/1",
+  "search": {
+    "id": "2026-12-25-search-approvals",
+    "date": "2026-12-25",
+    "kind": "approval",
+    "looking_for": "Any Council approval of drones, or of a change to the military equipment policy, beyond the votes of 2022 to 2026 listed here",
+    "elements": ["policy_approved", "acquisition_after_approval", "posted_policy_not_approved"],
+    "terms": [
+      "military equipment",
+      "AB 481",
+      "Assembly Bill 481",
+      "7070",
+      "7071",
+      "7072",
+      "drone",
+      "UAS",
+      "UAV",
+      "unmanned"
+    ],
+    "window": {"from": "2021-09-30", "to": "2026-12-25"},
+    "places": [
+      {
+        "where": "meeting_portal",
+        "url": "https://fostercity.primegov.com/public/portal",
+        "result": "found",
+        "coverage": {
+          "body": "City Council",
+          "meetings": 169,
+          "searched": 164,
+          "missing": ["2026-11-09", "2026-11-16", "2026-11-17", "2026-12-07"],
+          "listed_from": "2026-12-25-council-meetings",
+          "checked_against": ["second_source", "minutes_chain"],
+          "text": "native"
+        }
+      },
+      {
+        "where": "web_search",
+        "query": "Foster City Police Department military equipment use policy 709 drones City Council ordinance 647 resolution AB 481",
+        "result": "found"
+      }
+    ],
+    "found": [
+      "2022-04-18-minutes",
+      "2022-05-02-minutes",
+      "2023-05-01-minutes",
+      "2024-04-15-minutes",
+      "2025-04-21-minutes",
+      "2026-05-04-minutes",
+      "2026-11-16-agenda"
+    ],
+    "notes": "The Council took up military equipment at seven meetings: 4/18 and 5/2/2022, then once a year, and on 11/16/2026, when staff took the items off the agenda. Later packets also hit the search terms where they carry those meetings' minutes. The other drone mentions are about a contractor that chases geese, not the police. The five meetings from 11/9 to 12/7/2026 (two on 11/16) had no minutes posted by 12/25/2026. We searched their agendas, and only the 11/16 regular meeting has an item on this."
+  }
+}

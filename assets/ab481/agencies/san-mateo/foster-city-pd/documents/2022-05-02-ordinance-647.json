@@ -1,0 +1,30 @@
+{
+  "schema": "ab481-document/1",
+  "document": {
+    "id": "2022-05-02-ordinance-647",
+    "kind": "ordinance",
+    "title": "Ordinance No. 647, approving Policy 709 (Military Equipment), signed copy",
+    "date": "2022-05-02",
+    "url": "https://fostercity.primegov.com/Public/CompiledDocument?meetingTemplateId=5478&compileOutputType=1",
+    "archive": {"sha256": "cb02a1af6221ffa536857846f760927a2de08034dbb9e6bbd6df851f9c57e25c", "fetched": "2026-12-25"},
+    "notes": "The signed copy the City attached to its 4/15/2024 staff report, pp. 30-33. The City didn't add the ordinance to its code; the code's ordinance table lists it. It says it was introduced on April 16, 2022; the Council meeting was on April 18."
+  },
+  "says": {
+    "approval_events": [
+      {
+        "id": "approve-2022",
+        "kind": "initial",
+        "policy_version": "p709-2022",
+        "instrument": "ordinance",
+        "number": "647",
+        "delegates_amendments_to_resolution": false,
+        "cites": [
+          {
+            "page": 32,
+            "quote": "The City Council adopts the 2022-2023 Military Equipment Use Policy, as set forth in Exhibit A."
+          }
+        ]
+      }
+    ]
+  }
+}

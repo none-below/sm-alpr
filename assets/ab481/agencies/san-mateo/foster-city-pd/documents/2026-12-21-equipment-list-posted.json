@@ -1,0 +1,56 @@
+{
+  "schema": "ab481-document/1",
+  "document": {
+    "id": "2026-12-21-equipment-list-posted",
+    "kind": "web_capture",
+    "title": "“AB481 FCPD Equipment List”, on the City's website",
+    "date": "2026-12-21",
+    "url": "https://web.archive.org/web/20261221092222/https://www.fostercity.org/DocumentCenter/View/5926/AB481-FCPD-Equipment-List",
+    "found_at": "https://www.fostercity.org/DocumentCenter/View/5926/AB481-FCPD-Equipment-List",
+    "archive": {
+      "wayback": "https://web.archive.org/web/20261221092222/https://www.fostercity.org/DocumentCenter/View/5926/AB481-FCPD-Equipment-List",
+      "sha256": "17c11fd87189e58c5a2f0aeee7156abc2dffdc9ea3a02f12935b4d6eb2b4f79a",
+      "fetched": "2026-12-21"
+    },
+    "notes": "The City's page had this file when we first saved the page on 12/21/2026. We don't know the day it was posted."
+  },
+  "says": {
+    "policy_versions": [
+      {
+        "id": "list-2026-12-posted",
+        "stage": "posted",
+        "title": "AB481 FCPD Equipment List, posted by December 21, 2026",
+        "number": "Equipment list",
+        "date": "2026-12-21",
+        "supersedes": "p709-2026",
+        "equipment_total": 27,
+        "equipment_listed": [
+          {
+            "as_written": "Skydio X10, $31,250, quantity 2",
+            "type": "skydio-x10",
+            "category": "c1",
+            "quantity_sought": 2,
+            "cost": 31250,
+            "page": 1
+          },
+          {
+            "as_written": "Skydio R10, $5,995, quantity 1",
+            "type": "skydio-r10",
+            "category": "c1",
+            "quantity_sought": 1,
+            "cost": 5995,
+            "page": 1
+          }
+        ],
+        "differs": "It adds a section for three drones of the department's own, marked “3 Sought”: two Skydio X10 and one Skydio R10. The same change was on the 11/16/2026 Council agenda, and staff took it off before a vote. The file isn't marked as a draft. The 24 NCR SWAT drones are still listed.",
+        "cites": [
+          {
+            "page": 1,
+            "quote": "The initial cost of the 3 drones, software, storage, tax and warranty is $139,979.96. This is a fixed annual cost for 5 years."
+          },
+          {"page": 6, "quote": "24 (not owned by FCPD)"}
+        ]
+      }
+    ]
+  }
+}

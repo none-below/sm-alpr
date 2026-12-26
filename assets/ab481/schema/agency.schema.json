@@ -145,6 +145,7 @@
         },
         "quantity": {"type": ["integer", "string", "null"], "description": "A number, or the record's words when it gives none ('several')."},
         "quantity_sought": {"type": ["integer", "string", "null"]},
+        "owner": {"type": "string", "description": "Who owns it, when the record says it isn't this agency's, as the page should call them: 'the North Central Regional SWAT team (NCR SWAT)'. Leave out for the agency's own."},
         "cost": {"type": ["number", "string", "null"]},
         "uses": {
           "description": "Use counts as the record gives them, by purpose.",

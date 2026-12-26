@@ -1,0 +1,62 @@
+{
+  "schema": "ab481-document/1",
+  "meeting": {
+    "id": "2025-04-21-city-council",
+    "body": "City Council",
+    "date": "2025-04-21",
+    "type": "regular",
+    "portal_meeting": "1281",
+    "items": [
+      {
+        "item": "6.3",
+        "title": "A Resolution of the City Council of the City of Foster City Renewing Ordinance No. 647 Regarding Police Department Acquisition and Use of Military Equipment Pursuant to Assembly Bill 481 and Government Code Section 7070 et. Seq. and Approving the Military Equipment Use Policy",
+        "on_consent": true
+      }
+    ]
+  },
+  "documents": [
+    {
+      "id": "2025-04-21-minutes",
+      "kind": "minutes",
+      "title": "Council minutes, April 21, 2025",
+      "date": "2025-04-21",
+      "url": "https://fostercity.primegov.com/Public/CompiledDocument?meetingTemplateId=6622&compileOutputType=1",
+      "archive": {
+        "sha256": "150526d3ee00ebfb8938a80bb8b33ce4a9bbc94db75090baafb75d891b2bb098",
+        "fetched": "2026-12-25",
+        "no_picture": [2]
+      }
+    }
+  ],
+  "says": {
+    "renewal_events": [
+      {
+        "id": "renew-2025",
+        "meeting": "2025-04-21-city-council",
+        "item": "6.3",
+        "instrument": "resolution",
+        "number": "2025-23",
+        "result": "renewed",
+        "vote": "5-0",
+        "annual_report": "report-2024",
+        "types_named": [],
+        "cites": [{"page": 2, "quote": "City Resolution No. 2025-23"}],
+        "notes": "Passed in one vote with other items (the consent calendar)."
+      }
+    ],
+    "approval_events": [
+      {
+        "id": "approve-2025",
+        "kind": "amendment",
+        "policy_version": "p709-2025",
+        "instrument": "resolution",
+        "number": "2025-23",
+        "adopted": "2025-04-21",
+        "vote": "5-0",
+        "hearings": [{"meeting": "2025-04-21-city-council", "item": "6.3", "action": "adopted"}],
+        "cites": [{"page": 2, "quote": "City Resolution No. 2025-23"}],
+        "notes": "The same vote renewed the ordinance and approved the policy with a new drone list, up from 7 drones to 24. The list added the Skydio X10, DJI Mavic Mini, DJI Avata and DJI Neo."
+      }
+    ]
+  }
+}

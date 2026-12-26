@@ -17,7 +17,8 @@ public Skydio flight feeds. Nothing here is a new fact. The store records what
 documents say; this script counts and compares:
 
   fleet     drones approved vs. drones reported at each date, one entry per
-            unit, each marked approved / not_approved / unclear / unstated / before
+            unit, each marked approved / dropped / theirs / not_approved / unclear /
+            unstated / before
   checks    each rubric element's outcomes, tallied over its subjects
   years     each year's report, posting, community meeting and renewal vote
   timeline  the governing body's meetings on the subject, with links
@@ -67,9 +68,10 @@ def model_states(rec: dict) -> dict[str, str]:
     }
 
 
-def line_state(line: dict, on: str, states: dict, approved_on: dict, at_renewal=()) -> str:
+def line_state(line: dict, on: str, states: dict, approved_on: dict, at_renewal=(), own_on=None, gone=()) -> str:
     """How to mark the units on one equipment line of a record dated `on`. at_renewal: models
-    only a report the body renewed on names (decision renewal_on_report)."""
+    only a report the body renewed on names (decision renewal_on_report). own_on: approved_on,
+    counting only the agency's own equipment. gone: models the list in force then had dropped."""
     if on < LAW_IN_FORCE:
         return "before"
     models = fnd.candidates(line)
@@ -80,6 +82,10 @@ def line_state(line: dict, on: str, states: dict, approved_on: dict, at_renewal=
         st = states.get(m) or default_state(m, approved_on, at_renewal)
         if st == "approved" and on < approved_on.get(m, on):
             st = "before"
+        elif st == "approved" and not line.get("owner") and on < (approved_on if own_on is None else own_on).get(m, "9999"):
+            st = "theirs"
+        elif st == "approved" and m in gone:
+            st = "dropped"
         found.add(st)
     return found.pop() if len(found) == 1 else "unclear"
 
@@ -89,7 +95,7 @@ def default_state(m: str, approved_on: dict, at_renewal) -> str:
     return "approved" if m in approved_on else "unclear" if m in at_renewal else "not_approved"
 
 
-def units(lines: list[dict], on: str, states: dict, approved_on: dict, catalog: dict, at_renewal=()) -> tuple[list, list]:
+def units(lines: list[dict], on: str, states: dict, approved_on: dict, catalog: dict, at_renewal=(), **more) -> tuple[list, list]:
     """(aircraft lines, dock lines). Docks launch drones and aren't counted as drones.
     A line for equipment the agency only wants counts the number it wants."""
     air, docks = [], []
@@ -102,8 +108,9 @@ def units(lines: list[dict], on: str, states: dict, approved_on: dict, catalog: 
             "models": models,
             "names": [fnd.model_name(m, catalog) for m in models],
             "matched": ln["type"] is not None,
-            "state": line_state(ln, on, states, approved_on, at_renewal),
+            "state": line_state(ln, on, states, approved_on, at_renewal, **more),
             "cite": fnd.cite_of(ln),
+            **({"owner": ln["owner"]} if ln.get("owner") else {}),
         }
         kinds = {catalog[m]["kind"] for m in models}
         if kinds <= {"aircraft"}:
@@ -113,17 +120,11 @@ def units(lines: list[dict], on: str, states: dict, approved_on: dict, catalog: 
     return air, docks
 
 
-def policy_list(rec: dict, on: str) -> dict[str, dict]:
-    """The approved list as it stood on a date: each model's newest line."""
-    return {ln["type"] or ln["as_written"]: ln for a in fnd.adopted_events(rec) if a["adopted"] <= on
-            for ln in fnd.approved_lines(a, rec)}
-
-
 def policy_total(rec: dict, on: str) -> int | None:
-    """The newest approved policy's own total as of a date, when it counts its models together."""
+    """The newest approved policy's own total as of a date, when it counts some models together."""
     policies = {p["id"]: p for p in rec.get("policy_versions", [])}
     held = [a for a in fnd.adopted_events(rec) if a["adopted"] <= on]
-    if not held or any(ln.get("quantity") is not None for ln in policy_list(rec, on).values()):
+    if not held or all(ln.get("quantity") is not None for ln in fnd.policy_list(rec, on).values()):
         return None
     return policies.get(held[-1].get("policy_version"), {}).get("equipment_total")
 
@@ -183,24 +184,25 @@ def approved_uses(rec: dict) -> dict | None:
     return None
 
 
-def mark_over(air: list[dict], listed: dict[str, dict], states: dict, catalog: dict) -> None:
+def mark_over(air: list[dict], listed: list[dict], states: dict, catalog: dict) -> None:
     """Give each row `over`: how many of its drones can't fit in the number approved,
     whatever models they turn out to be. Sixteen unnamed drones against an approval for
     four are at least twelve over. Drones of unapproved models are marked already and use
     up no room; an approval that gives no number sets no limit."""
-    left = {k: ln["quantity"] if isinstance(ln.get("quantity"), int) else math.inf for k, ln in listed.items()
-            if not ln["type"] or catalog[ln["type"]]["kind"] == "aircraft"}
+    lines = [ln for ln in listed if not ln["type"] or catalog[ln["type"]]["kind"] == "aircraft"]
+    left = [ln["quantity"] if isinstance(ln.get("quantity"), int) else math.inf for ln in lines]
     if not left:
         return
     order = {"approved": 0, "unclear": 1, "unstated": 2}
     for u in sorted((u for u in air if u["n"] and u["state"] in order), key=lambda u: (order[u["state"]], len(u["models"]) != 1)):
         # An unnamed drone, or one that may be a listed model by another name, could take any place.
         anywhere = not u["models"] or any(states.get(m) == "unclear" for m in u["models"])
-        places = list(left) if anywhere else [m for m in u["models"] if m in left]
+        places = [i for i, ln in enumerate(lines)
+                  if anywhere or (ln["type"] in u["models"] and ln.get("owner") == u.get("owner"))]
         need = u["n"]
-        for k in places:
-            took = min(need, left[k])
-            left[k] -= took
+        for i in places:
+            took = min(need, left[i])
+            left[i] -= took
             need -= took
         if need:
             u["over"] = need
@@ -208,15 +210,19 @@ def mark_over(air: list[dict], listed: dict[str, dict], states: dict, catalog: d
 
 def fleet(rec: dict, catalog: dict) -> dict:
     states, approved_on, at_renewal = model_states(rec), approval_dates(rec), fnd.named_at_renewal(rec)
+    own_on = {m: a["date"] for m, a in fnd.approvals(rec, own=True).items()}
+
+    def split(lines, on):
+        return units(lines, on, states, approved_on, catalog, at_renewal, own_on=own_on, gone=fnd.dropped(rec, on))
 
     def point(on, what, lines, cite, **extra):
-        air, docks = units(lines, on, states, approved_on, catalog, at_renewal)
+        air, docks = split(lines, on)
         total = extra.pop("total", None)
         listed = sum(u["n"] or 0 for u in air)
         if total is not None and total > listed:
             air.append({"as_written": None, "n": total - listed, "models": [], "names": [], "matched": False,
                         "state": "before" if on < LAW_IN_FORCE else "unstated"})
-        mark_over(air, policy_list(rec, on), states, catalog)
+        mark_over(air, list(fnd.policy_list(rec, on).values()), states, catalog)
         tally = Counter()
         for u in air:
             tally[u["state"]] += (u["n"] or 0) - u.get("over", 0)
@@ -257,7 +263,7 @@ def fleet(rec: dict, catalog: dict) -> dict:
 
     # The policy's list as it stands, and the newest report's.
     today = date.max.isoformat()
-    air, _ = units(list(policy_list(rec, today).values()), today, states, approved_on, catalog, at_renewal)
+    air, _ = split(list(fnd.policy_list(rec, today).values()), today)
     reports = [p for p in points if p["what"] == "report"]
     latest = reports[-1] if reports else None
     # Models a later record names that the newest report leaves out.
@@ -281,6 +287,7 @@ def named(r: dict) -> dict:
 def models(rec: dict, catalog: dict) -> list[dict]:
     """One row per model named anywhere in the record: when it first appears, and its policy status."""
     states, approved_on, at_renewal = model_states(rec), approval_dates(rec), fnd.named_at_renewal(rec)
+    gone, listed, own = fnd.dropped(rec, date.max.isoformat()), fnd.approvals(rec), fnd.approvals(rec, own=True)
     rows = [{"models": fnd.candidates(ln), "matched": bool(ln["type"]), "date": a["adopted"], "what": "approval",
              "n": ln.get("quantity"), "as_written": ln["as_written"], "cite": fnd.cite_of(ln, a.get("sources"))}
             for a in fnd.adopted_events(rec) for ln in fnd.approved_lines(a, rec)]
@@ -297,16 +304,19 @@ def models(rec: dict, catalog: dict) -> list[dict]:
         mine = [r for r in policy if r["subject"]["type"] == m]
         # The newest annual report that lists it; a later slide may count only one program.
         last = next((r for r in reversed(rows) if r["what"] == "report"), rows[-1])
+        state = states.get(m) or default_state(m, approved_on, at_renewal)
         out.append({
             "id": m, "name": fnd.model_name(m, catalog), "kind": catalog[m]["kind"], "photo": catalog[m].get("photo"),
-            "state": states.get(m) or default_state(m, approved_on, at_renewal),
+            "state": "dropped" if state == "approved" and m in gone else state,
             # The agency had it before the first vote on a report naming it.
-            **({"had_before_vote": True} if at_renewal.get(m, {}).get("had") else {}),
+            **({"had_before_vote": True} if (v := at_renewal.get(m)) and v["had"] and not v["owner"] else {}),
+            # Whose the approved list says it is, when it isn't the agency's own.
+            **({"owner": listed[m]["owner"]} if m in listed and m not in own else {}),
             "assessed": m in states,
             "first": rows[0], "last": last, "matched": any(r["matched"] for r in rows),
             "policy_met": sum(r["outcome"] == "met" for r in mine), "policy_checked": len(mine),
         })
-    order = {"approved": 0, "unclear": 1, "not_approved": 2}
+    order = {"approved": 0, "dropped": 1, "unclear": 2, "not_approved": 3}
     return sorted(out, key=lambda r: (order[r["state"]], r["first"]["date"], r["name"]))
 
 

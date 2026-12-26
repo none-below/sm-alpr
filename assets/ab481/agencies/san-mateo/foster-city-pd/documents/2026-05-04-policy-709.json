@@ -1,0 +1,132 @@
+{
+  "schema": "ab481-document/1",
+  "document": {
+    "id": "2026-05-04-policy-709",
+    "kind": "policy",
+    "title": "Policy 709 and its equipment list, as approved May 4, 2026 (Attachments 4 and 5 to item 6.4)",
+    "date": "2026-05-04",
+    "url": "https://fostercity.primegov.com/Public/CompiledDocument?meetingTemplateId=7233&compileOutputType=1",
+    "meeting": "2026-05-04-city-council",
+    "item": "6.4",
+    "archive": {"sha256": "bdae57454c20f640037ac3b9ec61ecaa564d0405da6a6a28ec19191a3294ea2b", "fetched": "2026-12-25"}
+  },
+  "says": {
+    "policy_versions": [
+      {
+        "id": "p709-2026",
+        "stage": "adopted",
+        "title": "Policy 709, Military Equipment, with its 2026 equipment list",
+        "number": "Policy 709",
+        "date": "2026-05-04",
+        "approved_by": "approve-2026",
+        "supersedes": "p709-2025",
+        "lexipol_release": "2026-02-10",
+        "equipment_total": 24,
+        "equipment_listed": [
+          {
+            "as_written": "DJI Matrice 30 cost $15,000, quantity 1",
+            "type": "dji-matrice-30",
+            "category": "c1",
+            "quantity": 1,
+            "cost": 15000,
+            "owner": "the North Central Regional SWAT team (NCR SWAT)",
+            "page": 59,
+            "notes": "The description under it still names the M210."
+          },
+          {
+            "as_written": "Mavik II Enterprise, cost $6,500.00, quantity 6",
+            "type": "dji-mavic-2-enterprise",
+            "category": "c1",
+            "quantity": 6,
+            "cost": 6500,
+            "owner": "the North Central Regional SWAT team (NCR SWAT)",
+            "page": 59
+          },
+          {
+            "as_written": "Skydio X10, quantity $22,000, quantity 5",
+            "type": "skydio-x10",
+            "category": "c1",
+            "quantity": 5,
+            "cost": 22000,
+            "owner": "the North Central Regional SWAT team (NCR SWAT)",
+            "page": 59,
+            "notes": "As written; the first “quantity” is the price."
+          },
+          {
+            "as_written": "Sky Hero Loki MkII, quantity 2, cost $10,000.00 (for kit of 2)",
+            "type": "sky-hero-loki-mk2",
+            "category": "c1",
+            "quantity": 2,
+            "cost": 10000,
+            "owner": "the North Central Regional SWAT team (NCR SWAT)",
+            "page": 59
+          },
+          {
+            "as_written": "DJI Mavic Mini, quantity 4, cost $1,200",
+            "type": "dji-mavic-mini",
+            "category": "c1",
+            "quantity": 4,
+            "cost": 1200,
+            "owner": "the North Central Regional SWAT team (NCR SWAT)",
+            "page": 59
+          },
+          {
+            "as_written": "DJI Avata, quantity 5, cost $1,200",
+            "type": "dji-avata",
+            "category": "c1",
+            "quantity": 5,
+            "cost": 1200,
+            "owner": "the North Central Regional SWAT team (NCR SWAT)",
+            "page": 59,
+            "notes": "The description under it is for the Avata 2."
+          },
+          {
+            "as_written": "DJI Neo, quantity 1, cost $400:",
+            "type": "dji-neo",
+            "category": "c1",
+            "quantity": 1,
+            "cost": 400,
+            "owner": "the North Central Regional SWAT team (NCR SWAT)",
+            "page": 59,
+            "notes": "This line is in the file's hidden text but doesn't show on the page, which stops at the Avata. The list's total of 24 counts it."
+          }
+        ],
+        "authorized_uses": [
+          {
+            "category": "c1",
+            "uses": [
+              "search and rescue",
+              "suspect apprehension",
+              "crime scene documentation",
+              "tactical operations",
+              "scene security",
+              "hazard monitoring",
+              "identification and mitigation",
+              "response to emergency calls",
+              "crisis communications",
+              "legally authorized surveillance"
+            ],
+            "conditions": ["when other means and resources are not available or are less effective"],
+            "open_ended": "may include but are not limited to",
+            "text": [
+              {
+                "page": 60,
+                "quote": "UAS/Drones may be utilized to enhance the Department’s mission of protecting lives and property when other means and resources are not available or are less effective. Uses may include but are not limited to: (a) search and rescue; (b) suspect apprehension; (c) crime scene documentation; (d) tactical operations; (e) scene security; (f) hazard monitoring, (g) identification and mitigation; (h) response to emergency calls; (i) crisis communications; (j) legally authorized surveillance."
+              }
+            ]
+          }
+        ],
+        "class_wide_text": "The list's text on uses, legal rules, training and lifespan is written for “UAS/Drones” as a group, which the City may say covers models it doesn't name.",
+        "cites": [
+          {"page": 50},
+          {"page": 59, "quote": "24 (not owned by FCPD)"},
+          {
+            "page": 53,
+            "quote": "the AB481 FCPD Equipment list and Military Equipment use annual report (See website for detailed lists) provides a description of each type of military equipment"
+          }
+        ],
+        "notes": "The policy now points to lists on the City's website, and gives a new email address for complaints. The drone list is the same as in 2025."
+      }
+    ]
+  }
+}
