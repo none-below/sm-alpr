@@ -234,7 +234,8 @@ class Docs:
                 return self._index()[want], "ok"
             if not (self.fetch and src.get("url")):
                 return None, "no_copy"
-            return self._get(src["url"], want)
+            # A Wayback link shows the page with a banner added; the hash is of the original bytes.
+            return self._get(wayback_raw(src["url"]) or src["url"], want)
         cap = arch.get("wayback") or src.get("url") or ""
         raw = wayback_raw(cap)
         if not raw:

@@ -2,10 +2,10 @@
  "schema": "ab481-meeting-search/1",
  "portal": "san-mateo-ca",
  "body": "City Council",
- "run": "2026-12-21T23:14:52Z",
+ "run": "2026-12-25T23:27:07Z",
  "window": {
   "from": "2021-09-30",
-  "to": "2026-11-21"
+  "to": "2026-12-25"
  },
  "terms": [
   "military equipment",
@@ -49,13 +49,13 @@
   },
   {
    "url": "https://sanmateo.primegov.com/api/v2/PublicPortal/ListArchivedMeetings?year=2025",
-   "sha256": "2d5696647fb8deb7f2d3a3e7ae26fd68d713741a3c86e710fefc441de4303a99",
+   "sha256": "e7e88dded7862c98fa3939b31077c9fa244a27f5ed034d3d3df380a800dc2420",
    "rows": 186
   },
   {
    "url": "https://sanmateo.primegov.com/api/v2/PublicPortal/ListArchivedMeetings?year=2026",
-   "sha256": "cefc59a1658fbc606848de7acec656df3b0078324475677790c7caacec421039",
-   "rows": 178
+   "sha256": "768afc54a23d74ad5a03e62a9d2c0cf4e132b23ece04319068dec52ce9aac77e",
+   "rows": 179
   },
   {
    "url": "https://sanmateo.primegov.com/api/v2/PublicPortal/ListArchivedMeetings?year=2027",
@@ -64,12 +64,12 @@
   },
   {
    "url": "https://sanmateo.primegov.com/api/v2/PublicPortal/ListUpcomingMeetings",
-   "sha256": "cd9f4105e104513ebdb96063d4c71aab51051b9dc5e1b73b2d9ac3943d4629e8",
-   "rows": 1
+   "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "rows": 0
   }
  ],
  "coverage": {
-  "meetings": 271,
+  "meetings": 273,
   "searched": 243,
   "missing": [
    "2021-10-27",
@@ -94,7 +94,9 @@
    "2026-10-29",
    "2026-11-02",
    "2026-11-10",
-   "2026-11-16"
+   "2026-11-16",
+   "2026-12-07",
+   "2026-12-16"
   ],
   "text": "mixed"
  },
@@ -135,7 +137,9 @@
    "2026-11-02",
    "2026-11-10",
    "2026-11-16",
-   "2026-11-16"
+   "2026-11-16",
+   "2026-12-07",
+   "2026-12-16"
   ]
  },
  "meetings": [
@@ -6468,6 +6472,44 @@
     "complaint": 16,
     "concern": 19
    },
+   "lines": {}
+  },
+  {
+   "id": 2294,
+   "committee": 1,
+   "date": "2026-12-07",
+   "time": "19:00",
+   "title": "City Council Regular Meeting",
+   "meeting_type_id": 1,
+   "documents": {
+    "Agenda": 11268,
+    "Packet": 11270
+   },
+   "folder": "2294_2026-12-07",
+   "agenda_text": "packet.txt",
+   "minutes_text": null,
+   "counted": true,
+   "hits": {
+    "complaint": 3,
+    "concern": 4
+   },
+   "lines": {}
+  },
+  {
+   "id": 2428,
+   "committee": 1,
+   "date": "2026-12-16",
+   "time": "18:00",
+   "title": "City Council Special Meeting",
+   "meeting_type_id": 7,
+   "documents": {
+    "Agenda": 11938
+   },
+   "folder": "2428_2026-12-16",
+   "agenda_text": "agenda.txt",
+   "minutes_text": null,
+   "counted": true,
+   "hits": {},
    "lines": {}
   }
  ]

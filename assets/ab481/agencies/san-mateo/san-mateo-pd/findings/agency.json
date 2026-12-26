@@ -27,19 +27,26 @@
       "element": "policy_posted",
       "outcome": "partial",
       "facts": {
-        "url": "https://www.cityofsanmateo.org/DocumentCenter/View/87368/Draft-Policy-709---Military-Equipment",
+        "url": "https://www.cityofsanmateo.org/DocumentCenter/View/108635/Policy-706-Military-Equipment-",
         "found": true,
         "complete": false
       },
-      "evidence": [{"source": "2026-12-21-page-4614"}, {"source": "2023-03-09-policy-file-87368", "page": 15}],
-      "checked": "2026-12-21",
-      "notes": "The linked file, created 3/9/2023, stops partway through Attachment A item 11. The full adopted text is in the law library, which page 4614 does not link. The Department's manual (Policy 706) stops at the same line."
+      "evidence": [
+        {"source": "2026-12-25-page-4614", "quote": "which was adopted by the City Council on May 2, 2022"},
+        {"source": "2026-12-23-policy-706-posted", "page": 15},
+        {"source": "2023-03-09-policy-file-87368", "page": 15}
+      ],
+      "assumes_no_vote_on": "p706-2026-posted",
+      "checked": "2026-12-25",
+      "notes": "The page links a policy, but not the one the Council approved. The linked file has different wording and stops partway through Attachment A item 11, though the page says it was adopted on May 2, 2022. The file it linked before, created 3/9/2023, stops at the same item. The full approved text is in the City's law library, which the page doesn't link."
     },
     {
       "element": "complaint_channel_published",
       "outcome": "partial",
-      "facts": {"route": "form", "scope": "general_complaints", "as_written": "Write Kudos or Complaints"},
+      "facts": {"route": "email", "scope": "general_complaints", "as_written": "Ways to File a Complaint"},
       "evidence": [
+        {"source": "2026-12-25-page-4614", "quote": "Ways to File a Complaint"},
+        {"source": "2026-12-23-policy-706-posted", "page": 4, "quote": "706.10 PUBLIC COMPLAINTS, CONCERNS AND QUESTION"},
         {"source": "2026-12-21-page-4614"},
         {"source": "2022-03-20-page-4614"},
         {"source": "2023-03-31-page-4614"},
@@ -48,8 +55,9 @@
         {"source": "2026-02-13-page-4614"}
       ],
       "searches": ["2026-12-21-search-complaint-route"],
-      "checked": "2026-12-21",
-      "notes": "Page 4614 names no contact or route for military equipment concerns; the site menu links the City's general 'Write Kudos or Complaints' page. The page named an officer to contact in the captures of 3/2022, 3/2023 and 2/2026, and no one in those of 11/2023 and 11/2024."
+      "assumes_no_vote_on": "p706-2026-posted",
+      "checked": "2026-12-25",
+      "notes": "The steps are new, and they aren't in the approved policy. A version of the policy posted on 12/23/2026 says how to complain about military equipment, but we found no Council vote on it. The web page now has a section on filing a complaint too, but it describes the Department's general process and doesn't mention military equipment. On 12/21/2026 the page had no such section. It named an officer to contact in the captures of 3/2022, 3/2023 and 2/2026, and no one in those of 11/2023 and 11/2024."
     },
     {
       "element": "posted_only_in_packet",

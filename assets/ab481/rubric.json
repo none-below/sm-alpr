@@ -1,6 +1,6 @@
 {
   "schema": "ab481-rubric/1",
-  "updated": "2026-12-21",
+  "updated": "2026-12-25",
   "about": "The AB 481 requirements (Gov. Code §§ 7070–7072) broken into discrete elements that can each be checked against records for one agency. Each element names the statute text it comes from, who owes it (the agency or its governing body), what it is checked against (its grain), the records that can settle it, and how to decide it. Readings of unsettled points are listed under 'decisions' and referenced by id. Library ids in 'basis' point to library.json. Per-agency results are stored separately (see README).",
   "statute": "law/gov_7070-7075_2026-12-17.txt",
   "recording": "Results store the fine-grained facts (the instrument used, the meeting type, each date, days late, counts from each source), not just the outcome. The page reduces them for display (for example ordinance = green, resolution = yellow; or a true/false), and the reduction can change without re-checking anything. Elements list the facts to store under 'records'.",
@@ -278,32 +278,42 @@
       ],
       "status": "decided",
       "decided": "2026-12-21"
+    },
+    {
+      "id": "posted_policy_edits",
+      "question": "Does a policy the agency edits after its approval need another vote?",
+      "decision": "The statute doesn't say directly. § 7071(a)(1) requires approval by an ordinance adopting a policy, and § 7071(e)(2) lets the governing body require modifications at the yearly review, but nothing addresses the agency's own later edits. So posted text that differs from the approved text, with no vote found, raises a flag and is never scored as a violation. The approved lists and uses are always read from the version the approval adopted. A new type, use or acquisition still needs its own ordinance (decision approval_instrument).",
+      "basis": [
+        "gov-7071"
+      ],
+      "status": "decided",
+      "decided": "2026-12-25"
     }
   ],
   "groups": [
     {
       "id": "scope",
-      "label": "Scope"
+      "label": "Does the law apply?"
     },
     {
       "id": "approval",
-      "label": "Approval before acquisition or use"
+      "label": "Before getting or using equipment"
     },
     {
       "id": "policy",
-      "label": "Policy content"
+      "label": "What the policy must say"
     },
     {
       "id": "report",
-      "label": "Annual report"
+      "label": "What the yearly report must say"
     },
     {
       "id": "renewal",
-      "label": "Annual renewal"
+      "label": "The yearly vote"
     },
     {
       "id": "flags",
-      "label": "Flags"
+      "label": "Warning signs"
     }
   ],
   "headline": [
@@ -318,7 +328,8 @@
   "elements": [
     {
       "id": "agency_covered",
-      "label": "Agency covered by the law",
+      "label": "Does the law apply to this agency?",
+      "explain": "The law covers police departments, sheriffs, district attorneys' offices and county probation departments.",
       "group": "scope",
       "tier": "gate",
       "cite": "§ 7070(a), (b); § 7071(f)",
@@ -343,7 +354,8 @@
     },
     {
       "id": "equipment_in_scope",
-      "label": "Equipment covered by the law",
+      "label": "Does it have equipment the law covers?",
+      "explain": "The law has its own list of what counts as military equipment. Drones are the first item on it.",
       "group": "scope",
       "tier": "gate",
       "cite": "§ 7070(c); § 7071(a)(1)",
@@ -373,7 +385,8 @@
     },
     {
       "id": "contract_city_policy",
-      "label": "City's own policy",
+      "label": "Does the city have its own policy?",
+      "explain": "Some cities hire the county sheriff instead of running a police department. They may adopt their own rules, but don't have to.",
       "group": "scope",
       "tier": "optional",
       "cite": "§ 7071(f)",
@@ -401,7 +414,9 @@
     },
     {
       "id": "policy_approved",
-      "label": "Model in an approved policy",
+      "label": "Was each model approved?",
+      "explain": "The {body} has to approve a written policy that covers the model.",
+      "statute": "A law enforcement agency shall obtain approval of the governing body, by an ordinance adopting a military equipment use policy at a regular meeting",
       "group": "approval",
       "tier": "requirement",
       "cite": "§ 7071(a)(1)",
@@ -430,7 +445,8 @@
     },
     {
       "id": "approval_by_ordinance",
-      "label": "Approved by ordinance",
+      "label": "Was the approval passed as a local law?",
+      "explain": "The law asks for an ordinance, which is a local law. A resolution or an ordinary vote isn't the same thing.",
       "group": "approval",
       "tier": "requirement",
       "cite": "§ 7071(a)(1)",
@@ -457,7 +473,8 @@
     },
     {
       "id": "approval_regular_meeting",
-      "label": "Heard at a regular public meeting",
+      "label": "Was it on the agenda of a regular public meeting?",
+      "explain": "The {body} has to take it up in public, at a regular meeting, and let people comment.",
       "group": "approval",
       "tier": "requirement",
       "cite": "§ 7071(a)(1), (c)",
@@ -481,7 +498,9 @@
     },
     {
       "id": "proposed_policy_posted_30_days",
-      "label": "Draft policy posted 30 days before the hearing",
+      "label": "Could the public read the draft 30 days ahead?",
+      "explain": "The draft policy has to be on the agency's website at least 30 days before the public hearing.",
+      "statute": "a law enforcement agency shall submit a proposed military equipment use policy to the governing body and make those documents available on the law enforcement agency’s internet website at least 30 days prior to any public hearing concerning the military equipment at issue",
       "group": "approval",
       "tier": "requirement",
       "cite": "§ 7071(b)",
@@ -511,7 +530,8 @@
     },
     {
       "id": "approval_findings",
-      "label": "Required findings made",
+      "label": "Did the vote include the four required decisions?",
+      "explain": "The {body} has to decide that there's no reasonable alternative, that the policy protects people's safety and civil rights, that a purchase is reasonably cost effective, and that past use followed the rules in place at the time.",
       "group": "approval",
       "tier": "requirement",
       "cite": "§ 7071(d)(1)(A)–(D)",
@@ -539,7 +559,9 @@
     },
     {
       "id": "acquisition_after_approval",
-      "label": "Approved before it was bought",
+      "label": "Was it approved before it was bought?",
+      "explain": "Approval has to come before the agency seeks funding or a donation, asks for bids, signs a contract, or takes the equipment on trial or loan.",
+      "statute": "A law enforcement agency shall obtain approval of the governing body … prior to engaging in any of the following: … Acquiring military equipment",
       "group": "approval",
       "tier": "requirement",
       "cite": "§ 7071(a)(1)(A)–(C), (F), (G)",
@@ -571,7 +593,8 @@
     },
     {
       "id": "use_within_approval",
-      "label": "Used as approved",
+      "label": "Was it used only in approved ways?",
+      "explain": "Each use has to be for a purpose, in a way and by a person that the approved policy allows.",
       "group": "approval",
       "tier": "requirement",
       "cite": "§ 7071(a)(1)(E)",
@@ -596,7 +619,8 @@
     },
     {
       "id": "collaboration_approved",
-      "label": "Outside agencies' equipment approved",
+      "label": "Is other agencies' equipment covered?",
+      "explain": "When another police agency brings its own military equipment here to work together, the local policy has to cover that.",
       "group": "approval",
       "tier": "requirement",
       "cite": "§ 7071(a)(1)(D)",
@@ -624,7 +648,8 @@
     },
     {
       "id": "legacy_process_started",
-      "label": "Approval sought by May 1, 2022",
+      "label": "Did they ask for approval by May 1, 2022?",
+      "explain": "Agencies that already had equipment when the law took effect had until that date to start asking.",
       "group": "approval",
       "tier": "requirement",
       "cite": "§ 7071(a)(2)",
@@ -649,7 +674,8 @@
     },
     {
       "id": "legacy_cease_use",
-      "label": "Approved within 180 days, or use stopped",
+      "label": "Was it approved within 180 days?",
+      "explain": "If the {body} hadn't approved it within 180 days, the agency had to stop using it until it did.",
       "group": "approval",
       "tier": "requirement",
       "cite": "§ 7071(a)(2)",
@@ -677,7 +703,8 @@
     },
     {
       "id": "policy_type_description",
-      "label": "Description",
+      "label": "Does it describe each model?",
+      "explain": "The policy has to describe each one.",
       "group": "policy",
       "tier": "requirement",
       "cite": "§ 7070(d)(1)",
@@ -702,7 +729,8 @@
     },
     {
       "id": "policy_quantity_sought",
-      "label": "Quantity sought",
+      "label": "Does it say how many the agency wants?",
+      "explain": "The policy has to give a number for each model.",
       "group": "policy",
       "tier": "requirement",
       "cite": "§ 7070(d)(1)",
@@ -727,7 +755,8 @@
     },
     {
       "id": "policy_capabilities",
-      "label": "Capabilities",
+      "label": "Does it say what each model can do?",
+      "explain": "The policy has to list each one's capabilities.",
       "group": "policy",
       "tier": "requirement",
       "cite": "§ 7070(d)(1)",
@@ -752,7 +781,8 @@
     },
     {
       "id": "policy_lifespan",
-      "label": "Expected lifespan",
+      "label": "Does it say how long each model should last?",
+      "explain": "The policy has to give each one's expected lifespan.",
       "group": "policy",
       "tier": "requirement",
       "cite": "§ 7070(d)(1)",
@@ -777,7 +807,8 @@
     },
     {
       "id": "policy_manufacturer_description",
-      "label": "Manufacturer's description",
+      "label": "Does it include the manufacturer's description?",
+      "explain": "The policy has to include the maker's own product description for each model.",
       "group": "policy",
       "tier": "requirement",
       "cite": "§ 7070(d)(1)",
@@ -802,7 +833,8 @@
     },
     {
       "id": "policy_authorized_uses",
-      "label": "Authorized uses",
+      "label": "Does it say what each model may be used for?",
+      "explain": "The policy has to list the allowed uses and the reasons for them.",
       "group": "policy",
       "tier": "requirement",
       "cite": "§ 7070(d)(2)",
@@ -827,7 +859,8 @@
     },
     {
       "id": "policy_fiscal_impact",
-      "label": "Costs",
+      "label": "Does it give the costs?",
+      "explain": "The policy has to give what each model costs to buy and what it costs to keep each year.",
       "group": "policy",
       "tier": "requirement",
       "cite": "§ 7070(d)(3)",
@@ -852,7 +885,8 @@
     },
     {
       "id": "policy_legal_rules",
-      "label": "Legal and procedural rules",
+      "label": "Does it give the legal rules for each use?",
+      "explain": "The policy has to state the laws and procedures that apply.",
       "group": "policy",
       "tier": "requirement",
       "cite": "§ 7070(d)(4)",
@@ -875,7 +909,8 @@
     },
     {
       "id": "policy_training",
-      "label": "Required training",
+      "label": "Does it say what training is required?",
+      "explain": "The policy has to say what training someone needs before using each model.",
       "group": "policy",
       "tier": "requirement",
       "cite": "§ 7070(d)(5)",
@@ -898,7 +933,8 @@
     },
     {
       "id": "policy_compliance_mechanisms",
-      "label": "Oversight and enforcement",
+      "label": "Does it say who checks that the rules are followed?",
+      "explain": "The policy has to name the independent people or bodies with oversight, and any legal penalties.",
       "group": "policy",
       "tier": "requirement",
       "cite": "§ 7070(d)(6)",
@@ -920,7 +956,8 @@
     },
     {
       "id": "policy_public_complaints",
-      "label": "Complaint procedure",
+      "label": "Does it explain how to complain?",
+      "explain": "The policy has to say how the public can complain or ask questions, and how the agency makes sure everyone gets a timely answer.",
       "group": "policy",
       "tier": "requirement",
       "cite": "§ 7070(d)(7)",
@@ -947,7 +984,9 @@
     },
     {
       "id": "policy_posted",
-      "label": "Policy posted on the agency's website",
+      "label": "Is the policy on the agency's website?",
+      "explain": "The draft and final policy have to stay on the agency's website for as long as the equipment can be used.",
+      "statute": "any proposed or final military equipment use policy shall be made publicly available on the internet website of the relevant law enforcement agency for as long as the military equipment is available for use",
       "group": "policy",
       "tier": "requirement",
       "cite": "§ 7071(d)(2)",
@@ -970,7 +1009,8 @@
     },
     {
       "id": "complaint_channel_published",
-      "label": "Published way to submit a complaint",
+      "label": "Can the public find how to complain?",
+      "explain": "The steps the policy has to describe should be somewhere people can find them.",
       "group": "policy",
       "tier": "requirement",
       "cite": "§ 7070(d)(7)",
@@ -982,7 +1022,7 @@
         "web_capture",
         "policy"
       ],
-      "test": "At each check, the agency's military equipment page or its posted policy names a concrete route for military equipment complaints or concerns (a form, email address, phone number or mailing address). A link only to the general personnel-complaint process, which never mentions military equipment, is partial. No route is not_met.",
+      "test": "At each check, the agency's military equipment page or its posted policy names a concrete route for military equipment complaints or concerns (a form, email address, phone number or mailing address). A link only to the general personnel-complaint process, which never mentions military equipment, is partial. So is a route given only in posted policy text that no approval names. No route is not_met.",
       "automation": "assisted",
       "decisions": [
         "complaint_procedure_stated"
@@ -998,7 +1038,9 @@
     },
     {
       "id": "report_on_time",
-      "label": "Report made within a year of the last",
+      "label": "Did the yearly report come on time?",
+      "explain": "The first report is due within a year of the approval, then one every year.",
+      "statute": "A law enforcement agency … shall submit to the governing body an annual military equipment report … within one year of approval, and annually thereafter",
       "group": "report",
       "tier": "requirement",
       "cite": "§ 7072(a)",
@@ -1026,7 +1068,9 @@
     },
     {
       "id": "report_posted",
-      "label": "Report posted on the agency's website",
+      "label": "Is each yearly report on the agency's website?",
+      "explain": "Every report has to stay on the agency's website for as long as the equipment can be used.",
+      "statute": "The law enforcement agency shall also make each annual military equipment report … publicly available on its internet website for as long as the military equipment is available for use",
       "group": "report",
       "tier": "requirement",
       "cite": "§ 7072(a)",
@@ -1049,7 +1093,8 @@
     },
     {
       "id": "report_use_summary",
-      "label": "How the equipment was used",
+      "label": "Does it say how each model was used?",
+      "explain": "The report has to say how each one was used that year, and why.",
       "group": "report",
       "tier": "requirement",
       "cite": "§ 7072(a)(1)",
@@ -1073,7 +1118,8 @@
     },
     {
       "id": "report_complaints",
-      "label": "Complaints received",
+      "label": "Does it cover complaints?",
+      "explain": "The report has to sum up the complaints and concerns people sent in.",
       "group": "report",
       "tier": "requirement",
       "cite": "§ 7072(a)(2)",
@@ -1095,7 +1141,8 @@
     },
     {
       "id": "known_concern_reported",
-      "label": "Known concerns included",
+      "label": "Did known complaints make it into the report?",
+      "explain": "A complaint the agency is known to have received should be in that year's report.",
       "group": "report",
       "tier": "requirement",
       "cite": "§ 7072(a)(2); § 7070(d)(7)",
@@ -1117,7 +1164,8 @@
     },
     {
       "id": "report_audits_violations",
-      "label": "Audits and policy violations",
+      "label": "Does it cover audits and broken rules?",
+      "explain": "The report has to give the results of any audits, any violations of the policy, and what was done about them.",
       "group": "report",
       "tier": "requirement",
       "cite": "§ 7072(a)(3)",
@@ -1139,7 +1187,8 @@
     },
     {
       "id": "report_costs",
-      "label": "Yearly cost",
+      "label": "Does it give the yearly cost?",
+      "explain": "The report has to give each model's full cost for the year, with staff, training and upkeep, and where next year's money comes from.",
       "group": "report",
       "tier": "requirement",
       "cite": "§ 7072(a)(4)",
@@ -1161,7 +1210,8 @@
     },
     {
       "id": "report_quantity_possessed",
-      "label": "Quantity on hand",
+      "label": "Does it say how many the agency has?",
+      "explain": "The report has to give a count for each model.",
       "group": "report",
       "tier": "requirement",
       "cite": "§ 7072(a)(5)",
@@ -1183,7 +1233,8 @@
     },
     {
       "id": "report_quantity_sought",
-      "label": "Quantity to be acquired next year",
+      "label": "Does it say how many more it plans to get?",
+      "explain": "If the agency plans to buy more in the next year, the report has to say how many.",
       "group": "report",
       "tier": "requirement",
       "cite": "§ 7072(a)(6)",
@@ -1210,7 +1261,8 @@
     },
     {
       "id": "community_meeting",
-      "label": "Community meeting within 30 days",
+      "label": "Was there a community meeting within 30 days?",
+      "explain": "After the report comes out, the agency has 30 days to hold a well-publicized meeting where people can ask about it.",
       "group": "report",
       "tier": "requirement",
       "cite": "§ 7072(b)",
@@ -1239,7 +1291,9 @@
     },
     {
       "id": "renewal_vote",
-      "label": "Yearly vote on renewing the policy",
+      "label": "Is there a yearly vote on whether to keep them?",
+      "explain": "At least once a year, the {body} has to review its approval and vote on whether to renew it.",
+      "statute": "The governing body shall review any ordinance that it has adopted … at least annually and … vote on whether to renew the ordinance at a regular meeting",
       "group": "renewal",
       "tier": "requirement",
       "cite": "§ 7071(e)(1)",
@@ -1271,7 +1325,8 @@
     },
     {
       "id": "renewal_per_type_determination",
-      "label": "Yearly finding on each model",
+      "label": "Was each model reviewed every year?",
+      "explain": "Using the report, the {body} has to decide whether each model still meets the standards. If one doesn't, it has to end the approval or change the rules.",
       "group": "renewal",
       "tier": "requirement",
       "cite": "§ 7071(e)(2)",
@@ -1297,8 +1352,34 @@
       ]
     },
     {
+      "id": "posted_policy_not_approved",
+      "label": "The posted policy isn't the one that was approved",
+      "explain": "The {body} approves the policy by passing an ordinance. If the agency later posts different wording, the policy the public reads isn't the one that was voted on. The law doesn't say directly whether an edit needs another vote.",
+      "group": "flags",
+      "tier": "flag",
+      "cite": "§ 7071(a)(1), (d)(2)",
+      "owner": "agency",
+      "grain": "policy_version",
+      "requirement": "The agency publishes policy text that differs from the approved version, and no approval names it.",
+      "evidence": [
+        "policy",
+        "agency_page",
+        "web_capture"
+      ],
+      "test": "Compare the posted text with the text the approval adopted. If the wording differs, record it as a version with stage posted, and what changed in differs. Raised only when a full search finds no approval up to the version's date.",
+      "automation": "assisted",
+      "decisions": [
+        "posted_policy_edits"
+      ],
+      "records": [
+        "date",
+        "what differs"
+      ]
+    },
+    {
       "id": "exigent_bypass_clause",
-      "label": "Policy allows use without approval",
+      "label": "The policy allows equipment without approval",
+      "explain": "It lets the agency get, borrow or use equipment before any approval, for example in an emergency. The law has no such exception.",
       "group": "flags",
       "tier": "flag",
       "cite": "§ 7071(a)(1)",
@@ -1321,7 +1402,8 @@
     },
     {
       "id": "open_ended_uses",
-      "label": "Open-ended list of uses",
+      "label": "The list of allowed uses is open-ended",
+      "explain": "With wording like “including but not limited to”, almost any use could count as allowed.",
       "group": "flags",
       "tier": "flag",
       "cite": "§ 7070(d)(2); § 7071(a)(1)(E)",
@@ -1342,7 +1424,8 @@
     },
     {
       "id": "prior_use_finding_unsupported",
-      "label": "Unsupported finding on past use",
+      "label": "Past use was approved without evidence",
+      "explain": "The {body} declared that past use followed the rules, but the record shows no review of it.",
       "group": "flags",
       "tier": "flag",
       "cite": "§ 7071(d)(1)(D)",
@@ -1365,7 +1448,8 @@
     },
     {
       "id": "report_count_mismatch",
-      "label": "Report's count differs from other records",
+      "label": "The report's numbers don't match other records",
+      "explain": "Its counts differ from flight logs, purchases or other records.",
       "group": "flags",
       "tier": "flag",
       "cite": "§ 7072(a)(1), (a)(5)",
@@ -1391,7 +1475,8 @@
     },
     {
       "id": "posted_only_in_packet",
-      "label": "Document available only in a meeting packet",
+      "label": "A document is only in a meeting packet",
+      "explain": "The policy or a report is in the papers for a {body} meeting but not on the agency's own website.",
       "group": "flags",
       "tier": "flag",
       "cite": "§ 7071(b), (d)(2); § 7072(a)",
@@ -1415,7 +1500,8 @@
     },
     {
       "id": "no_complaints_no_channel",
-      "label": "\"No complaints\" with no way to complain",
+      "label": "“No complaints”, but no way to complain",
+      "explain": "The report says nobody complained, in a year when there was no published way to do it.",
       "group": "flags",
       "tier": "flag",
       "cite": "§ 7070(d)(7); § 7072(a)(2)",

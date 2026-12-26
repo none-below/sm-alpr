@@ -52,16 +52,17 @@
       }
     },
     "photo": {
-      "description": "A freely licensed photo of the model, shown as an example of it, not as the agency's own aircraft. file is relative to docs/ and resized from source_url.",
+      "description": "A freely licensed photo of the model, shown as an example of it, not as the agency's own aircraft. file is relative to docs/: the photo at source_url with its background removed, sized by scripts/ab481_thumbnail.py.",
       "type": "object",
       "additionalProperties": false,
       "required": ["file", "author", "license", "source_url"],
       "properties": {
-        "file": {"type": "string", "pattern": "^img/ab481/[a-z0-9-]+\\.jpg$"},
+        "file": {"type": "string", "pattern": "^img/ab481/[a-z0-9-]+\\.webp$"},
         "author": {"type": "string"},
         "license": {"type": "string"},
         "license_url": {"type": "string", "pattern": "^https?://"},
-        "source_url": {"type": "string", "pattern": "^https?://"}
+        "source_url": {"type": "string", "pattern": "^https?://"},
+        "shows": {"type": "string", "description": "What the photo shows, when that isn't simply this model."}
       }
     },
     "sources": {

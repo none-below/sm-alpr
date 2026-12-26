@@ -24,6 +24,14 @@
             "category": "c1",
             "quantity": 2
           }
+        ],
+        "authorized_uses": [
+          {
+            "category": "c1",
+            "uses": ["finding missing people", "photographing crash scenes"],
+            "conditions": ["only with a supervisor's approval"],
+            "text": [{"page": 3, "quote": "Aircraft may be flown for finding missing people or photographing crash scenes, only with a supervisor's approval."}]
+          }
         ]
       }
     ],

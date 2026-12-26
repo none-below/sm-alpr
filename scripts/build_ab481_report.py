@@ -28,6 +28,8 @@ Usage:
 """
 
 import json
+import math
+import re
 import sys
 from collections import Counter
 from datetime import date, datetime
@@ -37,12 +39,15 @@ from zoneinfo import ZoneInfo
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 import ab481_findings as fnd  # noqa: E402
+import ab481_pages as pages  # noqa: E402
 import ab481_store as store  # noqa: E402
 
 OUT = ROOT / "docs" / "data" / "ab481"
 WAIVERS = ROOT / "assets" / "faa.gov" / "part91_waivers"
+WAIVER_TERMS = ROOT / "assets" / "ab481" / "waiver_terms.json"
 SKYDIO = ROOT / "assets" / "cloud.skydio.com"
 LAW_IN_FORCE = fnd.LAW_IN_FORCE
+PAGE_CITES = ("§ 7071(a)(1)(C)",)  # cites the page makes that no rubric element has
 
 # policy_approved outcome -> how a unit of that model is drawn
 STATE = {"met": "approved", "not_met": "not_approved"}
@@ -100,6 +105,90 @@ def units(lines: list[dict], on: str, states: dict, approved_on: dict, catalog: 
     return air, docks
 
 
+def policy_list(rec: dict, on: str) -> dict[str, dict]:
+    """The approved list as it stood on a date: each model's newest line."""
+    return {ln["type"] or ln["as_written"]: ln for a in fnd.adopted_events(rec) if a["adopted"] <= on
+            for ln in fnd.approved_lines(a, rec)}
+
+
+def load_law() -> dict[tuple, str]:
+    """The statute's paragraphs, from our copy: ("7070", "d", "1") -> its words."""
+    out, path = {}, []
+    for line in max((ROOT / "assets" / "ab481" / "law").glob("gov_7070-7075_*.txt")).read_text().replace("\xa0", " ").splitlines():
+        if m := re.fullmatch(r"§ (\d+)", line):
+            path = [m[1]]
+        elif path and (m := re.match(r"((?:\(\w+\) )+)(.+)", line)):
+            for mark in re.findall(r"\w+", m[1]):
+                path = [*path[:_level(mark)], mark]
+            # Leave out the citations in the middle of a sentence.
+            out[tuple(path)] = re.sub(r" \((?:Article|Chapter) \d+ \(commencing with Section \d+\)[^()]*\)", " …", m[2])
+    return out
+
+
+def _level(mark: str) -> int:
+    """(a) is a subdivision, (1) a paragraph, (A) a subparagraph."""
+    return 1 if mark.islower() else 2 if mark.isdigit() else 3
+
+
+def law_text(cite: str, law: dict[tuple, str]) -> list[str]:
+    """The statute's own words for a cite like "§ 7071(a)(1)(A)–(C), (F); § 7070(d)(2)", one
+    line per paragraph. An item in a list comes after the sentence that leads into the list."""
+    out: list[str] = []
+    for part in cite.split("; "):
+        path = [re.match(r"§ (\d+)", part)[1]]
+        led = None
+        for ref in re.sub(r"^§ \d+", "", part).split(", "):
+            first, _, last = ref.partition("–")
+            for mark in re.findall(r"\w+", first):
+                path = [*path[:_level(mark)], mark]
+            wanted = [tuple(path)]
+            if last:
+                wanted += [(*path[:-1], chr(c)) for c in range(ord(path[-1]) + 1, ord(last.strip("()")) + 1)]
+                path = list(wanted[-1])
+            for p in wanted:
+                up = p[:-1]
+                if up in law and law[up].endswith(":") and up != led:
+                    *cut, lead = re.split(r"(?<=[a-z]\.) (?=[A-Z])", law[up])
+                    out.append(f"§ {up[0]}{''.join(f'({m})' for m in up[1:])} {'… ' if cut else ''}{lead}")
+                    led = up
+                name = f"({p[-1]})" if up == led else f"§ {p[0]}{''.join(f'({m})' for m in p[1:])}"
+                out.append(f"{name} {law[p]}{' …' if law[p].endswith(':') else ''}")
+    return out
+
+
+def approved_uses(rec: dict) -> dict | None:
+    """What the newest approval's policy says drones may be used for, in its own words."""
+    policies = {p["id"]: p for p in rec.get("policy_versions", [])}
+    for a in reversed(fnd.adopted_events(rec)):
+        for u in policies.get(a.get("policy_version"), {}).get("authorized_uses", []):
+            if u["category"] == "c1":
+                return {"adopted": a["adopted"], **u}
+    return None
+
+
+def mark_over(air: list[dict], listed: dict[str, dict], states: dict, catalog: dict) -> None:
+    """Give each row `over`: how many of its drones can't fit in the number approved,
+    whatever models they turn out to be. Sixteen unnamed drones against an approval for
+    four are at least twelve over. Drones of unapproved models are marked already and use
+    up no room; an approval that gives no number sets no limit."""
+    left = {k: ln["quantity"] if isinstance(ln.get("quantity"), int) else math.inf for k, ln in listed.items()
+            if not ln["type"] or catalog[ln["type"]]["kind"] == "aircraft"}
+    if not left:
+        return
+    order = {"approved": 0, "unclear": 1, "unstated": 2}
+    for u in sorted((u for u in air if u["n"] and u["state"] in order), key=lambda u: (order[u["state"]], len(u["models"]) != 1)):
+        # An unnamed drone, or one that may be a listed model by another name, could take any place.
+        anywhere = not u["models"] or any(states.get(m) == "unclear" for m in u["models"])
+        places = list(left) if anywhere else [m for m in u["models"] if m in left]
+        need = u["n"]
+        for k in places:
+            took = min(need, left[k])
+            left[k] -= took
+            need -= took
+        if need:
+            u["over"] = need
+
+
 def fleet(rec: dict, catalog: dict) -> dict:
     states, approved_on = model_states(rec), approval_dates(rec)
 
@@ -110,11 +199,14 @@ def fleet(rec: dict, catalog: dict) -> dict:
         if total is not None and total > listed:
             air.append({"as_written": None, "n": total - listed, "models": [], "names": [], "matched": False,
                         "state": "before" if on < LAW_IN_FORCE else "unstated"})
+        mark_over(air, policy_list(rec, on), states, catalog)
         tally = Counter()
         for u in air:
-            tally[u["state"]] += u["n"] or 0
+            tally[u["state"]] += (u["n"] or 0) - u.get("over", 0)
+            tally["over"] += u.get("over", 0)
         return {"date": on, "what": what, "units": air, "docks": docks, "total": sum(tally.values()),
-                "uncounted": sum(u["n"] is None for u in air), "tally": dict(tally), "cite": cite, **extra}
+                "uncounted": sum(u["n"] is None for u in air), "tally": {k: n for k, n in tally.items() if n or k != "over"},
+                "cite": cite, **extra}
 
     points = []
     for a in fnd.adopted_events(rec):
@@ -131,12 +223,8 @@ def fleet(rec: dict, catalog: dict) -> dict:
     points.sort(key=lambda p: (p["date"], p["what"] != "approval"))
 
     # The policy's list as it stands, and the newest report's.
-    in_policy: dict[str, dict] = {}
-    for a in fnd.adopted_events(rec):
-        for ln in fnd.approved_lines(a, rec):
-            in_policy[ln["type"] or ln["as_written"]] = ln
-    lines = list(in_policy.values())
-    air, _ = units(lines, date.max.isoformat(), states, approved_on, catalog)
+    today = date.max.isoformat()
+    air, _ = units(list(policy_list(rec, today).values()), today, states, approved_on, catalog)
     reports = [p for p in points if p["what"] == "report"]
     latest = reports[-1] if reports else None
     # Models a later record names that the newest report leaves out.
@@ -305,6 +393,31 @@ def load_waivers() -> dict[str, list]:
     return out
 
 
+def waiver_terms(held: list[dict]) -> list[dict]:
+    """What the agency's waivers allow and require, for the ones someone has read."""
+    numbers = {w["waiver_number"]: w["issued"] for w in held}
+    out = []
+    for t in json.loads(WAIVER_TERMS.read_text())["terms"]:
+        mine = [n for n in t["waivers"] if n in numbers]
+        if not mine:
+            continue
+        def items(key):
+            rows = [(i["text"], [n for n in mine if n in i["provisions"]]) for i in t[key]]
+            # only: the waivers a term is in, when some of the agency's others lack it
+            return [{"text": x, **({"only": ns} if len(ns) < len(mine) else {})} for x, ns in rows if ns]
+        out.append({"id": t["id"], "waivers": mine, "summary": t["summary"], "limits": t["limits"],
+                    "allows": items("allows"), "requires": items("requires")})
+    return out
+
+
+def with_pictures(sources: dict, rec: dict) -> None:
+    """Give each source the saved picture of every page the record cites."""
+    for sid, page in sorted(pages.cited_pages(rec)):
+        f = sid in sources and pages.page_image(sources[sid], page)
+        if f and (ROOT / "docs" / f).is_file():
+            sources[sid].setdefault("pages", {})[str(page)] = f
+
+
 def build_agency(folder: Path, *, rubric: dict, negatives: dict, catalog: dict, waivers: dict) -> dict:
     typed = store.load_agency(folder)
     rec = store.with_findings(typed, rubric, catalog, negatives)
@@ -329,6 +442,7 @@ def build_agency(folder: Path, *, rubric: dict, negatives: dict, catalog: dict, 
     held = [{**w, "source": joined(w["dataset"], id=f"{w['issued']}-faa-{w['waiver_number'].lower()}", kind="faa_waiver",
                                    date=w["issued"], url=w["pdf_url"],
                                    title=f"FAA Certificate of Waiver {w['waiver_number']}")} for w in held]
+    with_pictures(sources, rec)
     searches = [{**s, "grade": g, "file": f"{base}/{files[s['id']]}"} for s, g in
                 zip(rec.get("searches", []), store.grade_searches(rec, negatives).values(), strict=True)]
     used = {ln["type"] for ln in (r for s in rec.values() if isinstance(s, list) for r in _lines(s)) if ln["type"]}
@@ -338,6 +452,7 @@ def build_agency(folder: Path, *, rubric: dict, negatives: dict, catalog: dict, 
         "years": years(rec),
         "timeline": timeline(rec),
         "policy_versions": rec.get("policy_versions", []),
+        "approved_uses": approved_uses(rec),
         "approval_events": rec.get("approval_events", []),
         # The feed's own totals are fresher than a count typed into the record.
         "deployments": [d for d in rec.get("deployments", []) if not (feed and _from_skydio(d, rec))],
@@ -357,7 +472,7 @@ def build_agency(folder: Path, *, rubric: dict, negatives: dict, catalog: dict, 
         "models": [views["models"], per_model],
         "policy": [views["policy_versions"], views["approval_events"]],
         "meetings": views["timeline"],
-        "flights": [views["deployments"], feed, held],
+        "flights": [views["approved_uses"], views["deployments"], feed, held],
         "all": results,
         "searches": searches,
     }
@@ -371,6 +486,7 @@ def build_agency(folder: Path, *, rubric: dict, negatives: dict, catalog: dict, 
         # A search is a source for the findings resting on it, not for the list of searches.
         "sections": {k: fnd.cited_sources(v, set(sources) if k == "searches" else known) for k, v in shown.items()},
         "checks": checks(rec),
+        "waiver_terms": waiver_terms(held),
         "model_names": {m: fnd.model_name(m, catalog) for m in used | set(model_states(rec))},
         "annual_reports": rec.get("annual_reports", []),
         "renewal_events": rec.get("renewal_events", []),
@@ -398,7 +514,7 @@ def _from_skydio(d: dict, rec: dict) -> bool:
 
 def build(root: Path = store.AB481, out: Path = OUT) -> dict:
     rubric, negatives, catalog = store.load_rubric(root), store.load_negatives(root), store.load_equipment(root)
-    waivers = load_waivers()
+    waivers, law = load_waivers(), load_law()
     out.mkdir(parents=True, exist_ok=True)
     for old in out.glob("*.json"):
         old.unlink()
@@ -415,8 +531,9 @@ def build(root: Path = store.AB481, out: Path = OUT) -> dict:
         "agencies": sorted(agencies, key=lambda a: (a["county"], a["name"])),
         "groups": rubric["groups"],
         "headline": rubric["headline"],
-        "elements": [{k: e[k] for k in ("id", "label", "group", "tier", "cite", "grain", "requirement")}
+        "elements": [{k: e[k] for k in ("id", "label", "explain", "statute", "group", "tier", "cite", "grain") if k in e}
                      for e in rubric["elements"]],
+        "law": {c: law_text(c, law) for c in sorted({e["cite"] for e in rubric["elements"]} | set(PAGE_CITES))},
         "caveats": {d["id"]: d["caveat"] for d in rubric["decisions"] if d.get("caveat")},
     }
     _write(out / "index.json", index)

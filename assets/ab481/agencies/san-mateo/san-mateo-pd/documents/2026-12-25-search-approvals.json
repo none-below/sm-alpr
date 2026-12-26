@@ -1,13 +1,13 @@
 {
   "schema": "ab481-document/1",
   "search": {
-    "id": "2026-12-21-search-approvals",
-    "date": "2026-12-21",
+    "id": "2026-12-25-search-approvals",
+    "date": "2026-12-25",
     "kind": "approval",
     "looking_for": "Any Council approval, after Ordinance No. 2022-5, adding drone models to the military equipment use policy or amending it",
-    "elements": ["policy_approved", "acquisition_after_approval"],
+    "elements": ["policy_approved", "acquisition_after_approval", "posted_policy_not_approved"],
     "terms": ["military equipment", "AB 481", "Assembly Bill 481", "7070", "7071", "7072", "drone", "UAS", "UAV", "unmanned"],
-    "window": {"from": "2021-09-30", "to": "2026-11-21"},
+    "window": {"from": "2021-09-30", "to": "2026-12-25"},
     "places": [
       {
         "where": "meeting_portal",
@@ -15,7 +15,7 @@
         "result": "found",
         "coverage": {
           "body": "City Council",
-          "meetings": 271,
+          "meetings": 273,
           "searched": 243,
           "missing": [
             "2021-10-27",
@@ -40,9 +40,11 @@
             "2026-10-29",
             "2026-11-02",
             "2026-11-10",
-            "2026-11-16"
+            "2026-11-16",
+            "2026-12-07",
+            "2026-12-16"
           ],
-          "listed_from": "2026-12-21-council-meetings",
+          "listed_from": "2026-12-25-council-meetings",
           "checked_against": ["minutes_chain"],
           "text": "mixed"
         }
@@ -68,6 +70,6 @@
       "2025-03-17-minutes",
       "2026-03-16-minutes"
     ],
-    "notes": "Statute terms hit only the 2022 introduction and adoption, the four annual-report consent items, and the later packets that carry those meetings' minutes for approval. The drone contracts of 3/20/2023, 10/21/2024 and 12/9/2024 hit the drone terms only. The 23 meetings without both texts are mostly closed-session special meetings, for which the clerk keeps no minutes, and the meetings of 9/22 to 11/16/2026, whose minutes had not been approved by 12/21/2026. The minutes chain names one date not on the list, 'March 3, 2026', in two packets; the meeting was on March 2."
+    "notes": "Statute terms hit only the 2022 introduction and adoption, the four annual-report consent items, and the later packets that carry those meetings' minutes for approval. The drone contracts of 3/20/2023, 10/21/2024 and 12/9/2024 hit the drone terms only. The meetings without both texts are mostly closed-session special meetings, for which the clerk keeps no minutes, and the meetings of 9/22 to 12/16/2026, whose minutes had not been posted by 12/25/2026. Their agendas were searched, and none has a military equipment item. The portal lists no Council meeting after 12/16. The minutes chain names one date not on the list, 'March 3, 2026', in two packets; the meeting was on March 2."
   }
 }

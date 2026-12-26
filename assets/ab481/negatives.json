@@ -1,6 +1,6 @@
 {
   "schema": "ab481-negatives/1",
-  "updated": "2026-12-21",
+  "updated": "2026-12-25",
   "about": "How a search earns a not_found, and when the absence of a record scores not_met. Every search in an agency's record names one of the kinds below. scripts/ab481_store.py grades each search from what it covered: places, window, terms, captures, the meeting list and any records-request answer. The grade is worked out at check time and never typed in, so a stricter rule here regrades every search without re-checking an agency. The rules themselves are rubric decisions not_found_minimum, absence_closed_set and annual_report_absence. Posting-time elements (proposed_policy_posted_30_days) are settled by decision posting_proof, not by a search's grade.",
   "levels": {
     "low": "Below the sweep: a required place not covered (blocked, errored or skipped), the window short, a required term not run, or a changeable page that showed nothing not captured. Kept as a record of the look. It cannot support not_found.",
@@ -48,7 +48,7 @@
     },
     "approval": {
       "looking_for": "The governing body's vote adopting the policy, or adding a type, use or acquisition to it.",
-      "elements": ["policy_approved", "approval_by_ordinance", "approval_regular_meeting", "approval_findings", "acquisition_after_approval", "collaboration_approved", "contract_city_policy"],
+      "elements": ["policy_approved", "posted_policy_not_approved", "approval_by_ordinance", "approval_regular_meeting", "approval_findings", "acquisition_after_approval", "collaboration_approved", "contract_city_policy"],
       "places": [["meeting_portal", "governing_body_site", "records_archive"], ["web_search"]],
       "also": ["municipal_code", "pra"],
       "terms": ["statute", "drone"],

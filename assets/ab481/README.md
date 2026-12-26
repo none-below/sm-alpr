@@ -30,6 +30,10 @@ The first county is San Mateo; the layout is statewide so other counties can be 
   re-checking anything.
   Each element gives its statute cite, who owes it, what it is checked per (agency,
   approval, equipment model, report, flight), the records that settle it, and the test.
+  `label` and `explain` are what the page shows: a question and one sentence, in words that
+  make sense to someone who has never heard of the law. `{body}` in `explain` becomes the
+  agency's governing body ("City Council"). `statute` is the law's own words for the rule,
+  shown with it; a test checks them against the copy in `law/`, with … for anything cut.
   Outcomes keep "not looked yet" (`not_assessed`) apart from "looked, found nothing"
   (`not_found`) and from "the record shows it wasn't done" (`not_met`). Readings of
   unsettled points (resolution vs ordinance, mutual aid, the 180-day clock, what counts
@@ -60,6 +64,11 @@ The first county is San Mateo; the layout is statewide so other counties can be 
   aircraft, so model numbers (what AB 481 approves) come from agency records: AB 481
   inventories, agency-published flight exports that name each aircraft, purchases and
   records requests. DJI and Autel fleets appear in no vendor dashboard.
+
+- `waiver_terms.json`: what FAA drone waivers allow and require, in plain words, with the
+  provision of each waiver that says so. Waivers that look alike differ (San Mateo's 2026
+  waiver lets one pilot fly four drones; its 2025 waiver doesn't), so a waiver is added only
+  after it has been read, and a term found in only some of an agency's waivers says which.
 
 The FAA's list of Part 91 drone waivers is archived one file per waiver under
 `assets/faa.gov/part91_waivers/` by `scripts/faa_waivers.py`, which works around the
@@ -157,7 +166,11 @@ other document that names a model. The findings compare the two.
   whether an item was on consent, and their agendas, minutes and videos.
 - `policy_versions`, `approval_events`, `renewal_events`, `annual_reports`: one entry
   per policy version, approval, renewal vote and yearly report. These are the rubric's
-  grains, so a result can point at exactly one of them.
+  grains, so a result can point at exactly one of them. A policy version's `stage` is
+  `proposed`, `adopted` (the text attached to an approval) or `posted` (text the agency
+  published as its policy, with different wording). A posted version says what it changes
+  in `differs`. Whether anyone voted on it is worked out from the approvals, so it adds to
+  the approved list only once an approval names it.
 - `equipment_counts`: how many the agency said it had or planned at a date, from records
   other than its annual reports, with whether the count covers everything.
 - `equipment_units`: single pieces of equipment, with room for serial numbers, FAA
@@ -198,9 +211,15 @@ used or sought is a sighting. The approved lists say what is allowed. Comparing 
 - which models are in an approved policy, and which policy items a missing model lacks;
 - whether each request, quote or purchase came after its models were approved;
 - flights by a model nobody had approved;
-- whether each approval was by ordinance;
+- whether each approval was by ordinance, and whether the agency has since posted a
+  version of the policy that no approval names (a flag, decision `posted_policy_edits`);
 - the days between reports;
-- whether each line of an annual report names one model and a number.
+- whether each line of an annual report names one model and a number, and whether the report
+  leaves out equipment other records name.
+
+A report that leaves out a model the agency held that year is `partial`. A model bought the
+year before but missing from the report is only noted, since a contract doesn't prove delivery.
+So is a model first named after the latest report, which the next report should count.
 
 "Not approved" says something is missing, so it takes a full search of the governing body's
 records up to that date (see "Proving a negative"). Without one the finding is `indeterminate`.
@@ -214,6 +233,10 @@ reading". Each has the date it was `checked`. The checker rejects a typed findin
 a calculated one. To overrule a calculation, type the finding with `overrides` saying why, and
 the findings that build on it follow. San Mateo's Matrice 300 RTK is an example: no approved
 list names it, but it may be the drone the list calls a Matrice 210.
+
+A typed finding can rest on something the documents may change later. One that rests on a
+posted policy having no vote names that version in `assumes_no_vote_on`. The checker rejects
+it once an approval or a newer posted version is added, so someone reads it again.
 
 - No result means `not_assessed`. It is never stored.
 - `not_found` must cite a search that found nothing and reached the sweep (see
@@ -326,13 +349,41 @@ adds no facts of its own. Every deploy runs it, so the page always reflects the 
 they are. Under each section it lists the documents that section used. The list is read
 from the section's own data, so a document can't be used without being listed.
 
-It draws one icon per drone, marked by whether its model is in the approved policy:
+Its reader is someone who knows nothing about AB 481 or drones. Text on the page, including
+rubric labels and the `notes` in these files, uses everyday words and explains any term it
+can't avoid. The page calls the models an approved policy covers "the approved list".
+
+The flights section sets a policy's `authorized_uses` beside the reasons in the flight log. Each
+use, condition and "not limited to" is copied word for word from the passage in `text`, which the
+checker and the quote checker both verify. The page doesn't say which flights fit which use: that
+takes reading, so it belongs in a typed finding.
+
+It draws one picture per drone, marked by whether its model is on the approved list:
 
 - a line with a `type` takes the model's `policy_approved` finding;
 - a line with no `type` but a `could_be` list is marked only when every candidate has the
   same answer, and otherwise shows as unsettled ("M3T/M2 Enterprise" is one approved model
   and one that isn't);
-- a bare total ("owns four UAS devices") shows as counted with no model given.
+- a bare total ("owns four UAS devices") shows as counted with no model given;
+- drones that can't fit in the number approved are marked "more than the number approved", even
+  when their models aren't named. Sixteen unnamed drones against an approval for four are at
+  least twelve over. This only colors the pictures. It is not a finding, because the law makes
+  the policy state the quantity but doesn't say directly that more of an approved model needs
+  another vote.
+
+The picture is a photo of the model when the line names one model and we have a freely licensed
+photo, and an outline otherwise. `scripts/ab481_thumbnail.py` makes the thumbnail from a photo
+with its background removed. It scales every drone to about the same area, so none looks more
+important than another. The credit goes in the model's `photo`, with `shows` when the photo
+isn't simply that model.
+
+A cite opens a saved picture of the page, with what we took from it and a link to the original,
+because many agency sites download the whole meeting packet instead of showing the page. After
+citing a new page, run `uv run python scripts/ab481_pages.py`. It draws each cited page from
+the copy that matches `archive.sha256`, into `docs/img/ab481/pages/`, and deletes pictures
+nothing cites. A test fails if one is missing. **Look at each new picture before committing
+it**, since a page may show more than the line it was cited for, such as a person's contact details.
+List a page like that in the document's `archive.no_picture`, and its cite links to the original only.
 
 `equipment_counts` records those other counts: staff reports, slides and department
 publications that say how many drones the agency had or planned. Docks are listed but not

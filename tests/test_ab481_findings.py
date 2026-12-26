@@ -146,7 +146,7 @@ def test_records_from_before_the_law_are_left_out():
 def test_class_wide_policy_text_is_shown_with_a_missing_model():
     rec = record([event("2023-02-01", line("b"))])
     rec["policy_versions"][0]["class_wide_text"] = "Its training text covers all UAS."
-    assert calc(rec)[PER_MODEL[0], "b"]["notes"] == "The model is in no version of the policy. Its training text covers all UAS."
+    assert calc(rec)[PER_MODEL[0], "b"]["notes"] == "The approved policy doesn't list this model. Its training text covers all UAS."
 
 
 # --- dates -------------------------------------------------------------------
@@ -213,7 +213,84 @@ def test_report_quantity_possessed(lines, want):
     assert outcome(rec, "report_quantity_possessed", "r") == want
 
 
+def reported(*lines, events=(), year=2024, **more):
+    """A report for one year, handed in the next March."""
+    rec = record(events, meetings=[{"id": "m", "date": f"{year + 1}-03-01", "sources": ["invoice"]}],
+                 annual_reports=[{"id": "r", "year": year, "submitted": {"meeting": "m"}, "equipment_reported": list(lines),
+                                  "sources": [{"source": "invoice"}]}], **more)
+    return calc(rec)["report_quantity_possessed", "r"]
+
+
+def test_a_report_is_checked_against_the_other_records():
+    """A tidy report can still leave out drones the agency plainly has."""
+    assert reported(line("a"), events=[event("2024-06-01", line("a"), kind="delivery")])["outcome"] == "met"
+    r = reported(line("a"), events=[event("2024-06-01", line("b"), kind="delivery")])
+    assert r["outcome"] == "partial" and "leaves out the Acme B" in r["notes"]
+    # A line that might be the missing model isn't proof it was left out, on either side.
+    assert "leaves out" not in reported(line(None, could_be=["a", "b"]), events=[event("2024-06-01", line("b"), kind="delivery")])["notes"]
+    assert reported(line("a"), events=[event("2024-06-01", line(None, could_be=["b", "c"]), kind="delivery")])["outcome"] == "met"
+
+
+@pytest.mark.parametrize("on,kind,says", [
+    ("2023-12-09", "contract", "doesn't list the Acme B, which the 12/9/2023 contract covers"),  # due by then, not proven
+    ("2022-12-09", "contract", ""),
+    ("2023-12-09", "quote", ""),            # an offer, not a purchase
+    ("2025-06-01", "delivery", "also name 1 Acme B, which the next report should count"),
+    ("2025-02-01", "delivery", ""),         # after the year it covers, before it was handed in
+])
+def test_equipment_near_a_report_is_noted_not_faulted(on, kind, says):
+    r = reported(line("a"), events=[event(on, line("b"), kind=kind)])
+    assert r["outcome"] == "met"
+    assert says in r.get("notes", "") if says else not r.get("notes")
+
+
 # --- a person's ruling -------------------------------------------------------
+
+def posted(on, **kw):
+    """The record, with policy text the agency posted later that no approval names."""
+    rec = record(**kw)
+    rec["policy_versions"].append({"id": "web", "stage": "posted", "date": on, "sources": [{"source": "invoice"}],
+                                   "differs": "Adds a section.", "equipment_listed": [line("a"), line("b")]})
+    rec["searches"][0]["elements"].append("posted_policy_not_approved")
+    return rec
+
+
+def test_posted_policy_that_was_never_voted_on():
+    out = calc(posted("2026-10-01", events=[event("2025-01-01", line("b"))]))
+    flag = out["posted_policy_not_approved", "web"]
+    assert flag["outcome"] == "met" and flag["notes"] == "We found no vote by the City Council on this version. Adds a section."
+    # The vote on the version before it still counts, and says which version that was.
+    vote = out["approval_by_ordinance", "ok"]
+    assert vote["outcome"] == "met" and "approved on 5/2/2022" in vote["notes"] and "no vote on it" in vote["notes"]
+    # Posting a longer list doesn't approve what it adds.
+    assert out["policy_approved", "b"]["outcome"] == "not_met"
+    assert out["acquisition_after_approval", "buy"]["outcome"] == "not_met"
+
+
+def test_a_vote_found_later_clears_the_posted_policy():
+    """Only the approval is added. Nothing about the posted version is edited."""
+    rec = posted("2026-10-01", events=[event("2026-11-01", line("b"))])
+    kw = {"rubric": RUBRIC, "catalog": CATALOG, "grades": {"look": {"level": "medium"}}}
+    rec["results"] = [{"element": "complaint_channel_published", "outcome": "partial", "assumes_no_vote_on": "web",
+                       "evidence": [{"source": "invoice"}], "checked": "2026-10-02"}]
+    assert fnd.override_errors(rec, **kw) == []
+    rec["approval_events"].append({"id": "second", "adopted": "2026-10-20", "policy_version": "web", "instrument": "resolution",
+                                   "sources": [{"source": "invoice"}]})
+    out = calc(rec)
+    assert ("posted_policy_not_approved", "web") not in out
+    assert "notes" not in out["approval_by_ordinance", "ok"]
+    assert out["approval_by_ordinance", "second"]["outcome"] == "not_met"
+    assert out["policy_approved", "b"]["outcome"] == "met"  # the version's list now counts
+    assert out["acquisition_after_approval", "buy"]["outcome"] == "met"
+    # A person's reading that rested on there being no vote has to be read again.
+    assert any("read the documents again" in e for e in fnd.override_errors(rec, **kw))
+
+
+def test_posted_policy_needs_a_search_up_to_its_date():
+    out = calc(posted("2026-12-23", searched_to="2026-11"))
+    assert out["posted_policy_not_approved", "web"]["outcome"] == "indeterminate"
+    assert "notes" not in out["approval_by_ordinance", "ok"]
+
 
 def test_a_typed_finding_overrules_with_a_reason():
     ruling = {"element": "policy_approved", "subject": {"type": "b"}, "outcome": "indeterminate",
