@@ -111,7 +111,9 @@ has none. The file name without `.json` is the document's id, and every cite use
 A file holds one of three things:
 
 - `document`: a document's title, kind, date, URL, the sha256 of our copy, and the meeting
-  and agenda item it was part of, if any.
+  and agenda item it was part of, if any. For a meeting video, `url` is the captions file, which
+  the quotes are checked against, `found_at` is the player, and a cite's `page` is a time (`2:15:02`).
+  Captions have mistakes, so say in the notes that the words come from them.
 - `meeting`: a meeting and its agenda items, with its own agenda, minutes and video under
   `documents`. Staff reports and attachments are files of their own that name the meeting.
 - `search`: a look for a record, including one that found nothing.
@@ -163,14 +165,20 @@ other document that names a model. The findings compare the two.
   of our copy. Records obtained by request carry the request number and whether the
   answer was records, no records or a withholding.
 - `meetings`: hearings, committee meetings and community meetings, with agenda items,
-  whether an item was on consent, and their agendas, minutes and videos.
+  whether an item was on consent, and their agendas, minutes and videos. `action` says
+  what happened to an item that never came to a vote (pulled, postponed, tabled).
 - `policy_versions`, `approval_events`, `renewal_events`, `annual_reports`: one entry
   per policy version, approval, renewal vote and yearly report. These are the rubric's
   grains, so a result can point at exactly one of them. A policy version's `stage` is
   `proposed`, `adopted` (the text attached to an approval) or `posted` (text the agency
   published as its policy, with different wording). A posted version says what it changes
   in `differs`. Whether anyone voted on it is worked out from the approvals, so it adds to
-  the approved list only once an approval names it.
+  the approved list only once an approval names it. A policy that gives one count for several
+  models puts it in `equipment_total` and leaves the lines without a quantity.
+- An annual report's `year` is the calendar year most of its period falls in. Add `period` when
+  the report gives its own dates and `titled` when its title uses another year: San Mateo
+  County's report "2023" covers 5/1/2022 to 4/30/2023, so its `year` is 2022. A line for drones
+  the agency only wants has a `quantity_sought` and no `quantity`. It counts as wanted, not held.
 - `equipment_counts`: how many the agency said it had or planned at a date, from records
   other than its annual reports, with whether the count covers everything.
 - `equipment_units`: single pieces of equipment, with room for serial numbers, FAA
@@ -214,12 +222,19 @@ used or sought is a sighting. The approved lists say what is allowed. Comparing 
 - whether each approval was by ordinance, and whether the agency has since posted a
   version of the policy that no approval names (a flag, decision `posted_policy_edits`);
 - the days between reports;
+- the days between votes to renew. Type a `renewal_vote` only for a vote that didn't renew, such
+  as one that only received the report, or for a year with no vote;
 - whether each line of an annual report names one model and a number, and whether the report
   leaves out equipment other records name.
 
 A report that leaves out a model the agency held that year is `partial`. A model bought the
 year before but missing from the report is only noted, since a contract doesn't prove delivery.
 So is a model first named after the latest report, which the next report should count.
+
+Some models are named only in an annual report the governing body then renewed on. That vote may
+have approved them or may not (proposed decision `renewal_on_report`), so they come out
+`partial`, and the page shows them as unsettled. A model named only in a report with no renewal
+vote is not approved. If the records only say the agency wants a model, the note says that too.
 
 "Not approved" says something is missing, so it takes a full search of the governing body's
 records up to that date (see "Proving a negative"). Without one the finding is `indeterminate`.
@@ -333,6 +348,31 @@ Closed-session-only special meetings have an agenda but no minutes, and minutes
 appear only when approved, often months later. Both leave a meeting short of the
 two texts, so a set that runs up to the search date rarely closes.
 
+**A Legistar portal that refuses scripts.** `scripts/legistar_wayback.py` builds the
+meeting list and texts from the Internet Archive's existing captures and contacts
+nothing else. The Archive saves many county and city Legistar sites often, so most
+agendas, minutes and meeting pages are already there. Two things to know:
+
+- The Archive's list has holes. Give the script the body's Granicus index page
+  (`--also-listed`), which lists every meeting; one the Archive has nothing for then
+  counts as missing in the coverage.
+- A meeting page's action and result columns show how a vote went, but they aren't
+  minutes. Cite the minutes for a vote.
+
+```
+uv run python scripts/legistar_wayback.py --client sanmateocounty \
+    --body-file BOARD_OF_SUPERVISORS --from 2021-09-30 --to 2026-12-24 \
+    --mirror <folder outside the repo> --also-listed <saved Granicus page> \
+    --also-listed-url 'https://sanmateocounty.granicus.com/ViewPublisher.php?view_id=1'
+uv run python scripts/ab481_meetings.py --list <folder>/list.json --mirror <folder> \
+    --body "Board of Supervisors" --portal san-mateo-county \
+    --from 2021-09-30 --to 2026-12-24
+```
+
+`--agenda-only` downloads agendas instead of full packets when searching a PrimeGov
+portal. That is enough to see whether an item was ever on an agenda, as when checking a
+contract city whose police are the county sheriff.
+
 ### Data that stays where it is
 
 Data the repo already archives is joined by `agency_id`, not copied: FAA Part 91
@@ -383,6 +423,7 @@ citing a new page, run `uv run python scripts/ab481_pages.py`. It draws each cit
 the copy that matches `archive.sha256`, into `docs/img/ab481/pages/`, and deletes pictures
 nothing cites. A test fails if one is missing. **Look at each new picture before committing
 it**, since a page may show more than the line it was cited for, such as a person's contact details.
+It may also show words the file's text leaves out: text boxes, stamps, or a flyer in a slide.
 List a page like that in the document's `archive.no_picture`, and its cite links to the original only.
 
 `equipment_counts` records those other counts: staff reports, slides and department

@@ -1,0 +1,68 @@
+{
+  "schema": "ab481-document/1",
+  "meeting": {
+    "id": "2024-06-11-board-of-supervisors",
+    "body": "Board of Supervisors",
+    "date": "2024-06-11",
+    "type": "regular",
+    "portal_meeting": "1608",
+    "items": [
+      {
+        "item": "80",
+        "title": "Adopt a resolution renewing the County’s ordinance that adopted and approved a Military Equipment Use Policy for the San Mateo County Sheriff’s Office and making findings based on the San Mateo County Sheriff’s Office’s annual military equipment report for the period of April 30, 2023 to May 1, 2024.",
+        "on_consent": true
+      }
+    ]
+  },
+  "documents": [
+    {
+      "id": "2024-06-11-minutes",
+      "kind": "minutes",
+      "title": "Board minutes, June 11, 2024",
+      "date": "2024-06-11",
+      "url": "https://web.archive.org/web/20241008191438/https://sanmateocounty.legistar.com/View.ashx?M=M&ID=1124296&GUID=0A3D49FC-6DDC-4E68-8AAE-2390BBFB83B4",
+      "found_at": "https://sanmateocounty.legistar.com/View.ashx?M=M&ID=1124296&GUID=0A3D49FC-6DDC-4E68-8AAE-2390BBFB83B4",
+      "archive": {
+        "wayback": "https://web.archive.org/web/20241008191438/https://sanmateocounty.legistar.com/View.ashx?M=M&ID=1124296&GUID=0A3D49FC-6DDC-4E68-8AAE-2390BBFB83B4",
+        "sha256": "07094cf854d79eb0438d6648ae741ef07d983db6e409f22453e1b3271e3bfd48",
+        "fetched": "2026-12-25",
+        "no_picture": [1]
+      }
+    },
+    {
+      "id": "2024-06-11-video",
+      "kind": "meeting_video",
+      "title": "Video of the Board meeting, June 11, 2024, with captions",
+      "date": "2024-06-11",
+      "url": "https://sanmateocounty.granicus.com/videos/1422/captions.vtt",
+      "found_at": "https://sanmateocounty.granicus.com/MediaPlayer.php?view_id=1&clip_id=1422",
+      "archive": {
+        "wayback": "https://web.archive.org/web/20261226054205/https://sanmateocounty.granicus.com/videos/1422/captions.vtt",
+        "sha256": "98c1f708372543b4f01b2fa8525aed24a9f8ab4a72383050b4de61b33787b150",
+        "fetched": "2026-12-25"
+      },
+      "notes": "The captions never mention drones or military equipment. Captions can have mistakes."
+    }
+  ],
+  "says": {
+    "renewal_events": [
+      {
+        "id": "renew-2024",
+        "meeting": "2024-06-11-board-of-supervisors",
+        "item": "80",
+        "instrument": "resolution",
+        "number": "080446",
+        "result": "renewed",
+        "vote": "5-0",
+        "annual_report": "report-2024",
+        "types_named": [],
+        "source": "2024-06-11-minutes",
+        "cites": [
+          {"page": 23, "quote": "Enactment No: Resolution-080446"},
+          {"page": 1, "quote": "Motion: Corzo / Second: Mueller"}
+        ],
+        "notes": "Passed in one vote with other items (the consent agenda). The captions of the meeting's video never mention drones or military equipment."
+      }
+    ]
+  }
+}

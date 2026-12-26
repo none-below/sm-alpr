@@ -53,8 +53,10 @@
     staff_report: "staff report", council_item: "staff report", minutes: "minutes", agenda: "agenda",
     annual_report: "annual report", ordinance: "ordinance", resolution: "resolution", policy: "policy",
     purchase_record: "price quote", web_capture: "saved web page", agency_page: "agency publication", flight_log: "flight log",
-    faa_waiver: "FAA waiver", pra_response: "released record",
+    faa_waiver: "FAA waiver", meeting_video: "meeting video", pra_response: "released record", contract: "contract",
   };
+  // An agenda item that never came to a vote.
+  const FATE = { pulled: "taken off the agenda" };
   const GRADE = {
     high: "Complete search", medium: "Full search", low: "Partial search",
   };
@@ -78,6 +80,9 @@
   // The law's own words, saying who the "governing body" is the first time it comes up.
   const quoteLaw = (el) => `“${el.statute.replace("governing body", `$& [the ${body()}]`)}”`;
   const explain = (el) => el.explain.replace(/\{body\}/g, body());
+  // A report is known by the year in its title, or the year it covers when that's the same.
+  const reportFor = (r) => (r.titled ? `titled ${r.titled}` : `for ${r.year}`);
+  const covers = (r) => (r.period ? `covers ${fmt(r.period.from)} to ${fmt(r.period.to)}` : "");
   const list = (a) => (a.length < 3 ? a.join(" and ") : `${a.slice(0, -1).join(", ")} and ${a[a.length - 1]}`);
 
   function link(url, text, title, data) {
@@ -95,7 +100,13 @@
   // --- sources -------------------------------------------------------------
   let A, IDX, EL, PHOTO;
 
+  // A video's url is its captions, which its quotes are checked against. Readers get the player.
+  const at = (s, page) => (s.kind === "meeting_video" && /^\d+:\d\d:\d\d$/.test(page || "") ? page : "");
   function sourceUrl(s, page) {
+    if (s.kind === "meeting_video" && s.found_at) {
+      const t = at(s, page);
+      return t ? `${s.found_at}&entrytime=${t.split(":").reduce((a, n) => a * 60 + Number(n), 0)}` : s.found_at;
+    }
     if (s.url) {
       const pdf = /CompiledDocument|\.pdf($|\?)|DocumentCenter\/View/i.test(s.url);
       return pdf && Number.isInteger(page) && !/web\.archive\.org/.test(s.url) ? `${s.url}#page=${page}` : s.url;
@@ -106,7 +117,7 @@
   function cite(c, text, bare) {
     const s = c && A.sources[c.source];
     if (!s) return text ? esc(text) : "";
-    const where = Number.isInteger(c.page) && !bare ? `, p. ${c.page}` : "";
+    const where = Number.isInteger(c.page) && !bare ? `, p. ${c.page}` : at(s, c.page) && !bare ? `, at ${c.page}` : "";
     const word = text || SRC_WORD[s.kind] || "source";
     const date = s.date && !text ? ` ${fmt(s.date)}` : "";
     return link(sourceUrl(s, c.page), `${word}${date}${where}`, s.title, saved(c.source, c.page));
@@ -170,7 +181,9 @@
 
     const rows = [];
     if (last) rows.push(row(`Approved by the ${esc(body())}`, cite(last.cite), count(f.approved), f.approved.units));
-    if (latest) rows.push(row(`Reported by ${esc(who())}`, `for ${latest.year}, ${cite(latest.cite)}`, count(latest), latest.units));
+    if (latest) rows.push(row(`Reported by ${esc(who())}`, `${reportFor(latest)}, ${cite(latest.cite)}`, count(latest), latest.units));
+    const wanted = latest && f.points.find((p) => p.what === "plans" && p.report === latest.id);
+    if (wanted) rows.push(row("More it says it wants to buy", `same report, ${cite(wanted.cite)}`, count(wanted), wanted.units));
     if (f.later.length) {
       rows.push(row("More drones, not in that report", cite(f.later[0].cite),
         f.later.reduce((t, u) => t + (u.n || 0), 0), f.later));
@@ -191,12 +204,13 @@
       if (!yes.length || !no.length) return "";
       return `<p class="small muted">The report counts ${u.n} drones in one row, “${esc(u.as_written)}”. The ${esc(list(yes))} is on the approved list and the ${esc(list(no))} isn't, and the report doesn't say how many of each there are.${u.over ? ` Only ${u.n - u.over} could fit the number approved, so at least ${u.over} don't.` : ""}</p>`;
     }).join("");
+    const together = f.approved.together ? `<p class="small muted">The approved rules give one number, ${f.approved.total}, for these models together. They don't say how many of each.</p>` : "";
     const quantity = over ? `<p class="small muted">The approved rules have to state “the quantity sought” of each model (${lawLink("§ 7070(d)(1)")}). The law doesn't say directly whether getting more of an approved model takes another vote.</p>` : "";
 
     return `<h2 id="drones">What was approved, and what they have</h2>
       <p class="statute">${esc(quoteLaw(EL.acquisition_after_approval))} <span class="nowrap">${lawLink("§ 7071(a)(1)(C)")}</span></p>
       <div class="compare">${rows.join("")}</div>
-      <div class="key">${key}</div>${notes}${quantity}${overTime(f)}${sourcesFor("drones")}`;
+      <div class="key">${key}</div>${together}${notes}${quantity}${overTime(f)}${sourcesFor("drones")}`;
   }
 
   function overTime(f) {
@@ -204,9 +218,11 @@
     const what = (p) => {
       const c = cite(p.cite);
       if (p.what === "approval") return `Approved by the ${esc(body())}<div class="sub">${c}</div>`;
-      if (p.what === "report") return `Yearly report for ${p.year}<div class="sub">${c}</div>`;
+      if (p.what === "report") return `Yearly report ${reportFor(p)}<div class="sub">${[c, covers(p)].filter(Boolean).join(", ")}</div>`;
+      if (p.report) return `More it wanted to buy, same report<div class="sub">${c}</div>`;
       const scope = { part: "Counts one program only", unstated: "Doesn't say if this is every drone" }[p.covers];
-      return `${p.what === "plans" ? "Planned to buy" : "Said it had"}<div class="sub">${c}${scope ? `. ${scope}.` : ""}</div>`;
+      const fate = p.action ? `The item was ${FATE[p.action] || p.action}` : "";
+      return `${p.what === "plans" ? "Planned to buy" : "Said it had"}<div class="sub">${[c, scope, fate].filter(Boolean).join(". ")}${scope || fate ? "." : ""}</div>`;
     };
     const rows = f.points.map((p) => {
       const docks = p.docks.reduce((t, d) => t + (d.n || 0), 0);
@@ -222,17 +238,22 @@
       if (!latest) return "";
       // Say nothing was approved only if that was checked.
       const none = ruled && !ruled.tally.met ? ` We found no record that the ${body()} approved any.` : "";
-      return `<p class="lede">${esc(`${cap(who())}'s report for ${latest.year} lists ${plural(latest.total, "drone")}.${none}`)}</p>`;
+      return `<p class="lede">${esc(`${cap(who())}'s yearly report ${reportFor(latest)} lists ${plural(latest.total, "drone")}.${none}`)}</p>`;
     }
     const adopted = A.approval_events.map((a) => a.adopted.slice(0, 4));
     const what = f.approved.uncounted ? plural(n, "drone model") : `${plural(f.approved.total, "drone")} of ${plural(n, "model")}`;
     let s = `${adopted.length === 1 ? `In ${adopted[0]}, the` : "The"} ${body()} approved ${what} for ${who()}.`;
     if (latest) {
-      s += ` The latest yearly report, for ${latest.year}, lists ${latest.uncounted ? "at least " : ""}${latest.total}${f.approved.uncounted ? " drones" : ""}.`;
+      s += ` The latest yearly report, ${reportFor(latest)}, lists ${latest.uncounted ? "at least " : ""}${latest.total}${f.approved.uncounted ? " drones" : ""}.`;
       const no = latest.tally.not_approved || 0, over = latest.tally.over || 0;
       const least = latest.tally.unclear || latest.tally.unstated ? "At least " : "";
       if (no) s += ` ${least}${no} of those are models the approval doesn't include${over ? `, and ${over} more are over the number approved` : ""}.`;
       else if (over) s += ` ${least}${over} of those ${over === 1 ? "is" : "are"} over the number approved.`;
+      else if (latest.tally.unclear) s += ` For ${latest.tally.unclear} of those, the records don't settle whether the ${body()} approved the model.`;
+      const early = A.models.filter((m) => m.had_before_vote && m.state === "unclear").map((m) => m.name);
+      if (early.length) s += ` ${cap(who())} already had the ${list(early)} before the ${body()} first voted on a report that names ${early.length === 1 ? "it" : "them"}.`;
+      const wanted = f.points.find((p) => p.what === "plans" && p.report === latest.id);
+      if (wanted) s += ` It says ${who()} wants ${wanted.uncounted ? "at least " : ""}${wanted.total} more.`;
     }
     // Purchases the body voted for, of models its approval doesn't cover.
     const states = Object.fromEntries(A.models.map((m) => [m.id, m.state]));
@@ -265,7 +286,8 @@
     const extra = [["partial", "partly"], ["indeterminate", "unclear"], ["not_found", "not found"]]
       .filter(([k]) => tally[k]).map(([k, w]) => `${tally[k]} ${w}`);
     const word = el.tier === "flag" ? "found in " : "";
-    return `${word}${tally.met || 0} of ${total} ${NOUN[el.grain] || "checks"}${extra.length ? ` (${extra.join(", ")})` : ""}`;
+    const trial = el.grain === "acquisition_event" && A && A.equipment_events.some((e) => e.kind === "trial");
+    return `${word}${tally.met || 0} of ${total} ${NOUN[el.grain] || "checks"}${trial ? " and trials" : ""}${extra.length ? ` (${extra.join(", ")})` : ""}`;
   }
 
   function headlineSection() {
@@ -286,8 +308,16 @@
     const rows = A.years.map((y) => {
       const sent = y.submitted
         ? `${cite(y.cite, fmt(y.submitted))}${y.days ? `<div class="sub">${y.days} days after the ${y.since === "report" ? "last one" : "approval"}</div>` : ""}`
-        : "No report found";
-      return `<tr><td>${y.year}</td><td>${sent}</td>${cols.map((c) => `<td>${res(OUTCOME[y.checks[c]])}</td>`).join("")}</tr>`;
+        : y.cite ? `${cite(y.cite, "Report", true)}<div class="sub">We found no record that it went to the ${esc(body())}.</div>` : "No report found";
+      const vote = y.vote && y.vote.result === "renewed" ? y.vote : null;
+      const cell = (c) => {
+        if (c !== "renewal_vote" || !vote) return res(OUTCOME[y.checks[c]]);
+        const o = OUTCOME[y.checks[c]];
+        const how = [cite(vote.cite, fmt(vote.date), true), esc(`${vote.instrument.replace(/_/g, " ")} ${vote.number || ""}`.trim())].join(", ");
+        return `${res(vote.late ? [o[0], o[1], "Late"] : o)}<div class="sub">${how}${vote.late ? `, ${plural(vote.late, "day")} late` : ""}</div>`;
+      };
+      const name = y.titled ? `${y.titled}<div class="sub">${y.period ? `${fmt(y.period.from)} to ${fmt(y.period.to)}` : "doesn't give its dates"}</div>` : y.year;
+      return `<tr><td>${name}</td><td>${sent}</td>${cols.map((c) => `<td>${cell(c)}</td>`).join("")}</tr>`;
     }).join("");
     return `<h2 id="years">Yearly reports and votes</h2>
       <p>Every year, the agency has to give the ${esc(body())} a report, post it on its website and hold a public meeting about it within 30 days. The ${esc(body())} then has to vote on whether to keep allowing the equipment.</p>
@@ -297,7 +327,7 @@
   function modelsSection() {
     if (!A.models.length) return "";
     // What kind of record named it: the event for a purchase, the document otherwise.
-    const WHAT = { approval: "approved list", report: "yearly report", plans: "staff plan", flights: "flight log", unit: "flight log", "2576a_request": "federal surplus request", proposal_response: "proposal" };
+    const WHAT = { approval: "approved list", report: "yearly report", sought: "yearly report, to buy", plans: "staff plan", flights: "flight log", unit: "flight log", "2576a_request": "federal surplus request", proposal_response: "proposal" };
     const from = (r) => cite(r.cite, WHAT[r.what] || (r.what === "has" ? SRC_WORD[(A.sources[r.cite.source] || {}).kind] || "record" : r.what));
     const uncounted = A.models.filter((m) => !m.assessed).map((m) => m.name);
     const word = { approved: OUTCOME.met, not_approved: OUTCOME.not_met, unclear: OUTCOME.indeterminate };
@@ -314,7 +344,7 @@
     }).join("");
     return `<h2 id="models">Each model</h2>
       <p>The law works model by model. For each one, the approved rules have to cover ${plural(IDX.elements.filter((e) => e.group === "policy" && e.grain === "equipment_type").length, "thing")}, such as what it's used for, what it costs and what training it takes.</p>
-      <div class="scroll"><table><thead><tr><th class="pic"></th><th>Model</th><th>On the approved list?</th><th>First mentioned</th><th>How many</th><th class="num">Things the rules cover</th></tr></thead><tbody>${rows}</tbody></table></div>${uncounted.length ? `<p class="small muted">The checks above leave out the ${esc(list(uncounted))}, because the records only name it in a row that covers more than one model.</p>` : ""}${sourcesFor("models")}`;
+      <div class="scroll"><table><thead><tr><th class="pic"></th><th>Model</th><th>On the approved list?</th><th>First mentioned</th><th>How many</th><th class="num">Things the rules cover</th></tr></thead><tbody>${rows}</tbody></table></div>${uncounted.length ? `<p class="small muted">The checks above leave out the ${esc(list(uncounted))}, because the records only name ${uncounted.length === 1 ? "it" : "them"} in a row that covers more than one model.</p>` : ""}${sourcesFor("models")}`;
   }
 
   function policySection() {
@@ -336,7 +366,7 @@
     const rows = A.policy_versions.map((p) => {
       const drones = (p.equipment_listed || []).reduce((t, l) => t + (Number.isInteger(l.quantity) ? l.quantity : 0), 0);
       return `<tr><td class="date">${fmt(p.date || p.effective)}</td><td>${esc(p.title)}${tag(p)}${[p.differs, p.notes].filter(Boolean).map((s) => `<div class="sub">${note(s)}</div>`).join("")}</td>
-        <td class="num">${drones || ""}</td><td>${p.sources.map((s) => cite(s)).join("<br>")}</td></tr>`;
+        <td class="num">${p.equipment_total || drones || ""}</td><td>${p.sources.map((s) => cite(s)).join("<br>")}</td></tr>`;
     }).join("");
     return `<h2 id="policy">The approved rules</h2>${approvals}${changed}
       <table><thead><tr><th>Date</th><th>Version</th><th class="num">Drones listed</th><th>Document</th></tr></thead><tbody>${rows}</tbody></table>${sourcesFor("policy")}`;
@@ -351,7 +381,7 @@
       }).join("");
       const seen = new Set();
       const docs = [...t.sources, ...t.minutes].map((s) => cite({ source: s })).filter((h) => h && !seen.has(h) && seen.add(h)).join("<br>");
-      const tags = [t.type === "study_session" ? "study session" : "", t.on_consent ? "consent calendar" : ""].filter(Boolean)
+      const tags = [t.type === "study_session" ? "study session" : "", t.on_consent ? "consent calendar" : "", FATE[t.action] || t.action || ""].filter(Boolean)
         .map((x) => `<span class="tag">${x}</span>`).join(" ");
       const pub = t.public_comment === 0 ? `<div class="sub">No public speakers.</div>` : "";
       return `<tr><td class="date">${fmt(t.date)}</td><td>${esc(t.title)} ${tags}${buys}${pub}</td><td class="small">${docs}</td></tr>`;
@@ -382,11 +412,14 @@
     }
     if (A.deployments.length) {
       html += `<h3>Other flight counts the agency has given</h3><table><thead><tr><th>Period</th><th class="num">Flights</th><th>Where</th></tr></thead><tbody>${A.deployments.map((d) =>
-        `<tr><td>${fmt(d.from)} to ${fmt(d.to)}</td><td class="num">${d.count == null ? "" : d.count.toLocaleString("en-US")}</td><td>${d.sources.map((c) => cite(c)).join(", ")}${d.notes ? `<div class="sub">${note(d.notes)}</div>` : ""}</td></tr>`).join("")}</tbody></table>`;
+        `<tr><td>${d.from === d.to ? fmt(d.from) : `${fmt(d.from)} to ${fmt(d.to)}`}</td><td class="num">${d.count == null ? "" : d.count.toLocaleString("en-US")}</td><td>${d.sources.map((c) => cite(c)).join(", ")}${d.notes ? `<div class="sub">${note(d.notes)}</div>` : ""}</td></tr>`).join("")}</tbody></table>`;
     }
     if (A.waivers.length) {
-      const year = (n) => (A.waivers.find((w) => w.waiver_number === n).issued || "").slice(0, 4);
-      const item = (i) => `<li>${esc(i.text)}${i.only ? ` <span class="tag">${esc(list(i.only.map(year)))} waiver only</span>` : ""}</li>`;
+      // Known by its year, or by its whole date when two are from the same year.
+      const issued = (n) => A.waivers.find((w) => w.waiver_number === n).issued || "";
+      const same = new Set(A.waivers.map((w) => (w.issued || "").slice(0, 4))).size < A.waivers.length;
+      const name = (n) => (same ? fmt(issued(n)) : issued(n).slice(0, 4));
+      const item = (i) => `<li>${esc(i.text)}${i.only ? ` <span class="tag">${esc(list(i.only.map(name)))} waiver only</span>` : ""}</li>`;
       html += `<h3>Permission from the FAA</h3>${A.waiver_terms.map((t) => `<p>${esc(t.summary)}</p>
         <div class="terms"><div><strong>What they allow</strong><ul>${t.allows.map(item).join("")}</ul></div>
         <div><strong>What they require</strong><ul>${t.requires.map(item).join("")}</ul></div></div><p>${esc(t.limits)}</p>`).join("")}
@@ -401,9 +434,9 @@
     const s = r.subject || {}, by = (sec) => (A[sec] || []).find((x) => x.id === s.id);
     const parts = [];
     let x;
-    if (s.year) parts.push(String(s.year));
+    if (s.year) parts.push(r.element.startsWith("renewal_") ? `${s.year + 1} review` : String(s.year));
     if (s.id) {
-      if ((x = by("annual_reports"))) parts.push(`Report for ${x.year}`);
+      if ((x = by("annual_reports"))) parts.push(`Report ${reportFor(x)}`);
       else if ((x = by("approval_events"))) parts.push(`${x.instrument} ${x.number || ""}, ${fmt(x.adopted)}`);
       else if ((x = by("policy_versions"))) parts.push(`${x.number || x.title}, ${fmt(x.date)}`);
       else if ((x = by("equipment_events"))) parts.push(`${fmt(x.date)} ${x.kind}`);

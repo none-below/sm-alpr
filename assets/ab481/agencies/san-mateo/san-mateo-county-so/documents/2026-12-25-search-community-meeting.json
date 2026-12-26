@@ -1,0 +1,111 @@
+{
+  "schema": "ab481-document/1",
+  "search": {
+    "id": "2026-12-25-search-community-meeting",
+    "date": "2026-12-25",
+    "kind": "community_meeting",
+    "year": 2023,
+    "looking_for": "A community meeting on the 2024, 2025 or 2026 report",
+    "elements": ["community_meeting"],
+    "terms": ["military equipment", "AB 481", "Assembly Bill 481", "7070", "7071", "7072"],
+    "window": {"from": "2023-01-01", "to": "2026-12-25"},
+    "places": [
+      {
+        "where": "agency_site",
+        "url": "https://www.smcsheriff.com/policies-and-procedures",
+        "result": "nothing",
+        "capture": "2026-12-23-policies-page"
+      },
+      {
+        "where": "agency_site_search",
+        "url": "https://www.smcsheriff.com/search/node?keys=community%20engagement",
+        "query": "community engagement",
+        "result": "nothing",
+        "capture": "2026-12-25-site-search-community-engagement"
+      },
+      {
+        "where": "wayback",
+        "url": "https://web.archive.org/web/*/smcsheriff.com/policies-and-procedures",
+        "result": "nothing"
+      },
+      {
+        "where": "web_search",
+        "query": "San Mateo County Sheriff military equipment community engagement meeting open house Coyote Point drones annual report",
+        "result": "nothing"
+      },
+      {
+        "where": "meeting_portal",
+        "url": "https://sanmateocounty.legistar.com/Calendar.aspx",
+        "result": "found",
+        "coverage": {
+          "body": "Board of Supervisors",
+          "meetings": 162,
+          "searched": 106,
+          "missing": [
+            "2021-10-05",
+            "2021-11-03",
+            "2021-12-14",
+            "2022-05-31",
+            "2022-09-13",
+            "2022-09-27",
+            "2022-10-04",
+            "2022-12-06",
+            "2022-12-13",
+            "2023-07-25",
+            "2023-08-01",
+            "2023-09-12",
+            "2023-09-26",
+            "2023-10-17",
+            "2023-10-24",
+            "2023-11-07",
+            "2023-11-14",
+            "2023-12-05",
+            "2024-08-13",
+            "2024-08-27",
+            "2024-09-10",
+            "2024-09-17",
+            "2024-09-24",
+            "2024-10-08",
+            "2024-10-31",
+            "2024-11-07",
+            "2024-12-10",
+            "2025-01-07",
+            "2025-01-14",
+            "2025-09-23",
+            "2025-10-14",
+            "2025-10-21",
+            "2025-10-28",
+            "2025-11-04",
+            "2025-11-06",
+            "2025-11-10",
+            "2025-11-12",
+            "2025-11-18",
+            "2025-12-02",
+            "2025-12-09",
+            "2026-03-03",
+            "2026-06-16",
+            "2026-06-23",
+            "2026-07-02",
+            "2026-07-07",
+            "2026-07-21",
+            "2026-08-11",
+            "2026-08-13",
+            "2026-09-15",
+            "2026-09-29",
+            "2026-10-06",
+            "2026-10-20",
+            "2026-11-03",
+            "2026-11-17",
+            "2026-12-01",
+            "2026-12-08"
+          ],
+          "listed_from": "2026-12-25-board-meetings",
+          "checked_against": ["second_source"],
+          "text": "mixed"
+        }
+      }
+    ],
+    "found": ["2023-06-13-slides", "2024-06-11-slides", "2025-10-07-video"],
+    "notes": "The slides given to the Board in 2023 and 2024 describe one event, on 6/8/2023. On 10/7/2025 a captain told the Board they had held an open house, and gave no date. A meeting announced only on social media would not show up here."
+  }
+}

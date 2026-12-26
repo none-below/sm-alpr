@@ -1,0 +1,60 @@
+{
+  "schema": "ab481-findings/1",
+  "results": [
+    {
+      "element": "policy_compliance_mechanisms",
+      "subject": {"id": "p705-2022-adopted"},
+      "outcome": "partial",
+      "facts": {
+        "overseer": "an Office member (coordinator); the Board receives the annual report",
+        "independent": false,
+        "sanctions_stated": false
+      },
+      "evidence": [
+        {
+          "source": "2022-05-03-policy-705",
+          "page": 2,
+          "quote": "The Sheriff should designate a member of this office to act as the military equipment coordinator."
+        },
+        {
+          "source": "2022-05-03-policy-705",
+          "page": 2,
+          "quote": "Conducting an inventory of all military equipment at least annually."
+        }
+      ],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "policy_public_complaints",
+      "subject": {"id": "p705-2022-adopted"},
+      "outcome": "partial",
+      "facts": {"submission": "stated", "response_commitment": "assigned"},
+      "evidence": [
+        {
+          "source": "2022-05-03-policy-705",
+          "page": 7,
+          "quote": "members of the public may register complaints or concerns or submit questions about the use of each specific type of Military Equipment in this policy to the San Mateo County Sheriff’s Office Professional Standards Bureau by any of the following means"
+        },
+        {"source": "2022-05-03-policy-705", "page": 2, "quote": "how the Office will respond in a timely manner"}
+      ],
+      "checked": "2026-12-25",
+      "notes": "The policy says where to send a complaint. It gives a coordinator the job of deciding how the Office will respond in time, but doesn't say how."
+    },
+    {
+      "element": "exigent_bypass_clause",
+      "subject": {"id": "p705-2022-adopted"},
+      "outcome": "not_met",
+      "evidence": [{"source": "2022-05-03-policy-705", "page": 3}],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "open_ended_uses",
+      "subject": {"id": "p705-2022-adopted"},
+      "outcome": "met",
+      "evidence": [
+        {"source": "2022-05-03-policy-705", "page": 10, "quote": "Uses may include but are not limited to"}
+      ],
+      "checked": "2026-12-25"
+    }
+  ]
+}

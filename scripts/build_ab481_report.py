@@ -67,8 +67,9 @@ def model_states(rec: dict) -> dict[str, str]:
     }
 
 
-def line_state(line: dict, on: str, states: dict, approved_on: dict) -> str:
-    """How to mark the units on one equipment line of a record dated `on`."""
+def line_state(line: dict, on: str, states: dict, approved_on: dict, at_renewal=()) -> str:
+    """How to mark the units on one equipment line of a record dated `on`. at_renewal: models
+    only a report the body renewed on names (decision renewal_on_report)."""
     if on < LAW_IN_FORCE:
         return "before"
     models = fnd.candidates(line)
@@ -76,25 +77,32 @@ def line_state(line: dict, on: str, states: dict, approved_on: dict) -> str:
     for m in models:
         # A model matched only through could_be may have no result of its own; it is
         # not approved if no approval names it.
-        st = states.get(m) or ("approved" if m in approved_on else "not_approved")
+        st = states.get(m) or default_state(m, approved_on, at_renewal)
         if st == "approved" and on < approved_on.get(m, on):
             st = "before"
         found.add(st)
     return found.pop() if len(found) == 1 else "unclear"
 
 
-def units(lines: list[dict], on: str, states: dict, approved_on: dict, catalog: dict) -> tuple[list, list]:
-    """(aircraft lines, dock lines). Docks launch drones and aren't counted as drones."""
+def default_state(m: str, approved_on: dict, at_renewal) -> str:
+    """The state of a model with no policy_approved result."""
+    return "approved" if m in approved_on else "unclear" if m in at_renewal else "not_approved"
+
+
+def units(lines: list[dict], on: str, states: dict, approved_on: dict, catalog: dict, at_renewal=()) -> tuple[list, list]:
+    """(aircraft lines, dock lines). Docks launch drones and aren't counted as drones.
+    A line for equipment the agency only wants counts the number it wants."""
     air, docks = [], []
     for ln in lines:
         models = fnd.candidates(ln)
+        n = ln["quantity_sought"] if fnd.sought_only(ln) else ln.get("quantity")
         row = {
             "as_written": ln["as_written"],
-            "n": ln["quantity"] if isinstance(ln.get("quantity"), int) else None,
+            "n": n if isinstance(n, int) else None,
             "models": models,
             "names": [fnd.model_name(m, catalog) for m in models],
             "matched": ln["type"] is not None,
-            "state": line_state(ln, on, states, approved_on),
+            "state": line_state(ln, on, states, approved_on, at_renewal),
             "cite": fnd.cite_of(ln),
         }
         kinds = {catalog[m]["kind"] for m in models}
@@ -109,6 +117,15 @@ def policy_list(rec: dict, on: str) -> dict[str, dict]:
     """The approved list as it stood on a date: each model's newest line."""
     return {ln["type"] or ln["as_written"]: ln for a in fnd.adopted_events(rec) if a["adopted"] <= on
             for ln in fnd.approved_lines(a, rec)}
+
+
+def policy_total(rec: dict, on: str) -> int | None:
+    """The newest approved policy's own total as of a date, when it counts its models together."""
+    policies = {p["id"]: p for p in rec.get("policy_versions", [])}
+    held = [a for a in fnd.adopted_events(rec) if a["adopted"] <= on]
+    if not held or any(ln.get("quantity") is not None for ln in policy_list(rec, on).values()):
+        return None
+    return policies.get(held[-1].get("policy_version"), {}).get("equipment_total")
 
 
 def load_law() -> dict[tuple, str]:
@@ -190,10 +207,10 @@ def mark_over(air: list[dict], listed: dict[str, dict], states: dict, catalog: d
 
 
 def fleet(rec: dict, catalog: dict) -> dict:
-    states, approved_on = model_states(rec), approval_dates(rec)
+    states, approved_on, at_renewal = model_states(rec), approval_dates(rec), fnd.named_at_renewal(rec)
 
     def point(on, what, lines, cite, **extra):
-        air, docks = units(lines, on, states, approved_on, catalog)
+        air, docks = units(lines, on, states, approved_on, catalog, at_renewal)
         total = extra.pop("total", None)
         listed = sum(u["n"] or 0 for u in air)
         if total is not None and total > listed:
@@ -208,23 +225,39 @@ def fleet(rec: dict, catalog: dict) -> dict:
                 "uncounted": sum(u["n"] is None for u in air), "tally": {k: n for k, n in tally.items() if n or k != "over"},
                 "cite": cite, **extra}
 
+    def together(p, total):
+        """One number for all the models: no count per model, so none is missing one."""
+        if not total:
+            return p
+        tally = {"tally": {"approved": total}} if "tally" in p else {}
+        return p | {"total": total, "uncounted": 0, "together": True, **tally}
+
     points = []
     for a in fnd.adopted_events(rec):
         lines = fnd.approved_lines(a, rec)
-        points.append(point(a["adopted"], "approval", lines,
-                            fnd.cite_of(lines[0] if lines else {}, a.get("sources")), id=a["id"]))
+        points.append(together(point(a["adopted"], "approval", lines,
+                                     fnd.cite_of(lines[0] if lines else {}, a.get("sources")), id=a["id"]),
+                               policy_total(rec, a["adopted"])))
     for r in rec.get("annual_reports", []):
-        lines, on = r.get("equipment_reported", []), fnd.report_date(r, rec)
-        if on and lines:
-            points.append(point(on, "report", lines, fnd.cite_of(lines[0], r["sources"]), id=r["id"], year=r["year"]))
+        on = fnd.report_date(r, rec)
+        lines = {want: [ln for ln in r.get("equipment_reported", []) if fnd.sought_only(ln) == want] for want in (False, True)}
+        # What it has, then what it wants to buy.
+        for what, eid, mine in (("report", r["id"], lines[False]), ("plans", f"{r['id']}-sought", lines[True])):
+            if on and mine:
+                points.append(point(on, what, mine, fnd.cite_of(mine[0], r["sources"]), id=eid, report=r["id"], **named(r)))
+    # What became of the agenda item a document was filed under, when it never came to a vote.
+    action = {s: it["action"] for m in rec.get("meetings", []) for it in m.get("items", []) if "action" in it
+              for s in it.get("sources", [])}
     for q in rec.get("equipment_counts", []):
-        points.append(point(q["date"], q["says"], q.get("equipment", []), q["sources"][0], id=q["id"],
-                            covers=q["covers"], notes=q.get("notes"), total=q.get("total")))
-    points.sort(key=lambda p: (p["date"], p["what"] != "approval"))
+        cite = q["sources"][0]
+        fate = {"action": action[cite["source"]]} if q["says"] == "plans" and cite["source"] in action else {}
+        points.append(point(q["date"], q["says"], q.get("equipment", []), cite, id=q["id"],
+                            covers=q["covers"], notes=q.get("notes"), total=q.get("total"), **fate))
+    points.sort(key=lambda p: (p["date"], p["what"] != "approval", p["what"] == "plans"))
 
     # The policy's list as it stands, and the newest report's.
     today = date.max.isoformat()
-    air, _ = units(list(policy_list(rec, today).values()), today, states, approved_on, catalog)
+    air, _ = units(list(policy_list(rec, today).values()), today, states, approved_on, catalog, at_renewal)
     reports = [p for p in points if p["what"] == "report"]
     latest = reports[-1] if reports else None
     # Models a later record names that the newest report leaves out.
@@ -235,14 +268,19 @@ def fleet(rec: dict, catalog: dict) -> dict:
             if p["what"] == "has" and p["date"] > latest["date"]:
                 later += [{**u, "date": p["date"], "cite": p["cite"]} for u in p["units"]
                           if u["models"] and not set(u["models"]) & known]
-    return {"approved": {"units": air, "total": sum(u["n"] or 0 for u in air),
-                         "uncounted": sum(u["n"] is None for u in air)},
+    approved = {"units": air, "total": sum(u["n"] or 0 for u in air), "uncounted": sum(u["n"] is None for u in air)}
+    return {"approved": together(approved, policy_total(rec, today)),
             "latest": latest and latest["id"], "later": later, "points": points}
+
+
+def named(r: dict) -> dict:
+    """What the page calls a report: the year in its title or the one it covers, and its dates."""
+    return {k: r[k] for k in ("year", "titled", "period") if k in r}
 
 
 def models(rec: dict, catalog: dict) -> list[dict]:
     """One row per model named anywhere in the record: when it first appears, and its policy status."""
-    states, approved_on = model_states(rec), approval_dates(rec)
+    states, approved_on, at_renewal = model_states(rec), approval_dates(rec), fnd.named_at_renewal(rec)
     rows = [{"models": fnd.candidates(ln), "matched": bool(ln["type"]), "date": a["adopted"], "what": "approval",
              "n": ln.get("quantity"), "as_written": ln["as_written"], "cite": fnd.cite_of(ln, a.get("sources"))}
             for a in fnd.adopted_events(rec) for ln in fnd.approved_lines(a, rec)]
@@ -261,7 +299,9 @@ def models(rec: dict, catalog: dict) -> list[dict]:
         last = next((r for r in reversed(rows) if r["what"] == "report"), rows[-1])
         out.append({
             "id": m, "name": fnd.model_name(m, catalog), "kind": catalog[m]["kind"], "photo": catalog[m].get("photo"),
-            "state": states.get(m) or ("approved" if m in approved_on else "not_approved"),
+            "state": states.get(m) or default_state(m, approved_on, at_renewal),
+            # The agency had it before the first vote on a report naming it.
+            **({"had_before_vote": True} if at_renewal.get(m, {}).get("had") else {}),
             "assessed": m in states,
             "first": rows[0], "last": last, "matched": any(r["matched"] for r in rows),
             "policy_met": sum(r["outcome"] == "met" for r in mine), "policy_checked": len(mine),
@@ -307,16 +347,21 @@ def years(rec: dict) -> list[dict]:
         votes[yr or int(meetings[v["meeting"]]["date"][:4]) - 1] = v
     missing = {r["subject"]["year"] for r in rec.get("results", []) if (r.get("subject") or {}).get("year")}
     gaps = {g["report"]["year"]: g for g in fnd.report_gaps(rec)}
+    late = {g["renewal"]["id"]: g for g in fnd.renewal_gaps(rec)}
 
     out = []
     for yr in sorted(set(reports) | set(votes) | missing):
         rep, vote = reports.get(yr), votes.get(yr)
         m = meetings.get(((rep or {}).get("submitted") or {}).get("meeting"))
         lines = (rep or {}).get("equipment_reported") or [{}]
-        row = {"year": yr, "submitted": m and m["date"], "meeting": m and m["id"],
+        row = {"year": yr, **named(rep or {}), "submitted": m and m["date"], "meeting": m and m["id"],
                "cite": rep and fnd.cite_of(lines[0], rep["sources"]), "checks": {}, "evidence": []}
         if yr in gaps:
             row |= {k: gaps[yr][k] for k in ("days", "since")}
+        if vote:
+            row["vote"] = {"date": meetings[vote["meeting"]]["date"], "cite": fnd.plain(vote["sources"][0]),
+                           **{k: vote[k] for k in ("instrument", "number", "result") if k in vote},
+                           **{k: late[vote["id"]][k] for k in ("days", "since", "late") if vote["id"] in late}}
         for el, of in (("report_on_time", rep), ("report_posted", rep), ("community_meeting", rep), ("renewal_vote", vote)):
             r = results.get((el, of["id"] if of else yr)) or {}
             row["checks"][el] = r.get("outcome", "not_assessed")
@@ -343,6 +388,7 @@ def timeline(rec: dict) -> list[dict]:
         for it in m.get("items", []):
             row = {"date": m["date"], "body": m["body"], "type": m["type"], "item": it["item"], "title": it["title"],
                    "on_consent": it.get("on_consent"), "public_comment": it.get("public_comment"),
+                   **({"action": it["action"]} if "action" in it else {}),
                    "sources": it.get("sources", []), "minutes": m.get("sources", []),
                    "kind": kinds.get((m["id"], it["item"]), "other")}
             events = [e for e in bought.get(m["id"], []) if e["kind"] != "other"]

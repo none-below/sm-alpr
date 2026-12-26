@@ -29,6 +29,11 @@ What it does:
      approved dates the meeting list lacks (a gap in the list) and listed
      meetings no minutes approval names (reported, not a gap by itself).
 
+A portal that isn't on PrimeGov, or refuses scripts: give --list a file of meetings
+made another way (scripts/legistar_wayback.py writes one from the Internet Archive's
+captures) in place of --city and --committee. Its meetings' texts come from --mirror
+only; nothing is downloaded.
+
 Writes one JSON file per run (default
 assets/ab481/meeting_searches/<portal>/<run date>_<body>.json). The agency
 file cites it as a source with `dataset`, and copies the counts into the
@@ -199,20 +204,27 @@ def search(text: str, terms: list[str]) -> dict[str, list[str]]:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--city", required=True, help="PrimeGov subdomain, e.g. sanmateo")
-    ap.add_argument("--committee", type=int, required=True, help="PrimeGov committeeId of the governing body")
+    ap.add_argument("--city", help="PrimeGov subdomain, e.g. sanmateo")
+    ap.add_argument("--committee", type=int, help="PrimeGov committeeId of the governing body")
+    ap.add_argument("--list", type=Path, help="a meeting list made by another tool, instead of PrimeGov's")
     ap.add_argument("--body", required=True, help='e.g. "City Council"')
     ap.add_argument("--portal", required=True, help="id in assets/meeting_portals.json, e.g. san-mateo-ca")
     ap.add_argument("--mirror", required=True, type=Path, help="primegov_packets.py folder for the city")
     ap.add_argument("--from", dest="frm", required=True)
     ap.add_argument("--to", required=True)
     ap.add_argument("--terms", default="statute,drone,complaint", help="negatives.json term groups")
-    ap.add_argument("--cache", type=Path, default=Path("/tmp/ab481_meetings_cache"))
+    ap.add_argument("--cache", type=Path, help="default /tmp/ab481_meetings_cache/<portal>; meeting numbers repeat between cities")
     ap.add_argument("--out", type=Path)
     ap.add_argument("--title-also", help='regex: also list meetings of other committee ids whose title matches, e.g. "City Council"')
     ap.add_argument("--skip", help="regex of more titles that are not meetings of the body")
     ap.add_argument("--no-fetch", action="store_true", help="use only the local mirror")
+    ap.add_argument("--agenda-only", action="store_true",
+                    help="download agendas, not full packets (enough to see whether an item was ever on one; "
+                         "draft minutes printed in later packets are then missed)")
     a = ap.parse_args()
+    if not a.list and not (a.city and a.committee is not None):
+        ap.error("give --city and --committee, or --list")
+    a.cache = a.cache or Path("/tmp/ab481_meetings_cache") / a.portal
     skip = re.compile(SKIP_DEFAULT + (f"|{a.skip}" if a.skip else ""), re.I)
 
     neg = json.loads(NEGATIVES.read_text())
@@ -220,18 +232,23 @@ def main() -> int:
     lo, hi = a.frm, a.to
     years = range(int(lo[:4]), int(hi[:4]) + 1)
     # A year early and late, so the minutes chain sees the meetings either side of the window.
-    listed, fetched = list_meetings(a.city, a.committee, range(years.start - 1, years.stop + 1),
-                                    re.compile(a.title_also, re.I) if a.title_also else None)
+    if a.list:
+        given = json.loads(a.list.read_text())
+        listed, fetched = given["meetings"], given["listed_from"]
+        a.no_fetch = True
+    else:
+        listed, fetched = list_meetings(a.city, a.committee, range(years.start - 1, years.stop + 1),
+                                        re.compile(a.title_also, re.I) if a.title_also else None)
     folders = {}
     for d in a.mirror.iterdir():
-        if d.is_dir() and "_" in d.name and d.name.split("_")[0].isdigit():
-            folders[int(d.name.split("_")[0])] = d
+        if d.is_dir() and "_" in d.name:
+            folders[d.name.split("_")[0]] = d
 
     fetch_hi = (date.fromisoformat(hi) + timedelta(days=120)).isoformat()
     approvals: dict[str, list[int]] = {}
     rows = []
     for m in listed:
-        f = folders.get(m["id"])
+        f = folders.get(str(m["id"]))
         agenda, agenda_how = (None, None)
         minutes, minutes_how = (None, None)
         if f:
@@ -243,7 +260,7 @@ def main() -> int:
         # Fetch only for the window, and the months after it whose packets approve its minutes.
         fetch = not a.no_fetch and lo <= m["date"] <= fetch_hi
         if agenda is None and fetch:
-            for kind in ("Packet", "Agenda"):
+            for kind in ("Agenda",) if a.agenda_only else ("Packet", "Agenda"):
                 if kind in m["documents"]:
                     agenda, agenda_how, sha = fetch_text(a.city, m["documents"][kind], f"{m['id']}_{kind.lower()}", a.cache)
                     if sha:
@@ -292,6 +309,7 @@ def main() -> int:
 
     for r in rows:
         r.pop("_agenda"), r.pop("_minutes")
+        r.pop("items", None)  # a --list from Legistar has every item's title; the search is of the full texts
     today = date.today().isoformat()
     out = {
         "schema": "ab481-meeting-search/1",

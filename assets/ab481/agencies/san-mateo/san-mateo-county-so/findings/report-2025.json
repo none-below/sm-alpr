@@ -1,0 +1,124 @@
+{
+  "schema": "ab481-findings/1",
+  "results": [
+    {
+      "element": "report_use_summary",
+      "subject": {"id": "report-2025"},
+      "outcome": "partial",
+      "facts": {"total": 66, "per_type": false},
+      "evidence": [
+        {
+          "source": "2025-08-12-report-2025",
+          "page": 5,
+          "quote": "Unmanned Aerial Systems were deployed (66) times in the past year"
+        },
+        {
+          "source": "2023-06-13-report-2023",
+          "page": 13,
+          "quote": "(7) Devices were deployed during two different high-risk search warrant operations"
+        },
+        {
+          "source": "2024-06-11-report-2024",
+          "page": 16,
+          "quote": "(7) Devices were deployed during two different high-risk search warrant operations"
+        },
+        {
+          "source": "2025-08-12-report-2025",
+          "page": 14,
+          "quote": "(7) Devices were deployed during two different high-risk search warrant operations"
+        }
+      ],
+      "checked": "2026-12-25",
+      "notes": "One total for all the drones and a list of purposes, with no count for each purpose or model. The report's count for flash-bangs, 7 devices in two operations, is the same in the 2023, 2024 and 2025 reports. Matching counts could be a coincidence."
+    },
+    {
+      "element": "report_complaints",
+      "subject": {"id": "report-2025"},
+      "outcome": "met",
+      "evidence": [{"source": "2025-08-12-report-2025", "page": 5, "quote": "Complaints/Concerns raised: None."}],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "report_audits_violations",
+      "subject": {"id": "report-2025"},
+      "outcome": "met",
+      "evidence": [
+        {
+          "source": "2025-08-12-report-2025",
+          "page": 5,
+          "quote": "Internal Audits, Violations and Actions Taken in Response: None."
+        }
+      ],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "no_complaints_no_channel",
+      "subject": {"id": "report-2025"},
+      "outcome": "not_met",
+      "evidence": [
+        {"source": "2025-08-12-report-2025", "page": 5, "quote": "Complaints/Concerns raised: None."},
+        {"source": "2025-08-12-report-2025", "page": 1}
+      ],
+      "checked": "2026-12-25",
+      "notes": "The report and the policy both gave a way to complain."
+    },
+    {
+      "element": "report_costs",
+      "subject": {"id": "report-2025"},
+      "outcome": "partial",
+      "facts": {
+        "per_type": false,
+        "annual": "approximately $15,000 for all drones",
+        "planned_purchases": "approximately $75,000",
+        "funding": "not stated",
+        "includes_personnel": false
+      },
+      "evidence": [
+        {
+          "source": "2025-08-12-report-2025",
+          "page": 5,
+          "quote": "New aircraft purchases for 2025 are expected to be approximately $75,000"
+        }
+      ],
+      "checked": "2026-12-25",
+      "notes": "One figure for running all the drones and one for buying more. No total for each model, and no staff cost. It doesn't say where the money for new drones will come from."
+    },
+    {
+      "element": "report_quantity_sought",
+      "subject": {"id": "report-2025"},
+      "outcome": "met",
+      "evidence": [{"source": "2025-08-12-report-2025", "page": 4}],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "report_posted",
+      "subject": {"id": "report-2025"},
+      "outcome": "partial",
+      "facts": {"file_opens": true, "linked": false},
+      "evidence": [
+        {"source": "2026-12-23-policies-page"},
+        {"source": "2025-10-07-report-2025"},
+        {"source": "2025-08-06-policies-page"}
+      ],
+      "checked": "2026-12-25",
+      "notes": "The Sheriff's page linked it in a copy saved on 8/6/2025, and no longer does. The file still opens at its old address."
+    },
+    {
+      "element": "community_meeting",
+      "subject": {"id": "report-2025"},
+      "outcome": "indeterminate",
+      "evidence": [
+        {
+          "source": "2025-10-07-video",
+          "page": "2:15:02",
+          "quote": "We also hosted an open house to give residents an opportunity to view this equipment firsthand"
+        },
+        {"source": "2025-08-06-policies-page"},
+        {"source": "2025-08-12-minutes", "page": 15}
+      ],
+      "searches": ["2026-12-25-search-community-meeting"],
+      "checked": "2026-12-25",
+      "notes": "A Sheriff's captain told the Board on 10/7/2025 that they had held an open house, but gave no date. The words are from the video's captions. We found no notice of one in 2025, and this may have been the 2023 event. The report was on the website by 8/6/2025 and on the Board's agenda for 8/12/2025, and the law's 30 days run from submitting and releasing it."
+    }
+  ]
+}

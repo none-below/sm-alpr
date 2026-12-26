@@ -1,0 +1,116 @@
+{
+  "schema": "ab481-findings/1",
+  "results": [
+    {
+      "element": "report_use_summary",
+      "subject": {"id": "report-2023"},
+      "outcome": "partial",
+      "facts": {"total": 46, "per_type": false},
+      "evidence": [
+        {
+          "source": "2023-06-13-report-2023",
+          "page": 6,
+          "quote": "Unmanned Aerial Systems were deployed (46) times in the past year"
+        }
+      ],
+      "checked": "2026-12-25",
+      "notes": "One total for all the drones and a list of purposes, with no count for each purpose or model."
+    },
+    {
+      "element": "report_complaints",
+      "subject": {"id": "report-2023"},
+      "outcome": "met",
+      "evidence": [{"source": "2023-06-13-report-2023", "page": 6, "quote": "Complaints/Concerns raised: None."}],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "report_audits_violations",
+      "subject": {"id": "report-2023"},
+      "outcome": "met",
+      "evidence": [
+        {
+          "source": "2023-06-13-report-2023",
+          "page": 6,
+          "quote": "Internal Audits, Violations and Actions Taken in Response: None."
+        }
+      ],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "no_complaints_no_channel",
+      "subject": {"id": "report-2023"},
+      "outcome": "not_met",
+      "evidence": [
+        {"source": "2023-06-13-report-2023", "page": 6, "quote": "Complaints/Concerns raised: None."},
+        {"source": "2023-06-13-report-2023", "page": 1}
+      ],
+      "checked": "2026-12-25",
+      "notes": "The report and the policy both gave a way to complain."
+    },
+    {
+      "element": "report_costs",
+      "subject": {"id": "report-2023"},
+      "outcome": "partial",
+      "facts": {
+        "per_type": false,
+        "annual": "approximately $15,000 for all drones",
+        "planned_purchases": "$53,000",
+        "funding": "the Sheriff’s Office budget",
+        "includes_personnel": false
+      },
+      "evidence": [
+        {
+          "source": "2023-06-13-report-2023",
+          "page": 5,
+          "quote": "New aircraft purchases for 2023 are expected to be $53,000"
+        }
+      ],
+      "checked": "2026-12-25",
+      "notes": "One figure for running all the drones and one for buying more. No total for each model, and no staff cost."
+    },
+    {
+      "element": "report_quantity_sought",
+      "subject": {"id": "report-2023"},
+      "outcome": "partial",
+      "evidence": [
+        {
+          "source": "2023-06-13-report-2023",
+          "page": 6,
+          "quote": "Additional Quantities Sought: (3) DJI Mavic 3T, (4) DJI Mini 3"
+        },
+        {"source": "2024-06-11-report-2024", "page": 4, "quote": "(2) DJI Avata"}
+      ],
+      "checked": "2026-12-25",
+      "notes": "It names two models it wanted. A year later the Sheriff's Office also owned two DJI Avatas, which this report doesn't mention."
+    },
+    {
+      "element": "report_posted",
+      "subject": {"id": "report-2023"},
+      "outcome": "partial",
+      "facts": {"file_opens": true, "linked": false},
+      "evidence": [
+        {"source": "2026-12-23-policies-page"},
+        {"source": "2023-05-22-report-2023-posted"},
+        {"source": "2023-09-23-policies-page"},
+        {"source": "2023-05-21-policies-page"}
+      ],
+      "checked": "2026-12-25",
+      "notes": "The Sheriff's page linked it in a copy saved on 9/23/2023, and no longer does. The file still opens at its old address."
+    },
+    {
+      "element": "community_meeting",
+      "subject": {"id": "report-2023"},
+      "outcome": "met",
+      "facts": {
+        "meeting_date": "2023-06-08",
+        "venue": "Coyote Point Range",
+        "time": "4-7 pm",
+        "notice_channels": ["Sheriff's social media", "website"],
+        "was_governing_body_hearing": false
+      },
+      "evidence": [{"source": "2023-06-13-slides", "page": 8}, {"source": "2024-06-11-slides", "page": 8}],
+      "checked": "2026-12-25",
+      "notes": "An event at the Sheriff's range, 17 days after the report's file was put on the website and 5 days before the report went to the Board. The slides the next year show its flyer. We don't know how far ahead it was posted. The law's 30 days run from submitting the report and releasing it, so on a strict reading an event before the report went to the Board came too early."
+    }
+  ]
+}

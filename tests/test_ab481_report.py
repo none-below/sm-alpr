@@ -123,6 +123,59 @@ def test_san_mateo_counts(built):
     assert (x10["last"]["what"], x10["last"]["n"]) == ("report", 5)
 
 
+def test_renewal_only_models_are_marked_unclear():
+    assert rep.line_state({"type": "c"}, "2023-01-01", {}, APPROVED, at_renewal={"c"}) == "unclear"
+    assert rep.line_state({"type": "c"}, "2023-01-01", {}, APPROVED) == "not_approved"
+
+
+def _fleet(**more):
+    return rep.fleet({
+        "agency": {"governing_body": {"name": "Council"}}, "sources": [], "meetings": [{"id": "m", "date": "2023-05-02"}],
+        "policy_versions": [{"id": "p", "stage": "adopted", "equipment_total": 11, "sources": [{"source": "policy"}],
+                             "equipment_listed": [{"as_written": "A", "type": "a"}, {"as_written": "B", "type": "b"}]}],
+        "approval_events": [{"id": "ok", "adopted": "2022-05-02", "policy_version": "p", "sources": [{"source": "policy"}]}],
+        **more}, CATALOG)
+
+
+def test_one_number_for_all_the_approved_models():
+    f = _fleet()
+    assert (f["approved"]["total"], f["approved"]["uncounted"], f["approved"]["together"]) == (11, 0, True)
+    assert [u["n"] for u in f["approved"]["units"]] == [None, None]
+
+
+def test_what_a_report_wants_is_counted_apart():
+    f = _fleet(annual_reports=[{
+        "id": "r", "year": 2022, "titled": 2023, "submitted": {"meeting": "m"}, "sources": [{"source": "report"}],
+        "equipment_reported": [{"as_written": "(2) A", "type": "a", "quantity": 2},
+                               {"as_written": "(5) B", "type": "b", "quantity_sought": 5}]}])
+    has, wants = f["points"][1:]
+    assert (has["what"], has["total"], wants["what"], wants["total"]) == ("report", 2, "plans", 5)
+    assert f["latest"] == "r" and wants["report"] == "r" and wants["titled"] == 2023
+
+
+def test_a_plan_says_what_became_of_its_agenda_item():
+    plan = {"id": "q", "date": "2023-05-02", "says": "plans", "covers": "part", "sources": [{"source": "memo"}],
+            "equipment": [{"as_written": "B", "type": "b", "quantity": 4}]}
+    items = [{"item": "5", "title": "Contract", "action": "tabled", "sources": ["memo"]}]
+    f = _fleet(equipment_counts=[plan], meetings=[{"id": "m", "date": "2023-05-02", "items": items}])
+    assert f["points"][-1]["action"] == "tabled"
+    assert "action" not in _fleet(equipment_counts=[plan])["points"][-1]
+
+
+def test_sheriff_page(built):
+    """The County renewed late twice and hasn't renewed since 10/7/2025."""
+    a = built[1]["san-mateo-county-so"]
+    points = {p["id"]: p for p in a["fleet"]["points"]}
+    assert a["fleet"]["approved"]["total"] == 11
+    assert [points[f"report-{y}"]["total"] for y in range(2023, 2027)] == [11, 17, 17, 20]
+    assert points["report-2026-sought"]["total"] == 65
+    assert points["plan-2026-12"]["action"] == "tabled"
+    assert [(y["titled"], (y.get("vote") or {}).get("late")) for y in a["years"]] == [(2023, 41), (2024, 0), (2025, 118), (2026, None)]
+    state = {m["id"]: m["state"] for m in a["models"]}
+    assert (state["dji-matrice-300-rtk"], state["dji-avata"], state["skydio-f10"]) == ("approved", "unclear", "not_approved")
+    assert [m["id"] for m in a["models"] if m.get("had_before_vote")] == ["dji-avata"]
+
+
 def test_every_cited_source_is_shipped(built):
     index, agencies = built
     assert {a["key"] for a in index["agencies"]} == set(agencies)

@@ -1,0 +1,65 @@
+{
+  "schema": "ab481-document/1",
+  "meeting": {
+    "id": "2025-10-07-board-of-supervisors",
+    "body": "Board of Supervisors",
+    "date": "2025-10-07",
+    "type": "regular",
+    "portal_meeting": "1670",
+    "items": [
+      {
+        "item": "5",
+        "title": "Adopt a resolution renewing the County’s ordinance that adopted and approved a Military Equipment Use Policy for the San Mateo County Sheriff’s Office and making findings based on the San Mateo County Sheriff’s Office’s annual military equipment report for the period of May 1, 2024 through April 30, 2025.",
+        "on_consent": false,
+        "public_comment": 0
+      }
+    ]
+  },
+  "documents": [
+    {
+      "id": "2025-10-07-minutes",
+      "kind": "minutes",
+      "title": "Board minutes, October 7, 2025",
+      "date": "2025-10-07",
+      "url": "https://web.archive.org/web/20261226021304/https://sanmateocounty.legistar1.com/sanmateocounty/meetings/2025/10/1670_M_BOARD_OF_SUPERVISORS_25-10-07_Minutes.pdf",
+      "found_at": "https://sanmateocounty.legistar1.com/sanmateocounty/meetings/2025/10/1670_M_BOARD_OF_SUPERVISORS_25-10-07_Minutes.pdf",
+      "archive": {
+        "wayback": "https://web.archive.org/web/20261226021304/https://sanmateocounty.legistar1.com/sanmateocounty/meetings/2025/10/1670_M_BOARD_OF_SUPERVISORS_25-10-07_Minutes.pdf",
+        "sha256": "7a4089b47e6a1809f0446e9d9be4808810b0e823c5a3d89ee1e7850e5e03f238",
+        "fetched": "2026-12-25"
+      }
+    },
+    {
+      "id": "2025-10-07-video",
+      "kind": "meeting_video",
+      "title": "Video of the Board meeting, October 7, 2025, with captions",
+      "date": "2025-10-07",
+      "url": "https://sanmateocounty.granicus.com/videos/1765/captions.vtt",
+      "found_at": "https://sanmateocounty.granicus.com/MediaPlayer.php?view_id=1&clip_id=1765",
+      "archive": {
+        "wayback": "https://web.archive.org/web/20261226053645/https://sanmateocounty.granicus.com/videos/1765/captions.vtt",
+        "sha256": "ee034c5c4ae76daefb9b1ab4191bba157ce5d90d1d94fd0bb24e8a17f7eaa696",
+        "fetched": "2026-12-25"
+      },
+      "notes": "The item runs from 2:13 to 2:37. The captions have mistakes and don't name the speakers. The minutes do."
+    }
+  ],
+  "says": {
+    "renewal_events": [
+      {
+        "id": "renew-2025",
+        "meeting": "2025-10-07-board-of-supervisors",
+        "item": "5",
+        "instrument": "resolution",
+        "number": "081444",
+        "result": "renewed",
+        "vote": "4-0 (Canepa absent)",
+        "annual_report": "report-2025",
+        "types_named": [],
+        "source": "2025-10-07-minutes",
+        "cites": [{"page": 5, "quote": "Enactment No: Resolution-081444"}],
+        "notes": "The item was on the agenda twice before, on 8/12 and 9/9/2025, and was put off both times. This time supervisors discussed it for about 23 minutes. A Sheriff's captain spoke of drones only in general, and the video's captions name no drone model."
+      }
+    ]
+  }
+}
