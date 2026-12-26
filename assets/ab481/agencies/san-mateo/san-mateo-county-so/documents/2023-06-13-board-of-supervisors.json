@@ -1,0 +1,53 @@
+{
+  "schema": "ab481-document/1",
+  "meeting": {
+    "id": "2023-06-13-board-of-supervisors",
+    "body": "Board of Supervisors",
+    "date": "2023-06-13",
+    "type": "regular",
+    "portal_meeting": "1526",
+    "items": [
+      {
+        "item": "129",
+        "title": "Adopt a resolution renewing the County’s ordinance that adopted and approved a Military Equipment Use Policy for the San Mateo County Sheriff’s Office and making findings based on the San Mateo County Sheriff’s Office’s annual military equipment report for the period of May 1, 2022 through April 30, 2023.",
+        "on_consent": true
+      }
+    ]
+  },
+  "documents": [
+    {
+      "id": "2023-06-13-minutes",
+      "kind": "minutes",
+      "title": "Board minutes, June 13, 2023",
+      "date": "2023-06-13",
+      "url": "https://web.archive.org/web/20231002191133/https://sanmateocounty.legistar.com/View.ashx?M=M&ID=998929&GUID=0D46FA6C-A477-4001-8780-87E9B4ED1E73",
+      "found_at": "https://sanmateocounty.legistar.com/View.ashx?M=M&ID=998929&GUID=0D46FA6C-A477-4001-8780-87E9B4ED1E73",
+      "archive": {
+        "wayback": "https://web.archive.org/web/20231002191133/https://sanmateocounty.legistar.com/View.ashx?M=M&ID=998929&GUID=0D46FA6C-A477-4001-8780-87E9B4ED1E73",
+        "sha256": "8b5f3da6d704a90f178e8038fdb3528f462deb169ff14f5756d9f452d974e01c",
+        "fetched": "2026-12-25",
+        "no_picture": [2]
+      }
+    }
+  ],
+  "says": {
+    "renewal_events": [
+      {
+        "id": "renew-2023",
+        "meeting": "2023-06-13-board-of-supervisors",
+        "item": "129",
+        "instrument": "resolution",
+        "number": "079701",
+        "result": "renewed",
+        "vote": "5-0",
+        "annual_report": "report-2023",
+        "types_named": [],
+        "cites": [
+          {"page": 33, "quote": "Enactment No: Resolution-079701"},
+          {"page": 2, "quote": "Motion: Canepa / Second: Corzo"}
+        ],
+        "notes": "Passed in one vote with other items (the consent agenda)."
+      }
+    ]
+  }
+}

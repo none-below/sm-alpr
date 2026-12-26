@@ -1,0 +1,86 @@
+{
+  "schema": "ab481-findings/1",
+  "results": [
+    {
+      "element": "approval_regular_meeting",
+      "subject": {"id": "approve-2022"},
+      "outcome": "met",
+      "facts": {
+        "meeting_type": "regular",
+        "introduction": "regular agenda item 8, one public speaker",
+        "adoption_on_consent": true
+      },
+      "evidence": [{"source": "2022-05-03-minutes", "page": 12}, {"source": "2022-04-19-minutes", "page": 4}],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "proposed_policy_posted_30_days",
+      "subject": {"id": "approve-2022"},
+      "outcome": "met",
+      "facts": {
+        "proof_kind": "agency_statement",
+        "agency_stated_posting": "2022-03-17",
+        "earliest_proven_posting": "2022-04-02",
+        "hearing_date": "2022-04-19"
+      },
+      "evidence": [
+        {
+          "source": "2022-05-03-ordinance-4865",
+          "page": 2,
+          "quote": "San Mateo County Sheriff’s Office Policy 705 was published on the San Mateo County Sheriff’s Office internet website on March 17, 2022"
+        },
+        {"source": "2022-04-02-policy-705-posted"}
+      ],
+      "checked": "2026-12-25",
+      "notes": "The date is the County's own statement, 33 days before the 4/19/2022 hearing. The PDF was made the same day. The earliest saved copy we found of the posted policy is from 4/2/2022."
+    },
+    {
+      "element": "approval_findings",
+      "subject": {"id": "approve-2022"},
+      "outcome": "met",
+      "facts": {"A": "made", "B": "made", "C": "made, though nothing was being bought", "D": "made"},
+      "evidence": [
+        {
+          "source": "2022-05-03-ordinance-4865",
+          "page": 2,
+          "quote": "is necessary, because there are no reasonable alternatives that can achieve the same objectives of officer and civilian safety"
+        },
+        {
+          "source": "2022-05-03-ordinance-4865",
+          "page": 2,
+          "quote": "Policy 705 will safeguard the public’s welfare, safety, civil rights, and civil liberties"
+        },
+        {
+          "source": "2022-05-03-ordinance-4865",
+          "page": 2,
+          "quote": "although there is no intent to purchase additional equipment at this time, Policy 705 reflects tools that are reasonably cost effective"
+        },
+        {
+          "source": "2022-05-03-ordinance-4865",
+          "page": 2,
+          "quote": "the prior “military equipment” use complied with the policies that were in effect at the time as evidenced by the memorandum accompanying this ordinance"
+        }
+      ],
+      "checked": "2026-12-25",
+      "notes": "Section 2 of the ordinance adopts these recitals as the Board's findings."
+    },
+    {
+      "element": "prior_use_finding_unsupported",
+      "subject": {"id": "approve-2022"},
+      "outcome": "met",
+      "evidence": [
+        {
+          "source": "2022-04-19-staff-policy",
+          "quote": "Any use of the equipment would have been investigated and, in the event any use was deemed outside of policy, corrective action would have been taken through retraining and/or discipline."
+        },
+        {
+          "source": "2022-05-03-ordinance-4865",
+          "page": 2,
+          "quote": "as evidenced by the memorandum accompanying this ordinance"
+        }
+      ],
+      "checked": "2026-12-25",
+      "notes": "The ordinance rests this finding on the staff memo. The memo says what would have happened if a use had broken policy. It gives no count of uses and names no audit or review."
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "schema": "ab481-document/1",
+  "document": {
+    "id": "2024-06-11-report-2024",
+    "kind": "annual_report",
+    "title": "2024 Annual Military Equipment Report (attachment to item 80)",
+    "date": "2024-06-11",
+    "url": "https://web.archive.org/web/20261226005517/https://sanmateocounty.legistar.com/View.ashx?M=F&ID=13013427&GUID=3187918D-6AA9-4895-AFA8-A32F87A4EA28",
+    "found_at": "https://sanmateocounty.legistar.com/View.ashx?M=F&ID=13013427&GUID=3187918D-6AA9-4895-AFA8-A32F87A4EA28",
+    "meeting": "2024-06-11-board-of-supervisors",
+    "item": "80",
+    "archive": {
+      "wayback": "https://web.archive.org/web/20261226005517/https://sanmateocounty.legistar.com/View.ashx?M=F&ID=13013427&GUID=3187918D-6AA9-4895-AFA8-A32F87A4EA28",
+      "sha256": "83d4ba1ff83c068993650b290c56b2e34610974026f85b021825df5f39f9477b",
+      "fetched": "2026-12-25",
+      "no_picture": [1]
+    },
+    "notes": "The drone pages (4 to 6) have no line on complaints or on audits. The copy posted on the Sheriff's website leaves them out too, and lacks this copy's paragraph saying drones aren't “used for law‐enforcement specific functions” (p. 5)."
+  },
+  "says": {
+    "annual_reports": [
+      {
+        "id": "report-2024",
+        "year": 2023,
+        "titled": 2024,
+        "period": {"from": "2023-04-30", "to": "2024-05-01"},
+        "submitted": {"meeting": "2024-06-11-board-of-supervisors", "item": "80"},
+        "equipment_reported": [
+          {"as_written": "(2) M300s owned", "type": "dji-matrice-300-rtk", "category": "c1", "quantity": 2, "page": 4},
+          {
+            "as_written": "(3) Mavic 2 Enterprise Advanced owned",
+            "type": "dji-mavic-2-enterprise-advanced",
+            "category": "c1",
+            "quantity": 3,
+            "page": 4
+          },
+          {
+            "as_written": "(5) Mavic 2 Enterprise Dual owned",
+            "type": "dji-mavic-2-enterprise-dual",
+            "category": "c1",
+            "quantity": 5,
+            "page": 4
+          },
+          {
+            "as_written": "(1) unserviceable/damaged Mavic 2 Enterprise Dual",
+            "type": "dji-mavic-2-enterprise-dual",
+            "category": "c1",
+            "quantity": 1,
+            "page": 4
+          },
+          {
+            "as_written": "(4) DJI Mavic 3 Enterprise/Thermal",
+            "type": null,
+            "could_be": ["dji-mavic-3-enterprise", "dji-mavic-3-thermal"],
+            "category": "c1",
+            "quantity": 4,
+            "page": 4
+          },
+          {"as_written": "(2) DJI Avata", "type": "dji-avata", "category": "c1", "quantity": 2, "page": 4},
+          {
+            "as_written": "(4) DJI Mavic 3 Enterprise/Thermal",
+            "type": null,
+            "could_be": ["dji-mavic-3-enterprise", "dji-mavic-3-thermal"],
+            "category": "c1",
+            "quantity_sought": 4,
+            "page": 4
+          },
+          {"as_written": "(2) DJI M30T", "type": "dji-matrice-30t", "category": "c1", "quantity_sought": 2, "page": 4},
+          {
+            "as_written": "(2) DJI Mini 4",
+            "type": null,
+            "could_be": ["dji-mini-4-pro"],
+            "category": "c1",
+            "quantity_sought": 2,
+            "page": 4,
+            "notes": "The report describes sensors on all sides, which the Mini 4 Pro has and the Mini 4K doesn't."
+          },
+          {"as_written": "(2) DJI Avata", "type": "dji-avata", "category": "c1", "quantity_sought": 2, "page": 4}
+        ],
+        "cites": [{"page": 4}]
+      }
+    ],
+    "deployments": [
+      {
+        "id": "uses-2024",
+        "from": "2023-04-30",
+        "to": "2024-05-01",
+        "count": 49,
+        "cites": [
+          {
+            "page": 5,
+            "quote": "Unmanned Aerial Systems were deployed (49) times in the past year, including search and rescue missions, scene mapping, suspect search and apprehension missions, community events, and training evolutions."
+          }
+        ],
+        "notes": "The slides shown to the Board that day say 46, the number from the year before."
+      }
+    ]
+  }
+}

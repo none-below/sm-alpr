@@ -1,0 +1,101 @@
+{
+  "schema": "ab481-document/1",
+  "document": {
+    "id": "2026-09-14-report-2026",
+    "kind": "annual_report",
+    "title": "2026 Annual Military Equipment Report",
+    "date": "2026-09-14",
+    "url": "https://www.smcsheriff.com/sites/default/files/resources_files/2026-Annual-Military-Equipment-Report.pdf",
+    "archive": {
+      "wayback": "https://web.archive.org/web/20261223213011/https://www.smcsheriff.com/sites/default/files/resources_files/2026-Annual-Military-Equipment-Report.pdf",
+      "sha256": "6572c61bdff0df88cc35e73001d7773ea95599ebfbcecc39c740555dec90d784",
+      "fetched": "2026-11-16",
+      "no_picture": [1]
+    },
+    "file_dates": {"created": "2026-09-14", "modified": "2026-09-22"},
+    "notes": "It doesn't give the dates it covers. The file was put on the web server on 9/22/2026. The Sheriff's page didn't link it on 9/21/2026 and did by 11/16/2026. It describes the DJI Mini 4 and Mini 5 (p. 6) but lists neither as owned or wanted."
+  },
+  "says": {
+    "annual_reports": [
+      {
+        "id": "report-2026",
+        "year": 2025,
+        "titled": 2026,
+        "released": "2026-11-16",
+        "equipment_reported": [
+          {"as_written": "(2) M300s", "type": "dji-matrice-300-rtk", "category": "c1", "quantity": 2, "page": 5},
+          {
+            "as_written": "(3) Mavic 2 Enterprise Advanced",
+            "type": "dji-mavic-2-enterprise-advanced",
+            "category": "c1",
+            "quantity": 3,
+            "page": 5
+          },
+          {
+            "as_written": "(6) Mavic 2 Enterprise Dual",
+            "type": "dji-mavic-2-enterprise-dual",
+            "category": "c1",
+            "quantity": 6,
+            "page": 5
+          },
+          {
+            "as_written": "(7) DJI Mavic 3 Enterprise/Thermal",
+            "type": null,
+            "could_be": ["dji-mavic-3-enterprise", "dji-mavic-3-thermal"],
+            "category": "c1",
+            "quantity": 7,
+            "page": 5
+          },
+          {"as_written": "(2) DJI Avata", "type": "dji-avata", "category": "c1", "quantity": 2, "page": 5},
+          {
+            "as_written": "(15) DJI Matrice 4D Enterprise/Thermal",
+            "type": null,
+            "could_be": ["dji-matrice-4d", "dji-matrice-4td"],
+            "category": "c1",
+            "quantity_sought": 15,
+            "page": 5
+          },
+          {
+            "as_written": "(5) DJI Matrice 4 Enterprise/Thermal",
+            "type": null,
+            "could_be": ["dji-matrice-4e", "dji-matrice-4t"],
+            "category": "c1",
+            "quantity_sought": 5,
+            "page": 5
+          },
+          {"as_written": "(5) DJI Avata 2", "type": "dji-avata-2", "category": "c1", "quantity_sought": 5, "page": 5},
+          {"as_written": "(13) DJI Neo 2", "type": "dji-neo-2", "category": "c1", "quantity_sought": 13, "page": 5},
+          {"as_written": "(4) SiFly Q12", "type": "sifly-q12", "category": "c1", "quantity_sought": 4, "page": 5},
+          {
+            "as_written": "(4) Vantage Robotics Trace",
+            "type": "vantage-robotics-trace",
+            "category": "c1",
+            "quantity_sought": 4,
+            "page": 5
+          },
+          {"as_written": "(15) Skydio X10", "type": "skydio-x10", "category": "c1", "quantity_sought": 15, "page": 5},
+          {"as_written": "(4) Skydio R10", "type": "skydio-r10", "category": "c1", "quantity_sought": 4, "page": 5}
+        ],
+        "complaints": {"page": 8, "quote": "Complaints/Concerns raised: None."},
+        "audits_violations": {"page": 8, "quote": "Internal Audits, Violations and Actions Taken in Response: None."},
+        "cites": [{"page": 5}],
+        "notes": "We found no record that it went to the Board."
+      }
+    ],
+    "deployments": [
+      {
+        "id": "uses-2026",
+        "from": "2025",
+        "to": "2026",
+        "count": 66,
+        "cites": [
+          {
+            "page": 8,
+            "quote": "Unmanned Aerial Systems were deployed (66) times in the past year, including search and rescue missions, scene mapping, suspect search and apprehension missions, community events, and training evolutions."
+          }
+        ],
+        "notes": "The report doesn't give its dates. The number and the sentence are the same as in the year before."
+      }
+    ]
+  }
+}

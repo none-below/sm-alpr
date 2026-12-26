@@ -1,0 +1,102 @@
+{
+  "schema": "ab481-findings/1",
+  "results": [
+    {
+      "element": "report_use_summary",
+      "subject": {"id": "report-2026"},
+      "outcome": "partial",
+      "facts": {"total": 66, "per_type": false},
+      "evidence": [
+        {
+          "source": "2026-09-14-report-2026",
+          "page": 8,
+          "quote": "Unmanned Aerial Systems were deployed (66) times in the past year"
+        }
+      ],
+      "checked": "2026-12-25",
+      "notes": "One total for all the drones and a list of purposes, with no count for each purpose or model. The number and the wording are the same as the year before."
+    },
+    {
+      "element": "report_complaints",
+      "subject": {"id": "report-2026"},
+      "outcome": "met",
+      "evidence": [{"source": "2026-09-14-report-2026", "page": 8, "quote": "Complaints/Concerns raised: None."}],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "report_audits_violations",
+      "subject": {"id": "report-2026"},
+      "outcome": "met",
+      "evidence": [
+        {
+          "source": "2026-09-14-report-2026",
+          "page": 8,
+          "quote": "Internal Audits, Violations and Actions Taken in Response: None."
+        }
+      ],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "no_complaints_no_channel",
+      "subject": {"id": "report-2026"},
+      "outcome": "not_met",
+      "evidence": [
+        {"source": "2026-09-14-report-2026", "page": 8, "quote": "Complaints/Concerns raised: None."},
+        {"source": "2026-09-14-report-2026", "page": 1}
+      ],
+      "checked": "2026-12-25",
+      "notes": "The report and the policy both gave a way to complain."
+    },
+    {
+      "element": "report_costs",
+      "subject": {"id": "report-2026"},
+      "outcome": "partial",
+      "facts": {
+        "per_type": false,
+        "annual": "approximately $15,000 for all drones",
+        "planned_purchases": "approximately $274,809",
+        "funding": "not stated",
+        "includes_personnel": false
+      },
+      "evidence": [{"source": "2026-09-14-report-2026", "page": 8, "quote": "approximately $274,809"}],
+      "checked": "2026-12-25",
+      "notes": "One figure for running all the drones and one for buying more. No total for each model, and no staff cost. It doesn't say where the money for new drones will come from."
+    },
+    {
+      "element": "report_quantity_sought",
+      "subject": {"id": "report-2026"},
+      "outcome": "met",
+      "evidence": [{"source": "2026-09-14-report-2026", "page": 5}, {"source": "2026-12-08-slides", "page": 8}],
+      "checked": "2026-12-25",
+      "notes": "It names eight models it wanted. The agreement put to the Board on 12/8/2026 asked for 12 Skydio R10s, where the report has 4, and for 4 Skydio F10s, which the report doesn't mention. The Board tabled it."
+    },
+    {
+      "element": "report_posted",
+      "subject": {"id": "report-2026"},
+      "outcome": "met",
+      "evidence": [
+        {"source": "2026-12-23-policies-page"},
+        {"source": "2026-09-14-report-2026"},
+        {"source": "2026-09-21-policies-page"}
+      ],
+      "checked": "2026-12-25",
+      "notes": "The page didn't link it yet in a copy saved on 9/21/2026."
+    },
+    {
+      "element": "community_meeting",
+      "subject": {"id": "report-2026"},
+      "outcome": "not_found",
+      "searches": ["2026-12-25-search-community-meeting"],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "report_on_time",
+      "subject": {"id": "report-2026"},
+      "outcome": "not_found",
+      "evidence": [{"source": "2026-09-14-report-2026", "page": 1}],
+      "searches": ["2026-12-25-search-report-2026"],
+      "checked": "2026-12-25",
+      "notes": "The report is on the Sheriff's website, but we found no record that it went to the Board."
+    }
+  ]
+}

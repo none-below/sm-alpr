@@ -1,0 +1,24 @@
+{
+ "schema": "ab481-equipment/1",
+ "id": "dji-mini-3",
+ "manufacturer": "DJI",
+ "model": "Mini 3",
+ "aliases": [
+  "DJI Mini 3"
+ ],
+ "kind": "aircraft",
+ "category": "c1",
+ "restrictions": [
+  {
+   "what": "FCC Covered List: no new equipment authorizations for DJI models; authorized models may still be sold and used",
+   "from": "2025-12-22",
+   "url": "https://www.fcc.gov/supplychain/coveredlist"
+  },
+  {
+   "what": "American Security Drone Act: no federal money to buy or operate",
+   "from": "2025-12-22",
+   "url": "https://www.congress.gov/bill/118th-congress/house-bill/2670"
+  }
+ ],
+ "notes": "The Mini 3 Pro is a separate model."
+}

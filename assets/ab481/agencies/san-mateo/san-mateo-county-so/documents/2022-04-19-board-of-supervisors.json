@@ -1,0 +1,43 @@
+{
+  "schema": "ab481-document/1",
+  "meeting": {
+    "id": "2022-04-19-board-of-supervisors",
+    "body": "Board of Supervisors",
+    "date": "2022-04-19",
+    "type": "regular",
+    "portal_meeting": "1482",
+    "items": [
+      {
+        "item": "8",
+        "title": "Introduction of an uncodified ordinance approving a Military Equipment Use Policy for the San Mateo County Sheriff’s Office and waive the reading of the ordinance in its entirety.",
+        "on_consent": false,
+        "public_comment": 1
+      }
+    ]
+  },
+  "documents": [
+    {
+      "id": "2022-04-19-minutes",
+      "kind": "minutes",
+      "title": "Board minutes, April 19, 2022",
+      "date": "2022-04-19",
+      "url": "https://web.archive.org/web/20221005175008/https://sanmateocounty.legistar.com/View.ashx?M=M&ID=896510&GUID=2B0C2940-2031-4579-850E-FAB55A921A5E",
+      "found_at": "https://sanmateocounty.legistar.com/View.ashx?M=M&ID=896510&GUID=2B0C2940-2031-4579-850E-FAB55A921A5E",
+      "archive": {
+        "wayback": "https://web.archive.org/web/20221005175008/https://sanmateocounty.legistar.com/View.ashx?M=M&ID=896510&GUID=2B0C2940-2031-4579-850E-FAB55A921A5E",
+        "sha256": "7a08d1adfa8657d1dfb744e94d0b00ed7ee63c83d401bbc6c67bf7b58084d411",
+        "fetched": "2026-12-25"
+      }
+    }
+  ],
+  "says": {
+    "approval_events": [
+      {
+        "id": "approve-2022",
+        "hearings": [{"meeting": "2022-04-19-board-of-supervisors", "item": "8", "action": "introduced"}],
+        "cites": [{"page": 4}],
+        "notes": "Introduced on 4/19/2022, 4 to 1 (Slocum voted no)."
+      }
+    ]
+  }
+}

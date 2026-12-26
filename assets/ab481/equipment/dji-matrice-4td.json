@@ -1,0 +1,25 @@
+{
+ "schema": "ab481-equipment/1",
+ "id": "dji-matrice-4td",
+ "manufacturer": "DJI",
+ "model": "Matrice 4TD",
+ "aliases": [
+  "M4TD"
+ ],
+ "kind": "aircraft",
+ "category": "c1",
+ "released": "2025-02-27",
+ "restrictions": [
+  {
+   "what": "FCC Covered List: no new equipment authorizations for DJI models; authorized models may still be sold and used",
+   "from": "2025-12-22",
+   "url": "https://www.fcc.gov/supplychain/coveredlist"
+  },
+  {
+   "what": "American Security Drone Act: no federal money to buy or operate",
+   "from": "2025-12-22",
+   "url": "https://www.congress.gov/bill/118th-congress/house-bill/2670"
+  }
+ ],
+ "notes": "Made to launch from the DJI Dock 3. The Matrice 4D, 4E and 4T are separate models."
+}

@@ -1,0 +1,25 @@
+{
+  "schema": "ab481-findings/1",
+  "results": [
+    {
+      "element": "renewal_per_type_determination",
+      "subject": {"id": "renew-2024"},
+      "outcome": "partial",
+      "facts": {"types_named": [], "refers_to_report": true},
+      "evidence": [
+        {
+          "source": "2024-06-11-resolution-080446",
+          "page": 2,
+          "quote": "makes the following findings regarding the San Mateo County Sheriff’s Office’s Annual Military Equipment Report"
+        },
+        {
+          "source": "2024-06-11-resolution-080446",
+          "page": 2,
+          "quote": "The military equipment is necessary because there is no reasonable alternative"
+        }
+      ],
+      "checked": "2026-12-25",
+      "notes": "The Board made all four findings for the report's equipment as a group. It named no type or model."
+    }
+  ]
+}

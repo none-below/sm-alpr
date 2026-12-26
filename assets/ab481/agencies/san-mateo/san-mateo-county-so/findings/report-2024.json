@@ -1,0 +1,111 @@
+{
+  "schema": "ab481-findings/1",
+  "results": [
+    {
+      "element": "report_use_summary",
+      "subject": {"id": "report-2024"},
+      "outcome": "partial",
+      "facts": {"total": 49, "per_type": false},
+      "evidence": [
+        {
+          "source": "2024-06-11-report-2024",
+          "page": 5,
+          "quote": "Unmanned Aerial Systems were deployed (49) times in the past year"
+        }
+      ],
+      "checked": "2026-12-25",
+      "notes": "One total for all the drones and a list of purposes, with no count for each purpose or model."
+    },
+    {
+      "element": "report_complaints",
+      "subject": {"id": "report-2024"},
+      "outcome": "partial",
+      "evidence": [
+        {
+          "source": "2024-06-11-slides",
+          "page": 6,
+          "quote": "No complaints received related to any Military Equipment."
+        },
+        {"source": "2024-06-11-report-2024", "page": 5}
+      ],
+      "checked": "2026-12-25",
+      "notes": "The report's drone pages don't mention complaints. The slides shown to the Board the same day say there were none about any military equipment."
+    },
+    {
+      "element": "report_audits_violations",
+      "subject": {"id": "report-2024"},
+      "outcome": "not_met",
+      "evidence": [{"source": "2024-06-11-report-2024", "page": 5}, {"source": "2024-06-11-slides", "page": 6}],
+      "checked": "2026-12-25",
+      "notes": "The report's drone pages say nothing about audits or violations. The slides cover only pepperball uses."
+    },
+    {
+      "element": "report_costs",
+      "subject": {"id": "report-2024"},
+      "outcome": "partial",
+      "facts": {
+        "per_type": false,
+        "annual": "approximately $15,000 for all drones",
+        "planned_purchases": "approximately $80,000",
+        "funding": "not stated",
+        "includes_personnel": false
+      },
+      "evidence": [
+        {
+          "source": "2024-06-11-report-2024",
+          "page": 5,
+          "quote": "New aircraft purchases for 2024 are expected to be approximately $80,000"
+        }
+      ],
+      "checked": "2026-12-25",
+      "notes": "One figure for running all the drones and one for buying more. No total for each model, and no staff cost. It doesn't say where the money for new drones will come from."
+    },
+    {
+      "element": "report_quantity_sought",
+      "subject": {"id": "report-2024"},
+      "outcome": "met",
+      "evidence": [{"source": "2024-06-11-report-2024", "page": 4}],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "report_posted",
+      "subject": {"id": "report-2024"},
+      "outcome": "partial",
+      "facts": {"file_opens": true, "linked": false},
+      "evidence": [
+        {"source": "2026-12-23-policies-page"},
+        {"source": "2024-05-13-report-2024-posted"},
+        {"source": "2024-06-19-policies-page"}
+      ],
+      "checked": "2026-12-25",
+      "notes": "The Sheriff's page linked it in a copy saved on 6/19/2024, and no longer does. The file still opens at its old address."
+    },
+    {
+      "element": "community_meeting",
+      "subject": {"id": "report-2024"},
+      "outcome": "not_found",
+      "evidence": [
+        {"source": "2024-06-11-slides", "page": 8, "quote": "The previous open house was held on June 8th 2023"}
+      ],
+      "searches": ["2026-12-25-search-community-meeting"],
+      "checked": "2026-12-25",
+      "notes": "The slides that went to the Board with this report describe only the 2023 event."
+    },
+    {
+      "element": "report_count_mismatch",
+      "subject": {"id": "report-2024"},
+      "outcome": "met",
+      "facts": {"report_value": 49, "other_value": 46, "other_source": "2024-06-11-slides"},
+      "evidence": [
+        {
+          "source": "2024-06-11-report-2024",
+          "page": 5,
+          "quote": "Unmanned Aerial Systems were deployed (49) times in the past year"
+        },
+        {"source": "2024-06-11-slides", "page": 5, "quote": "UAS/Drones-46 Deployments"}
+      ],
+      "checked": "2026-12-25",
+      "notes": "The report and the slides went to the Board together. 46 is the number in the report from the year before."
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "schema": "ab481-findings/1",
+  "results": [
+    {
+      "element": "report_use_summary",
+      "subject": {"id": "report-2025"},
+      "outcome": "partial",
+      "facts": {"total": 66, "per_type": false},
+      "evidence": [
+        {
+          "source": "2025-08-12-report-2025",
+          "page": 5,
+          "quote": "Unmanned Aerial Systems were deployed (66) times in the past year"
+        }
+      ],
+      "checked": "2026-12-25",
+      "notes": "One total for all the drones and a list of purposes, with no count for each purpose or model."
+    },
+    {
+      "element": "report_complaints",
+      "subject": {"id": "report-2025"},
+      "outcome": "met",
+      "evidence": [{"source": "2025-08-12-report-2025", "page": 5, "quote": "Complaints/Concerns raised: None."}],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "report_audits_violations",
+      "subject": {"id": "report-2025"},
+      "outcome": "met",
+      "evidence": [
+        {
+          "source": "2025-08-12-report-2025",
+          "page": 5,
+          "quote": "Internal Audits, Violations and Actions Taken in Response: None."
+        }
+      ],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "no_complaints_no_channel",
+      "subject": {"id": "report-2025"},
+      "outcome": "not_met",
+      "evidence": [
+        {"source": "2025-08-12-report-2025", "page": 5, "quote": "Complaints/Concerns raised: None."},
+        {"source": "2025-08-12-report-2025", "page": 1}
+      ],
+      "checked": "2026-12-25",
+      "notes": "The report and the policy both gave a way to complain."
+    },
+    {
+      "element": "report_costs",
+      "subject": {"id": "report-2025"},
+      "outcome": "partial",
+      "facts": {
+        "per_type": false,
+        "annual": "approximately $15,000 for all drones",
+        "planned_purchases": "approximately $75,000",
+        "funding": "not stated",
+        "includes_personnel": false
+      },
+      "evidence": [
+        {
+          "source": "2025-08-12-report-2025",
+          "page": 5,
+          "quote": "New aircraft purchases for 2025 are expected to be approximately $75,000"
+        }
+      ],
+      "checked": "2026-12-25",
+      "notes": "One figure for running all the drones and one for buying more. No total for each model, and no staff cost. It doesn't say where the money for new drones will come from."
+    },
+    {
+      "element": "report_quantity_sought",
+      "subject": {"id": "report-2025"},
+      "outcome": "met",
+      "evidence": [{"source": "2025-08-12-report-2025", "page": 4}],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "report_posted",
+      "subject": {"id": "report-2025"},
+      "outcome": "partial",
+      "facts": {"file_opens": true, "linked": false},
+      "evidence": [
+        {"source": "2026-12-23-policies-page"},
+        {"source": "2025-10-07-report-2025"},
+        {"source": "2025-08-06-policies-page"}
+      ],
+      "checked": "2026-12-25",
+      "notes": "The Sheriff's page linked it in a copy saved on 8/6/2025, and no longer does. The file still opens at its old address."
+    },
+    {
+      "element": "community_meeting",
+      "subject": {"id": "report-2025"},
+      "outcome": "not_found",
+      "searches": ["2026-12-25-search-community-meeting"],
+      "checked": "2026-12-25"
+    }
+  ]
+}
