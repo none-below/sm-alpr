@@ -10,11 +10,14 @@ from collections import Counter
 from pathlib import Path
 
 import pytest
+from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
+import ab481_pages as pages  # noqa: E402
 import ab481_store as store  # noqa: E402
 import build_ab481_report as rep  # noqa: E402
+from ab481_thumbnail import CANVAS, thumbnail  # noqa: E402
 
 CATALOG = {
     "a": {"manufacturer": "Acme", "model": "A", "kind": "aircraft"},
@@ -52,6 +55,33 @@ def test_docks_are_not_drones():
     assert [u["n"] for u in air] == [2] and [u["n"] for u in docks] == [3]
 
 
+def _over(rows, listed, states=STATES):
+    air = [{"n": n, "models": models, "state": state} for n, models, state in rows]
+    rep.mark_over(air, {k: {"type": k, "quantity": q} for k, q in listed.items()}, states, CATALOG)
+    return [u.get("over", 0) for u in air]
+
+
+@pytest.mark.parametrize("rows,listed,want", [
+    ([(16, ["a"], "approved")], {"a": 4}, [12]),
+    ([(16, [], "unstated")], {"a": 4}, [12]),                                      # whatever they are, 12 don't fit
+    ([(4, [], "unstated")], {"a": 4}, [0]),
+    ([(6, ["a", "b"], "unclear")], {"a": 1}, [5]),
+    ([(2, [], "unstated"), (3, ["a"], "approved")], {"a": 4}, [1, 0]),             # named drones take their places first
+    ([(5, ["b"], "not_approved"), (4, [], "unstated")], {"a": 4}, [0, 0]),         # an unapproved model uses no place
+    ([(9, ["a"], "approved")], {"a": None}, [0]),                                  # no number approved, no limit
+    ([(9, [], "unstated")], {}, [0]),                                              # nothing approved yet
+    ([(9, [], "unstated")], {"a": 4, "d": 3}, [5]),                                # a dock is not room for a drone
+    ([(3, ["a"], "before")], {"a": 1}, [0]),
+])
+def test_drones_over_the_number_approved(rows, listed, want):
+    assert _over(rows, listed) == want
+
+
+def test_a_model_that_may_be_a_listed_one_takes_any_place():
+    assert _over([(1, ["b"], "unclear"), (2, ["a"], "approved")], {"a": 3}, {"a": "approved", "b": "unclear"}) == [0, 0]
+    assert _over([(2, ["b"], "unclear"), (2, ["a"], "approved")], {"a": 3}, {"a": "approved", "b": "unclear"}) == [1, 0]
+
+
 @pytest.mark.parametrize("tally,want", [
     ({"met": 3}, "green"),
     ({"met": 3, "indeterminate": 1}, "yellow"),
@@ -81,9 +111,11 @@ def test_san_mateo_counts(built):
     points = {p["id"]: p for p in a["fleet"]["points"]}
     assert a["fleet"]["approved"]["total"] == 4  # Ordinance 2022-5, p. 8
     assert [points[f"report-cy{y}"]["total"] for y in (2022, 2023, 2024, 2025)] == [4, 7, 24, 24]
-    # 2 Loki; "M3T/M2 Enterprise" x6; and M30, X10 x5, Mavic Mini x4, Avata x5, Neo
-    assert points["report-cy2025"]["tally"] == {"approved": 2, "unclear": 6, "not_approved": 16}
+    # 2 Loki; "M3T/M2 Enterprise" x6, when 1 M2 Enterprise was approved; and M30, X10 x5, Mavic Mini x4, Avata x5, Neo
+    assert points["report-cy2025"]["tally"] == {"approved": 2, "unclear": 1, "over": 5, "not_approved": 16}
     assert points["count-2023-03"]["tally"] == {"unstated": 4}
+    sixteen = next(p for p in a["fleet"]["points"] if p["total"] == 16)
+    assert sixteen["tally"] == {"unstated": 4, "over": 12}  # no models named, but only 4 drones were approved
     assert a["checks"]["policy_approved"]["tally"] == {"met": 3, "not_met": 8, "indeterminate": 1}
     assert [(u["names"], u["n"]) for u in a["fleet"]["later"]] == [(["Skydio R10"], 5)]
     assert [y.get("days") for y in a["years"]] == [350, 322, 378, 364]
@@ -110,7 +142,7 @@ def test_sections_list_exactly_the_documents_they_use(built):
     """Read back from the shipped data: whatever a section's data cites is in its list, and nothing else is."""
     data = {
         "drones": ["fleet"], "years": ["years"], "policy": ["policy_versions", "approval_events"], "meetings": ["timeline"],
-        "flights": ["deployments", "flight_feed", "waivers"], "all": ["results"],
+        "flights": ["approved_uses", "deployments", "flight_feed", "waivers"], "all": ["results"],
     }
     for key, a in built[1].items():
         ids = set(a["sources"]) | {s["id"] for s in a["searches"]}
@@ -152,6 +184,23 @@ def test_fixture_agencies_build(tmp_path):
     assert set(town["checks"]) <= {e["id"] for e in rubric["elements"]}
 
 
+def test_approved_uses(built):
+    """The flights section sets the approved uses beside the flight log, in the policy's words."""
+    a = built[1]["san-mateo-pd"]
+    u = a["approved_uses"]
+    assert (u["adopted"], len(u["uses"]), u["open_ended"]) == ("2022-05-02", 9, "may include but are not limited to")
+    assert "2022-05-02-ordinance-2022-5" in a["sections"]["flights"]
+
+    def policy(pid, use, category="c1"):
+        return {"id": pid, "authorized_uses": [{"category": category, "uses": [use], "text": []}]}
+    rec = {"policy_versions": [policy("old", "x"), policy("new", "y"), policy("draft", "z"), policy("rifles", "w", "c10")],
+           "approval_events": [{"id": "2", "adopted": "2024-01-01", "policy_version": "new"},
+                               {"id": "1", "adopted": "2022-01-01", "policy_version": "old"},
+                               {"id": "3", "adopted": "2025-01-01", "policy_version": "rifles"}]}
+    assert rep.approved_uses(rec)["uses"] == ["y"]  # the newest approval that covers drones, never a draft
+    assert rep.approved_uses({}) is None
+
+
 def test_missing_quantity_is_not_zero():
     """An approval that lists a model with no number approves it; it doesn't approve none."""
     line = {"as_written": "A", "type": "a"}
@@ -168,5 +217,118 @@ def test_page_has_analytics_and_csp():
     page = (ROOT / "docs" / "ab481_report.html").read_text()
     assert "Content-Security-Policy" in page and "gc.zgo.at/count.js" in page
     js = (ROOT / "docs" / "js" / "ab481_report.js").read_text()
-    for state in ("approved", "not_approved", "unclear", "unstated", "before"):
-        assert f'id="u-{state}"' in page and re.search(rf"^    {state}: ", js, re.M), state
+    for state in ("approved", "over", "not_approved", "unclear", "unstated", "before"):
+        assert f'id="b-{state}"' in page and re.search(rf"^    {state}: ", js, re.M), state
+
+
+def test_quoted_statute_is_word_for_word(built):
+    """The page shows the law's own words beside each headline question."""
+    law = next((ROOT / "assets" / "ab481" / "law").glob("gov_7070-7075_*.txt")).read_text()
+    quoted = [e for e in built[0]["elements"] if "statute" in e]
+    assert {e["id"] for e in quoted} >= set(built[0]["headline"])
+    for e in quoted:
+        section = re.match(r"§ (\d+)", e["cite"])[1]
+        text = law.split(f"§ {section}\n")[1].split("\n§ ")[0]
+        at = 0
+        for part in e["statute"].split("…"):
+            assert (at := text.find(part.strip(), at)) >= 0, (e["id"], part)
+
+
+LAW = rep.load_law()
+
+
+def test_every_cite_shows_the_law(built):
+    """Pointing at any Gov. Code link shows that paragraph."""
+    law = built[0]["law"]
+    js = (ROOT / "docs" / "js" / "ab481_report.js").read_text()
+    assert set(re.findall(r'lawLink\("([^"]+)"\)', js)) <= set(law)
+    for cite, lines in law.items():
+        assert lines and all(len(x) > 25 for x in lines), cite
+
+
+@pytest.mark.parametrize("cite,starts", [
+    ("§ 7070(d)(1)", ["§ 7070(d) “Military equipment use policy” means", "(1) A description of each type"]),
+    ("§ 7072(a)(5)", ["§ 7072(a) … The annual military equipment report shall", "(5) The quantity possessed"]),
+    ("§ 7071(a)(1)(A)–(C), (F)", ["§ 7071(a)(1) A law enforcement agency shall", "(A) Req", "(B) Seek", "(C) Acq", "(F) Sol"]),
+    ("§ 7071(a)(1), (c)", ["§ 7071(a)(1) A law enforcement agency shall", "§ 7071(c) The governing body shall consider"]),
+    ("§ 7071(b), (d)(2); § 7072(a)", ["§ 7071(b) In seeking", "§ 7071(d)(2) In order to", "§ 7072(a) A law enforcement"]),
+])
+def test_law_text(cite, starts):
+    got = rep.law_text(cite, LAW)
+    assert len(got) == len(starts) and all(g.startswith(s) for g, s in zip(got, starts)), got
+
+
+def test_every_check_is_a_question_in_plain_words(built):
+    """The page is for someone who has never heard of AB 481."""
+    jargon = re.compile(r"\b(UAS|governing body|type 1|subdivision|instrument|element|adopted policy|in the policy|named since)\b|§", re.I)
+    for e in built[0]["elements"]:
+        assert e["label"].endswith("?") != (e["tier"] == "flag"), e["id"]  # a flag is a sign to look at, not a question
+        assert e["explain"].endswith("."), e["id"]
+        text = f"{e['label']} {e['explain']}".replace("{body}", "City Council")
+        assert not jargon.search(text) and "{" not in text, (e["id"], text)
+
+
+# --- pictures ----------------------------------------------------------------
+
+def test_every_cited_page_has_a_saved_picture(built):
+    """A cite opens our picture of the page. Run scripts/ab481_pages.py after citing a new page."""
+    want = set()
+    for key, rec in store.load_agencies().items():
+        for f, (src, page) in pages.wanted(rec).items():
+            assert (ROOT / "docs" / f).is_file(), f"no picture of {src['id']} p. {page}: run scripts/ab481_pages.py"
+            want.add(f)
+            if src["id"] in built[1][key]["sources"]:
+                assert built[1][key]["sources"][src["id"]]["pages"][str(page)] == f
+    assert {str(p.relative_to(ROOT / "docs")) for p in pages.OUT.glob("*.webp")} == want
+
+
+def test_cited_pages():
+    rec = {"sources": [{"id": "doc", "archive": {"sha256": "ab" * 32}}, {"id": "web"}],
+           "results": [{"evidence": [{"source": "doc", "page": 8, "quote": "x"}, {"source": "doc"}, {"source": "web", "page": 1}]}],
+           "policy_versions": [{"equipment_listed": [{"source": "doc", "page": 9}]}]}
+    assert pages.cited_pages(rec) == {("doc", 8), ("doc", 9), ("web", 1)}
+    # No fixed file, no picture: a web page's bytes can change under the same address.
+    assert set(pages.wanted(rec)) == {f"img/ab481/pages/{'ab' * 6}-p{n}.webp" for n in (8, 9)}
+    # Nor for a page the record says to link to only.
+    rec["sources"][0]["archive"]["no_picture"] = [9]
+    assert set(pages.wanted(rec)) == {f"img/ab481/pages/{'ab' * 6}-p8.webp"}
+
+
+def test_thumbnails_share_one_size():
+    def drone(w, h):
+        im = Image.new("RGBA", (1000, 800), (0, 0, 0, 0))
+        ImageDraw.Draw(im).rectangle((100, 100, 100 + w, 100 + h), fill=(40, 40, 40, 255))
+        return thumbnail(im)
+
+    small, large = drone(90, 60), drone(810, 540)
+    assert small.size == large.size == CANVAS
+    a, b = (sum(im.getchannel("A").histogram()[128:]) for im in (small, large))
+    assert abs(a - b) < 0.05 * b
+    with pytest.raises(ValueError, match="background"):
+        thumbnail(Image.new("RGB", (100, 100)))
+    for f in (ROOT / "docs" / "img" / "ab481").glob("*.webp"):
+        assert Image.open(f).size == CANVAS, f.name
+
+
+# --- FAA waivers -------------------------------------------------------------
+
+def test_waiver_terms_name_the_waiver_they_are_in():
+    """The two waivers differ, so a term only one has must say which."""
+    old, new = "91.113-2025-00163", "91.113-2026-00187"
+    held = [{"waiver_number": n, "issued": "2026-01-01"} for n in (old, new)]
+    both = rep.waiver_terms(held)[0]
+    only = {t["text"]: t.get("only") for t in both["allows"] + both["requires"]}
+    assert next(v for k, v in only.items() if "up to 4 drones" in k) == [new]
+    assert next(v for k, v in only.items() if "3 miles" in k) == [old]
+    assert next(v for k, v in only.items() if "200 feet" in k) is None
+    alone = rep.waiver_terms(held[:1])[0]
+    assert not any("up to 4 drones" in t["text"] or "only" in t for t in alone["allows"] + alone["requires"])
+    assert rep.waiver_terms([{"waiver_number": "not-read", "issued": "2026-01-01"}]) == []
+
+
+def test_waiver_terms_are_for_waivers_we_hold():
+    held = {w["waiver_number"] for rows in rep.load_waivers().values() for w in rows}
+    for t in json.loads(rep.WAIVER_TERMS.read_text())["terms"]:
+        assert set(t["waivers"]) <= held
+        for i in t["allows"] + t["requires"]:
+            assert i["provisions"] and set(i["provisions"]) <= set(t["waivers"]), i["text"]

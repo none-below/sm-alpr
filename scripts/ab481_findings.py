@@ -17,9 +17,11 @@ nothing here is ever stored:
                               its models were approved
   use_within_approval         flights by models nobody had approved
   approval_by_ordinance       the instrument each approval used
+  posted_policy_not_approved  policy text the agency posts that no approval names
   report_on_time              days from the approval or the last report
   report_quantity_possessed   whether each line of a report names one model
-                              and a number
+                              and a number, and whether it leaves out equipment
+                              other records name
 
 "Not approved" is a claim that something is missing, so it takes a full search
 of the governing body's records (kind approval in negatives.json) that runs up
@@ -37,6 +39,9 @@ LAW_IN_FORCE = "2022-01-01"  # AB 481 (Stats. 2021, ch. 406) took effect
 SEEKING = {"2576a_request", "grant", "donation", "rfp", "quote", "proposal_response", "contract", "purchase",
            "lease", "loan", "trial", "demo", "delivery"}
 ORDINANCE = {"ordinance", "urgency_ordinance"}
+# What a sighting says: the agency had it, or had agreed to get it.
+HOLDING = {"has", "unit", "flights", "delivery", "loan", "lease", "trial", "demo"}
+ORDERING = {"contract", "purchase", "donation"}
 
 
 def result_key(r: dict) -> tuple:
@@ -107,6 +112,24 @@ def plain_cites(items) -> list[dict]:
 
 def adopted_events(rec: dict) -> list[dict]:
     return sorted((a for a in rec.get("approval_events", []) if a.get("adopted")), key=lambda a: a["adopted"])
+
+
+def voted_versions(rec: dict) -> set[str]:
+    """The policy versions an approval names. A version's `stage` only says what kind of
+    document it is, so a vote found later settles this without touching the version."""
+    return {a["policy_version"] for a in adopted_events(rec) if a.get("policy_version")}
+
+
+def without_vote(rec: dict) -> list[dict]:
+    """Policy text the agency has posted that no approval names, oldest first."""
+    return sorted((p for p in rec.get("policy_versions", []) if p["stage"] == "posted" and p["id"] not in voted_versions(rec)),
+                  key=lambda p: p["date"])
+
+
+def newest_without_vote(rec: dict) -> dict | None:
+    """The posted text that is newer than every approval, if there is any."""
+    last = max((a["adopted"] for a in adopted_events(rec)), default="")
+    return next((p for p in reversed(without_vote(rec)) if p["date"] > last), None)
 
 
 def approved_lines(a: dict, rec: dict) -> list[dict]:
@@ -223,7 +246,8 @@ def calculate(rec: dict, *, rubric: dict, catalog: dict, grades: dict) -> list[d
                 and last_day((s.get("window") or {}).get("to") or "0000") >= last_day(on)[:10]]
 
     # Where the approved lists are printed, for a claim that they leave something out.
-    policies = [p for p in rec.get("policy_versions", []) if p["stage"] == "adopted"]
+    voted = voted_versions(rec)
+    policies = [p for p in rec.get("policy_versions", []) if p["stage"] == "adopted" or p["id"] in voted]
     lists = [cite_of(p["equipment_listed"][0], p["sources"]) for p in policies if p.get("equipment_listed")]
     if not lists:
         lists = [a["cite"] for a in approved.values()]
@@ -260,7 +284,7 @@ def calculate(rec: dict, *, rubric: dict, catalog: dict, grades: dict) -> list[d
             if el["group"] == "policy" and el["grain"] == "equipment_type":
                 for m in unlisted:
                     add(el["id"], {"type": m}, "not_met", lists or policies[0]["sources"],
-                        notes=f"The model is in no version of the policy.{' ' + class_text if class_text else ''}")
+                        notes=f"The approved policy doesn't list this model.{' ' + class_text if class_text else ''}")
 
     def standing(m: str, start: str, end: str, element: str):
         """True: approved by `start`. False: not approved by `end`. None: can't tell."""
@@ -309,13 +333,30 @@ def calculate(rec: dict, *, rubric: dict, catalog: dict, grades: dict) -> list[d
                 searches=searched("policy_approved", d["to"]),
                 notes=f"No approval covered the {series((name(m) for m in bad), 'or the')} when it was flown.")
 
+    # Policy text the agency posts that no approval names. The approval still stands for
+    # the text it adopted, so that finding says which text that was.
+    posted = without_vote(rec)
+    unvoted = {p["id"]: searched("posted_policy_not_approved", p["date"]) for p in posted}
+    for p in posted:
+        looks = unvoted[p["id"]]
+        add("posted_policy_not_approved", {"id": p["id"]}, "met" if looks else "indeterminate",
+            [*p["sources"], *(c for q in policies for c in q["sources"][:1])], searches=looks,
+            notes=(f"We found no vote by the {body} on this version. " if looks
+                   else f"No approval on file names this version. {unsearched} ") + p.get("differs", ""))
+    current = newest_without_vote(rec)
+
+    last = adopted_events(rec)[-1:]
     for a in rec.get("approval_events", []):
         how = a["instrument"]
+        note = "" if how in ORDINANCE or how == "unknown" else f"Approved by {how.replace('_', ' ')}."
+        if current and unvoted[current["id"]] and a in last:
+            note = (f"{note} This is about the version approved on {us_date(a['adopted'])}. The agency now posts "
+                    f"a version with different wording, and we found no vote on it.").strip()
         add("approval_by_ordinance", {"id": a["id"]},
             "met" if how in ORDINANCE else "indeterminate" if how == "unknown" else "not_met",
             [(a.get("said_by") or {}).get("instrument")] if (a.get("said_by") or {}).get("instrument")
             else a.get("sources", []), facts={"instrument": how, **({"number": a["number"]} if a.get("number") else {})},
-            notes="" if how in ORDINANCE or how == "unknown" else f"Approved by {how.replace('_', ' ')}.")
+            notes=note)
 
     for g in report_gaps(rec):
         r, late = g["report"], g["date"] > g["due"]
@@ -335,14 +376,46 @@ def calculate(rec: dict, *, rubric: dict, catalog: dict, grades: dict) -> list[d
         blank = [ln for ln in lines if ln["type"] and not isinstance(ln.get("quantity"), int)]
         notes = []
         if vague:
-            notes.append(f"{series(map(quoted, vague))} {'does' if len(vague) == 1 else 'do'}n't name one model.")
+            notes.append(f"{series(map(quoted, vague))} {'does' if len(vague) == 1 else 'do'}n't say exactly which model.")
         if blank:
             notes.append(f"No number is given for {series(map(quoted, blank))}.")
         bad = len(vague) + len(blank)
+        gone, ordered, newer = unreported(r, rec, seen)
+        if gone:
+            notes.append(f"It leaves out the {series(name(m) for m in gone)}, which other records show the agency had that year.")
+        for m, s in ordered.items():
+            notes.append(f"It doesn't list the {name(m)}, which the {us_date(s['date'])} {s['what'].replace('_', ' ')} covers.")
+        if newer:
+            told = series(f"{str(s['n']) + ' ' if s['n'] else ''}{name(m)}" for m, s in newer.items())
+            notes.append(f"Records from after this report also name {told}, which the next report should count.")
         add("report_quantity_possessed", {"id": r["id"]},
-            "met" if not bad else "not_met" if bad == len(lines) else "partial",
-            [cite_of(ln, r["sources"]) for ln in lines], notes=" ".join(notes))
+            "met" if not bad and not gone else "not_met" if bad == len(lines) else "partial",
+            [*(cite_of(ln, r["sources"]) for ln in lines), *(s["cite"] for x in (gone, ordered, newer) for s in x.values())],
+            notes=" ".join(notes))
     return out
+
+
+def unreported(r: dict, rec: dict, seen: list[dict]) -> tuple[dict, dict, dict]:
+    """Models other records name that a report doesn't list, each with the record:
+    held during the report's year; under a purchase from the year before, so due by then
+    though nothing shows it arrived; and, for the latest report, held since."""
+    listed = {m for ln in r.get("equipment_reported", []) for m in candidates(ln)}
+    start, end = f"{r['year']}-01-01", f"{r['year']}-12-31"
+    out = [s for s in seen if len(s["models"]) == 1 and s["models"][0] not in listed]
+
+    def pick(rows):
+        got: dict[str, dict] = {}
+        for s in rows:
+            got.setdefault(s["models"][0], s)
+        return got
+
+    gone = pick(s for s in out if s["what"] in HOLDING and first_day(s["date"]) >= start and last_day(s["date"]) <= end)
+    ordered = pick(s for s in out if s["what"] in ORDERING and s["models"][0] not in gone
+                   and f"{r['year'] - 1}-01-01" <= first_day(s["date"]) < start)
+    on = report_date(r, rec)
+    latest = on and r["year"] == max(x["year"] for x in rec["annual_reports"])
+    newer = pick(s for s in out if latest and s["what"] in HOLDING and first_day(s["date"]) > on)
+    return gone, ordered, newer
 
 
 def combine(oks) -> str:
@@ -364,7 +437,8 @@ def findings(rec: dict, **kw) -> list[dict]:
 
 def override_errors(rec: dict, **kw) -> list[str]:
     """A typed finding on a point the documents already settle has to say why it
-    overrules them; one that claims to overrule something has to have a target."""
+    overrules them; one that claims to overrule something has to have a target. One that
+    rests on a posted policy having no vote is out of date once there is a vote or a newer text."""
     done = {result_key(r) for r in calculate(rec, **kw)}
     out = []
     for r in rec.get("results", []):
@@ -373,6 +447,9 @@ def override_errors(rec: dict, **kw) -> list[str]:
             out.append(f"{where}: this is calculated from the documents. Remove it, or say why it's wrong in overrides")
         elif result_key(r) not in done and r.get("overrides"):
             out.append(f"{where}: has overrides, but nothing is calculated for it")
+        if (pid := r.get("assumes_no_vote_on")) and pid != (newest_without_vote(rec) or {}).get("id"):
+            out.append(f"{where}: was written when {pid} was the newest posted policy and had no vote. "
+                       "That changed, so read the documents again and update it")
     return out
 
 

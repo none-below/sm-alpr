@@ -156,6 +156,10 @@ class _Assembly:
                     continue
             elif field in CITE_FIELDS:
                 value.setdefault("source", src)
+            elif field == "authorized_uses":
+                for passage in value:
+                    for c in passage["text"]:
+                        c.setdefault("source", src)
             elif field == "hearings":
                 entry.setdefault(field, []).extend(value)
                 continue
@@ -425,6 +429,12 @@ def check_agency(
         ref(p.get("approved_by"), "approval_events", w)
         ref(p.get("supersedes"), "policy_versions", w)
         listings(p.get("equipment_listed"), w)
+        for u in p.get("authorized_uses", []):
+            cites(u["text"], w)
+            text = " ".join(" ".join(x["quote"] for x in u["text"]).split())
+            for phrase in (*u["uses"], *u.get("conditions", []), *([u["open_ended"]] if "open_ended" in u else [])):
+                if phrase not in text:
+                    c.err(f"{w}: authorized_uses {phrase!r} is not in the text it quotes")
 
     for a in rec.get("approval_events", []):
         w = f"approval_event {a['id']}"

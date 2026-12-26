@@ -222,7 +222,13 @@
             "wayback": {"$ref": "#/$defs/url"},
             "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
             "bytes": {"type": "integer"},
-            "fetched": {"$ref": "#/$defs/day"}
+            "fetched": {"$ref": "#/$defs/day"},
+            "no_picture": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {"type": "integer"},
+              "description": "Cited pages we link to but don't save a picture of, because they show more than we need to repeat, such as a person's contact details."
+            }
           }
         },
         "file_dates": {
@@ -294,7 +300,14 @@
       "required": ["id", "stage", "sources"],
       "properties": {
         "id": {"$ref": "#/$defs/id"},
-        "stage": {"enum": ["proposed", "adopted"]},
+        "stage": {
+          "enum": ["proposed", "adopted", "posted"],
+          "description": "What the document is. adopted: the text attached to an approval. posted: text the agency published as its policy, with different wording. Whether a posted version was ever voted on is worked out from the approvals, never from this."
+        },
+        "differs": {
+          "type": "string",
+          "description": "For a posted version: what it changes from the approved one, in plain sentences for the page."
+        },
         "title": {"type": "string"},
         "number": {"type": "string", "description": "The agency's policy number, e.g. 'Policy 709'."},
         "date": {"$ref": "#/$defs/date", "description": "Date on the document."},
@@ -306,6 +319,22 @@
         "said_by": {"$ref": "#/$defs/said_by"},
         "equipment_listed": {"$ref": "#/$defs/listings", "description": "Every equipment line, as written."},
         "class_wide_text": {"type": "string", "description": "One sentence for the page, when parts of the policy are written for a whole class rather than per model: which parts, and what the agency may say they cover. Shown with every finding that a model is missing from the policy."},
+        "authorized_uses": {
+          "description": "What the policy says equipment may be used for (§ 7070(d)(2)), one entry per passage. Every phrase is the policy's own words, and must be in text.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["category", "uses", "text"],
+            "properties": {
+              "category": {"type": "string", "pattern": "^c[0-9]{1,2}$", "description": "The § 7070(c) paragraph the passage covers, e.g. 'c1' for drones."},
+              "uses": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string"}, "description": "Each use it names."},
+              "conditions": {"type": "array", "uniqueItems": true, "items": {"type": "string"}, "description": "Limits it puts on every use."},
+              "open_ended": {"type": "string", "description": "The words that leave room for uses it doesn't name ('may include but are not limited to'). Leave out if the list is closed."},
+              "text": {"allOf": [{"$ref": "#/$defs/cites"}, {"minItems": 1, "items": {"required": ["source", "page", "quote"]}}], "description": "The passage itself, one cite per page, in order."}
+            }
+          }
+        },
         "notes": {"type": "string"}
       }
     },
@@ -580,6 +609,7 @@
         "checked": {"$ref": "#/$defs/day"},
         "calculated": {"const": true, "description": "Set by ab481_findings.py on findings worked out from the documents. Never typed."},
         "overrides": {"type": "string", "description": "On a typed finding for a point the documents settle: why the calculated answer is wrong here."},
+        "assumes_no_vote_on": {"$ref": "#/$defs/id", "description": "On a typed finding that rests on a posted policy version having no vote: that version's id. The check fails once an approval or a newer posted version changes that, so the finding gets read again."},
         "notes": {"type": "string"}
       }
     }

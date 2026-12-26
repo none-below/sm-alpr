@@ -280,6 +280,9 @@ BREAKS = [
      "is in meetings, expected sources"),
     # Shape errors come from the JSON Schema, in the file or once assembled.
     ("bad date", RENEWAL_MEETING, lambda f: f["meeting"].update(date="4/21/2025"), "meeting/date"),
+    ("a use the policy doesn't name", "documents/2022-04-18-ordinance-2022-05.json",
+     lambda f: says(f, "policy_versions")["authorized_uses"][0]["uses"].append("watching a protest"),
+     "'watching a protest' is not in the text it quotes"),
     ("unknown field", "agency.json", lambda f: f["agency"].update(slug="x"), "Additional properties"),
     ("unknown field in what a document says", REPORT,
      lambda f: says(f, "annual_reports").update(sent="yes"), "annual_reports/report-cy2024: Additional properties"),

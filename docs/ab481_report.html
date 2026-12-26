@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>AB 481 report: police drones and military equipment</title>
+<title>Police drones: approved and reported (AB 481)</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="What a California police agency was approved to have under AB 481, the military equipment law, next to what its own records show it has.">
+<meta name="description" content="How many drones a California police agency was approved to have, next to how many its own records show it has.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://gc.zgo.at https://none-below.goatcounter.com;">
 <link rel="stylesheet" href="css/shared.css">
 <style>
@@ -31,16 +31,21 @@
   .small { font-size: 9.5pt; }
   .lede { font-size: 13pt; line-height: 1.4; margin: 10px 0 16px 0; }
 
-  /* One icon per drone, all the same size, so a row's length is its count. The mark
-     in the middle repeats the color for print and color-blind readers. */
-  .u { width: 30px; height: 30px; display: inline-block; vertical-align: top; }
-  .u.approved { color: var(--green); }
-  .u.not_approved { color: var(--red); }
-  .u.unclear { color: var(--yellow); }
-  .u.before, .u.unstated { color: var(--grey); }
-  .units { display: flex; flex-wrap: wrap; gap: 4px 12px; }
-  .ug { display: inline-flex; flex-wrap: wrap; gap: 2px; border-radius: 4px; cursor: help; }
-  .ug:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  /* One tile per drone, all the same size, so a row's length is its count. The badge
+     repeats the border color for print and color-blind readers. */
+  .tile { position: relative; display: inline-flex; width: 50px; height: 39px; box-sizing: border-box; border: 2px solid var(--grey); border-radius: 5px; background: #eef1f5; }
+  .tile img { width: 100%; height: 100%; object-fit: contain; }
+  .tile .outline { width: 100%; height: 100%; padding: 4px; box-sizing: border-box; color: #6b7280; }
+  .tile .badge { position: absolute; right: -5px; bottom: -5px; width: 15px; height: 15px; }
+  .tile.approved { border-color: var(--green); }
+  .tile.not_approved { border-color: var(--red); }
+  .tile.over { border-color: var(--yellow); background: #fdf0dc; }
+  .tile.before { border-style: dashed; }
+  .units { display: flex; flex-wrap: wrap; gap: 8px 14px; }
+  .ug { display: inline-flex; flex-direction: column; border-radius: 4px; cursor: help; }
+  .ug:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .tiles { display: flex; flex-wrap: wrap; gap: 5px; }
+  .cap { font-size: 8.5pt; line-height: 1.2; color: #374151; margin-top: 6px; width: min-content; min-width: max(100%, 78px); }
   .compare { border: 1px solid var(--border-light); border-radius: 6px; }
   .compare .row { display: grid; grid-template-columns: 2.05in 0.7in 1fr; gap: 14px; align-items: center; padding: 14px 16px; }
   .compare .row + .row { border-top: 1px solid var(--border-light); }
@@ -49,12 +54,18 @@
   .compare .n { font-size: 26pt; font-weight: 700; text-align: right; line-height: 1; }
   .key { display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 9.5pt; margin: 10px 0; }
   .key span { display: inline-flex; align-items: center; gap: 6px; }
-  .key .u, .overtime .u { width: 18px; height: 18px; }
+  .key .tile { width: 32px; height: 26px; }
+  .key .badge, .overtime .badge { width: 11px; height: 11px; right: -4px; bottom: -4px; }
   .overtime td { vertical-align: middle; }
-  .overtime .units { gap: 3px 8px; }
-  .overtime .ug { gap: 1px; }
+  .overtime .units { gap: 6px 9px; }
+  .overtime .tiles { gap: 3px; }
+  .overtime .tile { width: 32px; height: 25px; border-width: 1.5px; border-radius: 4px; }
+  .overtime .tile .outline { padding: 2px; }
   .overtime td.num { font-weight: 700; }
   .tip { position: absolute; z-index: 20; max-width: 280px; background: #111827; color: white; font-size: 9.5pt; line-height: 1.35; padding: 7px 10px; border-radius: 5px; pointer-events: none; }
+  .tip.wide { max-width: min(440px, calc(100vw - 40px)); }
+  .tip.wide div + div { margin-top: 6px; }
+  tr[data-tip]:hover { background: #f8fafc; }
 
   .dot { display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; border-radius: 50%; color: white; font-size: 11px; font-weight: 700; line-height: 1; flex: 0 0 auto; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
   .dot.green { background: var(--green); } .dot.yellow { background: var(--yellow); }
@@ -68,9 +79,32 @@
   td.date { white-space: nowrap; font-variant-numeric: tabular-nums; }
   .sub { color: var(--muted); font-size: 9pt; }
   .scroll { overflow-x: auto; }
-  .photo { width: 72px; height: 54px; object-fit: cover; border-radius: 4px; display: block; background: #eef0f2; }
-  .photo.none { display: flex; align-items: center; justify-content: center; color: #b6bcc4; }
-  .photo.none .u { width: 34px; height: 34px; color: #b6bcc4; }
+  td.pic { width: 88px; }
+  .photo { width: 80px; height: 60px; object-fit: contain; border-radius: 4px; display: block; background: #eef1f5; }
+  .photo.none { display: flex; align-items: center; justify-content: center; color: #9aa3ae; }
+  .photo.none .outline { width: 40px; height: 40px; }
+  .statute { margin: 8px 0 10px; font-size: 10pt; color: #374151; }
+  .nowrap { white-space: nowrap; }
+  .short { border: 1px solid var(--border-light); border-left: 4px solid var(--accent); border-radius: 6px; background: #f8fafc; padding: 10px 16px; }
+  .short h2 { border: none; margin: 0; padding: 0; font-size: 12pt; }
+  .short ol { margin: 6px 0; padding-left: 22px; }
+  .short li { margin: 4px 0; }
+  .terms { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 24px; }
+  .terms ul { margin: 4px 0; padding-left: 18px; font-size: 10pt; }
+  .terms li { margin: 4px 0; }
+
+  .viewer { width: min(900px, 94vw); max-width: none; max-height: 92vh; box-sizing: border-box; border: none; border-radius: 8px; padding: 16px 18px; overflow: auto; font-size: 11pt; line-height: 1.4; }
+  .viewer::backdrop { background: rgba(0, 0, 0, 0.55); }
+  .vhead { display: flex; justify-content: space-between; gap: 16px; align-items: flex-start; }
+  .viewer button { font: inherit; font-size: 10pt; padding: 5px 11px; border: 1px solid #d1d5db; border-radius: 6px; background: white; cursor: pointer; }
+  .viewer button:disabled { color: #9ca3af; cursor: default; }
+  .vnav { display: flex; gap: 12px; align-items: center; font-size: 10pt; color: var(--muted); margin: 8px 0; }
+  .said { margin: 8px 0; font-size: 10pt; background: #fffbeb; border: 1px solid #fde68a; border-radius: 6px; padding: 6px 12px; }
+  .said summary { cursor: pointer; font-weight: 600; }
+  .said ul { margin: 4px 0; padding-left: 18px; }
+  .vpic { overflow: auto; border: 1px solid var(--border-light); margin-top: 8px; }
+  .vpic img { display: block; width: 100%; cursor: zoom-in; }
+  .vpic.big img { width: auto; max-width: none; cursor: zoom-out; }
   .tag { display: inline-block; font-size: 8pt; font-weight: 600; padding: 0 6px; border-radius: 3px; background: #f3f4f6; color: #374151; border: 1px solid #e5e7eb; white-space: nowrap; }
   .bar { height: 8px; background: #2a78d6; border-radius: 0 4px 4px 0; min-width: 2px; }
   .purposes { width: auto; min-width: 60%; }
@@ -100,7 +134,10 @@
     .page { padding: 20px 14px; }
     .compare .row { grid-template-columns: 1fr auto; }
     .compare .units { grid-column: 1 / -1; }
-    .u { width: 26px; height: 26px; }
+    .units { gap: 8px 10px; }
+    .terms { grid-template-columns: 1fr; }
+    td.pic { width: 56px; }
+    .photo { width: 52px; height: 39px; }
     .overtime thead { display: none; }
     .overtime tr { display: grid; grid-template-columns: 1fr auto; border-bottom: 1px solid var(--border-light); padding: 6px 0; }
     .overtime td { border: none; padding: 2px 4px; }
@@ -108,13 +145,13 @@
     .overtime td.num { grid-column: 2; grid-row: 1; }
     .overtime td.what, .overtime td.icons { grid-column: 1 / -1; }
     details.el > summary { flex-wrap: wrap; }
-    .law, .pic { display: none; }
+    .law { display: none; }
   }
   @media print {
     body { background: white; padding: 0; }
     .toolbar { display: none; }
     .page { box-shadow: none; max-width: none; padding: 0; }
-    .u { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+    .tile { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
     .compare .row, tr, .finding { break-inside: avoid; }
   }
 </style>
@@ -122,17 +159,18 @@
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
-    <g id="airframe">
+    <symbol id="drone" viewBox="0 0 32 32">
       <path d="M6 6 26 26M26 6 6 26" stroke="currentColor" stroke-width="1.8"/>
       <g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="6" cy="6" r="4.6"/><circle cx="26" cy="6" r="4.6"/><circle cx="6" cy="26" r="4.6"/><circle cx="26" cy="26" r="4.6"/></g>
-      <rect x="8" y="8" width="16" height="16" rx="5" stroke="currentColor" stroke-width="1.6"/>
-    </g>
-    <symbol id="u-approved" viewBox="0 0 32 32"><use href="#airframe" fill="currentColor"/><path d="M11.8 16.4l3 3 5.6-6.2" fill="none" stroke="#fff" stroke-width="2.6"/></symbol>
-    <symbol id="u-not_approved" viewBox="0 0 32 32"><use href="#airframe" fill="currentColor"/><path d="M12.3 12.3l7.4 7.4M19.7 12.3l-7.4 7.4" fill="none" stroke="#fff" stroke-width="2.6"/></symbol>
-    <g id="q"><path d="M13 14c0-4.4 6-4.2 6-.6 0 2.3-3 2.2-3 4.4M16 19.8v1.6" fill="none" stroke="#fff" stroke-width="2.3"/></g>
-    <symbol id="u-unclear" viewBox="0 0 32 32"><use href="#airframe" fill="currentColor"/><use href="#q"/></symbol>
-    <symbol id="u-unstated" viewBox="0 0 32 32"><use href="#airframe" fill="currentColor"/><use href="#q"/></symbol>
-    <symbol id="u-before" viewBox="0 0 32 32"><use href="#airframe" fill="#fff"/></symbol>
+      <rect x="9" y="9" width="14" height="14" rx="4.5" fill="currentColor"/>
+    </symbol>
+    <symbol id="b-approved" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7.4" fill="#059669" stroke="#fff" stroke-width="1.2"/><path d="M4.8 8.3l2.2 2.2 4.2-4.7" fill="none" stroke="#fff" stroke-width="1.9"/></symbol>
+    <symbol id="b-not_approved" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7.4" fill="#dc2626" stroke="#fff" stroke-width="1.2"/><path d="M5.3 5.3l5.4 5.4M10.7 5.3l-5.4 5.4" fill="none" stroke="#fff" stroke-width="1.9"/></symbol>
+    <g id="q"><path d="M5.9 6.6c0-3 4.3-2.9 4.3-.3 0 1.6-2.1 1.5-2.1 3M8.1 11v1.3" fill="none" stroke="#fff" stroke-width="1.7"/></g>
+    <symbol id="b-over" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7.4" fill="#d97706" stroke="#fff" stroke-width="1.2"/><path d="M8 4.5v7M4.5 8h7" fill="none" stroke="#fff" stroke-width="1.9"/></symbol>
+    <symbol id="b-unclear" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7.4" fill="#8b939e" stroke="#fff" stroke-width="1.2"/><use href="#q"/></symbol>
+    <symbol id="b-unstated" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7.4" fill="#8b939e" stroke="#fff" stroke-width="1.2"/><use href="#q"/></symbol>
+    <symbol id="b-before" viewBox="0 0 16 16"></symbol>
   </defs>
 </svg>
 <div class="toolbar">
