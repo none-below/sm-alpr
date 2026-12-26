@@ -48,11 +48,15 @@
       .toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
   }
 
-  // The newest waiver in force on a date. `waivers` is newest first.
-  const waiverOn = (waivers, iso) => waivers.find((w) => w.issued <= iso && !(w.expires && w.expires < iso)) || null;
-
-  const NONE = (what) => `A "no responsive records" answer would mean ${what}.`;
   const CLOSE = "Please provide the records electronically, in their native format where there is one. If you withhold any record or part of one, please identify the legal authority for each withholding. If there is a charge, please tell me the amount before doing the work.";
+
+  // Most records staff have never seen these documents, so each item says what one
+  // might look like. HINTS keeps the examples from being read as limits.
+  // Sources, checked 2026-12-25: every waiver on the FAA list names this address
+  // for near-miss reports; faa.gov gives it for waiver applications (Form 7711-2)
+  // and the phone number for SGI; FAA certificates give the NOTAM number.
+  const FAA_EMAIL = "9-AVS-AFS-750-91.113Waivers@faa.gov";
+  const HINTS = "The examples show what each record might look like. They don't limit the request, so please include any record that fits an item, in whatever form it's kept. The person who runs the drone program will probably recognize most of these.";
 
   function sign(f) {
     return ["Thank you,", [f.name || "[YOUR NAME]", f.contact].filter(Boolean).join("\n")];
@@ -66,50 +70,38 @@
   // f: agency, law, name, contact. w: {number} or null. c: its conditions or null.
   function requestA(f, w, c) {
     const { agency, law } = opening(f);
+    const under = (k) => `under Special Provision ${c[k].sp} of that waiver`;
+    const cite = w && c;
     const items = [
-      "Each FAA certificate of waiver or authorization (FAA Form 7711-1) and each other FAA airspace authorization the agency has held for drone operations, current or expired, including attachments and operating-area maps.",
-      "The application submitted to the FAA for each record in item 1.",
+      `Each FAA certificate of waiver or authorization (FAA Form 7711-1) and each other FAA airspace authorization the agency has held for drone operations, current or expired, including attachments and operating-area maps.${cite ? ` This includes any separate authorization obtained under Special Provision ${c.grid.sp} of Waiver No. ${w.number}, which would be a different document from the waiver itself.` : ""} For example, a PDF titled "Certificate of Waiver or Authorization" or "Certificate of Authorization", often with a number ending in COA, or an approval from the FAA's DroneZone website.`,
+      `The application submitted to the FAA for each record in item 1. For example, FAA Form 7711-2 and the email that sent it to ${FAA_EMAIL}, or a printout from the FAA's online application system (CAPS).`,
     ];
-    const why = [];
-    const no = w && c ? `Waiver No. ${w.number}` : "";
-    if (no) {
-      why.push(`Item 1 rests on Special Provision ${c.grid.sp} of ${no}: "${c.grid.q}". If the only record produced for item 1 is the waiver itself, that would mean the agency holds no separate FAA authorization to fly above the published facility-map altitudes.`);
-      const required = [
-        ["pilots", `The current list of pilots used in operations under ${no}.`],
-        ["drones", `The current list of drones, by registration number, used in operations under ${no}.`],
-        ["time", `The record of flight times under ${no}, including the monthly totals.`],
-      ];
-      for (const [k, item] of required) {
-        if (!c[k]) continue;
-        items.push(item);
-        why.push(`Item ${items.length} rests on Special Provision ${c[k].sp}: "${c[k].q}". ${NONE("this required record does not exist")}`);
-      }
-      if (c.report) items.push(`Each report or log entry made under Special Provision ${c.report.sp} of ${no} about a drone coming within 500 feet of an occupied aircraft, or about a loss of control.`);
-    }
-    items.push("The airspace and geofence settings currently in effect for the agency's drones and docks, including any that apply FAA facility-map altitudes (an export, screenshot, configuration record, or more than one).");
+    if (cite && c.pilots) items.push(`The current list of pilots kept ${under("pilots")}. For example, a spreadsheet, a roster, or a screenshot from the drone software.`);
+    if (cite && c.drones) items.push(`The current list of drones, by registration number, kept ${under("drones")}. For example, a spreadsheet, an equipment inventory, or FAA registration certificates.`);
+    if (cite && c.time) items.push(`The record of flight times kept ${under("time")}, including the monthly totals. For example, a flight log, a spreadsheet, or a report from the drone software.`);
+    if (cite && c.report) items.push(`Each report or log entry made ${under("report")} about a drone coming within 500 feet of an occupied aircraft, or about a loss of control. For example, an email to ${FAA_EMAIL}, or a note in a flight log.`);
+    items.push("The airspace and geofence settings currently in effect for the agency's drones and docks, including any that apply FAA facility-map altitudes. For example, an export or screenshots of the settings pages in the drone software.");
     return [
-      `Under ${law}, I request the following records about drone operations by the ${agency}.`,
-      ...items.map((t, i) => `${i + 1}. ${t}`), ...why, CLOSE, ...sign(f),
+      `Under ${law}, I request the following records about drone operations by the ${agency}.`, HINTS,
+      ...items.map((t, i) => `${i + 1}. ${t}`), CLOSE, ...sign(f),
     ].join("\n\n");
   }
 
-  // day: ISO date of the flights. w/c: the waiver in force that day, or null.
-  function requestB(f, day, ids, w, c) {
+  // day: ISO date of the flights. ids: flight IDs from that day, if any.
+  function requestB(f, day, ids) {
     const { agency, law } = opening(f);
     const on = prettyDate(day) || "[DATE]";
     const known = (ids || "").split(/[\s,;]+/).filter(Boolean);
     const out = [
       `Under ${law}, I request the following records about every drone flight by the ${agency} on ${on}.${known.length ? ` The agency's published flight list includes ${known.length === 1 ? "this flight" : "these flights"}: ${known.join("; ")}.` : ""}`,
-      "1. The flight log for each flight, including timestamped position and altitude, in its native electronic format.",
-      "2. Each notification the agency sent to an air traffic control facility or any other FAA office about any of these flights, and any reply.",
-      "3. Each Special Governmental Interest (SGI) request the agency submitted to the FAA for any of these flights, and the FAA's response.",
-      `4. Each NOTAM request the agency made for drone operations on ${on}, and the NOTAM issued in response.`,
+      HINTS,
+      "1. The flight log for each flight, including timestamped position and altitude, in its native electronic format. For example, a file exported from the drone software.",
+      "2. Each notification the agency sent to an air traffic control facility or any other FAA office about any of these flights, and any reply. For example, an email or text to an airport control tower, or a note of a phone call in a flight log or dispatch record.",
+      "3. Each Special Governmental Interest (SGI) request the agency submitted to the FAA for any of these flights, and the FAA's response. An SGI is an emergency approval. For example, an online form, an email, notes of a call to the FAA's System Operations Support Center (202-267-8276), or the approval that came back.",
+      `4. Each NOTAM request the agency made for drone operations on ${on}, and the NOTAM issued in response. A NOTAM is a public notice to pilots. For example, a confirmation from Flight Service, or notes of a call to 1-877-487-6867.`,
     ];
-    if (w && c && c.sgi && prettyDate(day)) {
-      out.push(`Item 3 rests on Special Provision ${c.sgi.sp} of Waiver No. ${w.number}, which sends emergency flights beyond the waiver's limits through the FAA's Special Governmental Interest process. ${NONE("the agency did not request that approval for any of these flights")}`);
-    }
     return [...out, CLOSE, ...sign(f)].join("\n\n");
   }
 
-  root.DroneWaiverText = { LAWS, kind, lawFor, prettyDate, waiverOn, requestA, requestB };
+  root.DroneWaiverText = { LAWS, kind, lawFor, prettyDate, requestA, requestB };
 })(typeof window !== "undefined" ? window : globalThis);
