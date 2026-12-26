@@ -38,10 +38,10 @@ new capture to <mirror>/cdx/added.txt (timestamp, URL, type, 200) and run again.
 The list holds the meetings the Archive saw, which may not be all of them. Many of
 these bodies also post video on Granicus, whose index page isn't blocked and lists
 every meeting. Save it (https://<client>.granicus.com/ViewPublisher.php?view_id=1) and
-pass it as --also-listed: a meeting on a date the Archive has nothing for is added with
-no documents, so the search counts it as missing instead of not knowing about it. The
-meeting page's action and result columns help find a
-vote, but they are not minutes, and the search doesn't count them as minutes.
+pass it as --also-listed, with its address as --also-listed-url: a meeting on a date the
+Archive has nothing for is added with no documents, so the search counts it as missing
+instead of not knowing about it. The meeting page's action and result columns help find
+a vote, but they are not minutes, and the search doesn't count them as minutes.
 
 A capture of exactly 1 MiB (or 5 MiB) is one the Archive cut off; those are marked
 `truncated`.
@@ -219,6 +219,7 @@ def main() -> int:
     ap.add_argument("--to", required=True)
     ap.add_argument("--mirror", required=True, type=Path)
     ap.add_argument("--also-listed", type=Path, help="a saved Granicus index page of the same body's meetings")
+    ap.add_argument("--also-listed-url", help="the address that page was saved from, for the record")
     ap.add_argument("--reuse-cdx", action="store_true", help="read <mirror>/cdx/ instead of asking the Archive's index again")
     a = ap.parse_args()
     archive = Archive()
@@ -279,7 +280,7 @@ def main() -> int:
         for d in sorted(set(second) - have):
             meetings.append({"id": f"clip-{second[d]['clip'] or d}", "date": d, "time": None, "title": second[d]["title"],
                              "documents": {}, "items": []})
-        listed_from.append({"url": a.also_listed.name, "sha256": hashlib.sha256(page).hexdigest(), "rows": len(second)})
+        listed_from.append({"url": a.also_listed_url or a.also_listed.name, "sha256": hashlib.sha256(page).hexdigest(), "rows": len(second)})
         print(f"second list: {len(second)} meeting dates. Not captured: {sorted(set(second) - have)}. "
               f"Captured, not on it: {sorted(have - set(second))}")
 

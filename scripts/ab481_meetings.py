@@ -309,6 +309,7 @@ def main() -> int:
 
     for r in rows:
         r.pop("_agenda"), r.pop("_minutes")
+        r.pop("items", None)  # a --list from Legistar has every item's title; the search is of the full texts
     today = date.today().isoformat()
     out = {
         "schema": "ab481-meeting-search/1",
