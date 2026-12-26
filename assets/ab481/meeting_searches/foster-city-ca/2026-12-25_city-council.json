@@ -1,0 +1,4446 @@
+{
+ "schema": "ab481-meeting-search/1",
+ "portal": "foster-city-ca",
+ "body": "City Council",
+ "run": "2026-12-26T05:37:03Z",
+ "window": {
+  "from": "2021-09-30",
+  "to": "2026-12-24"
+ },
+ "terms": [
+  "military equipment",
+  "AB 481",
+  "Assembly Bill 481",
+  "7070",
+  "7071",
+  "7072",
+  "drone",
+  "UAS",
+  "UAV",
+  "unmanned",
+  "complaint",
+  "concern"
+ ],
+ "listed_from": [
+  {
+   "url": "https://fostercity.primegov.com/api/v2/PublicPortal/ListArchivedMeetings?year=2020",
+   "sha256": "3d505ff4952a8bd6d32483357fbb960f7ef5459f02abd3512d11910320d39c1b",
+   "rows": 58
+  },
+  {
+   "url": "https://fostercity.primegov.com/api/v2/PublicPortal/ListArchivedMeetings?year=2021",
+   "sha256": "12403498d7aec608cb7489ef9f5ebdcdc486af0894facad004ba01663359f172",
+   "rows": 61
+  },
+  {
+   "url": "https://fostercity.primegov.com/api/v2/PublicPortal/ListArchivedMeetings?year=2022",
+   "sha256": "e4ca26451900dbd60bda497396239f6c1a9d6338968cfa8e29c451de33ae59bc",
+   "rows": 98
+  },
+  {
+   "url": "https://fostercity.primegov.com/api/v2/PublicPortal/ListArchivedMeetings?year=2023",
+   "sha256": "e7a5098054e3ae7e4f2c6b0ae7062eb697051a3f3b818c1cf4b02efd72c79e0b",
+   "rows": 140
+  },
+  {
+   "url": "https://fostercity.primegov.com/api/v2/PublicPortal/ListArchivedMeetings?year=2024",
+   "sha256": "ad882c0c5cfc9a638d65b848b16af8646ba55d6e3a1ffa94c6e64eab19acf01d",
+   "rows": 149
+  },
+  {
+   "url": "https://fostercity.primegov.com/api/v2/PublicPortal/ListArchivedMeetings?year=2025",
+   "sha256": "72826f7e406b1b4a42f1f8119342f479cf58356dff6ce5e173f5aa63d6571764",
+   "rows": 118
+  },
+  {
+   "url": "https://fostercity.primegov.com/api/v2/PublicPortal/ListArchivedMeetings?year=2026",
+   "sha256": "65b41a5cb3a30b920904d2b7acae01926929eccc7b5e39d4b7ded18cc338e5a7",
+   "rows": 73
+  },
+  {
+   "url": "https://pub-fostercity.escribemeetings.com/MeetingsCalendarView.aspx/GetCalendarMeetings (2026)",
+   "sha256": "b426b50e9ca1846405609f2a49777010ff8cd5d8fad06ff6940d4046e7d4bb5d",
+   "rows": 114
+  }
+ ],
+ "coverage": {
+  "meetings": 169,
+  "searched": 164,
+  "missing": [
+   "2026-11-09",
+   "2026-11-16",
+   "2026-11-17",
+   "2026-12-07"
+  ],
+  "text": "native"
+ },
+ "minutes_chain": {
+  "approved_not_listed": {
+   "2022-01-09": [
+    939
+   ],
+   "2024-09-06": [
+    1086
+   ],
+   "2026-06-20": [
+    1394
+   ]
+  },
+  "listed_not_approved": [
+   "2022-01-12",
+   "2022-03-02",
+   "2022-04-21",
+   "2022-05-17",
+   "2022-11-15",
+   "2024-03-20",
+   "2025-06-09",
+   "2026-02-24",
+   "2026-11-09",
+   "2026-11-16",
+   "2026-11-16",
+   "2026-11-17",
+   "2026-12-07"
+  ]
+ },
+ "meetings": [
+  {
+   "id": 195,
+   "committee": 1,
+   "date": "2021-10-04",
+   "time": "18:30",
+   "title": "City Council Regular Meeting",
+   "documents": {
+    "Minutes": 972,
+    "Packet": 973
+   },
+   "folder": "195_2021-10-04",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "complaint": 18
+   },
+   "lines": {}
+  },
+  {
+   "id": 194,
+   "committee": 1,
+   "date": "2021-10-18",
+   "time": "18:30",
+   "title": "City Council Regular Meeting",
+   "documents": {
+    "Minutes": 967,
+    "Packet": 968
+   },
+   "folder": "194_2021-10-18",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "complaint": 59,
+    "concern": 18
+   },
+   "lines": {}
+  },
+  {
+   "id": 663,
+   "committee": 1,
+   "date": "2021-10-25",
+   "time": "17:00",
+   "title": "City Council Special Meeting",
+   "documents": {
+    "Minutes": 3312,
+    "Packet": 3313
+   },
+   "folder": "663_2021-10-25",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "complaint": 1,
+    "concern": 2
+   },
+   "lines": {}
+  },
+  {
+   "id": 193,
+   "committee": 1,
+   "date": "2021-11-01",
+   "time": "18:30",
+   "title": "City Council Regular Meeting",
+   "documents": {
+    "Minutes": 962,
+    "Packet": 963
+   },
+   "folder": "193_2021-11-01",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "drone": 1,
+    "complaint": 5,
+    "concern": 32
+   },
+   "lines": {
+    "drone": [
+     "Drone Pilot $220"
+    ]
+   }
+  },
+  {
+   "id": 192,
+   "committee": 1,
+   "date": "2021-11-15",
+   "time": "18:30",
+   "title": "City Council Regular Meeting",
+   "documents": {
+    "Minutes": 957,
+    "Packet": 958
+   },
+   "folder": "192_2021-11-15",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 5
+   },
+   "lines": {}
+  },
+  {
+   "id": 191,
+   "committee": 1,
+   "date": "2021-12-06",
+   "time": "18:30",
+   "title": "City Council Regular Meeting",
+   "documents": {
+    "Minutes": 952,
+    "Packet": 953
+   },
+   "folder": "191_2021-12-06",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "complaint": 5
+   },
+   "lines": {}
+  },
+  {
+   "id": 651,
+   "committee": 1,
+   "date": "2021-12-13",
+   "time": "18:30",
+   "title": "City Council Special Meeting",
+   "documents": {
+    "Minutes": 3252,
+    "Packet": 3253
+   },
+   "folder": "651_2021-12-13",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "UAS": 1,
+    "complaint": 18,
+    "concern": 21
+   },
+   "lines": {
+    "UAS": [
+     "Commanders, UAS Operators (DFR), Real Time Crime Center (RTCC) Staff, Incident Commanders, EOC"
+    ]
+   }
+  },
+  {
+   "id": 15,
+   "committee": 1,
+   "date": "2022-01-12",
+   "time": "08:00",
+   "title": "City Council Special Meeting",
+   "documents": {
+    "Minutes": 72,
+    "Packet": 73
+   },
+   "folder": "15_2022-01-12",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "complaint": 1,
+    "concern": 1
+   },
+   "lines": {}
+  },
+  {
+   "id": 190,
+   "committee": 1,
+   "date": "2022-01-18",
+   "time": "18:30",
+   "title": "City Council Regular Meeting",
+   "documents": {
+    "Minutes": 947,
+    "Packet": 948
+   },
+   "folder": "190_2022-01-18",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "complaint": 1,
+    "concern": 18
+   },
+   "lines": {}
+  },
+  {
+   "id": 14,
+   "committee": 1,
+   "date": "2022-01-31",
+   "time": "18:30",
+   "title": "City Council Special Meeting",
+   "documents": {
+    "Minutes": 67,
+    "Packet": 68
+   },
+   "folder": "14_2022-01-31",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "complaint": 14,
+    "concern": 12
+   },
+   "lines": {}
+  },
+  {
+   "id": 189,
+   "committee": 1,
+   "date": "2022-02-07",
+   "time": "18:30",
+   "title": "City Council Regular Meeting",
+   "documents": {
+    "Minutes": 942,
+    "Packet": 943
+   },
+   "folder": "189_2022-02-07",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 16
+   },
+   "lines": {}
+  },
+  {
+   "id": 64,
+   "committee": 1,
+   "date": "2022-02-17",
+   "time": "08:30",
+   "title": "City Council Special Meeting",
+   "documents": {
+    "Minutes": 317,
+    "Packet": 318
+   },
+   "folder": "64_2022-02-17",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 188,
+   "committee": 1,
+   "date": "2022-02-22",
+   "time": "18:30",
+   "title": "City Council Regular Meeting",
+   "documents": {
+    "Minutes": 937,
+    "Packet": 938
+   },
+   "folder": "188_2022-02-22",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 39
+   },
+   "lines": {}
+  },
+  {
+   "id": 13,
+   "committee": 1,
+   "date": "2022-02-28",
+   "time": "18:30",
+   "title": "City Council Special Meeting",
+   "documents": {
+    "Minutes": 62,
+    "Packet": 63
+   },
+   "folder": "13_2022-02-28",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 63,
+   "committee": 1,
+   "date": "2022-03-01",
+   "time": "18:30",
+   "title": "City Council Special Meeting",
+   "documents": {
+    "Minutes": 312,
+    "Packet": 313
+   },
+   "folder": "63_2022-03-01",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 662,
+   "committee": 1,
+   "date": "2022-03-02",
+   "time": "18:30",
+   "title": "City Council & Planning Commission Joint Special Meeting",
+   "documents": {
+    "Minutes": 3307,
+    "Packet": 3308
+   },
+   "folder": "662_2022-03-02",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 16,
+    "complaint": 1
+   },
+   "lines": {}
+  },
+  {
+   "id": 62,
+   "committee": 1,
+   "date": "2022-03-03",
+   "time": "18:30",
+   "title": "City Council Special Meeting",
+   "documents": {
+    "Minutes": 307,
+    "Packet": 308
+   },
+   "folder": "62_2022-03-03",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 187,
+   "committee": 1,
+   "date": "2022-03-07",
+   "time": "18:30",
+   "title": "City Council Regular Meeting",
+   "documents": {
+    "Minutes": 932,
+    "Packet": 933
+   },
+   "folder": "187_2022-03-07",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 10
+   },
+   "lines": {}
+  },
+  {
+   "id": 61,
+   "committee": 1,
+   "date": "2022-03-15",
+   "time": "18:30",
+   "title": "City Council Special Meeting",
+   "documents": {
+    "Minutes": 302,
+    "Packet": 303
+   },
+   "folder": "61_2022-03-15",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 186,
+   "committee": 1,
+   "date": "2022-03-21",
+   "time": "18:30",
+   "title": "City Council Regular Meeting",
+   "documents": {
+    "Minutes": 927,
+    "Packet": 928
+   },
+   "folder": "186_2022-03-21",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "complaint": 10,
+    "concern": 11
+   },
+   "lines": {}
+  },
+  {
+   "id": 12,
+   "committee": 1,
+   "date": "2022-03-28",
+   "time": "18:30",
+   "title": "City Council Special Meeting",
+   "documents": {
+    "Minutes": 57,
+    "Packet": 58
+   },
+   "folder": "12_2022-03-28",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 2
+   },
+   "lines": {}
+  },
+  {
+   "id": 185,
+   "committee": 1,
+   "date": "2022-04-04",
+   "time": "18:30",
+   "title": "City Council Regular Meeting",
+   "documents": {
+    "Minutes": 922,
+    "Packet": 923
+   },
+   "folder": "185_2022-04-04",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "complaint": 15,
+    "concern": 5
+   },
+   "lines": {}
+  },
+  {
+   "id": 184,
+   "committee": 1,
+   "date": "2022-04-18",
+   "time": "18:30",
+   "title": "City Council Regular Meeting",
+   "documents": {
+    "Minutes": 917,
+    "Packet": 918
+   },
+   "folder": "184_2022-04-18",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "military equipment": 282,
+    "AB 481": 22,
+    "Assembly Bill 481": 8,
+    "7070": 43,
+    "7071": 14,
+    "7072": 7,
+    "drone": 4,
+    "UAS": 7,
+    "UAV": 1,
+    "unmanned": 4,
+    "complaint": 18,
+    "concern": 31
+   },
+   "lines": {
+    "military equipment": [
+     "Acquisition and Use of Military Equipment Pursuant to Assembly Bill 481",
+     "and Government Code Section 7070 Et Seq. and Approving the Military Equipment Use Policy",
+     "ACQUISITION AND USE OF MILITARY EQUIPMENT;",
+     "APPROVE MILITARY EQUIPMENT USE POLICY",
+     "ordinance regarding Police Department acquisition and use of Military Equipment in accordance with state law, and approve the Military Equipment",
+     "Equipment in accordance with state law, and approve the Military Equipment"
+    ],
+    "AB 481": [
+     "In order to comply with AB 481 and the California Government Code, staff is",
+     "On September 30, 2021, California Assembly Bill 481 (AB 481) was signed",
+     "and 7072 were adopted to codify the requirements set forth in AB 481. The",
+     "text of AB 481 and the above-mentioned California Government Codes are",
+     "AB 481 requires a law enforcement agency to obtain the approval of its",
+     "if it determines that the military equipment meets specified standards. AB 481"
+    ],
+    "Assembly Bill 481": [
+     "Acquisition and Use of Military Equipment Pursuant to Assembly Bill 481",
+     "On September 30, 2021, California Assembly Bill 481 (AB 481) was signed",
+     " Attachment 2 - Text of California Assembly Bill 481 (AB 481)",
+     "ASSEMBLY BILL 481 AND GOVERNMENT CODE SECTION 7070 ET SEQ. AND",
+     "WHEREAS, effective January 1, 2022, Assembly Bill 481 (AB 481) (Government",
+     "Assembly Bill No. 481"
+    ],
+    "7070": [
+     "and Government Code Section 7070 Et Seq. and Approving the Military",
+     "California Government Code Section 7070 provides a list of types of",
+     "listed in Section 7070. Additionally, the Foster City Police Department",
+     "California Government Code Section 7070(d) defines a Military Equipment",
+     "reasonably cost effective. The equipment under Government Code 7070(c)",
+     "California Government Code Section 7070(e) establishes that the Police"
+    ],
+    "7071": [
+     "California Government Code Section 7071(b) requires that the Police",
+     "California Government Code Section 7071(d) stipulates that the City Council",
+     " Attachment 4 - Text of California Government Code Section 7071",
+     "Code sections 7071 et. seq.) sets forth a process by which law enforcement agencies",
+     "WHEREAS, pursuant to Government Code Section 7071(a)(1), requires that an",
+     "7071. (a) (1) A law enforcement agency shall obtain approval of the governing body, by an ordinance adopting a military"
+    ],
+    "7072": [
+     "and 7072 were adopted to codify the requirements set forth in AB 481. The",
+     " Attachment 5 - Text of California Government Code Section 7072",
+     "and 7072 to codify the requirements set forth in AB 481 including that the City Council",
+     "7072. (a) A law enforcement agency that receives approval for a military equipment use policy pursuant to Section 7071 shall",
+     "7072.",
+     "https://leginfo.legislature.ca.gov/faces/printCodeSectionWindow.xhtml?lawCode= GOV&sectionNum=7072.&op_statues;::2Q21&op_chapter=406&op_s... 1/1"
+    ],
+    "drone": [
+     "Equipment Name: Unmanned Aircraft Systems (UAS/Drones) – CA Gov’t Code §7070(c)(1)",
+     "in environments where GNSS is unavailable. The drone’s new airframe design gives it an IP43",
+     "UAS/Drones may be utilized to enhance the Department’s mission of protecting lives and property",
+     "Training Required: Prior to piloting any UAS/Drone staff members must secure an FAA Remote"
+    ],
+    "UAS": [
+     "Equipment Name: Unmanned Aircraft Systems (UAS/Drones) – CA Gov’t Code §7070(c)(1)",
+     "Quantity Owned/Sought: 4 owned (not owned by Lifespan: All UAS equipment, 5-7 years.",
+     "UAS/Drones may be utilized to enhance the Department’s mission of protecting lives and property",
+     "Any use of a UAS will be in strict accordance with constitutional and privacy rights and Federal",
+     "Aviation Administration (FAA) regulations. The use of the UAS potentially involves privacy",
+     "example, deactivating or turning imaging devices away from such areas or persons during UAS"
+    ],
+    "UAV": [
+     "incredible indoor small tactical UAV system in the world, fully purpose built for close quarter,"
+    ],
+    "unmanned": [
+     "1. Unmanned, remotely piloted, powered aerial or ground vehicles.",
+     "(1) Unmanned, remotely piloted, powered aerial or ground vehicles.",
+     "Equipment Name: Unmanned Aircraft Systems (UAS/Drones) – CA Gov’t Code §7070(c)(1)",
+     "The use of unmanned, remotely piloted, powered ground vehicles potentially involves privacy"
+    ]
+   }
+  },
+  {
+   "id": 661,
+   "committee": 1,
+   "date": "2022-04-21",
+   "time": "18:30",
+   "title": "City Council and Planning Commission Special Joint Meeting",
+   "documents": {
+    "Minutes": 3302,
+    "Packet": 3303
+   },
+   "folder": "661_2022-04-21",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "complaint": 4,
+    "concern": 7
+   },
+   "lines": {}
+  },
+  {
+   "id": 183,
+   "committee": 1,
+   "date": "2022-05-02",
+   "time": "18:30",
+   "title": "City Council Regular Meeting",
+   "documents": {
+    "Minutes": 912,
+    "Packet": 913
+   },
+   "folder": "183_2022-05-02",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "military equipment": 27,
+    "AB 481": 8,
+    "Assembly Bill 481": 6,
+    "7070": 6,
+    "7071": 2,
+    "7072": 1,
+    "concern": 1
+   },
+   "lines": {
+    "military equipment": [
+     "Acquisition and Use of Military Equipment Pursuant to Assembly Bill",
+     "Military Equipment Use Policy (First Reading April 18, 2022)",
+     "POLICE DEPARTMENT ACQUISITION AND USE OF MILITARY EQUIPMENT",
+     "SEQ. AND APPROVING THE MILITARY EQUIPMENT USE POLICY.",
+     "Regarding Police Department Acquisition and Use of Military Equipment Pursuant to",
+     "Assembly Bill 481 and Government Code Section 7070 Et Seq. and Approving the Military Equipment Use Policy” by title and waive further reading."
+    ],
+    "AB 481": [
+     "WHEREAS, effective January 1, 2022, Assembly Bill 481 (AB 481) (Government",
+     "WHEREAS, AB 481 added California Government Code Sections 7070, 7071,",
+     "and 7072 to codify the requirements set forth in AB 481 including that the City Council",
+     "requirements of AB 481, will ensure ongoing regulation and compliance with the law",
+     "compliance with AB 481.",
+     "equipment, as defined in AB 481, at this time."
+    ],
+    "Assembly Bill 481": [
+     "Acquisition and Use of Military Equipment Pursuant to Assembly Bill 481 and Government Code Section 7070 Et Seq. and Approving the",
+     "PURSUANT TO ASSEMBLY BILL 481 AND GOVERNMENT CODE SECTION 7070 ET",
+     "Assembly Bill 481 and Government Code Section 7070 Et Seq. and Approving the Military",
+     "ASSEMBLY BILL 481 AND GOVERNMENT CODE SECTION 7070 ET SEQ. AND",
+     "WHEREAS, effective January 1, 2022, Assembly Bill 481 (AB 481) (Government",
+     "Department Acquisition and Use of Military Equipment Pursuant to Assembly Bill 481 and Government Code Section 7070 Et Seq. and Approving the Military"
+    ],
+    "7070": [
+     "481 and Government Code Section 7070 Et Seq. and Approving the",
+     "PURSUANT TO ASSEMBLY BILL 481 AND GOVERNMENT CODE SECTION 7070 ET",
+     "Assembly Bill 481 and Government Code Section 7070 Et Seq. and Approving the Military",
+     "ASSEMBLY BILL 481 AND GOVERNMENT CODE SECTION 7070 ET SEQ. AND",
+     "(as that term is defined in Government Code section 7070(c)) in its inventory; and",
+     "481 and Government Code Section 7070 Et Seq. and Approving the Military"
+    ],
+    "7071": [
+     "Code sections 7071 et. seq.) sets forth a process by which law enforcement agencies",
+     "WHEREAS, pursuant to Government Code Section 7071(a)(1), requires that an"
+    ],
+    "7072": [
+     "and 7072 to codify the requirements set forth in AB 481 including that the City Council"
+    ]
+   }
+  },
+  {
+   "id": 11,
+   "committee": 1,
+   "date": "2022-05-09",
+   "time": "18:30",
+   "title": "City Council Special Meeting",
+   "documents": {
+    "Minutes": 52,
+    "Packet": 53
+   },
+   "folder": "11_2022-05-09",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "complaint": 10,
+    "concern": 1
+   },
+   "lines": {}
+  },
+  {
+   "id": 182,
+   "committee": 1,
+   "date": "2022-05-16",
+   "time": "18:30",
+   "title": "City Council Regular Meeting",
+   "documents": {
+    "Minutes": 907,
+    "Packet": 908
+   },
+   "folder": "182_2022-05-16",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "military equipment": 2,
+    "Assembly Bill 481": 1,
+    "7070": 1,
+    "complaint": 1,
+    "concern": 10
+   },
+   "lines": {
+    "military equipment": [
+     "Department Acquisition and Use of Military Equipment Pursuant to Assembly Bill",
+     "481 and Government Code Section 7070 Et Seq. and Approving the Military Equipment Use Policy (First Reading April 18, 2022);”"
+    ],
+    "Assembly Bill 481": [
+     "Department Acquisition and Use of Military Equipment Pursuant to Assembly Bill 481 and Government Code Section 7070 Et Seq. and Approving the Military"
+    ],
+    "7070": [
+     "481 and Government Code Section 7070 Et Seq. and Approving the Military"
+    ]
+   }
+  },
+  {
+   "id": 660,
+   "committee": 1,
+   "date": "2022-05-17",
+   "time": "18:30",
+   "title": "City Council and Planning Commission Special Joint Meeting",
+   "documents": {
+    "Minutes": 3297,
+    "Packet": 3298
+   },
+   "folder": "660_2022-05-17",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 2
+   },
+   "lines": {}
+  },
+  {
+   "id": 59,
+   "committee": 1,
+   "date": "2022-05-18",
+   "time": "18:00",
+   "title": "City Council Special Meeting",
+   "documents": {
+    "Minutes": 292,
+    "Packet": 293
+   },
+   "folder": "59_2022-05-18",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 58,
+   "committee": 1,
+   "date": "2022-05-24",
+   "time": "18:00",
+   "title": "City Council Special Meeting",
+   "documents": {
+    "Minutes": 287,
+    "Packet": 288
+   },
+   "folder": "58_2022-05-24",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 181,
+   "committee": 1,
+   "date": "2022-06-06",
+   "time": "18:30",
+   "title": "City Council Regular Meeting",
+   "documents": {
+    "Minutes": 902,
+    "Packet": 903
+   },
+   "folder": "181_2022-06-06",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "7070": 1,
+    "complaint": 27,
+    "concern": 23
+   },
+   "lines": {
+    "7070": [
+     "o Phone: (650) 616-7070"
+    ]
+   }
+  },
+  {
+   "id": 180,
+   "committee": 1,
+   "date": "2022-06-20",
+   "time": "18:30",
+   "title": "City Council Regular Meeting",
+   "documents": {
+    "Minutes": 897,
+    "Packet": 898
+   },
+   "folder": "180_2022-06-20",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "complaint": 1,
+    "concern": 12
+   },
+   "lines": {}
+  },
+  {
+   "id": 57,
+   "committee": 1,
+   "date": "2022-06-27",
+   "time": "18:00",
+   "title": "City Council Special Meeting",
+   "documents": {
+    "Minutes": 282,
+    "Packet": 283
+   },
+   "folder": "57_2022-06-27",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 179,
+   "committee": 1,
+   "date": "2022-07-18",
+   "time": "18:30",
+   "title": "City Council Regular Meeting",
+   "documents": {
+    "Minutes": 892,
+    "Packet": 893
+   },
+   "folder": "179_2022-07-18",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "complaint": 1,
+    "concern": 17
+   },
+   "lines": {}
+  },
+  {
+   "id": 178,
+   "committee": 1,
+   "date": "2022-08-01",
+   "time": "18:30",
+   "title": "City Council Regular Meeting",
+   "documents": {
+    "Minutes": 887,
+    "Packet": 888
+   },
+   "folder": "178_2022-08-01",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 23,
+    "drone": 1,
+    "complaint": 1
+   },
+   "lines": {
+    "drone": [
+     "and get innovative with bots, drones, sterilization programs etc. to shift the population"
+    ]
+   }
+  },
+  {
+   "id": 177,
+   "committee": 1,
+   "date": "2022-08-15",
+   "time": "18:30",
+   "title": "City Council Regular Meeting",
+   "documents": {
+    "Minutes": 882,
+    "Packet": 883
+   },
+   "folder": "177_2022-08-15",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "7070": 2,
+    "complaint": 12,
+    "concern": 64
+   },
+   "lines": {
+    "7070": [
+     "Tel: (415) 534-7070 Tel: (415) 534-7070 Tel: (510) 937-2310",
+     "Phone: (415) 534-7070 150 Executive Park Blvd, Suite 4200"
+    ]
+   }
+  },
+  {
+   "id": 176,
+   "committee": 1,
+   "date": "2022-09-19",
+   "time": "18:30",
+   "title": "City Council Regular Meeting",
+   "documents": {
+    "Minutes": 877,
+    "Packet": 878
+   },
+   "folder": "176_2022-09-19",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "complaint": 7,
+    "concern": 27
+   },
+   "lines": {}
+  },
+  {
+   "id": 175,
+   "committee": 1,
+   "date": "2022-10-03",
+   "time": "18:30",
+   "title": "City Council Regular Meeting",
+   "documents": {
+    "Minutes": 872,
+    "Packet": 873
+   },
+   "folder": "175_2022-10-03",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 10
+   },
+   "lines": {}
+  },
+  {
+   "id": 859,
+   "committee": 1,
+   "date": "2022-10-17",
+   "time": "18:30",
+   "title": "City Council Regular Meeting",
+   "documents": {
+    "Agenda": 4291,
+    "Minutes": 4292,
+    "Packet": 4293,
+    "Public Comments": 4296
+   },
+   "folder": "859_2022-10-17",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 6
+   },
+   "lines": {}
+  },
+  {
+   "id": 864,
+   "committee": 1,
+   "date": "2022-11-07",
+   "time": "18:30",
+   "title": "City Council Regular Meeting",
+   "documents": {
+    "Agenda": 4317,
+    "Minutes": 4318,
+    "Packet": 4319,
+    "Public Comments": 4322
+   },
+   "folder": "864_2022-11-07",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 3
+   },
+   "lines": {}
+  },
+  {
+   "id": 869,
+   "committee": 1,
+   "date": "2022-11-15",
+   "time": "18:30",
+   "title": "City Council/Planning Commission Joint Meeting",
+   "documents": {
+    "Agenda": 4342,
+    "Minutes": 4343,
+    "Packet": 4344,
+    "Public Comments": 4346
+   },
+   "folder": "869_2022-11-15",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "complaint": 1,
+    "concern": 1
+   },
+   "lines": {}
+  },
+  {
+   "id": 172,
+   "committee": 1,
+   "date": "2022-11-21",
+   "time": "18:30",
+   "title": "City Council Regular Meeting",
+   "documents": {
+    "Agenda": 856,
+    "Minutes": 857,
+    "Packet": 858,
+    "Public Comments": 860
+   },
+   "folder": "172_2022-11-21",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "complaint": 1,
+    "concern": 5
+   },
+   "lines": {}
+  },
+  {
+   "id": 171,
+   "committee": 1,
+   "date": "2022-12-05",
+   "time": "18:30",
+   "title": "City Council Regular Meeting",
+   "documents": {
+    "Agenda": 851,
+    "Minutes": 852,
+    "Packet": 853,
+    "Public Comments": 855
+   },
+   "folder": "171_2022-12-05",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "complaint": 2,
+    "concern": 7
+   },
+   "lines": {}
+  },
+  {
+   "id": 10,
+   "committee": 1,
+   "date": "2022-12-12",
+   "time": "18:30",
+   "title": "City Council Special Meeting",
+   "documents": {
+    "Agenda": 46,
+    "Minutes": 47,
+    "Packet": 48
+   },
+   "folder": "10_2022-12-12",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 919,
+   "committee": 1,
+   "date": "2022-12-19",
+   "time": "17:00",
+   "title": "City Council Special Meeting",
+   "documents": {
+    "Agenda": 4617,
+    "Minutes": 4618,
+    "Packet": 4619
+   },
+   "folder": "919_2022-12-19",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 170,
+   "committee": 1,
+   "date": "2022-12-19",
+   "time": "18:30",
+   "title": "City Council Regular Meeting (cancelled)",
+   "documents": {
+    "Notice of Cancellation": 850
+   },
+   "folder": null,
+   "agenda_text": null,
+   "minutes_text": "draft in packet of meeting 939",
+   "counted": false,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 931,
+   "committee": 1,
+   "date": "2023-01-03",
+   "time": "18:30",
+   "title": "City Council Regular Meeting (cancelled)",
+   "documents": {
+    "Notice of Cancellation": 4689
+   },
+   "folder": null,
+   "agenda_text": null,
+   "minutes_text": null,
+   "counted": false,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 923,
+   "committee": 1,
+   "date": "2023-01-09",
+   "time": "18:30",
+   "title": "City Council Special Meeting",
+   "documents": {
+    "Agenda": 4641,
+    "Minutes": 4642,
+    "Packet": 4643
+   },
+   "folder": "923_2023-01-09",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "complaint": 1
+   },
+   "lines": {}
+  },
+  {
+   "id": 927,
+   "committee": 1,
+   "date": "2023-01-17",
+   "time": "18:30",
+   "title": "City Council Regular Meeting",
+   "documents": {
+    "Agenda": 4665,
+    "Minutes": 4666,
+    "Packet": 4667,
+    "Public Comments": 4670
+   },
+   "folder": "927_2023-01-17",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "7072": 1,
+    "complaint": 12,
+    "concern": 31
+   },
+   "lines": {
+    "7072": [
+     "Phone: (619) 870-7072| Email: katrina.murbock@usmc.mil"
+    ]
+   }
+  },
+  {
+   "id": 947,
+   "committee": 1,
+   "date": "2023-01-30",
+   "time": "09:00",
+   "title": "City Council Special Meeting",
+   "documents": {
+    "Agenda": 4774,
+    "Minutes": 4775,
+    "Packet": 4776
+   },
+   "folder": "947_2023-01-30",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 939,
+   "committee": 1,
+   "date": "2023-02-06",
+   "time": "18:30",
+   "title": "City Council Regular Meeting",
+   "documents": {
+    "Agenda": 4728,
+    "Minutes": 4729,
+    "Packet": 4730
+   },
+   "folder": "939_2023-02-06",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "7072": 1,
+    "complaint": 1,
+    "concern": 16
+   },
+   "lines": {
+    "7072": [
+     "Phone: (619) 870-7072| Email: katrina.murbock@usmc.mil"
+    ]
+   }
+  },
+  {
+   "id": 960,
+   "committee": 1,
+   "date": "2023-02-15",
+   "time": "19:30",
+   "title": "City Council Special Meeting",
+   "documents": {
+    "Agenda": 4846,
+    "Minutes": 4847,
+    "Packet": 4848
+   },
+   "folder": "960_2023-02-15",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 940,
+   "committee": 1,
+   "date": "2023-02-21",
+   "time": "18:30",
+   "title": "City Council Regular Meeting",
+   "documents": {
+    "Agenda": 4734,
+    "Minutes": 4735,
+    "Packet": 4736,
+    "Public Comments": 4739,
+    "Supplemental Information ": 4738
+   },
+   "folder": "940_2023-02-21",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 7
+   },
+   "lines": {}
+  },
+  {
+   "id": 948,
+   "committee": 1,
+   "date": "2023-02-27",
+   "time": "18:30",
+   "title": "City Council Special Meeting",
+   "documents": {
+    "Agenda": 4780,
+    "Minutes": 4781,
+    "Packet": 4782
+   },
+   "folder": "948_2023-02-27",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 941,
+   "committee": 1,
+   "date": "2023-03-06",
+   "time": "18:30",
+   "title": "City Council Regular Meeting",
+   "documents": {
+    "Agenda": 4740,
+    "Minutes": 4741,
+    "Packet": 4742,
+    "Supplemental Information": 4744,
+    "Public Comments": 4745
+   },
+   "folder": "941_2023-03-06",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 3
+   },
+   "lines": {}
+  },
+  {
+   "id": 942,
+   "committee": 1,
+   "date": "2023-03-20",
+   "time": "18:30",
+   "title": "City Council Regular Meeting",
+   "documents": {
+    "Agenda": 4746,
+    "Minutes": 4747,
+    "Packet": 4748,
+    "Public Comments": 4751
+   },
+   "folder": "942_2023-03-20",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "complaint": 13,
+    "concern": 2
+   },
+   "lines": {}
+  },
+  {
+   "id": 949,
+   "committee": 1,
+   "date": "2023-03-27",
+   "time": "18:30",
+   "title": "City Council Special Meeting",
+   "documents": {
+    "Agenda": 4786,
+    "Minutes": 4787,
+    "Packet": 4788,
+    "Public Comments": 4791
+   },
+   "folder": "949_2023-03-27",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 1
+   },
+   "lines": {}
+  },
+  {
+   "id": 943,
+   "committee": 1,
+   "date": "2023-04-03",
+   "time": "18:30",
+   "title": "City Council Regular Meeting",
+   "documents": {
+    "Agenda": 4752,
+    "Minutes": 4753,
+    "Packet": 4754,
+    "Public Comments": 4757
+   },
+   "folder": "943_2023-04-03",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "7071": 1,
+    "complaint": 1,
+    "concern": 7
+   },
+   "lines": {
+    "7071": [
+     "Penn Valley, CA * 916-968-7071 * Roman.Benedyuk@Gmail.com"
+    ]
+   }
+  },
+  {
+   "id": 1005,
+   "committee": 1,
+   "date": "2023-04-10",
+   "time": "18:30",
+   "title": "City Council Special Meeting",
+   "documents": {
+    "Agenda": 5105,
+    "Minutes": 5106,
+    "Packet": 5107,
+    "Supplemental Information": 5109
+   },
+   "folder": "1005_2023-04-10",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "complaint": 1
+   },
+   "lines": {}
+  },
+  {
+   "id": 944,
+   "committee": 1,
+   "date": "2023-04-17",
+   "time": "18:30",
+   "title": "City Council Regular Meeting",
+   "documents": {
+    "Agenda": 4758,
+    "Minutes": 4759,
+    "Packet": 4760,
+    "Public Comments": 4763,
+    "Supplemental Information": 4762
+   },
+   "folder": "944_2023-04-17",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 2
+   },
+   "lines": {}
+  },
+  {
+   "id": 963,
+   "committee": 1,
+   "date": "2023-05-01",
+   "time": "18:30",
+   "title": "City Council Regular Meeting",
+   "documents": {
+    "Agenda": 4860,
+    "Minutes": 4861,
+    "Packet": 4862,
+    "Public Comments": 4865
+   },
+   "folder": "963_2023-05-01",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "military equipment": 149,
+    "AB 481": 18,
+    "Assembly Bill 481": 12,
+    "7070": 31,
+    "7071": 9,
+    "7072": 4,
+    "drone": 5,
+    "UAS": 11,
+    "UAV": 1,
+    "unmanned": 6,
+    "complaint": 14,
+    "concern": 16
+   },
+   "lines": {
+    "military equipment": [
+     "Regarding Police Department Acquisition and Use of Military Equipment",
+     "And Approving the Military Equipment Use Policy",
+     "SUBJECT: AB 481 MILITARY EQUIPMENT USE ANNUAL REPORT FOR",
+     "Department (the “Department”) 2022 Annual Military Equipment Report (Attachment 2)",
+     "acquisition and use of military equipment pursuant to Assembly Bill 481 and",
+     "Government Code Section 7070 et seq. and approving the Military Equipment Use"
+    ],
+    "AB 481": [
+     "SUBJECT: AB 481 MILITARY EQUIPMENT USE ANNUAL REPORT FOR",
+     "California Assembly Bill 481 (AB 481), the California Government Code (Gov. Code §",
+     "On September 30, 2021, AB 481 was signed into law. Subsequently, California",
+     "forth in AB 481. (Collectively referred to as “Applicable State Laws.”) Accordingly, the",
+     "WHEREAS, effective January 1, 2022, Assembly Bill 481 (AB 481) (Government",
+     "WHEREAS, AB 481 added California Government Code Sections 7070 et seq. to"
+    ],
+    "Assembly Bill 481": [
+     "Pursuant to Assembly Bill 481 and Government Code Section 7070 Et Seq.",
+     "acquisition and use of military equipment pursuant to Assembly Bill 481 and",
+     "California Assembly Bill 481 (AB 481), the California Government Code (Gov. Code §",
+     "EQUIPMENT PURSUANT TO ASSEMBLY BILL 481 AND GOVERNMENT CODE",
+     "WHEREAS, effective January 1, 2022, Assembly Bill 481 (AB 481) (Government",
+     "Department Acquisition and Use of Military Equipment Pursuant to Assembly Bill 481 And"
+    ],
+    "7070": [
+     "Pursuant to Assembly Bill 481 and Government Code Section 7070 Et Seq.",
+     "Government Code Section 7070 et seq. and approving the Military Equipment Use",
+     "7070 et seq.), and Policy 709, requires that the Department submit an annual military",
+     "Government Code Sections 7070 et seq. was adopted to codify the requirements set",
+     "Government Code section 7070) to the City Council on April 18, 2022, where the City",
+     "California Government Code Section 7070 and Policy 709 provides a list of sixteen (16)"
+    ],
+    "7071": [
+     "In addition, Government Code section 7071(e)(1) requires that the legislative body",
+     "Government Code section 7071(e)(1) requires that the City Council shall review any",
+     "Code sections 7071 et. seq.) sets forth a process by which law enforcement agencies are",
+     "with the standards for approval set forth in Government Code section 7071(d).",
+     "Code sections 7071 et. seq.) sets forth a process by which law enforcement agencies",
+     "WHEREAS, pursuant to Government Code Section 7071(a)(1), requires that an"
+    ],
+    "7072": [
+     "(Gov. Code, § 7072)",
+     "WHEREAS, Government Code section 7072 requires, the Foster City Police",
+     "and 7072 to codify the requirements set forth in AB 481 including that the City Council",
+     "Code § 7072)."
+    ],
+    "drone": [
+     "UAS/Drones may be utilized to enhance the Department’s mission of protecting lives 1",
+     "Equipment Name: Unmanned Aircraft Systems (UAS/Drones) – CA Gov’t Code §7070(c)(1)",
+     "in environments where GNSS is unavailable. The drone’s new airframe design gives it an IP43",
+     "UAS/Drones may be utilized to enhance the Department’s mission of protecting lives and property",
+     "Training Required: Prior to piloting any UAS/Drone staff members must secure an FAA Remote"
+    ],
+    "UAS": [
+     "Aircraft Systems (UAS). Such additional equipment will not be owned or possessed by",
+     "UAS/Drones may be utilized to enhance the Department’s mission of protecting lives 1",
+     "Unmanned Aircraft System (UAS) None 1",
+     "Mavic ll Enterprise apprehension; (c) crime scene documentation; (d) tactical operations; (e) scene the reporting period N/A N/A (outside agency) additional UAS devices",
+     "Equipment Name: Unmanned Aircraft Systems (UAS/Drones) – CA Gov’t Code §7070(c)(1)",
+     "Quantity Owned/Sought: 4 (not owned by FCPD) Lifespan: All UAS equipment, 5-7 years."
+    ],
+    "UAV": [
+     "incredible indoor small tactical UAV system in the world, fully purpose built for close quarter,"
+    ],
+    "unmanned": [
+     "Unmanned, remotely piloted, powered aerial or ground vehicles.",
+     "Police Department) has indicated that it does intend to acquire additional Unmanned",
+     "Unmanned Aircraft System (UAS) None 1",
+     "1. Unmanned, remotely piloted, powered aerial or ground vehicles.",
+     "Equipment Name: Unmanned Aircraft Systems (UAS/Drones) – CA Gov’t Code §7070(c)(1)",
+     "The use of unmanned, remotely piloted, powered ground vehicles potentially involves privacy"
+    ]
+   }
+  },
+  {
+   "id": 1013,
+   "committee": 1,
+   "date": "2023-05-08",
+   "time": "17:00",
+   "title": "City Council Special Meeting",
+   "documents": {
+    "Agenda": 5148,
+    "Minutes": 5149,
+    "Packet": 5150,
+    "Public Comments": 5153
+   },
+   "folder": "1013_2023-05-08",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 964,
+   "committee": 1,
+   "date": "2023-05-15",
+   "time": "18:30",
+   "title": "City Council Regular Meeting",
+   "documents": {
+    "Agenda": 4866,
+    "Minutes": 4867,
+    "Packet": 4868,
+    "Public Comments": 4871
+   },
+   "folder": "964_2023-05-15",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "military equipment": 4,
+    "Assembly Bill 481": 2,
+    "7070": 2,
+    "complaint": 1,
+    "concern": 9
+   },
+   "lines": {
+    "military equipment": [
+     "ACQUISITION AND USE OF MILITARY EQUIPMENT PURSUANT TO ASSEMBLY BILL",
+     "MILITARY EQUIPMENT USE POLICY. CITY RESOLUTION NO. 2023-44.",
+     "Department Acquisition and Use of Military Equipment Pursuant to Assembly Bill 481 and",
+     "Government Code Section 7070 Et Seq. And Approving the Military Equipment Use"
+    ],
+    "Assembly Bill 481": [
+     "ACQUISITION AND USE OF MILITARY EQUIPMENT PURSUANT TO ASSEMBLY BILL 481 AND GOVERNMENT CODE SECTION 7070 ET SEQ. AND APPROVING THE",
+     "Department Acquisition and Use of Military Equipment Pursuant to Assembly Bill 481 and"
+    ],
+    "7070": [
+     "481 AND GOVERNMENT CODE SECTION 7070 ET SEQ. AND APPROVING THE",
+     "Government Code Section 7070 Et Seq. And Approving the Military Equipment Use"
+    ]
+   }
+  },
+  {
+   "id": 1009,
+   "committee": 1,
+   "date": "2023-05-22",
+   "time": "18:30",
+   "title": "City Council Special Meeting",
+   "documents": {
+    "Agenda": 5126,
+    "Minutes": 5127,
+    "Packet": 5128,
+    "Public Comments": 5131
+   },
+   "folder": "1009_2023-05-22",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "complaint": 14,
+    "concern": 4
+   },
+   "lines": {}
+  },
+  {
+   "id": 965,
+   "committee": 1,
+   "date": "2023-06-05",
+   "time": "18:30",
+   "title": "City Council Regular Meeting",
+   "documents": {
+    "Agenda": 4872,
+    "Minutes": 4873,
+    "Packet": 4874
+   },
+   "folder": "965_2023-06-05",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 3
+   },
+   "lines": {}
+  },
+  {
+   "id": 1023,
+   "committee": 1,
+   "date": "2023-06-19",
+   "time": "18:30",
+   "title": "Cancelled - City Council Regular Meeting",
+   "documents": {
+    "Notice of Cancellation": 5203
+   },
+   "folder": null,
+   "agenda_text": null,
+   "minutes_text": null,
+   "counted": false,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 966,
+   "committee": 1,
+   "date": "2023-06-20",
+   "time": "18:30",
+   "title": "City Council Special Meeting",
+   "documents": {
+    "Agenda": 4878,
+    "Minutes": 4879,
+    "Packet": 4880,
+    "Public Comments": 4883
+   },
+   "folder": "966_2023-06-20",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "drone": 2,
+    "concern": 15
+   },
+   "lines": {
+    "drone": [
+     "GPR/GPS/Drone Survey Grade Equipment 175.00 hour",
+     "AutoCAD, Civil 3D, GIS, Drone Data Processing 27.00 hour"
+    ]
+   }
+  },
+  {
+   "id": 1024,
+   "committee": 1,
+   "date": "2023-07-03",
+   "time": "18:30",
+   "title": "Cancelled - City Council Regular Meeting",
+   "documents": {
+    "Notice of Cancellation": 5209
+   },
+   "folder": null,
+   "agenda_text": null,
+   "minutes_text": null,
+   "counted": false,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 967,
+   "committee": 1,
+   "date": "2023-07-17",
+   "time": "18:30",
+   "title": "City Council Regular Meeting",
+   "documents": {
+    "Agenda": 4884,
+    "Packet": 4886,
+    "Public Comments": 4889
+   },
+   "folder": "967_2023-07-17",
+   "agenda_text": "packet.txt",
+   "minutes_text": "draft in packet of meeting 968",
+   "counted": true,
+   "hits": {
+    "complaint": 15,
+    "concern": 6
+   },
+   "lines": {}
+  },
+  {
+   "id": 968,
+   "committee": 1,
+   "date": "2023-08-07",
+   "time": "18:30",
+   "title": "City Council Regular Meeting",
+   "documents": {
+    "Agenda": 4890,
+    "Minutes": 4891,
+    "Packet": 4892,
+    "Public Comments": 4895
+   },
+   "folder": "968_2023-08-07",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "complaint": 1,
+    "concern": 9
+   },
+   "lines": {}
+  },
+  {
+   "id": 969,
+   "committee": 1,
+   "date": "2023-08-21",
+   "time": "18:30",
+   "title": "City Council Regular Meeting",
+   "documents": {
+    "Agenda": 4896,
+    "Minutes": 4897,
+    "Packet": 4898,
+    "Public Comments": 4901
+   },
+   "folder": "969_2023-08-21",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 17
+   },
+   "lines": {}
+  },
+  {
+   "id": 1032,
+   "committee": 1,
+   "date": "2023-09-05",
+   "time": "18:30",
+   "title": "Cancelled - City Council Regular Meeting",
+   "documents": {
+    "Notice of Cancellation": 5252
+   },
+   "folder": null,
+   "agenda_text": null,
+   "minutes_text": null,
+   "counted": false,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 970,
+   "committee": 1,
+   "date": "2023-09-18",
+   "time": "18:30",
+   "title": "City Council Regular Meeting",
+   "documents": {
+    "Agenda": 4902,
+    "Minutes": 4903,
+    "Packet": 4904,
+    "Public Comments": 4907
+   },
+   "folder": "970_2023-09-18",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "complaint": 10,
+    "concern": 10
+   },
+   "lines": {}
+  },
+  {
+   "id": 971,
+   "committee": 1,
+   "date": "2023-10-02",
+   "time": "18:30",
+   "title": "City Council Regular Meeting",
+   "documents": {
+    "Agenda": 4908,
+    "Minutes": 4909,
+    "Packet": 4910,
+    "Public Comments": 4913,
+    "Supplemental Information": 4912
+   },
+   "folder": "971_2023-10-02",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 1
+   },
+   "lines": {}
+  },
+  {
+   "id": 972,
+   "committee": 1,
+   "date": "2023-10-16",
+   "time": "18:30",
+   "title": "City Council Regular Meeting",
+   "documents": {
+    "Agenda": 4914,
+    "Minutes": 4915,
+    "Packet": 4916,
+    "Public Comments": 4919
+   },
+   "folder": "972_2023-10-16",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 4
+   },
+   "lines": {}
+  },
+  {
+   "id": 973,
+   "committee": 1,
+   "date": "2023-11-06",
+   "time": "18:30",
+   "title": "City Council Regular Meeting",
+   "documents": {
+    "Agenda": 4920,
+    "Minutes": 4921,
+    "Packet": 4922,
+    "Public Comments": 4925
+   },
+   "folder": "973_2023-11-06",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 6
+   },
+   "lines": {}
+  },
+  {
+   "id": 974,
+   "committee": 1,
+   "date": "2023-11-20",
+   "time": "18:30",
+   "title": "City Council Regular Meeting",
+   "documents": {
+    "Agenda": 4926,
+    "Minutes": 4927,
+    "Packet": 4928,
+    "Public Comments": 4931
+   },
+   "folder": "974_2023-11-20",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "complaint": 7,
+    "concern": 4
+   },
+   "lines": {}
+  },
+  {
+   "id": 975,
+   "committee": 1,
+   "date": "2023-12-04",
+   "time": "18:30",
+   "title": "City Council Regular Meeting",
+   "documents": {
+    "Agenda": 4932,
+    "Minutes": 4933,
+    "Packet": 4934
+   },
+   "folder": "975_2023-12-04",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 1
+   },
+   "lines": {}
+  },
+  {
+   "id": 976,
+   "committee": 1,
+   "date": "2023-12-18",
+   "time": "18:30",
+   "title": "City Council Regular Meeting",
+   "documents": {
+    "Agenda": 4938,
+    "Minutes": 4939,
+    "Packet": 4940,
+    "Public Comments": 4943
+   },
+   "folder": "976_2023-12-18",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "complaint": 6,
+    "concern": 20
+   },
+   "lines": {}
+  },
+  {
+   "id": 1056,
+   "committee": 1,
+   "date": "2024-01-02",
+   "time": "18:30",
+   "title": "Cancelled - City Council Regular Meeting",
+   "documents": {
+    "Notice of Cancellation": 5378
+   },
+   "folder": null,
+   "agenda_text": null,
+   "minutes_text": null,
+   "counted": false,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 1051,
+   "committee": 1,
+   "date": "2024-01-16",
+   "time": "18:30",
+   "title": "City Council Regular Meeting",
+   "documents": {
+    "Agenda": 5347,
+    "Minutes": 5348,
+    "Packet": 5349,
+    "Public Comments": 5352
+   },
+   "folder": "1051_2024-01-16",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 1
+   },
+   "lines": {}
+  },
+  {
+   "id": 1120,
+   "committee": 1,
+   "date": "2024-01-30",
+   "time": "08:00",
+   "title": "City Council Special Meeting",
+   "documents": {
+    "Agenda": 5747,
+    "Minutes": 5748,
+    "Packet": 5749
+   },
+   "folder": "1120_2024-01-30",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 1069,
+   "committee": 1,
+   "date": "2024-02-05",
+   "time": "18:30",
+   "title": "City Council Regular Meeting",
+   "documents": {
+    "Agenda": 5446,
+    "Minutes": 5447,
+    "Packet": 5448,
+    "Public Comments": 5451
+   },
+   "folder": "1069_2024-02-05",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "complaint": 2,
+    "concern": 1
+   },
+   "lines": {}
+  },
+  {
+   "id": 1070,
+   "committee": 1,
+   "date": "2024-02-20",
+   "time": "18:30",
+   "title": "City Council Regular Meeting",
+   "documents": {
+    "Agenda": 5452,
+    "Minutes": 5453,
+    "Packet": 5454
+   },
+   "folder": "1070_2024-02-20",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 22
+   },
+   "lines": {}
+  },
+  {
+   "id": 1121,
+   "committee": 1,
+   "date": "2024-02-26",
+   "time": "18:30",
+   "title": "City Council Special Meeting",
+   "documents": {
+    "Agenda": 5753,
+    "Minutes": 5754,
+    "Packet": 5755
+   },
+   "folder": "1121_2024-02-26",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 1071,
+   "committee": 1,
+   "date": "2024-03-04",
+   "time": "18:30",
+   "title": "City Council Regular Meeting",
+   "documents": {
+    "Agenda": 5458,
+    "Minutes": 5459,
+    "Packet": 5460,
+    "Public Comments": 5463
+   },
+   "folder": "1071_2024-03-04",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "complaint": 18,
+    "concern": 5
+   },
+   "lines": {}
+  },
+  {
+   "id": 1072,
+   "committee": 1,
+   "date": "2024-03-18",
+   "time": "18:30",
+   "title": "City Council Regular Meeting",
+   "documents": {
+    "Agenda": 5464,
+    "Minutes": 5465,
+    "Packet": 5466,
+    "Public Comments": 5469
+   },
+   "folder": "1072_2024-03-18",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "complaint": 1,
+    "concern": 2
+   },
+   "lines": {}
+  },
+  {
+   "id": 1153,
+   "committee": 1,
+   "date": "2024-03-20",
+   "time": "18:30",
+   "title": "Joint City Council/Planning Commission Special Meeting",
+   "documents": {
+    "Agenda": 5921,
+    "Minutes": 5922,
+    "Packet": 5923,
+    "Public Comments": 5926
+   },
+   "folder": "1153_2024-03-20",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "complaint": 49,
+    "concern": 26
+   },
+   "lines": {}
+  },
+  {
+   "id": 1122,
+   "committee": 1,
+   "date": "2024-03-25",
+   "time": "18:30",
+   "title": "City Council Special Meeting",
+   "documents": {
+    "Agenda": 5759,
+    "Minutes": 5760,
+    "Packet": 5761,
+    "Public Comments": 5764
+   },
+   "folder": "1122_2024-03-25",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 2
+   },
+   "lines": {}
+  },
+  {
+   "id": 1073,
+   "committee": 1,
+   "date": "2024-04-01",
+   "time": "18:30",
+   "title": "City Council Regular Meeting",
+   "documents": {
+    "Agenda": 5470,
+    "Minutes": 5471,
+    "Packet": 5472,
+    "Public Comments": 5475
+   },
+   "folder": "1073_2024-04-01",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "UAV": 2,
+    "concern": 22
+   },
+   "lines": {
+    "UAV": [
+     "• Purpose-built solution for law enforcement UAV programs",
+     "• Unlimited Storage of UAV data in Axon Evidence (Evidence.com)"
+    ]
+   }
+  },
+  {
+   "id": 1074,
+   "committee": 1,
+   "date": "2024-04-15",
+   "time": "18:30",
+   "title": "City Council Regular Meeting",
+   "documents": {
+    "Agenda": 5476,
+    "Minutes": 5477,
+    "Packet": 5478,
+    "Public Comments": 5481,
+    "Supplemental Information": 5480
+   },
+   "folder": "1074_2024-04-15",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "military equipment": 163,
+    "AB 481": 23,
+    "Assembly Bill 481": 9,
+    "7070": 35,
+    "7071": 12,
+    "7072": 4,
+    "drone": 6,
+    "UAS": 11,
+    "UAV": 1,
+    "unmanned": 5,
+    "complaint": 12,
+    "concern": 18
+   },
+   "lines": {
+    "military equipment": [
+     "Military Equipment Pursuant to Assembly Bill 481 and Government Code",
+     "Section 7070 Et Seq. and Approving the Military Equipment Use Policy",
+     "SUBJECT: AB 481 MILITARY EQUIPMENT USE ANNUAL REPORT FOR",
+     "Department’s 2023 Military Equipment Use Annual Report (Attachment 2) and adopt a",
+     "use of military equipment pursuant to Assembly Bill 481 and Government Code Section",
+     "7070 et seq. and approving the Military Equipment Use Policy (“Policy 709”)."
+    ],
+    "AB 481": [
+     "SUBJECT: AB 481 MILITARY EQUIPMENT USE ANNUAL REPORT FOR",
+     "California Assembly Bill 481 (AB 481) and the California Government Code requires a",
+     "On September 30, 2021, AB 481 was signed into law. Subsequently, Cal. Gov. Code",
+     "Sections 7070, 7071, and 7072 were adopted to codify the requirements set forth in AB 481. The text of AB 481 and the above-mentioned Cal. Gov. Codes are attached to this",
+     "481. The text of AB 481 and the above-mentioned Cal. Gov. Codes are attached to this",
+     "AB 481 requires a law enforcement agency to obtain the approval of its governing body,"
+    ],
+    "Assembly Bill 481": [
+     "Military Equipment Pursuant to Assembly Bill 481 and Government Code",
+     "use of military equipment pursuant to Assembly Bill 481 and Government Code Section",
+     "California Assembly Bill 481 (AB 481) and the California Government Code requires a",
+     "OF MILITARY EQUIPMENT PURSUANT TO ASSEMBLY BILL 481 AND GOVERNMENT",
+     "WHEREAS, effective January 1, 2022, Assembly Bill 481 (AB 481) (Government",
+     "Acquisition and Use of Military Equipment Pursuant to Assembly Bill 481 And"
+    ],
+    "7070": [
+     "Section 7070 Et Seq. and Approving the Military Equipment Use Policy",
+     "7070 et seq. and approving the Military Equipment Use Policy (“Policy 709”).",
+     "Cal. Gov. Code Section 7070 provides a list of types of equipment that are to be",
+     "that are listed in Gov. Code Section 7070. Additionally, the Foster City Police",
+     "Cal. Gov. Code Section 7070(d) defines a Military Equipment Use Policy as:",
+     "Cal. Gov. Code Section 7070(e) establishes that the Police Department is responsible"
+    ],
+    "7071": [
+     "pursuant to Gov. Code Section 7071 to submit to the governing body an annual military",
+     "In addition, Government Code section 7071(e)(1) requires that the legislative body",
+     "Cal. Gov. Code Section 7071(b) requires that the Police Department post to its website",
+     "Cal. Government Code Section 7071(d) stipulates that the City Council shall only",
+     "As noted previously, Government Code section 7071(e)(1) requires that the City",
+     "Code sections 7071 et. seq.) sets forth a process by which law enforcement agencies are"
+    ],
+    "7072": [
+     "Sections 7070, 7071, and 7072 were adopted to codify the requirements set forth in AB",
+     "WHEREAS, Government Code section 7072 requires, the Foster City Police",
+     "and 7072 to codify the requirements set forth in AB 481 including that the City Council",
+     "Code § 7072)."
+    ],
+    "drone": [
+     "piloted aircrafts (drones). UAS/Drones may be utilized to enhance",
+     "Matrice 300 / Matrice M30 UAS/Drones may be utilized to enhance the Department’s mission of protecting lives and N/A 2",
+     "Equipment Name: Unmanned Aircraft Systems (UAS/Drones) – CA Gov’t Code §7070(c)(1)",
+     "indoors or in environments where GNSS is unavailable. The drone’s new airframe design",
+     "UAS/Drones may be utilized to enhance the Department’s mission of protecting lives and property",
+     "Training Required: Prior to piloting any UAS/Drone staff members must secure an FAA Remote Pilot"
+    ],
+    "UAS": [
+     "piloted aircrafts (drones). UAS/Drones may be utilized to enhance",
+     "Matrice 300 / Matrice M30 UAS/Drones may be utilized to enhance the Department’s mission of protecting lives and N/A 2",
+     "Unmanned Aircraft System (UAS) include but are not limited to: (a) search and rescue; (b) suspect apprehension; (c) crime",
+     "identification and mitigation; (h) response to emergency calls; (i) crisis communications; (j) (3) additional UAS devices during",
+     "Equipment Name: Unmanned Aircraft Systems (UAS/Drones) – CA Gov’t Code §7070(c)(1)",
+     "Quantity Owned/Sought: 7 (not owned by FCPD) Lifespan: All UAS equipment, 5-7 years."
+    ],
+    "UAV": [
+     "incredible indoor small tactical UAV system in the world, fully purpose built for close quarter,"
+    ],
+    "unmanned": [
+     "1. Unmanned, remotely piloted, powered aerial or ground vehicles.",
+     "a. The Police Department possesses three (3) unmanned, remotely",
+     "Unmanned Aircraft System (UAS) include but are not limited to: (a) search and rescue; (b) suspect apprehension; (c) crime",
+     "Equipment Name: Unmanned Aircraft Systems (UAS/Drones) – CA Gov’t Code §7070(c)(1)",
+     "The use of unmanned, remotely piloted, powered ground vehicles potentially involves privacy"
+    ]
+   }
+  },
+  {
+   "id": 1075,
+   "committee": 1,
+   "date": "2024-05-06",
+   "time": "18:30",
+   "title": "City Council Regular Meeting",
+   "documents": {
+    "Agenda": 5482,
+    "Minutes": 5483,
+    "Packet": 5484,
+    "Public Comments": 5487
+   },
+   "folder": "1075_2024-05-06",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "military equipment": 2,
+    "Assembly Bill 481": 1,
+    "7070": 1,
+    "concern": 8
+   },
+   "lines": {
+    "military equipment": [
+     "Use of Military Equipment Pursuant to Assembly Bill 481 and Government Code",
+     "Section 7070 Et Seq. and Approving the Military Equipment Use Policy;”"
+    ],
+    "Assembly Bill 481": [
+     "Use of Military Equipment Pursuant to Assembly Bill 481 and Government Code"
+    ],
+    "7070": [
+     "Section 7070 Et Seq. and Approving the Military Equipment Use Policy;”"
+    ]
+   }
+  },
+  {
+   "id": 1123,
+   "committee": 1,
+   "date": "2024-05-13",
+   "time": "18:30",
+   "title": "City Council Special Meeting - Cancelled",
+   "documents": {
+    "Notice of Cancellation": 5769
+   },
+   "folder": null,
+   "agenda_text": null,
+   "minutes_text": null,
+   "counted": false,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 1174,
+   "committee": 1,
+   "date": "2024-05-20",
+   "time": "18:00",
+   "title": "City Council Special Meeting",
+   "documents": {
+    "Agenda": 6035,
+    "Minutes": 6036
+   },
+   "folder": "1174_2024-05-20",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 1076,
+   "committee": 1,
+   "date": "2024-05-20",
+   "time": "18:30",
+   "title": "City Council Regular Meeting",
+   "documents": {
+    "Agenda": 5488,
+    "Minutes": 5489,
+    "Packet": 5490,
+    "Public Comments": 5493
+   },
+   "folder": "1076_2024-05-20",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "7070": 2,
+    "concern": 17
+   },
+   "lines": {
+    "7070": [
+     "(415) 534-7070 • ꢀꢁfꢂeyeꢂꢃꢄꢅꢆeꢇꢄꢈcom",
+     "(415) 534-7070 •��f�eye�����e���com"
+    ]
+   }
+  },
+  {
+   "id": 1077,
+   "committee": 1,
+   "date": "2024-06-03",
+   "time": "18:30",
+   "title": "City Council Regular Meeting",
+   "documents": {
+    "Agenda": 5494,
+    "Minutes": 5495,
+    "Packet": 5496,
+    "Public Comments": 5499,
+    "Supplemental Information": 5498
+   },
+   "folder": "1077_2024-06-03",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "complaint": 2,
+    "concern": 11
+   },
+   "lines": {}
+  },
+  {
+   "id": 1078,
+   "committee": 1,
+   "date": "2024-06-17",
+   "time": "18:30",
+   "title": "City Council Regular Meeting",
+   "documents": {
+    "Agenda": 5500,
+    "Minutes": 5501,
+    "Packet": 5502,
+    "Public Comments": 5505
+   },
+   "folder": "1078_2024-06-17",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 9
+   },
+   "lines": {}
+  },
+  {
+   "id": 1079,
+   "committee": 1,
+   "date": "2024-07-01",
+   "time": "18:30",
+   "title": "Cancelled - City Council Regular Meeting",
+   "documents": {
+    "Notice of Cancellation": 5510
+   },
+   "folder": null,
+   "agenda_text": null,
+   "minutes_text": null,
+   "counted": false,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 1080,
+   "committee": 1,
+   "date": "2024-07-15",
+   "time": "18:30",
+   "title": "City Council Regular Meeting",
+   "documents": {
+    "Agenda": 5512,
+    "Minutes": 5513,
+    "Packet": 5514,
+    "Public Comments": 5517
+   },
+   "folder": "1080_2024-07-15",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "complaint": 5,
+    "concern": 19
+   },
+   "lines": {}
+  },
+  {
+   "id": 1081,
+   "committee": 1,
+   "date": "2024-08-05",
+   "time": "18:30",
+   "title": "City Council Regular Meeting",
+   "documents": {
+    "Agenda": 5518,
+    "Minutes": 5519,
+    "Packet": 5520,
+    "Public Comments": 5523
+   },
+   "folder": "1081_2024-08-05",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "complaint": 1,
+    "concern": 5
+   },
+   "lines": {}
+  },
+  {
+   "id": 1191,
+   "committee": 1,
+   "date": "2024-08-14",
+   "time": "18:30",
+   "title": "City Council Special Meeting",
+   "documents": {
+    "Agenda": 6125,
+    "Minutes": 6126,
+    "Packet": 6127,
+    "Public Comments": 6130,
+    "Supplemental Information": 6129
+   },
+   "folder": "1191_2024-08-14",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 1082,
+   "committee": 1,
+   "date": "2024-08-19",
+   "time": "18:30",
+   "title": "City Council Regular Meeting",
+   "documents": {
+    "Agenda": 5524,
+    "Minutes": 5525,
+    "Packet": 5526,
+    "Public Comments": 5529
+   },
+   "folder": "1082_2024-08-19",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "7070": 2,
+    "complaint": 6,
+    "concern": 13
+   },
+   "lines": {
+    "7070": [
+     "(415) 534-7070 • ꢀꢁfꢂeyeꢂꢃꢄꢅꢆeꢇꢄꢈcom",
+     "(415) 534-7070 •��f�eye�����e���com"
+    ]
+   }
+  },
+  {
+   "id": 1083,
+   "committee": 1,
+   "date": "2024-09-03",
+   "time": "18:30",
+   "title": "City Council Regular Meeting",
+   "documents": {
+    "Agenda": 5530,
+    "Minutes": 5531,
+    "Packet": 5532,
+    "Public Comments": 5535,
+    "Supplemental Information": 5534
+   },
+   "folder": "1083_2024-09-03",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "complaint": 19,
+    "concern": 4
+   },
+   "lines": {}
+  },
+  {
+   "id": 1203,
+   "committee": 1,
+   "date": "2024-09-16",
+   "time": "18:00",
+   "title": "City Council Special Meeting",
+   "documents": {
+    "Agenda": 6190,
+    "Minutes": 6191,
+    "Packet": 6192
+   },
+   "folder": "1203_2024-09-16",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "complaint": 3
+   },
+   "lines": {}
+  },
+  {
+   "id": 1084,
+   "committee": 1,
+   "date": "2024-09-16",
+   "time": "18:30",
+   "title": "City Council Regular Meeting",
+   "documents": {
+    "Agenda": 5536,
+    "Minutes": 5537,
+    "Packet": 5538,
+    "Supplemental Information": 5540
+   },
+   "folder": "1084_2024-09-16",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "complaint": 3,
+    "concern": 6
+   },
+   "lines": {}
+  },
+  {
+   "id": 1085,
+   "committee": 1,
+   "date": "2024-10-07",
+   "time": "18:30",
+   "title": "City Council Regular Meeting",
+   "documents": {
+    "Agenda": 5542,
+    "Minutes": 5543,
+    "Packet": 5544,
+    "Supplemental Information": 5546
+   },
+   "folder": "1085_2024-10-07",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "military equipment": 1,
+    "complaint": 5,
+    "concern": 11
+   },
+   "lines": {
+    "military equipment": [
+     "(III) Testing of military equipment, vehicles, weapons, and"
+    ]
+   }
+  },
+  {
+   "id": 1086,
+   "committee": 1,
+   "date": "2024-10-21",
+   "time": "18:30",
+   "title": "City Council Regular Meeting",
+   "documents": {
+    "Agenda": 5548,
+    "Minutes": 5549,
+    "Packet": 5550,
+    "Public Comments": 5553,
+    "Supplemental Information": 5552
+   },
+   "folder": "1086_2024-10-21",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 19
+   },
+   "lines": {}
+  },
+  {
+   "id": 1087,
+   "committee": 1,
+   "date": "2024-11-04",
+   "time": "18:30",
+   "title": "City Council Regular Meeting",
+   "documents": {
+    "Agenda": 5554,
+    "Minutes": 5555,
+    "Packet": 5556,
+    "Public Comments": 5559,
+    "Supplemental Information": 5558
+   },
+   "folder": "1087_2024-11-04",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 5
+   },
+   "lines": {}
+  },
+  {
+   "id": 1088,
+   "committee": 1,
+   "date": "2024-11-18",
+   "time": "18:30",
+   "title": "City Council Regular Meeting",
+   "documents": {
+    "Agenda": 5560,
+    "Minutes": 5561,
+    "Packet": 5562,
+    "Public Comments": 5565,
+    "Supplemental Information": 5564
+   },
+   "folder": "1088_2024-11-18",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "complaint": 3,
+    "concern": 22
+   },
+   "lines": {}
+  },
+  {
+   "id": 1089,
+   "committee": 1,
+   "date": "2024-12-02",
+   "time": "18:30",
+   "title": "City Council Regular Meeting",
+   "documents": {
+    "Agenda": 5566,
+    "Minutes": 5567,
+    "Packet": 5568,
+    "Public Comments": 5571
+   },
+   "folder": "1089_2024-12-02",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "drone": 7,
+    "complaint": 3,
+    "concern": 19
+   },
+   "lines": {
+    "drone": [
+     "land and a floating hull that allows for water access. Alternatively, drones can be used to chase",
+     "during some conditions. When considering drone use, FAA regulations may restrict usage at",
+     "aerial drones, and/or remote-controlled boats will be used",
+     "the front of a boat, on a drone or other RCD, or placed in a",
+     "predator), aerial drones or remote-controlled boat will be",
+     "on the front of a boat, on a drone or other RCD or placed in"
+    ]
+   }
+  },
+  {
+   "id": 1124,
+   "committee": 1,
+   "date": "2024-12-09",
+   "time": "18:30",
+   "title": "City Council Special Meeting",
+   "documents": {
+    "Agenda": 5771,
+    "Minutes": 5772,
+    "Packet": 5773
+   },
+   "folder": "1124_2024-12-09",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 1090,
+   "committee": 1,
+   "date": "2024-12-16",
+   "time": "18:30",
+   "title": "City Council Regular Meeting",
+   "documents": {
+    "Agenda": 5572,
+    "Minutes": 5573,
+    "Packet": 5574
+   },
+   "folder": "1090_2024-12-16",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 4
+   },
+   "lines": {}
+  },
+  {
+   "id": 1219,
+   "committee": 1,
+   "date": "2025-01-06",
+   "time": "18:30",
+   "title": "City Council Regular Meeting",
+   "documents": {
+    "Agenda": 6276,
+    "Minutes": 6277,
+    "Packet": 6278,
+    "Public Comments": 6281
+   },
+   "folder": "1219_2025-01-06",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 2
+   },
+   "lines": {}
+  },
+  {
+   "id": 1220,
+   "committee": 1,
+   "date": "2025-01-21",
+   "time": "18:30",
+   "title": "City Council Regular Meeting",
+   "documents": {
+    "Agenda": 6282,
+    "Minutes": 6283,
+    "Packet": 6284
+   },
+   "folder": "1220_2025-01-21",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 5
+   },
+   "lines": {}
+  },
+  {
+   "id": 1306,
+   "committee": 1,
+   "date": "2025-01-23",
+   "time": "09:00",
+   "title": "City Council Annual Retreat",
+   "documents": {
+    "Agenda": 6767,
+    "Minutes": 6768,
+    "Packet": 6769,
+    "Supplemental Information": 6771
+   },
+   "folder": "1306_2025-01-23",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 1274,
+   "committee": 1,
+   "date": "2025-02-03",
+   "time": "18:30",
+   "title": "City Council Regular Meeting",
+   "documents": {
+    "Agenda": 6581,
+    "Minutes": 6582,
+    "Packet": 6583
+   },
+   "folder": "1274_2025-02-03",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 1275,
+   "committee": 1,
+   "date": "2025-02-18",
+   "time": "18:30",
+   "title": "City Council Regular Meeting",
+   "documents": {
+    "Agenda": 6587,
+    "Minutes": 6588,
+    "Packet": 6589,
+    "Public Comments": 6592
+   },
+   "folder": "1275_2025-02-18",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "drone": 3,
+    "complaint": 2,
+    "concern": 4
+   },
+   "lines": {
+    "drone": [
+     "aerial drones, and/or remote-controlled boats will be used",
+     "the front of a boat, on a drone or other RCD, or placed in a",
+     "drones) to deter geese activity (specify)"
+    ]
+   }
+  },
+  {
+   "id": 1278,
+   "committee": 1,
+   "date": "2025-03-03",
+   "time": "18:30",
+   "title": "City Council Regular Meeting",
+   "documents": {
+    "Agenda": 6603,
+    "Minutes": 6604,
+    "Packet": 6605
+   },
+   "folder": "1278_2025-03-03",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 2
+   },
+   "lines": {}
+  },
+  {
+   "id": 1309,
+   "committee": 1,
+   "date": "2025-03-10",
+   "time": "18:30",
+   "title": "City Council Special Meeting",
+   "documents": {
+    "Agenda": 6783,
+    "Minutes": 6784,
+    "Packet": 6785
+   },
+   "folder": "1309_2025-03-10",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "complaint": 19,
+    "concern": 14
+   },
+   "lines": {}
+  },
+  {
+   "id": 1279,
+   "committee": 1,
+   "date": "2025-03-17",
+   "time": "18:30",
+   "title": "City Council Regular Meeting",
+   "documents": {
+    "Agenda": 6609,
+    "Minutes": 6610,
+    "Packet": 6611,
+    "Supplemental Information ": 6613
+   },
+   "folder": "1279_2025-03-17",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "complaint": 10,
+    "concern": 8
+   },
+   "lines": {}
+  },
+  {
+   "id": 1312,
+   "committee": 1,
+   "date": "2025-03-24",
+   "time": "18:30",
+   "title": "City Council Special Meeting",
+   "documents": {
+    "Agenda": 6799,
+    "Minutes": 6800,
+    "Packet": 6801
+   },
+   "folder": "1312_2025-03-24",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 1
+   },
+   "lines": {}
+  },
+  {
+   "id": 1280,
+   "committee": 1,
+   "date": "2025-04-07",
+   "time": "18:30",
+   "title": "City Council Regular Meeting",
+   "documents": {
+    "Agenda": 6615,
+    "Minutes": 6616,
+    "Packet": 6617,
+    "Public Comments": 6620,
+    "Supplemental Information ": 6619
+   },
+   "folder": "1280_2025-04-07",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "complaint": 3,
+    "concern": 3
+   },
+   "lines": {}
+  },
+  {
+   "id": 1281,
+   "committee": 1,
+   "date": "2025-04-21",
+   "time": "18:30",
+   "title": "City Council Regular Meeting",
+   "documents": {
+    "Agenda": 6621,
+    "Minutes": 6622,
+    "Packet": 6623,
+    "Public Comments": 6626,
+    "Supplemental Information ": 6625
+   },
+   "folder": "1281_2025-04-21",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "military equipment": 153,
+    "AB 481": 23,
+    "Assembly Bill 481": 10,
+    "7070": 34,
+    "7071": 12,
+    "7072": 5,
+    "drone": 9,
+    "UAS": 10,
+    "UAV": 1,
+    "unmanned": 5,
+    "complaint": 15,
+    "concern": 16
+   },
+   "lines": {
+    "military equipment": [
+     "Military Equipment Pursuant to Assembly Bill 481 and Government Code",
+     "Section 7070 et. Seq. and Approving the Military Equipment Use Policy",
+     "SUBJECT: AB 481 MILITARY EQUIPMENT USE ANNUAL REPORT FOR",
+     "Department's 2024 Military Equipment Use Annual Report (Attachment 2) and adopt a",
+     "military equipment pursuant to Assembly Bill 481 and Government Code Section 7070 et",
+     "seq. and approving the Military Equipment Use Policy (\"Policy 709\")."
+    ],
+    "AB 481": [
+     "SUBJECT: AB 481 MILITARY EQUIPMENT USE ANNUAL REPORT FOR",
+     "California Assembly Bill 481 (AB 481) and the California Government Code requires a law",
+     "On September 30, 2021, AB 481 was signed into law. Subsequently, Cal. Gov. Code",
+     "Sections 7070, 7071, and 7072 were adopted to codify the requirements set forth in AB 481.",
+     "The text of AB 481 and the above-mentioned Cal. Gov. Codes are attached to this Staff",
+     "AB 481 requires a law enforcement agency to obtain the approval of its governing body,"
+    ],
+    "Assembly Bill 481": [
+     "Military Equipment Pursuant to Assembly Bill 481 and Government Code",
+     "military equipment pursuant to Assembly Bill 481 and Government Code Section 7070 et",
+     "California Assembly Bill 481 (AB 481) and the California Government Code requires a law",
+     "MILITARY EQUIPMENT PURSUANT TO ASSEMBLY BILL 481 AND GOVERNMENT CODE",
+     "WHEREAS, effective January 1, 2022, Assembly Bill 481 (AB 481) (Government",
+     "Acquisition and Use of Military Equipment Pursuant to Assembly Bill 481 and"
+    ],
+    "7070": [
+     "Section 7070 et. Seq. and Approving the Military Equipment Use Policy",
+     "military equipment pursuant to Assembly Bill 481 and Government Code Section 7070 et",
+     "Cal. Gov. Code Section 7070 provides a list of types of equipment that are to be considered",
+     "use, it does possess some types of equipment that are listed in Gov. Code Section 7070.",
+     "Cal. Gov. Code Section 7070(d) defines a Military Equipment Use Policy as:",
+     "Cal. Gov. Code Section 7070(e) establishes that the Police Department is responsible"
+    ],
+    "7071": [
+     "Gov. Code Section 7071 to submit to the governing body an annual military equipment",
+     "In addition, Gov. Code Section 7071(e)(1) requires that the legislative body review the",
+     "Cal. Gov. Code Section 7071(b) requires that the Police Department post to its",
+     "Cal. Gov. Code Section 7071(d) stipulates that the City Council shall only approve the",
+     "As noted previously, Gov. Code Section 7071(e)(1) requires that the City Council",
+     "Code sections 7071 et. seq.) sets forth a process by which law enforcement agencies are to"
+    ],
+    "7072": [
+     "Sections 7070, 7071, and 7072 were adopted to codify the requirements set forth in AB 481.",
+     "to Government Code section 7072(b), the Department has made the 2024 Military",
+     "WHEREAS, Government Code section 7072 requires the Foster City Police",
+     "and 7072 to codify the requirements set forth in AB 481 including that the City Council",
+     "Code § 7072)."
+    ],
+    "drone": [
+     "a. UAS/Drones may be utilized to enhance the Department's mission of",
+     "DJI Mavic Mini UAS/Drones may be utilized to enhance the Department’s mission of protecting lives and N/A 4 N/A",
+     "Equipment Name: Unmanned Aircraft Systems (UAS/Drones) – CA Gov’t Code §7070(c)(1)",
+     "in environments where GNSS is unavailable. The drone’s new airframe design gives it an IP43",
+     "v. DJI Mavic Mini, quantity 4, cost $1,200: The DJI Mavic Mini is a lightweight, foldable drone",
+     "drone designed for immersive, agile flying and capturing ultra-wide 4K stabilized video,"
+    ],
+    "UAS": [
+     "a. UAS/Drones may be utilized to enhance the Department's mission of",
+     "Unmanned Aircraft System (UAS)",
+     "DJI Mavic Mini UAS/Drones may be utilized to enhance the Department’s mission of protecting lives and N/A 4 N/A",
+     "Equipment Name: Unmanned Aircraft Systems (UAS/Drones) – CA Gov’t Code §7070(c)(1)",
+     "Quantity Owned/Sought: 24 (not owned by FCPD) Lifespan: All UAS equipment, 5-7 years.",
+     "UAS/Drones may be utilized to enhance the Department’s mission of protecting lives and property"
+    ],
+    "UAV": [
+     "incredible indoor small tactical UAV system in the world, fully purpose built for close quarter,"
+    ],
+    "unmanned": [
+     "1. Unmanned, remotely piloted, powered aerial or ground vehicles.",
+     "Unmanned Aircraft System (UAS)",
+     "• Unmanned, remotely piloted, powered aerial or ground vehicles.",
+     "Equipment Name: Unmanned Aircraft Systems (UAS/Drones) – CA Gov’t Code §7070(c)(1)",
+     "The use of unmanned, remotely piloted, powered ground vehicles potentially involves privacy"
+    ]
+   }
+  },
+  {
+   "id": 1282,
+   "committee": 1,
+   "date": "2025-05-05",
+   "time": "18:30",
+   "title": "City Council Regular Meeting",
+   "documents": {
+    "Agenda": 6627,
+    "Minutes": 6628,
+    "Packet": 6629
+   },
+   "folder": "1282_2025-05-05",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "military equipment": 2,
+    "Assembly Bill 481": 1,
+    "7070": 1,
+    "complaint": 17,
+    "concern": 3
+   },
+   "lines": {
+    "military equipment": [
+     "Use of Military Equipment Pursuant to Assembly Bill 481 and Government Code",
+     "Section 7070 et. Seq. and Approving the Military Equipment Use Policy”; and"
+    ],
+    "Assembly Bill 481": [
+     "Use of Military Equipment Pursuant to Assembly Bill 481 and Government Code"
+    ],
+    "7070": [
+     "Section 7070 et. Seq. and Approving the Military Equipment Use Policy”; and"
+    ]
+   }
+  },
+  {
+   "id": 1283,
+   "committee": 1,
+   "date": "2025-05-19",
+   "time": "18:30",
+   "title": "City Council Regular Meeting",
+   "documents": {
+    "Agenda": 6633,
+    "Minutes": 6634,
+    "Packet": 6635,
+    "Public Comments": 6638
+   },
+   "folder": "1283_2025-05-19",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 3
+   },
+   "lines": {}
+  },
+  {
+   "id": 1322,
+   "committee": 1,
+   "date": "2025-05-22",
+   "time": "18:30",
+   "title": "City Council Special Meeting",
+   "documents": {
+    "Agenda": 6853,
+    "Minutes": 6854,
+    "Packet": 6855,
+    "Supplemental Information ": 6857
+   },
+   "folder": "1322_2025-05-22",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 1284,
+   "committee": 1,
+   "date": "2025-06-02",
+   "time": "18:30",
+   "title": "City Council Regular Meeting",
+   "documents": {
+    "Agenda": 6639,
+    "Minutes": 6640,
+    "Packet": 6641,
+    "Public Comments": 6644,
+    "Supplemental Information ": 6643
+   },
+   "folder": "1284_2025-06-02",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "complaint": 1,
+    "concern": 38
+   },
+   "lines": {}
+  },
+  {
+   "id": 1328,
+   "committee": 1,
+   "date": "2025-06-09",
+   "time": "18:30",
+   "title": "Joint City Council/Planning Commission Special Meeting",
+   "documents": {
+    "Agenda": 6886,
+    "Minutes": 6887,
+    "Packet": 6888,
+    "Supplemental Information": 6890
+   },
+   "folder": "1328_2025-06-09",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 1285,
+   "committee": 1,
+   "date": "2025-06-16",
+   "time": "18:30",
+   "title": "City Council Regular Meeting",
+   "documents": {
+    "Agenda": 6645,
+    "Minutes": 6646,
+    "Packet": 6647,
+    "Public Comments": 6650
+   },
+   "folder": "1285_2025-06-16",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "complaint": 4,
+    "concern": 29
+   },
+   "lines": {}
+  },
+  {
+   "id": 1286,
+   "committee": 1,
+   "date": "2025-07-07",
+   "time": "18:30",
+   "title": "City Council Regular Meeting - Cancelled",
+   "documents": {
+    "Notice of Cancellation": 6655
+   },
+   "folder": null,
+   "agenda_text": null,
+   "minutes_text": null,
+   "counted": false,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 1287,
+   "committee": 1,
+   "date": "2025-07-21",
+   "time": "18:30",
+   "title": "City Council Regular Meeting",
+   "documents": {
+    "Agenda": 6657,
+    "Minutes": 6658,
+    "Packet": 6659,
+    "Public Comments": 6662
+   },
+   "folder": "1287_2025-07-21",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 3
+   },
+   "lines": {}
+  },
+  {
+   "id": 1288,
+   "committee": 1,
+   "date": "2025-08-04",
+   "time": "18:30",
+   "title": "City Council Regular Meeting",
+   "documents": {
+    "Agenda": 6663,
+    "Minutes": 6664,
+    "Packet": 6665,
+    "Public Comments": 6668
+   },
+   "folder": "1288_2025-08-04",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "drone": 9,
+    "complaint": 4,
+    "concern": 6
+   },
+   "lines": {
+    "drone": [
+     "a. Aerial Drones",
+     "• Some equipment (e.g. aerial drones), may require additional permissions from",
+     "devices or drones and some areas in the lagoon may not be visible from",
+     "a. WI will obtain all permits, including the use of drones for aerial mapping of nests",
+     "a. Drones may be utilized for aerial mapping of CAGO nests if permitted to",
+     "include lasers, remote-controlled devices, drones, boats, and foggers. When feasible, hazing"
+    ]
+   }
+  },
+  {
+   "id": 1348,
+   "committee": 1,
+   "date": "2025-08-11",
+   "time": "18:30",
+   "title": "City Council Special Meeting",
+   "documents": {
+    "Agenda": 7002,
+    "Minutes": 7003,
+    "Packet": 7004,
+    "Public Comments": 7007
+   },
+   "folder": "1348_2025-08-11",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "complaint": 5,
+    "concern": 2
+   },
+   "lines": {}
+  },
+  {
+   "id": 1289,
+   "committee": 1,
+   "date": "2025-08-18",
+   "time": "18:30",
+   "title": "City Council Regular Meeting",
+   "documents": {
+    "Agenda": 6669,
+    "Minutes": 6670,
+    "Packet": 6671,
+    "Public Comments": 6674,
+    "Supplemental Information": 6673
+   },
+   "folder": "1289_2025-08-18",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "complaint": 5,
+    "concern": 9
+   },
+   "lines": {}
+  },
+  {
+   "id": 1349,
+   "committee": 1,
+   "date": "2025-08-25",
+   "time": "18:30",
+   "title": "City Council Special Meeting",
+   "documents": {
+    "Agenda": 7008,
+    "Minutes": 7009,
+    "Packet": 7010,
+    "Public Comments": 7013
+   },
+   "folder": "1349_2025-08-25",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "complaint": 2,
+    "concern": 81
+   },
+   "lines": {}
+  },
+  {
+   "id": 1290,
+   "committee": 1,
+   "date": "2025-09-02",
+   "time": "18:30",
+   "title": "City Council Regular Meeting",
+   "documents": {
+    "Agenda": 6675,
+    "Minutes": 6676,
+    "Packet": 6677,
+    "Public Comments": 6680
+   },
+   "folder": "1290_2025-09-02",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "complaint": 1,
+    "concern": 17
+   },
+   "lines": {}
+  },
+  {
+   "id": 1291,
+   "committee": 1,
+   "date": "2025-09-15",
+   "time": "18:30",
+   "title": "City Council Regular Meeting",
+   "documents": {
+    "Agenda": 6681,
+    "Minutes": 6682,
+    "Packet": 6683,
+    "Public Comments": 6686
+   },
+   "folder": "1291_2025-09-15",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "complaint": 1,
+    "concern": 4
+   },
+   "lines": {}
+  },
+  {
+   "id": 1292,
+   "committee": 1,
+   "date": "2025-10-06",
+   "time": "18:30",
+   "title": "City Council Regular Meeting",
+   "documents": {
+    "Agenda": 6687,
+    "Minutes": 6688,
+    "Packet": 6689,
+    "Public Comments": 6692,
+    "Supplemental Information": 6691
+   },
+   "folder": "1292_2025-10-06",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "complaint": 6,
+    "concern": 4
+   },
+   "lines": {}
+  },
+  {
+   "id": 1293,
+   "committee": 1,
+   "date": "2025-10-20",
+   "time": "18:30",
+   "title": "City Council Regular Meeting",
+   "documents": {
+    "Agenda": 6693,
+    "Minutes": 6694,
+    "Packet": 6695,
+    "Public Comments": 6698
+   },
+   "folder": "1293_2025-10-20",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "7070": 1,
+    "complaint": 2,
+    "concern": 10
+   },
+   "lines": {
+    "7070": [
+     "(415) 534-7070 • www.freyerlaureta.com"
+    ]
+   }
+  },
+  {
+   "id": 1294,
+   "committee": 1,
+   "date": "2025-11-03",
+   "time": "18:30",
+   "title": "City Council Regular Meeting",
+   "documents": {
+    "Agenda": 6699,
+    "Minutes": 6700,
+    "Packet": 6701,
+    "Public Comments": 6704,
+    "Supplemental Information": 6703
+   },
+   "folder": "1294_2025-11-03",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "complaint": 1,
+    "concern": 36
+   },
+   "lines": {}
+  },
+  {
+   "id": 1295,
+   "committee": 1,
+   "date": "2025-11-17",
+   "time": "18:30",
+   "title": "City Council Regular Meeting",
+   "documents": {
+    "Agenda": 6705,
+    "Minutes": 6706,
+    "Packet": 6707,
+    "Public Comments": 6710
+   },
+   "folder": "1295_2025-11-17",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 7
+   },
+   "lines": {}
+  },
+  {
+   "id": 1382,
+   "committee": 1,
+   "date": "2025-12-01",
+   "time": "18:00",
+   "title": "City Council Special Meeting",
+   "documents": {
+    "Agenda": 7189,
+    "Minutes": 7190,
+    "Packet": 7191
+   },
+   "folder": "1382_2025-12-01",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 1296,
+   "committee": 1,
+   "date": "2025-12-01",
+   "time": "18:30",
+   "title": "City Council Regular Meeting",
+   "documents": {
+    "Agenda": 6711,
+    "Minutes": 6712,
+    "Packet": 6713
+   },
+   "folder": "1296_2025-12-01",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 1297,
+   "committee": 1,
+   "date": "2025-12-15",
+   "time": "18:30",
+   "title": "City Council Regular Meeting",
+   "documents": {
+    "Agenda": 6717,
+    "Minutes": 6718,
+    "Packet": 6719,
+    "Public Comments": 6722
+   },
+   "folder": "1297_2025-12-15",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 9
+   },
+   "lines": {}
+  },
+  {
+   "id": 1378,
+   "committee": 1,
+   "date": "2026-01-20",
+   "time": "18:30",
+   "title": "City Council Regular Meeting",
+   "documents": {
+    "Agenda": 7167,
+    "Minutes": 7168,
+    "Packet": 7169,
+    "Public Comments": 7172
+   },
+   "folder": "1378_2026-01-20",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "drone": 2,
+    "complaint": 3,
+    "concern": 6
+   },
+   "lines": {
+    "drone": [
+     "Pen Media has a licensed drone pilot and we",
+     "DRONE SERVICES can fly in foster City or other locations."
+    ]
+   }
+  },
+  {
+   "id": 1383,
+   "committee": 1,
+   "date": "2026-02-02",
+   "time": "18:30",
+   "title": "City Council Regular Meeting",
+   "documents": {
+    "Agenda": 7195,
+    "Minutes": 7196,
+    "Packet": 7197
+   },
+   "folder": "1383_2026-02-02",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 13
+   },
+   "lines": {}
+  },
+  {
+   "id": 1414,
+   "committee": 1,
+   "date": "2026-02-10",
+   "time": "09:00",
+   "title": "City Council Annual Retreat",
+   "documents": {
+    "Agenda": 7380,
+    "Minutes": 7381,
+    "Packet": 7382,
+    "Public Comments": 7385,
+    "Supplemental Information": 7384
+   },
+   "folder": "1414_2026-02-10",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 1384,
+   "committee": 1,
+   "date": "2026-02-17",
+   "time": "18:30",
+   "title": "City Council Regular Meeting",
+   "documents": {
+    "Agenda": 7201,
+    "Minutes": 7202,
+    "Packet": 7203,
+    "Public Comments": 7206,
+    "Supplemental Information": 7205
+   },
+   "folder": "1384_2026-02-17",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "7070": 1,
+    "drone": 6,
+    "complaint": 3,
+    "concern": 17
+   },
+   "lines": {
+    "7070": [
+     "(415) 534-7070 (415) 534-7070 92"
+    ],
+    "drone": [
+     "parks-specific habitat modifications, hazing with Remote Controlled Devices (RCD), drones,",
+     "hazing dog team and both of which will be FAA Part 107 Certified Drone Pilots to support project",
+     "Drone— WI acquired and began training with a quadcopter drone. The drone was",
+     "Control to identify and accomplish steps necessary to fly a drone within city parks in compliance",
+     "requesting and being granted flight access to begin flying the drone within Foster City. Initial flights",
+     "Q2, the drone is anticipated to be used as a stand-alone hazing tool, in combination with the audio"
+    ]
+   }
+  },
+  {
+   "id": 1428,
+   "committee": 1,
+   "date": "2026-02-24",
+   "time": "18:30",
+   "title": "Joint City Council/Planning Commission Meeting",
+   "documents": {
+    "Agenda": 7460,
+    "Minutes": 7461,
+    "Packet": 7462
+   },
+   "folder": "1428_2026-02-24",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 1
+   },
+   "lines": {}
+  },
+  {
+   "id": 1385,
+   "committee": 1,
+   "date": "2026-03-02",
+   "time": "18:30",
+   "title": "City Council Regular Meeting",
+   "documents": {
+    "Agenda": 7207,
+    "Minutes": 7208,
+    "Packet": 7209,
+    "Public Comments": 7212,
+    "Supplemental Information": 7211
+   },
+   "folder": "1385_2026-03-02",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "complaint": 15,
+    "concern": 2
+   },
+   "lines": {}
+  },
+  {
+   "id": 1386,
+   "committee": 1,
+   "date": "2026-03-16",
+   "time": "18:30",
+   "title": "City Council Regular Meeting",
+   "documents": {
+    "Agenda": 7213,
+    "Minutes": 7214,
+    "Packet": 7215,
+    "Public Comments": 7218
+   },
+   "folder": "1386_2026-03-16",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 2
+   },
+   "lines": {}
+  },
+  {
+   "id": 1415,
+   "committee": 1,
+   "date": "2026-03-23",
+   "time": "18:30",
+   "title": "City Council Special Meeting",
+   "documents": {
+    "Agenda": 7386,
+    "Minutes": 7387,
+    "Packet": 7388
+   },
+   "folder": "1415_2026-03-23",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 2
+   },
+   "lines": {}
+  },
+  {
+   "id": 1387,
+   "committee": 1,
+   "date": "2026-04-06",
+   "time": "18:30",
+   "title": "City Council Regular Meeting",
+   "documents": {
+    "Agenda": 7219,
+    "Minutes": 7220,
+    "Packet": 7221,
+    "Public Comments": 7224
+   },
+   "folder": "1387_2026-04-06",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "complaint": 1,
+    "concern": 4
+   },
+   "lines": {}
+  },
+  {
+   "id": 1447,
+   "committee": 1,
+   "date": "2026-04-13",
+   "time": "18:30",
+   "title": "City Council Special Meeting",
+   "documents": {
+    "Agenda": 7565,
+    "Minutes": 7566,
+    "Packet": 7567
+   },
+   "folder": "1447_2026-04-13",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 1440,
+   "committee": 1,
+   "date": "2026-04-20",
+   "time": "17:00",
+   "title": "City Council Special Meeting",
+   "documents": {
+    "Agenda": 7525,
+    "Minutes": 7526,
+    "Packet": 7527,
+    "Supplemental Information": 7529
+   },
+   "folder": "1440_2026-04-20",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 1388,
+   "committee": 1,
+   "date": "2026-04-20",
+   "time": "18:30",
+   "title": "City Council Regular Meeting",
+   "documents": {
+    "Agenda": 7225,
+    "Minutes": 7226,
+    "Packet": 7227,
+    "Public Comments": 7230
+   },
+   "folder": "1388_2026-04-20",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "complaint": 1,
+    "concern": 7
+   },
+   "lines": {}
+  },
+  {
+   "id": 1448,
+   "committee": 1,
+   "date": "2026-05-04",
+   "time": "17:00",
+   "title": "City Council Special Meeting",
+   "documents": {
+    "Agenda": 7571,
+    "Minutes": 7572,
+    "Packet": 7573,
+    "Public Comments": 7576
+   },
+   "folder": "1448_2026-05-04",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 5
+   },
+   "lines": {}
+  },
+  {
+   "id": 1389,
+   "committee": 1,
+   "date": "2026-05-04",
+   "time": "18:30",
+   "title": "City Council Regular Meeting",
+   "documents": {
+    "Agenda": 7231,
+    "Minutes": 7232,
+    "Packet": 7233,
+    "Public Comments": 7236
+   },
+   "folder": "1389_2026-05-04",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "military equipment": 155,
+    "AB 481": 24,
+    "Assembly Bill 481": 10,
+    "7070": 34,
+    "7071": 12,
+    "7072": 4,
+    "drone": 8,
+    "UAS": 11,
+    "UAV": 1,
+    "unmanned": 5,
+    "complaint": 10,
+    "concern": 14
+   },
+   "lines": {
+    "military equipment": [
+     "Military Equipment Pursuant to Assembly Bill 481 and Government Code",
+     "Section 7070 ET Seq. and Approving the Military Equipment Use Policy",
+     "SUBJECT: AB 481 MILITARY EQUIPMENT USE ANNUAL REPORT FOR",
+     "Department's 2025 Military Equipment Use Annual Report (Attachment 2) and",
+     "acquisition and use of military equipment pursuant to Assembly Bill 481 and",
+     "Government Code Section 7070 et seq. and approving the Military Equipment Use"
+    ],
+    "AB 481": [
+     "SUBJECT: AB 481 MILITARY EQUIPMENT USE ANNUAL REPORT FOR",
+     "California Assembly Bill 481 (AB 481) and the California Government Code requires a",
+     "On September 30, 2021, AB 481 was signed into law. Subsequently, Cal. Gov. Code",
+     "Sections 7070, 7071, and 7072 were adopted to codify the requirements set forth in AB 481. The text of AB 481 and the above-mentioned Cal. Gov. Codes are attached to this",
+     "481. The text of AB 481 and the above-mentioned Cal. Gov. Codes are attached to this",
+     "AB 481 requires a law enforcement agency to obtain the approval of its governing body,"
+    ],
+    "Assembly Bill 481": [
+     "Military Equipment Pursuant to Assembly Bill 481 and Government Code",
+     "acquisition and use of military equipment pursuant to Assembly Bill 481 and",
+     "California Assembly Bill 481 (AB 481) and the California Government Code requires a",
+     "OF MILITARY EQUIPMENT PURSUANT TO ASSEMBLY BILL 481 AND GOVERNMENT",
+     "WHEREAS, effective January 1, 2022, Assembly Bill 481 (AB 481) (Government",
+     "Department Acquisition and Use of Military Equipment Pursuant to Assembly Bill 481 and"
+    ],
+    "7070": [
+     "Section 7070 ET Seq. and Approving the Military Equipment Use Policy",
+     "Government Code Section 7070 et seq. and approving the Military Equipment Use",
+     "Cal. Gov. Code Section 7070 provides a list of types of equipment that are to be",
+     "that are listed in Gov. Code Section 7070. Additionally, the Foster City Police",
+     "Cal. Gov. Code Section 7070(d) defines a Military Equipment Use Policy as:",
+     "Cal. Gov. Code Section 7070(e) establishes that the Police Department is responsible"
+    ],
+    "7071": [
+     "pursuant to Gov. Code Section 7071 to submit to the governing body an annual military",
+     "In addition, Government Code section 7071(e)(1) requires that the legislative body",
+     "Cal. Gov. Code Section 7071(b) requires that the Police Department post to its website",
+     "Cal. Government Code Section 7071(d) stipulates that the City Council shall only",
+     "As noted previously, Government Code section 7071(e)(1) requires that the City",
+     "Code sections 7071 et. seq.) sets forth a process by which law enforcement agencies are"
+    ],
+    "7072": [
+     "Sections 7070, 7071, and 7072 were adopted to codify the requirements set forth in AB",
+     "WHEREAS, Government Code section 7072 requires the Foster City Police",
+     "and 7072 to codify the requirements set forth in AB 481 including that the City Council",
+     "Code § 7072)."
+    ],
+    "drone": [
+     "a. UAS/Drones may be utilized to enhance the Department's mission of",
+     "Matrice 210 UAS/Drones may be utilized to enhance the Department’s mission of protecting lives and N/A 1",
+     "Equipment Name: Unmanned Aircraft Systems (UAS/Drones) – CA Gov’t Code §7070(c)(1)",
+     "in environments where GNSS is unavailable. The drone’s new airframe design gives it an IP43",
+     "v. DJI Mavic Mini, quantity 4, cost $1,200: The DJI Mavic Mini is a lightweight, foldable drone",
+     "drone designed for immersive, agile flying and capturing ultra-wide 4K stabilized video,"
+    ],
+    "UAS": [
+     "a. UAS/Drones may be utilized to enhance the Department's mission of",
+     "Matrice 210 UAS/Drones may be utilized to enhance the Department’s mission of protecting lives and N/A 1",
+     "Unmanned Aircraft System (UAS) may include but are not limited to: (a) search and rescue; (b) suspect apprehension; (c)",
+     "monitoring, (g) identification and mitigation; (h) response to emergency calls; (i) crisis (3) additional UAS devices during",
+     "Equipment Name: Unmanned Aircraft Systems (UAS/Drones) – CA Gov’t Code §7070(c)(1)",
+     "Quantity Owned/Sought: 24 (not owned by FCPD) Lifespan: All UAS equipment, 5-7 years."
+    ],
+    "UAV": [
+     "incredible indoor small tactical UAV system in the world, fully purpose built for close quarter,"
+    ],
+    "unmanned": [
+     "1. Unmanned, remotely piloted, powered aerial or ground vehicles.",
+     "Unmanned Aircraft System (UAS) may include but are not limited to: (a) search and rescue; (b) suspect apprehension; (c)",
+     "• Unmanned, remotely piloted, powered aerial or ground vehicles.",
+     "Equipment Name: Unmanned Aircraft Systems (UAS/Drones) – CA Gov’t Code §7070(c)(1)",
+     "The use of unmanned, remotely piloted, powered ground vehicles potentially involves privacy"
+    ]
+   }
+  },
+  {
+   "id": 1443,
+   "committee": 1,
+   "date": "2026-05-11",
+   "time": "17:30",
+   "title": "City Council Special Meeting",
+   "documents": {
+    "Agenda": 7543,
+    "Minutes": 7544,
+    "Packet": 7545
+   },
+   "folder": "1443_2026-05-11",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 1390,
+   "committee": 1,
+   "date": "2026-05-18",
+   "time": "18:30",
+   "title": "City Council Regular Meeting",
+   "documents": {
+    "Agenda": 7237,
+    "Minutes": 7238,
+    "Packet": 7239,
+    "Public Comments": 7242,
+    "Supplemental Information": 7241
+   },
+   "folder": "1390_2026-05-18",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "military equipment": 2,
+    "Assembly Bill 481": 1,
+    "7070": 1,
+    "concern": 3
+   },
+   "lines": {
+    "military equipment": [
+     "Acquisition and Use of Military Equipment Pursuant to Assembly Bill 481 and",
+     "Government Code Section 7070 ET Seq. and Approving the Military Equipment"
+    ],
+    "Assembly Bill 481": [
+     "Acquisition and Use of Military Equipment Pursuant to Assembly Bill 481 and"
+    ],
+    "7070": [
+     "Government Code Section 7070 ET Seq. and Approving the Military Equipment"
+    ]
+   }
+  },
+  {
+   "id": 1441,
+   "committee": 1,
+   "date": "2026-05-19",
+   "time": "18:30",
+   "title": "City Council Special Meeting",
+   "documents": {
+    "Agenda": 7531,
+    "Minutes": 7532,
+    "Packet": 7533,
+    "Supplemental Information": 7535
+   },
+   "folder": "1441_2026-05-19",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 1391,
+   "committee": 1,
+   "date": "2026-06-01",
+   "time": "18:30",
+   "title": "City Council Regular Meeting",
+   "documents": {
+    "Agenda": 7243,
+    "Minutes": 7244,
+    "Packet": 7245,
+    "Public Comments": 7248
+   },
+   "folder": "1391_2026-06-01",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "complaint": 19,
+    "concern": 1
+   },
+   "lines": {}
+  },
+  {
+   "id": 1392,
+   "committee": 1,
+   "date": "2026-06-15",
+   "time": "18:30",
+   "title": "City Council Regular Meeting",
+   "documents": {
+    "Agenda": 7249,
+    "Minutes": 7250,
+    "Packet": 7251,
+    "Chinese Agendas": 7253,
+    "Supplemental Information": 7254
+   },
+   "folder": "1392_2026-06-15",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "drone": 34,
+    "complaint": 23,
+    "concern": 17
+   },
+   "lines": {
+    "drone": [
+     "controlled devices, drones, and other deterrent methods. These tools were applied",
+     "Nesting surveillance was initiated during this period using a combination of drone",
+     "FIGURE 3. CAPTURED DRONE IMAGERY OF A CAGO NEST, OUTLINED IN YELLOW. ............................................. 12",
+     "Remote-Controlled Amphibious Device (RCAD), a handheld laser, an aerial drone, and a remote-",
+     "to operate across both land and water likely a primary contributing factor. The drone, despite",
+     "aboard a drone to detect nesting geese. The public also reported additional nests through the"
+    ]
+   }
+  },
+  {
+   "id": 1393,
+   "committee": 1,
+   "date": "2026-07-06",
+   "time": "18:30",
+   "title": "City Council Regular Meeting - Cancelled",
+   "documents": {
+    "Notice of Cancellation": 7259
+   },
+   "folder": null,
+   "agenda_text": null,
+   "minutes_text": null,
+   "counted": false,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 1404,
+   "committee": 1,
+   "date": "2026-07-20",
+   "time": "18:30",
+   "title": "City Council Regular Meeting",
+   "documents": {
+    "Agenda": 7321,
+    "Minutes": 7322,
+    "Packet": 7323,
+    "Translated Chinese Agendas": 7325,
+    "Public Comments": 7326
+   },
+   "folder": "1404_2026-07-20",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "complaint": 2,
+    "concern": 12
+   },
+   "lines": {}
+  },
+  {
+   "id": 1394,
+   "committee": 1,
+   "date": "2026-08-03",
+   "time": "18:30",
+   "title": "City Council Regular Meeting",
+   "documents": {
+    "Agenda": 7261,
+    "Translated Chinese Agendas": 7265,
+    "Minutes": 7262,
+    "Packet": 7263,
+    "Public Comments/Supplemental Information": 7266
+   },
+   "folder": "1394_2026-08-03",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "complaint": 2,
+    "concern": 17
+   },
+   "lines": {}
+  },
+  {
+   "id": 1462,
+   "committee": 1,
+   "date": "2026-08-10",
+   "time": "17:30",
+   "title": "City Council Special Meeting",
+   "documents": {
+    "Agenda": 7649,
+    "Minutes": 7650,
+    "Packet": 7651,
+    "Translated Chinese Agendas": 7653,
+    "Public Comments": 7654
+   },
+   "folder": "1462_2026-08-10",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 2
+   },
+   "lines": {}
+  },
+  {
+   "id": "es-57a5243e",
+   "portal_meeting": "57a5243e-a00a-40db-a118-521d38d0e673",
+   "date": "2026-08-17",
+   "time": "18:30",
+   "title": "City Council Regular Meeting",
+   "documents": {
+    "Agenda (PDF)": 244,
+    "Agenda Full Package (PDF)": 245,
+    "Minutes": 2411,
+    "Supplemental Information": 349,
+    "Public Comments": 338,
+    "Translated Chinese Agendas": 336
+   },
+   "folder": "es-57a5243e_2026-08-17",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": "es-86899ce4",
+   "portal_meeting": "86899ce4-bab5-47d4-abc8-86886427ff8e",
+   "date": "2026-08-19",
+   "time": "18:30",
+   "title": "City Council Special Meeting",
+   "documents": {
+    "Agenda (PDF)": 346,
+    "Agenda Full Package (PDF)": 347,
+    "Minutes": 468,
+    "Translated Chinese Agendas": 348
+   },
+   "folder": "es-86899ce4_2026-08-19",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": "es-feb9a40c",
+   "portal_meeting": "feb9a40c-7e3d-4ad5-9885-1662340ed162",
+   "date": "2026-09-08",
+   "time": "18:30",
+   "title": "City Council Regular Meeting",
+   "documents": {
+    "Agenda (PDF)": 420,
+    "Agenda Full Package (PDF)": 424,
+    "Minutes": 2412,
+    "Translated Chinese Agendas": 466,
+    "Supplemental Information": 465,
+    "Public Comments": 462
+   },
+   "folder": "es-feb9a40c_2026-09-08",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": "es-4c596318",
+   "portal_meeting": "4c596318-a252-4927-8112-55eaca00862b",
+   "date": "2026-09-21",
+   "time": "18:30",
+   "title": "City Council Regular Meeting",
+   "documents": {
+    "Agenda (PDF)": 517,
+    "Agenda Full Package (PDF)": 518,
+    "Minutes": 2496,
+    "Supplemental Information": 524,
+    "Public Comments": 520,
+    "Translated Chinese Agendas": 519
+   },
+   "folder": "es-4c596318_2026-09-21",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": "es-39e8e792",
+   "portal_meeting": "39e8e792-a2d7-471f-be13-b5f4a3dcb099",
+   "date": "2026-10-05",
+   "time": "18:30",
+   "title": "City Council Regular Meeting",
+   "documents": {
+    "Agenda (PDF)": 2453,
+    "Agenda Full Package (PDF)": 2454,
+    "Minutes": 2536,
+    "Supplemental Information": 2495,
+    "Public Comments": 2494,
+    "Translated Chinese Agendas": 2455
+   },
+   "folder": "es-39e8e792_2026-10-05",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 1
+   },
+   "lines": {}
+  },
+  {
+   "id": "es-07af1c40",
+   "portal_meeting": "07af1c40-ff0f-45d3-82f9-581239a3db72",
+   "date": "2026-10-19",
+   "time": "18:30",
+   "title": "City Council Regular Meeting",
+   "documents": {
+    "Agenda (PDF)": 2503,
+    "Agenda Full Package (PDF)": 2504,
+    "Minutes": 2587,
+    "Public Comments": 2535,
+    "Translated Chinese Agendas": 2506
+   },
+   "folder": "es-07af1c40_2026-10-19",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": "es-0db53099",
+   "portal_meeting": "0db53099-f1a2-4f61-99f1-81feaafddaed",
+   "date": "2026-11-02",
+   "time": "18:30",
+   "title": "City Council Regular Meeting",
+   "documents": {
+    "Agenda (PDF)": 2539,
+    "Agenda Full Package (PDF)": 2541,
+    "Minutes": 2751,
+    "Public Comments": 2586,
+    "Translated Chinese Agendas": 2582
+   },
+   "folder": "es-0db53099_2026-11-02",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": "es-85579174",
+   "portal_meeting": "85579174-a0ac-4c5c-8e89-ed1059886971",
+   "date": "2026-11-09",
+   "time": "18:30",
+   "title": "City Council Special Meeting",
+   "documents": {
+    "Agenda (PDF)": 2591,
+    "Agenda Full Package (PDF)": 2595,
+    "Public Comments": 2602,
+    "Translated Chinese Agendas": 2596
+   },
+   "folder": "es-85579174_2026-11-09",
+   "agenda_text": "agenda.txt",
+   "minutes_text": null,
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": "es-427aebf5",
+   "portal_meeting": "427aebf5-eb22-495b-aa8b-f45c208a0964",
+   "date": "2026-11-16",
+   "time": "17:00",
+   "title": "City Council Special Meeting",
+   "documents": {
+    "Agenda (PDF)": 2718,
+    "Agenda Full Package (PDF)": 2719,
+    "Supplemental Information": 2740,
+    "Public Comment": 2732,
+    "Translated Chinese Agendas": 2722
+   },
+   "folder": "es-427aebf5_2026-11-16",
+   "agenda_text": "agenda.txt",
+   "minutes_text": null,
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": "es-17f04aab",
+   "portal_meeting": "17f04aab-d90a-4b2e-8b72-91f62c345d57",
+   "date": "2026-11-16",
+   "time": "18:30",
+   "title": "City Council Regular Meeting",
+   "documents": {
+    "Agenda (PDF)": 2714,
+    "Agenda Full Package (PDF)": 2715,
+    "Public Comment": 2733,
+    "Translated Chinese Agendas": 2716
+   },
+   "folder": "es-17f04aab_2026-11-16",
+   "agenda_text": "agenda.txt",
+   "minutes_text": null,
+   "counted": true,
+   "hits": {
+    "military equipment": 3,
+    "Assembly Bill 481": 2,
+    "drone": 4,
+    "unmanned": 2
+   },
+   "lines": {
+    "military equipment": [
+     "1. Drone Program..pdf 2. Attachment 1 - Resolution.pdf 3. Attachment 2 – Proposed Drone Program Policy Draft.pdf 4. Attachment 3 – Axon Air, Powered by Skydio, Proposal and Agreement.pdf 5. Attachment 4 – Photos of proposed drones and docki",
+     "1. Staff Report.pdf 2. Attachment 1 - Resolution.pdf 3. Attachment 2 - Amended Military Equipment Use Annual Report.pdf 4. Attachment 3 - Foster City Police Department Policy 709.pdf 5. Attachment 4 - Proposed Drone Operations Policy.pdf 6.",
+     "No Item Selected This item has no attachments 1. CPPG End of year update.pdf 1. Staff Report.pdf 2. Attachment 1 - Portions of Quarterly Report - 3rd Quarter Report, July 1, 2026 to September 30, 2026.pdf 3. Attachment 2 - Wastewater Treatm"
+    ],
+    "Assembly Bill 481": [
+     "1. Drone Program..pdf 2. Attachment 1 - Resolution.pdf 3. Attachment 2 – Proposed Drone Program Policy Draft.pdf 4. Attachment 3 – Axon Air, Powered by Skydio, Proposal and Agreement.pdf 5. Attachment 4 – Photos of proposed drones and docki",
+     "1. Staff Report.pdf 2. Attachment 1 - Resolution.pdf 3. Attachment 2 - Amended Military Equipment Use Annual Report.pdf 4. Attachment 3 - Foster City Police Department Policy 709.pdf 5. Attachment 4 - Proposed Drone Operations Policy.pdf 6."
+    ],
+    "drone": [
+     "1. Staff Report.pdf 2. Attachment 1 - Resolution.pdf 3. Exhibit A - Real Estate Economic Market Analysis.pdf ADOPT - A Resolution of the City Council of the City of Foster City Approving the Foster City Real Estate Economic Market Analysis ",
+     "1. Drone Program..pdf 2. Attachment 1 - Resolution.pdf 3. Attachment 2 – Proposed Drone Program Policy Draft.pdf 4. Attachment 3 – Axon Air, Powered by Skydio, Proposal and Agreement.pdf 5. Attachment 4 – Photos of proposed drones and docki",
+     "1. Staff Report.pdf 2. Attachment 1 - Resolution.pdf 3. Attachment 2 - Amended Military Equipment Use Annual Report.pdf 4. Attachment 3 - Foster City Police Department Policy 709.pdf 5. Attachment 4 - Proposed Drone Operations Policy.pdf 6.",
+     "No Item Selected This item has no attachments 1. CPPG End of year update.pdf 1. Staff Report.pdf 2. Attachment 1 - Portions of Quarterly Report - 3rd Quarter Report, July 1, 2026 to September 30, 2026.pdf 3. Attachment 2 - Wastewater Treatm"
+    ],
+    "unmanned": [
+     "1. Staff Report.pdf 2. Attachment 1 - Resolution.pdf 3. Exhibit A - Real Estate Economic Market Analysis.pdf ADOPT - A Resolution of the City Council of the City of Foster City Approving the Foster City Real Estate Economic Market Analysis ",
+     "1. Drone Program..pdf 2. Attachment 1 - Resolution.pdf 3. Attachment 2 – Proposed Drone Program Policy Draft.pdf 4. Attachment 3 – Axon Air, Powered by Skydio, Proposal and Agreement.pdf 5. Attachment 4 – Photos of proposed drones and docki"
+    ]
+   }
+  },
+  {
+   "id": "es-2b9e000b",
+   "portal_meeting": "2b9e000b-2cd8-4db7-b9e4-419389f2a10a",
+   "date": "2026-11-17",
+   "time": "18:30",
+   "title": "City Council Special Meeting",
+   "documents": {
+    "Agenda (PDF)": 2727,
+    "Agenda Full Package (PDF)": 2729,
+    "11.17.26 Translated Chinese Agendas": 2730
+   },
+   "folder": "es-2b9e000b_2026-11-17",
+   "agenda_text": "agenda.txt",
+   "minutes_text": null,
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": "es-7a48c20f",
+   "portal_meeting": "7a48c20f-a201-46fe-97f9-93249c32f2c4",
+   "date": "2026-12-07",
+   "time": "18:30",
+   "title": "City Council Regular Meeting",
+   "documents": {
+    "Agenda (PDF)": 2761,
+    "Agenda Full Package (PDF)": 2766,
+    "Public Comment 12.07.2026": 2769,
+    "Translated Agendas": 2767
+   },
+   "folder": "es-7a48c20f_2026-12-07",
+   "agenda_text": "agenda.txt",
+   "minutes_text": null,
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": "es-f1a11b18",
+   "portal_meeting": "f1a11b18-ba9e-471b-9c38-d3824698b43c",
+   "date": "2026-12-21",
+   "time": "18:30",
+   "title": "City Council Regular Meeting (cancelled)",
+   "documents": {
+    "Notice of Cancellation": 2410
+   },
+   "folder": null,
+   "agenda_text": null,
+   "minutes_text": null,
+   "counted": false,
+   "hits": {},
+   "lines": {}
+  }
+ ]
+}

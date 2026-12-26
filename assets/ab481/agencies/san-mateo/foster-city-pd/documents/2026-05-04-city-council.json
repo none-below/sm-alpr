@@ -1,0 +1,62 @@
+{
+  "schema": "ab481-document/1",
+  "meeting": {
+    "id": "2026-05-04-city-council",
+    "body": "City Council",
+    "date": "2026-05-04",
+    "type": "regular",
+    "portal_meeting": "1389",
+    "items": [
+      {
+        "item": "6.4",
+        "title": "A Resolution of the City Council of the City of Foster City Renewing Ordinance No. 647 Regarding Police Department Acquisition and Use of Military Equipment Pursuant to Assembly Bill 481 and Government Code Section 7070 ET Seq. and Approving the Military Equipment Use Policy",
+        "on_consent": true
+      }
+    ]
+  },
+  "documents": [
+    {
+      "id": "2026-05-04-minutes",
+      "kind": "minutes",
+      "title": "Council minutes, May 4, 2026",
+      "date": "2026-05-04",
+      "url": "https://fostercity.primegov.com/Public/CompiledDocument?meetingTemplateId=7232&compileOutputType=1",
+      "archive": {
+        "sha256": "76e5cdc2db2f72786ac48d0a77b74d3a41f7202a220cf86f31d69f216478c81c",
+        "fetched": "2026-12-25",
+        "no_picture": [2]
+      }
+    }
+  ],
+  "says": {
+    "renewal_events": [
+      {
+        "id": "renew-2026",
+        "meeting": "2026-05-04-city-council",
+        "item": "6.4",
+        "instrument": "resolution",
+        "number": "2026-038",
+        "result": "renewed",
+        "vote": "5-0",
+        "annual_report": "report-2025",
+        "types_named": [],
+        "cites": [{"page": 3, "quote": "City Resolution No. 2026-038"}],
+        "notes": "Passed in one vote with other items (the consent calendar)."
+      }
+    ],
+    "approval_events": [
+      {
+        "id": "approve-2026",
+        "kind": "amendment",
+        "policy_version": "p709-2026",
+        "instrument": "resolution",
+        "number": "2026-038",
+        "adopted": "2026-05-04",
+        "vote": "5-0",
+        "hearings": [{"meeting": "2026-05-04-city-council", "item": "6.4", "action": "adopted"}],
+        "cites": [{"page": 3, "quote": "City Resolution No. 2026-038"}],
+        "notes": "The same vote renewed the ordinance and approved the policy with small wording changes. The drone list is the same as in 2025."
+      }
+    ]
+  }
+}

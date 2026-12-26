@@ -1,0 +1,44 @@
+{
+  "schema": "ab481-document/1",
+  "document": {
+    "id": "2024-04-15-staff-annual-report",
+    "kind": "staff_report",
+    "title": "Staff report and draft resolution for item 6.2: the 2023 report and renewing Ordinance No. 647",
+    "date": "2024-04-15",
+    "url": "https://fostercity.primegov.com/Public/CompiledDocument?meetingTemplateId=5478&compileOutputType=1",
+    "meeting": "2024-04-15-city-council",
+    "item": "6.2",
+    "archive": {"sha256": "cb02a1af6221ffa536857846f760927a2de08034dbb9e6bbd6df851f9c57e25c", "fetched": "2026-12-25"}
+  },
+  "says": {
+    "annual_reports": [
+      {
+        "id": "report-2023",
+        "released": "2024-03-20",
+        "cites": [{"page": 26, "quote": "make it publicly available on its website on March 20, 2024"}]
+      }
+    ],
+    "renewal_events": [
+      {
+        "id": "renew-2024",
+        "cites": [{"page": 27, "quote": "wishes to renew that ordinance for an additional year"}]
+      }
+    ],
+    "equipment_counts": [
+      {
+        "id": "count-2024-04",
+        "date": "2024-04-15",
+        "says": "has",
+        "covers": "unstated",
+        "total": 3,
+        "cites": [
+          {
+            "page": 20,
+            "quote": "The Police Department possesses three (3) unmanned, remotely piloted aircrafts (drones)."
+          }
+        ],
+        "notes": "No models are named. The equipment list in the same packet says its seven drones are “not owned by FCPD”. The staff reports of 2023, 2025 and 2026 don't have this sentence."
+      }
+    ]
+  }
+}

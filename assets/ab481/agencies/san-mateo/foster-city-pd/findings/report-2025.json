@@ -1,0 +1,133 @@
+{
+  "schema": "ab481-findings/1",
+  "results": [
+    {
+      "element": "report_use_summary",
+      "subject": {"id": "report-2025"},
+      "outcome": "partial",
+      "facts": {"total": 0},
+      "evidence": [
+        {"source": "2026-05-04-report-2025", "page": 44},
+        {
+          "source": "2026-05-04-staff-annual-report",
+          "page": 39,
+          "quote": "Although the Department did not deploy any such equipment, nor did NCR SWAT"
+        }
+      ],
+      "checked": "2026-12-25",
+      "notes": "The report's drone rows say what drones may be used for. The staff report with it says neither the department nor NCR SWAT used any that year."
+    },
+    {
+      "element": "report_complaints",
+      "subject": {"id": "report-2025"},
+      "outcome": "met",
+      "evidence": [
+        {"source": "2026-05-04-report-2025", "page": 44},
+        {
+          "source": "2026-05-04-staff-annual-report",
+          "page": 38,
+          "quote": "During the 2025 calendar year, no complaints related to military equipment were received by the Police Department."
+        }
+      ],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "report_audits_violations",
+      "subject": {"id": "report-2025"},
+      "outcome": "met",
+      "evidence": [
+        {
+          "source": "2026-05-04-staff-annual-report",
+          "page": 38,
+          "quote": "There were no violations of department policy related to the deployment of military equipment by department personnel."
+        }
+      ],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "no_complaints_no_channel",
+      "subject": {"id": "report-2025"},
+      "outcome": "not_met",
+      "evidence": [
+        {
+          "source": "2026-05-04-staff-annual-report",
+          "page": 38,
+          "quote": "During the 2025 calendar year, no complaints related to military equipment were received by the Police Department."
+        },
+        {"source": "2026-12-21-policy-709-posted"}
+      ],
+      "checked": "2026-12-25",
+      "notes": "The policy gave ways to complain, and it was on the City's website."
+    },
+    {
+      "element": "report_costs",
+      "subject": {"id": "report-2025"},
+      "outcome": "met",
+      "facts": {"per_type": true, "annual": "none to the department"},
+      "evidence": [
+        {
+          "source": "2026-05-04-report-2025",
+          "page": 44,
+          "quote": "N/A-Maintained and operated by another agency"
+        }
+      ],
+      "checked": "2026-12-25",
+      "notes": "It gives no cost, because another agency owns and runs these drones."
+    },
+    {
+      "element": "report_quantity_sought",
+      "subject": {"id": "report-2025"},
+      "outcome": "partial",
+      "evidence": [
+        {
+          "source": "2026-05-04-report-2025",
+          "page": 44,
+          "quote": "SMPD Intends to acquire three (3) additional UAS devices during the next year"
+        },
+        {"source": "2026-11-16-staff-policy-amendment", "page": 473}
+      ],
+      "checked": "2026-12-25",
+      "notes": "It says the San Mateo Police Department, which takes part in the same SWAT team, wanted three more drones. It names no model. Six months later Foster City's police asked the Council for three drones of their own, which this report doesn't mention."
+    },
+    {
+      "element": "report_posted",
+      "subject": {"id": "report-2025"},
+      "outcome": "met",
+      "evidence": [{"source": "2026-12-21-page-583"}, {"source": "2026-02-23-report-2025-posted", "page": 1}],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "community_meeting",
+      "subject": {"id": "report-2025"},
+      "outcome": "not_met",
+      "facts": {"meeting_date": "2026-04-01", "was_governing_body_hearing": false, "days_after_release": 37},
+      "evidence": [
+        {
+          "source": "2026-05-04-staff-annual-report",
+          "page": 41,
+          "quote": "on April 1, 2026, the Foster City Police Department did host a Coffee with a Cop event where the public was provided opportunity to discuss and ask questions regarding the annual report"
+        },
+        {
+          "source": "2026-05-04-staff-annual-report",
+          "page": 41,
+          "quote": "make it publicly available on its website on February 23, 2026"
+        }
+      ],
+      "checked": "2026-12-25",
+      "notes": "A Coffee with a Cop event, 37 days after the City says it posted the report. The law gives 30 days."
+    },
+    {
+      "element": "report_count_mismatch",
+      "subject": {"id": "report-2025"},
+      "outcome": "met",
+      "facts": {"report_value": 4, "other_value": 24, "other_source": "2026-05-04-policy-709"},
+      "evidence": [
+        {"source": "2026-05-04-report-2025", "page": 44},
+        {"source": "2026-05-04-policy-709", "page": 59, "quote": "24 (not owned by FCPD)"},
+        {"source": "2023-05-01-report-2022", "page": 237}
+      ],
+      "checked": "2026-12-25",
+      "notes": "The report lists 4 drones. The equipment list in the same packet has 24. The report's drone rows are the same as in the report for 2022, and one of its models, the Matrice 210, has been off the equipment list since 2024."
+    }
+  ]
+}

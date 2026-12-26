@@ -1,0 +1,137 @@
+{
+  "schema": "ab481-findings/1",
+  "results": [
+    {
+      "element": "report_use_summary",
+      "subject": {"id": "report-2024"},
+      "outcome": "partial",
+      "facts": {"total": 0},
+      "evidence": [
+        {"source": "2025-04-21-report-2024", "page": 29},
+        {
+          "source": "2025-04-21-staff-annual-report",
+          "page": 24,
+          "quote": "Although the Police Department did not deploy any such equipment, nor did NCR SWAT"
+        }
+      ],
+      "checked": "2026-12-25",
+      "notes": "The report's drone rows say what drones may be used for. The staff report with it says neither the department nor NCR SWAT used any that year."
+    },
+    {
+      "element": "report_complaints",
+      "subject": {"id": "report-2024"},
+      "outcome": "met",
+      "evidence": [
+        {"source": "2025-04-21-report-2024", "page": 29},
+        {
+          "source": "2025-04-21-staff-annual-report",
+          "page": 23,
+          "quote": "During the 2024 calendar year, no complaints related to military equipment were received by the Police Department."
+        }
+      ],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "report_audits_violations",
+      "subject": {"id": "report-2024"},
+      "outcome": "met",
+      "evidence": [
+        {
+          "source": "2025-04-21-staff-annual-report",
+          "page": 23,
+          "quote": "There were no violations of department policy related to the deployment of military equipment by department personnel."
+        }
+      ],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "no_complaints_no_channel",
+      "subject": {"id": "report-2024"},
+      "outcome": "not_met",
+      "evidence": [
+        {
+          "source": "2025-04-21-staff-annual-report",
+          "page": 23,
+          "quote": "During the 2024 calendar year, no complaints related to military equipment were received by the Police Department."
+        },
+        {"source": "2026-12-21-policy-709-posted"}
+      ],
+      "checked": "2026-12-25",
+      "notes": "The policy gave ways to complain, and it was on the City's website."
+    },
+    {
+      "element": "report_costs",
+      "subject": {"id": "report-2024"},
+      "outcome": "met",
+      "facts": {"per_type": true, "annual": "none to the department"},
+      "evidence": [
+        {
+          "source": "2025-04-21-report-2024",
+          "page": 29,
+          "quote": "N/A-Maintained and operated by another agency"
+        }
+      ],
+      "checked": "2026-12-25",
+      "notes": "It gives no cost, because another agency owns and runs these drones."
+    },
+    {
+      "element": "report_quantity_sought",
+      "subject": {"id": "report-2024"},
+      "outcome": "met",
+      "evidence": [{"source": "2025-04-21-report-2024", "page": 29}],
+      "checked": "2026-12-25",
+      "notes": "It says “N/A” for more drones of every model."
+    },
+    {
+      "element": "report_posted",
+      "subject": {"id": "report-2024"},
+      "outcome": "not_met",
+      "facts": {"linked": false},
+      "evidence": [
+        {"source": "2026-12-21-page-583"},
+        {
+          "source": "2025-04-21-staff-annual-report",
+          "page": 26,
+          "quote": "make it publicly available on its website on March 14, 2025"
+        }
+      ],
+      "checked": "2026-12-25",
+      "notes": "The City says it posted the report on 3/14/2025. The City's page didn't link it on 12/21/2026."
+    },
+    {
+      "element": "community_meeting",
+      "subject": {"id": "report-2024"},
+      "outcome": "met",
+      "facts": {"meeting_date": "2025-03-20", "was_governing_body_hearing": false, "days_after_release": 6},
+      "evidence": [
+        {
+          "source": "2025-04-21-staff-annual-report",
+          "page": 26,
+          "quote": "on March 20, 2025, the Foster City Police Department did host a Coffee with a Cop event where the public was provided opportunity to discuss and ask questions regarding the annual report"
+        }
+      ],
+      "checked": "2026-12-25",
+      "notes": "A Coffee with a Cop event, 6 days after the City says it posted the report. We know of it from the City's resolution. We found no notice of it, so we can't tell how well it was publicized."
+    },
+    {
+      "element": "report_count_mismatch",
+      "subject": {"id": "report-2024"},
+      "outcome": "met",
+      "facts": {
+        "report_value": "DJI M3T: 6",
+        "other_value": "Mavik II Enterprise: 6",
+        "other_source": "2025-04-21-policy-709"
+      },
+      "evidence": [
+        {"source": "2025-04-21-report-2024", "page": 29},
+        {
+          "source": "2025-04-21-policy-709",
+          "page": 44,
+          "quote": "Mavik II Enterprise, cost $6,500.00, quantity 6"
+        }
+      ],
+      "checked": "2026-12-25",
+      "notes": "The report lists six DJI M3T. The equipment list in the same packet has six “Mavik II Enterprise” in their place, and no M3T."
+    }
+  ]
+}

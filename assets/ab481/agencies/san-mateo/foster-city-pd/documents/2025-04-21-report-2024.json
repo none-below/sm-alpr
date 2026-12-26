@@ -1,0 +1,83 @@
+{
+  "schema": "ab481-document/1",
+  "document": {
+    "id": "2025-04-21-report-2024",
+    "kind": "annual_report",
+    "title": "Military Equipment Use Annual Report for 2024 (Attachment 2 to item 6.3)",
+    "date": "2025-04-21",
+    "url": "https://fostercity.primegov.com/Public/CompiledDocument?meetingTemplateId=6623&compileOutputType=1",
+    "meeting": "2025-04-21-city-council",
+    "item": "6.3",
+    "archive": {"sha256": "c4d8d08e7982503da1f311238d01c3f6d2e4bb25108aafae68516cb76a79c8f4", "fetched": "2026-12-25"},
+    "notes": "A wide table; the counts were checked against the page image."
+  },
+  "says": {
+    "annual_reports": [
+      {
+        "id": "report-2024",
+        "year": 2024,
+        "submitted": {"meeting": "2025-04-21-city-council", "item": "6.3"},
+        "equipment_reported": [
+          {
+            "as_written": "DJI M30",
+            "type": "dji-matrice-30",
+            "category": "c1",
+            "quantity": 1,
+            "owner": "the North Central Regional SWAT team (NCR SWAT)",
+            "page": 29
+          },
+          {
+            "as_written": "DJI M3T",
+            "type": "dji-mavic-3-thermal",
+            "category": "c1",
+            "quantity": 6,
+            "owner": "the North Central Regional SWAT team (NCR SWAT)",
+            "page": 29,
+            "notes": "The equipment list in the same packet has six “Mavik II Enterprise” and no M3T."
+          },
+          {
+            "as_written": "Skydio X10",
+            "type": "skydio-x10",
+            "category": "c1",
+            "quantity": 5,
+            "owner": "the North Central Regional SWAT team (NCR SWAT)",
+            "page": 29
+          },
+          {
+            "as_written": "Sky Hero Loki Mkll",
+            "type": "sky-hero-loki-mk2",
+            "category": "c1",
+            "quantity": 2,
+            "owner": "the North Central Regional SWAT team (NCR SWAT)",
+            "page": 29
+          },
+          {
+            "as_written": "DJI Mavic Mini",
+            "type": "dji-mavic-mini",
+            "category": "c1",
+            "quantity": 4,
+            "owner": "the North Central Regional SWAT team (NCR SWAT)",
+            "page": 29
+          },
+          {
+            "as_written": "DJI Avata",
+            "type": "dji-avata",
+            "category": "c1",
+            "quantity": 5,
+            "owner": "the North Central Regional SWAT team (NCR SWAT)",
+            "page": 29
+          },
+          {
+            "as_written": "DJI Neo",
+            "type": "dji-neo",
+            "category": "c1",
+            "quantity": 1,
+            "owner": "the North Central Regional SWAT team (NCR SWAT)",
+            "page": 29
+          }
+        ],
+        "cites": [{"page": 29}]
+      }
+    ]
+  }
+}

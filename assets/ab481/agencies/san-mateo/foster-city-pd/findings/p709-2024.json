@@ -1,0 +1,62 @@
+{
+  "schema": "ab481-findings/1",
+  "results": [
+    {
+      "element": "policy_compliance_mechanisms",
+      "subject": {"id": "p709-2024"},
+      "outcome": "partial",
+      "facts": {
+        "overseer": "a department member (coordinator); the Council receives the annual report",
+        "independent": false,
+        "sanctions_stated": "discipline under Policy 1020"
+      },
+      "evidence": [
+        {
+          "source": "2024-04-15-policy-709",
+          "page": 37,
+          "quote": "Complaints regarding violations of this policy are subject to investigation and discipline in accordance with Policy 1020"
+        },
+        {
+          "source": "2024-04-15-policy-709",
+          "page": 37,
+          "quote": "The Chief will designate a Military Equipment Coordinator"
+        }
+      ],
+      "checked": "2026-12-25",
+      "notes": "It says violations can lead to discipline and names a coordinator inside the department. It names no one outside the department who checks."
+    },
+    {
+      "element": "policy_public_complaints",
+      "subject": {"id": "p709-2024"},
+      "outcome": "met",
+      "facts": {"submission": "stated", "response_commitment": "stated"},
+      "evidence": [
+        {
+          "source": "2024-04-15-policy-709",
+          "page": 37,
+          "quote": "members of the public may register complaints or concerns or submit questions about the use of each specific type of Military Equipment in this policy by any of the following means"
+        },
+        {
+          "source": "2024-04-15-policy-709",
+          "page": 37,
+          "quote": "is committed to responding to complaints, concerns and/or questions received through any of the above methods in a timely manner"
+        }
+      ],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "exigent_bypass_clause",
+      "subject": {"id": "p709-2024"},
+      "outcome": "not_met",
+      "evidence": [{"source": "2024-04-15-policy-709", "page": 34}],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "open_ended_uses",
+      "subject": {"id": "p709-2024"},
+      "outcome": "met",
+      "evidence": [{"source": "2024-04-15-policy-709", "page": 44, "quote": "Uses may include but are not limited to"}],
+      "checked": "2026-12-25"
+    }
+  ]
+}

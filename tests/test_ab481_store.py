@@ -485,6 +485,10 @@ def test_meeting_search_parsing():
     assert mt.approved_dates(text, "2025-10-20") == {"2025-09-15"}
     # Another body's minutes printed in the packet don't count.
     assert mt.approved_dates("Approve the minutes of the Planning Commission Regular meeting of March 22, 2022. CEQA", "2023-01-24") == set()
+    # --approve: a city that names its minutes another way, in a packet that also prints later dates.
+    own = mt.re.compile(r"City/EMID\s+(?:Regular|Special)\s+Meeting\s+Minutes\s+of\s+(\w+\s+\d+,\s+\d{4})", mt.re.I)
+    text = "City/EMID Special Meeting\nMinutes of April 20, 2026; City/EMID Regular Meeting Minutes of May 18, 2026"
+    assert mt.approved_dates(text, "2026-05-04", own) == {"2026-04-20"}
     assert mt.term_regex("Assembly Bill 481").search("per California State Assembly Bill No. 481.")
     assert mt.term_regex("AB 481").search("AB481 report")
     assert not mt.term_regex("7070").search("ID: 7070f27d-dfb8")

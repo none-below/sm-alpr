@@ -1,0 +1,51 @@
+{
+  "schema": "ab481-document/1",
+  "document": {
+    "id": "2026-05-04-report-2025",
+    "kind": "annual_report",
+    "title": "Military Equipment Use Annual Report for 2025 (Attachment 2 to item 6.4)",
+    "date": "2026-05-04",
+    "url": "https://fostercity.primegov.com/Public/CompiledDocument?meetingTemplateId=7233&compileOutputType=1",
+    "meeting": "2026-05-04-city-council",
+    "item": "6.4",
+    "archive": {"sha256": "bdae57454c20f640037ac3b9ec61ecaa564d0405da6a6a28ec19191a3294ea2b", "fetched": "2026-12-25"},
+    "notes": "A wide table; the counts were checked against the page image. “SMPD” is the San Mateo Police Department. Its drones aren't counted here as ones Foster City wants."
+  },
+  "says": {
+    "annual_reports": [
+      {
+        "id": "report-2025",
+        "year": 2025,
+        "submitted": {"meeting": "2026-05-04-city-council", "item": "6.4"},
+        "equipment_reported": [
+          {
+            "as_written": "Matrice 210",
+            "type": "dji-matrice-210",
+            "category": "c1",
+            "quantity": 1,
+            "owner": "the North Central Regional SWAT team (NCR SWAT)",
+            "page": 44
+          },
+          {
+            "as_written": "Mavic ll Enterprise",
+            "type": "dji-mavic-2-enterprise",
+            "category": "c1",
+            "quantity": 1,
+            "owner": "the North Central Regional SWAT team (NCR SWAT)",
+            "page": 44
+          },
+          {
+            "as_written": "Sky Hero Loki Mkll",
+            "type": "sky-hero-loki-mk2",
+            "category": "c1",
+            "quantity": 2,
+            "owner": "the North Central Regional SWAT team (NCR SWAT)",
+            "page": 44
+          }
+        ],
+        "cites": [{"page": 44}],
+        "notes": "The drone rows are the same as in the report for 2022. The equipment list in the same packet has 24 drones of 7 models."
+      }
+    ]
+  }
+}

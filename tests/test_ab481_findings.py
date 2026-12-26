@@ -164,6 +164,47 @@ def test_acquisition_after_approval(on, lines, want):
     assert outcome(record([event(on, *map(line, lines))]), "acquisition_after_approval", "buy") == want
 
 
+# --- whose equipment, and which list is in force ----------------------------
+
+SWAT = "the county SWAT team"
+
+
+def lists(*versions, **more):
+    """One approval a year from 2022, each adopting a version that replaces the one before."""
+    rec = record(**more)
+    rec["policy_versions"] = [{"id": f"p{i}", "stage": "adopted", "sources": [{"source": "ordinance"}], "equipment_listed": v,
+                               **({"supersedes": f"p{i - 1}"} if i else {})} for i, v in enumerate(versions)]
+    rec["approval_events"] = [{"id": f"ok{i}", "adopted": f"{2022 + i}-05-02", "policy_version": f"p{i}", "instrument": "ordinance",
+                               "sources": [{"source": "ordinance"}]} for i in range(len(versions))]
+    return rec
+
+
+def test_approval_of_another_agencys_equipment_is_not_for_buying_your_own():
+    theirs = lists([line("a", owner=SWAT)], events=[event("2023-01-01", line("a"))])
+    found = calc(theirs)
+    assert found["policy_approved", "a"]["outcome"] == "met"
+    assert f"belongs to {SWAT}" in found["policy_approved", "a"]["notes"]
+    buy = found["acquisition_after_approval", "buy"]
+    assert buy["outcome"] != "met" and f"belongs to {SWAT}" in buy["notes"]
+    # Listed for both, or bought for the team: the approval covers it.
+    assert outcome(lists([line("a", owner=SWAT), line("a")], events=[event("2023-01-01", line("a"))]),
+                   "acquisition_after_approval", "buy") == "met"
+    assert outcome(lists([line("a", owner=SWAT)], events=[event("2023-01-01", line("a", owner=SWAT))]),
+                   "acquisition_after_approval", "buy") == "met"
+
+
+def test_a_new_list_replaces_the_one_before():
+    rec = lists([line("a"), line("b")], [line("b", 3)])
+    assert {k[0]: ln["quantity"] for k, ln in fnd.policy_list(rec, "2022-12-31").items()} == {"a": 1, "b": 1}
+    assert {k[0]: ln["quantity"] for k, ln in fnd.policy_list(rec, "2023-12-31").items()} == {"b": 3}
+    assert (fnd.dropped(rec, "2022-12-31"), fnd.dropped(rec, "2023-12-31")) == (set(), {"a"})
+    r = calc(rec)["policy_approved", "a"]
+    assert r["outcome"] == "met" and "The one approved on 5/2/2023 doesn't." in r["notes"]
+    # An amendment that doesn't replace the policy adds to the list.
+    rec["policy_versions"][1].pop("supersedes")
+    assert fnd.dropped(rec, "2023-12-31") == set()
+
+
 def test_late_approval_says_how_late():
     r = calc(record([event("2022-04-01", line("a"), kind="trial")]))["acquisition_after_approval", "buy"]
     assert r["notes"].startswith("The Acme A was approved 31 days later, on 5/2/2022. A trial counts")

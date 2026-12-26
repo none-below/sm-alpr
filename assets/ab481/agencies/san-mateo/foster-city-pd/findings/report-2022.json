@@ -1,0 +1,148 @@
+{
+  "schema": "ab481-findings/1",
+  "results": [
+    {
+      "element": "report_use_summary",
+      "subject": {"id": "report-2022"},
+      "outcome": "met",
+      "facts": {"total": 0},
+      "evidence": [
+        {
+          "source": "2023-05-01-report-2022",
+          "page": 237,
+          "quote": "NCR SWAT did not deploy this equipment in Foster City during the reporting period"
+        },
+        {
+          "source": "2023-05-01-staff-annual-report",
+          "page": 229,
+          "quote": "NCR SWAT did not use this equipment in the preceding year in Foster City."
+        }
+      ],
+      "checked": "2026-12-25",
+      "notes": "It says none of these drones were used in Foster City that year."
+    },
+    {
+      "element": "report_complaints",
+      "subject": {"id": "report-2022"},
+      "outcome": "met",
+      "evidence": [
+        {"source": "2023-05-01-report-2022", "page": 237},
+        {
+          "source": "2023-05-01-staff-annual-report",
+          "page": 229,
+          "quote": "The Department did not receive any complaints or have any reports of any internal audits regarding this equipment."
+        }
+      ],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "report_audits_violations",
+      "subject": {"id": "report-2022"},
+      "outcome": "met",
+      "evidence": [
+        {
+          "source": "2023-05-01-staff-annual-report",
+          "page": 229,
+          "quote": "The Department did not receive any complaints or have any reports of any internal audits regarding this equipment."
+        }
+      ],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "no_complaints_no_channel",
+      "subject": {"id": "report-2022"},
+      "outcome": "not_met",
+      "evidence": [
+        {
+          "source": "2023-05-01-staff-annual-report",
+          "page": 229,
+          "quote": "The Department did not receive any complaints or have any reports of any internal audits regarding this equipment."
+        },
+        {"source": "2023-05-14-page-ab481"}
+      ],
+      "checked": "2026-12-25",
+      "notes": "The policy gave ways to complain, and it was on the City's website."
+    },
+    {
+      "element": "report_costs",
+      "subject": {"id": "report-2022"},
+      "outcome": "met",
+      "facts": {"per_type": true, "annual": "none to the department"},
+      "evidence": [
+        {
+          "source": "2023-05-01-report-2022",
+          "page": 237,
+          "quote": "N/A-Maintained and operated by another agency"
+        }
+      ],
+      "checked": "2026-12-25",
+      "notes": "It gives no cost, because another agency owns and runs these drones."
+    },
+    {
+      "element": "report_quantity_sought",
+      "subject": {"id": "report-2022"},
+      "outcome": "partial",
+      "evidence": [
+        {
+          "source": "2023-05-01-report-2022",
+          "page": 237,
+          "quote": "SMPD Intends to acquire three (3) additional UAS devices during the next year"
+        },
+        {
+          "source": "2023-05-01-staff-annual-report",
+          "page": 229,
+          "quote": "Such additional equipment will not be owned or possessed by the Department."
+        }
+      ],
+      "checked": "2026-12-25",
+      "notes": "It says the San Mateo Police Department, which takes part in the same SWAT team, wanted three more drones. It names no model."
+    },
+    {
+      "element": "report_posted",
+      "subject": {"id": "report-2022"},
+      "outcome": "not_met",
+      "facts": {"linked": false},
+      "evidence": [
+        {"source": "2026-12-21-page-583"},
+        {"source": "2023-05-14-page-ab481"},
+        {"source": "2023-11-13-page-ab481"},
+        {"source": "2024-11-11-page-ab481"}
+      ],
+      "checked": "2026-12-25",
+      "notes": "The City's page linked it in copies saved in 2023 and 2024. After the City changed its website, the page no longer does."
+    },
+    {
+      "element": "report_count_mismatch",
+      "subject": {"id": "report-2022"},
+      "outcome": "not_met",
+      "facts": {"report_value": 4, "other_value": 4, "other_source": "2022-04-18-staff-policy"},
+      "evidence": [
+        {"source": "2023-05-01-report-2022", "page": 237},
+        {"source": "2022-04-18-staff-policy", "page": 202, "quote": "4 owned (not owned by"}
+      ],
+      "checked": "2026-12-25",
+      "notes": "The report and the equipment list have the same four drones."
+    },
+    {
+      "element": "community_meeting",
+      "subject": {"id": "report-2022"},
+      "outcome": "met",
+      "facts": {
+        "meeting_date": "2023-05-01",
+        "was_governing_body_hearing": true,
+        "on_consent": false,
+        "days_after_release": 12
+      },
+      "evidence": [
+        {
+          "source": "2023-05-01-staff-annual-report",
+          "page": 226,
+          "quote": "This agenda item accomplishes that meeting."
+        },
+        {"source": "2023-05-01-minutes", "page": 7}
+      ],
+      "checked": "2026-12-25",
+      "notes": "The City used the Council meeting for this, 12 days after it posted the report. The item had its own presentation, discussion and vote."
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schema": "ab481-equipment/1",
+  "id": "dji-matrice-30",
+  "manufacturer": "DJI",
+  "model": "Matrice 30",
+  "aliases": [
+    "M30",
+    "DJI M30",
+    "Matrice M30"
+  ],
+  "kind": "aircraft",
+  "category": "c1",
+  "released": "2022",
+  "restrictions": [
+    {
+      "what": "FCC Covered List: no new equipment authorizations for DJI models; authorized models may still be sold and used",
+      "from": "2025-12-22",
+      "url": "https://www.fcc.gov/supplychain/coveredlist"
+    },
+    {
+      "what": "American Security Drone Act: no federal money to buy or operate",
+      "from": "2025-12-22",
+      "url": "https://www.congress.gov/bill/118th-congress/house-bill/2670"
+    }
+  ],
+  "notes": "The Matrice 30T is a separate model with a thermal camera. A record that says only “M30” may mean either; match it to the 30T only when another record of the same agency says so."
+}

@@ -40,6 +40,7 @@
   .tile.approved { border-color: var(--green); }
   .tile.not_approved { border-color: var(--red); }
   .tile.over { border-color: var(--yellow); background: #fdf0dc; }
+  .tile.dropped, .tile.theirs { border-color: var(--yellow); }
   .tile.before { border-style: dashed; }
   .units { display: flex; flex-wrap: wrap; gap: 8px 14px; }
   .ug { display: inline-flex; flex-direction: column; border-radius: 4px; cursor: help; }
@@ -170,6 +171,8 @@
     <symbol id="b-over" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7.4" fill="#d97706" stroke="#fff" stroke-width="1.2"/><path d="M8 4.5v7M4.5 8h7" fill="none" stroke="#fff" stroke-width="1.9"/></symbol>
     <symbol id="b-unclear" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7.4" fill="#8b939e" stroke="#fff" stroke-width="1.2"/><use href="#q"/></symbol>
     <symbol id="b-unstated" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7.4" fill="#8b939e" stroke="#fff" stroke-width="1.2"/><use href="#q"/></symbol>
+    <symbol id="b-dropped" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7.4" fill="#d97706" stroke="#fff" stroke-width="1.2"/><path d="M4.5 8h7" fill="none" stroke="#fff" stroke-width="1.9"/></symbol>
+    <symbol id="b-theirs" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7.4" fill="#d97706" stroke="#fff" stroke-width="1.2"/><path d="M4.5 6.3h7M4.5 9.7h7" fill="none" stroke="#fff" stroke-width="1.7"/></symbol>
     <symbol id="b-before" viewBox="0 0 16 16"></symbol>
   </defs>
 </svg>
