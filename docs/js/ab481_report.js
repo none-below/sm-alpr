@@ -53,7 +53,7 @@
     staff_report: "staff report", council_item: "staff report", minutes: "minutes", agenda: "agenda",
     annual_report: "annual report", ordinance: "ordinance", resolution: "resolution", policy: "policy",
     purchase_record: "price quote", web_capture: "saved web page", agency_page: "agency publication", flight_log: "flight log",
-    faa_waiver: "FAA waiver", pra_response: "released record", contract: "contract",
+    faa_waiver: "FAA waiver", meeting_video: "meeting video", pra_response: "released record", contract: "contract",
   };
   // An agenda item that never came to a vote.
   const FATE = { pulled: "taken off the agenda" };
@@ -100,7 +100,13 @@
   // --- sources -------------------------------------------------------------
   let A, IDX, EL, PHOTO;
 
+  // A video's url is its captions, which its quotes are checked against. Readers get the player.
+  const at = (s, page) => (s.kind === "meeting_video" && /^\d+:\d\d:\d\d$/.test(page || "") ? page : "");
   function sourceUrl(s, page) {
+    if (s.kind === "meeting_video" && s.found_at) {
+      const t = at(s, page);
+      return t ? `${s.found_at}&entrytime=${t.split(":").reduce((a, n) => a * 60 + Number(n), 0)}` : s.found_at;
+    }
     if (s.url) {
       const pdf = /CompiledDocument|\.pdf($|\?)|DocumentCenter\/View/i.test(s.url);
       return pdf && Number.isInteger(page) && !/web\.archive\.org/.test(s.url) ? `${s.url}#page=${page}` : s.url;
@@ -111,7 +117,7 @@
   function cite(c, text, bare) {
     const s = c && A.sources[c.source];
     if (!s) return text ? esc(text) : "";
-    const where = Number.isInteger(c.page) && !bare ? `, p. ${c.page}` : "";
+    const where = Number.isInteger(c.page) && !bare ? `, p. ${c.page}` : at(s, c.page) && !bare ? `, at ${c.page}` : "";
     const word = text || SRC_WORD[s.kind] || "source";
     const date = s.date && !text ? ` ${fmt(s.date)}` : "";
     return link(sourceUrl(s, c.page), `${word}${date}${where}`, s.title, saved(c.source, c.page));
@@ -244,6 +250,8 @@
       if (no) s += ` ${least}${no} of those are models the approval doesn't include${over ? `, and ${over} more are over the number approved` : ""}.`;
       else if (over) s += ` ${least}${over} of those ${over === 1 ? "is" : "are"} over the number approved.`;
       else if (latest.tally.unclear) s += ` For ${latest.tally.unclear} of those, the records don't settle whether the ${body()} approved the model.`;
+      const early = A.models.filter((m) => m.had_before_vote && m.state === "unclear").map((m) => m.name);
+      if (early.length) s += ` ${cap(who())} already had the ${list(early)} before the ${body()} first voted on a report that names ${early.length === 1 ? "it" : "them"}.`;
       const wanted = f.points.find((p) => p.what === "plans" && p.report === latest.id);
       if (wanted) s += ` It says ${who()} wants ${wanted.uncounted ? "at least " : ""}${wanted.total} more.`;
     }

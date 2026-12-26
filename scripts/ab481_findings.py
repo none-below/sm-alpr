@@ -177,7 +177,7 @@ def sought_only(line: dict) -> bool:
 def named_at_renewal(rec: dict) -> dict[str, dict]:
     """Models no approval lists -> the first renewal vote on a report that names them. The
     vote may have approved them or may not (decision renewal_on_report). had: the report
-    says the agency already had it."""
+    says the agency already had it, so it was acquired before any vote that could cover it."""
     reports = {r["id"]: r for r in rec.get("annual_reports", [])}
     listed = approvals(rec)
     out: dict[str, dict] = {}
@@ -187,7 +187,7 @@ def named_at_renewal(rec: dict) -> dict[str, dict]:
             for m in candidates(ln):
                 if m in listed or (m in out and out[m]["id"] != v["id"]):
                     continue
-                had = not sought_only(ln) or (m in out and out[m]["had"])
+                had = (not sought_only(ln) and len(candidates(ln)) == 1) or (m in out and out[m]["had"])
                 out[m] = {"date": v["date"], "id": v["id"], "cite": cite_of(ln, r["sources"]),
                           "vote": plain(v["sources"][0]), "had": had}
     return out
@@ -327,7 +327,8 @@ def calculate(rec: dict, *, rubric: dict, catalog: dict, grades: dict) -> list[d
         if looks and (v := at_renewal.get(m)):
             if ruled.get(m, "partial") == "partial":
                 unlisted.append(m)
-            had = "The report says the agency already had it by then." if v["had"] else "The report says the agency wanted to buy it."
+            had = ("The report says the agency already had it, so it got this model before any vote we found that could "
+                   "cover it." if v["had"] else "The report says the agency wanted to buy it.")
             add("policy_approved", {"type": m}, "partial", [*lists, v["cite"], v["vote"]], searches=looks,
                 notes=f"No policy the {body} approved lists it. The yearly report before the {body} at its {us_date(v['date'])} "
                       f"renewal vote does. That vote was to renew, and we found no vote to add this model, so it can be "

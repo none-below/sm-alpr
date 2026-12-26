@@ -11,10 +11,25 @@
           "source": "2025-08-12-report-2025",
           "page": 5,
           "quote": "Unmanned Aerial Systems were deployed (66) times in the past year"
+        },
+        {
+          "source": "2023-06-13-report-2023",
+          "page": 13,
+          "quote": "(7) Devices were deployed during two different high-risk search warrant operations"
+        },
+        {
+          "source": "2024-06-11-report-2024",
+          "page": 16,
+          "quote": "(7) Devices were deployed during two different high-risk search warrant operations"
+        },
+        {
+          "source": "2025-08-12-report-2025",
+          "page": 14,
+          "quote": "(7) Devices were deployed during two different high-risk search warrant operations"
         }
       ],
       "checked": "2026-12-25",
-      "notes": "One total for all the drones and a list of purposes, with no count for each purpose or model."
+      "notes": "One total for all the drones and a list of purposes, with no count for each purpose or model. The report's count for flash-bangs, 7 devices in two operations, is the same in the 2023, 2024 and 2025 reports. Matching counts could be a coincidence."
     },
     {
       "element": "report_complaints",
@@ -91,9 +106,19 @@
     {
       "element": "community_meeting",
       "subject": {"id": "report-2025"},
-      "outcome": "not_found",
+      "outcome": "indeterminate",
+      "evidence": [
+        {
+          "source": "2025-10-07-video",
+          "page": "2:15:02",
+          "quote": "We also hosted an open house to give residents an opportunity to view this equipment firsthand"
+        },
+        {"source": "2025-08-06-policies-page"},
+        {"source": "2025-08-12-minutes", "page": 15}
+      ],
       "searches": ["2026-12-25-search-community-meeting"],
-      "checked": "2026-12-25"
+      "checked": "2026-12-25",
+      "notes": "A Sheriff's captain told the Board on 10/7/2025 that they had held an open house, but gave no date. The words are from the video's captions. We found no notice of one in 2025, and this may have been the 2023 event. The report was on the website by 8/6/2025 and on the Board's agenda for 8/12/2025, and the law's 30 days run from submitting and releasing it."
     }
   ]
 }

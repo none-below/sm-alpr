@@ -300,6 +300,8 @@ def models(rec: dict, catalog: dict) -> list[dict]:
         out.append({
             "id": m, "name": fnd.model_name(m, catalog), "kind": catalog[m]["kind"], "photo": catalog[m].get("photo"),
             "state": states.get(m) or default_state(m, approved_on, at_renewal),
+            # The agency had it before the first vote on a report naming it.
+            **({"had_before_vote": True} if at_renewal.get(m, {}).get("had") else {}),
             "assessed": m in states,
             "first": rows[0], "last": last, "matched": any(r["matched"] for r in rows),
             "policy_met": sum(r["outcome"] == "met" for r in mine), "policy_checked": len(mine),

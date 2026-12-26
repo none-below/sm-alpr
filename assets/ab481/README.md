@@ -111,7 +111,9 @@ has none. The file name without `.json` is the document's id, and every cite use
 A file holds one of three things:
 
 - `document`: a document's title, kind, date, URL, the sha256 of our copy, and the meeting
-  and agenda item it was part of, if any.
+  and agenda item it was part of, if any. For a meeting video, `url` is the captions file, which
+  the quotes are checked against, `found_at` is the player, and a cite's `page` is a time (`2:15:02`).
+  Captions have mistakes, so say in the notes that the words come from them.
 - `meeting`: a meeting and its agenda items, with its own agenda, minutes and video under
   `documents`. Staff reports and attachments are files of their own that name the meeting.
 - `search`: a look for a record, including one that found nothing.

@@ -276,13 +276,18 @@ def test_a_vote_that_did_not_renew_is_not_timed():
 
 
 @pytest.mark.parametrize("row,says", [
-    (line("b"), "The report says the agency already had it by then."),
+    (line("b"), "so it got this model before any vote we found that could cover it."),
     (wants("b"), "The report says the agency wanted to buy it."),
 ])
 def test_a_model_only_a_renewal_names_is_partly_approved(row, says):
     r = calc(renewed("2023-05-02", lines=[line("a"), row]))["policy_approved", "b"]
     assert r["outcome"] == "partial" and r["notes"].endswith(says)
     assert {"source": "minutes", "page": 2} in r["evidence"]
+
+
+def test_a_line_that_could_be_two_models_does_not_say_the_agency_had_either():
+    rec = renewed("2023-05-02", lines=[line("a"), line(None, could_be=["b", "c"])])
+    assert [v["had"] for v in fnd.named_at_renewal(rec).values()] == [False, False]
 
 
 def test_a_renewal_settles_nothing_without_a_vote_on_that_report():

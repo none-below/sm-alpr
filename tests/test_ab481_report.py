@@ -173,6 +173,7 @@ def test_sheriff_page(built):
     assert [(y["titled"], (y.get("vote") or {}).get("late")) for y in a["years"]] == [(2023, 41), (2024, 0), (2025, 118), (2026, None)]
     state = {m["id"]: m["state"] for m in a["models"]}
     assert (state["dji-matrice-300-rtk"], state["dji-avata"], state["skydio-f10"]) == ("approved", "unclear", "not_approved")
+    assert [m["id"] for m in a["models"] if m.get("had_before_vote")] == ["dji-avata"]
 
 
 def test_every_cited_source_is_shipped(built):
