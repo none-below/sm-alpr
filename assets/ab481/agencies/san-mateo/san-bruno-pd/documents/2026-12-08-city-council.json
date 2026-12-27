@@ -1,0 +1,57 @@
+{
+  "schema": "ab481-document/1",
+  "meeting": {
+    "id": "2026-12-08-city-council",
+    "body": "City Council",
+    "date": "2026-12-08",
+    "type": "regular",
+    "portal_meeting": "2696",
+    "items": [
+      {
+        "item": "7a",
+        "title": "Receive the 2026 Annual Military Equipment Use Report, Review the Military Equipment Use Ordinance, and Consider Adoption of a Resolution Renewing the Military Equipment Use Ordinance No. 1909",
+        "on_consent": false,
+        "public_comment": 0
+      }
+    ],
+    "notes": "The staff report says the Council meeting itself was meant to be the community meeting on the report. No one spoke on the item. The minutes weren't posted when we checked on 12/27/2026, so the vote is from the recording."
+  },
+  "documents": [
+    {
+      "id": "2026-12-08-agenda",
+      "kind": "agenda",
+      "title": "Council agenda, December 8, 2026",
+      "date": "2026-12-08",
+      "url": "https://www.sanbruno.ca.gov/AgendaCenter/ViewFile/Agenda/_12082026-2696",
+      "archive": {"sha256": "4ccb5b9740a03868a191bc54717142bbb9733801ebdb9cdc2810df6263c16cb4", "fetched": "2026-12-27"}
+    },
+    {
+      "id": "2026-12-08-video",
+      "kind": "meeting_video",
+      "title": "Video of the Council meeting, December 8, 2026",
+      "date": "2026-12-08",
+      "url": "https://www.youtube.com/watch?v=EfN9jwObP7c&t=5962s",
+      "notes": "The item runs from 1:39:26 to 1:48:17. The recording has no captions. The times and the vote are from our own transcript of it, made by computer."
+    }
+  ],
+  "says": {
+    "renewal_events": [
+      {
+        "id": "renew-2026",
+        "source": "2026-12-08-video",
+        "result": "renewed",
+        "vote": "5-0",
+        "cites": [{"page": "1:47:51"}]
+      }
+    ],
+    "approval_events": [
+      {
+        "id": "update-2026",
+        "source": "2026-12-08-video",
+        "adopted": "2026-12-08",
+        "vote": "5-0",
+        "cites": [{"page": "1:47:51"}]
+      }
+    ]
+  }
+}

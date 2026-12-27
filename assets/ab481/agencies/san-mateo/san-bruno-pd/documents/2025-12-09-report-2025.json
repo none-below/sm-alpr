@@ -1,0 +1,39 @@
+{
+  "schema": "ab481-document/1",
+  "document": {
+    "id": "2025-12-09-report-2025",
+    "kind": "annual_report",
+    "title": "2025 San Bruno Police Department Military Equipment Use Report",
+    "date": "2025-12-09",
+    "url": "https://www.sanbruno.ca.gov/AgendaCenter/ViewFile/Agenda/_12092025-2470",
+    "meeting": "2025-12-09-city-council",
+    "item": "9c",
+    "archive": {"sha256": "b88180bd44f6dc0a9694441d63be4f994092b53471821d71271be36a0b854411", "fetched": "2026-12-27"},
+    "notes": "The same text as the proposed policy posted on 11/7/2025. It has the policy’s uses and rules for each drone, and nothing on how any were used that year."
+  },
+  "says": {
+    "annual_reports": [
+      {
+        "id": "report-2025",
+        "year": 2025,
+        "period": {"from": "2024-03-12", "to": "2025-12-09"},
+        "submitted": {"meeting": "2025-12-09-city-council", "item": "9c"},
+        "released": "2025-11-07",
+        "equipment_reported": [
+          {"as_written": "Matrice 210", "type": "dji-matrice-210", "category": "c1", "quantity": 1, "page": 444},
+          {"as_written": "Mavic II Enterprise", "type": "dji-mavic-2-enterprise", "category": "c1", "quantity": 2, "page": 445},
+          {"as_written": "DJI Mini 2", "type": "dji-mini-2", "category": "c1", "quantity": 6, "page": 446},
+          {"as_written": "Skydio X10", "type": "skydio-x10", "category": "c1", "quantity_sought": 2, "page": 447},
+          {"as_written": "8 Drones / 5 Robots", "type": null, "category": "c1", "quantity": 8, "owner": "the North County Regional SWAT Team", "page": 455, "notes": "The record names no model."}
+        ],
+        "cites": [
+          {"page": 441},
+          {"page": 443, "quote": "The remainder of this Military Equipment Use Policy"},
+          {"page": 446, "quote": "Quantity Owned/Sought: 6 owned"},
+          {"page": 447, "quote": "These devices have not been purchased or deployed."}
+        ],
+        "notes": "The period is from the department's slides. The report itself gives no dates."
+      }
+    ]
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "schema": "ab481-document/1",
+  "document": {
+    "id": "2026-11-08-policy-706-posted",
+    "kind": "policy",
+    "title": "Policy 706 on the City's website",
+    "date": "2026-11-08",
+    "url": "https://www.sanbruno.ca.gov/DocumentCenter/View/9761",
+    "found_at": "https://www.sanbruno.ca.gov/2349/Use-of-Military-Equipment",
+    "archive": {"sha256": "dfe6c7849f26e49e00f82ea4037f8674ed53eea9e8f1fab551123ccc6429a0a8", "fetched": "2026-12-26"},
+    "file_dates": {"created": "2026-11-08"},
+    "notes": "File 9761, linked as “Military Equipment Policy”. The same text as in the 12/9/2025 packet, with a later date from the policy vendor, Lexipol (2026/08/31)."
+  },
+  "says": {
+    "policy_versions": [
+      {
+        "id": "p706",
+        "cites": [
+          {"page": 1},
+          {"page": 2, "quote": "Unmanned, remotely piloted, powered aerial vehicles"}
+        ]
+      }
+    ]
+  }
+}

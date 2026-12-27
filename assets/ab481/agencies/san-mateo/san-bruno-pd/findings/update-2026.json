@@ -1,0 +1,53 @@
+{
+  "schema": "ab481-findings/1",
+  "results": [
+    {
+      "element": "approval_regular_meeting",
+      "subject": {"id": "update-2026"},
+      "outcome": "met",
+      "facts": {"meeting_type": "regular", "adoption_on_consent": false},
+      "evidence": [
+        {"source": "2026-12-08-agenda", "page": 3},
+        {"source": "2026-12-08-video", "page": "1:47:51"}
+      ],
+      "checked": "2026-12-27"
+    },
+    {
+      "element": "proposed_policy_posted_30_days",
+      "subject": {"id": "update-2026"},
+      "outcome": "not_met",
+      "facts": {"proof_kind": "agency_statement", "agency_stated_posting": "2026-11-09", "file_created": "2026-11-08", "hearing_date": "2026-12-08", "days_before_hearing": 29},
+      "evidence": [
+        {"source": "2026-12-08-staff-renewal", "page": 363, "quote": "which the Department posted on its website on November 9, 2026"},
+        {"source": "2026-12-08-slides", "page": 67, "quote": "Report posted November 9, 2026"},
+        {"source": "2026-11-08-report-2026-posted", "page": 1}
+      ],
+      "checked": "2026-12-27",
+      "notes": "One day short. The City says it posted the text on 11/9/2026, 29 days before the vote. The file was made the evening before."
+    },
+    {
+      "element": "approval_findings",
+      "subject": {"id": "update-2026"},
+      "outcome": "met",
+      "facts": {"A": "made", "B": "made", "C": "made", "D": "made"},
+      "evidence": [
+        {"source": "2026-12-08-staff-renewal", "page": 407, "quote": "NOW, THEREFORE, BE IT RESOLVED that the City Council hereby determines"},
+        {"source": "2026-12-08-video", "page": "1:47:51"}
+      ],
+      "checked": "2026-12-27",
+      "notes": "From the unsigned resolution in the packet."
+    },
+    {
+      "element": "prior_use_finding_unsupported",
+      "subject": {"id": "update-2026"},
+      "outcome": "met",
+      "evidence": [
+        {"source": "2026-12-08-staff-renewal", "page": 362, "quote": "All uses were in compliance with this ordinance"},
+        {"source": "2026-12-08-staff-renewal", "page": 407},
+        {"source": "2026-12-08-report-2026", "page": 368}
+      ],
+      "checked": "2026-12-27",
+      "notes": "The Council found that earlier use followed the policy. The staff report says so in one sentence. The report before it says nothing about how drones were used that year."
+    }
+  ]
+}

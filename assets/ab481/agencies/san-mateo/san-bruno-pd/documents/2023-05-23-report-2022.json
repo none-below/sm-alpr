@@ -1,0 +1,58 @@
+{
+  "schema": "ab481-document/1",
+  "document": {
+    "id": "2023-05-23-report-2022",
+    "kind": "annual_report",
+    "title": "2022 San Bruno Police Department Military Equipment Use Report",
+    "date": "2023-05-23",
+    "url": "https://www.sanbruno.ca.gov/AgendaCenter/ViewFile/Agenda/_05232023-1867",
+    "meeting": "2023-05-23-city-council",
+    "item": "6b",
+    "archive": {"sha256": "ae2a813b1c4eb9c22ebdd49cef5ffae42953ac35e050230e8c789d434ab27fdc", "fetched": "2026-12-27"}
+  },
+  "says": {
+    "annual_reports": [
+      {
+        "id": "report-2022",
+        "year": 2022,
+        "period": {"from": "2022-04-26", "to": "2023-04-25"},
+        "submitted": {"meeting": "2023-05-23-city-council", "item": "6b"},
+        "equipment_reported": [
+          {
+            "as_written": "Unmanned Aircraft Systems (UAS/Drones)",
+            "type": null,
+            "category": "c1",
+            "quantity": 2,
+            "could_be": ["dji-matrice-210", "dji-mavic-2-enterprise"],
+            "page": 331,
+            "notes": "The report names no model. The policy approved in 2022 lists three drones."
+          },
+          {"as_written": "2 Drones / 4 Robots", "type": null, "category": "c1", "quantity": 2, "owner": "the North County Regional SWAT Team", "page": 332, "notes": "The record names no model."}
+        ],
+        "complaints": {"page": 331, "quote": "Summary of Complaints/Concerns: None received"},
+        "audits_violations": {"page": 331, "quote": "Audits/Violations of Policy/Actions Taken: None"},
+        "cites": [
+          {"page": 329, "quote": "2022 San Bruno Police Department Military Equipment Use Report"},
+          {"page": 331, "quote": "Quantity Owned: 2 Quantity Sought: 0"}
+        ],
+        "notes": "The period is from the department's slides. The report itself gives no dates."
+      }
+    ],
+    "deployments": [
+      {
+        "id": "use-2022-23",
+        "from": "2022-04-26",
+        "to": "2023-04-25",
+        "count": null,
+        "equipment": [{"as_written": "UAS/Drones", "type": null, "category": "c1", "page": 331}],
+        "cites": [
+          {
+            "page": 331,
+            "quote": "Uses this reporting period included: search and rescue; suspect apprehension; crime scene documentation; tactical operations; scene security; hazard monitoring, identification and mitigation; response to emergency calls; crisis communications; and legally authorized surveillance."
+          }
+        ],
+        "notes": "It gives no number of uses. The list of reasons is the same as the list of allowed uses in the policy."
+      }
+    ]
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "schema": "ab481-document/1",
+  "document": {
+    "id": "2026-12-08-report-2026",
+    "kind": "annual_report",
+    "title": "2026 San Bruno Police Department Military Equipment Use Report",
+    "date": "2026-12-08",
+    "url": "https://www.sanbruno.ca.gov/AgendaCenter/ViewFile/Agenda/_12082026-2696",
+    "meeting": "2026-12-08-city-council",
+    "item": "7a",
+    "archive": {"sha256": "4ccb5b9740a03868a191bc54717142bbb9733801ebdb9cdc2810df6263c16cb4", "fetched": "2026-12-27"},
+    "notes": "It has the policy’s uses and rules for each drone, and nothing on how any were used that year."
+  },
+  "says": {
+    "annual_reports": [
+      {
+        "id": "report-2026",
+        "year": 2026,
+        "period": {"from": "2025-12-10", "to": "2026-12-08"},
+        "submitted": {"meeting": "2026-12-08-city-council", "item": "7a"},
+        "equipment_reported": [
+          {
+            "as_written": "Matrice 210",
+            "type": "dji-matrice-210",
+            "category": "c1",
+            "quantity": 1,
+            "page": 368,
+            "notes": "No longer in use. The report says the department still has it and plans to dispose of it."
+          },
+          {
+            "as_written": "Mavic II Enterprise",
+            "type": "dji-mavic-2-enterprise",
+            "category": "c1",
+            "quantity": 2,
+            "page": 369,
+            "notes": "No longer in use. The report says the department still has it and plans to dispose of it."
+          },
+          {
+            "as_written": "DJI Mini 2",
+            "type": "dji-mini-2",
+            "category": "c1",
+            "quantity": 6,
+            "page": 370,
+            "notes": "No longer in use. The report says the department still has it and plans to dispose of it."
+          },
+          {"as_written": "Skydio X10", "type": "skydio-x10", "category": "c1", "quantity_sought": 4, "page": 371, "notes": "Listed as “4 ordered”."},
+          {"as_written": "8 Drones / 5 Robots", "type": null, "category": "c1", "quantity": 8, "owner": "the North County Regional SWAT Team", "page": 380, "notes": "The record names no model."}
+        ],
+        "cites": [
+          {"page": 365, "quote": "2026 San Bruno Police Department Military Equipment Use Report"},
+          {"page": 371, "quote": "Quantity Owned/Sought: 4 ordered"},
+          {"page": 371, "quote": "While these devices have been ordered, they have not yet been purchased or deployed."}
+        ],
+        "notes": "The period is from the department's slides. The report itself gives no dates."
+      }
+    ]
+  }
+}

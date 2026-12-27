@@ -1,0 +1,50 @@
+{
+  "schema": "ab481-document/1",
+  "meeting": {
+    "id": "2024-03-12-city-council",
+    "body": "City Council",
+    "date": "2024-03-12",
+    "type": "regular",
+    "portal_meeting": "2068",
+    "items": [
+      {
+        "item": "8a",
+        "title": "Receive Annual Military Equipment Use Report, Review the Military Equipment Use Ordinance, and Adopt a Resolution Renewing the Military Equipment Use Ordinance Number 1909",
+        "on_consent": false
+      }
+    ],
+    "notes": "The staff report says the Council meeting itself was meant to be the community meeting on the report."
+  },
+  "documents": [
+    {
+      "id": "2024-03-12-minutes",
+      "kind": "minutes",
+      "title": "Council minutes, March 12, 2024",
+      "date": "2024-03-12",
+      "url": "https://www.sanbruno.ca.gov/AgendaCenter/ViewFile/Minutes/_03122024-2068",
+      "archive": {
+        "sha256": "8b6128e1a5c651278a998c5e666911de9bf31498177a4bff37337b529b64a050",
+        "fetched": "2026-12-27",
+        "no_picture": [3]
+      }
+    }
+  ],
+  "says": {
+    "renewal_events": [
+      {
+        "id": "renew-2024",
+        "meeting": "2024-03-12-city-council",
+        "item": "8a",
+        "instrument": "resolution",
+        "result": "renewed",
+        "vote": "4-0 (Salazar absent)",
+        "annual_report": "report-2023",
+        "types_named": [],
+        "cites": [{"page": 3}]
+      }
+    ],
+    "approval_events": [
+      {"id": "update-2024", "adopted": "2024-03-12", "vote": "4-0 (Salazar absent)", "cites": [{"page": 3}]}
+    ]
+  }
+}

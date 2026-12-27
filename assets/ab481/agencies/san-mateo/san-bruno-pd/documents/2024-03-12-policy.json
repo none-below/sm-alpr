@@ -1,0 +1,72 @@
+{
+  "schema": "ab481-document/1",
+  "document": {
+    "id": "2024-03-12-policy",
+    "kind": "policy",
+    "title": "Military Equipment Use Policy, as attached to the staff report of March 12, 2024",
+    "date": "2024-03-12",
+    "url": "https://www.sanbruno.ca.gov/AgendaCenter/ViewFile/Agenda/_03122024-2068",
+    "meeting": "2024-03-12-city-council",
+    "item": "8a",
+    "archive": {"sha256": "2c927421d9da6e0042fc237ea3f4dc9029842f0032a5664cfe9559978c8a5a15", "fetched": "2026-12-27"},
+    "notes": "Attachment 4, pp. 347-365."
+  },
+  "says": {
+    "policy_versions": [
+      {
+        "id": "p-2024",
+        "stage": "adopted",
+        "title": "Military Equipment Use Policy, 2024 (titled “2024 San Bruno Police Department Military Equipment Use Report”)",
+        "date": "2024-03-07",
+        "approved_by": "update-2024",
+        "supersedes": "p-2022",
+        "equipment_listed": [
+          {"as_written": "Matrice 210", "type": "dji-matrice-210", "category": "c1", "quantity": 1, "page": 350},
+          {"as_written": "Mavic II Enterprise", "type": "dji-mavic-2-enterprise", "category": "c1", "quantity": 2, "page": 351},
+          {"as_written": "DJI FPV", "type": "dji-fpv", "category": "c1", "quantity_sought": 2, "page": 352},
+          {"as_written": "2 Drones / 4 Robots", "type": null, "category": "c1", "quantity": 2, "owner": "the North County Regional SWAT Team", "page": 359, "notes": "The record names no model."}
+        ],
+        "authorized_uses": [
+          {
+            "category": "c1",
+            "uses": [
+              "search and rescue",
+              "suspect apprehension",
+              "crime scene documentation",
+              "tactical operations",
+              "scene security",
+              "hazard monitoring, identification and mitigation",
+              "response to emergency calls",
+              "crisis communications",
+              "legally authorized surveillance"
+            ],
+            "conditions": ["when other means and resources are not available or are less effective"],
+            "open_ended": "may include but are not limited to",
+            "text": [
+              {
+                "page": 350,
+                "quote": "UAS/Drones may be utilized to enhance the Department’s mission of protecting lives and property when other means and resources are not available or are less effective."
+              },
+              {
+                "page": 351,
+                "quote": "Uses may include but are not limited to: search and rescue; suspect apprehension; crime scene documentation; tactical operations; scene security; hazard monitoring, identification and mitigation; response to emergency calls; crisis communications; legally authorized surveillance."
+              },
+              {
+                "page": 352,
+                "quote": "Uses may include but are not limited to: search and rescue; suspect apprehension; crime scene documentation; tactical operations; scene security; hazard monitoring, identification and mitigation; response to emergency calls; crisis communications; legally authorized surveillance."
+              }
+            ]
+          }
+        ],
+        "cites": [
+          {"page": 347, "quote": "2024 San Bruno Police Department Military Equipment Use Report"},
+          {"page": 350, "quote": "Quantity Owned/Sought: 1 owned"},
+          {"page": 351, "quote": "Quantity Owned/Sought: 2 owned"},
+          {"page": 352, "quote": "Quantity Owned/Sought: 2 sought"},
+          {"page": 359}
+        ],
+        "notes": "The staff report calls it the approved policy, though the page for the DJI FPV was new. The date is when the copy on the City’s website was made."
+      }
+    ]
+  }
+}

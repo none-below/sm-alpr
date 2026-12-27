@@ -1,0 +1,112 @@
+{
+  "schema": "ab481-document/1",
+  "document": {
+    "id": "2025-11-07-policy-proposed-posted",
+    "kind": "policy",
+    "title": "The proposed 2025 policy, posted on the City's website",
+    "date": "2025-11-07",
+    "url": "https://www.sanbruno.ca.gov/DocumentCenter/View/8100",
+    "found_at": "https://www.sanbruno.ca.gov/530/Police-Transparency",
+    "archive": {"sha256": "f12d306cb03d76047a79fb472847e560c11d901f8a03104d1a76a1a32a99d268", "fetched": "2026-12-27"},
+    "file_dates": {"created": "2025-11-07"},
+    "notes": "File 8100. The page linked it as “The proposed policy (PDF)” on 11/10/2025. The same text as the report the Council had on 12/9/2025. The page no longer links it, but the file still opens."
+  },
+  "says": {
+    "policy_versions": [
+      {
+        "id": "p-2025",
+        "stage": "adopted",
+        "title": "Military Equipment Use Policy, 2025 (titled “2025 San Bruno Police Department Military Equipment Use Report”)",
+        "date": "2025-11-07",
+        "approved_by": "update-2025",
+        "supersedes": "p-2024",
+        "equipment_listed": [
+          {"as_written": "Matrice 210", "type": "dji-matrice-210", "category": "c1", "quantity": 1, "page": 4},
+          {"as_written": "Mavic II Enterprise", "type": "dji-mavic-2-enterprise", "category": "c1", "quantity": 2, "page": 5},
+          {"as_written": "DJI Mini 2", "type": "dji-mini-2", "category": "c1", "quantity": 6, "page": 6},
+          {"as_written": "Skydio X10", "type": "skydio-x10", "category": "c1", "quantity_sought": 2, "page": 7},
+          {"as_written": "8 Drones / 5 Robots", "type": null, "category": "c1", "quantity": 8, "owner": "the North County Regional SWAT Team", "page": 15, "notes": "The record names no model."}
+        ],
+        "authorized_uses": [
+          {
+            "category": "c1",
+            "uses": [
+              "search and rescue",
+              "suspect apprehension",
+              "crime scene documentation",
+              "tactical operations",
+              "scene security",
+              "hazard monitoring, identification and mitigation",
+              "response to emergency calls",
+              "crisis communications",
+              "legally authorized surveillance"
+            ],
+            "conditions": ["when other means and resources are not available or are less effective"],
+            "open_ended": "may include but are not limited to",
+            "text": [
+              {
+                "page": 4,
+                "quote": "UAS/Drones may be utilized to enhance the Department’s mission of protecting lives and property when other means and resources are not available or are less effective."
+              },
+              {
+                "page": 5,
+                "quote": "Uses may include but are not limited to: search and rescue; suspect apprehension; crime scene documentation; tactical operations; scene security; hazard monitoring, identification and mitigation; response to emergency calls; crisis communications; legally authorized surveillance."
+              },
+              {
+                "page": 6,
+                "quote": "Uses may include but are not limited to: search and rescue; suspect apprehension; crime scene documentation; tactical operations; scene security; hazard monitoring, identification and mitigation; response to emergency calls; crisis communications; legally authorized surveillance."
+              }
+            ]
+          },
+          {
+            "category": "c1",
+            "uses": [
+              "search and rescue",
+              "in-progress crime assessment",
+              "tactical support",
+              "hazardous condition monitoring",
+              "disaster response",
+              "crime scene documentation",
+              "other legally authorized surveillance or investigatory functions"
+            ],
+            "open_ended": "include, but are not limited to",
+            "text": [
+              {
+                "page": 7,
+                "quote": "Authorized uses include, but are not limited to, search and rescue, in-progress crime assessment, tactical support, hazardous condition monitoring, disaster response, crime scene documentation, and other legally authorized surveillance or investigatory functions consistent with law and policy."
+              }
+            ]
+          }
+        ],
+        "cites": [
+          {"page": 1},
+          {"page": 4, "quote": "Quantity Owned/Sought: 1 owned"},
+          {"page": 5, "quote": "Quantity Owned/Sought: 2 owned"},
+          {"page": 6, "quote": "Quantity Owned/Sought: 6 owned"},
+          {"page": 7, "quote": "Quantity Owned/Sought: 2 Sought"},
+          {"page": 15}
+        ],
+        "notes": "The last set of uses is for the Skydio X10, which the list ties to a program that sends drones to calls (Drone as First Responder)."
+      }
+    ],
+    "equipment_counts": [
+      {
+        "id": "count-2025",
+        "date": "2025-11-07",
+        "says": "has",
+        "total": 9,
+        "covers": "all",
+        "equipment": [
+          {"as_written": "Matrice 210", "type": "dji-matrice-210", "category": "c1", "quantity": 1, "page": 4},
+          {"as_written": "Mavic II Enterprise", "type": "dji-mavic-2-enterprise", "category": "c1", "quantity": 2, "page": 5},
+          {"as_written": "DJI Mini 2", "type": "dji-mini-2", "category": "c1", "quantity": 6, "page": 6}
+        ],
+        "cites": [
+          {"page": 4},
+          {"page": 5, "quote": "These devices are nearing end-of-life with functionality."},
+          {"page": 6}
+        ]
+      }
+    ]
+  }
+}
