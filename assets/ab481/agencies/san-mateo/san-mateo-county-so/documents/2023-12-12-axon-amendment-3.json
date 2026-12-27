@@ -1,0 +1,58 @@
+{
+  "schema": "ab481-document/1",
+  "document": {
+    "id": "2023-12-12-axon-amendment-3",
+    "kind": "contract",
+    "title": "Amendment Three to the County's agreement with Axon Enterprise, Inc., with its price list (attachment to item 10)",
+    "date": "2023-12-12",
+    "url": "https://web.archive.org/web/20261226021214/https://sanmateocounty.legistar.com/View.ashx?M=F&ID=12512255&GUID=F4344417-23E7-4617-B3D5-6D9A78D09B27",
+    "found_at": "https://sanmateocounty.legistar.com/View.ashx?M=F&ID=12512255&GUID=F4344417-23E7-4617-B3D5-6D9A78D09B27",
+    "meeting": "2023-12-12-board-of-supervisors",
+    "item": "10",
+    "archive": {
+      "wayback": "https://web.archive.org/web/20261226021214/https://sanmateocounty.legistar.com/View.ashx?M=F&ID=12512255&GUID=F4344417-23E7-4617-B3D5-6D9A78D09B27",
+      "sha256": "f1727389b2de6b00ab9f70c6e4ce8ce9d39e36b7fbad60ec52dd9256ee861b29",
+      "fetched": "2026-12-25"
+    }
+  },
+  "says": {
+    "equipment_events": [
+      {
+        "id": "axon-2023",
+        "equipment": [
+          {
+            "as_written": "AXON AIR,DJI MAVIC 3 THERMAL (NA)SP PLUS",
+            "type": "dji-mavic-3-thermal",
+            "category": "c1",
+            "quantity": 3,
+            "cost": 13246.51,
+            "page": 55
+          }
+        ],
+        "cites": [{"page": 55, "quote": "AXON AIR,DJI MAVIC 3 THERMAL (NA)SP PLUS"}, {"page": 57}],
+        "notes": "Delivery was estimated for 2/15/2024."
+      },
+      {
+        "id": "axon-2022",
+        "kind": "contract",
+        "date": "2022-03",
+        "equipment": [
+          {
+            "as_written": "six Axon Airs (unmanned aerial vehicles)",
+            "type": null,
+            "category": "c1",
+            "quantity": 6,
+            "page": 1
+          }
+        ],
+        "cites": [
+          {
+            "page": 1,
+            "quote": "in March 2022, Amendment One to the Agreement was approved which included annual evidence management system fees for six Axon Airs (unmanned aerial vehicles) purchased by the"
+          }
+        ],
+        "notes": "Yearly software fees for six drones. The sentence ends “purchased by the Sheriff's Office”, in words that are only visible on the page itself. It doesn't say when they were bought or which models they were."
+      }
+    ]
+  }
+}

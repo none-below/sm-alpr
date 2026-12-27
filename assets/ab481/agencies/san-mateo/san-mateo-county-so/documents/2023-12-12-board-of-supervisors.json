@@ -1,0 +1,45 @@
+{
+  "schema": "ab481-document/1",
+  "meeting": {
+    "id": "2023-12-12-board-of-supervisors",
+    "body": "Board of Supervisors",
+    "date": "2023-12-12",
+    "type": "regular",
+    "portal_meeting": "1540",
+    "items": [
+      {
+        "item": "10",
+        "title": "Adopt a resolution: A) Waiving the request for proposal (RFP) process and authorizing an amendment to the agreement with Axon Enterprise, Inc. (Agreement No. 30000-19-R076287) extending the term through March 14, 2029 increasing the amount by $12,221,976.89 and revising the scope of work",
+        "on_consent": false
+      }
+    ]
+  },
+  "documents": [
+    {
+      "id": "2023-12-12-minutes",
+      "kind": "minutes",
+      "title": "Board minutes, December 12, 2023",
+      "date": "2023-12-12",
+      "url": "https://web.archive.org/web/20260312071312/https://sanmateocounty.legistar.com/View.ashx?M=M&ID=998943&GUID=8C5B01FD-F289-4B6A-B7BF-BF9F02B40A10",
+      "found_at": "https://sanmateocounty.legistar.com/View.ashx?M=M&ID=998943&GUID=8C5B01FD-F289-4B6A-B7BF-BF9F02B40A10",
+      "archive": {
+        "wayback": "https://web.archive.org/web/20260312071312/https://sanmateocounty.legistar.com/View.ashx?M=M&ID=998943&GUID=8C5B01FD-F289-4B6A-B7BF-BF9F02B40A10",
+        "sha256": "0f572005cdff296b1641b3837d9adf9bfa62406c1df66fbbbf1a4e978c047e0b",
+        "fetched": "2026-12-25"
+      }
+    }
+  ],
+  "says": {
+    "equipment_events": [
+      {
+        "id": "axon-2023",
+        "kind": "contract",
+        "date": "2023-12-12",
+        "amount": 12221976.89,
+        "meeting": "2023-12-12-board-of-supervisors",
+        "cites": [{"page": 4, "quote": "increasing the amount by $12,221,976.89 and revising the scope of work"}],
+        "notes": "Approved 5 to 0 by Resolution 080071. The drones are a small part of a contract for body cameras, Tasers and software."
+      }
+    ]
+  }
+}

@@ -280,6 +280,7 @@
               "item": {"type": "string"},
               "title": {"type": "string", "description": "As written on the agenda."},
               "on_consent": {"type": "boolean"},
+              "action": {"enum": ["pulled", "postponed", "continued", "tabled", "withdrawn"], "description": "What became of the item when the body didn't act on it. Leave out when it did."},
               "public_comment": {"type": ["integer", "null"], "description": "Speakers or written comments on the item, if counted."},
               "sources": {"$ref": "#/$defs/refs"}
             }
@@ -318,6 +319,7 @@
         "sources": {"$ref": "#/$defs/cites"},
         "said_by": {"$ref": "#/$defs/said_by"},
         "equipment_listed": {"$ref": "#/$defs/listings", "description": "Every equipment line, as written."},
+        "equipment_total": {"type": "integer", "minimum": 1, "description": "The policy's own total, when it gives one number for several models together. The lines then have no quantity."},
         "class_wide_text": {"type": "string", "description": "One sentence for the page, when parts of the policy are written for a whole class rather than per model: which parts, and what the agency may say they cover. Shown with every finding that a model is missing from the policy."},
         "authorized_uses": {
           "description": "What the policy says equipment may be used for (§ 7070(d)(2)), one entry per passage. Every phrase is the policy's own words, and must be in text.",
@@ -396,7 +398,9 @@
       "required": ["id", "year", "sources"],
       "properties": {
         "id": {"$ref": "#/$defs/id"},
-        "year": {"type": "integer", "description": "The calendar year it covers."},
+        "year": {"type": "integer", "description": "The calendar year it covers. For a report on another 12 months, the year most of them fall in, with the dates in period."},
+        "titled": {"type": "integer", "description": "The year in its title, when that isn't the year it covers."},
+        "period": {"description": "The dates it covers, when it says so and they aren't a calendar year.", "type": "object", "additionalProperties": false, "required": ["from", "to"], "properties": {"from": {"$ref": "#/$defs/day"}, "to": {"$ref": "#/$defs/day"}}},
         "released": {"$ref": "#/$defs/day", "description": "First proven public release."},
         "submitted": {
           "description": "Where it reached the governing body.",

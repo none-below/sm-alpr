@@ -1,0 +1,76 @@
+{
+  "schema": "ab481-findings/1",
+  "results": [
+    {
+      "element": "policy_type_description",
+      "subject": {"type": "dji-mavic-2-enterprise-dual"},
+      "outcome": "met",
+      "evidence": [{"source": "2022-05-03-policy-705", "page": 10}],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "policy_quantity_sought",
+      "subject": {"type": "dji-mavic-2-enterprise-dual"},
+      "outcome": "not_met",
+      "evidence": [{"source": "2022-05-03-policy-705", "page": 10, "quote": "Quantity Owned/Sought: 11 owned"}],
+      "checked": "2026-12-25",
+      "notes": "One count of drones owned, for all three models together. It gives no quantity sought."
+    },
+    {
+      "element": "policy_capabilities",
+      "subject": {"type": "dji-mavic-2-enterprise-dual"},
+      "outcome": "met",
+      "evidence": [{"source": "2022-05-03-policy-705", "page": 10}],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "policy_lifespan",
+      "subject": {"type": "dji-mavic-2-enterprise-dual"},
+      "outcome": "met",
+      "facts": {"text": "Approximately 5 years", "per_type": false},
+      "evidence": [{"source": "2022-05-03-policy-705", "page": 10, "quote": "Lifespan: Approximately 5 years"}],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "policy_manufacturer_description",
+      "subject": {"type": "dji-mavic-2-enterprise-dual"},
+      "outcome": "met",
+      "evidence": [{"source": "2022-05-03-policy-705", "page": 10}],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "policy_authorized_uses",
+      "subject": {"type": "dji-mavic-2-enterprise-dual"},
+      "outcome": "met",
+      "evidence": [{"source": "2022-05-03-policy-705", "page": 10}],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "policy_fiscal_impact",
+      "subject": {"type": "dji-mavic-2-enterprise-dual"},
+      "outcome": "partial",
+      "facts": {
+        "initial_cost": "approximately $70,000 for the whole program",
+        "annual_cost": "approximately $15,000 per year for the whole program"
+      },
+      "evidence": [{"source": "2022-05-03-policy-705", "page": 10}],
+      "checked": "2026-12-25",
+      "notes": "One starting cost and one yearly cost for all the drones together, none for each model."
+    },
+    {
+      "element": "policy_legal_rules",
+      "subject": {"type": "dji-mavic-2-enterprise-dual"},
+      "outcome": "met",
+      "evidence": [{"source": "2022-05-03-policy-705", "page": 11}],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "policy_training",
+      "subject": {"type": "dji-mavic-2-enterprise-dual"},
+      "outcome": "met",
+      "facts": {"part_107": true},
+      "evidence": [{"source": "2022-05-03-policy-705", "page": 11}],
+      "checked": "2026-12-25"
+    }
+  ]
+}

@@ -244,6 +244,81 @@ def test_equipment_near_a_report_is_noted_not_faulted(on, kind, says):
     assert says in r.get("notes", "") if says else not r.get("notes")
 
 
+# --- the yearly vote -----------------------------------------------------------
+
+def renewed(*votes, lines=(), **more):
+    """A record whose body renewed on each date, on a report naming `lines`."""
+    return record(
+        meetings=[{"id": d, "date": d} for d in votes],
+        annual_reports=[{"id": f"r{d}", "year": int(d[:4]) - 1, "submitted": {"meeting": d},
+                         "equipment_reported": list(lines), "sources": [{"source": "report", "page": 4}]} for d in votes],
+        renewal_events=[{"id": f"v{d}", "meeting": d, "instrument": "resolution", "result": "renewed",
+                         "annual_report": f"r{d}", "sources": [{"source": "minutes", "page": 2}]} for d in votes],
+        **more)
+
+
+def wants(model, n=2):
+    return {"as_written": f"Model {model.upper()}", "type": model, "quantity_sought": n}
+
+
+def test_renewal_vote_is_timed_from_the_vote_before_it():
+    c = calc(renewed("2023-05-02", "2024-05-12"))
+    assert c["renewal_vote", "v2023-05-02"]["outcome"] == "met"
+    late = c["renewal_vote", "v2024-05-12"]
+    assert (late["outcome"], late["facts"]["days"], late["facts"]["since"]) == ("not_met", 376, "renewal")
+    assert "10 days late" in late["notes"]
+
+
+def test_a_vote_that_did_not_renew_is_not_timed():
+    rec = renewed("2023-05-02")
+    rec["renewal_events"][0]["result"] = "report_received"
+    assert ("renewal_vote", "v2023-05-02") not in calc(rec)
+
+
+@pytest.mark.parametrize("row,says", [
+    (line("b"), "so it got this model before any vote we found that could cover it."),
+    (wants("b"), "The report says the agency wanted to buy it."),
+])
+def test_a_model_only_a_renewal_names_is_partly_approved(row, says):
+    r = calc(renewed("2023-05-02", lines=[line("a"), row]))["policy_approved", "b"]
+    assert r["outcome"] == "partial" and r["notes"].endswith(says)
+    assert {"source": "minutes", "page": 2} in r["evidence"]
+
+
+def test_a_line_that_could_be_two_models_does_not_say_the_agency_had_either():
+    rec = renewed("2023-05-02", lines=[line("a"), line(None, could_be=["b", "c"])])
+    assert [v["had"] for v in fnd.named_at_renewal(rec).values()] == [False, False]
+
+
+def test_a_renewal_settles_nothing_without_a_vote_on_that_report():
+    rec = renewed("2023-05-02", lines=[line("a"), line("b")])
+    rec["renewal_events"] = []
+    assert outcome(rec, "policy_approved", "b") == "not_met"
+
+
+@pytest.mark.parametrize("on,want", [
+    ("2023-04-01", "not_met"),   # bought before the renewal that names it
+    ("2023-06-01", "partial"),   # and after
+])
+def test_buying_a_model_only_a_renewal_names(on, want):
+    rec = renewed("2023-05-02", lines=[line("b")], events=[event(on, line("b"))])
+    assert outcome(rec, "acquisition_after_approval", "buy") == want
+
+
+def test_a_model_the_agency_only_wants_says_so():
+    count = {"id": "plan", "date": "2023-02-01", "says": "plans", "covers": "part", "equipment": [line("b")],
+             "sources": [{"source": "invoice"}]}
+    says = "The records only say the agency wants to buy it."
+    assert says in calc(record(equipment_counts=[count]))["policy_approved", "b"]["notes"]
+    both = record([event("2023-03-01", line("b"))], equipment_counts=[count])
+    assert says not in calc(both)["policy_approved", "b"]["notes"]
+
+
+def test_a_line_for_drones_it_wants_is_not_a_count_of_what_it_has():
+    rec = renewed("2023-05-02", lines=[line("a", 3), {**wants("b"), "type": None, "could_be": ["b", "c"]}])
+    assert outcome(rec, "report_quantity_possessed", "r2023-05-02") == "met"
+
+
 # --- a person's ruling -------------------------------------------------------
 
 def posted(on, **kw):

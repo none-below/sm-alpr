@@ -1,0 +1,57 @@
+{
+  "schema": "ab481-findings/1",
+  "results": [
+    {
+      "element": "agency_covered",
+      "outcome": "met",
+      "facts": {"kind": "sheriff"},
+      "evidence": [{"source": "2022-05-03-ordinance-4865", "page": 1}],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "legacy_process_started",
+      "outcome": "met",
+      "facts": {"first_submission": "2022-04-19"},
+      "evidence": [{"source": "2022-04-19-minutes", "page": 4}],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "legacy_cease_use",
+      "outcome": "met",
+      "facts": {"approval": "2022-05-03"},
+      "evidence": [{"source": "2022-05-03-minutes", "page": 12}],
+      "checked": "2026-12-25",
+      "notes": "Approved 14 days after the first submission."
+    },
+    {
+      "element": "policy_posted",
+      "outcome": "met",
+      "facts": {"url": "https://www.smcsheriff.com/policies-and-procedures", "found": true, "complete": true},
+      "evidence": [
+        {"source": "2026-12-23-policies-page"},
+        {"source": "2026-01-07-policy-705-posted", "page": 10, "quote": "Quantity Owned/Sought: 11 owned"},
+        {"source": "2022-04-02-policy-705-posted"}
+      ],
+      "assumes_no_vote_on": "p705-2024-posted",
+      "checked": "2026-12-25",
+      "notes": "The Sheriff's page links the whole policy with its 2022 equipment list. The file has everything the Board approved, plus a section on enforcement (705.9) that we found no Board vote on."
+    },
+    {
+      "element": "complaint_channel_published",
+      "outcome": "met",
+      "facts": {"route": "email", "other_routes": ["phone", "mail"], "scope": "military_equipment"},
+      "evidence": [
+        {
+          "source": "2026-01-07-policy-705-posted",
+          "page": 7,
+          "quote": "members of the public may register complaints or concerns or submit questions about the use of each specific type of Military Equipment in this policy to the San Mateo County Sheriff’s Office Professional Standards Bureau by any of the following means"
+        },
+        {"source": "2022-05-03-policy-705", "page": 7},
+        {"source": "2026-12-23-policies-page"},
+        {"source": "2022-04-02-policy-705-posted", "page": 7}
+      ],
+      "checked": "2026-12-25",
+      "notes": "The approved policy and each yearly report give an email address, a phone number and a mailing address for complaints about military equipment. This is about whether a route is published; we don't test whether it works."
+    }
+  ]
+}

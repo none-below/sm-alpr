@@ -1,0 +1,62 @@
+{
+  "schema": "ab481-document/1",
+  "document": {
+    "id": "2026-12-08-slides",
+    "kind": "staff_report",
+    "title": "Sheriff's Office slides on the Real-Time Information Center and Axon agreement (attachment to item 5)",
+    "date": "2026-12-08",
+    "url": "https://web.archive.org/web/20261223220241/https://sanmateocounty.legistar.com/View.ashx?M=F&ID=16195190&GUID=CA3671F8-9391-4651-91EA-85E85C7FCA3A",
+    "found_at": "https://sanmateocounty.legistar.com/View.ashx?M=F&ID=16195190&GUID=CA3671F8-9391-4651-91EA-85E85C7FCA3A",
+    "meeting": "2026-12-08-board-of-supervisors",
+    "item": "5",
+    "archive": {
+      "wayback": "https://web.archive.org/web/20261223220241/https://sanmateocounty.legistar.com/View.ashx?M=F&ID=16195190&GUID=CA3671F8-9391-4651-91EA-85E85C7FCA3A",
+      "sha256": "a70e810a4a35cc957f5adb4d9c8532322998b7dc77c345ed76641270a14d2876",
+      "fetched": "2026-12-23"
+    }
+  },
+  "says": {
+    "equipment_counts": [
+      {
+        "id": "plan-2026-12",
+        "date": "2026-12-08",
+        "says": "plans",
+        "covers": "part",
+        "equipment": [
+          {
+            "as_written": "12 docks",
+            "type": null,
+            "could_be": ["skydio-dock-x10"],
+            "category": "c1",
+            "quantity": 12,
+            "page": 8
+          },
+          {"as_written": "10 patrol-led X10s", "type": "skydio-x10", "category": "c1", "quantity": 10, "page": 8},
+          {"as_written": "12 R10s", "type": "skydio-r10", "category": "c1", "quantity": 12, "page": 8},
+          {"as_written": "4 F10s", "type": "skydio-f10", "category": "c1", "quantity": 4, "page": 8}
+        ],
+        "cites": [{"page": 8, "quote": "Skydio (12 docks, 10 patrol-led X10s, 12 R10s, and 4 F10s in 2 docks)"}],
+        "notes": "Part of a $44,420,100.10 agreement the Board tabled on 12/8/2026, so this is a plan and not a purchase."
+      }
+    ],
+    "equipment_events": [
+      {
+        "id": "trial-2026",
+        "kind": "trial",
+        "date": "2026",
+        "cites": [{"page": 4, "quote": "30 Day RTIC/DFR Trial Phase"}],
+        "notes": "A 30-day trial of drones as first responders. The slide doesn't give its dates, or say which drones flew or whose they were. We put it in 2026, the year of the slides. It has a photo of a drone on a dock, with no model named."
+      }
+    ],
+    "deployments": [
+      {
+        "id": "trial-2026-flights",
+        "from": "2026",
+        "to": "2026",
+        "count": 300,
+        "cites": [{"page": 4, "quote": "300+ DFR flights"}],
+        "notes": "The slide says “300+” flights, in a 30-day trial. It gives no dates and names no drones. We put it in 2026, the year of the slides."
+      }
+    ]
+  }
+}

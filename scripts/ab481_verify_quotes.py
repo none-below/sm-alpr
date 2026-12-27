@@ -165,6 +165,12 @@ def html_text(raw: bytes) -> str:
     return html.unescape("".join(p.out))
 
 
+def vtt_text(raw: bytes) -> str:
+    """A video's captions as running text, without the cue times that split its sentences."""
+    lines = raw.decode("utf-8", "replace").splitlines()
+    return " ".join(ln for ln in lines[1:] if ln.strip() and "-->" not in ln)
+
+
 def sha256(path: Path) -> str:
     h = hashlib.sha256()
     with open(path, "rb") as f:
@@ -212,7 +218,7 @@ class Docs:
             self._by_sha = {}
             for d in self.docs_dirs:
                 for p in d.rglob("*"):
-                    if p.is_file() and p.suffix.lower() in (".pdf", ".html", ".htm", ".json", ".txt"):
+                    if p.is_file() and p.suffix.lower() in (".pdf", ".html", ".htm", ".json", ".txt", ".vtt"):
                         self._by_sha.setdefault(sha256(p), p)
         return self._by_sha
 
@@ -287,6 +293,8 @@ class Docs:
         as printed or set upright first)."""
         if path.suffix.lower() != ".pdf":
             raw = read_bytes(path)
+            if raw.startswith(b"WEBVTT"):
+                return vtt_text(raw)
             return html_text(raw) if path.suffix.lower() in (".html", ".htm") else raw.decode("utf-8", "replace")
         if mode in ("ocr", "turned"):
             key = (path, page, mode)

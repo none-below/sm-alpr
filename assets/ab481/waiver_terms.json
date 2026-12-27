@@ -4,30 +4,30 @@
   "terms": [
     {
       "id": "beyond-sight-200ft",
-      "waivers": ["91.113-2025-00163", "91.113-2026-00187"],
+      "waivers": ["91.113-2025-00163", "91.113-2026-00187", "91.113-2026-01021", "91.113-2026-01145"],
       "read": "2026-12-25",
       "summary": "Normally a drone has to stay where its pilot can see it. These waivers from the Federal Aviation Administration (FAA) lift that rule and some others, with conditions.",
       "allows": [
         {"text": "Flying out of the pilot's sight, with no spotter, up to 200 feet above the ground. The limit is lower where the FAA's airport maps say so, and can be higher next to tall structures away from airports.",
-         "provisions": {"91.113-2025-00163": "11", "91.113-2026-00187": "10"}},
+         "provisions": {"91.113-2025-00163": "11", "91.113-2026-00187": "10", "91.113-2026-01021": "11", "91.113-2026-01145": "10"}},
         {"text": "Flying over people and moving cars, if the drone meets the FAA's safety standards for that or it's needed to protect someone's life.",
-         "provisions": {"91.113-2025-00163": "20", "91.113-2026-00187": "20"}},
+         "provisions": {"91.113-2025-00163": "20", "91.113-2026-00187": "20", "91.113-2026-01021": "21", "91.113-2026-01145": "20"}},
         {"text": "One pilot flying up to 4 drones at once.",
-         "provisions": {"91.113-2026-00187": "11"}}
+         "provisions": {"91.113-2026-00187": "11", "91.113-2026-01145": "11"}}
       ],
       "requires": [
         {"text": "Pilots trained and certified by the agency, and an up-to-date list of its pilots and drones.",
-         "provisions": {"91.113-2025-00163": "1, 5, 6", "91.113-2026-00187": "1, 5, 6"}},
+         "provisions": {"91.113-2025-00163": "1, 5, 6", "91.113-2026-00187": "1, 5, 6", "91.113-2026-01021": "1, 5, 6", "91.113-2026-01145": "1, 5, 6"}},
         {"text": "Equipment that detects nearby aircraft broadcasting their position, and giving way to all crewed aircraft.",
-         "provisions": {"91.113-2025-00163": "23, 34", "91.113-2026-00187": "23, 34"}},
+         "provisions": {"91.113-2025-00163": "23, 34", "91.113-2026-00187": "23, 34", "91.113-2026-01021": "24, 35", "91.113-2026-01145": "23, 34"}},
         {"text": "At least 3 miles of visibility, and staying 500 feet below and 2,000 feet to the side of clouds.",
          "provisions": {"91.113-2025-00163": "18, 19"}},
         {"text": "At least 1 mile of visibility, and staying out of clouds.",
-         "provisions": {"91.113-2026-00187": "12, 13"}},
+         "provisions": {"91.113-2026-00187": "12, 13", "91.113-2026-01021": "19, 20", "91.113-2026-01145": "12, 13"}},
         {"text": "Warning lights on at all times, and a drone that flies itself home if it loses its signal.",
-         "provisions": {"91.113-2025-00163": "13, 28", "91.113-2026-00187": "15, 28"}},
+         "provisions": {"91.113-2025-00163": "13, 28", "91.113-2026-00187": "15, 28", "91.113-2026-01021": "14, 29", "91.113-2026-01145": "15, 28"}},
         {"text": "A record of all flight time, and a report to the FAA of any loss of control or any flight within 500 feet of an aircraft with people on board.",
-         "provisions": {"91.113-2025-00163": "33, 37", "91.113-2026-00187": "33, 37"}}
+         "provisions": {"91.113-2025-00163": "33, 37", "91.113-2026-00187": "33, 37", "91.113-2026-01021": "34, 38", "91.113-2026-01145": "33, 37"}}
       ],
       "limits": "The waivers cover federal flight rules only. Page 1 of each says it is not “a waiver of any State law or local ordinance”, so AB 481 still applies."
     }

@@ -318,7 +318,7 @@
       ],
       "holds": "Agendas, staff reports, attachments, minutes and video for approvals, renewals, annual reports, contracts and grants.",
       "grain": "meeting item",
-      "coverage": "PrimeGov's public JSON API lists every meeting with agenda and packet links without login (San Mateo, Foster City, San Bruno, Atherton in this county; Redwood City has a portal). Legistar's API covers its clients (San Mateo County Board of Supervisors) but returned an Akamai 403 from this network. Granicus offers RSS; eScribe pages load but have no search API.",
+      "coverage": "PrimeGov's public JSON API lists every meeting with agenda and packet links without login (San Mateo, Foster City, San Bruno, Atherton in this county; Redwood City has a portal). Legistar's API covers its clients (San Mateo County Board of Supervisors) but returned an Akamai 403 from this network. The Internet Archive holds most of that portal's agendas, minutes and meeting pages (scripts/legistar_wayback.py), and its file names give each meeting's number, body and date. Granicus offers RSS, and its index page lists every meeting, which makes it a second list to check another platform's against. CivicPlus's agenda search reads the text of some cities' files and not others', so run a control word first; eScribe pages load but have no search API.",
       "freshness": "Live.",
       "access": "Public. A grep of 224 PrimeGov council agendas for 2025–26 found AB 481 report, renewal and drone items in minutes.",
       "verdict": "source",

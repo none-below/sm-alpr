@@ -1,0 +1,84 @@
+{
+  "schema": "ab481-document/1",
+  "document": {
+    "id": "2025-08-12-report-2025",
+    "kind": "annual_report",
+    "title": "2025 Annual Military Equipment Report (attachment to item 53)",
+    "date": "2025-08-12",
+    "url": "https://web.archive.org/web/20261226002949/https://sanmateocounty.legistar.com/View.ashx?M=F&ID=14577111&GUID=8FEB7F35-2695-44EF-8E5F-9FD160D4C839",
+    "found_at": "https://sanmateocounty.legistar.com/View.ashx?M=F&ID=14577111&GUID=8FEB7F35-2695-44EF-8E5F-9FD160D4C839",
+    "meeting": "2025-08-12-board-of-supervisors",
+    "item": "53",
+    "archive": {
+      "wayback": "https://web.archive.org/web/20261226002949/https://sanmateocounty.legistar.com/View.ashx?M=F&ID=14577111&GUID=8FEB7F35-2695-44EF-8E5F-9FD160D4C839",
+      "sha256": "47726f880e8e82d804d492685ca1e632711038950d87e5c1f4b90a22d9814b9f",
+      "fetched": "2026-12-25",
+      "no_picture": [1]
+    },
+    "notes": "This copy doesn't give the dates it covers. The one before the Board on 10/7/2025 does, and its drone pages say the same thing."
+  },
+  "says": {
+    "annual_reports": [
+      {
+        "id": "report-2025",
+        "year": 2024,
+        "titled": 2025,
+        "submitted": {"meeting": "2025-08-12-board-of-supervisors", "item": "53"},
+        "equipment_reported": [
+          {"as_written": "(2) M300s", "type": "dji-matrice-300-rtk", "category": "c1", "quantity": 2, "page": 4},
+          {
+            "as_written": "(3) Mavic 2 Enterprise Advanced",
+            "type": "dji-mavic-2-enterprise-advanced",
+            "category": "c1",
+            "quantity": 3,
+            "page": 4
+          },
+          {
+            "as_written": "(5) Mavic 2 Enterprise Dual",
+            "type": "dji-mavic-2-enterprise-dual",
+            "category": "c1",
+            "quantity": 5,
+            "page": 4
+          },
+          {
+            "as_written": "(1) unserviceable/damaged Mavic 2 Enterprise Dual",
+            "type": "dji-mavic-2-enterprise-dual",
+            "category": "c1",
+            "quantity": 1,
+            "page": 4
+          },
+          {
+            "as_written": "(4) DJI Mavic 3 Enterprise/Thermal",
+            "type": null,
+            "could_be": ["dji-mavic-3-enterprise", "dji-mavic-3-thermal"],
+            "category": "c1",
+            "quantity": 4,
+            "page": 4
+          },
+          {"as_written": "(2) DJI Avata", "type": "dji-avata", "category": "c1", "quantity": 2, "page": 4},
+          {
+            "as_written": "(4) DJI Mavic 3 Enterprise/Thermal",
+            "type": null,
+            "could_be": ["dji-mavic-3-enterprise", "dji-mavic-3-thermal"],
+            "category": "c1",
+            "quantity_sought": 4,
+            "page": 4
+          },
+          {"as_written": "(2) DJI M30T", "type": "dji-matrice-30t", "category": "c1", "quantity_sought": 2, "page": 4},
+          {
+            "as_written": "(2) DJI Matrice 4T",
+            "type": "dji-matrice-4t",
+            "category": "c1",
+            "quantity_sought": 2,
+            "page": 4
+          },
+          {"as_written": "(2) DJI Avata", "type": "dji-avata", "category": "c1", "quantity_sought": 2, "page": 4}
+        ],
+        "complaints": {"page": 5, "quote": "Complaints/Concerns raised: None."},
+        "audits_violations": {"page": 5, "quote": "Internal Audits, Violations and Actions Taken in Response: None."},
+        "cites": [{"page": 4}],
+        "notes": "It first came to the Board on 8/12/2025, when the item was taken off the agenda. The Board voted on it on 10/7/2025."
+      }
+    ]
+  }
+}

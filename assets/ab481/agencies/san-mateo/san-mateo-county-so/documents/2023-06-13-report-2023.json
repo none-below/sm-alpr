@@ -1,0 +1,80 @@
+{
+  "schema": "ab481-document/1",
+  "document": {
+    "id": "2023-06-13-report-2023",
+    "kind": "annual_report",
+    "title": "2023 Annual Military Equipment Report (attachment to item 129)",
+    "date": "2023-06-13",
+    "url": "https://web.archive.org/web/20261226005503/https://sanmateocounty.legistar.com/View.ashx?M=F&ID=12072781&GUID=86631B57-EE7C-4AEB-B188-C7D24175EDE8",
+    "found_at": "https://sanmateocounty.legistar.com/View.ashx?M=F&ID=12072781&GUID=86631B57-EE7C-4AEB-B188-C7D24175EDE8",
+    "meeting": "2023-06-13-board-of-supervisors",
+    "item": "129",
+    "archive": {
+      "wayback": "https://web.archive.org/web/20261226005503/https://sanmateocounty.legistar.com/View.ashx?M=F&ID=12072781&GUID=86631B57-EE7C-4AEB-B188-C7D24175EDE8",
+      "sha256": "5691482682d961f9881401c8363e0a20a9f94e8fb25acc513d22e2a85304328e",
+      "fetched": "2026-12-25",
+      "no_picture": [1]
+    }
+  },
+  "says": {
+    "annual_reports": [
+      {
+        "id": "report-2023",
+        "year": 2022,
+        "titled": 2023,
+        "period": {"from": "2022-05-01", "to": "2023-04-30"},
+        "submitted": {"meeting": "2023-06-13-board-of-supervisors", "item": "129"},
+        "community_meeting": "2023-06-08-community-meeting",
+        "equipment_reported": [
+          {"as_written": "(2) M300s owned", "type": "dji-matrice-300-rtk", "category": "c1", "quantity": 2, "page": 4},
+          {
+            "as_written": "(3) Mavic 2 Enterprise Advanced owned",
+            "type": "dji-mavic-2-enterprise-advanced",
+            "category": "c1",
+            "quantity": 3,
+            "page": 4
+          },
+          {
+            "as_written": "(5) Mavic 2 Enterprise Dual owned",
+            "type": "dji-mavic-2-enterprise-dual",
+            "category": "c1",
+            "quantity": 5,
+            "page": 4
+          },
+          {
+            "as_written": "(1) unserviceable/damaged Mavic II Enterprise Dual",
+            "type": "dji-mavic-2-enterprise-dual",
+            "category": "c1",
+            "quantity": 1,
+            "page": 4
+          },
+          {
+            "as_written": "(3) DJI Mavic 3T",
+            "type": "dji-mavic-3-thermal",
+            "category": "c1",
+            "quantity_sought": 3,
+            "page": 6
+          },
+          {"as_written": "(4) DJI Mini 3", "type": "dji-mini-3", "category": "c1", "quantity_sought": 4, "page": 6}
+        ],
+        "complaints": {"page": 6, "quote": "Complaints/Concerns raised: None."},
+        "audits_violations": {"page": 6, "quote": "Internal Audits, Violations and Actions Taken in Response: None."},
+        "cites": [{"page": 4}]
+      }
+    ],
+    "deployments": [
+      {
+        "id": "uses-2023",
+        "from": "2022-05-01",
+        "to": "2023-04-30",
+        "count": 46,
+        "cites": [
+          {
+            "page": 6,
+            "quote": "Unmanned Aerial Systems were deployed (46) times in the past year, including search and rescue missions, scene mapping, suspect search and apprehension missions, community events, and training evolutions."
+          }
+        ]
+      }
+    ]
+  }
+}

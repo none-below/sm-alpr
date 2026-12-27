@@ -1,0 +1,26 @@
+{
+  "schema": "ab481-info/1",
+  "agency": {
+    "key": "san-mateo-county-so",
+    "name": "San Mateo County Sheriff's Office",
+    "agency_id": "6d11ec03-586d-570a-b110-56f9e37261ff",
+    "ori": ["CA0410000"],
+    "kind": "sheriff",
+    "county": "San Mateo",
+    "website": "https://www.smcsheriff.com/policies-and-procedures",
+    "governing_body": {"name": "Board of Supervisors"}
+  },
+  "checked": "2026-12-25",
+  "notes": "Scope: drones (§ 7070(c)(1) aerial). The robots, vehicles, launchers, rifles and munitions in the policy and reports are not recorded here. The County's meeting site refuses scripts, so Board documents are cited from the Internet Archive's copies, with the County's own address in found_at.",
+  "comparison": [
+    {
+      "by": "AFSC (American Friends Service Committee), Bay Area police military equipment map",
+      "url": "https://afsc.org/",
+      "as_of": "2023",
+      "values": {
+        "note": "Linked, not copied: AFSC's layer gives one drone count per agency from 2022-23 reports, with no models."
+      },
+      "notes": "Comparison only (decision recorded 12/17/2026); never sets a fact."
+    }
+  ]
+}

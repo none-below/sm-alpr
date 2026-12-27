@@ -1,0 +1,49 @@
+{
+  "schema": "ab481-document/1",
+  "meeting": {
+    "id": "2022-05-03-board-of-supervisors",
+    "body": "Board of Supervisors",
+    "date": "2022-05-03",
+    "type": "regular",
+    "portal_meeting": "1483",
+    "items": [
+      {
+        "item": "35",
+        "title": "Adopt an uncodified ordinance approving a Military Equipment Use Policy for the San Mateo County Sheriff’s Office, previously introduced on April 19, 2022, and waive the reading of the ordinance in its entirety.",
+        "on_consent": true
+      }
+    ]
+  },
+  "documents": [
+    {
+      "id": "2022-05-03-minutes",
+      "kind": "minutes",
+      "title": "Board minutes, May 3, 2022",
+      "date": "2022-05-03",
+      "url": "https://web.archive.org/web/20221005185852/https://sanmateocounty.legistar.com/View.ashx?M=M&ID=896511&GUID=029084EF-3932-4A5E-9496-85FC7C56D1BB",
+      "found_at": "https://sanmateocounty.legistar.com/View.ashx?M=M&ID=896511&GUID=029084EF-3932-4A5E-9496-85FC7C56D1BB",
+      "archive": {
+        "wayback": "https://web.archive.org/web/20221005185852/https://sanmateocounty.legistar.com/View.ashx?M=M&ID=896511&GUID=029084EF-3932-4A5E-9496-85FC7C56D1BB",
+        "sha256": "a91d4972d7678fcd84b0ca080ae78a64e608df26fedc857823e9a4b55ef4aaaa",
+        "fetched": "2026-12-25",
+        "no_picture": [2]
+      }
+    }
+  ],
+  "says": {
+    "approval_events": [
+      {
+        "id": "approve-2022",
+        "number": "4865",
+        "adopted": "2022-05-03",
+        "vote": "5-0",
+        "hearings": [{"meeting": "2022-05-03-board-of-supervisors", "item": "35", "action": "adopted"}],
+        "cites": [
+          {"page": 12, "quote": "Enactment No: Ordinance-4865"},
+          {"page": 2, "quote": "Motion to set the agenda, approve consent agenda items"}
+        ],
+        "notes": "Adopted on 5/3/2022 in one vote with other items (the consent agenda)."
+      }
+    ]
+  }
+}

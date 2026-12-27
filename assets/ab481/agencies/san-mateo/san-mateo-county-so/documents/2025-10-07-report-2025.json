@@ -1,0 +1,43 @@
+{
+  "schema": "ab481-document/1",
+  "document": {
+    "id": "2025-10-07-report-2025",
+    "kind": "annual_report",
+    "title": "2025 Annual Military Equipment Report, for the period of May 1, 2024, through April 30, 2025 (attachment to item 5)",
+    "date": "2025-10-07",
+    "url": "https://web.archive.org/web/20260214074152/https://www.smcsheriff.com/sites/default/files/resources_files/SMSO2025-Annual-Military-Equipment-Report.pdf",
+    "found_at": "https://sanmateocounty.legistar1.com/sanmateocounty/attachments/ccb87605-d0f0-4f5f-9d01-ebbf4ef6bcaa.pdf",
+    "meeting": "2025-10-07-board-of-supervisors",
+    "item": "5",
+    "archive": {
+      "wayback": "https://web.archive.org/web/20260214074152/https://www.smcsheriff.com/sites/default/files/resources_files/SMSO2025-Annual-Military-Equipment-Report.pdf",
+      "sha256": "12785ae5795134b3368545ba2328a30b7ae98d81d222d9ac2e99e9c52c0810a4",
+      "fetched": "2026-12-25",
+      "no_picture": [1]
+    },
+    "notes": "The Sheriff's Office posted this same file on its website, where it still opens."
+  },
+  "says": {
+    "annual_reports": [
+      {
+        "id": "report-2025",
+        "period": {"from": "2024-05-01", "to": "2025-04-30"},
+        "cites": [{"page": 1, "quote": "for the period of May 1, 2024, through April 30, 2025"}, {"page": 4}]
+      }
+    ],
+    "deployments": [
+      {
+        "id": "uses-2025",
+        "from": "2024-05-01",
+        "to": "2025-04-30",
+        "count": 66,
+        "cites": [
+          {
+            "page": 5,
+            "quote": "Unmanned Aerial Systems were deployed (66) times in the past year, including search and rescue missions, scene mapping, suspect search and apprehension missions, community events, and training evolutions."
+          }
+        ]
+      }
+    ]
+  }
+}

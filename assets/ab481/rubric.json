@@ -99,6 +99,16 @@
       "decided": "2026-12-17"
     },
     {
+      "id": "renewal_on_report",
+      "question": "Does a vote to renew, taken on an annual report that names a model no approved policy lists, approve that model?",
+      "decision": "Unsettled, so such a model is partial on policy_approved. For approval: § 7071(e)(2) has the governing body review 'each type of military equipment identified in that report' when it votes to renew, so a body that renewed on a report naming the model had it in front of it, and it may have made the four § 7071(d) findings about that report's equipment. Against: § 7071(e)(1) is a vote on whether to 'renew the ordinance', a renewal carries forward what the ordinance already covers, § 7071(e)(2) speaks of 'a renewal of the authorization for that type', which assumes there already is one, § 7071(a)(1) requires an ordinance adopting a policy that covers the model before it is acquired, and § 7070(d) lists what that policy must say about each type. The page shows the model as 'can't tell if it's approved'. An acquisition before the vote is not_met either way. A renewal that says it adds the model is an approval_event (decision renewal_form).",
+      "basis": [
+        "gov-7071",
+        "gov-7070"
+      ],
+      "status": "proposed"
+    },
+    {
       "id": "exigent_clause",
       "question": "How to score a policy clause (common in the Lexipol template) letting the chief acquire, borrow or use military equipment without prior approval in 'exigent circumstances'?",
       "decision": "As a flag on the policy (exigent_bypass_clause), not a requirement failure by itself: the statute has no exigency exception, but a clause is not an act. Any actual acquisition or use under such a clause is scored on the acquisition and use elements like any other unapproved act.",
@@ -435,6 +445,7 @@
       "decisions": [
         "approval_instrument",
         "type_is_model",
+        "renewal_on_report",
         "absence_closed_set"
       ],
       "records": [
@@ -582,6 +593,7 @@
       "automation": "assisted",
       "decisions": [
         "trials_are_acquisition",
+        "renewal_on_report",
         "approval_instrument"
       ],
       "records": [

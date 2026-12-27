@@ -46,6 +46,14 @@ def test_html_text_and_gzipped_wayback_bytes(tmp_path):
     assert "members of the public may discuss" in vq.norm(text)
 
 
+def test_a_video_quote_can_run_across_captions(tmp_path):
+    p = tmp_path / "captions.vtt"
+    p.write_text("WEBVTT\n\n00:00:01.000 --> 00:00:02.000\nOUR WEBSITE. WE ALSO HOSTED AN\n\n00:00:02.000 --> 00:00:03.000\nOPEN HOUSE\n")
+    docs = vq.Docs(tmp_path, [], fetch=False, ocr=False)
+    assert vq.find(docs, p, None, "We also hosted an open house") == "exact"
+    assert vq.find(docs, p, None, "We also hosted two open houses") is None
+
+
 def test_wayback_raw():
     assert vq.wayback_raw("https://web.archive.org/web/20230331061041/https://example.org/a") == \
         "https://web.archive.org/web/20230331061041id_/https://example.org/a"
