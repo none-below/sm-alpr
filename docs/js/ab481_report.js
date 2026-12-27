@@ -224,7 +224,7 @@
     }).join("");
     const theirs = owner() ? `<p>Every drone on the approved list belongs to ${esc(owner())}, not to ${esc(who())}. The rules list them because they could be used here.</p>` : "";
     const together = f.approved.together ? `<p class="small muted">The approved rules give one number, ${f.approved.total}, for these models together. They don't say how many of each.</p>` : "";
-    const quantity = over ? `<p class="small muted">The approved rules have to state “the quantity sought” of each model (${lawLink("§ 7070(d)(1)")}). The law doesn't say directly whether getting more of an approved model takes another vote.</p>` : "";
+    const quantity = over ? `<p class="small muted">The approved rules have to state “the quantity sought” of each model (${lawLink("§ 7070(d)(1), (f)")}). The law doesn't say directly whether getting more of an approved model takes another vote.</p>` : "";
 
     return `<h2 id="drones">What was approved, and what they have</h2>
       <p class="statute">${esc(quoteLaw(EL.acquisition_after_approval))} <span class="nowrap">${lawLink("§ 7071(a)(1)(C)")}</span></p>
