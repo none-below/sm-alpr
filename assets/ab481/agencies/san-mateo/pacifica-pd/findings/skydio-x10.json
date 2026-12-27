@@ -11,10 +11,11 @@
     {
       "element": "policy_quantity_sought",
       "subject": {"type": "skydio-x10"},
-      "outcome": "met",
+      "outcome": "not_met",
       "evidence": [
         {"source": "2025-10-27-policy-705", "page": 123, "quote": "Quantity Owned: 2 purchased in 2024"}
       ],
+      "notes": "The list says how many the department bought. It doesn't give a number it wants to get.",
       "checked": "2026-12-26"
     },
     {
