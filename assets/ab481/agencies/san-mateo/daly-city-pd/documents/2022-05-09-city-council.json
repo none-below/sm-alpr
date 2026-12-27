@@ -1,0 +1,23 @@
+{
+  "schema": "ab481-document/1",
+  "meeting": {
+    "id": "2022-05-09-city-council",
+    "body": "City Council",
+    "date": "2022-05-09",
+    "type": "regular",
+    "portal_meeting": "1307",
+    "items": [
+      {"item": "14", "title": "Introduction of Ordinance for Military Equipment Policy (AB481)", "on_consent": false, "public_comment": 0}
+    ]
+  },
+  "documents": [
+    {
+      "id": "2022-05-09-minutes",
+      "kind": "minutes",
+      "title": "Council minutes, May 9, 2022",
+      "date": "2022-05-09",
+      "url": "https://dalycityca.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=3480,plainText=false)",
+      "archive": {"sha256": "87b35cbb050812772e460ad2c4a1509f3c51fbb77962fb4d6dc952679055860b", "fetched": "2026-12-27"}
+    }
+  ]
+}

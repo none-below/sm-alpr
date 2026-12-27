@@ -1,0 +1,45 @@
+{
+  "schema": "ab481-document/1",
+  "meeting": {
+    "id": "2024-06-24-city-council",
+    "body": "City Council",
+    "date": "2024-06-24",
+    "type": "regular",
+    "portal_meeting": "1958",
+    "items": [
+      {"item": "15", "title": "Approve Annual Report – Military Equipment Use for the Police Department", "on_consent": true}
+    ]
+  },
+  "documents": [
+    {
+      "id": "2024-06-24-minutes",
+      "kind": "minutes",
+      "title": "Council minutes, June 24, 2024",
+      "date": "2024-06-24",
+      "url": "https://dalycityca.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=4518,plainText=false)",
+      "archive": {
+        "sha256": "ab260d3f4d4cd4275e084eff171b91104db6d0a568dbcac3dca03858dd71238c",
+        "fetched": "2026-12-27",
+        "no_picture": [2]
+      }
+    }
+  ],
+  "says": {
+    "renewal_events": [
+      {
+        "id": "review-2024",
+        "meeting": "2024-06-24-city-council",
+        "item": "15",
+        "instrument": "resolution",
+        "number": "24-102",
+        "vote": "5-0",
+        "annual_report": "report-2023",
+        "types_named": [],
+        "cites": [
+          {"page": 4, "quote": "Approving The Annual Report For The Military Equipment Use For The Daly City Police Department"}
+        ],
+        "notes": "The Council's only action on this law that year was a resolution approving the yearly report, passed in one vote with other items (the consent calendar). Its title and the staff report say nothing of renewing the ordinance."
+      }
+    ]
+  }
+}

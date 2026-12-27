@@ -109,6 +109,16 @@
       "status": "proposed"
     },
     {
+      "id": "purchase_vote",
+      "question": "Does a vote to buy a named model, in an item that told the governing body AB 481 covers the purchase, approve that model when no approved policy lists it?",
+      "decision": "Unsettled, so such a model is partial on policy_approved. For approval: the staff report named the model and told the body that this law covers the purchase, and the body voted yes at a public meeting before the purchase. Some staff reports say outright that the law requires that vote. Others say the vote replaces no separate requirement under the policy. The approval’s notes say which. Against: § 7071(a)(1) requires approval 'by an ordinance adopting a military equipment use policy', and § 7070(d) lists what that policy must say about each type, so a vote that leaves the policy unchanged approves a purchase and no rules for using it. The page shows the model as 'can't tell if it's approved'. The vote is recorded as an approval_event of kind 'purchase', scored on approval_by_ordinance like any other (decision approval_instrument), and the policy items for the model are not_met because no approved policy covers it. It doesn't restart the clock for the yearly report or the renewal vote. A vote to buy in an item that never mentions this law is only an acquisition event, and the model stays not_met.",
+      "basis": [
+        "gov-7071",
+        "gov-7070"
+      ],
+      "status": "proposed"
+    },
+    {
       "id": "exigent_clause",
       "question": "How to score a policy clause (common in the Lexipol template) letting the chief acquire, borrow or use military equipment without prior approval in 'exigent circumstances'?",
       "decision": "As a flag on the policy (exigent_bypass_clause), not a requirement failure by itself: the statute has no exigency exception, but a clause is not an act. Any actual acquisition or use under such a clause is scored on the acquisition and use elements like any other unapproved act.",
@@ -446,6 +456,7 @@
         "approval_instrument",
         "type_is_model",
         "renewal_on_report",
+        "purchase_vote",
         "absence_closed_set"
       ],
       "records": [
@@ -594,6 +605,7 @@
       "decisions": [
         "trials_are_acquisition",
         "renewal_on_report",
+        "purchase_vote",
         "approval_instrument"
       ],
       "records": [
@@ -1366,7 +1378,7 @@
     {
       "id": "posted_policy_not_approved",
       "label": "The posted policy isn't the one that was approved",
-      "explain": "The {body} approves the policy by passing an ordinance. If the agency later posts different wording, the policy the public reads isn't the one that was voted on. The law doesn't say directly whether an edit needs another vote.",
+      "explain": "The {body} approves the policy by passing an ordinance. If the agency later posts a different version, the policy the public reads isn't the one that was voted on. The law doesn't say directly whether an edit needs another vote.",
       "group": "flags",
       "tier": "flag",
       "cite": "§ 7071(a)(1), (d)(2)",
@@ -1378,7 +1390,7 @@
         "agency_page",
         "web_capture"
       ],
-      "test": "Compare the posted text with the text the approval adopted. If the wording differs, record it as a version with stage posted, and what changed in differs. Raised only when a full search finds no approval up to the version's date.",
+      "test": "Compare the posted text with the text the approval adopted. If the wording or the equipment list differs, record it as a version with stage posted, and what changed in differs. Raised only when a full search finds no approval up to the version's date.",
       "automation": "assisted",
       "decisions": [
         "posted_policy_edits"

@@ -348,7 +348,7 @@
       "required": ["id", "kind", "instrument", "hearings"],
       "properties": {
         "id": {"$ref": "#/$defs/id"},
-        "kind": {"enum": ["initial", "amendment", "retroactive"]},
+        "kind": {"enum": ["initial", "amendment", "retroactive", "purchase"], "description": "purchase: a vote to buy the drones in equipment_approved, in an item that told the body this law covers the purchase, that adopted no policy (decision purchase_vote). A vote to buy that never mentioned the law is only an equipment event."},
         "policy_version": {"$ref": "#/$defs/id"},
         "instrument": {"enum": ["ordinance", "urgency_ordinance", "resolution", "motion", "minute_order", "board_action", "unknown"]},
         "number": {"type": "string", "description": "Ordinance or resolution number."},

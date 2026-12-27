@@ -1,0 +1,55 @@
+{
+  "schema": "ab481-findings/1",
+  "results": [
+    {
+      "element": "policy_compliance_mechanisms",
+      "subject": {"id": "p708-2022"},
+      "outcome": "partial",
+      "facts": {"overseer": "a department member (coordinator); the Council receives the annual report", "independent": false, "sanctions_stated": "none"},
+      "evidence": [
+        {"source": "2022-05-09-staff-policy", "page": 176, "quote": "The Chief of Police should designate a member of this [department/office] to act as the military equipment coordinator."}
+      ],
+      "checked": "2026-12-27",
+      "notes": "It names a coordinator inside the department, and no one outside it who checks."
+    },
+    {
+      "element": "policy_public_complaints",
+      "subject": {"id": "p708-2022"},
+      "outcome": "not_met",
+      "facts": {"submission": "assigned", "response_commitment": "assigned"},
+      "evidence": [
+        {
+          "source": "2022-05-09-staff-policy",
+          "page": 177,
+          "quote": "Establishing the procedure for a person to register a complaint or concern, or how that person may submit a question about the use of a type of military equipment, and how the [Department/Office] will respond in a timely manner."
+        }
+      ],
+      "checked": "2026-12-27",
+      "notes": "It gives the coordinator the job of setting up a way to complain, but doesn't say what it is. The military equipment page does."
+    },
+    {
+      "element": "exigent_bypass_clause",
+      "subject": {"id": "p708-2022"},
+      "outcome": "met",
+      "evidence": [
+        {
+          "source": "2022-05-09-staff-policy",
+          "page": 177,
+          "quote": "In exigent circumstances and with the approval of the Chief of Police or their designee, the department may acquire, borrow and/or use military equipment that is not included in this policy."
+        },
+        {"source": "2022-05-23-ordinance-1458", "page": 150}
+      ],
+      "checked": "2026-12-27",
+      "notes": "The ordinance has a clause like it, § 9.56.040. Both say the department must then tell the Council within 30 days."
+    },
+    {
+      "element": "open_ended_uses",
+      "subject": {"id": "p708-2022"},
+      "outcome": "met",
+      "evidence": [
+        {"source": "2022-05-09-staff-policy", "page": 179, "quote": "Current uses for the UAS/Drones include traffic collision investigations and/or urgent community safety needs."}
+      ],
+      "checked": "2026-12-27"
+    }
+  ]
+}

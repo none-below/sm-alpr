@@ -1,0 +1,24 @@
+{
+  "schema": "ab481-info/1",
+  "agency": {
+    "key": "daly-city-pd",
+    "name": "Daly City Police Department",
+    "agency_id": "34b09634-c949-542c-90ce-e790b877570d",
+    "ori": ["CA0410600"],
+    "kind": "city_pd",
+    "county": "San Mateo",
+    "website": "https://www.dalycity.org/1101/Military-Equipment-Use-Policy-AB-481",
+    "governing_body": {"name": "City Council", "meeting_portal": "daly-city-ca"}
+  },
+  "checked": "2026-12-27",
+  "notes": "Scope: drones (§ 7070(c)(1) aerial). Rifles, launchers, munitions, the armored vehicle and the ground robot on the equipment lists are not yet recorded. The yearly reports give one number for all drone models together, so each line has that number in `quantity_together`. Three votes to buy drones are approvals of `kind` `purchase`: each staff report says this law requires the Council's approval, and none of the votes changed the policy. The Council's resolutions aren't in the packets, so we have only their titles, from the minutes. Page numbers are PDF pages of the whole packet unless the source says otherwise.",
+  "comparison": [
+    {
+      "by": "AFSC (American Friends Service Committee), Bay Area police military equipment map",
+      "url": "https://afsc.org/",
+      "as_of": "2023",
+      "values": {"note": "Linked, not copied: AFSC's layer gives one drone count per agency from 2022-23 reports, with no models."},
+      "notes": "Comparison only (decision recorded 12/17/2026); never sets a fact."
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "schema": "ab481-findings/1",
+  "results": [
+    {
+      "element": "renewal_vote",
+      "subject": {"id": "review-2024"},
+      "outcome": "not_met",
+      "facts": {"instrument": "resolution", "on_consent": true, "action": "approve the report"},
+      "evidence": [
+        {"source": "2024-06-24-minutes", "page": 4},
+        {"source": "2024-06-24-staff-annual-report", "page": 101},
+        {"source": "2022-05-23-ordinance-1458", "page": 150, "quote": "The City Council shall review this ordinance at least annually and vote on whether to renew it at a regular meeting"}
+      ],
+      "checked": "2026-12-27",
+      "notes": "The Council approved the report, with no vote on renewing the ordinance. The ordinance itself, § 9.56.030(F), calls for that vote every year."
+    },
+    {
+      "element": "renewal_per_type_determination",
+      "subject": {"id": "review-2024"},
+      "outcome": "indeterminate",
+      "evidence": [
+        {"source": "2024-06-24-minutes", "page": 4},
+        {"source": "2024-06-24-staff-annual-report", "page": 101}
+      ],
+      "checked": "2026-12-27",
+      "notes": "The staff report doesn't ask the Council to decide whether each type complied. We have only the resolution's title, from the minutes, and not its text."
+    }
+  ]
+}

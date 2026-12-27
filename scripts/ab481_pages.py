@@ -10,6 +10,8 @@ link to the original.
   python3 scripts/ab481_pages.py               every agency
   python3 scripts/ab481_pages.py san-mateo-pd  one agency
   python3 scripts/ab481_pages.py --check       say what's missing; write nothing
+  python3 scripts/ab481_pages.py example-pd --docs <folder> --no-fetch
+                                               use copies saved there; download nothing
 
 Documents come from the quote checker's cache (scripts/ab481_verify_quotes.py), so a
 picture is only made from a file whose sha256 matches the record. Files are named for
@@ -108,6 +110,8 @@ def main() -> int:
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--force", action="store_true", help="redo pictures that already exist")
     ap.add_argument("--cache", type=Path, default=CACHE)
+    ap.add_argument("--docs", type=Path, action="append", default=[], help="folder of saved copies, matched by sha256 (repeatable)")
+    ap.add_argument("--no-fetch", action="store_true", help="don't download; use the cache and --docs only")
     a = ap.parse_args()
     records = store.load_agencies()
     if unknown := [k for k in a.agencies if k not in records]:
@@ -118,7 +122,7 @@ def main() -> int:
     if a.check:
         print("\n".join(f"missing {f}: {s['id']} p. {p}" for f, (s, p) in todo.items()) or f"all {len(want)} pages have a picture")
         return 1 if todo else 0
-    docs, failed = Docs(a.cache, [], fetch=True, ocr=False), []
+    docs, failed = Docs(a.cache, a.docs, fetch=not a.no_fetch, ocr=False), []
     found = {s["id"]: docs.locate(s) for s, _ in todo.values()}
 
     def one(item):

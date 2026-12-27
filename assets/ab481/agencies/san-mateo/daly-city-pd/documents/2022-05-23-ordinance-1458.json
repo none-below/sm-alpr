@@ -1,0 +1,36 @@
+{
+  "schema": "ab481-document/1",
+  "document": {
+    "id": "2022-05-23-ordinance-1458",
+    "kind": "ordinance",
+    "title": "Ordinance 1458, adding Chapter 9.56 to the Municipal Code",
+    "date": "2022-05-23",
+    "url": "https://dalycityca.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=3476,plainText=false)",
+    "meeting": "2022-05-23-city-council",
+    "item": "18",
+    "archive": {"sha256": "3c54f44fba2272af87069b2911d5fe69d781d25f35f4fe5091650a262eb92fff", "fetched": "2026-12-27"},
+    "notes": "The unsigned copy in the packet, pp. 147-152."
+  },
+  "says": {
+    "approval_events": [
+      {
+        "id": "approve-2022",
+        "kind": "initial",
+        "policy_version": "p708-2022",
+        "instrument": "ordinance",
+        "number": "1458",
+        "adopted": "2022-05-23",
+        "vote": "4-0 (Daus-Magbual abstained)",
+        "hearings": [
+          {"meeting": "2022-05-09-city-council", "item": "14", "action": "introduced"},
+          {"meeting": "2022-05-23-city-council", "item": "18", "action": "adopted"}
+        ],
+        "cites": [
+          {"page": 147},
+          {"page": 149, "quote": "by a motion adopting a Military Equipment Use Policy at a regular meeting"}
+        ],
+        "notes": "The ordinance sets rules for approving a policy, but doesn't name Policy 708 or its equipment list. Both were before the Council on 5/9/2022, and every yearly report since says the Council approved the policy on this date. We count both as approved."
+      }
+    ]
+  }
+}

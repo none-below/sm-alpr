@@ -1,0 +1,24 @@
+{
+  "schema": "ab481-document/1",
+  "document": {
+    "id": "2025-12-23-policy-manual",
+    "kind": "policy",
+    "title": "Daly City PD Policy Manual, December 23, 2025: Policy 708, Military Equipment, and Policy 612, Unmanned Aerial System",
+    "date": "2025-12-23",
+    "url": "https://public.powerdms.com/DalyCityPD/documents/3613990",
+    "found_at": "https://public.powerdms.com/DalyCityPD/tree",
+    "archive": {"sha256": "d44722177ec31a1401809013b9e7d54e3c69503d461969d3db161c4dc4126613", "fetched": "2026-12-27"},
+    "notes": "805 pages, on the document site the department's web pages link to. Policy 708 is on pp. 526-529. The manual has two equipment lists: the one from 2022 (pp. 707-717) and the 2024-25 report (pp. 724-746). Policy 708 points to the second. Policy 612, on pp. 505-507, is the department's drone policy. Its examples of when drones may fly include searches for wanted suspects, special events and helping other agencies."
+  },
+  "says": {
+    "policy_versions": [
+      {"id": "p708-2022", "cites": [{"page": 707, "quote": "Quantity Owned/Sought: 2 owned"}]},
+      {
+        "id": "p708-2025-posted",
+        "cites": [
+          {"page": 528, "quote": "See attachment: 2024-2025 Annual Report - Military Equipment Use.pdf"}
+        ]
+      }
+    ]
+  }
+}

@@ -124,7 +124,7 @@ def test_san_mateo_counts(built):
 
 
 def test_renewal_only_models_are_marked_unclear():
-    assert rep.line_state({"type": "c"}, "2023-01-01", {}, APPROVED, at_renewal={"c"}) == "unclear"
+    assert rep.line_state({"type": "c"}, "2023-01-01", {}, APPROVED, unsettled={"c"}) == "unclear"
     assert rep.line_state({"type": "c"}, "2023-01-01", {}, APPROVED) == "not_approved"
 
 
@@ -242,6 +242,17 @@ def test_foster_city_page(built):
     # The SWAT team had this one before the vote on a report naming it, not the department.
     thermal = next(m for m in page["models"] if m["id"] == "dji-mavic-3-thermal")
     assert thermal["state"] == "unclear" and "had_before_vote" not in thermal
+
+
+def test_daly_city_page(built):
+    """The Council approved one model with the policy, and voted three times to buy others."""
+    page = built[1]["daly-city-pd"]
+    assert page["fleet"]["approved"]["total"] == 2
+    assert {m["id"] for m in page["models"] if m["state"] == "approved"} == {"dji-phantom-4-pro-v2"}
+    assert not [m["id"] for m in page["models"] if m["state"] == "not_approved"]
+    assert [a["adopted"] for a in page["approval_events"] if a.get("kind") == "purchase"] == ["2023-10-23", "2025-06-23", "2026-07-13"]
+    # On the timeline those votes are purchases, not approvals of the rules.
+    assert {t["date"] for t in page["timeline"] if t["kind"] == "approval"}.isdisjoint({"2023-10-23", "2025-06-23", "2026-07-13"})
 
 
 def test_every_cited_source_is_shipped(built):

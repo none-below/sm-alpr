@@ -394,6 +394,57 @@ def test_a_line_for_drones_it_wants_is_not_a_count_of_what_it_has():
     assert outcome(rec, "report_quantity_possessed", "r2023-05-02") == "met"
 
 
+# --- a vote only to buy ------------------------------------------------------
+
+def bought(on="2023-05-02", **more):
+    """The record, with a vote to buy model b that changed no policy."""
+    rec = record(**more)
+    rec["sources"].append({"id": "contract", "kind": "resolution"})
+    rec["approval_events"].append({"id": "to-buy", "kind": "purchase", "adopted": on, "instrument": "resolution", "hearings": [],
+                                   "sources": [{"source": "contract"}],
+                                   "equipment_approved": [line("a"), line("b", source="contract", page=3)]})
+    return rec
+
+
+def test_a_model_only_a_vote_to_buy_names_is_partly_approved():
+    c = calc(bought(events=[event("2023-06-01", line("b"))]))
+    b = c["policy_approved", "b"]
+    assert b["outcome"] == "partial" and "voted to buy it, by resolution" in b["notes"]
+    assert {"source": "contract", "page": 3} in b["evidence"]
+    # The vote isn't a policy, so it isn't on the approved list and isn't scored as one.
+    assert list(fnd.approvals(bought())) == ["a"]
+    assert c["policy_approved", "a"]["outcome"] == "met"
+    assert c["approval_by_ordinance", "to-buy"]["outcome"] == "not_met"
+
+
+@pytest.mark.parametrize("on,want", [
+    ("2023-04-01", "not_met"),   # bought before the vote
+    ("2023-05-02", "partial"),   # that day
+    ("2023-06-01", "partial"),   # and after
+    ("2023-05", "indeterminate"),  # some time that month
+])
+def test_buying_a_model_only_a_vote_to_buy_names(on, want):
+    r = calc(bought(events=[event(on, line("b"))]))["acquisition_after_approval", "buy"]
+    assert r["outcome"] == want
+    assert ("purchase_vote" in r["notes"]) == (want == "partial")
+
+
+def test_the_first_vote_that_may_cover_a_model_counts():
+    rec = renewed("2024-05-02", lines=[line("b")])
+    rec["approval_events"] += bought("2023-05-02")["approval_events"][1:]
+    assert fnd.unsettled_votes(rec)["b"]["date"] == "2023-05-02"
+    rec["approval_events"][-1]["adopted"] = "2025-05-02"
+    assert "purchase" not in fnd.unsettled_votes(rec)["b"]
+
+
+def test_a_vote_to_buy_starts_no_yearly_clock():
+    """Reports and renewals still run from the vote on the policy."""
+    rec = bought("2023-05-02", annual_reports=[{"id": "r1", "year": 2022, "released": "2023-06-01", "sources": [{"source": "invoice"}]}])
+    without = {**rec, "approval_events": rec["approval_events"][:1]}
+    assert fnd.report_gaps(rec) == fnd.report_gaps(without)
+    assert fnd.policy_list(rec, "2026-01-01") == fnd.policy_list(without, "2026-01-01")
+
+
 # --- a person's ruling -------------------------------------------------------
 
 def posted(on, **kw):

@@ -1,0 +1,45 @@
+{
+  "schema": "ab481-document/1",
+  "document": {
+    "id": "2023-05-22-report-2022",
+    "kind": "annual_report",
+    "title": "Annual Military Equipment Report, May 2022 to May 2023",
+    "date": "2023-05-22",
+    "url": "https://dalycityca.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=4061,plainText=false)",
+    "meeting": "2023-05-22-city-council",
+    "item": "11",
+    "archive": {"sha256": "b36c31ae3194df5ba8cc9b37b972d3a843096105783b7fca62f559651d296084", "fetched": "2026-12-27"}
+  },
+  "says": {
+    "annual_reports": [
+      {
+        "id": "report-2022",
+        "year": 2022,
+        "period": {"from": "2022-05-01", "to": "2023-05-31"},
+        "submitted": {"meeting": "2023-05-22-city-council", "item": "11"},
+        "equipment_reported": [
+          {"as_written": "DJI Phantom 4 Pro V2", "type": "dji-phantom-4-pro-v2", "category": "c1", "quantity": 2, "page": 89}
+        ],
+        "complaints": {"page": 90, "quote": "The DCPD did not receive any complaints or concerns regarding this military equipment."},
+        "audits_violations": {"page": 90, "quote": "There were no violations of the military equipment use policy."},
+        "cites": [
+          {"page": 86},
+          {"page": 88},
+          {"page": 90, "quote": "Quantity: 2"}
+        ],
+        "notes": "It gives its dates only by month."
+      }
+    ],
+    "deployments": [
+      {
+        "id": "use-2022-23",
+        "from": "2022-05-01",
+        "to": "2023-05-31",
+        "count": 1,
+        "cites": [
+          {"page": 90, "quote": "The UAS/Drones were used one time to assist in the documentation and reconstruction of a traffic collision."}
+        ]
+      }
+    ]
+  }
+}

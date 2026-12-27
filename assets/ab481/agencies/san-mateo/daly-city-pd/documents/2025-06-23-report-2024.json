@@ -1,0 +1,62 @@
+{
+  "schema": "ab481-document/1",
+  "document": {
+    "id": "2025-06-23-report-2024",
+    "kind": "annual_report",
+    "title": "Annual Military Equipment Report, July 2024 to June 2025",
+    "date": "2025-06-23",
+    "url": "https://dalycityca.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=4910,plainText=false)",
+    "meeting": "2025-06-23-city-council",
+    "item": "15",
+    "archive": {"sha256": "0d4a550807879fde2d02b655fc2e8d3aac59afdec345115ba5f0169fc7820e0c", "fetched": "2026-12-27"}
+  },
+  "says": {
+    "annual_reports": [
+      {
+        "id": "report-2024",
+        "year": 2024,
+        "period": {"from": "2024-07-01", "to": "2025-06-30"},
+        "submitted": {"meeting": "2025-06-23-city-council", "item": "15"},
+        "equipment_reported": [
+          {"as_written": "DJI Phantom 4 Pro V2", "type": "dji-phantom-4-pro-v2", "category": "c1", "quantity_together": 7, "page": 163},
+          {"as_written": "DJI Mavic 3T", "type": "dji-mavic-3-thermal", "category": "c1", "quantity_together": 7, "page": 163},
+          {
+            "as_written": "DJI Matrice 30 Series",
+            "type": "dji-matrice-30t",
+            "category": "c1",
+            "quantity_together": 7,
+            "page": 163,
+            "notes": "The entry covers the Matrice 30 series. The two the City voted to buy in 2023 were the 30T."
+          }
+        ],
+        "complaints": {"page": 164, "quote": "Daly City PD did not receive any complaints or concerns regarding this item."},
+        "audits_violations": {"page": 164, "quote": "Daly City PD conducted an audit of the equipment and accounted for all equipment."},
+        "cites": [
+          {"page": 160},
+          {"page": 162},
+          {"page": 163, "quote": "Quantity: 7"}
+        ],
+        "notes": "It gives its dates only by month."
+      }
+    ],
+    "deployments": [
+      {
+        "id": "flights-2024-25",
+        "from": "2024-07-01",
+        "to": "2025-06-30",
+        "count": 927,
+        "equipment": [
+          {"as_written": "Unmanned Aircraft Systems (UAS/Drones)", "type": null, "category": "c1", "page": 164}
+        ],
+        "purposes": [
+          {"purpose": "Training or pre-shift inspection", "count": 404},
+          {"purpose": "Operational", "count": 523}
+        ],
+        "cites": [
+          {"page": 164, "quote": "In total there were 404 training or pre-shift inspection flights, and there were 523 operational flight missions."}
+        ],
+        "notes": "One total for all three models. It says the operational flights were for 235 incidents."
+      }
+    ]
+  }
+}

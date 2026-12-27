@@ -1,0 +1,104 @@
+{
+  "schema": "ab481-findings/1",
+  "results": [
+    {
+      "element": "report_use_summary",
+      "subject": {"id": "report-2025"},
+      "outcome": "partial",
+      "facts": {"training": 404, "operational": 523, "incidents": 235},
+      "evidence": [
+        {
+          "source": "2026-07-13-report-2025",
+          "page": 22,
+          "quote": "In total there were 404 training or pre-shift inspection flights, and there were 523 operational flight missions. The 523 operational flights were related to 235 separate incidents."
+        },
+        {"source": "2025-06-23-report-2024", "page": 164}
+      ],
+      "checked": "2026-12-27",
+      "notes": "It gives one total for operational flights by all three models. All three numbers are the same as in the report before it."
+    },
+    {
+      "element": "report_complaints",
+      "subject": {"id": "report-2025"},
+      "outcome": "met",
+      "evidence": [
+        {"source": "2026-07-13-report-2025", "page": 22, "quote": "Daly City PD did not receive any complaints or concerns regarding this item."}
+      ],
+      "checked": "2026-12-27"
+    },
+    {
+      "element": "report_audits_violations",
+      "subject": {"id": "report-2025"},
+      "outcome": "met",
+      "evidence": [
+        {"source": "2026-07-13-report-2025", "page": 22, "quote": "Daly City PD conducted an audit of the equipment and accounted for all equipment."}
+      ],
+      "checked": "2026-12-27"
+    },
+    {
+      "element": "no_complaints_no_channel",
+      "subject": {"id": "report-2025"},
+      "outcome": "not_met",
+      "evidence": [
+        {"source": "2026-07-13-report-2025", "page": 22, "quote": "Daly City PD did not receive any complaints or concerns regarding this item."},
+        {"source": "2026-12-26-page-1101"}
+      ],
+      "checked": "2026-12-27",
+      "notes": "The military equipment page gives ways to complain."
+    },
+    {
+      "element": "report_costs",
+      "subject": {"id": "report-2025"},
+      "outcome": "partial",
+      "facts": {"per_type": false, "total": 305000, "funding": null},
+      "evidence": [
+        {"source": "2026-07-13-report-2025", "page": 22, "quote": "The total approximate cost of the UAS program in FY 2025/2026 was approximately $305,000."}
+      ],
+      "checked": "2026-12-27",
+      "notes": "It gives one total for the whole drone program, and doesn't say where the money for the next year will come from."
+    },
+    {
+      "element": "report_quantity_sought",
+      "subject": {"id": "report-2025"},
+      "outcome": "not_met",
+      "evidence": [
+        {"source": "2026-07-13-report-2025", "page": 22, "quote": "we are evaluating options to expand our UAS technology and subsequently expand the quantity and type of UAS equipment we have."},
+        {"source": "2026-07-13-staff-r10", "page": 97}
+      ],
+      "checked": "2026-12-27",
+      "notes": "It says the department was looking at getting more drones, with no number or model. Another item on the same agenda was to buy four Skydio R10s."
+    },
+    {
+      "element": "report_posted",
+      "subject": {"id": "report-2025"},
+      "outcome": "not_met",
+      "facts": {"linked": false},
+      "evidence": [{"source": "2026-12-26-page-1101"}],
+      "checked": "2026-12-27",
+      "notes": "The page didn't have it on 12/26/2026, five months after the Council approved it. The staff report said it would be on the website."
+    },
+    {
+      "element": "community_meeting",
+      "subject": {"id": "report-2025"},
+      "outcome": "not_found",
+      "searches": ["2026-12-27-search-community-meeting"],
+      "checked": "2026-12-27",
+      "notes": "The Council approved the report in one vote with other items. The City held National Night Out on 8/4/2026, 22 days later, and its notices say nothing about the report."
+    },
+    {
+      "element": "report_count_mismatch",
+      "subject": {"id": "report-2025"},
+      "outcome": "met",
+      "facts": {"report_value": 21, "other_value": 29, "other_source": "2025-06-23-staff-axon"},
+      "evidence": [
+        {"source": "2026-07-13-report-2025", "page": 22, "quote": "This includes the purchase of 19 new systems"},
+        {"source": "2026-07-13-report-2025", "page": 21, "quote": "Quantity: 21"},
+        {"source": "2025-06-23-staff-axon", "page": 186},
+        {"source": "2025-06-23-report-2024", "page": 163, "quote": "Quantity: 7"},
+        {"source": "2025-06-23-report-2024", "page": 164}
+      ],
+      "checked": "2026-12-27",
+      "notes": "The report before it had 7 drones, and the Council then voted to buy 22 more, which would make 29. This one has 21, and says 19 were bought. It no longer lists the DJI Mavic 3T or Matrice 30T, and doesn't say what happened to those five drones or to the other three it was to buy. Its flight and incident numbers are the same as the year before."
+    }
+  ]
+}

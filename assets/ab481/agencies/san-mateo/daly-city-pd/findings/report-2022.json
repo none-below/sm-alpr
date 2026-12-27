@@ -1,0 +1,93 @@
+{
+  "schema": "ab481-findings/1",
+  "results": [
+    {
+      "element": "report_use_summary",
+      "subject": {"id": "report-2022"},
+      "outcome": "met",
+      "facts": {"total": 1},
+      "evidence": [
+        {"source": "2023-05-22-report-2022", "page": 90, "quote": "The UAS/Drones were used one time to assist in the documentation and reconstruction of a traffic collision."}
+      ],
+      "checked": "2026-12-27"
+    },
+    {
+      "element": "report_complaints",
+      "subject": {"id": "report-2022"},
+      "outcome": "met",
+      "evidence": [
+        {"source": "2023-05-22-report-2022", "page": 90, "quote": "The DCPD did not receive any complaints or concerns regarding this military equipment."}
+      ],
+      "checked": "2026-12-27"
+    },
+    {
+      "element": "report_audits_violations",
+      "subject": {"id": "report-2022"},
+      "outcome": "met",
+      "evidence": [
+        {"source": "2023-05-22-report-2022", "page": 90, "quote": "There were no violations of the military equipment use policy."}
+      ],
+      "checked": "2026-12-27"
+    },
+    {
+      "element": "no_complaints_no_channel",
+      "subject": {"id": "report-2022"},
+      "outcome": "not_met",
+      "evidence": [
+        {"source": "2023-05-22-report-2022", "page": 90, "quote": "The DCPD did not receive any complaints or concerns regarding this military equipment."},
+        {"source": "2023-11-11-page-1101"}
+      ],
+      "checked": "2026-12-27",
+      "notes": "The military equipment page gives ways to complain."
+    },
+    {
+      "element": "report_costs",
+      "subject": {"id": "report-2022"},
+      "outcome": "partial",
+      "facts": {"per_type": true, "acquisition": 0, "training": 0, "annual": 300, "funding": null},
+      "evidence": [
+        {"source": "2023-05-22-report-2022", "page": 90, "quote": "Acquisition: $0 (no new drones were acquired)"},
+        {"source": "2023-05-22-report-2022", "page": 89, "quote": "approximately $300 per year"}
+      ],
+      "checked": "2026-12-27",
+      "notes": "It doesn't say where the money for the next year will come from."
+    },
+    {
+      "element": "report_quantity_sought",
+      "subject": {"id": "report-2022"},
+      "outcome": "not_met",
+      "evidence": [
+        {
+          "source": "2023-05-22-report-2022",
+          "page": 90,
+          "quote": "We are evaluating options to expand our approved use for UAS deployments, and subsequently expand the quantity and type of UAS equipment we have."
+        },
+        {"source": "2023-10-23-staff-drones", "page": 20}
+      ],
+      "checked": "2026-12-27",
+      "notes": "It says the department was looking at getting more drones, with no number or model. Five months later the Council voted to buy five drones of two other models."
+    },
+    {
+      "element": "report_posted",
+      "subject": {"id": "report-2022"},
+      "outcome": "met",
+      "facts": {"linked": true},
+      "evidence": [
+        {"source": "2026-12-26-page-1101"},
+        {"source": "2024-07-31-report-2022-posted", "page": 1},
+        {"source": "2023-11-11-page-1101"},
+        {"source": "2024-05-13-page-1101"}
+      ],
+      "checked": "2026-12-27",
+      "notes": "The page links it now. It didn't on 11/11/2023 or 5/13/2024, and the file was made on 7/31/2024, 14 months after the Council approved the report."
+    },
+    {
+      "element": "community_meeting",
+      "subject": {"id": "report-2022"},
+      "outcome": "not_found",
+      "searches": ["2026-12-27-search-community-meeting"],
+      "checked": "2026-12-27",
+      "notes": "The Council approved the report in one vote with other items. We found no record of a community meeting on it."
+    }
+  ]
+}

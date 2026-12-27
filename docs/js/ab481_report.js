@@ -273,7 +273,7 @@
       const none = ruled && (!ruled.tally.met || f.mixed) ? ` We found no record that the ${body()} approved any${f.mixed && f.approved.units.length ? " of its own" : ""}.` : "";
       return `<p class="lede">${esc(`${cap(who())}'s yearly report ${reportFor(latest)} lists ${plural(latest.total, "drone")}.${none}`)}</p>`;
     }
-    const adopted = A.approval_events.map((a) => a.adopted.slice(0, 4));
+    const adopted = policyVotes().map((a) => a.adopted.slice(0, 4));
     const what = approved.uncounted ? plural(n, "drone model") : `${plural(approved.total, "drone")} of ${plural(n, "model")}`;
     let s = owner() ? `The ${body()}'s approved list has ${what}. All of them belong to ${owner()}, not to ${who()}.`
       : `${adopted.length === 1 ? `In ${adopted[0]}, the` : "The"} ${body()} approved ${what} for ${who()}.`;
@@ -283,6 +283,9 @@
       const least = latest.tally.unclear || latest.tally.unstated ? "At least " : "";
       if (no) s += ` ${least}${no} of those are models the approval doesn't include${over ? `, and ${over} more are over the number approved` : ""}.`;
       else if (over) s += ` ${least}${over} of those ${over === 1 ? "is" : "are"} over the number approved.`;
+      // One number for several models, some of them approved: how many of those it has isn't known.
+      else if (latest.tally.unclear === latest.total && latest.units.every((u) => u.together) && latest.units.some((u) => u.state === "approved"))
+        s += ` That is one number for ${plural(latest.units.length, "model")}, and the records don't settle whether the ${body()} approved all of them.`;
       else if (latest.tally.unclear) s += ` For ${latest.tally.unclear} of those, the records don't settle whether the ${body()} approved the model.`;
       const early = A.models.filter((m) => m.had_before_vote && m.state === "unclear").map((m) => m.name);
       if (early.length) s += ` ${cap(who())} already had the ${list(early)} before the ${body()} first voted on a report that names ${early.length === 1 ? "it" : "them"}.`;
@@ -304,6 +307,9 @@
     const bought = A.timeline.flatMap((t) => t.purchases || [])
       .filter((p) => p.equipment.some((e) => states[e.type] === "not_approved")).length;
     if (bought) s += ` The ${body()} also voted for ${plural(bought, "contract")} that ${bought === 1 ? "pays" : "pay"} for some of those models, but we found no vote adding them to the approval.`;
+    // Votes to buy that may be read as an approval (rubric decision purchase_vote).
+    const buys = A.approval_events.filter((e) => e.kind === "purchase").length;
+    if (buys) s += ` The ${body()} voted ${buys === 1 ? "once" : `${buys} times`} to buy other models, but didn't add them to its approved list.`;
     return `<p class="lede">${esc(s)}</p>`;
   }
 
@@ -394,11 +400,14 @@
       <div class="scroll"><table><thead><tr><th class="pic"></th><th>Model</th><th>On the approved list?</th><th>First mentioned</th><th>How many</th><th class="num">Things the rules cover</th></tr></thead><tbody>${rows}</tbody></table></div>${uncounted.length ? `<p class="small muted">The checks above leave out the ${esc(list(uncounted))}, because the records only name ${uncounted.length === 1 ? "it" : "them"} in a row that covers more than one model.</p>` : ""}${sourcesFor("models")}`;
   }
 
+  // The votes that adopted a policy, without the ones only to buy (approval kind "purchase").
+  const policyVotes = () => A.approval_events.filter((a) => a.adopted && a.kind !== "purchase");
+
   function policySection() {
     if (!A.policy_versions.length && !A.approval_events.length) return "";
     const approvals = A.approval_events.map((a) => {
       const src = (a.sources || []).map((s) => cite(s)).filter(Boolean).join(", ");
-      return `<p>The ${esc(body())} approved the rules on ${fmt(a.adopted)} by passing <strong>${esc(`${a.number ? "" : /^[aeiou]/i.test(a.instrument) ? "an " : "a "}${a.number ? cap(a.instrument) : a.instrument} ${a.number || ""}`.replace(/_/g, " ").trim())}</strong>${a.vote ? `, ${esc(a.vote)}` : ""}. ${a.notes ? note(a.notes) : ""} <span class="small">${src}</span></p>`;
+      return `<p>The ${esc(body())} ${a.kind === "purchase" ? "voted to buy drones" : "approved the rules"} on ${fmt(a.adopted)} by passing <strong>${esc(`${a.number ? "" : /^[aeiou]/i.test(a.instrument) ? "an " : "a "}${a.number ? cap(a.instrument) : a.instrument} ${a.number || ""}`.replace(/_/g, " ").trim())}</strong>${a.vote ? `, ${esc(a.vote)}` : ""}. ${a.notes ? note(a.notes) : ""} <span class="small">${src}</span></p>`;
     }).join("");
     // Text the agency posts that isn't what the body voted on (stage "posted").
     const unvoted = new Set(A.results.filter((r) => r.element === "posted_policy_not_approved" && r.outcome === "met").map((r) => r.subject.id));
@@ -407,9 +416,9 @@
       const t = p.stage === "adopted" || voted.has(p.id) ? "approved" : p.stage === "proposed" ? "draft" : unvoted.has(p.id) ? "no vote found" : "";
       return t && ` <span class="tag">${t}</span>`;
     };
-    const lastVote = A.approval_events.map((a) => a.adopted || "").sort().pop() || "";
+    const lastVote = policyVotes().map((a) => a.adopted).sort().pop() || "";
     const now = A.policy_versions.filter((p) => p.stage === "posted" && p.date > lastVote).sort((a, b) => (a.date < b.date ? 1 : -1))[0];
-    const changed = lastVote && now && unvoted.has(now.id) ? `<p>What ${esc(who())} posts now isn't that version. Its wording is different, and we found no vote by the ${esc(body())} on it, so the approved rules are still the ones from ${fmt(lastVote)}. <span class="small"><a href="#el-posted_policy_not_approved">See the evidence</a></span></p>` : "";
+    const changed = lastVote && now && unvoted.has(now.id) ? `<p>What ${esc(who())} posts now is a different version. We found no vote by the ${esc(body())} on it, so the approved rules are still the ones from ${fmt(lastVote)}. <span class="small"><a href="#el-posted_policy_not_approved">See the evidence</a></span></p>` : "";
     const rows = A.policy_versions.map((p) => {
       // Lines that share one number (quantity_together) count it once.
       const lines = p.equipment_listed || [], shared = new Map(lines.filter((l) => l.quantity_together).map((l) => [`${l.owner}|${l.quantity_together}`, l.quantity_together]));
@@ -425,7 +434,10 @@
     if (!A.timeline.length) return "";
     const rows = A.timeline.map((t) => {
       const buys = (t.purchases || []).map((p) => {
-        const eq = p.equipment.filter((e) => e.type).map((e) => `${e.quantity || ""} ${A.model_names[e.type]}`.trim());
+        // Two lines for one model, such as drones for docks and for patrol, are one number here.
+        const n = new Map();
+        for (const e of p.equipment) if (e.type) n.set(e.type, (n.get(e.type) || 0) + (e.quantity || 0));
+        const eq = [...n].map(([m, q]) => `${q || ""} ${A.model_names[m]}`.trim());
         return `<div class="sub">${p.amount ? `${p.cite ? cite(p.cite, money(p.amount), true) : money(p.amount)} ` : ""}${esc(p.kind)}${p.vendor ? ` with ${esc(p.vendor)}` : ""}${eq.length ? `, including ${esc(list(eq))}` : ""}</div>`;
       }).join("");
       const seen = new Set();

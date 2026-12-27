@@ -1,0 +1,23 @@
+{
+  "schema": "ab481-document/1",
+  "meeting": {
+    "id": "2026-06-22-city-council",
+    "body": "City Council",
+    "date": "2026-06-22",
+    "type": "regular",
+    "portal_meeting": "2412",
+    "items": [
+      {"item": "10", "title": "Set Time and Place of Public Hearing – Approval to Execute Agreement with Axon for Unmanned Aerial Systems (Set Time: 7/13/26)", "on_consent": true}
+    ]
+  },
+  "documents": [
+    {
+      "id": "2026-06-22-minutes",
+      "kind": "minutes",
+      "title": "Council minutes, June 22, 2026",
+      "date": "2026-06-22",
+      "url": "https://dalycityca.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=5445,plainText=false)",
+      "archive": {"sha256": "e21d2b006c431484921f3a5f639067034504cffb7d225248a8ddd337b08c2fe2", "fetched": "2026-12-27"}
+    }
+  ]
+}

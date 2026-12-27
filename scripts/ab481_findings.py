@@ -30,6 +30,8 @@ of the governing body's records (kind approval in negatives.json) that runs up
 to the date in question. Short of that the finding is indeterminate. A model no
 approval names but a report does, when the body renewed on that report, is partial:
 approved on one reading of that vote and not on the other (decision renewal_on_report).
+So is a model the body voted to buy, in an item that said this law covers the purchase, when
+that vote changed no policy (decision purchase_vote).
 
 What takes reading, such as whether a report's paragraph is a summary of use, is
 typed in findings/ (see ab481_store.py). A typed finding may also overrule a
@@ -48,7 +50,7 @@ HOLDING = {"has", "unit", "flights", "delivery", "loan", "lease", "trial", "demo
 ORDERING = {"contract", "purchase", "donation"}
 # What says only that the agency wants it: a report's or a plan's wish, or asking for a price.
 WANTING = {"sought", "plans", "quote", "rfp", "2576a_request", "grant", "proposal_response", "canceled_order"}
-RENEWED = "renewed"  # standing(): only a renewal vote on a report that names the model
+UNSETTLED = "unsettled"  # standing(): only a vote that may or may not have approved it (unsettled_votes)
 THEIRS = "theirs"    # standing(): on the approved list, but as another agency's equipment
 
 
@@ -119,7 +121,16 @@ def plain_cites(items) -> list[dict]:
 
 
 def adopted_events(rec: dict) -> list[dict]:
-    return sorted((a for a in rec.get("approval_events", []) if a.get("adopted")), key=lambda a: a["adopted"])
+    """The approvals that adopted a policy, oldest first. A vote only to buy isn't one (purchase_votes)."""
+    return sorted((a for a in rec.get("approval_events", []) if a.get("adopted") and a.get("kind") != "purchase"),
+                  key=lambda a: a["adopted"])
+
+
+def purchase_votes(rec: dict) -> list[dict]:
+    """Votes to buy named equipment, in an item that said this law covers the purchase, that
+    changed no policy (decision purchase_vote), oldest first."""
+    return sorted((a for a in rec.get("approval_events", []) if a.get("adopted") and a.get("kind") == "purchase"),
+                  key=lambda a: a["adopted"])
 
 
 def voted_versions(rec: dict) -> set[str]:
@@ -227,6 +238,19 @@ def named_at_renewal(rec: dict) -> dict[str, dict]:
                 had = (not sought_only(ln) and len(candidates(ln)) == 1) or (m in out and out[m]["had"])
                 out[m] = {"date": v["date"], "id": v["id"], "cite": cite_of(ln, r["sources"]),
                           "vote": plain(v["sources"][0]), "had": had, "owner": ln.get("owner")}
+    return out
+
+
+def unsettled_votes(rec: dict) -> dict[str, dict]:
+    """Models no approved policy lists -> the first vote that may have approved them: a renewal
+    on a report that names them, or a vote to buy them (purchase: that vote's instrument)."""
+    out, listed = named_at_renewal(rec), approvals(rec)
+    for a in reversed(purchase_votes(rec)):
+        for ln in a.get("equipment_approved", []):
+            m = ln["type"]
+            if m and m not in listed and (m not in out or a["adopted"] <= out[m]["date"]):
+                out[m] = {"date": a["adopted"], "id": a["id"], "cite": cite_of(ln, a["sources"]), "vote": plain(a["sources"][0]),
+                          "had": False, "owner": ln.get("owner"), "purchase": a["instrument"]}
     return out
 
 
@@ -366,7 +390,7 @@ def calculate(rec: dict, *, rubric: dict, catalog: dict, grades: dict) -> list[d
         add("equipment_in_scope", None, "met",
             [first[m]["cite"] if m in first else approved[m]["cite"] for m in models], facts={"types": models})
     unlisted = []
-    at_renewal = named_at_renewal(rec)
+    unsettled = unsettled_votes(rec)
     for m in models:
         if m in approved:
             a, notes = approved[m], []
@@ -381,9 +405,15 @@ def calculate(rec: dict, *, rubric: dict, catalog: dict, grades: dict) -> list[d
         looks = searched("policy_approved", first[m]["date"])
         loose = "" if m in exact else \
             f" The records name it only as {quoted(first[m])}, with no model number."
-        if looks and (v := at_renewal.get(m)):
+        if looks and (v := unsettled.get(m)):
             if ruled.get(m, "partial") == "partial":
                 unlisted.append(m)
+            if v.get("purchase"):
+                add("policy_approved", {"type": m}, "partial", [*lists, v["cite"], v["vote"]], searches=looks,
+                    notes=f"No policy the {body} approved lists it. On {us_date(v['date'])} the {body} voted to buy it, by "
+                          f"{v['purchase'].replace('_', ' ')}, after a staff report that said this law covers the purchase. The vote "
+                          f"didn't change the policy, so it can be read either way (decision purchase_vote).{loose}")
+                continue
             if v["owner"]:
                 had = f"The report says {v['owner']} {'already had it by then' if v['had'] else 'wanted to buy it'}."
             else:
@@ -413,8 +443,8 @@ def calculate(rec: dict, *, rubric: dict, catalog: dict, grades: dict) -> list[d
                         notes=f"The approved policy doesn't list this model.{' ' + class_text if class_text else ''}")
 
     def standing(m: str, start: str, end: str, element: str, owner: str | None = None):
-        """True: approved by `start`. False: not approved by `end`. RENEWED: only on one reading
-        of a renewal vote held by `start`. THEIRS: approved by `start` only as someone else's.
+        """True: approved by `start`. False: not approved by `end`. UNSETTLED: only on one
+        reading of a vote held by `start`. THEIRS: approved by `start` only as someone else's.
         None: can't tell. owner: whose it was, when the record says it wasn't the agency's."""
         if m in ruled and ruled[m] not in ("met", "not_met"):
             return None
@@ -427,10 +457,10 @@ def calculate(rec: dict, *, rubric: dict, catalog: dict, grades: dict) -> list[d
             return False if (a or approved[m])["date"] > last_day(end) else None
         if not searched(element, end):
             return None
-        v = at_renewal.get(m)
+        v = unsettled.get(m)
         if not v or v["date"] > last_day(end):
             return False
-        return RENEWED if v["date"] <= first_day(start) else None
+        return UNSETTLED if v["date"] <= first_day(start) else None
 
     for e in rec.get("equipment_events", []):
         if e["kind"] not in SEEKING or last_day(e["date"]) < LAW_IN_FORCE:
@@ -447,8 +477,12 @@ def calculate(rec: dict, *, rubric: dict, catalog: dict, grades: dict) -> list[d
             notes.append(f"The approved list has the {series(name(m) for m in theirs)}, but as equipment that belongs to "
                          f"{series(dict.fromkeys(approved[m].get('owner', 'the agency') for m in theirs))}, not to "
                          f"{series(dict.fromkeys(mine[m] or 'the agency' for m in theirs))}.")
-        if either := [m for m in never if ok[m] == RENEWED]:
-            on = us_date(max(at_renewal[m]["date"] for m in either))
+        if voted_for := [m for m in never if ok[m] == UNSETTLED and unsettled[m].get("purchase")]:
+            on = us_date(max(unsettled[m]["date"] for m in voted_for))
+            notes.append(f"No approved policy lists the {series((name(m) for m in voted_for), 'or the')}. The {body} voted on {on} to "
+                         f"buy {'it' if len(voted_for) == 1 else 'them'}, and that vote can be read either way (decision purchase_vote).")
+        if either := [m for m in never if ok[m] == UNSETTLED and m not in voted_for]:
+            on = us_date(max(unsettled[m]["date"] for m in either))
             notes.append(f"No approval lists the {series((name(m) for m in either), 'or the')}. The report before the {body} at its "
                          f"{on} renewal vote does, and that vote can be read either way (decision renewal_on_report).")
         if missing := [m for m in never if ok[m] is False]:
@@ -464,7 +498,7 @@ def calculate(rec: dict, *, rubric: dict, catalog: dict, grades: dict) -> list[d
             notes.append("A trial counts as acquiring it (decision trials_are_acquisition).")
         add("acquisition_after_approval", {"id": e["id"]}, combine(ok.values()),
             [*e["sources"], *[approved[m]["cite"] for m in mine if m in approved], *(lists if never else []),
-             *[at_renewal[m]["vote"] for m in mine if ok[m] == RENEWED]],
+             *[unsettled[m]["vote"] for m in mine if ok[m] == UNSETTLED]],
             searches=searched("acquisition_after_approval", e["date"]) if never or theirs else [], notes=" ".join(notes))
 
     # Flights by a model nobody had approved. Whether an approved model's flights kept
@@ -499,7 +533,7 @@ def calculate(rec: dict, *, rubric: dict, catalog: dict, grades: dict) -> list[d
         note = "" if how in ORDINANCE or how == "unknown" else f"Approved by {how.replace('_', ' ')}."
         if current and unvoted[current["id"]] and a in last:
             note = (f"{note} This is about the version approved on {us_date(a['adopted'])}. The agency now posts "
-                    f"a version with different wording, and we found no vote on it.").strip()
+                    f"a different version, and we found no vote on it.").strip()
         add("approval_by_ordinance", {"id": a["id"]},
             "met" if how in ORDINANCE else "indeterminate" if how == "unknown" else "not_met",
             [(a.get("said_by") or {}).get("instrument")] if (a.get("said_by") or {}).get("instrument")
@@ -589,7 +623,7 @@ def unreported(r: dict, rec: dict, seen: list[dict]) -> tuple[dict, dict, dict]:
 
 
 def combine(oks) -> str:
-    """One outcome for several models' True / False / RENEWED / THEIRS / None."""
+    """One outcome for several models' True / False / UNSETTLED / THEIRS / None."""
     oks = list(oks)
     if all(x is True for x in oks):
         return "met"

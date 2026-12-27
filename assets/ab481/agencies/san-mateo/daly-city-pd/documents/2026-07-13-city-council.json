@@ -1,0 +1,45 @@
+{
+  "schema": "ab481-document/1",
+  "meeting": {
+    "id": "2026-07-13-city-council",
+    "body": "City Council",
+    "date": "2026-07-13",
+    "type": "regular",
+    "portal_meeting": "2501",
+    "items": [
+      {"item": "7", "title": "Accept Annual Report – Military Equipment Use for the Police Department", "on_consent": true},
+      {"item": "11", "title": "Authorize the City Manager to Execute Agreement with Axon for Unmanned Aerial Systems", "on_consent": false, "public_comment": 0}
+    ]
+  },
+  "documents": [
+    {
+      "id": "2026-07-13-minutes",
+      "kind": "minutes",
+      "title": "Council minutes, July 13, 2026",
+      "date": "2026-07-13",
+      "url": "https://dalycityca.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=6454,plainText=false)",
+      "archive": {
+        "sha256": "cf399700eb86d64375e96f355a6e349e745bba6b76d8831a72b55e7118ea49e2",
+        "fetched": "2026-12-27",
+        "no_picture": [2, 3]
+      }
+    }
+  ],
+  "says": {
+    "renewal_events": [
+      {
+        "id": "review-2026",
+        "meeting": "2026-07-13-city-council",
+        "item": "7",
+        "instrument": "resolution",
+        "number": "26-123",
+        "annual_report": "report-2025",
+        "types_named": [],
+        "cites": [
+          {"page": 2, "quote": "Approving The Annual Report For The Military Equipment In Use By The Daly City Police Department"}
+        ],
+        "notes": "The Council's only action on this law that year was a resolution approving the yearly report, passed in one vote with other items (the consent calendar). Its title and the staff report say nothing of renewing the ordinance."
+      }
+    ]
+  }
+}

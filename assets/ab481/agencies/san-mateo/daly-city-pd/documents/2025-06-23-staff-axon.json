@@ -1,0 +1,74 @@
+{
+  "schema": "ab481-document/1",
+  "document": {
+    "id": "2025-06-23-staff-axon",
+    "kind": "staff_report",
+    "title": "Staff report on the Axon renewal and the larger drone program",
+    "date": "2025-06-23",
+    "url": "https://dalycityca.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=4910,plainText=false)",
+    "meeting": "2025-06-23-city-council",
+    "item": "16",
+    "archive": {"sha256": "0d4a550807879fde2d02b655fc2e8d3aac59afdec345115ba5f0169fc7820e0c", "fetched": "2026-12-27"}
+  },
+  "says": {
+    "approval_events": [
+      {
+        "id": "buy-2025",
+        "kind": "purchase",
+        "instrument": "resolution",
+        "number": "25-103",
+        "adopted": "2025-06-23",
+        "hearings": [{"meeting": "2025-06-23-city-council", "item": "16", "action": "adopted"}],
+        "equipment_approved": [
+          {"as_written": "Twelve (12) of the X10’s", "type": "skydio-x10", "category": "c1", "quantity": 12, "page": 186, "notes": "The ones on docks."},
+          {"as_written": "The remaining six (6) X10’s", "type": "skydio-x10", "category": "c1", "quantity": 6, "page": 186},
+          {"as_written": "four (4) drones from SkyHero, known as the Loki MkII", "type": "sky-hero-loki-mk2", "category": "c1", "quantity": 4, "page": 186},
+          {
+            "as_written": "enclosed docking stations",
+            "type": "skydio-dock-x10",
+            "category": "c1",
+            "quantity": 12,
+            "page": 186,
+            "notes": "One for each of the twelve X10s it says would be kept on rooftops."
+          }
+        ],
+        "cites": [
+          {
+            "page": 185,
+            "quote": "Unmanned Aerial Systems are considered a Military Equipment Use item (AB 481 and Daly City Municipal Code 9.56), and as such require Council approval for acquisition and use in a law enforcement capacity."
+          }
+        ],
+        "notes": "It approved a purchase. No policy or equipment list was changed. It passed in one vote with other items (the consent calendar), and the minutes give no count."
+      }
+    ],
+    "equipment_events": [
+      {
+        "id": "axon-2025",
+        "kind": "contract",
+        "date": "2025-06-23",
+        "vendor": "Axon Enterprise",
+        "amount": 12507548,
+        "funding": "Measure Q, a City sales tax, and the Water Fund",
+        "meeting": "2025-06-23-city-council",
+        "equipment": [
+          {"as_written": "Twelve (12) of the X10’s", "type": "skydio-x10", "category": "c1", "quantity": 12, "page": 186, "notes": "The ones on docks."},
+          {"as_written": "The remaining six (6) X10’s", "type": "skydio-x10", "category": "c1", "quantity": 6, "page": 186},
+          {"as_written": "four (4) drones from SkyHero, known as the Loki MkII", "type": "sky-hero-loki-mk2", "category": "c1", "quantity": 4, "page": 186},
+          {
+            "as_written": "enclosed docking stations",
+            "type": "skydio-dock-x10",
+            "category": "c1",
+            "quantity": 12,
+            "page": 186,
+            "notes": "One for each of the twelve X10s it says would be kept on rooftops."
+          }
+        ],
+        "cites": [
+          {"page": 185, "quote": "We will receive (18) Skydio"},
+          {"page": 186, "quote": "The total 10-year cost agreement with Axon is estimated to be $12,507,548."}
+        ],
+        "notes": "The date is the Council's vote. We don't have the contract. The amount is for ten years, and also covers body cameras, Tasers and other Axon products. Internet lines for five drone sites are extra: $275,000 to install and $75,000 a year."
+      }
+    ]
+  }
+}
