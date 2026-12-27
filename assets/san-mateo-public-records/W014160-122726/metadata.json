@@ -1,0 +1,44 @@
+{
+  "title": "One day of drone records: weather checks, preflight records, flight log and FAA approvals for 2026-11-11",
+  "summary": "Asks for records about every San Mateo Police Department drone flight on 2026-11-11 (12:00 AM through 11:59 PM Pacific time), including dock, field-deployed, interior, test and training flights. It builds on the drone procedure (SOP 220) produced under W013711-102226 and the one-day flight-log export produced under W014015-120226.\n\n- Item 1: each record of a weather check made for any of the flights, including one made the night before.\n- Item 2: each preflight checklist or risk assessment completed for any of the flights.\n- Item 3: an export of the day's flight log, with at least the same columns as the W014015 Item 1 export.\n- Item 4: each record showing where the remote pilot was during any of the flights.\n- Item 5: the weather minimums the Department used that day for day and night drone flights, wherever they are written.\n- Item 6: the table of contents of the UAS Operations Guidelines (also called the UAS Operational Guidelines Manual) and its sections on preflight steps, weather and recordkeeping.\n- Item 7: each FAA approval in effect that day that applied to the flights or that the Department relied on for them.\n- Item 8: each request or notice sent to the FAA or an airport control tower about any of the flights, and any response.\n\nMost items give examples of what the record might look like, and the request says the examples don't limit it. It covers records the Department can view or export from its own drone software and evidence accounts. It asks for native format, for exempt parts to be redacted and the rest produced (Gov. Code § 7922.525(b)), and for the legal authority behind any withholding. It also asks the Department to preserve the responsive records and the day's drone video and flight data, which may be requested separately.",
+  "tags": [
+    "uas"
+  ],
+  "policy_promises": [
+    {
+      "policy": "SOP 220 (Small Unmanned Aircraft Systems), § 220.3 (Weather)",
+      "quote": "UAS Flight Crew Members shall utilize FAA approved weather resources to obtain the latest and most current weather conditions.",
+      "tests": "Is there a record that the weather was checked before the 2026-11-11 flights (item 1)? The request notes that a \"no responsive records\" answer would mean the Department has no record of a check before any of them."
+    },
+    {
+      "policy": "SOP 220 (Small Unmanned Aircraft Systems), § 220.3 (Preflight responsibilities)",
+      "quote": "The RPIC will determine the weather conditions and ensure they do not exceed weather minimums for both day and night flight operations.",
+      "tests": "Are the weather minimums the procedure refers to written down (item 5)?"
+    },
+    {
+      "policy": "SOP 220 (Small Unmanned Aircraft Systems), § 220.4",
+      "quote": "All deployments or exercises will be documented in a flight log and count towards a UAS Flight Crewmember's training.",
+      "tests": "Does the flight-log export list every drone deployment on 2026-11-11 (item 3)?"
+    },
+    {
+      "policy": "Policy 606.8(a)(6) (UAS Operations, Program Manager)",
+      "quote": "Develop and maintain the UAS Operational Guidelines Manual",
+      "tests": "Does the manual exist, and does it cover preflight steps, weather and recordkeeping (item 6)?"
+    }
+  ],
+  "prior_pra_refs": [
+    {
+      "ref": "W013711-102226",
+      "relation": "evidence-source",
+      "note": "Produced SOP 220 and Policy 606, which the request quotes."
+    },
+    {
+      "ref": "W014015-120226",
+      "relation": "evidence-source",
+      "note": "Produced the one-day flight-log export for 2026-11-06 whose columns item 3 asks for."
+    }
+  ],
+  "filed_because": "SOP 220 tells flight crews to check the weather with FAA-approved resources before each deployment, and to stay within weather minimums. Policy 606 makes the program manager responsible for a UAS Operational Guidelines Manual. This request takes a single day of flights and asks for the records of those steps, the written minimums, the relevant parts of the manual, and the FAA approvals the flights were made under.",
+  "status_override": null,
+  "notes": "Filed 2026-12-27 (portal receipt 12/27/2026 12:12 AM, a Sunday); auto-acknowledged two seconds later and forwarded to department(s) for processing. Statutory determination due 2027-01-06."
+}
