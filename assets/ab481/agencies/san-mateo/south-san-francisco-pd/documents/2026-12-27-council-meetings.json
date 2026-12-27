@@ -1,0 +1,12 @@
+{
+  "schema": "ab481-document/1",
+  "document": {
+    "id": "2026-12-27-council-meetings",
+    "kind": "web_capture",
+    "title": "City Council meetings 9/30/2021 to 12/27/2026 from the City's meeting site, with each one's agenda and minutes text searched",
+    "date": "2026-12-27",
+    "url": "https://ci-ssf-ca.legistar.com/Calendar.aspx",
+    "dataset": "assets/ab481/meeting_searches/south-san-francisco-ca/2026-12-27_city-council.json",
+    "notes": "Written by scripts/ab481_meetings.py, from the meeting list and files the site's public API gives. The minutes come from the agendas that approved them."
+  }
+}

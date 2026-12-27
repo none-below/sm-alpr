@@ -1,0 +1,28 @@
+{
+  "schema": "ab481-document/1",
+  "meeting": {
+    "id": "2023-08-23-city-council",
+    "body": "City Council",
+    "date": "2023-08-23",
+    "type": "regular",
+    "portal_meeting": "2515",
+    "items": [
+      {"item": "11", "title": "Resolution approving the annual Military Equipment Report", "on_consent": false}
+    ]
+  },
+  "documents": [
+    {
+      "id": "2023-08-23-minutes",
+      "kind": "minutes",
+      "title": "Council minutes, August 23, 2023",
+      "date": "2023-08-23",
+      "url": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/233408de-dc70-4796-91c3-30ee0f476256.pdf",
+      "found_at": "https://ci-ssf-ca.legistar.com/MeetingDetail.aspx?LEGID=2515&GID=642&G=AB0DBA14-2178-44F9-8717-0A485E05DB8B",
+      "archive": {
+        "sha256": "591d7ca4cf937c22898c45297e8436fe80c3448a495edfde5381d0097ded5909",
+        "fetched": "2026-12-27",
+        "no_picture": [4]
+      }
+    }
+  ]
+}

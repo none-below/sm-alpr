@@ -190,6 +190,21 @@ def test_a_list_of_only_another_agencys_drones_is_not_mixed():
     assert "mixed" not in f and "own" not in f["approved"] and f["approved"]["total"] == 3
 
 
+def test_its_own_drones_are_counted_apart_when_the_list_has_only_another_agencys():
+    """The approved list has only a neighbor's drones, and a report has some of the agency's own."""
+    report = lambda *lines: _fleet(
+        policy_versions=[{"id": "p", "stage": "adopted", "sources": [{"source": "policy"}], "equipment_listed": _shared("Bay PD", 3, "a", "b")}],
+        annual_reports=[{"id": "r", "year": 2022, "submitted": {"meeting": "m"}, "sources": [{"source": "report"}],
+                         "equipment_reported": [*_shared("Bay PD", 3, "a", "b"), *lines]}])
+    f = report({"as_written": "A", "type": "a", "quantity": 2})
+    assert f["mixed"] and f["approved"]["own"]["total"] == 0
+    assert next(p for p in f["points"] if p["what"] == "report")["own"]["total"] == 2
+    assert "mixed" not in report()
+    # A drone of its own with no model named can't take a place approved for the neighbor's.
+    f = report({"as_written": "drones", "type": None, "quantity": 5})
+    assert next(p for p in f["points"] if p["what"] == "report")["own"]["tally"] == {"not_approved": 5}
+
+
 def test_models_that_share_a_count_but_not_a_status():
     air = [{"n": None, "together": 3, "state": s} for s in ("approved", "not_approved")]
     assert rep.count_up(air) == {"total": 3, "uncounted": 0, "tally": {"unclear": 3}}

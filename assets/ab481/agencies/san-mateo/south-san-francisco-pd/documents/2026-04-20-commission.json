@@ -1,0 +1,39 @@
+{
+  "schema": "ab481-document/1",
+  "meeting": {
+    "id": "2026-04-20-commission",
+    "body": "Commission on Equity and Public Safety",
+    "date": "2026-04-20",
+    "type": "committee",
+    "portal_meeting": "3249",
+    "venue": "City Hall, City Manager's Conference Room, 400 Grand Avenue",
+    "time": "18:00",
+    "items": [
+      {"item": "2", "title": "Presentation on City of South San Francisco Police Department's Annual Military Equipment Report", "on_consent": false}
+    ],
+    "notice": [
+      {"source": "2026-04-21-page-event"},
+      {"source": "2026-07-11-page"}
+    ],
+    "notes": "A regular meeting of a City commission, open to the public. The department used it for the report's community meeting."
+  },
+  "documents": [
+    {
+      "id": "2026-04-20-commission-minutes",
+      "kind": "minutes",
+      "title": "Commission on Equity and Public Safety minutes, April 20, 2026",
+      "date": "2026-04-20",
+      "url": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/2ae76bd9-e37e-4905-bdbb-76d7474e2cba.pdf",
+      "archive": {"sha256": "570d8411ab144eb3ffb5b0a10b778370e3cf3a68e2113acfd8ed6d3df5007f63", "fetched": "2026-12-27"}
+    },
+    {
+      "id": "2026-04-20-commission-report",
+      "kind": "annual_report",
+      "title": "The 2025 yearly report, the copy the commission had",
+      "date": "2026-04-20",
+      "url": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/e350796c-6085-4538-bbcb-342e49e85714.pdf",
+      "archive": {"sha256": "35a393c9560910d44adb145910be1f372bc752399fb05842c8a500ddcc7b7f62", "fetched": "2026-12-27"},
+      "notes": "The file was made on 4/16/2026, four days before the meeting."
+    }
+  ]
+}

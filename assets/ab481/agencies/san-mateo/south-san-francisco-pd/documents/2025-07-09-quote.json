@@ -1,0 +1,35 @@
+{
+  "schema": "ab481-document/1",
+  "document": {
+    "id": "2025-07-09-quote",
+    "kind": "contract",
+    "title": "Axon purchase agreement, with quote Q-702055-45813AE",
+    "date": "2025-07-09",
+    "url": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/5e337871-2e6d-46e7-b9a4-abad63c9229a.pdf",
+    "found_at": "https://ci-ssf-ca.legistar.com/MeetingDetail.aspx?LEGID=2896&GID=642&G=AB0DBA14-2178-44F9-8717-0A485E05DB8B",
+    "meeting": "2025-07-09-city-council",
+    "item": "23",
+    "archive": {"sha256": "df1ce1ff5eadebd36feac30b437562734cc40be67d499a57318a93cb318abcfe", "fetched": "2026-12-27"}
+  },
+  "says": {
+    "equipment_events": [
+      {
+        "id": "quote-2025",
+        "kind": "quote",
+        "date": "2025-06-05",
+        "vendor": "Axon Enterprise",
+        "amount": 800000,
+        "equipment": [
+          {"as_written": "SKYDIO - X10 ST KIT", "type": "skydio-x10", "category": "c1", "quantity": 1, "page": 36},
+          {"as_written": "SKYDIO X10 DOCK BUN", "type": "skydio-dock-x10", "category": "c1", "quantity": 3, "page": 36, "notes": "A bundle of a dock and a drone."}
+        ],
+        "cites": [
+          {"page": 34, "quote": "Issued: 06/05/2025"},
+          {"page": 36}
+        ],
+        "notes": "It estimates delivery on 11/1/2025."
+      },
+      {"id": "axon-2025", "cites": [{"page": 35}]}
+    ]
+  }
+}

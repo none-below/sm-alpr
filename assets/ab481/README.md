@@ -226,7 +226,9 @@ another city's.
 When a record gives one number for several of an owner's models ("7 owned by Daly City PD",
 then three models), put that number in `quantity_together` on each of those lines and leave
 `quantity` out. The page counts it once. For one number that covers a whole policy, use
-`equipment_total` instead.
+`equipment_total` instead. When the record says how many of one model are in its total ("15",
+"added 4 Skydio X10 drones"), give that line its number, put what is left on the unnamed line,
+and say in its notes that it is what is left.
 
 ### Findings
 

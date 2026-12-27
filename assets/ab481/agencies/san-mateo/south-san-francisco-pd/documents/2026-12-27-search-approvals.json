@@ -1,0 +1,42 @@
+{
+  "schema": "ab481-document/1",
+  "search": {
+    "id": "2026-12-27-search-approvals",
+    "date": "2026-12-27",
+    "kind": "approval",
+    "looking_for": "Any Council approval of drones, of buying them, or of a change to the military equipment policy, beyond the votes of 2022 to 2026 listed here",
+    "elements": ["policy_approved", "acquisition_after_approval", "collaboration_approved"],
+    "terms": ["military equipment", "AB 481", "Assembly Bill 481", "7070", "7071", "7072", "drone", "UAS", "UAV", "unmanned"],
+    "window": {"from": "2021-09-30", "to": "2026-12-27"},
+    "places": [
+      {
+        "where": "meeting_portal",
+        "url": "https://ci-ssf-ca.legistar.com/Calendar.aspx",
+        "result": "found",
+        "coverage": {
+          "body": "City Council",
+          "meetings": 204,
+          "searched": 198,
+          "missing": ["2022-03-07", "2022-03-22", "2022-09-28", "2026-08-13", "2026-12-08", "2026-12-09"],
+          "listed_from": "2026-12-27-council-meetings",
+          "checked_against": ["minutes_chain"],
+          "text": "native"
+        }
+      },
+      {"where": "web_search", "query": "South San Francisco Police Department military equipment policy 709 annual report AB 481 drones ssfca.gov", "result": "found"},
+      {"where": "web_search", "query": "South San Francisco Police Department drone as first responder program Skydio Axon 2025 2026 City Council military equipment", "result": "found"}
+    ],
+    "found": [
+      "2022-06-22-minutes",
+      "2022-07-27-minutes",
+      "2023-08-23-minutes",
+      "2024-04-10-minutes",
+      "2025-01-08-minutes",
+      "2025-04-09-minutes",
+      "2025-07-09-minutes",
+      "2026-02-04-minutes",
+      "2026-06-10-minutes"
+    ],
+    "notes": "The Council took up drones or the military equipment policy at nine meetings. At four more, the minutes only mention drones: 5/28 and 11/12/2025, 8/12 and 8/26/2026. The last two had an Axon contract for body cameras and other products. It failed on 8/12 and passed on 8/26, and the staff reports and contract papers list no drones. The policy was before the Council only in June and July 2022. Policy 610, the drone policy, is on no agenda. We read every agenda. The six meetings listed as missing had no minutes on the site: a meeting for commission interviews, two joint meetings, a meeting with other agencies, and the two latest, on 12/8 and 12/9/2026. We also read 48 sets of minutes of the Commission on Equity and Public Safety. Two mention this equipment, 3/17/2025 and 4/20/2026."
+  }
+}

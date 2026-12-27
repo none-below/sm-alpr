@@ -1,0 +1,66 @@
+{
+  "schema": "ab481-document/1",
+  "document": {
+    "id": "2026-06-10-report-2025",
+    "kind": "annual_report",
+    "title": "Annual Military Equipment Report, 2025",
+    "date": "2026-06-10",
+    "url": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/79ad92a5-fb5a-495b-a05a-f02fcf79ed4a.pdf",
+    "found_at": "https://ci-ssf-ca.legistar.com/MeetingDetail.aspx?LEGID=3190&GID=642&G=AB0DBA14-2178-44F9-8717-0A485E05DB8B",
+    "meeting": "2026-06-10-city-council",
+    "item": "15",
+    "archive": {"sha256": "6f6c783da189bfb5c1fe01332640701c11a6982bf90f8d7587d1d579deb3361f", "fetched": "2026-12-27"},
+    "file_dates": {"created": "2026-05-18"}
+  },
+  "says": {
+    "annual_reports": [
+      {
+        "id": "report-2025",
+        "year": 2025,
+        "period": {"from": "2025-01-01", "to": "2025-12-31"},
+        "submitted": {"meeting": "2026-06-10-city-council", "item": "15"},
+        "community_meeting": "2026-04-20-commission",
+        "equipment_reported": [
+          {
+            "as_written": "Unmanned aircraft systems (commonly known as drones)",
+            "type": null,
+            "category": "c1",
+            "quantity": 11,
+            "page": 1,
+            "notes": "The report gives 15 in all. This is what is left after the four Skydio X10s it says were added. The record names no model."
+          },
+          {"as_written": "4 Skydio X10 drones", "type": "skydio-x10", "category": "c1", "quantity": 4, "page": 1},
+          {"as_written": "docking stations", "type": "skydio-dock-x10", "category": "c1", "quantity": 3, "page": 1},
+          {"as_written": "Drone Quantity:", "type": null, "category": "c1", "quantity": 2, "owner": "the North Central Regional SWAT team", "page": 10, "notes": "The record names no model."}
+        ],
+        "complaints": {"page": 1, "quote": "Summary of Complaints Received: None"},
+        "audits_violations": {"page": 1, "quote": "The drone use complied with approved South San Francisco Police Department Military Equipment Policy."},
+        "cites": [
+          {"page": 1, "quote": "$936,048.11"},
+          {"page": 10}
+        ]
+      }
+    ],
+    "deployments": [
+      {
+        "id": "uas-2025",
+        "from": "2025-01-01",
+        "to": "2025-12-31",
+        "count": 551,
+        "equipment": [{"as_written": "Unmanned aircraft systems", "type": null, "category": "c1", "page": 1}],
+        "cites": [{"page": 1, "quote": "Unmanned aircraft systems were used 551 times in 2025."}]
+      },
+      {
+        "id": "swat-2025",
+        "by": "the North Central Regional SWAT team",
+        "from": "2025-01-01",
+        "to": "2025-12-31",
+        "count": 3,
+        "equipment": [
+          {"as_written": "A North Central Regional SWAT drone", "type": null, "category": "c1", "owner": "the North Central Regional SWAT team", "page": 10}
+        ],
+        "cites": [{"page": 10, "quote": "was used 3 times in South San Francisco in 2025."}]
+      }
+    ]
+  }
+}

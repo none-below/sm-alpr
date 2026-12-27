@@ -1,0 +1,29 @@
+{
+  "schema": "ab481-document/1",
+  "document": {
+    "id": "2024-04-10-slides",
+    "kind": "council_item",
+    "title": "Slides on the 2023 yearly report",
+    "date": "2024-04-10",
+    "url": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/30fcf16d-2d31-4e78-bc14-d244d7e97acb.pdf",
+    "found_at": "https://ci-ssf-ca.legistar.com/MeetingDetail.aspx?LEGID=2700&GID=642&G=AB0DBA14-2178-44F9-8717-0A485E05DB8B",
+    "meeting": "2024-04-10-city-council",
+    "item": "9",
+    "archive": {"sha256": "7678b7ac7dd941bc90447de93b3ac6db56463872321dc411a99b52004c4fa555", "fetched": "2026-12-27"}
+  },
+  "says": {
+    "deployments": [
+      {
+        "id": "outside-2023",
+        "cites": [{"page": 4}],
+        "notes": "The slides list each use with its date. Of the 27 uses of a drone, two are marked as the SWAT team’s."
+      },
+      {
+        "id": "swat-2023",
+        "from": "2023-07-15",
+        "to": "2023-07-26",
+        "cites": [{"page": 4, "quote": "Residential Burglary, Armed Suspect Barricaded in House (SWAT)"}]
+      }
+    ]
+  }
+}

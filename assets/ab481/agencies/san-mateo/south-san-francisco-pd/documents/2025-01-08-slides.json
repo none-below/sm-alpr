@@ -1,0 +1,32 @@
+{
+  "schema": "ab481-document/1",
+  "document": {
+    "id": "2025-01-08-slides",
+    "kind": "council_item",
+    "title": "Slides on the new police drone program",
+    "date": "2025-01-08",
+    "url": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/a8aee5f6-813f-476a-a425-b3e3a374a05d.pdf",
+    "found_at": "https://ci-ssf-ca.legistar.com/MeetingDetail.aspx?LEGID=2877&GID=642&G=AB0DBA14-2178-44F9-8717-0A485E05DB8B",
+    "meeting": "2025-01-08-city-council",
+    "item": "3",
+    "archive": {"sha256": "f6d5feee63662ebd6c3361d38cea8854d35c32b9d5212fea92257f169bdcd9ba", "fetched": "2026-12-27"},
+    "notes": "The last pages are about the Fire Department's drones, which this record leaves out."
+  },
+  "says": {
+    "equipment_counts": [
+      {
+        "id": "count-2025-01",
+        "date": "2025-01-08",
+        "says": "has",
+        "covers": "unstated",
+        "total": 11,
+        "equipment": [
+          {"as_written": "(2) DJI Mavic 3T", "type": "dji-mavic-3-thermal", "category": "c1", "quantity": 2, "page": 7},
+          {"as_written": "(1) DJI Matrice 30 T", "type": "dji-matrice-30t", "category": "c1", "quantity": 1, "page": 8},
+          {"as_written": "(8) DJI Avata", "type": "dji-avata", "category": "c1", "quantity": 8, "page": 9}
+        ],
+        "cites": [{"page": 6, "quote": "Initial purchase of three (3) outdoor and eight (8) indoor drones"}]
+      }
+    ]
+  }
+}

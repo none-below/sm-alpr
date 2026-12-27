@@ -270,7 +270,10 @@
     if (!n) {
       if (!latest) return "";
       // Say nothing was approved only if that was checked.
-      const none = ruled && (!ruled.tally.met || f.mixed) ? ` We found no record that the ${body()} approved any${f.mixed && f.approved.units.length ? " of its own" : ""}.` : "";
+      const ofIts = f.mixed && f.approved.units.length ? " of its own" : "";
+      // A vote that can be read either way may have approved some of them, but no policy lists them.
+      const none = !ruled || (ruled.tally.met && !f.mixed) ? ""
+        : ruled.tally.partial ? ` No policy the ${body()} approved lists any${ofIts}.` : ` We found no record that the ${body()} approved any${ofIts}.`;
       return `<p class="lede">${esc(`${cap(who())}'s yearly report ${reportFor(latest)} lists ${plural(latest.total, "drone")}.${none}`)}</p>`;
     }
     const adopted = policyVotes().map((a) => a.adopted.slice(0, 4));
@@ -503,6 +506,8 @@
   // The other agency that flew here, if the flights weren't this agency's own.
   const outside = (d) => d.by || ((IDX.agencies.find((a) => a.key === d.by_agency) || {}).name || d.by_agency);
 
+  const whose = (name) => `${name}${/agencies$/.test(name) ? "'" : "'s"}`;
+
   function flightsSection() {
     const f = A.flight_feed;
     const u = A.approved_uses;
@@ -555,7 +560,8 @@
       else if ((x = by("approval_events"))) parts.push(`${`${x.instrument} ${x.number || ""}`.trim()}, ${fmt(x.adopted)}`);
       else if ((x = by("policy_versions"))) parts.push(`${x.number || x.title}, ${fmt(x.date)}`);
       else if ((x = by("equipment_events"))) parts.push(`${fmt(x.date)} ${x.canceled ? "order, canceled" : x.kind}`);
-      else if ((x = by("deployments"))) parts.push(`${outside(x) ? `${outside(x)}'s drones, ` : ""}${x.from === x.to ? fmt(x.from) : x.from.slice(0, 4) === x.to.slice(0, 4) ? x.from.slice(0, 4) : `${fmt(x.from)} to ${fmt(x.to)}`}`);
+      else if (A.flight_feed && A.flight_feed.deployments.includes(s.id)) parts.push(`Flight log, ${fmt(A.flight_feed.from)} to ${fmt(A.flight_feed.to)}`);
+      else if ((x = by("deployments"))) parts.push(`${outside(x) ? `${whose(outside(x))} drones, ` : ""}${x.from === x.to ? fmt(x.from) : x.from.slice(0, 4) === x.to.slice(0, 4) ? x.from.slice(0, 4) : `${fmt(x.from)} to ${fmt(x.to)}`}`);
       else if ((x = by("renewal_events"))) {
         const y = A.annual_reports.find((a) => a.id === x.annual_report);
         parts.push(y ? `${y.year + 1} review` : s.id);

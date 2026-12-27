@@ -1,0 +1,19 @@
+{
+  "schema": "ab481-findings/1",
+  "results": [
+    {
+      "element": "policy_approved",
+      "subject": {"type": "skydio-x10"},
+      "outcome": "partial",
+      "evidence": [
+        {"source": "2022-07-27-policy-709", "page": 12},
+        {"source": "2026-06-10-report-2025", "page": 1, "quote": "4 Skydio X10 drones"},
+        {"source": "2026-06-10-resolution-76", "quote": "that will allow the Police Department to continue to use vital equipment"}
+      ],
+      "searches": ["2026-12-27-search-approvals"],
+      "overrides": "The resolution on the 2025 report allows continued use of the equipment in it, so it may count as a yearly renewal (decision renewal_on_report).",
+      "checked": "2026-12-27",
+      "notes": "No policy the Council approved lists it. The Council voted to buy it on 7/9/2025, in an item that didn't mention this law. On 6/10/2026 it approved a yearly report that names it, by a resolution that says the department can keep using its equipment. That can be read either way."
+    }
+  ]
+}

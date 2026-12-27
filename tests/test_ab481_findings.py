@@ -193,6 +193,15 @@ def test_approval_of_another_agencys_equipment_is_not_for_buying_your_own():
                    "acquisition_after_approval", "buy") == "met"
 
 
+def test_an_approved_list_with_no_model_is_not_a_missing_list():
+    notes = lambda *listed: calc(lists(list(listed), events=[event("2023-01-01", line("b"))]))["policy_approved", "b"]["notes"]
+    robots = {"as_written": "2 drones", "type": None, "owner": SWAT, "source": "ordinance", "page": 12}
+    assert notes(robots).startswith(
+        f"Named in no policy the City Council approved. The approved list names no model. It has “2 drones” from {SWAT}.")
+    assert "The approved list has the Acme A only." in notes(robots, line("a"))
+    assert "No approved policy that lists equipment was found." in notes()
+
+
 def test_approval_of_your_own_is_not_for_another_agencys():
     """A drone listed as one agency's doesn't cover the same model flown here by a third."""
     flown = [{"id": "f", "from": "2023-05-01", "to": "2023-05-01", "equipment": [line("a", owner="Bay PD")],

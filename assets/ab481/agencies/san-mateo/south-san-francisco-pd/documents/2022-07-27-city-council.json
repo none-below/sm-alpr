@@ -1,0 +1,28 @@
+{
+  "schema": "ab481-document/1",
+  "meeting": {
+    "id": "2022-07-27-city-council",
+    "body": "City Council",
+    "date": "2022-07-27",
+    "type": "regular",
+    "portal_meeting": "2266",
+    "items": [
+      {"item": "3", "title": "Ordinance authorizing the City of South San Francisco to adopt the military equipment use policy", "on_consent": true}
+    ]
+  },
+  "documents": [
+    {
+      "id": "2022-07-27-minutes",
+      "kind": "minutes",
+      "title": "Council minutes, July 27, 2022",
+      "date": "2022-07-27",
+      "url": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/67e3b28d-a8c2-47c5-893b-77f6e23304b1.pdf",
+      "found_at": "https://ci-ssf-ca.legistar.com/MeetingDetail.aspx?LEGID=2266&GID=642&G=AB0DBA14-2178-44F9-8717-0A485E05DB8B",
+      "archive": {
+        "sha256": "da26f08c0572fac3ba66970c1c914e9f4f21a7329190f3ff09b9ad0b3a496374",
+        "fetched": "2026-12-27",
+        "no_picture": [1, 3]
+      }
+    }
+  ]
+}

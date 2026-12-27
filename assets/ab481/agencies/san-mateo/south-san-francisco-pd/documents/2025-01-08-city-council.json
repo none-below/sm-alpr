@@ -1,0 +1,60 @@
+{
+  "schema": "ab481-document/1",
+  "meeting": {
+    "id": "2025-01-08-city-council",
+    "body": "City Council",
+    "date": "2025-01-08",
+    "type": "regular",
+    "portal_meeting": "2877",
+    "items": [
+      {"item": "3", "title": "Presentation on new Police Department Drone Program", "on_consent": false}
+    ],
+    "notes": "A presentation with no vote."
+  },
+  "documents": [
+    {
+      "id": "2025-01-08-minutes",
+      "kind": "minutes",
+      "title": "Council minutes, January 8, 2025",
+      "date": "2025-01-08",
+      "url": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/3a6d9648-67be-4623-a027-ef4d5c294aaa.pdf",
+      "found_at": "https://ci-ssf-ca.legistar.com/MeetingDetail.aspx?LEGID=2877&GID=642&G=AB0DBA14-2178-44F9-8717-0A485E05DB8B",
+      "archive": {"sha256": "4a9e6e6ebc049aacf5af1e84cb3eb99d1ec44e94ea341cf1d9bd405d580a5817", "fetched": "2026-12-27"}
+    },
+    {
+      "id": "2025-01-08-video",
+      "kind": "meeting_video",
+      "title": "Video of the Council meeting, January 8, 2025",
+      "date": "2025-01-08",
+      "url": "https://www.youtube.com/watch?v=OhkoB2vQNJ8&t=2494s",
+      "notes": "The item runs from 41:34 to 53:44. The recording has no captions. The time is from our own transcript of it, made by computer."
+    }
+  ],
+  "says": {
+    "equipment_events": [
+      {
+        "id": "delivery-2024",
+        "source": "2025-01-08-video",
+        "kind": "delivery",
+        "date": "2024-11",
+        "date_basis": "estimated",
+        "vendor": "Axon Enterprise",
+        "equipment": [{"as_written": "these drones", "type": null, "category": "c1", "page": "0:50:43"}],
+        "cites": [{"page": "0:50:46"}],
+        "notes": "The department told the Council that it had received its first drones about a month and a half before the meeting."
+      }
+    ],
+    "deployments": [
+      {
+        "id": "own-2024",
+        "source": "2025-01-08-video",
+        "from": "2024-11-01",
+        "to": "2025-01-08",
+        "count": 5,
+        "equipment": [{"as_written": "our drones", "type": null, "category": "c1", "page": "0:50:52"}],
+        "cites": [{"page": "0:50:52"}],
+        "notes": "The department said it had flown its own drones five times since it bought them. The start date is the month it got them."
+      }
+    ]
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "schema": "ab481-findings/1",
+  "results": [
+    {
+      "element": "renewal_vote",
+      "subject": {"id": "review-2026"},
+      "outcome": "partial",
+      "facts": {"instrument": "resolution", "on_consent": true, "action": "approve the report"},
+      "evidence": [
+        {"source": "2026-06-10-minutes", "page": 5},
+        {"source": "2026-06-10-resolution-76"},
+        {"source": "2026-06-10-staff-annual-report", "quote": "adopt the associated resolution for continued use of specific items defined as military equipment"},
+        {"source": "2022-07-27-ordinance-1635", "quote": "The City Council shall vote by resolution on whether to renew this ordinance"}
+      ],
+      "checked": "2026-12-27",
+      "notes": "In place of a vote to renew, the Council approved the yearly report. The staff report asked for that “for continued use” of the equipment. The ordinance itself, section 4, calls for a yearly vote on whether to renew it."
+    },
+    {
+      "element": "renewal_per_type_determination",
+      "subject": {"id": "review-2026"},
+      "outcome": "not_met",
+      "facts": {"types_named": []},
+      "evidence": [
+        {"source": "2026-06-10-resolution-76"},
+        {"source": "2022-07-27-ordinance-1635", "quote": "whether each type of military equipment identified in that report has complied with the standards for approval"}
+      ],
+      "checked": "2026-12-27",
+      "notes": "The resolution doesn't decide whether each type of equipment met the standards, and names none. The ordinance, section 4, says it must."
+    }
+  ]
+}

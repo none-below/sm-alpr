@@ -1,0 +1,37 @@
+{
+  "schema": "ab481-document/1",
+  "document": {
+    "id": "2025-07-09-staff-axon",
+    "kind": "staff_report",
+    "title": "Staff report on buying Skydio drones and docks from Axon",
+    "date": "2025-07-09",
+    "url": "https://webapi.legistar.com/v1/ci-ssf-ca/matters/11558/texts/11821",
+    "found_at": "https://ci-ssf-ca.legistar.com/MeetingDetail.aspx?LEGID=2896&GID=642&G=AB0DBA14-2178-44F9-8717-0A485E05DB8B",
+    "meeting": "2025-07-09-city-council",
+    "item": "23",
+    "archive": {"sha256": "472189e2496981281d55ade94a9513224435f3ab65187c9271328d55dce6c7a2", "fetched": "2026-12-27"},
+    "notes": "It says the department had flown drones 130 times in the past seven months, for patrol and SWAT."
+  },
+  "says": {
+    "equipment_events": [
+      {
+        "id": "axon-2025",
+        "kind": "contract",
+        "date": "2025-07-09",
+        "vendor": "Axon Enterprise",
+        "amount": 800000,
+        "funding": "Public Safety Impact Fees ($617,416) and the police department's operating budget ($182,584)",
+        "meeting": "2025-07-09-city-council",
+        "equipment": [
+          {"as_written": "Three Skydio X10 drones", "type": "skydio-x10", "category": "c1", "quantity": 3, "notes": "The ones on docks."},
+          {"as_written": "One stand-alone Skydio X10 drone", "type": "skydio-x10", "category": "c1", "quantity": 1},
+          {"as_written": "docking stations", "type": "skydio-dock-x10", "category": "c1", "quantity": 3}
+        ],
+        "cites": [
+          {"quote": "Staff recommends a five-year purchasing agreement with Axon Enterprises Inc. for a total of $800,000."}
+        ],
+        "notes": "The date is the Council's vote, 4-0 with one member absent, for Resolution 106-2025. The amount is a limit, for five years. The staff report and resolution don't mention this law or the military equipment policy. No one brings either up in the recording."
+      }
+    ]
+  }
+}

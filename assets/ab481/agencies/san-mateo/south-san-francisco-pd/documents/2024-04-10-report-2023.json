@@ -1,0 +1,62 @@
+{
+  "schema": "ab481-document/1",
+  "document": {
+    "id": "2024-04-10-report-2023",
+    "kind": "annual_report",
+    "title": "Annual Military Equipment Report, 2023",
+    "date": "2024-04-10",
+    "url": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/9e1f2fb9-b61a-49f0-b21f-a85ca0e70b61.pdf",
+    "found_at": "https://ci-ssf-ca.legistar.com/MeetingDetail.aspx?LEGID=2700&GID=642&G=AB0DBA14-2178-44F9-8717-0A485E05DB8B",
+    "meeting": "2024-04-10-city-council",
+    "item": "9",
+    "archive": {"sha256": "46007ed0a57e29fdc359818ad9ed6d5c1fda87ee203eb38270e504838126119a", "fetched": "2026-12-27"},
+    "file_dates": {"created": "2024-03-21"}
+  },
+  "says": {
+    "annual_reports": [
+      {
+        "id": "report-2023",
+        "year": 2023,
+        "period": {"from": "2023-01-01", "to": "2023-12-31"},
+        "submitted": {"meeting": "2024-04-10-city-council", "item": "9"},
+        "community_meeting": "2024-03-25-community-meeting",
+        "equipment_reported": [
+          {"as_written": "Drone Quantity:", "type": null, "category": "c1", "quantity": 2, "owner": "the North Central Regional SWAT team", "page": 8, "notes": "The record names no model."}
+        ],
+        "complaints": {"page": 1, "quote": "Summary of Complaints Received: None"},
+        "audits_violations": {"page": 1, "quote": "The drone use complied with approved South San Francisco Police Department Military Equipment Policy."},
+        "cites": [
+          {"page": 1, "quote": "None owned by SSFPD."},
+          {"page": 8}
+        ],
+        "notes": "The department had no drones of its own. The report covers other agencies' drones."
+      }
+    ],
+    "deployments": [
+      {
+        "id": "outside-2023",
+        "by": "other agencies",
+        "from": "2023-01-01",
+        "to": "2023-12-31",
+        "equipment": [
+          {"as_written": "Remote-controlled aerial vehicles (drones) from outside", "type": null, "category": "c1", "owner": "other agencies", "page": 1}
+        ],
+        "count": 27,
+        "cites": [
+          {"page": 1, "quote": "agencies were used 27 times to locate individuals associated with violent/armed crimes and search large areas."}
+        ]
+      },
+      {
+        "id": "swat-2023",
+        "by": "the North Central Regional SWAT team",
+        "count": 2,
+        "equipment": [
+          {"as_written": "A drone", "type": null, "category": "c1", "owner": "the North Central Regional SWAT team", "page": 8}
+        ],
+        "cites": [
+          {"page": 8, "quote": "A drone was used in South San Francisco for 2 incidents by the North Central Regional SWAT team."}
+        ]
+      }
+    ]
+  }
+}

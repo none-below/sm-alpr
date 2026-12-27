@@ -1,0 +1,36 @@
+{
+  "schema": "ab481-document/1",
+  "document": {
+    "id": "2022-07-27-ordinance-1635",
+    "kind": "ordinance",
+    "title": "Ordinance 1635-2022, adopting the military equipment policy",
+    "date": "2022-07-27",
+    "url": "https://webapi.legistar.com/v1/ci-ssf-ca/matters/7957/texts/8188",
+    "found_at": "https://ci-ssf-ca.legistar.com/MeetingDetail.aspx?LEGID=2266&GID=642&G=AB0DBA14-2178-44F9-8717-0A485E05DB8B",
+    "meeting": "2022-07-27-city-council",
+    "item": "3",
+    "archive": {"sha256": "b02f2eae47537d3407626d1f4016adc28f45b7d561a53b07ad3fb7363e2086b3", "fetched": "2026-12-27"}
+  },
+  "says": {
+    "approval_events": [
+      {
+        "id": "approve-2022",
+        "kind": "initial",
+        "policy_version": "p709-2022",
+        "instrument": "ordinance",
+        "number": "1635-2022",
+        "adopted": "2022-07-27",
+        "vote": "5-0",
+        "delegates_amendments_to_resolution": true,
+        "hearings": [
+          {"meeting": "2022-06-22-city-council", "item": "19", "action": "introduced"},
+          {"meeting": "2022-07-27-city-council", "item": "3", "action": "adopted"}
+        ],
+        "cites": [
+          {"quote": "The South San Francisco Police Department’s Military Equipment Policy setting forth the City’s military equipment use policy is approved and adopted."}
+        ],
+        "notes": "Introduced 5-0 on 6/22/2022. The adoption passed in one vote with other items (the consent calendar). The minutes give the number."
+      }
+    ]
+  }
+}

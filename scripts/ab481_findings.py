@@ -385,8 +385,14 @@ def calculate(rec: dict, *, rubric: dict, catalog: dict, grades: dict) -> list[d
     if not lists:
         lists = [a["cite"] for a in approved.values()]
     gone_now = dropped(rec, date.max.isoformat())
-    only = "No approved policy that lists equipment was found." if not approved else \
-        f"The {'lists approved so far have' if gone_now else 'approved list has'} the {series(name(m) for m in approved)} only."
+    unnamed = dict.fromkeys(quoted(ln) + (f" from {ln['owner']}" if ln.get("owner") else "")
+                            for p in policies for ln in p.get("equipment_listed", []) if not ln["type"])
+    if approved:
+        only = f"The {'lists approved so far have' if gone_now else 'approved list has'} the {series(name(m) for m in approved)} only."
+    elif unnamed:
+        only = f"The approved list names no model. It has {series(unnamed)}."
+    else:
+        only = "No approved policy that lists equipment was found."
     unsearched = f"The {body}'s records haven't been fully searched for one."
 
     # Equipment in scope, and whether each model is approved.

@@ -1,0 +1,27 @@
+{
+  "schema": "ab481-document/1",
+  "document": {
+    "id": "2026-06-10-slides",
+    "kind": "council_item",
+    "title": "Slides on the 2025 yearly report",
+    "date": "2026-06-10",
+    "url": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/00e85365-9f0c-4c8f-aa0e-8cc48138dcb8.pdf",
+    "found_at": "https://ci-ssf-ca.legistar.com/MeetingDetail.aspx?LEGID=3190&GID=642&G=AB0DBA14-2178-44F9-8717-0A485E05DB8B",
+    "meeting": "2026-06-10-city-council",
+    "item": "15",
+    "archive": {"sha256": "b0bff36bab42ed425467ba683e7a19c7f77924030b655e95291749ab2d5bcf5e", "fetched": "2026-12-27"}
+  },
+  "says": {
+    "deployments": [
+      {
+        "id": "uas-2025",
+        "purposes": [
+          {"purpose": "Patrol officer flights", "count": 293},
+          {"purpose": "Drone as First Responder flights", "count": 258}
+        ],
+        "cites": [{"page": 6, "quote": "Patrol Officer Flights – 293"}],
+        "notes": "“Drone as First Responder” means a drone sent from a dock to a 911 call."
+      }
+    ]
+  }
+}

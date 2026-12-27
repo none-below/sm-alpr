@@ -1,0 +1,31 @@
+{
+  "schema": "ab481-document/1",
+  "document": {
+    "id": "2023-08-23-slides",
+    "kind": "council_item",
+    "title": "Slides on the 2022 yearly report",
+    "date": "2023-08-23",
+    "url": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/84957307-ae96-4091-b574-28bc032cbb38.pdf",
+    "found_at": "https://ci-ssf-ca.legistar.com/MeetingDetail.aspx?LEGID=2515&GID=642&G=AB0DBA14-2178-44F9-8717-0A485E05DB8B",
+    "meeting": "2023-08-23-city-council",
+    "item": "11",
+    "archive": {"sha256": "500f8f999477c05f9ba4337b935c565cbe60cfe139100e0b8b2cc4eb97bf9d3e", "fetched": "2026-12-27"},
+    "notes": "A scan with sideways pages, read by eye."
+  },
+  "says": {
+    "deployments": [
+      {
+        "id": "outside-2022",
+        "cites": [{"page": 6}],
+        "notes": "The slides give a date for each. Six were before the Council approved the policy on 7/27/2022: 1/29, 3/6, 3/12, 4/16, 7/16 and 7/18."
+      },
+      {
+        "id": "swat-2022",
+        "from": "2022-06-24",
+        "to": "2022-06-24",
+        "cites": [{"page": 6}],
+        "notes": "The slides list the SWAT team at two addresses that day, and don't say at which one it flew."
+      }
+    ]
+  }
+}
