@@ -1,0 +1,43 @@
+{
+  "schema": "ab481-document/1",
+  "meeting": {
+    "id": "2022-05-02-city-council",
+    "body": "City Council",
+    "date": "2022-05-02",
+    "type": "regular",
+    "portal_meeting": "183",
+    "items": [
+      {
+        "item": "6.2.1",
+        "title": "An Ordinance of the City of Foster City Regarding Police Department Acquisition and Use of Military Equipment Pursuant to Assembly Bill 481 and Government Code Section 7070 Et Seq. and Approving the Military Equipment Use Policy (First Reading April 18, 2022)",
+        "on_consent": true
+      }
+    ]
+  },
+  "documents": [
+    {
+      "id": "2022-05-02-minutes",
+      "kind": "minutes",
+      "title": "Council minutes, May 2, 2022",
+      "date": "2022-05-02",
+      "url": "https://fostercity.primegov.com/Public/CompiledDocument?meetingTemplateId=912&compileOutputType=1",
+      "archive": {
+        "sha256": "5e752cb7b4a3103d14e95f644540af3263dea13e6f950a949837a6a85390d284",
+        "fetched": "2026-12-25",
+        "no_picture": [2]
+      }
+    }
+  ],
+  "says": {
+    "approval_events": [
+      {
+        "id": "approve-2022",
+        "adopted": "2022-05-02",
+        "vote": "5-0",
+        "hearings": [{"meeting": "2022-05-02-city-council", "item": "6.2.1", "action": "second_reading"}],
+        "cites": [{"page": 2, "quote": "City Ordinance No. 647"}],
+        "notes": "Passed on 5/2/2022 in one vote with other items (the consent calendar)."
+      }
+    ]
+  }
+}

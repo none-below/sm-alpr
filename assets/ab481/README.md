@@ -174,7 +174,10 @@ other document that names a model. The findings compare the two.
   published as its policy, with different wording). A posted version says what it changes
   in `differs`. Whether anyone voted on it is worked out from the approvals, so it adds to
   the approved list only once an approval names it. A policy that gives one count for several
-  models puts it in `equipment_total` and leaves the lines without a quantity.
+  models puts it in `equipment_total` and leaves the lines without a quantity. A version that
+  replaces one approved before, and has an equipment list, names it in `supersedes`: the approved
+  list then starts over, and models it leaves out show as dropped. Without `supersedes`, its
+  lines are added to the list.
 - An annual report's `year` is the calendar year most of its period falls in. Add `period` when
   the report gives its own dates and `titled` when its title uses another year: San Mateo
   County's report "2023" covers 5/1/2022 to 4/30/2023, so its `year` is 2022. A line for drones
@@ -204,6 +207,11 @@ Every equipment line keeps the record's own words (`as_written`) and our match t
 the catalog (`type`). `type` stays null until the model is known, for example when a
 record says only "drones". Under AB 481 a type is a model number (§ 7070(f)), so the
 catalog is keyed by model.
+
+A line has an `owner` when the record says the equipment belongs to someone else, such as a
+regional SWAT team whose drones could be used here. Write it as the page should say it. Approving
+another agency's drone lets that agency's drone be used. It doesn't let this agency buy one, so
+a purchase, a plan or a flight counts as approved only if the list has the model as its own.
 
 ### Findings
 
@@ -373,6 +381,16 @@ uv run python scripts/ab481_meetings.py --list <folder>/list.json --mirror <fold
 portal. That is enough to see whether an item was ever on an agenda, as when checking a
 contract city whose police are the county sheriff.
 
+`--approve` takes a pattern for a city that doesn't write "Approve the minutes of". Foster
+City's agendas only list the minutes by name. It also changed portals in August 2026, so its
+run used `--list` with the two portals' lists merged into one file:
+
+```
+uv run python scripts/ab481_meetings.py --list <folder>/list.json --mirror <folder> \
+    --body "City Council" --portal foster-city-ca --from 2021-09-30 --to 2026-12-25 \
+    --approve '<pattern whose first group is the date>'
+```
+
 ### Data that stays where it is
 
 Data the repo already archives is joined by `agency_id`, not copied: FAA Part 91
@@ -405,6 +423,8 @@ It draws one picture per drone, marked by whether its model is on the approved l
   same answer, and otherwise shows as unsettled ("M3T/M2 Enterprise" is one approved model
   and one that isn't);
 - a bare total ("owns four UAS devices") shows as counted with no model given;
+- a model that was on an earlier approved list and isn't on the one in force is marked as dropped;
+- the agency's own drone, when the list has that model only as another agency's, is marked so;
 - drones that can't fit in the number approved are marked "more than the number approved", even
   when their models aren't named. Sixteen unnamed drones against an approval for four are at
   least twelve over. This only colors the pictures. It is not a finding, because the law makes

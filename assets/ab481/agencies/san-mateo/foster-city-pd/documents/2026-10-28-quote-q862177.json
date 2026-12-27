@@ -1,0 +1,50 @@
+{
+  "schema": "ab481-document/1",
+  "document": {
+    "id": "2026-10-28-quote-q862177",
+    "kind": "purchase_record",
+    "title": "Axon quote Q-862177-002 (attached to item 8.2)",
+    "date": "2026-10-28",
+    "url": "https://pub-fostercity.escribemeetings.com/filestream.ashx?DocumentId=2715",
+    "meeting": "2026-11-16-city-council",
+    "item": "8.2",
+    "archive": {
+      "sha256": "7617a194c1f966ce7c8942c7ee143c0109592e795e481983ea1e8b02a093840d",
+      "fetched": "2026-12-25",
+      "no_picture": [461, 464]
+    },
+    "notes": "Five years, $699,929.64. Each X10 kit includes a launch dock."
+  },
+  "says": {
+    "equipment_events": [
+      {
+        "id": "quote-2026-10",
+        "kind": "quote",
+        "date": "2026-10-28",
+        "vendor": "Axon Enterprise, Inc.",
+        "amount": 699929.64,
+        "equipment": [
+          {
+            "as_written": "Axon Air - Skydio X10 Dock DFR HW Kit",
+            "type": "skydio-x10",
+            "category": "c1",
+            "quantity": 2,
+            "page": 463
+          },
+          {
+            "as_written": "Axon Air - Skydio R10 Patrol HW Kit",
+            "type": "skydio-r10",
+            "category": "c1",
+            "quantity": 1,
+            "page": 463
+          }
+        ],
+        "cites": [
+          {"page": 462, "quote": "Axon Air DFR Dock Plan"},
+          {"page": 453, "quote": "$699,929.64 over five years"}
+        ],
+        "notes": "A price quote. The Council never voted on it, and we found no record of a purchase."
+      }
+    ]
+  }
+}

@@ -29,9 +29,9 @@ What it does:
      approved dates the meeting list lacks (a gap in the list) and listed
      meetings no minutes approval names (reported, not a gap by itself).
 
-A portal that isn't on PrimeGov, or refuses scripts: give --list a file of meetings
-made another way (scripts/legistar_wayback.py writes one from the Internet Archive's
-captures) in place of --city and --committee. Its meetings' texts come from --mirror
+A portal that isn't on PrimeGov, or refuses scripts, or a body that changed portals: give
+--list a file of meetings made another way (scripts/legistar_wayback.py writes one from the
+Internet Archive's captures) in place of --city and --committee. Its meetings' texts come from --mirror
 only; nothing is downloaded.
 
 Writes one JSON file per run (default
@@ -160,14 +160,16 @@ def fetch_text(city: str, template_id: int, name: str, cache: Path) -> tuple[str
     return None, None, sha
 
 
-def approved_dates(text: str, meeting_date: str) -> set[str]:
+def approved_dates(text: str, meeting_date: str, own: re.Pattern | None = None) -> set[str]:
     """Meeting dates whose minutes this agenda approves. Minutes are always of an
     earlier meeting, so a date that would fall after this one is read a year back
-    (bare "December 5" in a February packet, or a typo'd year)."""
+    (bare "December 5" in a February packet, or a typo'd year).
+    own: the city's own way of naming minutes (--approve), whose first group holds the date.
+    It names one body's meetings and prints the year, so a later date is another meeting, not minutes."""
     default_year = int(meeting_date[:4])
     found = set()
-    for m in APPROVE.finditer(text):
-        if OTHER_BODY.search(m.group(0)):
+    for m in (own or APPROVE).finditer(text):
+        if not own and OTHER_BODY.search(m.group(0)):
             continue  # a commission's minutes printed in the packet, not the body's
         span = m.group(1)
         hits = list(DATE_IN.finditer(span))
@@ -177,6 +179,8 @@ def approved_dates(text: str, meeting_date: str) -> set[str]:
             try:
                 d = date(y, datetime.strptime(h.group(1)[:3], "%b").month, int(h.group(2)))
                 if d.isoformat() >= meeting_date:
+                    if own:
+                        continue
                     d = d.replace(year=d.year - 1)
                 found.add(d.isoformat())
             except ValueError:
@@ -217,6 +221,8 @@ def main() -> int:
     ap.add_argument("--out", type=Path)
     ap.add_argument("--title-also", help='regex: also list meetings of other committee ids whose title matches, e.g. "City Council"')
     ap.add_argument("--skip", help="regex of more titles that are not meetings of the body")
+    ap.add_argument("--approve", help='regex for how this city names minutes up for approval, when not "Approve the minutes of": '
+                                      'group 1 holds the date (use \\s for spaces, since lines wrap)')
     ap.add_argument("--no-fetch", action="store_true", help="use only the local mirror")
     ap.add_argument("--agenda-only", action="store_true",
                     help="download agendas, not full packets (enough to see whether an item was ever on one; "
@@ -226,6 +232,8 @@ def main() -> int:
         ap.error("give --city and --committee, or --list")
     a.cache = a.cache or Path("/tmp/ab481_meetings_cache") / a.portal
     skip = re.compile(SKIP_DEFAULT + (f"|{a.skip}" if a.skip else ""), re.I)
+
+    own = re.compile(a.approve, re.I) if a.approve else None
 
     neg = json.loads(NEGATIVES.read_text())
     terms = [t for g in a.terms.split(",") for t in neg["terms"][g]]
@@ -272,7 +280,7 @@ def main() -> int:
             if sha:
                 fetched_docs["Minutes"] = sha
         if agenda:
-            for d in approved_dates(agenda, m["date"]):
+            for d in approved_dates(agenda, m["date"], own):
                 approvals.setdefault(d, []).append(m["id"])
         m = dict(m, folder=f.name if f else None, agenda_text=agenda_how, minutes_text=minutes_how,
                  counted=not skip.search(m["title"]))

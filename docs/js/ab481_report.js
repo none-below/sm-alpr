@@ -22,6 +22,8 @@
   const STATES = {
     approved: "On the approved list",
     over: "More than the number approved",
+    dropped: "On an earlier approved list, not the one in force then",
+    theirs: "On the approved list, but as another agency's",
     not_approved: "Not on the approved list",
     unclear: "Can't tell if it's approved",
     unstated: "Can't tell if it's approved",
@@ -53,7 +55,7 @@
     staff_report: "staff report", council_item: "staff report", minutes: "minutes", agenda: "agenda",
     annual_report: "annual report", ordinance: "ordinance", resolution: "resolution", policy: "policy",
     purchase_record: "price quote", web_capture: "saved web page", agency_page: "agency publication", flight_log: "flight log",
-    faa_waiver: "FAA waiver", meeting_video: "meeting video", pra_response: "released record", contract: "contract",
+    faa_waiver: "FAA waiver", meeting_video: "meeting video", pra_response: "released record", contract: "contract", meeting_notice: "meeting notice",
   };
   // An agenda item that never came to a vote.
   const FATE = { pulled: "taken off the agenda" };
@@ -155,16 +157,23 @@
     const lines = [`${name}${u.n ? ` ×${u.n}` : ""}`];
     if (!over) lines.push(STATES[u.state]);
     else lines.push(...(rest ? [`${rest}: ${STATES[u.state]}`] : []), `${over}: ${STATES.over}`);
+    if (u.owner) lines.push(`Belongs to ${u.owner}`);
     if (u.as_written) lines.push(`As written: “${u.as_written}”`);
     return lines.join("\n");
   }
   function icons(units, named) {
-    const order = { approved: 0, before: 1, unstated: 2, unclear: 3, not_approved: 4 };
+    const order = { approved: 0, before: 1, dropped: 2, theirs: 3, unstated: 4, unclear: 5, not_approved: 6 };
     return `<div class="units${named ? " named" : ""}">${units.slice().sort((a, b) => order[a.state] - order[b.state]).map((u) => {
       const tip = unitTip(u), photo = u.models.length === 1 ? PHOTO[u.models[0]] : "";
       const label = named ? `<span class="cap">${esc(u.names.length ? u.names.join(" or ") : "Model not named")}</span>` : "";
       return `<span class="ug" tabindex="0" role="img" aria-label="${esc(tip.replace(/\n/g, ". "))}" data-tip="${esc(tip)}"><span class="tiles">${tile(u.state, photo).repeat((u.n || 1) - (u.over || 0))}${tile("over", photo).repeat(u.over || 0)}</span>${label}</span>`;
     }).join("")}</div>`;
+  }
+
+  // Whose the approved drones are, when every one of them is another agency's.
+  function owner() {
+    const names = [...new Set(A.fleet.approved.units.map((u) => u.owner || ""))];
+    return names.length === 1 ? names[0] : "";
   }
 
   // A line with no quantity still means the agency has some, so the total is a minimum.
@@ -204,12 +213,13 @@
       if (!yes.length || !no.length) return "";
       return `<p class="small muted">The report counts ${u.n} drones in one row, “${esc(u.as_written)}”. The ${esc(list(yes))} is on the approved list and the ${esc(list(no))} isn't, and the report doesn't say how many of each there are.${u.over ? ` Only ${u.n - u.over} could fit the number approved, so at least ${u.over} don't.` : ""}</p>`;
     }).join("");
+    const theirs = owner() ? `<p>Every drone on the approved list belongs to ${esc(owner())}, not to ${esc(who())}. The rules list them because they could be used here.</p>` : "";
     const together = f.approved.together ? `<p class="small muted">The approved rules give one number, ${f.approved.total}, for these models together. They don't say how many of each.</p>` : "";
     const quantity = over ? `<p class="small muted">The approved rules have to state “the quantity sought” of each model (${lawLink("§ 7070(d)(1)")}). The law doesn't say directly whether getting more of an approved model takes another vote.</p>` : "";
 
     return `<h2 id="drones">What was approved, and what they have</h2>
       <p class="statute">${esc(quoteLaw(EL.acquisition_after_approval))} <span class="nowrap">${lawLink("§ 7071(a)(1)(C)")}</span></p>
-      <div class="compare">${rows.join("")}</div>
+      ${theirs}<div class="compare">${rows.join("")}</div>
       <div class="key">${key}</div>${together}${notes}${quantity}${overTime(f)}${sourcesFor("drones")}`;
   }
 
@@ -242,7 +252,8 @@
     }
     const adopted = A.approval_events.map((a) => a.adopted.slice(0, 4));
     const what = f.approved.uncounted ? plural(n, "drone model") : `${plural(f.approved.total, "drone")} of ${plural(n, "model")}`;
-    let s = `${adopted.length === 1 ? `In ${adopted[0]}, the` : "The"} ${body()} approved ${what} for ${who()}.`;
+    let s = owner() ? `The ${body()}'s approved list has ${what}. All of them belong to ${owner()}, not to ${who()}.`
+      : `${adopted.length === 1 ? `In ${adopted[0]}, the` : "The"} ${body()} approved ${what} for ${who()}.`;
     if (latest) {
       s += ` The latest yearly report, ${reportFor(latest)}, lists ${latest.uncounted ? "at least " : ""}${latest.total}${f.approved.uncounted ? " drones" : ""}.`;
       const no = latest.tally.not_approved || 0, over = latest.tally.over || 0;
@@ -252,9 +263,14 @@
       else if (latest.tally.unclear) s += ` For ${latest.tally.unclear} of those, the records don't settle whether the ${body()} approved the model.`;
       const early = A.models.filter((m) => m.had_before_vote && m.state === "unclear").map((m) => m.name);
       if (early.length) s += ` ${cap(who())} already had the ${list(early)} before the ${body()} first voted on a report that names ${early.length === 1 ? "it" : "them"}.`;
+      const old = latest.tally.dropped || 0;
+      if (old) s += ` ${old} of those ${old === 1 ? "is a model" : "are models"} the list approved by then no longer had.`;
       const wanted = f.points.find((p) => p.what === "plans" && p.report === latest.id);
       if (wanted) s += ` It says ${who()} wants ${wanted.uncounted ? "at least " : ""}${wanted.total} more.`;
     }
+    // Drones of its own, for an agency whose approved list has only another agency's.
+    const plan = owner() && f.points.filter((p) => p.what === "plans" && !p.report && p.action).pop();
+    if (plan) s += ` ${cap(who())} asked for ${plan.total} of its own in ${fmt(plan.date.slice(0, 7))}, but the item was ${FATE[plan.action] || plan.action} before a vote.`;
     // Purchases the body voted for, of models its approval doesn't cover.
     const states = Object.fromEntries(A.models.map((m) => [m.id, m.state]));
     const bought = A.timeline.flatMap((t) => t.purchases || [])
@@ -276,12 +292,14 @@
   const outcomeOf = (el, o) => (el.tier === "flag" && FLAG[o]) || OUTCOME[o] || OUTCOME.not_assessed;
 
   function tallyText(el, tally) {
-    const total = Object.values(tally).reduce((a, b) => a + b, 0);
-    if (!total) return OUTCOME.not_assessed[2];
+    const all = Object.values(tally).reduce((a, b) => a + b, 0);
+    if (!all) return OUTCOME.not_assessed[2];
+    // One the question doesn't apply to is not one of the ones that could have passed.
+    const total = all - (tally.not_applicable || 0) || all;
     if (total === 1) {
       // Say which vote, since the policy may have been edited after it.
       const votes = A && el.grain === "approval_event" ? A.approval_events.filter((a) => a.adopted) : [];
-      return outcomeOf(el, Object.keys(tally)[0])[2] + (votes.length === 1 ? ` (${fmt(votes[0].adopted)} vote)` : "");
+      return outcomeOf(el, Object.keys(tally).find((k) => k !== "not_applicable") || "not_applicable")[2] + (votes.length === 1 ? ` (${fmt(votes[0].adopted)} vote)` : "");
     }
     const extra = [["partial", "partly"], ["indeterminate", "unclear"], ["not_found", "not found"]]
       .filter(([k]) => tally[k]).map(([k, w]) => `${tally[k]} ${w}`);
@@ -330,14 +348,14 @@
     const WHAT = { approval: "approved list", report: "yearly report", sought: "yearly report, to buy", plans: "staff plan", flights: "flight log", unit: "flight log", "2576a_request": "federal surplus request", proposal_response: "proposal" };
     const from = (r) => cite(r.cite, WHAT[r.what] || (r.what === "has" ? SRC_WORD[(A.sources[r.cite.source] || {}).kind] || "record" : r.what));
     const uncounted = A.models.filter((m) => !m.assessed).map((m) => m.name);
-    const word = { approved: OUTCOME.met, not_approved: OUTCOME.not_met, unclear: OUTCOME.indeterminate };
+    const word = { approved: OUTCOME.met, dropped: ["yellow", "~", "Not any more"], not_approved: OUTCOME.not_met, unclear: OUTCOME.indeterminate };
     const rows = A.models.map((m) => {
       const pic = m.photo ? `<img class="photo" loading="lazy" src="${esc(m.photo.file)}" alt="${esc(m.name)}">`
         : `<div class="photo none" title="We don't have a photo we can use"><svg class="outline" aria-hidden="true"><use href="#drone"/></svg></div>`;
       const l = m.last;
       const count = `${esc(l.n == null ? "" : l.n)}${l.matched ? "" : ` <span class="sub">${m.matched ? "counted together with another model" : "exact version not given"}</span>`}`;
       return `<tr><td class="pic">${pic}</td><td><strong>${esc(m.name)}</strong>${m.kind === "dock" && !/dock/i.test(m.name) ? ' <span class="tag">dock</span>' : ""}</td>
-        <td>${res(word[m.state])}</td>
+        <td>${res(word[m.state])}${m.owner ? `<div class="sub">belongs to ${esc(m.owner)}</div>` : ""}</td>
         <td>${fmt(m.first.date)}<div class="sub">${from(m.first)}</div></td>
         <td>${count}<div class="sub">${fmt(l.date)}, ${from(l)}</div></td>
         <td class="num">${m.policy_checked ? `${m.policy_met} of ${m.policy_checked}` : ""}</td></tr>`;
@@ -362,7 +380,7 @@
     };
     const lastVote = A.approval_events.map((a) => a.adopted || "").sort().pop() || "";
     const now = A.policy_versions.filter((p) => p.stage === "posted" && p.date > lastVote).sort((a, b) => (a.date < b.date ? 1 : -1))[0];
-    const changed = lastVote && now && unvoted.has(now.id) ? `<p>The policy ${esc(who())} posts now isn't that version. Its wording is different, and we found no vote by the ${esc(body())} on it, so the approved rules are still the ones from ${fmt(lastVote)}. <span class="small"><a href="#el-posted_policy_not_approved">See the evidence</a></span></p>` : "";
+    const changed = lastVote && now && unvoted.has(now.id) ? `<p>What ${esc(who())} posts now isn't that version. Its wording is different, and we found no vote by the ${esc(body())} on it, so the approved rules are still the ones from ${fmt(lastVote)}. <span class="small"><a href="#el-posted_policy_not_approved">See the evidence</a></span></p>` : "";
     const rows = A.policy_versions.map((p) => {
       const drones = (p.equipment_listed || []).reduce((t, l) => t + (Number.isInteger(l.quantity) ? l.quantity : 0), 0);
       return `<tr><td class="date">${fmt(p.date || p.effective)}</td><td>${esc(p.title)}${tag(p)}${[p.differs, p.notes].filter(Boolean).map((s) => `<div class="sub">${note(s)}</div>`).join("")}</td>

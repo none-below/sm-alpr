@@ -57,7 +57,7 @@ def test_docks_are_not_drones():
 
 def _over(rows, listed, states=STATES):
     air = [{"n": n, "models": models, "state": state} for n, models, state in rows]
-    rep.mark_over(air, {k: {"type": k, "quantity": q} for k, q in listed.items()}, states, CATALOG)
+    rep.mark_over(air, [{"type": k, "quantity": q} for k, q in listed.items()], states, CATALOG)
     return [u.get("over", 0) for u in air]
 
 
@@ -128,6 +128,20 @@ def test_renewal_only_models_are_marked_unclear():
     assert rep.line_state({"type": "c"}, "2023-01-01", {}, APPROVED) == "not_approved"
 
 
+def test_another_agencys_drones_and_a_dropped_model_are_marked():
+    mark = lambda ln, **kw: rep.line_state({"type": "a", **ln}, "2023-01-01", STATES, APPROVED, **kw)  # noqa: E731
+    assert mark({}, own_on={}) == "theirs"                     # the list has it, but as someone else's
+    assert mark({"owner": "SWAT"}, own_on={}) == "approved"
+    assert mark({}, own_on=APPROVED) == "approved"
+    assert mark({}, gone={"a"}) == "dropped"
+
+
+def test_an_agencys_own_drones_take_no_place_from_another_agencys():
+    air = [{"n": 2, "models": ["a"], "state": "approved"}, {"n": 2, "models": ["a"], "state": "approved", "owner": "SWAT"}]
+    rep.mark_over(air, [{"type": "a", "quantity": 1}, {"type": "a", "quantity": 5, "owner": "SWAT"}], STATES, CATALOG)
+    assert [u.get("over", 0) for u in air] == [1, 0]
+
+
 def _fleet(**more):
     return rep.fleet({
         "agency": {"governing_body": {"name": "Council"}}, "sources": [], "meetings": [{"id": "m", "date": "2023-05-02"}],
@@ -141,6 +155,10 @@ def test_one_number_for_all_the_approved_models():
     f = _fleet()
     assert (f["approved"]["total"], f["approved"]["uncounted"], f["approved"]["together"]) == (11, 0, True)
     assert [u["n"] for u in f["approved"]["units"]] == [None, None]
+    # The same when only some of the models share a count.
+    f = _fleet(policy_versions=[{"id": "p", "stage": "adopted", "equipment_total": 5, "sources": [{"source": "policy"}],
+                                 "equipment_listed": [{"as_written": "A", "type": "a"}, {"as_written": "B", "type": "b", "quantity": 3}]}])
+    assert f["approved"]["total"] == 5
 
 
 def test_what_a_report_wants_is_counted_apart():
@@ -174,6 +192,23 @@ def test_sheriff_page(built):
     state = {m["id"]: m["state"] for m in a["models"]}
     assert (state["dji-matrice-300-rtk"], state["dji-avata"], state["skydio-f10"]) == ("approved", "unclear", "not_approved")
     assert [m["id"] for m in a["models"] if m.get("had_before_vote")] == ["dji-avata"]
+
+
+def test_foster_city_page(built):
+    """The approved list is all another agency's, and its own drones never came to a vote."""
+    page = built[1]["foster-city-pd"]
+    f = page["fleet"]
+    assert (f["approved"]["total"], len(f["approved"]["units"])) == (24, 7)
+    assert {u["owner"] for u in f["approved"]["units"]} == {"the North Central Regional SWAT team (NCR SWAT)"}
+    assert [p["total"] for p in f["points"] if p["what"] == "approval"] == [4, 7, 24, 24]
+    last = next(p for p in f["points"] if p["id"] == f["latest"])
+    assert (last["total"], last["tally"]["dropped"]) == (4, 1)
+    plan = next(p for p in f["points"] if p.get("action"))
+    assert (plan["total"], plan["action"], plan["tally"]) == (3, "pulled", {"theirs": 2, "not_approved": 1})
+    assert {m["id"] for m in page["models"] if m["state"] == "dropped"} == {"dji-matrice-210", "dji-matrice-300-rtk"}
+    # The SWAT team had this one before the vote on a report naming it, not the department.
+    thermal = next(m for m in page["models"] if m["id"] == "dji-mavic-3-thermal")
+    assert thermal["state"] == "unclear" and "had_before_vote" not in thermal
 
 
 def test_every_cited_source_is_shipped(built):
@@ -270,7 +305,7 @@ def test_page_has_analytics_and_csp():
     page = (ROOT / "docs" / "ab481_report.html").read_text()
     assert "Content-Security-Policy" in page and "gc.zgo.at/count.js" in page
     js = (ROOT / "docs" / "js" / "ab481_report.js").read_text()
-    for state in ("approved", "over", "not_approved", "unclear", "unstated", "before"):
+    for state in ("approved", "over", "dropped", "theirs", "not_approved", "unclear", "unstated", "before"):
         assert f'id="b-{state}"' in page and re.search(rf"^    {state}: ", js, re.M), state
 
 

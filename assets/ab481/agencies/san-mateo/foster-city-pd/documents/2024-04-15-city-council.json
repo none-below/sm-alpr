@@ -1,0 +1,62 @@
+{
+  "schema": "ab481-document/1",
+  "meeting": {
+    "id": "2024-04-15-city-council",
+    "body": "City Council",
+    "date": "2024-04-15",
+    "type": "regular",
+    "portal_meeting": "1074",
+    "items": [
+      {
+        "item": "6.2",
+        "title": "A Resolution of the City Council of the City of Foster City Renewing Ordinance No. 647 Regarding Police Department Acquisition and Use of Military Equipment Pursuant to Assembly Bill 481 and Government Code Section 7070 Et Seq. and Approving the Military Equipment Use Policy",
+        "on_consent": true
+      }
+    ]
+  },
+  "documents": [
+    {
+      "id": "2024-04-15-minutes",
+      "kind": "minutes",
+      "title": "Council minutes, April 15, 2024",
+      "date": "2024-04-15",
+      "url": "https://fostercity.primegov.com/Public/CompiledDocument?meetingTemplateId=5477&compileOutputType=1",
+      "archive": {
+        "sha256": "98c4251efc6db385522eb114967b0d00eaa4ec3a6d1c8132bac3cb29f61a514c",
+        "fetched": "2026-12-25",
+        "no_picture": [2]
+      }
+    }
+  ],
+  "says": {
+    "renewal_events": [
+      {
+        "id": "renew-2024",
+        "meeting": "2024-04-15-city-council",
+        "item": "6.2",
+        "instrument": "resolution",
+        "number": "2024-25",
+        "result": "renewed",
+        "vote": "5-0",
+        "annual_report": "report-2023",
+        "types_named": [],
+        "cites": [{"page": 2, "quote": "City Resolution No. 2024-25"}],
+        "notes": "Passed in one vote with other items (the consent calendar)."
+      }
+    ],
+    "approval_events": [
+      {
+        "id": "approve-2024",
+        "kind": "amendment",
+        "policy_version": "p709-2024",
+        "instrument": "resolution",
+        "number": "2024-25",
+        "adopted": "2024-04-15",
+        "vote": "5-0",
+        "hearings": [{"meeting": "2024-04-15-city-council", "item": "6.2", "action": "adopted"}],
+        "cites": [{"page": 2, "quote": "City Resolution No. 2024-25"}],
+        "notes": "The same vote renewed the ordinance and approved the policy with a new drone list. The list dropped the Matrice 210 and added the Matrice 300 and Matrice 30."
+      }
+    ]
+  }
+}

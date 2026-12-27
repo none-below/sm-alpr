@@ -1,0 +1,44 @@
+{
+  "schema": "ab481-document/1",
+  "meeting": {
+    "id": "2023-05-01-city-council",
+    "body": "City Council",
+    "date": "2023-05-01",
+    "type": "regular",
+    "portal_meeting": "963",
+    "items": [
+      {
+        "item": "10.1",
+        "title": "A Resolution of the City of Foster City Renewing Ordinance No. 647 Regarding Police Department Acquisition and Use of Military Equipment Pursuant to Assembly Bill 481 and Government Code Section 7070 Et Seq. and Approving the Military Equipment Use Policy",
+        "on_consent": false
+      }
+    ]
+  },
+  "documents": [
+    {
+      "id": "2023-05-01-minutes",
+      "kind": "minutes",
+      "title": "Council minutes, May 1, 2023",
+      "date": "2023-05-01",
+      "url": "https://fostercity.primegov.com/Public/CompiledDocument?meetingTemplateId=4861&compileOutputType=1",
+      "archive": {"sha256": "e76562b492fb13deea521450382ec6654bda9671c95507b9270e1488bc09a1ac", "fetched": "2026-12-25"}
+    }
+  ],
+  "says": {
+    "renewal_events": [
+      {
+        "id": "renew-2023",
+        "meeting": "2023-05-01-city-council",
+        "item": "10.1",
+        "instrument": "resolution",
+        "number": "2023-44",
+        "result": "renewed",
+        "vote": "5-0",
+        "annual_report": "report-2022",
+        "types_named": [],
+        "cites": [{"page": 7, "quote": "adopting City Resolution No. 2023-44"}],
+        "notes": "Voted on by itself after a staff presentation and discussion. The equipment list and the policy were the same as in 2022."
+      }
+    ]
+  }
+}
