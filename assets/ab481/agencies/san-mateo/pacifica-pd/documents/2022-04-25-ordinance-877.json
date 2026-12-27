@@ -1,0 +1,49 @@
+{
+  "schema": "ab481-document/1",
+  "document": {
+    "id": "2022-04-25-ordinance-877",
+    "kind": "ordinance",
+    "title": "Ordinance No. 877-C.S. with Policy 705 as Exhibit A",
+    "date": "2022-04-25",
+    "url": "https://www.cityofpacifica.org/government/city-council/city-council-ordinances",
+    "archive": {"sha256": "36de5bf970269255d1bf53aba6f8e3425c0612018d0c21db283b2a8487d989e5", "fetched": "2026-12-25"},
+    "notes": "The signed copy, linked from the City's list of ordinances."
+  },
+  "says": {
+    "policy_versions": [
+      {
+        "id": "p705-2022",
+        "stage": "adopted",
+        "title": "Policy 705, Military Equipment, 2022",
+        "number": "Policy 705",
+        "date": "2022-04-25",
+        "effective": "2022-05-25",
+        "approved_by": "approve-2022",
+        "cites": [
+          {"page": 3},
+          {"page": 4}
+        ],
+        "notes": "Its equipment list (pp. 4-9) has no drones. It tells agencies that come here on a mutual aid call to follow their own policies."
+      }
+    ],
+    "approval_events": [
+      {
+        "id": "approve-2022",
+        "kind": "initial",
+        "policy_version": "p705-2022",
+        "instrument": "ordinance",
+        "number": "877-C.S.",
+        "adopted": "2022-04-25",
+        "vote": "4-0 (Beckmeyer absent)",
+        "hearings": [
+          {"meeting": "2022-04-11-city-council", "item": "15", "action": "introduced"},
+          {"meeting": "2022-04-25-city-council", "item": "6", "action": "adopted"}
+        ],
+        "cites": [
+          {"page": 2, "quote": "Pacifica Police Department’s Lexipol Policy 705 “Military Equipment” is hereby approved and adopted as set forth in Exhibit A attached hereto."}
+        ],
+        "notes": "The list it approved has no drones."
+      }
+    ]
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "schema": "ab481-findings/1",
+  "results": [
+    {
+      "element": "policy_type_description",
+      "subject": {"type": "dji-phantom-4-pro-v2"},
+      "outcome": "met",
+      "evidence": [{"source": "2025-10-27-policy-705", "page": 127}],
+      "checked": "2026-12-26"
+    },
+    {
+      "element": "policy_quantity_sought",
+      "subject": {"type": "dji-phantom-4-pro-v2"},
+      "outcome": "not_met",
+      "evidence": [
+        {"source": "2025-10-27-policy-705", "page": 127, "quote": "Quantity Owned: 7 owned by Daly City PD"}
+      ],
+      "checked": "2026-12-26",
+      "notes": "It gives one number, 7, for three models together, not one for each."
+    },
+    {
+      "element": "policy_capabilities",
+      "subject": {"type": "dji-phantom-4-pro-v2"},
+      "outcome": "met",
+      "evidence": [{"source": "2025-10-27-policy-705", "page": 127}],
+      "checked": "2026-12-26"
+    },
+    {
+      "element": "policy_lifespan",
+      "subject": {"type": "dji-phantom-4-pro-v2"},
+      "outcome": "met",
+      "facts": {"text": "Approximately 5 years", "per_type": true},
+      "evidence": [
+        {"source": "2025-10-27-policy-705", "page": 127, "quote": "Lifespan: Approximately 5 years"}
+      ],
+      "checked": "2026-12-26"
+    },
+    {
+      "element": "policy_manufacturer_description",
+      "subject": {"type": "dji-phantom-4-pro-v2"},
+      "outcome": "met",
+      "evidence": [{"source": "2025-10-27-policy-705", "page": 127}],
+      "checked": "2026-12-26"
+    },
+    {
+      "element": "policy_authorized_uses",
+      "subject": {"type": "dji-phantom-4-pro-v2"},
+      "outcome": "met",
+      "evidence": [
+        {"source": "2025-10-27-policy-705", "page": 127, "quote": "Current uses for the UAS include traffic collision investigations"},
+        {"source": "2025-10-27-policy-705", "page": 128}
+      ],
+      "checked": "2026-12-26"
+    },
+    {
+      "element": "policy_fiscal_impact",
+      "subject": {"type": "dji-phantom-4-pro-v2"},
+      "outcome": "met",
+      "facts": {"initial_cost": "none", "annual_cost": "none; owned by another agency"},
+      "evidence": [
+        {"source": "2025-10-27-policy-705", "page": 128, "quote": "None. Equipment owned, maintained, and operated by another agency"}
+      ],
+      "checked": "2026-12-26"
+    },
+    {
+      "element": "policy_legal_rules",
+      "subject": {"type": "dji-phantom-4-pro-v2"},
+      "outcome": "partial",
+      "evidence": [
+        {"source": "2025-10-27-policy-705", "page": 128, "quote": "The use of unmanned, remotely piloted, powered ground vehicles potentially involves privacy considerations."}
+      ],
+      "checked": "2026-12-26",
+      "notes": "The rules in this entry are written for ground vehicles, not drones. They cover privacy and don't mention FAA rules."
+    },
+    {
+      "element": "policy_training",
+      "subject": {"type": "dji-phantom-4-pro-v2"},
+      "outcome": "partial",
+      "facts": {"part_107": false},
+      "evidence": [
+        {"source": "2025-10-27-policy-705", "page": 128, "quote": "None. Equipment owned, maintained, and operated by DCPD SWAT."}
+      ],
+      "checked": "2026-12-26",
+      "notes": "It says training isn't needed because another agency runs these drones. It doesn't say what training that agency's pilots have."
+    }
+  ]
+}

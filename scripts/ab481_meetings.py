@@ -31,8 +31,9 @@ What it does:
 
 A portal that isn't on PrimeGov, or refuses scripts, or a body that changed portals: give
 --list a file of meetings made another way (scripts/legistar_wayback.py writes one from the
-Internet Archive's captures) in place of --city and --committee. Its meetings' texts come from --mirror
-only; nothing is downloaded.
+Internet Archive's captures, scripts/iqm2_meetings.py from an IQM2 calendar) in place of --city and
+--committee, or one file for each portal. Its meetings' texts come from --mirror only; nothing is
+downloaded.
 
 Writes one JSON file per run (default
 assets/ab481/meeting_searches/<portal>/<run date>_<body>.json). The agency
@@ -83,6 +84,7 @@ MONTHS = "January|February|March|April|May|June|July|August|September|October|No
 APPROVE = re.compile(r"approv\w*\s+(?:of\s+)?the\s+[^.:]{0,60}?minutes\b[^.:]{0,60}?(?:of|:)\s+(.{0,420}?)(?:\.\s|CEQA|BUDGET|RECOMMENDATION|\n\s*\n)", re.I | re.S)
 OTHER_BODY = re.compile(r"\b(?:commission|board|committee|authority|agency)\b", re.I)
 DATE_IN = re.compile(rf"({MONTHS})\s+(\d{{1,2}})(?:\s*,\s*(\d{{4}}))?", re.I)
+NUMERIC_DATE = re.compile(r"\b(\d{1,2})[-/](\d{1,2})[-/](\d{4})\b")  # "Minutes of 11-28-2022 Regular Meeting"
 
 
 def term_regex(term: str) -> re.Pattern:
@@ -160,6 +162,27 @@ def fetch_text(city: str, template_id: int, name: str, cache: Path) -> tuple[str
     return None, None, sha
 
 
+def in_words(m: re.Match) -> str:
+    """11-28-2022 as "November 28, 2022", which DATE_IN reads."""
+    month = int(m.group(1))
+    return f"{MONTHS.split('|')[month - 1]} {m.group(2)}, {m.group(3)}" if 1 <= month <= 12 else m.group(0)
+
+
+def read_lists(paths: list[Path]) -> tuple[list[dict], list[dict]]:
+    """The meetings of every --list file, for a body that changed portals. The old portal's
+    calendar can keep rows for meetings held after the move, with no documents: those are
+    dropped when another list has a meeting that day."""
+    lists = [json.loads(p.read_text()) for p in paths]
+    fetched = [f for x in lists for f in x["listed_from"]]
+    rows = []
+    for i, x in enumerate(lists):
+        elsewhere = {m["date"] for j, y in enumerate(lists) if j != i for m in y["meetings"] if m["documents"]}
+        rows += [m for m in x["meetings"] if m["documents"] or m["date"] not in elsewhere]
+    if len({m["id"] for m in rows}) != len(rows):
+        sys.exit("--list: two lists use the same meeting id")
+    return sorted(rows, key=lambda m: (m["date"], m.get("time") or "", m["id"])), fetched
+
+
 def approved_dates(text: str, meeting_date: str, own: re.Pattern | None = None) -> set[str]:
     """Meeting dates whose minutes this agenda approves. Minutes are always of an
     earlier meeting, so a date that would fall after this one is read a year back
@@ -171,7 +194,7 @@ def approved_dates(text: str, meeting_date: str, own: re.Pattern | None = None) 
     for m in (own or APPROVE).finditer(text):
         if not own and OTHER_BODY.search(m.group(0)):
             continue  # a commission's minutes printed in the packet, not the body's
-        span = m.group(1)
+        span = NUMERIC_DATE.sub(in_words, m.group(1))
         hits = list(DATE_IN.finditer(span))
         for i, h in enumerate(hits):
             # "May 6, May 20, and June 3, 2024": a bare date takes the next year printed after it.
@@ -210,7 +233,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--city", help="PrimeGov subdomain, e.g. sanmateo")
     ap.add_argument("--committee", type=int, help="PrimeGov committeeId of the governing body")
-    ap.add_argument("--list", type=Path, help="a meeting list made by another tool, instead of PrimeGov's")
+    ap.add_argument("--list", type=Path, nargs="+", help="meeting lists made by another tool, instead of PrimeGov's")
     ap.add_argument("--body", required=True, help='e.g. "City Council"')
     ap.add_argument("--portal", required=True, help="id in assets/meeting_portals.json, e.g. san-mateo-ca")
     ap.add_argument("--mirror", required=True, type=Path, help="primegov_packets.py folder for the city")
@@ -241,8 +264,7 @@ def main() -> int:
     years = range(int(lo[:4]), int(hi[:4]) + 1)
     # A year early and late, so the minutes chain sees the meetings either side of the window.
     if a.list:
-        given = json.loads(a.list.read_text())
-        listed, fetched = given["meetings"], given["listed_from"]
+        listed, fetched = read_lists(a.list)
         a.no_fetch = True
     else:
         listed, fetched = list_meetings(a.city, a.committee, range(years.start - 1, years.stop + 1),
@@ -289,11 +311,13 @@ def main() -> int:
         m["_agenda"], m["_minutes"] = agenda, minutes
         rows.append(m)
 
-    # Draft minutes inside a later packet stand in for missing standalone minutes.
+    # Draft minutes inside a later packet stand in for missing standalone minutes. An agenda
+    # only names the minutes it approves, so it takes the packet's text.
     by_id = {r["id"]: r for r in rows}
     for r in rows:
         if r["minutes_text"] is None:
-            later = [i for i in approvals.get(r["date"], []) if by_id[i]["date"] > r["date"]]
+            later = [i for i in approvals.get(r["date"], [])
+                     if by_id[i]["date"] > r["date"] and "packet" in by_id[i]["agenda_text"]]
             if later:
                 r["minutes_text"] = f"draft in packet of meeting {later[0]}"
 

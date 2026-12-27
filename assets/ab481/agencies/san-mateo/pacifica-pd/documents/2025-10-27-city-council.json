@@ -1,0 +1,62 @@
+{
+  "schema": "ab481-document/1",
+  "meeting": {
+    "id": "2025-10-27-city-council",
+    "body": "City Council",
+    "date": "2025-10-27",
+    "type": "regular",
+    "portal_meeting": "1690",
+    "items": [
+      {"item": "7", "title": "2024 Annual Military Equipment Use Report and renewal of Military Equipment Use Policy", "on_consent": true}
+    ]
+  },
+  "documents": [
+    {
+      "id": "2025-10-27-minutes",
+      "kind": "minutes",
+      "title": "Council minutes, October 27, 2025",
+      "date": "2025-10-27",
+      "url": "https://pacificacityca.iqm2.com/Citizens/FileOpen.aspx?Type=15&ID=2509&Inline=True",
+      "archive": {
+        "sha256": "000d509d94bcbd91af823fceb3b0fc8583df601716b8f1d7c688e4f46b1a04c3",
+        "fetched": "2026-12-25",
+        "no_picture": [4]
+      }
+    }
+  ],
+  "says": {
+    "renewal_events": [
+      {
+        "id": "renew-2025",
+        "meeting": "2025-10-27-city-council",
+        "item": "7",
+        "instrument": "resolution",
+        "result": "renewed",
+        "vote": "5-0",
+        "annual_report": "report-2024",
+        "types_named": [],
+        "cites": [
+          {"page": 3},
+          {"page": 4, "quote": "renewing Ordinance No. 896 and the adoption of the Military Equipment Use Policy (Policy 705)"}
+        ],
+        "notes": "Passed in one vote with other items (the consent calendar)."
+      }
+    ],
+    "approval_events": [
+      {
+        "id": "approve-2025",
+        "kind": "amendment",
+        "policy_version": "p705-2025",
+        "instrument": "resolution",
+        "adopted": "2025-10-27",
+        "vote": "5-0",
+        "hearings": [{"meeting": "2025-10-27-city-council", "item": "7", "action": "adopted"}],
+        "cites": [
+          {"page": 3},
+          {"page": 4, "quote": "renewing Ordinance No. 896 and the adoption of the Military Equipment Use Policy (Policy 705)"}
+        ],
+        "notes": "The same vote renewed the ordinance and took in a new version of the policy. It is the first one the Council approved that lists drones of Pacifica's own. The staff report doesn't say the list changed."
+      }
+    ]
+  }
+}

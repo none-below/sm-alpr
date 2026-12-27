@@ -1,0 +1,46 @@
+{
+  "schema": "ab481-document/1",
+  "meeting": {
+    "id": "2026-10-12-city-council",
+    "body": "City Council",
+    "date": "2026-10-12",
+    "type": "regular",
+    "portal_meeting": "191",
+    "items": [
+      {"item": "8", "title": "2025 Annual Military Equipment Use Report and Renewal of Military Equipment Use Policy", "on_consent": true}
+    ],
+    "notes": "The Council was to approve these minutes on 12/9/2026. We have no record yet that it did."
+  },
+  "documents": [
+    {
+      "id": "2026-10-12-minutes",
+      "kind": "minutes",
+      "title": "Council minutes, October 12, 2026 (Attachment A to item 2 in the December 9, 2026 packet)",
+      "date": "2026-10-12",
+      "url": "https://pacificacityca.primegov.com/Public/CompiledDocument?meetingTemplateId=1233&compileOutputType=1",
+      "archive": {
+        "sha256": "5b88a12c902ea275a12a4ba897d1d427ad557a84669c131f4d1cb8ce9484d609",
+        "fetched": "2026-12-25",
+        "no_picture": [20]
+      }
+    }
+  ],
+  "says": {
+    "renewal_events": [
+      {
+        "id": "renew-2026",
+        "meeting": "2026-10-12-city-council",
+        "item": "8",
+        "instrument": "resolution",
+        "result": "renewed",
+        "vote": "5-0",
+        "annual_report": "report-2025",
+        "types_named": [],
+        "cites": [
+          {"page": 20, "quote": "Renewing Ordinance No. 896, and the adoption of the Military Equipment Use Policy"}
+        ],
+        "notes": "Passed in one vote with other items (the consent calendar), with the policy text approved in 2025."
+      }
+    ]
+  }
+}

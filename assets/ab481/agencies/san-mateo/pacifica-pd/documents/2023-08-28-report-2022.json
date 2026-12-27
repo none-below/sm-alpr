@@ -1,0 +1,48 @@
+{
+  "schema": "ab481-document/1",
+  "document": {
+    "id": "2023-08-28-report-2022",
+    "kind": "annual_report",
+    "title": "Military Equipment Use Annual Report 2022 (Attachment A to item 6)",
+    "date": "2023-08-28",
+    "url": "https://pacificacityca.iqm2.com/Citizens/FileOpen.aspx?Type=1&ID=1488&Inline=True",
+    "meeting": "2023-08-28-city-council",
+    "item": "6",
+    "archive": {"sha256": "517116ec96c638af04f966be804839a2b6beb2f3f7396fe341937742dfdf2c56", "fetched": "2026-12-25"},
+    "notes": "The same report as file 15095 on the City's website, except for one table row that isn't about drones."
+  },
+  "says": {
+    "annual_reports": [
+      {
+        "id": "report-2022",
+        "year": 2022,
+        "submitted": {"meeting": "2023-08-28-city-council", "item": "6"},
+        "equipment_reported": [
+          {"as_written": "Matrice 210: The DJI Matrice 210", "type": "dji-matrice-210", "category": "c1", "owner": "the San Bruno Police Department", "page": 283}
+        ],
+        "complaints": {"page": 272, "quote": "The City has not received any complaints, audits, or policy violations regarding the use or acquisition of the equipment."},
+        "audits_violations": {"page": 291, "quote": "All military equipment operated and maintained in this report were accounted for during this period."},
+        "cites": [
+          {"page": 276},
+          {"page": 283, "quote": "Quantity Owned/Sought: None (owned by SBPD)"}
+        ]
+      }
+    ],
+    "deployments": [
+      {
+        "id": "san-bruno-2022",
+        "by": "San Bruno Police Department",
+        "from": "2022-01-01",
+        "to": "2022-12-31",
+        "count": 5,
+        "equipment": [
+          {"as_written": "The DJI Matrice 210", "type": "dji-matrice-210", "category": "c1", "owner": "the San Bruno Police Department", "page": 276}
+        ],
+        "cites": [
+          {"page": 276, "quote": "The Pacifica PD utilized San Bruno PD’s (SBPD) UAS/Drones on five separate occasions in 2022."}
+        ],
+        "notes": "San Bruno's drones, flown here for Pacifica. The report gives no dates."
+      }
+    ]
+  }
+}

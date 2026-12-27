@@ -1,0 +1,96 @@
+{
+  "schema": "ab481-document/1",
+  "document": {
+    "id": "2025-10-27-staff-annual-report",
+    "kind": "staff_report",
+    "title": "Staff report on the 2024 report and the yearly renewal",
+    "date": "2025-10-27",
+    "url": "https://pacificacityca.iqm2.com/Citizens/FileOpen.aspx?Type=1&ID=1612&Inline=True",
+    "meeting": "2025-10-27-city-council",
+    "item": "7",
+    "archive": {"sha256": "435e7b606521a4e559558b770202197936417a6810255276d6c1398b55cde277", "fetched": "2026-12-25"},
+    "notes": "It says the 2024 report was on the department's website from 9/8/2025 and went to the Council on 9/15/2025. The resolution, pp. 80-81, is unsigned and has no number."
+  },
+  "says": {
+    "annual_reports": [
+      {
+        "id": "report-2024",
+        "sent": "2025-09-15",
+        "community_meeting": "2025-09-10-community-meeting",
+        "cites": [
+          {"page": 77, "quote": "submitted the 2024 Annual Military Equipment Use Report to the Pacifica City Council on September 15, 2025"}
+        ]
+      }
+    ],
+    "equipment_events": [
+      {
+        "id": "dji-order-2024",
+        "kind": "purchase",
+        "date": "2024-11",
+        "date_basis": "estimated",
+        "canceled": true,
+        "vendor": "Axon Enterprise",
+        "equipment": [
+          {
+            "as_written": "two (2) Unmanned Aerial Systems (UAS/drones) manufactured by DJI",
+            "type": null,
+            "could_be": ["dji-matrice-30t"],
+            "category": "c1",
+            "page": 78,
+            "notes": "The report from October 2024 names the two models."
+          },
+          {
+            "as_written": "two (2) Unmanned Aerial Systems (UAS/drones) manufactured by DJI",
+            "type": null,
+            "could_be": ["dji-mavic-3-thermal"],
+            "category": "c1",
+            "page": 78,
+            "notes": "The report from October 2024 names the two models."
+          }
+        ],
+        "cites": [{"page": 78, "quote": "the prior order for the DJI drones was canceled"}],
+        "notes": "We don't have the order or its date. The City says it followed the Council's October 2024 vote, so it is dated to the month after. U.S. Customs held up the drones and the City canceled."
+      },
+      {
+        "id": "x10-purchase-2025",
+        "kind": "purchase",
+        "date": "2025-09",
+        "date_basis": "estimated",
+        "vendor": "Axon Enterprise",
+        "amount": 74934.72,
+        "funding": "The policy and the reports say S.L.E.S. (fund 7), a state law enforcement fund. The staff report says a federal COPS grant, and about $71,000.",
+        "equipment": [
+          {
+            "as_written": "two (2) replacement drones from Skydio",
+            "type": null,
+            "could_be": ["skydio-x10"],
+            "category": "c1",
+            "quantity": 2,
+            "page": 78,
+            "notes": "The report and the policy in the same packet name the X10."
+          }
+        ],
+        "cites": [
+          {"page": 78, "quote": "The Department subsequently purchased two (2) replacement drones from Skydio"}
+        ],
+        "notes": "We don't have the contract. The date is the latest it could be: the City's file with the 2024 report, dated 9/5/2025, says the purchase had been made. The policy says “2 purchased in 2024”, and the report says it came after months of delay to an order placed after October 2024."
+      }
+    ],
+    "deployments": [
+      {
+        "id": "san-bruno-2024",
+        "by": "San Bruno Police Department",
+        "from": "2024-02-01",
+        "to": "2024-11-22",
+        "count": 4,
+        "equipment": [
+          {"as_written": "San Bruno Police Department’s Drone Team", "type": null, "category": "c1", "owner": "the San Bruno Police Department", "page": 76}
+        ],
+        "cites": [
+          {"page": 76, "quote": "The department requested mutual aid support from the San Bruno Police Department’s Drone Team on four (4) occasions in 2024."}
+        ],
+        "notes": "San Bruno's drones, flown here for Pacifica on 2/1, 2/25, 7/8 and 11/22/2024."
+      }
+    ]
+  }
+}

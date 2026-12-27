@@ -1,0 +1,52 @@
+{
+  "schema": "ab481-document/1",
+  "document": {
+    "id": "2023-09-11-ordinance-892",
+    "kind": "ordinance",
+    "title": "Ordinance No. 892-C.S.",
+    "date": "2023-09-11",
+    "url": "https://www.cityofpacifica.org/government/city-council/city-council-ordinances",
+    "archive": {"sha256": "ddee63ab5fca8ee8b2b1c5097e55c781cd091c46dd679e82f7de388f501e69b3", "fetched": "2026-12-25"},
+    "notes": "A scan with no text, read by eye. The unsigned text is in the 8/28/2023 packet, pp. 263-265."
+  },
+  "says": {
+    "approval_events": [
+      {
+        "id": "approve-2023",
+        "kind": "amendment",
+        "policy_version": "p705-2023",
+        "instrument": "ordinance",
+        "number": "892-C.S.",
+        "adopted": "2023-09-11",
+        "vote": "5-0",
+        "hearings": [
+          {"meeting": "2023-08-28-city-council", "item": "6", "action": "introduced"},
+          {"meeting": "2023-09-11-city-council", "item": "6", "action": "adopted"}
+        ],
+        "cites": [
+          {"page": 2},
+          {"page": 3}
+        ],
+        "notes": "It adopts the policy as found on the department's website. The text the Council had was three pages with no equipment list."
+      }
+    ],
+    "renewal_events": [
+      {
+        "id": "renew-2023",
+        "meeting": "2023-09-11-city-council",
+        "item": "6",
+        "instrument": "ordinance",
+        "number": "892-C.S.",
+        "result": "renewed",
+        "vote": "5-0",
+        "annual_report": "report-2022",
+        "types_named": [],
+        "cites": [
+          {"page": 2},
+          {"page": 3}
+        ],
+        "notes": "Passed in one vote with other items (the consent calendar)."
+      }
+    ]
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "schema": "ab481-document/1",
+  "document": {
+    "id": "2024-10-14-staff-ordinance",
+    "kind": "staff_report",
+    "title": "Staff report on renewing the military equipment ordinance, with the 2023 report",
+    "date": "2024-10-14",
+    "url": "https://pacificacityca.iqm2.com/Citizens/FileOpen.aspx?Type=1&ID=1553&Inline=True",
+    "meeting": "2024-10-14-city-council",
+    "item": "14",
+    "archive": {"sha256": "931b15e50c27c5127d74c4ca6ccbd7e935c63e05ed10b4bf0785ee2a5b64d877", "fetched": "2026-12-25"},
+    "notes": "It says the 2023 report was on the department's website and went to the Council on 8/8/2024. It asks for two DJI drones from Axon for about $61,000, to be paid from a Department of Justice COPS grant, and says the City Manager will sign the contract."
+  },
+  "says": {
+    "annual_reports": [
+      {
+        "id": "report-2023",
+        "released": "2024-08-08",
+        "sent": "2024-08-08",
+        "community_meeting": "2024-08-20-community-meeting",
+        "cites": [
+          {"page": 162, "quote": "submitted the 2023 Annual Military Equipment Use Report to the Pacifica City Council on August 8, 2024"}
+        ]
+      }
+    ],
+    "deployments": [
+      {
+        "id": "san-bruno-2023",
+        "by": "San Bruno Police Department",
+        "from": "2023-01-19",
+        "to": "2023-04-10",
+        "count": 3,
+        "equipment": [
+          {"as_written": "UAS, San Bruno PD", "type": null, "category": "c1", "owner": "the San Bruno Police Department", "page": 162}
+        ],
+        "cites": [
+          {"page": 162, "quote": "Officers immediately requested assistance from San Bruno PD, who responded and deployed their UAS to search the extensive beach area."}
+        ],
+        "notes": "San Bruno's drones, flown here for Pacifica on 1/19, 1/20 and 4/10/2023: two searches along the coast, and one at a home where officers had gone to arrest someone."
+      },
+      {
+        "id": "daly-city-2023",
+        "by": "Daly City Police Department",
+        "from": "2023-12-21",
+        "to": "2023-12-21",
+        "count": 1,
+        "equipment": [
+          {"as_written": "UAS, Daly City PD", "type": null, "category": "c1", "owner": "the Daly City Police Department", "page": 162}
+        ],
+        "cites": [
+          {"page": 162, "quote": "Daly City PD responded and deployed their UAS to assist in searching for the outstanding suspect."}
+        ],
+        "notes": "Daly City's drone, flown here for Pacifica in the search for a homicide suspect."
+      }
+    ]
+  }
+}

@@ -193,6 +193,20 @@ def test_approval_of_another_agencys_equipment_is_not_for_buying_your_own():
                    "acquisition_after_approval", "buy") == "met"
 
 
+def test_approval_of_your_own_is_not_for_another_agencys():
+    """A drone listed as one agency's doesn't cover the same model flown here by a third."""
+    flown = [{"id": "f", "from": "2023-05-01", "to": "2023-05-01", "equipment": [line("a", owner="Bay PD")],
+              "sources": [{"source": "invoice"}]}]
+    rec = lists([line("a")])
+    rec["deployments"] = flown
+    assert outcome(rec, "use_within_approval", "f") is None       # not a flight nobody approved, so no finding by itself
+    rec["deployments"] = [{**flown[0], "equipment": [line("b", owner="Bay PD")]}]
+    assert outcome(rec, "use_within_approval", "f") == "not_met"
+    rec["deployments"][0]["by"] = "Bay PD"                        # another agency's own flight is scored on its own page
+    assert outcome(rec, "use_within_approval", "f") is None
+    assert ("policy_approved", "b") not in calc(rec)
+
+
 def test_a_new_list_replaces_the_one_before():
     rec = lists([line("a"), line("b")], [line("b", 3)])
     assert {k[0]: ln["quantity"] for k, ln in fnd.policy_list(rec, "2022-12-31").items()} == {"a": 1, "b": 1}
@@ -238,6 +252,16 @@ def test_report_on_time(dates, want):
     assert [(r["facts"]["days"], r["outcome"]) for r in got] == want
 
 
+def test_report_sent_before_the_meeting():
+    """A report the agency says it sent earlier is timed from that day, on that record's word."""
+    said = {"source": "invoice", "page": 3}
+    rec = record(meetings=[{"id": "m", "date": "2023-08-28", "sources": ["invoice"]}],
+                 annual_reports=[{"id": "r", "year": 2022, "submitted": {"meeting": "m"}, "sent": "2023-04-20",
+                                  "said_by": {"sent": said}, "sources": [{"source": "invoice"}]}])
+    got = calc(rec)["report_on_time", "r"]
+    assert (got["facts"]["days"], got["outcome"], got["evidence"]) == (353, "met", [said])
+
+
 @pytest.mark.parametrize("instrument,want", [("ordinance", "met"), ("urgency_ordinance", "met"), ("resolution", "not_met"), ("unknown", "indeterminate")])
 def test_approval_by_ordinance(instrument, want):
     assert outcome(record(instrument=instrument), "approval_by_ordinance", "ok") == want
@@ -247,6 +271,8 @@ def test_approval_by_ordinance(instrument, want):
     ([line("a", 2)], "met"),
     ([line("a", 2), line(None, 3)], "partial"),
     ([line("a", "several")], "not_met"),
+    ([line("a", None, quantity_together=3), line("b", None, quantity_together=3)], "not_met"),    # not a count for each
+    ([line("a", 2), line("b", None, owner="Bay PD")], "met"),   # how many another agency has isn't asked
     ([], None),
 ])
 def test_report_quantity_possessed(lines, want):
@@ -270,6 +296,14 @@ def test_a_report_is_checked_against_the_other_records():
     # A line that might be the missing model isn't proof it was left out, on either side.
     assert "leaves out" not in reported(line(None, could_be=["a", "b"]), events=[event("2024-06-01", line("b"), kind="delivery")])["notes"]
     assert reported(line("a"), events=[event("2024-06-01", line(None, could_be=["b", "c"]), kind="delivery")])["outcome"] == "met"
+
+
+def test_a_canceled_order_is_not_missing_from_the_report():
+    order = event("2023-12-09", line("b"), kind="contract")
+    assert "doesn't list the Acme B" in reported(line("a"), events=[order])["notes"]
+    order["canceled"] = True
+    assert not reported(line("a"), events=[order]).get("notes")
+    assert outcome(record([order]), "acquisition_after_approval", "buy") == "not_met"   # it was still ordered without approval
 
 
 @pytest.mark.parametrize("on,kind,says", [

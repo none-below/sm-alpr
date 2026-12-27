@@ -1,0 +1,42 @@
+{
+  "schema": "ab481-document/1",
+  "document": {
+    "id": "2026-10-27-policy-705-posted",
+    "kind": "policy",
+    "title": "Policy 705, Military Equipment, on the City's website from October 27, 2026",
+    "date": "2026-10-27",
+    "url": "https://www.cityofpacifica.org/home/showpublisheddocument/24058",
+    "found_at": "https://www.cityofpacifica.org/departments/police/transparency",
+    "archive": {"sha256": "2a079bd96faca00f76f800eaf919fc4eb27d07664a723180628d6ab26e08ba0e", "fetched": "2026-12-25"},
+    "notes": "File 24058. The page linked it on 12/3/2026."
+  },
+  "says": {
+    "policy_versions": [
+      {
+        "id": "p705-2026-posted",
+        "stage": "posted",
+        "title": "Policy 705, as posted in October 2026",
+        "number": "Policy 705",
+        "date": "2026-10-27",
+        "lexipol_release": "2026-10-27",
+        "equipment_listed": [
+          {"as_written": "(2) The Skydio X10", "type": "skydio-x10", "category": "c1", "quantity": 2, "page": 13},
+          {"as_written": "DJI Matrice 300", "type": "dji-matrice-300-rtk", "category": "c1", "owner": "the San Bruno Police Department", "quantity_together": 3, "page": 16},
+          {"as_written": "DJI Mavic II Enterprise", "type": "dji-mavic-2-enterprise", "category": "c1", "owner": "the San Bruno Police Department", "quantity_together": 3, "page": 16},
+          {"as_written": "Skydio X10", "type": "skydio-x10", "category": "c1", "owner": "the South San Francisco Police Department", "quantity_together": 14, "page": 17},
+          {"as_written": "DJI Mavic 3T", "type": "dji-mavic-3-thermal", "category": "c1", "owner": "the South San Francisco Police Department", "quantity_together": 14, "page": 17},
+          {"as_written": "DJI Phantom 4 Pro V2", "type": "dji-phantom-4-pro-v2", "category": "c1", "owner": "the Daly City Police Department", "quantity_together": 21, "page": 18},
+          {"as_written": "Loki MkII", "type": "sky-hero-loki-mk2", "category": "c1", "owner": "the Daly City Police Department", "quantity_together": 21, "page": 18},
+          {"as_written": "Skydio X10", "type": "skydio-x10", "category": "c1", "owner": "the Daly City Police Department", "quantity_together": 21, "page": 18}
+        ],
+        "cites": [
+          {"page": 13, "quote": "Quantity Owned: 2 Owned (Approved October 2024, delivered Fall 2025)"},
+          {"page": 16, "quote": "Quantity Owned: 3 owned by San Bruno PD"},
+          {"page": 17, "quote": "Quantity Owned: 14 owned by South San Francisco PD"},
+          {"page": 18, "quote": "Quantity Owned: 21 owned by Daly City PD"}
+        ],
+        "differs": "It is dated 15 days after the Council's vote on 10/12/2026. It adds 14 drones that belong to South San Francisco police, raises Daly City's from 7 to 21 and changes their models, and lists a DJI Matrice 300 for San Bruno in place of the Matrice 210."
+      }
+    ]
+  }
+}

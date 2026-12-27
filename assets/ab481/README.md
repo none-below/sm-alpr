@@ -182,15 +182,20 @@ other document that names a model. The findings compare the two.
   the report gives its own dates and `titled` when its title uses another year: San Mateo
   County's report "2023" covers 5/1/2022 to 4/30/2023, so its `year` is 2022. A line for drones
   the agency only wants has a `quantity_sought` and no `quantity`. It counts as wanted, not held.
+  If the agency says it gave the report to its governing body before the meeting, put that day in
+  `sent`: the yearly deadline is counted from it.
 - `equipment_counts`: how many the agency said it had or planned at a date, from records
   other than its annual reports, with whether the count covers everything.
 - `equipment_units`: single pieces of equipment, with room for serial numbers, FAA
   registrations and call signs as they turn up.
 - `equipment_events`: quotes, grants, donations, purchases, trials, deliveries,
   1033 transfers, surplus sales. A date taken from a quote's delivery schedule is
-  marked `estimated`.
+  marked `estimated`. An order that was called off has `canceled: true`: it still counts as an
+  order placed, but later reports aren't expected to list what never came.
 - `deployments`: uses summarized per source (a flight-log dataset, a CAD export,
-  another agency's report of a use here). Single flights stay in the dataset.
+  another agency's report of a use here). Single flights stay in the dataset. When another
+  agency flew its own drones here, name it in `by_agency` (its folder key) or, if it has no
+  folder yet, in `by` (its name).
 - `concerns`: complaints or concerns sent to the agency, each with a dated receipt.
   Only ones whose sender agreed to publish them go here.
 - `searches`: each time we looked for a record: its kind, where, which terms, over
@@ -212,6 +217,13 @@ A line has an `owner` when the record says the equipment belongs to someone else
 regional SWAT team whose drones could be used here. Write it as the page should say it. Approving
 another agency's drone lets that agency's drone be used. It doesn't let this agency buy one, so
 a purchase, a plan or a flight counts as approved only if the list has the model as its own.
+The same holds between two outside agencies: a list with one city's Skydio X10s doesn't cover
+another city's.
+
+When a record gives one number for several of an owner's models ("7 owned by Daly City PD",
+then three models), put that number in `quantity_together` on each of those lines and leave
+`quantity` out. The page counts it once. For one number that covers a whole policy, use
+`equipment_total` instead.
 
 ### Findings
 
@@ -331,8 +343,8 @@ than `recheck_after_days` (a year) are due to be run again.
 ### Meeting searches
 
 `scripts/ab481_meetings.py` builds a meeting place's `coverage` for a body on a
-PrimeGov portal. It lists every meeting of the body from the portal's public API,
-finds each one's agenda and minutes text (the local mirror kept by
+PrimeGov portal, or from saved meeting lists (`--list`, below). It lists every meeting of the
+body from the portal's public API, finds each one's agenda and minutes text (the local mirror kept by
 `scripts/primegov_packets.py`, or a fresh download), runs the `negatives.json`
 terms over both, and checks the list against the minutes chain: every "Approve the
 minutes of ..." date must be a listed meeting. Draft minutes printed in a later
@@ -355,6 +367,13 @@ as council special meetings and the clerk approves their minutes, so they count
 Closed-session-only special meetings have an agenda but no minutes, and minutes
 appear only when approved, often months later. Both leave a meeting short of the
 two texts, so a set that runs up to the search date rarely closes.
+
+**A body that changed portals.** `--list` takes more than one file, one per portal, and
+reads them as one list. Minutes are often approved on the new portal for a meeting held on the
+old one, so search both together.
+
+**An IQM2 portal.** `scripts/iqm2_meetings.py` reads a portal's calendar and meeting pages,
+saved or live, and writes the list file and the agenda text. Run it with `--help` for the steps.
 
 **A Legistar portal that refuses scripts.** `scripts/legistar_wayback.py` builds the
 meeting list and texts from the Internet Archive's existing captures and contacts

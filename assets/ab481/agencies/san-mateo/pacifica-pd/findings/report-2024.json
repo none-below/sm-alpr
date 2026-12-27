@@ -1,0 +1,99 @@
+{
+  "schema": "ab481-findings/1",
+  "results": [
+    {
+      "element": "report_use_summary",
+      "subject": {"id": "report-2024"},
+      "outcome": "partial",
+      "facts": {"total": 4},
+      "evidence": [
+        {"source": "2025-10-27-report-2024", "page": 92, "quote": "on four separate occasions, and did not utilize the Daly City PD’s (DCPD) UAS/Drone in 2024"},
+        {"source": "2025-10-27-staff-annual-report", "page": 77}
+      ],
+      "checked": "2026-12-26",
+      "notes": "One total, four uses of San Bruno's drones, with the reasons listed together. The staff report describes each flight, but doesn't name the models."
+    },
+    {
+      "element": "report_complaints",
+      "subject": {"id": "report-2024"},
+      "outcome": "met",
+      "evidence": [
+        {"source": "2025-10-27-report-2024", "page": 87, "quote": "The City did not receive any complaints, audits, or policy violations regarding the use or acquisition of the equipment."}
+      ],
+      "checked": "2026-12-26"
+    },
+    {
+      "element": "report_audits_violations",
+      "subject": {"id": "report-2024"},
+      "outcome": "met",
+      "evidence": [
+        {"source": "2025-10-27-report-2024", "page": 87, "quote": "The City did not receive any complaints, audits, or policy violations regarding the use or acquisition of the equipment."},
+        {"source": "2025-10-27-staff-annual-report", "page": 76, "quote": "No internal audit findings, policy violations, or corrective actions were reported."}
+      ],
+      "checked": "2026-12-26"
+    },
+    {
+      "element": "no_complaints_no_channel",
+      "subject": {"id": "report-2024"},
+      "outcome": "not_met",
+      "evidence": [
+        {"source": "2025-10-27-report-2024", "page": 87, "quote": "The City did not receive any complaints, audits, or policy violations regarding the use or acquisition of the equipment."},
+        {
+          "source": "2025-10-27-report-2024",
+          "page": 112,
+          "quote": "members of the public may register complaints or concerns or submit questions about the use of each specific type of Military Equipment in this policy by any of the following means"
+        }
+      ],
+      "checked": "2026-12-26",
+      "notes": "The report itself gives ways to complain."
+    },
+    {
+      "element": "report_costs",
+      "subject": {"id": "report-2024"},
+      "outcome": "partial",
+      "facts": {"per_type": true, "initial_cost": 74934.72, "annual": "TBD"},
+      "evidence": [
+        {"source": "2025-10-27-report-2024", "page": 100, "quote": "Annual Maintenance: TBD"},
+        {"source": "2025-10-27-report-2024", "page": 100, "quote": "will cost approximately $74,934.72, and will come from the Police Departments S.L.E.S (fund 7) account"},
+        {"source": "2025-10-27-staff-annual-report", "page": 78, "quote": "Department of Justice COPS Technology and Equipment Grant"}
+      ],
+      "checked": "2026-12-26",
+      "notes": "It gives the price of the two X10s and no yearly cost. The report says a state fund would pay, and the staff report says a federal grant and about $71,000."
+    },
+    {
+      "element": "report_quantity_sought",
+      "subject": {"id": "report-2024"},
+      "outcome": "met",
+      "evidence": [
+        {"source": "2025-10-27-report-2024", "page": 99, "quote": "2 purchased in 2024"},
+        {"source": "2025-10-27-report-2024", "page": 87}
+      ],
+      "checked": "2026-12-26",
+      "notes": "It says the two X10s were bought and on the way, and names no other drones wanted."
+    },
+    {
+      "element": "report_posted",
+      "subject": {"id": "report-2024"},
+      "outcome": "partial",
+      "facts": {"linked": false},
+      "evidence": [
+        {"source": "2025-12-12-page-transparency"},
+        {"source": "2026-12-25-page-transparency"}
+      ],
+      "checked": "2026-12-26",
+      "notes": "The file still opened at its old address on 12/25/2026, but the department's page now links only the newest report. The law says each report must stay on the website."
+    },
+    {
+      "element": "community_meeting",
+      "subject": {"id": "report-2024"},
+      "outcome": "met",
+      "facts": {"meeting_date": "2025-09-10", "was_governing_body_hearing": false, "days_after_release": 4},
+      "evidence": [
+        {"source": "2025-10-27-staff-annual-report", "page": 77, "quote": "engagement meeting at a local Starbucks on September 10, 2025"},
+        {"source": "2025-09-06-page-transparency"}
+      ],
+      "checked": "2026-12-26",
+      "notes": "At a Starbucks. The report was on the page by 9/6/2025, two days before the date the City gives. We found no notice of the meeting."
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "schema": "ab481-document/1",
+  "document": {
+    "id": "2026-10-26-staff-july-4",
+    "kind": "staff_report",
+    "title": "Staff report on July 4, 2026 activities",
+    "date": "2026-10-26",
+    "url": "https://pacificacityca.primegov.com/Public/CompiledDocument?meetingTemplateId=957&compileOutputType=1",
+    "meeting": "2026-10-26-city-council",
+    "item": "6",
+    "archive": {"sha256": "48cc7d474e00a0bef755db54f99ba154ec48c9100a06e99677623ffec7a5d2cb", "fetched": "2026-11-16"},
+    "notes": "It says the department “was approved to purchase and deploy” drones in October 2024."
+  },
+  "says": {
+    "deployments": [
+      {
+        "id": "july-4-2026",
+        "from": "2026-07-04",
+        "to": "2026-07-04",
+        "count": null,
+        "equipment": [
+          {"as_written": "Unmanned Aerial Systems (UAS/drones)", "type": null, "category": "c1", "page": 158}
+        ],
+        "cites": [
+          {"page": 158, "quote": "The Pacifica Police Department deployed these drones during the enforcement operation to identify active fireworks violations."}
+        ],
+        "notes": "The department's own drones, used to find illegal fireworks. The report gives no number of flights. The public flight log shows 11 that evening."
+      }
+    ]
+  }
+}
