@@ -44,6 +44,17 @@ def mirror(tmp_path, monkeypatch):
     return tmp_path
 
 
+def test_the_year_on_the_front_page_is_read_from_there(tmp_path, monkeypatch):
+    front = ('<div id="category-panel-9">' + row(40, "01132026", "Planning", ("Jan", "9, 2026"), "Agenda") + "</div>"
+             '<div id="category-panel-17">' + row(41, "01132026", "Regular Meeting", ("Jan", "9, 2026"), "Agenda") + "</div>").encode()
+    monkeypatch.setattr(ac.Site, "get", lambda self, path, form=None: None if form else front)
+    ac.cmd_list(argparse.Namespace(site=SITE, category=17, years="2026", mirror=tmp_path))
+    assert [r["id"] for r in ac.load(tmp_path)] == [41]
+    # Rows from another year aren't an answer for the year asked.
+    with pytest.raises(SystemExit, match="2025: no answer"):
+        ac.cmd_list(argparse.Namespace(site=SITE, category=17, years="2025", mirror=tmp_path))
+
+
 def test_rows_are_read_from_every_year(mirror):
     rows = ac.load(mirror)
     assert [r["id"] for r in rows] == [20, 30, 31]

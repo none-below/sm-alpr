@@ -77,6 +77,14 @@ def parse_rows(page: str) -> list[dict]:
     return out
 
 
+def front_table(page: str, category: int, year: int) -> bytes | None:
+    """One body's rows from the Agenda Center's front page, if they are for the year asked."""
+    panels = re.split(r'(?=id="category-panel-\d+")', page)
+    panel = next((p for p in panels if p.startswith(f'id="category-panel-{category}"')), "")
+    dates = {r["date"][:4] for r in parse_rows(panel)}
+    return f"<div {panel}".encode() if dates == {str(year)} else None
+
+
 def load(mirror: Path) -> list[dict]:
     rows = {r["id"]: r for p in sorted((mirror / "list").glob("*.html")) for r in parse_rows(p.read_text(errors="replace"))}
     return sorted(rows.values(), key=lambda r: (r["date"], r["id"]))
@@ -118,6 +126,9 @@ def cmd_list(a: argparse.Namespace) -> None:
     first, _, last = a.years.partition("-")
     for year in range(int(first), int(last or first) + 1):
         body = site.get("AgendaCenter/UpdateCategoryList", {"year": year, "catID": a.category})
+        # A site can answer 400 for the year its front page already shows.
+        if body is None and (front := site.get("AgendaCenter")):
+            body = front_table(front.decode(errors="replace"), a.category, year)
         if body is None:
             sys.exit(f"{year}: no answer; run it again")
         (pages / f"{year}.html").write_bytes(body)

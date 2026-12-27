@@ -1,0 +1,31 @@
+{
+  "schema": "ab481-document/1",
+  "search": {
+    "id": "2026-12-27-search-approvals",
+    "date": "2026-12-27",
+    "kind": "approval",
+    "looking_for": "Any Council approval of drones, of buying them, or of a change to the military equipment policy, beyond the votes of 2022 to 2026 listed here",
+    "elements": ["policy_approved", "acquisition_after_approval", "posted_policy_not_approved"],
+    "terms": ["military equipment", "AB 481", "Assembly Bill 481", "7070", "7071", "7072", "drone", "UAS", "UAV", "unmanned"],
+    "window": {"from": "2021-09-30", "to": "2026-12-27"},
+    "places": [
+      {
+        "where": "meeting_portal",
+        "url": "https://www.sanbruno.ca.gov/AgendaCenter",
+        "result": "found",
+        "coverage": {
+          "body": "City Council",
+          "meetings": 280,
+          "searched": 276,
+          "missing": ["2025-11-17", "2026-06-23", "2026-12-08"],
+          "listed_from": "2026-12-27-council-meetings",
+          "checked_against": ["minutes_chain"],
+          "text": "mixed"
+        }
+      },
+      {"where": "web_search", "query": "San Bruno Police Department military equipment use policy drones City Council ordinance 1909 resolution AB 481", "result": "found"}
+    ],
+    "found": ["2022-03-01-minutes", "2022-04-26-minutes", "2023-05-23-minutes", "2024-03-12-minutes", "2025-02-25-minutes", "2025-12-09-minutes", "2026-06-23-agenda", "2026-12-08-agenda"],
+    "notes": "The Council took up drones or the military equipment policy at eight meetings. Other papers mention drones in passing: budgets, yearly goals and slides on July 4. Every meeting has an agenda, and we searched them all. Three dates are listed as missing. On 11/17/2025 the Council met only in closed session. The minutes of 6/23 and 12/8/2026 weren't posted yet, so we checked those votes on the recordings. About 3,700 pages of the packets are scans with no text, so we searched those with text recognition."
+  }
+}

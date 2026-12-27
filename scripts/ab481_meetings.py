@@ -62,9 +62,9 @@ TERM_PATTERNS = {
     "military equipment": r"military\s+equipment",
     "ab 481": r"\bA\.?B\.?[\s-]*481\b",
     "assembly bill 481": r"assembly\s+bill\s+(?:no\.?\s*)?481\b",
-    "7070": r"(?<![\w$,.])7070(?![\w,]|\s+of\s+\d)",
-    "7071": r"(?<![\w$,.])7071(?![\w,]|\s+of\s+\d)",
-    "7072": r"(?<![\w$,.])7072(?![\w,]|\s+of\s+\d)",
+    "7070": r"(?<![\w$,.])(?<!\d{3}[-\xad])7070(?![\w,]|\s+of\s+\d)",
+    "7071": r"(?<![\w$,.])(?<!\d{3}[-\xad])7071(?![\w,]|\s+of\s+\d)",
+    "7072": r"(?<![\w$,.])(?<!\d{3}[-\xad])7072(?![\w,]|\s+of\s+\d)",
     "drone": r"\bdrones?\b",
     "uas": r"\bs?UAS\b",
     "uav": r"\bUAVs?\b",
@@ -83,7 +83,8 @@ MONTHS = "January|February|March|April|May|June|July|August|September|October|No
 # minutes: ...", "Approve the special and regular minutes of the City Council meetings of ...".
 APPROVE = re.compile(r"approv\w*\s+(?:of\s+)?the\s+[^.:]{0,60}?minutes\b[^.:]{0,60}?(?:of|:)\s+(.{0,420}?)(?:\.\s|CEQA|BUDGET|RECOMMENDATION|\n\s*\n)", re.I | re.S)
 OTHER_BODY = re.compile(r"\b(?:commission|board|committee|authority|agency)\b", re.I)
-DATE_IN = re.compile(rf"({MONTHS})\s+(\d{{1,2}})(?:\s*,\s*(\d{{4}}))?", re.I)
+# A page footer can split a date: "January" / "1 of 305" / "28, 2025". The footer's number isn't the day.
+DATE_IN = re.compile(rf"({MONTHS})\s+(\d{{1,2}})(?!\d)(?!\s+of\s+\d{{1,3}}\b)(?:\s*,\s*(\d{{4}}))?", re.I)
 NUMERIC_DATE = re.compile(r"\b(\d{1,2})[-/](\d{1,2})[-/](\d{4})\b")  # "Minutes of 11-28-2022 Regular Meeting"
 
 
@@ -211,6 +212,20 @@ def approved_dates(text: str, meeting_date: str, own: re.Pattern | None = None) 
     return found
 
 
+def prints_minutes(text: str, day: str, title: str = "") -> bool:
+    """A page headed "Minutes" with that meeting's date: the draft itself, not only the line approving
+    it. A special and a regular meeting can share a day, so the page must name the kind the title does."""
+    d = date.fromisoformat(day)
+    when = re.compile(rf"{d:%B}\s+{d.day}\s*,\s*{d.year}", re.I)
+    kind = re.search(r"\b(?:special|regular)\b", title, re.I)
+    for page in text.split("\f"):
+        top = "\n".join(page.splitlines()[:26])
+        if (re.search(r"^\s*(?:DRAFT\s+)?MINUTES\s*$", top, re.M) and when.search(top)
+                and (not kind or re.search(rf"\b{kind.group(0)}\b", top, re.I))):
+            return True
+    return False
+
+
 def search(text: str, terms: list[str]) -> dict[str, list[str]]:
     hits = {}
     lines = text.splitlines()
@@ -301,7 +316,7 @@ def main() -> int:
             minutes, minutes_how, sha = fetch_text(a.city, m["documents"]["Minutes"], f"{m['id']}_minutes", a.cache)
             if sha:
                 fetched_docs["Minutes"] = sha
-        if agenda:
+        if agenda and not skip.search(m["title"]):  # a skipped meeting can be another body's, with its own minutes
             for d in approved_dates(agenda, m["date"], own):
                 approvals.setdefault(d, []).append(m["id"])
         m = dict(m, folder=f.name if f else None, agenda_text=agenda_how, minutes_text=minutes_how,
@@ -312,12 +327,14 @@ def main() -> int:
         rows.append(m)
 
     # Draft minutes inside a later packet stand in for missing standalone minutes. An agenda
-    # only names the minutes it approves, so it takes the packet's text.
+    # only names the minutes it approves, so it takes the packet's text: a file called a packet, or
+    # one that prints the minutes.
     by_id = {r["id"]: r for r in rows}
     for r in rows:
         if r["minutes_text"] is None:
             later = [i for i in approvals.get(r["date"], [])
-                     if by_id[i]["date"] > r["date"] and "packet" in by_id[i]["agenda_text"]]
+                     if by_id[i]["date"] > r["date"]
+                     and ("packet" in by_id[i]["agenda_text"] or prints_minutes(by_id[i]["_agenda"], r["date"], r["title"]))]
             if later:
                 r["minutes_text"] = f"draft in packet of meeting {later[0]}"
 
