@@ -376,6 +376,7 @@ def test_every_cite_shows_the_law(built):
 
 @pytest.mark.parametrize("cite,starts", [
     ("§ 7070(d)(1)", ["§ 7070(d) “Military equipment use policy” means", "(1) A description of each type"]),
+    ("§ 7070(d)(1), (f)", ["§ 7070(d) “Military equipment use policy” means", "(1) A description of each type", "§ 7070(f) “Type” means each item"]),
     ("§ 7072(a)(5)", ["§ 7072(a) … The annual military equipment report shall", "(5) The quantity possessed"]),
     ("§ 7071(a)(1)(A)–(C), (F)", ["§ 7071(a)(1) A law enforcement agency shall", "(A) Req", "(B) Seek", "(C) Acq", "(F) Sol"]),
     ("§ 7071(a)(1), (c)", ["§ 7071(a)(1) A law enforcement agency shall", "§ 7071(c) The governing body shall consider"]),
@@ -384,6 +385,20 @@ def test_every_cite_shows_the_law(built):
 def test_law_text(cite, starts):
     got = rep.law_text(cite, LAW)
     assert len(got) == len(starts) and all(g.startswith(s) for g, s in zip(got, starts)), got
+
+
+def test_each_model_cites_the_definition_of_type():
+    """The law says "type" where the page says "model", so those checks also cite § 7070(f)."""
+    rubric = json.loads((ROOT / "assets" / "ab481" / "rubric.json").read_text())
+    checked = 0
+    for e in rubric["elements"]:
+        if e["tier"] != "requirement" or not (e.get("per_type") or "model" in e["label"]):
+            continue
+        said = [x for x in rep.law_text(e["cite"], LAW) if not x.startswith("§ 7070(f)")]
+        if any(re.search(r"\btype\b", x) for x in said):
+            assert re.search(r"§ 7070(\(d\)\(\d\), )?\(f\)$", e["cite"]), e["id"]
+            checked += 1
+    assert checked
 
 
 def test_every_check_is_a_question_in_plain_words(built):
