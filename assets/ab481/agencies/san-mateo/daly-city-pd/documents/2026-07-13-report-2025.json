@@ -1,0 +1,55 @@
+{
+  "schema": "ab481-document/1",
+  "document": {
+    "id": "2026-07-13-report-2025",
+    "kind": "annual_report",
+    "title": "Annual Military Equipment Report, July 2025 to June 2026",
+    "date": "2026-07-13",
+    "url": "https://dalycityca.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=5442,plainText=false)",
+    "meeting": "2026-07-13-city-council",
+    "item": "7",
+    "archive": {"sha256": "58965ce2a796089aff1d0e39289cc3d0db605998d505362ccc40cddc715a7c26", "fetched": "2026-12-27"}
+  },
+  "says": {
+    "annual_reports": [
+      {
+        "id": "report-2025",
+        "year": 2025,
+        "period": {"from": "2025-07-01", "to": "2026-06-30"},
+        "submitted": {"meeting": "2026-07-13-city-council", "item": "7"},
+        "equipment_reported": [
+          {"as_written": "DJI Phantom 4 Pro V2", "type": "dji-phantom-4-pro-v2", "category": "c1", "quantity_together": 21, "page": 21},
+          {"as_written": "Loki MkII", "type": "sky-hero-loki-mk2", "category": "c1", "quantity_together": 21, "page": 21},
+          {"as_written": "Skydio X10", "type": "skydio-x10", "category": "c1", "quantity_together": 21, "page": 21}
+        ],
+        "complaints": {"page": 22, "quote": "Daly City PD did not receive any complaints or concerns regarding this item."},
+        "audits_violations": {"page": 22, "quote": "Daly City PD conducted an audit of the equipment and accounted for all equipment."},
+        "cites": [
+          {"page": 18},
+          {"page": 20},
+          {"page": 21, "quote": "Quantity: 21"}
+        ],
+        "notes": "It gives its dates only by month. It says nothing about the DJI Mavic 3T and Matrice 30T drones that the report before it listed."
+      }
+    ],
+    "deployments": [
+      {
+        "id": "flights-2025-26",
+        "from": "2025-07-01",
+        "to": "2026-06-30",
+        "count": 927,
+        "equipment": [
+          {"as_written": "Unmanned Aircraft Systems (UAS/Drones)", "type": null, "category": "c1", "page": 22}
+        ],
+        "purposes": [
+          {"purpose": "Training or pre-shift inspection", "count": 404},
+          {"purpose": "Operational", "count": 523}
+        ],
+        "cites": [
+          {"page": 22, "quote": "In total there were 404 training or pre-shift inspection flights, and there were 523 operational flight missions."}
+        ],
+        "notes": "The same three numbers as the year before, including the 235 incidents."
+      }
+    ]
+  }
+}

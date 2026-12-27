@@ -1,0 +1,73 @@
+{
+  "schema": "ab481-document/1",
+  "document": {
+    "id": "2023-10-23-staff-drones",
+    "kind": "staff_report",
+    "title": "Staff report on buying five drones",
+    "date": "2023-10-23",
+    "url": "https://dalycityca.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=4231,plainText=false)",
+    "meeting": "2023-10-23-city-council",
+    "item": "8",
+    "archive": {"sha256": "122519ad4b51170953ecbf856d2b0685f8997abb11240299a9ef0369cb12bac6", "fetched": "2026-12-27"},
+    "notes": "It says the department tried out drones from many suppliers through demonstrations and training courses, and names none of them."
+  },
+  "says": {
+    "approval_events": [
+      {
+        "id": "buy-2023",
+        "kind": "purchase",
+        "instrument": "resolution",
+        "number": "23-168",
+        "adopted": "2023-10-23",
+        "vote": "by voice vote",
+        "hearings": [{"meeting": "2023-10-23-city-council", "item": "8", "action": "adopted"}],
+        "equipment_approved": [
+          {"as_written": "three (3) DJI Mavic 3T systems", "type": "dji-mavic-3-thermal", "category": "c1", "quantity": 3, "page": 20},
+          {"as_written": "two (2) Matrice 30T systems", "type": "dji-matrice-30t", "category": "c1", "quantity": 2, "page": 19}
+        ],
+        "cites": [
+          {
+            "page": 18,
+            "quote": "UAS’s are listed in AB 481 – Military Equipment Use (Daly City Municipal Code 9.56), and as such require Council approval for acquisition and use of in a law enforcement capacity."
+          }
+        ],
+        "notes": "It approved a purchase. No policy or equipment list was changed."
+      }
+    ],
+    "equipment_events": [
+      {
+        "id": "purchase-2023",
+        "kind": "purchase",
+        "date": "2023-10-23",
+        "vendor": "Axon Enterprise",
+        "amount": 55401.57,
+        "funding": "Measure Q, a City sales tax",
+        "meeting": "2023-10-23-city-council",
+        "equipment": [
+          {"as_written": "three (3) DJI Mavic 3T systems", "type": "dji-mavic-3-thermal", "category": "c1", "quantity": 3, "page": 20},
+          {"as_written": "two (2) Matrice 30T systems", "type": "dji-matrice-30t", "category": "c1", "quantity": 2, "page": 19}
+        ],
+        "cites": [
+          {"page": 20, "quote": "The cost for three complete DJI Mavic 3T UAS kits is $22,467.24. The cost for two complete DJI Matrice 30T UAS kits is $25,117.43."}
+        ],
+        "notes": "The date is the Council's vote. We don't have the order. The total includes software licenses for the first year."
+      }
+    ],
+    "deployments": [
+      {
+        "id": "allied-before-2023",
+        "by": "other agencies in the region",
+        "from": "2022",
+        "to": "2023-10-23",
+        "count": null,
+        "equipment": [
+          {"as_written": "UAS’s from regional allied agencies", "type": null, "category": "c1", "owner": "other agencies in the region", "page": 18}
+        ],
+        "cites": [
+          {"page": 18, "quote": "The Police Department has long relied on arial support, such as fixed wing planes, helicopters, and UAS’s from regional allied agencies."}
+        ],
+        "notes": "It names no agency and gives no dates. We show it as 2022 to the day of the report, the part that falls under the law."
+      }
+    ]
+  }
+}

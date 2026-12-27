@@ -1,0 +1,50 @@
+{
+  "schema": "ab481-document/1",
+  "document": {
+    "id": "2022-05-09-staff-policy",
+    "kind": "staff_report",
+    "title": "Staff report on the military equipment ordinance, with the draft of Policy 708 and its equipment list",
+    "date": "2022-05-09",
+    "url": "https://dalycityca.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=3452,plainText=false)",
+    "meeting": "2022-05-09-city-council",
+    "item": "14",
+    "archive": {"sha256": "5fe42968884f1e2f67205542cdd8901b0a002ecf12a800e6b83c55ea88e584e2", "fetched": "2026-12-27"},
+    "notes": "The staff report says the draft policy, the ordinance and related documents were posted on 4/8/2022. The list with it, Attachment A, is pp. 179-189."
+  },
+  "says": {
+    "policy_versions": [
+      {
+        "id": "p708-2022",
+        "stage": "adopted",
+        "title": "Policy 708, Military Equipment, 2022, with its equipment list (Attachment A)",
+        "number": "Policy 708",
+        "date": "2022-04-07",
+        "approved_by": "approve-2022",
+        "lexipol_release": "2022/04/07",
+        "equipment_listed": [
+          {"as_written": "DJI Phantom 4 Pro V2", "type": "dji-phantom-4-pro-v2", "category": "c1", "quantity": 2, "page": 179}
+        ],
+        "authorized_uses": [
+          {
+            "category": "c1",
+            "uses": ["traffic collision investigations", "urgent community safety needs"],
+            "conditions": ["when other means and resources are not available or are less effective"],
+            "open_ended": "Current uses for the UAS/Drones include",
+            "text": [
+              {
+                "page": 179,
+                "quote": "UAS/Drones may be utilized to enhance the Department’s mission of protecting lives and property when other means and resources are not available or are less effective. Current uses for the UAS/Drones include traffic collision investigations and/or urgent community safety needs."
+              }
+            ]
+          }
+        ],
+        "cites": [
+          {"page": 175},
+          {"page": 177, "quote": "[Insert attachment here]"},
+          {"page": 179, "quote": "Quantity Owned/Sought: 2 owned"}
+        ],
+        "notes": "Each policy page is marked DRAFT. Where the equipment list belongs, it says “[Insert attachment here]”, and the list is a separate file. Some of the template's bracketed words, like “[department/office]”, are still in the text. The department's separate drone policy, 612, has a longer list of uses. We found no Council vote on that one."
+      }
+    ]
+  }
+}

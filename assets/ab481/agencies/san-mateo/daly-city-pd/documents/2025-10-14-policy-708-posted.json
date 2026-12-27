@@ -1,0 +1,44 @@
+{
+  "schema": "ab481-document/1",
+  "document": {
+    "id": "2025-10-14-policy-708-posted",
+    "kind": "policy",
+    "title": "Policy 708 on the City's website, October 2025",
+    "date": "2025-10-14",
+    "url": "https://www.dalycity.org/DocumentCenter/View/11880",
+    "found_at": "https://www.dalycity.org/1101/Military-Equipment-Use-Policy-AB-481",
+    "archive": {"sha256": "8c789aec83202303975f73cecc79c0245c1c69b9fbb0646d33c913ab211f3de5", "fetched": "2026-12-25"},
+    "file_dates": {"created": "2025-10-14"},
+    "notes": "File 11880. Pages 7-28 are scans with no text, read by eye."
+  },
+  "says": {
+    "policy_versions": [
+      {
+        "id": "p708-2025-posted",
+        "stage": "posted",
+        "title": "Policy 708, as posted in October 2025, with the 2024-25 report as its equipment list",
+        "number": "Policy 708",
+        "date": "2025-10-14",
+        "lexipol_release": "2025/10/14",
+        "equipment_listed": [
+          {"as_written": "DJI Phantom 4 Pro V2", "type": "dji-phantom-4-pro-v2", "category": "c1", "quantity_together": 7, "page": 7},
+          {"as_written": "DJI Mavic 3T", "type": "dji-mavic-3-thermal", "category": "c1", "quantity_together": 7, "page": 7},
+          {
+            "as_written": "DJI Matrice 30 Series",
+            "type": "dji-matrice-30t",
+            "category": "c1",
+            "quantity_together": 7,
+            "page": 7,
+            "notes": "The entry covers the Matrice 30 series. The two the City voted to buy in 2023 were the 30T."
+          }
+        ],
+        "cites": [
+          {"page": 1},
+          {"page": 3, "quote": "See attachment: 2024-2025 Annual Report - Military Equipment Use.pdf"},
+          {"page": 7}
+        ],
+        "differs": "The policy text is the same as in 2022. Its equipment list isn't. In place of the 2022 list, with 2 drones of one model, it uses the 2024-25 yearly report, with 7 drones of three models. The Council had approved that report by resolution on 6/23/2025. The list leaves out the Skydio X10 and the Loki, which the Council voted to buy the same night."
+      }
+    ]
+  }
+}

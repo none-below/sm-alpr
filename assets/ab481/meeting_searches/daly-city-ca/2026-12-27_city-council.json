@@ -1,0 +1,5249 @@
+{
+ "schema": "ab481-meeting-search/1",
+ "portal": "daly-city-ca",
+ "body": "City Council",
+ "run": "2026-12-27T08:16:16Z",
+ "window": {
+  "from": "2021-09-30",
+  "to": "2026-12-27"
+ },
+ "terms": [
+  "military equipment",
+  "AB 481",
+  "Assembly Bill 481",
+  "7070",
+  "7071",
+  "7072",
+  "drone",
+  "UAS",
+  "UAV",
+  "unmanned",
+  "complaint",
+  "concern"
+ ],
+ "listed_from": [
+  {
+   "url": "https://dalycityca.api.civicclerk.com/v1/Events?$orderby=startDateTime%20asc&$filter=startDateTime%20ge%202020-09-01T00:00:00Z",
+   "sha256": "e51e12faa097707f6c178492d9c7fb2b305e782e34b0003f4ce4d4ced8c95a37",
+   "rows": 15
+  },
+  {
+   "url": "https://dalycityca.api.civicclerk.com/v1/Events?$orderby=startDateTime%20asc&$filter=startDateTime%20ge%202020-09-01T00%3A00%3A00Z&$skiptoken=startDateTime-2020-10-26T17%3A30%3A00Z,id-395",
+   "sha256": "b5c3c89e7b598d19efd861526b1b82a365e4b37dd1b0e0542ca9ff194b21b4dd",
+   "rows": 15
+  },
+  {
+   "url": "https://dalycityca.api.civicclerk.com/v1/Events?$orderby=startDateTime%20asc&$filter=startDateTime%20ge%202020-09-01T00%3A00%3A00Z&$skiptoken=startDateTime-2020-11-24T19%3A00%3A00Z,id-1057",
+   "sha256": "09ba784d71e621304ff57a6931649e055e7145c00cf0df891a180d4235493693",
+   "rows": 15
+  },
+  {
+   "url": "https://dalycityca.api.civicclerk.com/v1/Events?$orderby=startDateTime%20asc&$filter=startDateTime%20ge%202020-09-01T00%3A00%3A00Z&$skiptoken=startDateTime-2021-01-12T19%3A00%3A00Z,id-247",
+   "sha256": "61d30be828d14afb6a513ead94f849074eeff11d8d4387ced8b1b0fe5b466210",
+   "rows": 15
+  },
+  {
+   "url": "https://dalycityca.api.civicclerk.com/v1/Events?$orderby=startDateTime%20asc&$filter=startDateTime%20ge%202020-09-01T00%3A00%3A00Z&$skiptoken=startDateTime-2021-02-16T18%3A00%3A00Z,id-837",
+   "sha256": "e8c4b63252b1f3afdaaa1749d32b2aa65bf3e08fce3ea54ebc81e52918131f94",
+   "rows": 15
+  },
+  {
+   "url": "https://dalycityca.api.civicclerk.com/v1/Events?$orderby=startDateTime%20asc&$filter=startDateTime%20ge%202020-09-01T00%3A00%3A00Z&$skiptoken=startDateTime-2021-03-16T18%3A00%3A00Z,id-838",
+   "sha256": "e786cb75d5656cb54a5cebd3e9c087d7f043933b110ddf1bf8b0a5351952a144",
+   "rows": 15
+  },
+  {
+   "url": "https://dalycityca.api.civicclerk.com/v1/Events?$orderby=startDateTime%20asc&$filter=startDateTime%20ge%202020-09-01T00%3A00%3A00Z&$skiptoken=startDateTime-2021-04-15T18%3A30%3A00Z,id-258",
+   "sha256": "88ba3eec74f71595c2e221671d3fcee1aeb26988642fb8419ff59f5a04054427",
+   "rows": 15
+  },
+  {
+   "url": "https://dalycityca.api.civicclerk.com/v1/Events?$orderby=startDateTime%20asc&$filter=startDateTime%20ge%202020-09-01T00%3A00%3A00Z&$skiptoken=startDateTime-2021-05-06T18%3A00%3A00Z,id-279",
+   "sha256": "bfdc16ac985410f0ed491bca188a2f6b9d9fab2bac5f48720bc529083d5bb9e4",
+   "rows": 15
+  },
+  {
+   "url": "https://dalycityca.api.civicclerk.com/v1/Events?$orderby=startDateTime%20asc&$filter=startDateTime%20ge%202020-09-01T00%3A00%3A00Z&$skiptoken=startDateTime-2021-06-10T18%3A00%3A00Z,id-280",
+   "sha256": "0e2d6da381b915956059d57b5386a53275d025bc213bf172eb1cbd923fa6f28d",
+   "rows": 15
+  },
+  {
+   "url": "https://dalycityca.api.civicclerk.com/v1/Events?$orderby=startDateTime%20asc&$filter=startDateTime%20ge%202020-09-01T00%3A00%3A00Z&$skiptoken=startDateTime-2021-07-12T18%3A45%3A00Z,id-1256",
+   "sha256": "a6478fe41ecfb6a8a4c491ce581e624b1c9ad4649325db893871298f31879b77",
+   "rows": 15
+  },
+  {
+   "url": "https://dalycityca.api.civicclerk.com/v1/Events?$orderby=startDateTime%20asc&$filter=startDateTime%20ge%202020-09-01T00%3A00%3A00Z&$skiptoken=startDateTime-2021-08-17T18%3A00%3A00Z,id-843",
+   "sha256": "08cea3feee72073122c650c023c25eb99d5c3bea2c4465f83bcb71dc033af415",
+   "rows": 15
+  },
+  {
+   "url": "https://dalycityca.api.civicclerk.com/v1/Events?$orderby=startDateTime%20asc&$filter=startDateTime%20ge%202020-09-01T00%3A00%3A00Z&$skiptoken=startDateTime-2021-09-27T18%3A45%3A00Z,id-96",
+   "sha256": "6dd1ead71b34ccf0cf90703610e38ca907a5bf1ff74f20377e598ce60e87fb82",
+   "rows": 15
+  },
+  {
+   "url": "https://dalycityca.api.civicclerk.com/v1/Events?$orderby=startDateTime%20asc&$filter=startDateTime%20ge%202020-09-01T00%3A00%3A00Z&$skiptoken=startDateTime-2021-10-27T17%3A30%3A00Z,id-211",
+   "sha256": "b17b108b955567aa89a0e85f4dcd01538c26eae9ae3290e18d7a45d1f8e32c29",
+   "rows": 15
+  },
+  {
+   "url": "https://dalycityca.api.civicclerk.com/v1/Events?$orderby=startDateTime%20asc&$filter=startDateTime%20ge%202020-09-01T00%3A00%3A00Z&$skiptoken=startDateTime-2021-12-09T18%3A00%3A00Z,id-1266",
+   "sha256": "4c7a4c77603b969e0d37061c9a433368868f180bb58eef2cf3512dfad8f699b6",
+   "rows": 15
+  },
+  {
+   "url": "https://dalycityca.api.civicclerk.com/v1/Events?$orderby=startDateTime%20asc&$filter=startDateTime%20ge%202020-09-01T00%3A00%3A00Z&$skiptoken=startDateTime-2022-01-11T18%3A30%3A00Z,id-177",
+   "sha256": "b6c31318eb7606969667074816fb88bb694f19e34a20a29d2d644a699dfcee5d",
+   "rows": 15
+  },
+  {
+   "url": "https://dalycityca.api.civicclerk.com/v1/Events?$orderby=startDateTime%20asc&$filter=startDateTime%20ge%202020-09-01T00%3A00%3A00Z&$skiptoken=startDateTime-2022-02-15T17%3A30%3A00Z,id-1334",
+   "sha256": "ea2845f5a96a2fcd78d002369d8c247cfd1f99d5d41f9adb7d4b5853f9c96042",
+   "rows": 15
+  },
+  {
+   "url": "https://dalycityca.api.civicclerk.com/v1/Events?$orderby=startDateTime%20asc&$filter=startDateTime%20ge%202020-09-01T00%3A00%3A00Z&$skiptoken=startDateTime-2022-03-28T18%3A45%3A00Z,id-74",
+   "sha256": "02b8033462efad77860ab0d0ec9a9bb77e58ec13cd3235ecddca6835cc5275d8",
+   "rows": 15
+  },
+  {
+   "url": "https://dalycityca.api.civicclerk.com/v1/Events?$orderby=startDateTime%20asc&$filter=startDateTime%20ge%202020-09-01T00%3A00%3A00Z&$skiptoken=startDateTime-2022-05-03T19%3A00%3A00Z,id-118",
+   "sha256": "530a103dbab400bc345c1e29956123341936f31697a371713afcec4e562a47b8",
+   "rows": 15
+  },
+  {
+   "url": "https://dalycityca.api.civicclerk.com/v1/Events?$orderby=startDateTime%20asc&$filter=startDateTime%20ge%202020-09-01T00%3A00%3A00Z&$skiptoken=startDateTime-2022-06-13T17%3A30%3A00Z,id-1364",
+   "sha256": "9c06fcdaf20c95ebe7bc8ba9a9d7e7c087058c03d42f00b08e596115ffa3bc79",
+   "rows": 15
+  },
+  {
+   "url": "https://dalycityca.api.civicclerk.com/v1/Events?$orderby=startDateTime%20asc&$filter=startDateTime%20ge%202020-09-01T00%3A00%3A00Z&$skiptoken=startDateTime-2022-07-11T18%3A45%3A00Z,id-66",
+   "sha256": "3ac5efd0edde974a3d533450f0c81e224f0ba1a64342aac166be79aa0f5ebcbe",
+   "rows": 15
+  },
+  {
+   "url": "https://dalycityca.api.civicclerk.com/v1/Events?$orderby=startDateTime%20asc&$filter=startDateTime%20ge%202020-09-01T00%3A00%3A00Z&$skiptoken=startDateTime-2022-08-02T19%3A00%3A00Z,id-121",
+   "sha256": "580a7c6da1ec9be6317e5d2a734b74c0d82cf904ead81c8c4db433c32629edbf",
+   "rows": 15
+  },
+  {
+   "url": "https://dalycityca.api.civicclerk.com/v1/Events?$orderby=startDateTime%20asc&$filter=startDateTime%20ge%202020-09-01T00%3A00%3A00Z&$skiptoken=startDateTime-2022-09-08T18%3A00%3A00Z,id-1399",
+   "sha256": "9a97297eac8dfb9946a87a9040043cc7365ada149bd487190bb26ba89690de27",
+   "rows": 15
+  },
+  {
+   "url": "https://dalycityca.api.civicclerk.com/v1/Events?$orderby=startDateTime%20asc&$filter=startDateTime%20ge%202020-09-01T00%3A00%3A00Z&$skiptoken=startDateTime-2022-10-10T17%3A30%3A00Z,id-1432",
+   "sha256": "a46d292ab026791b7a6ee56e614febf20c3265f0e4be249762b76b5ec8c4cfd9",
+   "rows": 15
+  },
+  {
+   "url": "https://dalycityca.api.civicclerk.com/v1/Events?$orderby=startDateTime%20asc&$filter=startDateTime%20ge%202020-09-01T00%3A00%3A00Z&$skiptoken=startDateTime-2022-11-10T19%3A00%3A00Z,id-1355",
+   "sha256": "23901267e294f8c9602d54efa89389ccec74c4597232bf6db8d9f4a9d09ea885",
+   "rows": 15
+  },
+  {
+   "url": "https://dalycityca.api.civicclerk.com/v1/Events?$orderby=startDateTime%20asc&$filter=startDateTime%20ge%202020-09-01T00%3A00%3A00Z&$skiptoken=startDateTime-2022-12-12T19%3A00%3A00Z,id-1290",
+   "sha256": "5122e40bf24b16d0d140dff059cb181a15a739625943c5a78e8c6fe2e14e7490",
+   "rows": 15
+  },
+  {
+   "url": "https://dalycityca.api.civicclerk.com/v1/Events?$orderby=startDateTime%20asc&$filter=startDateTime%20ge%202020-09-01T00%3A00%3A00Z&$skiptoken=startDateTime-2023-01-12T19%3A00%3A00Z,id-1357",
+   "sha256": "403bdc205cb81f2acee61eeb3f03e52ec68dce293c6d779a54ba3d9c5f29c128",
+   "rows": 15
+  },
+  {
+   "url": "https://dalycityca.api.civicclerk.com/v1/Events?$orderby=startDateTime%20asc&$filter=startDateTime%20ge%202020-09-01T00%3A00%3A00Z&$skiptoken=startDateTime-2023-02-27T18%3A45%3A00Z,id-1417",
+   "sha256": "2f952fe1a2adfced9e83b196513ce41b9f2b47345dd685f0ce3fa6d7d5a1b0b4",
+   "rows": 15
+  },
+  {
+   "url": "https://dalycityca.api.civicclerk.com/v1/Events?$orderby=startDateTime%20asc&$filter=startDateTime%20ge%202020-09-01T00%3A00%3A00Z&$skiptoken=startDateTime-2023-03-27T19%3A00%3A00Z,id-1483",
+   "sha256": "73d808b106e7255ac1170a379ec929d60f9d5b318fbbe6f7a4590c1d9486f7a7",
+   "rows": 15
+  },
+  {
+   "url": "https://dalycityca.api.civicclerk.com/v1/Events?$orderby=startDateTime%20asc&$filter=startDateTime%20ge%202020-09-01T00%3A00%3A00Z&$skiptoken=startDateTime-2023-05-08T18%3A15%3A00Z,id-1682",
+   "sha256": "8af083c604ff29279ba45cb1bfaac520aefb77ad2d5fccc6fecded74dc1e21b9",
+   "rows": 15
+  },
+  {
+   "url": "https://dalycityca.api.civicclerk.com/v1/Events?$orderby=startDateTime%20asc&$filter=startDateTime%20ge%202020-09-01T00%3A00%3A00Z&$skiptoken=startDateTime-2023-06-13T18%3A00%3A00Z,id-1887",
+   "sha256": "3e068798a27297a70f96ff249e3fcb8d60f5c0ebcbb707e2c6727f1a2b68eb08",
+   "rows": 15
+  },
+  {
+   "url": "https://dalycityca.api.civicclerk.com/v1/Events?$orderby=startDateTime%20asc&$filter=startDateTime%20ge%202020-09-01T00%3A00%3A00Z&$skiptoken=startDateTime-2023-07-24T19%3A00%3A00Z,id-1576",
+   "sha256": "5a55a48262e5c51a320ff6d92d75cde4a0e7b757b07c9b23837677ca97dc0291",
+   "rows": 15
+  },
+  {
+   "url": "https://dalycityca.api.civicclerk.com/v1/Events?$orderby=startDateTime%20asc&$filter=startDateTime%20ge%202020-09-01T00%3A00%3A00Z&$skiptoken=startDateTime-2023-09-05T19%3A00%3A00Z,id-1890",
+   "sha256": "42add1f56a602313315eb3524368d474d3d217509e418155a24929f4f87ae085",
+   "rows": 15
+  },
+  {
+   "url": "https://dalycityca.api.civicclerk.com/v1/Events?$orderby=startDateTime%20asc&$filter=startDateTime%20ge%202020-09-01T00%3A00%3A00Z&$skiptoken=startDateTime-2023-10-09T18%3A45%3A00Z,id-1852",
+   "sha256": "385f944e486640112d9e51d3da50c3b64ee5756ec1c33062a81f3b098b17c7b9",
+   "rows": 15
+  },
+  {
+   "url": "https://dalycityca.api.civicclerk.com/v1/Events?$orderby=startDateTime%20asc&$filter=startDateTime%20ge%202020-09-01T00%3A00%3A00Z&$skiptoken=startDateTime-2023-11-13T19%3A00%3A00Z,id-1939",
+   "sha256": "c15a61ad6205f8bb8ad395b83f575abf0aa47ad5cfb3fd82fc5824422e5d3336",
+   "rows": 15
+  },
+  {
+   "url": "https://dalycityca.api.civicclerk.com/v1/Events?$orderby=startDateTime%20asc&$filter=startDateTime%20ge%202020-09-01T00%3A00%3A00Z&$skiptoken=startDateTime-2023-12-21T17%3A30%3A00Z,id-1980",
+   "sha256": "2492cd0970eee7f8c521642d6e5085d164444eb114fa95a6cea6da6a6637a94a",
+   "rows": 15
+  },
+  {
+   "url": "https://dalycityca.api.civicclerk.com/v1/Events?$orderby=startDateTime%20asc&$filter=startDateTime%20ge%202020-09-01T00%3A00%3A00Z&$skiptoken=startDateTime-2024-01-22T19%3A00%3A00Z,id-1953",
+   "sha256": "5ac0a51cdebb01d4630f28fb8212ed73dbed07fcde7516497f42d093ea958b83",
+   "rows": 15
+  },
+  {
+   "url": "https://dalycityca.api.civicclerk.com/v1/Events?$orderby=startDateTime%20asc&$filter=startDateTime%20ge%202020-09-01T00%3A00%3A00Z&$skiptoken=startDateTime-2024-03-04T18%3A00%3A00Z,id-2023",
+   "sha256": "55f38b41e219839ade0a2a5f23e1413826a9f08f8340ad4516de5f5869d05eb8",
+   "rows": 15
+  },
+  {
+   "url": "https://dalycityca.api.civicclerk.com/v1/Events?$orderby=startDateTime%20asc&$filter=startDateTime%20ge%202020-09-01T00%3A00%3A00Z&$skiptoken=startDateTime-2024-04-03T18%3A00%3A00Z,id-1982",
+   "sha256": "5c4e2fe48e594011d1431b64a93fe4b933537ceb60cb3997512498f802c48220",
+   "rows": 15
+  },
+  {
+   "url": "https://dalycityca.api.civicclerk.com/v1/Events?$orderby=startDateTime%20asc&$filter=startDateTime%20ge%202020-09-01T00%3A00%3A00Z&$skiptoken=startDateTime-2024-05-13T19%3A00%3A00Z,id-1945",
+   "sha256": "33d516b5b0ad120745378903649157163a13a71e3ba50e44a53d2ea63f0c2921",
+   "rows": 15
+  },
+  {
+   "url": "https://dalycityca.api.civicclerk.com/v1/Events?$orderby=startDateTime%20asc&$filter=startDateTime%20ge%202020-09-01T00%3A00%3A00Z&$skiptoken=startDateTime-2024-06-13T19%3A00%3A00Z,id-2034",
+   "sha256": "80d3d2b948c6177d31d6c8d4236eb458183338f57077333b85356090d3b60685",
+   "rows": 15
+  },
+  {
+   "url": "https://dalycityca.api.civicclerk.com/v1/Events?$orderby=startDateTime%20asc&$filter=startDateTime%20ge%202020-09-01T00%3A00%3A00Z&$skiptoken=startDateTime-2024-07-22T18%3A45%3A00Z,id-2047",
+   "sha256": "fcaa2b777b59bfb1de5f50c034adfc10e7778521c30867237e9145469591680e",
+   "rows": 15
+  },
+  {
+   "url": "https://dalycityca.api.civicclerk.com/v1/Events?$orderby=startDateTime%20asc&$filter=startDateTime%20ge%202020-09-01T00%3A00%3A00Z&$skiptoken=startDateTime-2024-09-03T19%3A00%3A00Z,id-2066",
+   "sha256": "92488940bf32328c8272384e87e275c6f1649e4fe51b8f7426390c6b8c3295ff",
+   "rows": 15
+  },
+  {
+   "url": "https://dalycityca.api.civicclerk.com/v1/Events?$orderby=startDateTime%20asc&$filter=startDateTime%20ge%202020-09-01T00%3A00%3A00Z&$skiptoken=startDateTime-2024-10-10T19%3A00%3A00Z,id-2038",
+   "sha256": "c57fc72baf07524e01f91ad817de5103aae1eb86c7847f5daa8c626503b0d62b",
+   "rows": 15
+  },
+  {
+   "url": "https://dalycityca.api.civicclerk.com/v1/Events?$orderby=startDateTime%20asc&$filter=startDateTime%20ge%202020-09-01T00%3A00%3A00Z&$skiptoken=startDateTime-2024-11-12T19%3A00%3A00Z,id-2153",
+   "sha256": "b59b67c6c79d08d90829c31334dccfe61ddca2c2a23464c67fb3392f2ce1cbb5",
+   "rows": 15
+  },
+  {
+   "url": "https://dalycityca.api.civicclerk.com/v1/Events?$orderby=startDateTime%20asc&$filter=startDateTime%20ge%202020-09-01T00%3A00%3A00Z&$skiptoken=startDateTime-2024-12-23T18%3A45%3A00Z,id-2052",
+   "sha256": "3cee2349dbe3939e8263cc9e6092493d98d368938e0afdaaa85ad2f426de3681",
+   "rows": 15
+  },
+  {
+   "url": "https://dalycityca.api.civicclerk.com/v1/Events?$orderby=startDateTime%20asc&$filter=startDateTime%20ge%202020-09-01T00%3A00%3A00Z&$skiptoken=startDateTime-2025-01-28T19%3A00%3A00Z,id-2221",
+   "sha256": "1ee53d543308af78e06c9682436ef0fc6af632232d8ff68dc253ddde6ce38e03",
+   "rows": 15
+  },
+  {
+   "url": "https://dalycityca.api.civicclerk.com/v1/Events?$orderby=startDateTime%20asc&$filter=startDateTime%20ge%202020-09-01T00%3A00%3A00Z&$skiptoken=startDateTime-2025-03-10T18%3A45%3A00Z,id-2146",
+   "sha256": "b9e681980618dcf439cfdfa9fa5ba1e1694cd471731cea41c37851a698c5e7ad",
+   "rows": 15
+  },
+  {
+   "url": "https://dalycityca.api.civicclerk.com/v1/Events?$orderby=startDateTime%20asc&$filter=startDateTime%20ge%202020-09-01T00%3A00%3A00Z&$skiptoken=startDateTime-2025-04-10T18%3A00%3A00Z,id-2243",
+   "sha256": "d30eec9bbfaa05405662bda454848595a01ef2bb97a6c69653fcabc2d4a761c8",
+   "rows": 15
+  },
+  {
+   "url": "https://dalycityca.api.civicclerk.com/v1/Events?$orderby=startDateTime%20asc&$filter=startDateTime%20ge%202020-09-01T00%3A00%3A00Z&$skiptoken=startDateTime-2025-05-08T19%3A00%3A00Z,id-2263",
+   "sha256": "364cf73e81d5894a72b61ce066f47f44531618bc86ee290374723bfe853d4b57",
+   "rows": 15
+  },
+  {
+   "url": "https://dalycityca.api.civicclerk.com/v1/Events?$orderby=startDateTime%20asc&$filter=startDateTime%20ge%202020-09-01T00%3A00%3A00Z&$skiptoken=startDateTime-2025-05-29T18%3A00%3A00Z,id-2300",
+   "sha256": "26f4e3eb432689b919cd961451cf436825ac4fb39745213d93892ed1c8d35238",
+   "rows": 15
+  },
+  {
+   "url": "https://dalycityca.api.civicclerk.com/v1/Events?$orderby=startDateTime%20asc&$filter=startDateTime%20ge%202020-09-01T00%3A00%3A00Z&$skiptoken=startDateTime-2025-06-26T19%3A00%3A00Z,id-2306",
+   "sha256": "af6ea1f1f0a3ead07ca72e4b7a31a6db56e959c6afd0718a4035ae2982aa774d",
+   "rows": 15
+  },
+  {
+   "url": "https://dalycityca.api.civicclerk.com/v1/Events?$orderby=startDateTime%20asc&$filter=startDateTime%20ge%202020-09-01T00%3A00%3A00Z&$skiptoken=startDateTime-2025-07-28T18%3A45%3A00Z,id-2279",
+   "sha256": "3c23ea19d7ef8152d366555bb10d8ef36e28c3daa06733f145042fb4a2cb86c6",
+   "rows": 15
+  },
+  {
+   "url": "https://dalycityca.api.civicclerk.com/v1/Events?$orderby=startDateTime%20asc&$filter=startDateTime%20ge%202020-09-01T00%3A00%3A00Z&$skiptoken=startDateTime-2025-08-28T19%3A00%3A00Z,id-2308",
+   "sha256": "e791026f08107f16c197f5e5f54dfa724412d727302a06dac0de1f896529c3f8",
+   "rows": 15
+  },
+  {
+   "url": "https://dalycityca.api.civicclerk.com/v1/Events?$orderby=startDateTime%20asc&$filter=startDateTime%20ge%202020-09-01T00%3A00%3A00Z&$skiptoken=startDateTime-2025-09-23T19%3A00%3A00Z,id-2183",
+   "sha256": "b59d92a87dfaef1a7b226c5f06808d3d4952a315f0f1b0fc911b04df4c96d35b",
+   "rows": 15
+  },
+  {
+   "url": "https://dalycityca.api.civicclerk.com/v1/Events?$orderby=startDateTime%20asc&$filter=startDateTime%20ge%202020-09-01T00%3A00%3A00Z&$skiptoken=startDateTime-2025-10-14T18%3A30%3A00Z,id-2347",
+   "sha256": "687aa89d99f3d051058ff47f78dc984b317953abe949217298fa96e20144c526",
+   "rows": 15
+  },
+  {
+   "url": "https://dalycityca.api.civicclerk.com/v1/Events?$orderby=startDateTime%20asc&$filter=startDateTime%20ge%202020-09-01T00%3A00%3A00Z&$skiptoken=startDateTime-2025-11-10T19%3A00%3A00Z,id-2196",
+   "sha256": "752a105feaf984c182fa11097189f5b6c3db71564c809b2ec3a303dfd79057bb",
+   "rows": 15
+  },
+  {
+   "url": "https://dalycityca.api.civicclerk.com/v1/Events?$orderby=startDateTime%20asc&$filter=startDateTime%20ge%202020-09-01T00%3A00%3A00Z&$skiptoken=startDateTime-2025-12-11T18%3A00%3A00Z,id-2485",
+   "sha256": "d9058ab3b10bd90959ba008068ec1b4dbc173fc5921f8cbac84f8a2c25758860",
+   "rows": 15
+  },
+  {
+   "url": "https://dalycityca.api.civicclerk.com/v1/Events?$orderby=startDateTime%20asc&$filter=startDateTime%20ge%202020-09-01T00%3A00%3A00Z&$skiptoken=startDateTime-2026-01-12T18%3A45%3A00Z,id-2391",
+   "sha256": "b420b97f2af78f33765f41b59b67774df123e8fac78d40255655ba11234a8cc9",
+   "rows": 15
+  },
+  {
+   "url": "https://dalycityca.api.civicclerk.com/v1/Events?$orderby=startDateTime%20asc&$filter=startDateTime%20ge%202020-09-01T00%3A00%3A00Z&$skiptoken=startDateTime-2026-02-12T19%3A00%3A00Z,id-2272",
+   "sha256": "cc51c8076bfc3486527cce866ed0d510ad33eddcb18bda2ebca3d564ddcac98b",
+   "rows": 15
+  },
+  {
+   "url": "https://dalycityca.api.civicclerk.com/v1/Events?$orderby=startDateTime%20asc&$filter=startDateTime%20ge%202020-09-01T00%3A00%3A00Z&$skiptoken=startDateTime-2026-03-12T19%3A00%3A00Z,id-2273",
+   "sha256": "04e324dbe971b473a1e15fcd6f382a98ff9817d47de9f499ab67b2520d50a1b1",
+   "rows": 15
+  },
+  {
+   "url": "https://dalycityca.api.civicclerk.com/v1/Events?$orderby=startDateTime%20asc&$filter=startDateTime%20ge%202020-09-01T00%3A00%3A00Z&$skiptoken=startDateTime-2026-04-21T18%3A00%3A00Z,id-2573",
+   "sha256": "bc0fe6719c6c3a21846f39f004827ee9c90f49a74b48d10f81a3ce39278e2ad9",
+   "rows": 15
+  },
+  {
+   "url": "https://dalycityca.api.civicclerk.com/v1/Events?$orderby=startDateTime%20asc&$filter=startDateTime%20ge%202020-09-01T00%3A00%3A00Z&$skiptoken=startDateTime-2026-05-19T18%3A00%3A00Z,id-2574",
+   "sha256": "bc36a83e47ff28873de0eb81e82c9428efbee55f769bae14e9a45efff9f2ff20",
+   "rows": 15
+  },
+  {
+   "url": "https://dalycityca.api.civicclerk.com/v1/Events?$orderby=startDateTime%20asc&$filter=startDateTime%20ge%202020-09-01T00%3A00%3A00Z&$skiptoken=startDateTime-2026-06-16T18%3A00%3A00Z,id-2575",
+   "sha256": "4166d379c06519ebbe035924402c8ad1dea3e87e95e5d211c4874358500db11d",
+   "rows": 15
+  },
+  {
+   "url": "https://dalycityca.api.civicclerk.com/v1/Events?$orderby=startDateTime%20asc&$filter=startDateTime%20ge%202020-09-01T00%3A00%3A00Z&$skiptoken=startDateTime-2026-07-23T19%3A00%3A00Z,id-2641",
+   "sha256": "485f6da4363b9fef784b415ac3feb882698854e1ed35d0f01c7d55d2723afcef",
+   "rows": 15
+  },
+  {
+   "url": "https://dalycityca.api.civicclerk.com/v1/Events?$orderby=startDateTime%20asc&$filter=startDateTime%20ge%202020-09-01T00%3A00%3A00Z&$skiptoken=startDateTime-2026-08-27T19%3A00%3A00Z,id-2589",
+   "sha256": "bc8d93702fffc3779263c9998624f45c66f6592cc5ee95d5c8cb43d027f6dc1e",
+   "rows": 15
+  },
+  {
+   "url": "https://dalycityca.api.civicclerk.com/v1/Events?$orderby=startDateTime%20asc&$filter=startDateTime%20ge%202020-09-01T00%3A00%3A00Z&$skiptoken=startDateTime-2026-10-08T18%3A00%3A00Z,id-2780",
+   "sha256": "edeeb3c5091804f0ee4426a9f6d29e449caae16cd0bfe1892ce80f34f2815453",
+   "rows": 15
+  },
+  {
+   "url": "https://dalycityca.api.civicclerk.com/v1/Events?$orderby=startDateTime%20asc&$filter=startDateTime%20ge%202020-09-01T00%3A00%3A00Z&$skiptoken=startDateTime-2026-11-12T18%3A00%3A00Z,id-2791",
+   "sha256": "8536ff4077ff0290d754b0668acf75139368160db8df74b1f4f748b68f477d7d",
+   "rows": 15
+  },
+  {
+   "url": "https://dalycityca.api.civicclerk.com/v1/Events?$orderby=startDateTime%20asc&$filter=startDateTime%20ge%202020-09-01T00%3A00%3A00Z&$skiptoken=startDateTime-2026-12-15T18%3A00%3A00Z,id-2581",
+   "sha256": "60568dd000e1423a5d56ee6025c247f36393e2c90f440d754098597d8986b597",
+   "rows": 15
+  },
+  {
+   "url": "https://dalycityca.api.civicclerk.com/v1/Events?$orderby=startDateTime%20asc&$filter=startDateTime%20ge%202020-09-01T00%3A00%3A00Z&$skiptoken=startDateTime-2027-02-02T19%3A00%3A00Z,id-2661",
+   "sha256": "eda8f57d29554f63899685fe35d4773ccbd7693ecba2cb6f647aca85f443b3ae",
+   "rows": 15
+  },
+  {
+   "url": "https://dalycityca.api.civicclerk.com/v1/Events?$orderby=startDateTime%20asc&$filter=startDateTime%20ge%202020-09-01T00%3A00%3A00Z&$skiptoken=startDateTime-2027-03-25T19%3A00%3A00Z,id-2694",
+   "sha256": "8b65c22648485acfb18f53d1428889a6e9c5b6d55b7a02d3bb1eba04a584155b",
+   "rows": 15
+  },
+  {
+   "url": "https://dalycityca.api.civicclerk.com/v1/Events?$orderby=startDateTime%20asc&$filter=startDateTime%20ge%202020-09-01T00%3A00%3A00Z&$skiptoken=startDateTime-2027-06-14T19%3A00%3A00Z,id-2512",
+   "sha256": "b5aed7dd5e8b8f9447732a3ea7613c67ff6413b3e4474917aaae5ead2dfcb5b9",
+   "rows": 15
+  },
+  {
+   "url": "https://dalycityca.api.civicclerk.com/v1/Events?$orderby=startDateTime%20asc&$filter=startDateTime%20ge%202020-09-01T00%3A00%3A00Z&$skiptoken=startDateTime-2027-11-08T19%3A00%3A00Z,id-2529",
+   "sha256": "315b68bfd7de1b7fcdc7b5efb0de350e7131f0e2094ade3a541ec6f0a2e06bfd",
+   "rows": 3
+  }
+ ],
+ "coverage": {
+  "meetings": 199,
+  "searched": 124,
+  "missing": [
+   "2021-10-27",
+   "2021-11-08",
+   "2021-11-22",
+   "2021-12-06",
+   "2022-02-15",
+   "2022-05-23",
+   "2022-06-13",
+   "2022-06-16",
+   "2022-06-27",
+   "2022-06-28",
+   "2022-07-01",
+   "2022-07-18",
+   "2022-07-25",
+   "2022-07-26",
+   "2022-08-03",
+   "2022-08-16",
+   "2022-09-12",
+   "2022-09-19",
+   "2022-09-26",
+   "2022-10-10",
+   "2022-10-24",
+   "2022-11-14",
+   "2022-11-28",
+   "2022-12-13",
+   "2023-01-09",
+   "2023-01-18",
+   "2023-01-30",
+   "2023-02-27",
+   "2023-03-25",
+   "2023-03-27",
+   "2023-04-10",
+   "2023-04-17",
+   "2023-06-12",
+   "2023-07-10",
+   "2023-08-14",
+   "2023-08-21",
+   "2023-09-11",
+   "2023-09-26",
+   "2023-10-23",
+   "2023-11-27",
+   "2024-01-22",
+   "2024-02-26",
+   "2024-03-02",
+   "2024-03-04",
+   "2024-05-01",
+   "2024-08-12",
+   "2024-10-28",
+   "2024-11-12",
+   "2025-01-13",
+   "2025-02-24",
+   "2025-03-08",
+   "2025-03-31",
+   "2025-04-07",
+   "2025-04-14",
+   "2025-04-28",
+   "2025-06-23",
+   "2025-06-24",
+   "2025-07-15",
+   "2025-08-12",
+   "2025-09-08",
+   "2025-09-09",
+   "2025-10-14",
+   "2025-11-18",
+   "2026-01-26",
+   "2026-02-23",
+   "2026-03-23",
+   "2026-04-13",
+   "2026-07-13",
+   "2026-08-13",
+   "2026-09-14",
+   "2026-11-23",
+   "2026-12-14",
+   "2026-12-15"
+  ],
+  "text": "native"
+ },
+ "minutes_chain": {
+  "approved_not_listed": {},
+  "listed_not_approved": [
+   "2021-10-27",
+   "2021-12-06",
+   "2022-02-15",
+   "2022-06-16",
+   "2022-06-28",
+   "2022-07-01",
+   "2022-07-18",
+   "2022-07-18",
+   "2022-07-26",
+   "2022-08-03",
+   "2022-08-16",
+   "2022-09-19",
+   "2022-10-24",
+   "2022-10-24",
+   "2022-12-13",
+   "2022-12-13",
+   "2023-01-18",
+   "2023-01-30",
+   "2023-03-25",
+   "2023-04-17",
+   "2023-08-21",
+   "2023-09-26",
+   "2024-03-02",
+   "2024-03-04",
+   "2024-05-01",
+   "2025-03-08",
+   "2025-03-31",
+   "2025-04-07",
+   "2025-06-24",
+   "2025-07-15",
+   "2025-08-12",
+   "2025-09-09",
+   "2025-10-14",
+   "2025-11-18",
+   "2026-08-13",
+   "2026-11-23",
+   "2026-12-14",
+   "2026-12-15"
+  ]
+ },
+ "meetings": [
+  {
+   "id": 10,
+   "committee": null,
+   "date": "2021-10-11",
+   "time": "19:00",
+   "title": "City Council Meeting",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 120,
+    "packet": 121,
+    "minutes": 144
+   },
+   "folder": "10_2021-10-11",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "complaint": 2,
+    "concern": 1
+   },
+   "lines": {}
+  },
+  {
+   "id": 22,
+   "committee": null,
+   "date": "2021-10-25",
+   "time": "19:00",
+   "title": "City Council Meeting",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 135,
+    "packet": 136,
+    "minutes": 2235
+   },
+   "folder": "22_2021-10-25",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 5
+   },
+   "lines": {}
+  },
+  {
+   "id": 211,
+   "committee": null,
+   "date": "2021-10-27",
+   "time": "17:30",
+   "title": "Re-Notice Continued Regular Meeting",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 143
+   },
+   "folder": "211_2021-10-27",
+   "agenda_text": "agenda.txt",
+   "minutes_text": null,
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 1260,
+   "committee": null,
+   "date": "2021-11-08",
+   "time": "17:30",
+   "title": "City Council - Closed Session",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 2229
+   },
+   "folder": "1260_2021-11-08",
+   "agenda_text": "agenda.txt",
+   "minutes_text": null,
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 11,
+   "committee": null,
+   "date": "2021-11-08",
+   "time": "19:00",
+   "title": "City Council Meeting",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 2230,
+    "packet": 2231,
+    "minutes": 2293
+   },
+   "folder": "11_2021-11-08",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "AB 481": 1,
+    "complaint": 1,
+    "concern": 3
+   },
+   "lines": {
+    "AB 481": [
+     "AB481, AB490, AB598 (aka police reform laws) to gain the trust of the community from the Police"
+    ]
+   }
+  },
+  {
+   "id": 1264,
+   "committee": null,
+   "date": "2021-11-22",
+   "time": "17:30",
+   "title": "City Council - Closed Session",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 2254
+   },
+   "folder": "1264_2021-11-22",
+   "agenda_text": "agenda.txt",
+   "minutes_text": null,
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 23,
+   "committee": null,
+   "date": "2021-11-22",
+   "time": "19:00",
+   "title": "City Council Meeting",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 2255,
+    "packet": 2256,
+    "minutes": 2294
+   },
+   "folder": "23_2021-11-22",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 1
+   },
+   "lines": {}
+  },
+  {
+   "id": 1265,
+   "committee": null,
+   "date": "2021-12-06",
+   "time": "17:30",
+   "title": "SPECIAL MEETING – CLOSED SESSION",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 2270
+   },
+   "folder": "1265_2021-12-06",
+   "agenda_text": "agenda.txt",
+   "minutes_text": null,
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 1267,
+   "committee": null,
+   "date": "2021-12-13",
+   "time": "17:30",
+   "title": "Special Meeting - City Council Reorganization",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 2286,
+    "minutes": 2314
+   },
+   "folder": "1267_2021-12-13",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 1
+   },
+   "lines": {}
+  },
+  {
+   "id": 12,
+   "committee": null,
+   "date": "2021-12-13",
+   "time": "19:00",
+   "title": "City Council Meeting",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 2287,
+    "packet": 2288,
+    "minutes": 2315
+   },
+   "folder": "12_2021-12-13",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 1
+   },
+   "lines": {}
+  },
+  {
+   "id": 24,
+   "committee": null,
+   "date": "2021-12-27",
+   "time": "19:00",
+   "title": "Cancellation Notice - City Council Meeting",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 2298
+   },
+   "folder": "24_2021-12-27",
+   "agenda_text": "agenda.txt",
+   "minutes_text": null,
+   "counted": false,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 213,
+   "committee": null,
+   "date": "2022-01-10",
+   "time": "19:00",
+   "title": "City Council Meeting - 2nd Monday",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 2301,
+    "packet": 2303,
+    "minutes": 2333
+   },
+   "folder": "213_2022-01-10",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 8
+   },
+   "lines": {}
+  },
+  {
+   "id": 1268,
+   "committee": null,
+   "date": "2022-01-24",
+   "time": "19:00",
+   "title": "City Council Meeting - 4th Monday",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 2329,
+    "packet": 2330,
+    "minutes": 2357
+   },
+   "folder": "1268_2022-01-24",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 1
+   },
+   "lines": {}
+  },
+  {
+   "id": 1280,
+   "committee": null,
+   "date": "2022-02-14",
+   "time": "19:00",
+   "title": "City Council Meeting - 2nd Monday",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 2346,
+    "packet": 2348,
+    "minutes": 2363
+   },
+   "folder": "1280_2022-02-14",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 3
+   },
+   "lines": {}
+  },
+  {
+   "id": 1334,
+   "committee": null,
+   "date": "2022-02-15",
+   "time": "17:30",
+   "title": "City Council Special Meeting - Study Session",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 2344,
+    "packet": 2345
+   },
+   "folder": "1334_2022-02-15",
+   "agenda_text": "agenda.txt",
+   "minutes_text": null,
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 1269,
+   "committee": null,
+   "date": "2022-02-28",
+   "time": "19:00",
+   "title": "City Council Meeting - 4th Monday",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 2361,
+    "packet": 2362,
+    "minutes": 2377
+   },
+   "folder": "1269_2022-02-28",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 1317,
+   "committee": null,
+   "date": "2022-03-14",
+   "time": "19:00",
+   "title": "City Council Meeting - 2nd Monday",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 2368,
+    "packet": 2369,
+    "minutes": 2396
+   },
+   "folder": "1317_2022-03-14",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 1344,
+   "committee": null,
+   "date": "2022-03-28",
+   "time": "17:00",
+   "title": "Special Meeting - Closed Session",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 2393
+   },
+   "folder": "1344_2022-03-28",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "draft in packet of meeting 216",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 1270,
+   "committee": null,
+   "date": "2022-03-28",
+   "time": "19:00",
+   "title": "City Council Meeting - 4th Monday",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 2394,
+    "packet": 2395,
+    "minutes": 3415
+   },
+   "folder": "1270_2022-03-28",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 216,
+   "committee": null,
+   "date": "2022-04-11",
+   "time": "19:00",
+   "title": "City Council Meeting - 2nd Monday",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 2407,
+    "packet": 2408,
+    "minutes": 3433
+   },
+   "folder": "216_2022-04-11",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "military equipment": 13,
+    "AB 481": 6,
+    "Assembly Bill 481": 2,
+    "7070": 2,
+    "7071": 2,
+    "7072": 1,
+    "complaint": 1,
+    "concern": 2
+   },
+   "lines": {
+    "military equipment": [
+     "7. Setting Time and Place of Public Hearing - Proposed Adoption of Ordinance for Military Equipment Policy (Set Hearing: 5/9/22)",
+     "for Military Equipment Policy",
+     "of public hearing for first reading of the proposed adoption of an Ordinance for Military Equipment",
+     "the adoption of a Military Equipment Use Policy, by ordinance at a regular meeting held pursuant",
+     "or use of military equipment, as defined. The bill allows the governing body to approve the",
+     "funding, acquisition, or use of military equipment within its jurisdiction only if it determines that"
+    ],
+    "AB 481": [
+     "On September 30, 2021, California Assembly Bill 481 (AB 481) was signed into law.",
+     "the requirements set forth in AB 481. The text of AB 481 and the above-mentioned California",
+     "AB 481 requires a law enforcement agency to obtain the approval of its governing body, through",
+     "the military equipment meets specified standards. AB 481 requires the governing body to annually",
+     "considered “Military Equipment” for purposes of compliance with AB 481 and the Government",
+     "To comply with AB 481 and the California Government Code, Staff is recommending that the City"
+    ],
+    "Assembly Bill 481": [
+     "Policy in response to California Assembly Bill 481.",
+     "On September 30, 2021, California Assembly Bill 481 (AB 481) was signed into law."
+    ],
+    "7070": [
+     "California Government Code Section 7070 provides a list of types of equipment that are to be",
+     "obtained from the military, it does possess some types of equipment that are listed in Section 7070."
+    ],
+    "7071": [
+     "California Government Code Section 7071 outlines the process for adoption of the policy through",
+     "since April 8, 2022, in compliance with the Section 7071."
+    ],
+    "7072": [
+     "Subsequently, California Government Code Sections 7070, 7071, and 7072 were adopted to codify"
+    ]
+   }
+  },
+  {
+   "id": 1347,
+   "committee": null,
+   "date": "2022-04-25",
+   "time": "17:30",
+   "title": "Special Meeting - Closed Session",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 3421
+   },
+   "folder": "1347_2022-04-25",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "draft in packet of meeting 1307",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 1271,
+   "committee": null,
+   "date": "2022-04-25",
+   "time": "19:00",
+   "title": "City Council Meeting - 4th Monday",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 3427,
+    "packet": 3428,
+    "minutes": 3463
+   },
+   "folder": "1271_2022-04-25",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 1307,
+   "committee": null,
+   "date": "2022-05-09",
+   "time": "19:00",
+   "title": "City Council Meeting - 2nd Monday",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 3451,
+    "packet": 3452,
+    "minutes": 3480
+   },
+   "folder": "1307_2022-05-09",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "military equipment": 232,
+    "AB 481": 10,
+    "Assembly Bill 481": 4,
+    "7070": 20,
+    "7071": 6,
+    "7072": 4,
+    "drone": 4,
+    "UAS": 8,
+    "unmanned": 6,
+    "complaint": 8,
+    "concern": 9
+   },
+   "lines": {
+    "military equipment": [
+     "14. Introduction of Ordinance for Military Equipment Policy (AB481)",
+     "of Military Equipment",
+     "Ordinance adding Chapter 9.56 to the Daly City Municipal Code adopting a Military Equipment",
+     "Attachment #2), which would adopt the Military Equipment Policy (Attachment #3) for the Police",
+     "adoption of a Military Equipment Use Policy, by ordinance at a regular meeting held pursuant to",
+     "use of military equipment, as defined. The bill allows the governing body to approve the funding,"
+    ],
+    "AB 481": [
+     "14. Introduction of Ordinance for Military Equipment Policy (AB481)",
+     "On September 30, 2021, Governor Newsom signed California Assembly Bill 481 (AB 481) into",
+     "law. The provisions of AB 481 (Attachment #1) were codified in California Government Code",
+     "sections 7070-7075 (Attachment #1). The text of AB 481 and the California Government Codes are",
+     "AB 481 requires the police department to obtain the approval of its governing body, through the",
+     "AB 481, Chiu. Law enforcement and state agencies: military equipment:"
+    ],
+    "Assembly Bill 481": [
+     "On September 30, 2021, Governor Newsom signed California Assembly Bill 481 (AB 481) into",
+     "1. Assembly Bill 481 and Government Code Sections 7070-7075",
+     "Assembly Bill No. 481",
+     "fulfill the obligations set forth in Assembly Bill No. 481 (2021) (AB 481). These obligations include"
+    ],
+    "7070": [
+     "sections 7070-7075 (Attachment #1). The text of AB 481 and the California Government Codes are",
+     "1. Assembly Bill 481 and Government Code Sections 7070-7075",
+     "An act to add Chapter 12.8 (commencing with Section 7070) to Division",
+     "SEC. 2. Chapter 12.8 (commencing with Section 7070) is added to",
+     "7070. For purposes of this chapter, the following definitions shall apply:",
+     "which adds Chapter 12.8 (commencing with Section 7070) to Division 7 of"
+    ],
+    "7071": [
+     "7071. (a) (1) A law enforcement agency shall obtain approval of the",
+     "equipment use policy pursuant to Section 7071 shall submit to the governing",
+     "with the provisions of Government Code § 7071 with respect to military equipment.",
+     "jurisdiction of Daly City Police Department (Government Code § 7071).",
+     "7071). The military equipment policy must be approved by the governing body prior to engaging",
+     "in any of the following (Government Code § 7071):"
+    ],
+    "7072": [
+     "7072. (a) A law enforcement agency that receives approval for a military",
+     "(Government Code § 7072).",
+     "is available for use (Government Code § 7072).",
+     "available for use. The report shall include all information required by Government Code § 7072 for"
+    ],
+    "drone": [
+     "Equipment Type: Unmanned Aircraft Systems (UAS/Drones) – CA Gov’t Code §7070(c)(1)",
+     "Purpose/Authorized Uses: UAS/Drones may be utilized to enhance the Department’s mission of",
+     "Current uses for the UAS/Drones include traffic collision investigations and/or urgent community",
+     "Training Required: Prior to piloting any UAS/Drone, staff members must secure an FAA Remote"
+    ],
+    "UAS": [
+     "Equipment Type: Unmanned Aircraft Systems (UAS/Drones) – CA Gov’t Code §7070(c)(1)",
+     "Purpose/Authorized Uses: UAS/Drones may be utilized to enhance the Department’s mission of",
+     "Current uses for the UAS/Drones include traffic collision investigations and/or urgent community",
+     "$17,830. Ongoing costs associated with UAS operation and maintenance is estimated to be",
+     "Legal/Procedural Rules Governing Use: Any use of a UAS will be in strict accordance with",
+     "the UAS potentially involves privacy considerations. Absent a warrant or exigent circumstances,"
+    ],
+    "unmanned": [
+     "(1) Unmanned, remotely piloted, powered aerial or ground vehicles.",
+     "1. Unmanned, remotely piloted, powered aerial or ground vehicles.",
+     "• Unmanned, remotely piloted, powered aerial or ground vehicles.",
+     "Equipment Type: Unmanned Aircraft Systems (UAS/Drones) – CA Gov’t Code §7070(c)(1)",
+     "Equipment Type: Unmanned, remotely piloted, powered ground vehicles - CA Gov’t Code §7070(c)(1)",
+     "Legal/Procedural Rules Governing Use: The use of unmanned, remotely piloted, powered ground"
+    ]
+   }
+  },
+  {
+   "id": 1362,
+   "committee": null,
+   "date": "2022-05-23",
+   "time": "17:30",
+   "title": "City Council - Closed Agenda",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 3474
+   },
+   "folder": "1362_2022-05-23",
+   "agenda_text": "agenda.txt",
+   "minutes_text": null,
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 1272,
+   "committee": null,
+   "date": "2022-05-23",
+   "time": "19:00",
+   "title": "City Council Meeting - 4th Monday",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 3475,
+    "packet": 3476,
+    "minutes": 3496
+   },
+   "folder": "1272_2022-05-23",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "military equipment": 83,
+    "AB 481": 3,
+    "7070": 1,
+    "unmanned": 1,
+    "complaint": 3,
+    "concern": 8
+   },
+   "lines": {
+    "military equipment": [
+     "Re: Police Acquisition and Use of Military Equipment",
+     "Introduction of Ordinance for Military Equipment Policy (AB 481)",
+     "of military equipment. The Police Department is seeking approval of an ordinance for current equipment",
+     "in use in the department, and to continue use of what the statute defines as military equipment. Any future",
+     "Acquisition and Use of Military Equipment",
+     "AND USE OF MILITARY EQUIPMENT"
+    ],
+    "AB 481": [
+     "Introduction of Ordinance for Military Equipment Policy (AB 481)",
+     "Acting Chief of Police Cameron Christensen provided background on AB 481 which requires",
+     "Nick, a member of the public, referred to AB 481 and supported providing transparency on"
+    ],
+    "7070": [
+     "A. “Military Equipment” includes all of the following (Per CA Gov. Code §7070):"
+    ],
+    "unmanned": [
+     "1. Unmanned, remotely piloted, powered aerial or ground vehicles."
+    ]
+   }
+  },
+  {
+   "id": 1364,
+   "committee": null,
+   "date": "2022-06-13",
+   "time": "17:30",
+   "title": "City Council - Closed Agenda",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 3494
+   },
+   "folder": "1364_2022-06-13",
+   "agenda_text": "agenda.txt",
+   "minutes_text": null,
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 1296,
+   "committee": null,
+   "date": "2022-06-13",
+   "time": "19:00",
+   "title": "City Council Meeting - 2nd Monday",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 3491,
+    "packet": 3492,
+    "minutes": 3548
+   },
+   "folder": "1296_2022-06-13",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 1
+   },
+   "lines": {}
+  },
+  {
+   "id": 1365,
+   "committee": null,
+   "date": "2022-06-16",
+   "time": "18:30",
+   "title": "City Council - Closed Session",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 3500
+   },
+   "folder": "1365_2022-06-16",
+   "agenda_text": "agenda.txt",
+   "minutes_text": null,
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 1368,
+   "committee": null,
+   "date": "2022-06-27",
+   "time": "17:30",
+   "title": "City Council - Closed Session",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 3512
+   },
+   "folder": "1368_2022-06-27",
+   "agenda_text": "agenda.txt",
+   "minutes_text": null,
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 1273,
+   "committee": null,
+   "date": "2022-06-27",
+   "time": "19:00",
+   "title": "City Council Meeting - 4th Monday",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 3514,
+    "packet": 3517,
+    "minutes": 3551
+   },
+   "folder": "1273_2022-06-27",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 2
+   },
+   "lines": {}
+  },
+  {
+   "id": 1369,
+   "committee": null,
+   "date": "2022-06-28",
+   "time": "17:30",
+   "title": "City Council - Closed Session",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 3518
+   },
+   "folder": "1369_2022-06-28",
+   "agenda_text": "agenda.txt",
+   "minutes_text": null,
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 1370,
+   "committee": null,
+   "date": "2022-07-01",
+   "time": "17:00",
+   "title": "Special Meeting Closed Session",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 3521
+   },
+   "folder": "1370_2022-07-01",
+   "agenda_text": "agenda.txt",
+   "minutes_text": null,
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 1285,
+   "committee": null,
+   "date": "2022-07-11",
+   "time": "19:00",
+   "title": "City Council Meeting - 2nd Monday",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 3543,
+    "packet": 3545,
+    "minutes": 3583
+   },
+   "folder": "1285_2022-07-11",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 1
+   },
+   "lines": {}
+  },
+  {
+   "id": 1375,
+   "committee": null,
+   "date": "2022-07-18",
+   "time": "16:30",
+   "title": "City Council Special Meeting - Closed Session",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 3559
+   },
+   "folder": "1375_2022-07-18",
+   "agenda_text": "agenda.txt",
+   "minutes_text": null,
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 1372,
+   "committee": null,
+   "date": "2022-07-18",
+   "time": "17:30",
+   "title": "City Council Special Meeting - Study Session",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 3555,
+    "packet": 3556
+   },
+   "folder": "1372_2022-07-18",
+   "agenda_text": "agenda.txt",
+   "minutes_text": null,
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 1378,
+   "committee": null,
+   "date": "2022-07-25",
+   "time": "17:30",
+   "title": "Special Meeting Closed Session",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 3567
+   },
+   "folder": "1378_2022-07-25",
+   "agenda_text": "agenda.txt",
+   "minutes_text": null,
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 1274,
+   "committee": null,
+   "date": "2022-07-25",
+   "time": "19:00",
+   "title": "City Council Meeting - 4th Monday",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 3578,
+    "packet": 3579,
+    "minutes": 3665
+   },
+   "folder": "1274_2022-07-25",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "complaint": 1,
+    "concern": 3
+   },
+   "lines": {}
+  },
+  {
+   "id": 1379,
+   "committee": null,
+   "date": "2022-07-26",
+   "time": "18:30",
+   "title": "Special Meeting - Closed Session",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 3582
+   },
+   "folder": "1379_2022-07-26",
+   "agenda_text": "agenda.txt",
+   "minutes_text": null,
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 1380,
+   "committee": null,
+   "date": "2022-08-03",
+   "time": "17:15",
+   "title": "City Council Special Meeting - Closed Session",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 3584
+   },
+   "folder": "1380_2022-08-03",
+   "agenda_text": "agenda.txt",
+   "minutes_text": null,
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 1385,
+   "committee": null,
+   "date": "2022-08-08",
+   "time": "18:00",
+   "title": "City Council Special Meeting",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 3601,
+    "packet": 3602,
+    "minutes": 3666
+   },
+   "folder": "1385_2022-08-08",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 1
+   },
+   "lines": {}
+  },
+  {
+   "id": 1298,
+   "committee": null,
+   "date": "2022-08-08",
+   "time": "19:00",
+   "title": "City Council Meeting - 2nd Monday - CANCELLED",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 3588
+   },
+   "folder": "1298_2022-08-08",
+   "agenda_text": "agenda.txt",
+   "minutes_text": null,
+   "counted": false,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 1383,
+   "committee": null,
+   "date": "2022-08-16",
+   "time": "17:00",
+   "title": "Town Hall Meeting Regarding Seton Medical Center",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 3589
+   },
+   "folder": "1383_2022-08-16",
+   "agenda_text": "agenda.txt",
+   "minutes_text": null,
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 1275,
+   "committee": null,
+   "date": "2022-08-22",
+   "time": "19:00",
+   "title": "City Council Meeting - 4th Monday - CANCELLED",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 3604
+   },
+   "folder": "1275_2022-08-22",
+   "agenda_text": "agenda.txt",
+   "minutes_text": null,
+   "counted": false,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 1426,
+   "committee": null,
+   "date": "2022-09-12",
+   "time": "17:30",
+   "title": "City Council Special Meeting - Closed Session",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 3626
+   },
+   "folder": "1426_2022-09-12",
+   "agenda_text": "agenda.txt",
+   "minutes_text": null,
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 1311,
+   "committee": null,
+   "date": "2022-09-12",
+   "time": "19:00",
+   "title": "City Council Meeting - 2nd Monday",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 3624,
+    "packet": 3625,
+    "minutes": 3667
+   },
+   "folder": "1311_2022-09-12",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 5
+   },
+   "lines": {}
+  },
+  {
+   "id": 1427,
+   "committee": null,
+   "date": "2022-09-19",
+   "time": "17:30",
+   "title": "City Council Special Meeting - Study Session",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 3634
+   },
+   "folder": "1427_2022-09-19",
+   "agenda_text": "agenda.txt",
+   "minutes_text": null,
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 1429,
+   "committee": null,
+   "date": "2022-09-26",
+   "time": "17:30",
+   "title": "City Council - Closed Session",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 3655
+   },
+   "folder": "1429_2022-09-26",
+   "agenda_text": "agenda.txt",
+   "minutes_text": null,
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 1276,
+   "committee": null,
+   "date": "2022-09-26",
+   "time": "19:00",
+   "title": "City Council Meeting - 4th Monday",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 3656,
+    "packet": 3657,
+    "minutes": 3686
+   },
+   "folder": "1276_2022-09-26",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 2
+   },
+   "lines": {}
+  },
+  {
+   "id": 1432,
+   "committee": null,
+   "date": "2022-10-10",
+   "time": "17:30",
+   "title": "City Council Special Meeting - Closed Session",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 3683
+   },
+   "folder": "1432_2022-10-10",
+   "agenda_text": "agenda.txt",
+   "minutes_text": null,
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 1288,
+   "committee": null,
+   "date": "2022-10-10",
+   "time": "19:00",
+   "title": "City Council Meeting - 2nd Monday",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 3680,
+    "packet": 3681,
+    "minutes": 3748
+   },
+   "folder": "1288_2022-10-10",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "complaint": 1,
+    "concern": 10
+   },
+   "lines": {}
+  },
+  {
+   "id": 1446,
+   "committee": null,
+   "date": "2022-10-24",
+   "time": "17:30",
+   "title": "City Council Special Meeting - Closed Session",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 3715
+   },
+   "folder": "1446_2022-10-24",
+   "agenda_text": "agenda.txt",
+   "minutes_text": null,
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 1277,
+   "committee": null,
+   "date": "2022-10-24",
+   "time": "19:00",
+   "title": "City Council Meeting - 4th Monday",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 3713,
+    "packet": 3714,
+    "minutes": 3747
+   },
+   "folder": "1277_2022-10-24",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "complaint": 2,
+    "concern": 13
+   },
+   "lines": {}
+  },
+  {
+   "id": 1449,
+   "committee": null,
+   "date": "2022-11-14",
+   "time": "17:30",
+   "title": "City Council Special Meeting - Closed Session",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 3731
+   },
+   "folder": "1449_2022-11-14",
+   "agenda_text": "agenda.txt",
+   "minutes_text": null,
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 1289,
+   "committee": null,
+   "date": "2022-11-14",
+   "time": "19:00",
+   "title": "City Council Meeting - 2nd Monday",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 3735,
+    "packet": 3736,
+    "minutes": 3762
+   },
+   "folder": "1289_2022-11-14",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 7
+   },
+   "lines": {}
+  },
+  {
+   "id": 1465,
+   "committee": null,
+   "date": "2022-11-28",
+   "time": "17:30",
+   "title": "City Council - Closed Session",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 3757
+   },
+   "folder": "1465_2022-11-28",
+   "agenda_text": "agenda.txt",
+   "minutes_text": null,
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 1278,
+   "committee": null,
+   "date": "2022-11-28",
+   "time": "19:00",
+   "title": "City Council Meeting - 4th Monday",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 3759,
+    "packet": 3760,
+    "minutes": 3830
+   },
+   "folder": "1278_2022-11-28",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 3
+   },
+   "lines": {}
+  },
+  {
+   "id": 1505,
+   "committee": null,
+   "date": "2022-12-12",
+   "time": "17:30",
+   "title": "Special Meeting - City Council Reorganization",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 3788,
+    "minutes": 3832
+   },
+   "folder": "1505_2022-12-12",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 1290,
+   "committee": null,
+   "date": "2022-12-12",
+   "time": "19:00",
+   "title": "City Council Meeting - 2nd Monday - MEETING CANCELED",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 3787
+   },
+   "folder": "1290_2022-12-12",
+   "agenda_text": "agenda.txt",
+   "minutes_text": null,
+   "counted": false,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 1506,
+   "committee": null,
+   "date": "2022-12-13",
+   "time": "17:30",
+   "title": "City Council Special Meeting - Closed Session",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 3794
+   },
+   "folder": "1506_2022-12-13",
+   "agenda_text": "agenda.txt",
+   "minutes_text": null,
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 1467,
+   "committee": null,
+   "date": "2022-12-13",
+   "time": "19:00",
+   "title": "City Council Meeting - Special Regular Meeting",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 3792,
+    "packet": 3793,
+    "minutes": 3831
+   },
+   "folder": "1467_2022-12-13",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 1
+   },
+   "lines": {}
+  },
+  {
+   "id": 1279,
+   "committee": null,
+   "date": "2022-12-26",
+   "time": "19:00",
+   "title": "City Council Meeting - 4th Monday - MEETING CANCELED",
+   "meeting_type_id": null,
+   "documents": {
+    "notice": 3799
+   },
+   "folder": null,
+   "agenda_text": null,
+   "minutes_text": null,
+   "counted": false,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 1510,
+   "committee": null,
+   "date": "2023-01-09",
+   "time": "17:30",
+   "title": "City Council Special Meeting - Closed Session",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 3812
+   },
+   "folder": "1510_2023-01-09",
+   "agenda_text": "agenda.txt",
+   "minutes_text": null,
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 1315,
+   "committee": null,
+   "date": "2023-01-09",
+   "time": "19:00",
+   "title": "City Council Meeting - 2nd Monday",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 3809,
+    "packet": 3810,
+    "minutes": 3851
+   },
+   "folder": "1315_2023-01-09",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 1
+   },
+   "lines": {}
+  },
+  {
+   "id": 1523,
+   "committee": null,
+   "date": "2023-01-18",
+   "time": "17:00",
+   "title": "City Council Special Meeting - Closed Session",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 3826
+   },
+   "folder": "1523_2023-01-18",
+   "agenda_text": "agenda.txt",
+   "minutes_text": null,
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 1481,
+   "committee": null,
+   "date": "2023-01-23",
+   "time": "19:00",
+   "title": "City Council Meeting - 4th Monday",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 3846,
+    "packet": 3849,
+    "minutes": 3910
+   },
+   "folder": "1481_2023-01-23",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 3
+   },
+   "lines": {}
+  },
+  {
+   "id": 1524,
+   "committee": null,
+   "date": "2023-01-30",
+   "time": "17:30",
+   "title": "City Council - Closed Session",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 3850
+   },
+   "folder": "1524_2023-01-30",
+   "agenda_text": "agenda.txt",
+   "minutes_text": null,
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 1493,
+   "committee": null,
+   "date": "2023-02-13",
+   "time": "19:00",
+   "title": "City Council Meeting - 2nd Monday",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 3906,
+    "packet": 3909,
+    "minutes": 3927
+   },
+   "folder": "1493_2023-02-13",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 1528,
+   "committee": null,
+   "date": "2023-02-27",
+   "time": "17:30",
+   "title": "City Council - Closed Session",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 3923
+   },
+   "folder": "1528_2023-02-27",
+   "agenda_text": "agenda.txt",
+   "minutes_text": null,
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 1482,
+   "committee": null,
+   "date": "2023-02-27",
+   "time": "19:00",
+   "title": "City Council Meeting - 4th Monday",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 3925,
+    "packet": 3926,
+    "minutes": 3952
+   },
+   "folder": "1482_2023-02-27",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 1
+   },
+   "lines": {}
+  },
+  {
+   "id": 1494,
+   "committee": null,
+   "date": "2023-03-13",
+   "time": "19:00",
+   "title": "City Council Meeting - 2nd Monday",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 3944,
+    "packet": 3945,
+    "minutes": 3983
+   },
+   "folder": "1494_2023-03-13",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 1587,
+   "committee": null,
+   "date": "2023-03-25",
+   "time": "11:00",
+   "title": "City Council Special Meeting - Study Session",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 3974
+   },
+   "folder": "1587_2023-03-25",
+   "agenda_text": "agenda.txt",
+   "minutes_text": null,
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 1588,
+   "committee": null,
+   "date": "2023-03-27",
+   "time": "17:00",
+   "title": "City Council - Closed Session",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 3976
+   },
+   "folder": "1588_2023-03-27",
+   "agenda_text": "agenda.txt",
+   "minutes_text": null,
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 1483,
+   "committee": null,
+   "date": "2023-03-27",
+   "time": "19:00",
+   "title": "City Council Meeting - 4th Monday",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 3972,
+    "packet": 3973,
+    "minutes": 4007
+   },
+   "folder": "1483_2023-03-27",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 1
+   },
+   "lines": {}
+  },
+  {
+   "id": 1591,
+   "committee": null,
+   "date": "2023-04-10",
+   "time": "17:30",
+   "title": "Special Meeting Closed Session",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 3990
+   },
+   "folder": "1591_2023-04-10",
+   "agenda_text": "agenda.txt",
+   "minutes_text": null,
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 1495,
+   "committee": null,
+   "date": "2023-04-10",
+   "time": "19:00",
+   "title": "City Council Meeting - 2nd Monday",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 3992,
+    "packet": 3993,
+    "minutes": 4062
+   },
+   "folder": "1495_2023-04-10",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 7
+   },
+   "lines": {}
+  },
+  {
+   "id": 1631,
+   "committee": null,
+   "date": "2023-04-17",
+   "time": "17:30",
+   "title": "City Council Special Meeting - Study Session",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 4015
+   },
+   "folder": "1631_2023-04-17",
+   "agenda_text": "agenda.txt",
+   "minutes_text": null,
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 1484,
+   "committee": null,
+   "date": "2023-04-24",
+   "time": "19:00",
+   "title": "City Council Meeting - 4th Monday",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 4020,
+    "packet": 4021,
+    "minutes": 4063
+   },
+   "folder": "1484_2023-04-24",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 2
+   },
+   "lines": {}
+  },
+  {
+   "id": 1682,
+   "committee": null,
+   "date": "2023-05-08",
+   "time": "18:15",
+   "title": "City Council - Closed Session",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 4034
+   },
+   "folder": "1682_2023-05-08",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "draft in packet of meeting 1574",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 1562,
+   "committee": null,
+   "date": "2023-05-08",
+   "time": "19:00",
+   "title": "City Council Meeting - 2nd Monday",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 4036,
+    "packet": 4037,
+    "minutes": 4064
+   },
+   "folder": "1562_2023-05-08",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 3
+   },
+   "lines": {}
+  },
+  {
+   "id": 1574,
+   "committee": null,
+   "date": "2023-05-22",
+   "time": "19:00",
+   "title": "City Council Meeting - 4th Monday",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 4060,
+    "packet": 4061,
+    "minutes": 4090
+   },
+   "folder": "1574_2023-05-22",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "military equipment": 33,
+    "AB 481": 5,
+    "Assembly Bill 481": 2,
+    "7070": 21,
+    "7072": 5,
+    "drone": 7,
+    "UAS": 8,
+    "unmanned": 6,
+    "complaint": 41,
+    "concern": 32
+   },
+   "lines": {
+    "military equipment": [
+     "11. Accept Annual Report – Military Equipment Use for the Police Department",
+     "Subject: Annual Report – Military Equipment Use for the Police Department",
+     "Staff recommends the City Council review and approve the annual report for the Military Equipment in use by the Daly City Police Department.",
+     "Municipal Code adopting a Military Equipment Use Policy. This Ordinance and subsequent policy",
+     "relates to any of the defined military equipment items in the possession of the police department.",
+     "The only acquisition related to military equipment as defined were the replacement patrol rifles"
+    ],
+    "AB 481": [
+     "were a legislative requirement through California Assembly Bill 481 (AB 481), signed into law by",
+     "The text of AB 481, the associated California Government Codes, as well as the Policy, the",
+     "On September 30, 2021, California Assembly Bill 481 (AB 481) was signed into law. California",
+     "Government Code §§ 7070, 7071, and 7072 codify the requirements established by AB 481 for",
+     "In enacting AB 481, the Legislature stated the public has a right to know about any funding,"
+    ],
+    "Assembly Bill 481": [
+     "were a legislative requirement through California Assembly Bill 481 (AB 481), signed into law by",
+     "On September 30, 2021, California Assembly Bill 481 (AB 481) was signed into law. California"
+    ],
+    "7070": [
+     "Police Department as defined by California Government Code §7070:",
+     "2 7070(c)(1)",
+     "1 7070(c)(1)",
+     "1 7070(c)(2)",
+     "60 7070(c)(10)",
+     "5 7070(c)(10)"
+    ],
+    "7072": [
+     "As required by the government code (California Government Code § 7072), the annual report",
+     "Government Code §§ 7070, 7071, and 7072 codify the requirements established by AB 481 for",
+     "California Government Code § 7072 requires law enforcement agencies to prepare annually, a",
+     "California Government Code § 7072.",
+     "Government Code Section § 7072 – Annual Report:"
+    ],
+    "drone": [
+     "- Unmanned Aircraft System (Drone): Used one time to reconstruct a collision scene.",
+     "Unmanned Aircraft Systems (UAS/Drones)",
+     "Description: Unmanned Aircraft Systems (UAS/Drones)",
+     "Purpose(s)/Authorized Use: UAS/Drones may be utilized to enhance the Department’s mission of",
+     "available or are less effective. Current uses for the UAS/Drones include traffic",
+     "Summary of how the military The UAS/Drones were used one time to assist in the documentation and"
+    ],
+    "UAS": [
+     "Unmanned Aircraft Systems (UAS/Drones)",
+     "Description: Unmanned Aircraft Systems (UAS/Drones)",
+     "Purpose(s)/Authorized Use: UAS/Drones may be utilized to enhance the Department’s mission of",
+     "available or are less effective. Current uses for the UAS/Drones include traffic",
+     "$17,830. Ongoing costs associated with UAS operation and maintenance is",
+     "Summary of how the military The UAS/Drones were used one time to assist in the documentation and"
+    ],
+    "unmanned": [
+     "- Unmanned Aircraft System (Drone): Used one time to reconstruct a collision scene.",
+     "Unmanned Aircraft Systems (UAS/Drones)",
+     "Unmanned Ground Vehicles (Avatar Robot)",
+     "Description: Unmanned Aircraft Systems (UAS/Drones)",
+     "The use of unmanned, remotely piloted, powered ground vehicles potentially",
+     "Description: Unmanned Ground Vehicles (Avatar Robot)"
+    ]
+   }
+  },
+  {
+   "id": 1886,
+   "committee": null,
+   "date": "2023-06-12",
+   "time": "18:00",
+   "title": "City Council - Closed Session",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 4081
+   },
+   "folder": "1886_2023-06-12",
+   "agenda_text": "agenda.txt",
+   "minutes_text": null,
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 1563,
+   "committee": null,
+   "date": "2023-06-12",
+   "time": "19:00",
+   "title": "City Council Meeting - 2nd Monday",
+   "meeting_type_id": null,
+   "documents": {
+    "packet": 4085,
+    "agenda": 4084,
+    "minutes": 4121
+   },
+   "folder": "1563_2023-06-12",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 5
+   },
+   "lines": {}
+  },
+  {
+   "id": 1575,
+   "committee": null,
+   "date": "2023-06-26",
+   "time": "19:00",
+   "title": "City Council Meeting - 4th Monday",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 4095,
+    "packet": 4096,
+    "minutes": 4120
+   },
+   "folder": "1575_2023-06-26",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 3
+   },
+   "lines": {}
+  },
+  {
+   "id": 1900,
+   "committee": null,
+   "date": "2023-07-10",
+   "time": "18:00",
+   "title": "Special Meeting - Closed Session",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 4100
+   },
+   "folder": "1900_2023-07-10",
+   "agenda_text": "agenda.txt",
+   "minutes_text": null,
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 1564,
+   "committee": null,
+   "date": "2023-07-10",
+   "time": "19:00",
+   "title": "City Council Meeting - 2nd Monday",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 4103,
+    "packet": 4104,
+    "minutes": 4135
+   },
+   "folder": "1564_2023-07-10",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 3
+   },
+   "lines": {}
+  },
+  {
+   "id": 1576,
+   "committee": null,
+   "date": "2023-07-24",
+   "time": "19:00",
+   "title": "City Council Meeting - 4th Monday",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 4128,
+    "packet": 4129,
+    "minutes": 4162
+   },
+   "folder": "1576_2023-07-24",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 3
+   },
+   "lines": {}
+  },
+  {
+   "id": 1928,
+   "committee": null,
+   "date": "2023-08-14",
+   "time": "18:00",
+   "title": "City Council - Closed Session",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 4159
+   },
+   "folder": "1928_2023-08-14",
+   "agenda_text": "agenda.txt",
+   "minutes_text": null,
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 1565,
+   "committee": null,
+   "date": "2023-08-14",
+   "time": "19:00",
+   "title": "City Council Meeting - 2nd Monday",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 4157,
+    "packet": 4161,
+    "minutes": 4370
+   },
+   "folder": "1565_2023-08-14",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 1930,
+   "committee": null,
+   "date": "2023-08-21",
+   "time": "17:30",
+   "title": "City Council - Closed Session",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 4164
+   },
+   "folder": "1930_2023-08-21",
+   "agenda_text": "agenda.txt",
+   "minutes_text": null,
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 1577,
+   "committee": null,
+   "date": "2023-08-28",
+   "time": "19:00",
+   "title": "City Council Meeting - 4th Monday - MEETING CANCELED",
+   "meeting_type_id": null,
+   "documents": {
+    "notice": 4167
+   },
+   "folder": null,
+   "agenda_text": null,
+   "minutes_text": null,
+   "counted": false,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 1932,
+   "committee": null,
+   "date": "2023-09-11",
+   "time": "17:30",
+   "title": "City Council - Closed Session",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 4173
+   },
+   "folder": "1932_2023-09-11",
+   "agenda_text": "agenda.txt",
+   "minutes_text": null,
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 1566,
+   "committee": null,
+   "date": "2023-09-11",
+   "time": "19:00",
+   "title": "City Council Meeting - 2nd Monday",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 4175,
+    "packet": 4176,
+    "minutes": 4371
+   },
+   "folder": "1566_2023-09-11",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 1
+   },
+   "lines": {}
+  },
+  {
+   "id": 1933,
+   "committee": null,
+   "date": "2023-09-25",
+   "time": "18:00",
+   "title": "City Council - Closed Session",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 4195
+   },
+   "folder": "1933_2023-09-25",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "draft in packet of meeting 1950",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 1578,
+   "committee": null,
+   "date": "2023-09-25",
+   "time": "19:00",
+   "title": "City Council Meeting - 4th Monday",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 4193,
+    "packet": 4194,
+    "minutes": 4372
+   },
+   "folder": "1578_2023-09-25",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 1936,
+   "committee": null,
+   "date": "2023-09-26",
+   "time": "19:00",
+   "title": "City Council - Closed Session",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 4197
+   },
+   "folder": "1936_2023-09-26",
+   "agenda_text": "agenda.txt",
+   "minutes_text": null,
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 1938,
+   "committee": null,
+   "date": "2023-10-09",
+   "time": "19:00",
+   "title": "City Council Meeting - 2nd Monday - MEETING CANCELED",
+   "meeting_type_id": null,
+   "documents": {
+    "notice": 4207
+   },
+   "folder": null,
+   "agenda_text": null,
+   "minutes_text": null,
+   "counted": false,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 1971,
+   "committee": null,
+   "date": "2023-10-10",
+   "time": "18:00",
+   "title": "City Council - Closed Session",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 4212
+   },
+   "folder": "1971_2023-10-10",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "draft in packet of meeting 1950",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 1970,
+   "committee": null,
+   "date": "2023-10-10",
+   "time": "19:30",
+   "title": "City Council - Special Meeting",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 4218,
+    "packet": 4219,
+    "minutes": 4373
+   },
+   "folder": "1970_2023-10-10",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 1972,
+   "committee": null,
+   "date": "2023-10-23",
+   "time": "18:00",
+   "title": "City Council - Closed Session",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 4228
+   },
+   "folder": "1972_2023-10-23",
+   "agenda_text": "agenda.txt",
+   "minutes_text": null,
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 1950,
+   "committee": null,
+   "date": "2023-10-23",
+   "time": "19:00",
+   "title": "City Council Meeting - 4th Monday",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 4230,
+    "packet": 4231,
+    "minutes": 4381
+   },
+   "folder": "1950_2023-10-23",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "military equipment": 2,
+    "AB 481": 1,
+    "UAS": 38,
+    "unmanned": 5,
+    "concern": 7,
+    "drone": 5
+   },
+   "lines": {
+    "military equipment": [
+     "UAS’s are listed in AB 481 – Military Equipment Use (Daly City Municipal Code 9.56), and as",
+     "As UAS’s are covered under the Military Equipment Use policy, all operational use will be"
+    ],
+    "AB 481": [
+     "UAS’s are listed in AB 481 – Military Equipment Use (Daly City Municipal Code 9.56), and as"
+    ],
+    "UAS": [
+     "Request City Council approve the purchase of Unmanned Arial Systems (UAS’s) for use by the",
+     "restrictions frequently prohibit accessibility. The evolution of the UAS in the law enforcement",
+     "UAS’s are listed in AB 481 – Military Equipment Use (Daly City Municipal Code 9.56), and as",
+     "UAS’s from regional allied agencies. These air assets have effectively supported preplanned",
+     "UAS programs due to the ease of deployment and the lower altitude ceiling to overcome arial",
+     "The police department believes a UAS program would greatly support organizational efficiency,"
+    ],
+    "unmanned": [
+     "8. Approve Purchase of Unmanned Arial Systems for Use by the Police Department",
+     "Subject: Approve Purchase of Unmanned Arial Systems for Use by the Police",
+     "Request City Council approve the purchase of Unmanned Arial Systems (UAS’s) for use by the",
+     "Approve Purchase of Unmanned Aerial Systems (UAS) for Use by the Police Department",
+     "Resolution 23-168, Authorizing Purchase of Unmanned Aerial Systems for Use by the Police"
+    ],
+    "drone": [
+     "on citizens using drones, technical and collision concerns, the current number of UAS operators for the",
+     "City, whether other agencies have operators that are non-officers, how the drones are stored, whether the",
+     "UAS is automatically activated, and how high a drone can go.",
+     "Deodor, speaker, supported the ACLU’s recommendations on drones which included limiting",
+     "accountability, and for drones not to be equipped with weapons."
+    ]
+   }
+  },
+  {
+   "id": 1939,
+   "committee": null,
+   "date": "2023-11-13",
+   "time": "19:00",
+   "title": "City Council Meeting - 2nd Monday",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 4254,
+    "packet": 4255,
+    "minutes": 4374
+   },
+   "folder": "1939_2023-11-13",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 1
+   },
+   "lines": {}
+  },
+  {
+   "id": 1976,
+   "committee": null,
+   "date": "2023-11-27",
+   "time": "18:00",
+   "title": "Special Meeting - Closed Session",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 4265
+   },
+   "folder": "1976_2023-11-27",
+   "agenda_text": "agenda.txt",
+   "minutes_text": null,
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 1951,
+   "committee": null,
+   "date": "2023-11-27",
+   "time": "19:00",
+   "title": "City Council Meeting - 4th Monday",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 4263,
+    "packet": 4264,
+    "minutes": 4375
+   },
+   "folder": "1951_2023-11-27",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 1979,
+   "committee": null,
+   "date": "2023-12-11",
+   "time": "17:30",
+   "title": "Special Meeting - City Council Reorganization",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 4277
+   },
+   "folder": "1979_2023-12-11",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "draft in packet of meeting 1953",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 1940,
+   "committee": null,
+   "date": "2023-12-11",
+   "time": "19:00",
+   "title": "City Council Meeting - 2nd Monday",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 4279,
+    "packet": 4280,
+    "minutes": 4376
+   },
+   "folder": "1940_2023-12-11",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 1952,
+   "committee": null,
+   "date": "2023-12-25",
+   "time": "19:00",
+   "title": "City Council Meeting - 4th Monday - MEETING CANCELLED",
+   "meeting_type_id": null,
+   "documents": {
+    "notice": 4284
+   },
+   "folder": null,
+   "agenda_text": null,
+   "minutes_text": null,
+   "counted": false,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 1986,
+   "committee": null,
+   "date": "2024-01-08",
+   "time": "17:45",
+   "title": "City Council Special Meeting - Closed Session",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 4294
+   },
+   "folder": "1986_2024-01-08",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "draft in packet of meeting 1953",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 1941,
+   "committee": null,
+   "date": "2024-01-08",
+   "time": "19:00",
+   "title": "City Council Meeting - 2nd Monday",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 4296,
+    "packet": 4297,
+    "minutes": 4377
+   },
+   "folder": "1941_2024-01-08",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 1
+   },
+   "lines": {}
+  },
+  {
+   "id": 2012,
+   "committee": null,
+   "date": "2024-01-22",
+   "time": "18:30",
+   "title": "City Council Special Meeting - Closed Session",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 4308
+   },
+   "folder": "2012_2024-01-22",
+   "agenda_text": "agenda.txt",
+   "minutes_text": null,
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 1953,
+   "committee": null,
+   "date": "2024-01-22",
+   "time": "19:00",
+   "title": "City Council Meeting - 4th Monday",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 4310,
+    "packet": 4312,
+    "minutes": 4378
+   },
+   "folder": "1953_2024-01-22",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "military equipment": 1,
+    "AB 481": 1,
+    "unmanned": 5,
+    "complaint": 23,
+    "concern": 52
+   },
+   "lines": {
+    "military equipment": [
+     "UVG’s are listed in AB 481 – Military Equipment Use (Daly City Municipal Code 9.56), and as"
+    ],
+    "AB 481": [
+     "UVG’s are listed in AB 481 – Military Equipment Use (Daly City Municipal Code 9.56), and as"
+    ],
+    "unmanned": [
+     "10. Approve the Use of Federal Asset Forfeiture Funds to Purchase an Unmanned Ground",
+     "Subject: Approve the Use of Federal Asset Forfeiture Funds to Purchase an Unmanned",
+     "Request City Council approve the use of Federal Asset Forfeiture funds to purchase an Unmanned",
+     "Approve the Use of Federal Asset Forfeiture Funds to Purchase an Unmanned Ground Vehicle for",
+     "Unmanned Ground Vehicle For The Police Department"
+    ]
+   }
+  },
+  {
+   "id": 1942,
+   "committee": null,
+   "date": "2024-02-12",
+   "time": "19:00",
+   "title": "City Council Meeting - 2nd Monday",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 4324,
+    "packet": 4325,
+    "minutes": 4379
+   },
+   "folder": "1942_2024-02-12",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "complaint": 2,
+    "concern": 3
+   },
+   "lines": {}
+  },
+  {
+   "id": 2021,
+   "committee": null,
+   "date": "2024-02-26",
+   "time": "18:00",
+   "title": "City Council Special Meeting - Closed Session",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 4338
+   },
+   "folder": "2021_2024-02-26",
+   "agenda_text": "agenda.txt",
+   "minutes_text": null,
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 1954,
+   "committee": null,
+   "date": "2024-02-26",
+   "time": "19:00",
+   "title": "City Council Meeting - 4th Monday",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 4344,
+    "packet": 4346,
+    "minutes": 4380
+   },
+   "folder": "1954_2024-02-26",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 1
+   },
+   "lines": {}
+  },
+  {
+   "id": 2022,
+   "committee": null,
+   "date": "2024-03-02",
+   "time": "09:30",
+   "title": "City Council Special Meeting - Study Session",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 4347
+   },
+   "folder": "2022_2024-03-02",
+   "agenda_text": "agenda.txt",
+   "minutes_text": null,
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2023,
+   "committee": null,
+   "date": "2024-03-04",
+   "time": "18:00",
+   "title": "One Time Event",
+   "meeting_type_id": null,
+   "documents": {},
+   "folder": null,
+   "agenda_text": null,
+   "minutes_text": null,
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 1943,
+   "committee": null,
+   "date": "2024-03-11",
+   "time": "19:00",
+   "title": "City Council Meeting - 2nd Monday",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 4353,
+    "packet": 4354,
+    "minutes": 4418
+   },
+   "folder": "1943_2024-03-11",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 1
+   },
+   "lines": {}
+  },
+  {
+   "id": 1955,
+   "committee": null,
+   "date": "2024-03-25",
+   "time": "19:00",
+   "title": "City Council Meeting - 4th Monday - CANCELED",
+   "meeting_type_id": null,
+   "documents": {
+    "notice": 4369
+   },
+   "folder": null,
+   "agenda_text": null,
+   "minutes_text": null,
+   "counted": false,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2026,
+   "committee": null,
+   "date": "2024-04-01",
+   "time": "18:00",
+   "title": "City Council - Special Meeting",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 4384,
+    "packet": 4385,
+    "minutes": 4417
+   },
+   "folder": "2026_2024-04-01",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 1944,
+   "committee": null,
+   "date": "2024-04-08",
+   "time": "19:00",
+   "title": "City Council Meeting - 2nd Monday",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 4393,
+    "packet": 4394,
+    "minutes": 4430
+   },
+   "folder": "1944_2024-04-08",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 2
+   },
+   "lines": {}
+  },
+  {
+   "id": 1956,
+   "committee": null,
+   "date": "2024-04-22",
+   "time": "19:00",
+   "title": "City Council Meeting - 4th Monday",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 4427,
+    "packet": 4428,
+    "minutes": 4466
+   },
+   "folder": "1956_2024-04-22",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2030,
+   "committee": null,
+   "date": "2024-05-01",
+   "time": "19:30",
+   "title": "City Council Special Meeting - Study Session",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 4431
+   },
+   "folder": "2030_2024-05-01",
+   "agenda_text": "agenda.txt",
+   "minutes_text": null,
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 1945,
+   "committee": null,
+   "date": "2024-05-13",
+   "time": "19:00",
+   "title": "City Council Meeting - 2nd Monday",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 4458,
+    "packet": 4459,
+    "minutes": 4520
+   },
+   "folder": "1945_2024-05-13",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 1957,
+   "committee": null,
+   "date": "2024-05-27",
+   "time": "19:00",
+   "title": "City Council Meeting - 4th Monday - MEETING CANCELED",
+   "meeting_type_id": null,
+   "documents": {
+    "notice": 4465
+   },
+   "folder": null,
+   "agenda_text": null,
+   "minutes_text": null,
+   "counted": false,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2029,
+   "committee": null,
+   "date": "2024-05-28",
+   "time": "19:00",
+   "title": "Special Meeting - City Council - MEETING CANCELED",
+   "meeting_type_id": null,
+   "documents": {},
+   "folder": null,
+   "agenda_text": null,
+   "minutes_text": null,
+   "counted": false,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2059,
+   "committee": null,
+   "date": "2024-06-03",
+   "time": "19:00",
+   "title": "Special Meeting - City Council",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 4483,
+    "packet": 4484,
+    "minutes": 4519
+   },
+   "folder": "2059_2024-06-03",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 1946,
+   "committee": null,
+   "date": "2024-06-10",
+   "time": "19:00",
+   "title": "City Council - MEETING CANCELED",
+   "meeting_type_id": null,
+   "documents": {
+    "notice": 4468
+   },
+   "folder": null,
+   "agenda_text": null,
+   "minutes_text": null,
+   "counted": false,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 1958,
+   "committee": null,
+   "date": "2024-06-24",
+   "time": "19:00",
+   "title": "City Council Meeting - 4th Monday",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 4502,
+    "packet": 4503,
+    "minutes": 4518
+   },
+   "folder": "1958_2024-06-24",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "military equipment": 29,
+    "AB 481": 4,
+    "Assembly Bill 481": 5,
+    "7070": 21,
+    "7072": 5,
+    "drone": 6,
+    "UAS": 10,
+    "unmanned": 6,
+    "complaint": 9,
+    "concern": 10
+   },
+   "lines": {
+    "military equipment": [
+     "15. Approve Annual Report – Military Equipment Use for the Police Department",
+     "Subject: Approve Annual Report – Military Equipment Use for the Police Department",
+     "Staff recommends City Council review and approve the annual Military Equipment Use report as",
+     "a Military Equipment Use Policy, a legislative requirement of California Assembly Bill 481 (2021).",
+     "Military Equipment Use Policy. Staff is available to provide any additional information desired by",
+     "Attachments: 1. 2023-2024 Military Equipment Use Annual Report"
+    ],
+    "AB 481": [
+     "Text of AB 481, related California Government Codes, the City Policy, the equipment list and this",
+     "California Assembly Bill 481 (AB 481) was signed into law on September 30, 2021. California",
+     "Government Code §§ 7070, 7071, and 7072 codify the requirements established by AB 481 for",
+     "In enacting AB 481, the Legislature stated the public has a right to know about any funding,"
+    ],
+    "Assembly Bill 481": [
+     "required per Assembly Bill 481.",
+     "a Military Equipment Use Policy, a legislative requirement of California Assembly Bill 481 (2021).",
+     "California Assembly Bill 481 (AB 481) was signed into law on September 30, 2021. California",
+     "Equipment Use policy, Assembly Bill 481 (Daly City Municipal Code 9.56). These devices have",
+     "Assembly Bill 481. Use of these devices is reported to Council in the annual Military Equipment"
+    ],
+    "7070": [
+     "Police Department as defined by California Government Code §7070:",
+     "7 7070(c)(1)",
+     "1 7070(c)(1)",
+     "1 7070(c)(2)",
+     "60 7070(c)(10)",
+     "5 7070(c)(10)"
+    ],
+    "7072": [
+     "California Government Code § 7072 requires the annual report outline the purpose, use, acquisition",
+     "Government Code §§ 7070, 7071, and 7072 codify the requirements established by AB 481 for",
+     "California Government Code § 7072 requires law enforcement agencies to prepare annually, a",
+     "California Government Code § 7072.",
+     "Government Code Section § 7072 – Annual Report:"
+    ],
+    "drone": [
+     "Unmanned Aircraft Systems (UAS/Drones)",
+     "Description: Unmanned Aircraft Systems (UAS/Drones)",
+     "DJI Mavic 3T: The Mavic 3 Thermal is a multi-purpose and compact drone built for public",
+     "DJI Matrice 30 Series: The Matrice 30 is a powerful yet portable drone made for public",
+     "Purpose(s)/Authorized Use: UAS/Drones may be utilized to enhance the Department’s mission of protecting lives",
+     "Current uses for the UAS/Drones include traffic collision investigations and/or urgent"
+    ],
+    "UAS": [
+     "Unmanned Aircraft Systems (UAS/Drones)",
+     "Description: Unmanned Aircraft Systems (UAS/Drones)",
+     "Purpose(s)/Authorized Use: UAS/Drones may be utilized to enhance the Department’s mission of protecting lives",
+     "Current uses for the UAS/Drones include traffic collision investigations and/or urgent",
+     "$73,231.57. Ongoing costs associated with UAS operation, software licensing, and",
+     "equipment was used and the Examples of the general guidelines for deploying a UAS are outlined under Lexipol"
+    ],
+    "unmanned": [
+     "new Unmanned Aircraft Systems, replaced an existing Unmanned Ground Vehicle, and replenished",
+     "Unmanned Aircraft Systems (UAS/Drones)",
+     "Unmanned Ground Vehicles (Mini Vantage Robot)",
+     "Description: Unmanned Aircraft Systems (UAS/Drones)",
+     "The use of unmanned, remotely piloted, powered ground vehicles potentially involves",
+     "Description: Unmanned Ground Vehicles (Mini Vantage Robot)"
+    ]
+   }
+  },
+  {
+   "id": 1947,
+   "committee": null,
+   "date": "2024-07-08",
+   "time": "19:00",
+   "title": "City Council Meeting - 2nd Monday",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 4513,
+    "packet": 4514,
+    "minutes": 4536
+   },
+   "folder": "1947_2024-07-08",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 2
+   },
+   "lines": {}
+  },
+  {
+   "id": 1959,
+   "committee": null,
+   "date": "2024-07-22",
+   "time": "19:00",
+   "title": "City Council Meeting - 4th Monday",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 4534,
+    "packet": 4535,
+    "minutes": 4550
+   },
+   "folder": "1959_2024-07-22",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "complaint": 1
+   },
+   "lines": {}
+  },
+  {
+   "id": 2114,
+   "committee": null,
+   "date": "2024-08-12",
+   "time": "18:00",
+   "title": "City Council - Closed Session",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 4549
+   },
+   "folder": "2114_2024-08-12",
+   "agenda_text": "agenda.txt",
+   "minutes_text": null,
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 1948,
+   "committee": null,
+   "date": "2024-08-12",
+   "time": "19:00",
+   "title": "City Council Meeting - 2nd Monday",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 4544,
+    "packet": 4545,
+    "minutes": 4570
+   },
+   "folder": "1948_2024-08-12",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 3
+   },
+   "lines": {}
+  },
+  {
+   "id": 1960,
+   "committee": null,
+   "date": "2024-08-26",
+   "time": "19:00",
+   "title": "City Council Meeting - 4th Monday - CANCELED",
+   "meeting_type_id": null,
+   "documents": {
+    "notice": 4553
+   },
+   "folder": null,
+   "agenda_text": null,
+   "minutes_text": null,
+   "counted": false,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 1949,
+   "committee": null,
+   "date": "2024-09-09",
+   "time": "19:00",
+   "title": "City Council Meeting - 2nd Monday",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 4562,
+    "packet": 4563,
+    "minutes": 4578
+   },
+   "folder": "1949_2024-09-09",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2116,
+   "committee": null,
+   "date": "2024-09-23",
+   "time": "19:00",
+   "title": "City Council Meeting - 4th Monday",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 4576,
+    "packet": 4577,
+    "minutes": 4603
+   },
+   "folder": "2116_2024-09-23",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 1
+   },
+   "lines": {}
+  },
+  {
+   "id": 2128,
+   "committee": null,
+   "date": "2024-10-14",
+   "time": "19:00",
+   "title": "City Council Meeting - 2nd Monday",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 4599,
+    "packet": 4600
+   },
+   "folder": "2128_2024-10-14",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 3
+   },
+   "lines": {}
+  },
+  {
+   "id": 2156,
+   "committee": null,
+   "date": "2024-10-28",
+   "time": "18:15",
+   "title": "City Council - Closed Session",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 4607
+   },
+   "folder": "2156_2024-10-28",
+   "agenda_text": "agenda.txt",
+   "minutes_text": null,
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2117,
+   "committee": null,
+   "date": "2024-10-28",
+   "time": "19:00",
+   "title": "City Council Meeting - 4th Monday",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 4608,
+    "packet": 4609,
+    "minutes": 4625
+   },
+   "folder": "2117_2024-10-28",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "complaint": 38,
+    "concern": 30
+   },
+   "lines": {}
+  },
+  {
+   "id": 2129,
+   "committee": null,
+   "date": "2024-11-11",
+   "time": "19:00",
+   "title": "City Council Meeting - 2nd Monday - CANCELED",
+   "meeting_type_id": null,
+   "documents": {
+    "notice": 4611
+   },
+   "folder": null,
+   "agenda_text": null,
+   "minutes_text": null,
+   "counted": false,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2161,
+   "committee": null,
+   "date": "2024-11-12",
+   "time": "18:30",
+   "title": "City Council Special Meeting - Closed Session",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 4618
+   },
+   "folder": "2161_2024-11-12",
+   "agenda_text": "agenda.txt",
+   "minutes_text": null,
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2153,
+   "committee": null,
+   "date": "2024-11-12",
+   "time": "19:00",
+   "title": "City Council Special Meeting",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 4620,
+    "packet": 4621,
+    "minutes": 4659
+   },
+   "folder": "2153_2024-11-12",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 5
+   },
+   "lines": {}
+  },
+  {
+   "id": 2118,
+   "committee": null,
+   "date": "2024-11-25",
+   "time": "19:00",
+   "title": "City Council Meeting - 4th Monday",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 4635,
+    "packet": 4636,
+    "minutes": 4660
+   },
+   "folder": "2118_2024-11-25",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 4
+   },
+   "lines": {}
+  },
+  {
+   "id": 2130,
+   "committee": null,
+   "date": "2024-12-09",
+   "time": "19:00",
+   "title": "City Council Meeting - 2nd Monday",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 4652,
+    "packet": 4653,
+    "minutes": 4689
+   },
+   "folder": "2130_2024-12-09",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2164,
+   "committee": null,
+   "date": "2024-12-16",
+   "time": "18:00",
+   "title": "City Council - Special Meeting",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 4664,
+    "minutes": 4688
+   },
+   "folder": "2164_2024-12-16",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2119,
+   "committee": null,
+   "date": "2024-12-23",
+   "time": "19:00",
+   "title": "City Council Meeting - 4th Monday - CANCELED",
+   "meeting_type_id": null,
+   "documents": {
+    "notice": 4665
+   },
+   "folder": null,
+   "agenda_text": null,
+   "minutes_text": null,
+   "counted": false,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2207,
+   "committee": null,
+   "date": "2025-01-13",
+   "time": "18:15",
+   "title": "Special Meeting - Closed Session",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 4677
+   },
+   "folder": "2207_2025-01-13",
+   "agenda_text": "agenda.txt",
+   "minutes_text": null,
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2131,
+   "committee": null,
+   "date": "2025-01-13",
+   "time": "19:00",
+   "title": "City Council Meeting - 2nd Monday",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 4680,
+    "packet": 4681,
+    "minutes": 4702
+   },
+   "folder": "2131_2025-01-13",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2120,
+   "committee": null,
+   "date": "2025-01-27",
+   "time": "19:00",
+   "title": "City Council Meeting - 4th Monday",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 4696,
+    "packet": 4697,
+    "minutes": 4724
+   },
+   "folder": "2120_2025-01-27",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2132,
+   "committee": null,
+   "date": "2025-02-10",
+   "time": "19:00",
+   "title": "City Council Meeting - 2nd Monday",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 4716,
+    "packet": 4717,
+    "minutes": 4738
+   },
+   "folder": "2132_2025-02-10",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 1
+   },
+   "lines": {}
+  },
+  {
+   "id": 2235,
+   "committee": null,
+   "date": "2025-02-24",
+   "time": "18:15",
+   "title": "City Council - Closed Session",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 4729
+   },
+   "folder": "2235_2025-02-24",
+   "agenda_text": "agenda.txt",
+   "minutes_text": null,
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2121,
+   "committee": null,
+   "date": "2025-02-24",
+   "time": "19:00",
+   "title": "City Council Meeting - 4th Monday",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 4733,
+    "packet": 4734,
+    "minutes": 4753
+   },
+   "folder": "2121_2025-02-24",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 1
+   },
+   "lines": {}
+  },
+  {
+   "id": 2236,
+   "committee": null,
+   "date": "2025-03-08",
+   "time": "11:30",
+   "title": "Special Meeting - Study Session - City Council Budget Priorities",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 4742
+   },
+   "folder": "2236_2025-03-08",
+   "agenda_text": "agenda.txt",
+   "minutes_text": null,
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2133,
+   "committee": null,
+   "date": "2025-03-10",
+   "time": "19:00",
+   "title": "City Council Meeting - 2nd Monday",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 4749,
+    "packet": 4751,
+    "minutes": 4799
+   },
+   "folder": "2133_2025-03-10",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 2
+   },
+   "lines": {}
+  },
+  {
+   "id": 2122,
+   "committee": null,
+   "date": "2025-03-24",
+   "time": "19:00",
+   "title": "City Council Meeting - 4th Monday",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 4793,
+    "packet": 4794,
+    "minutes": 4821
+   },
+   "folder": "2122_2025-03-24",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2241,
+   "committee": null,
+   "date": "2025-03-31",
+   "time": "18:00",
+   "title": "Special Meeting- Closed Session",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 4796
+   },
+   "folder": "2241_2025-03-31",
+   "agenda_text": "agenda.txt",
+   "minutes_text": null,
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2244,
+   "committee": null,
+   "date": "2025-04-07",
+   "time": "18:00",
+   "title": "Special Meeting - Budget Study Session",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 4805
+   },
+   "folder": "2244_2025-04-07",
+   "agenda_text": "agenda.txt",
+   "minutes_text": null,
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2245,
+   "committee": null,
+   "date": "2025-04-14",
+   "time": "18:15",
+   "title": "City Council Special Meeting- Closed Session",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 4820
+   },
+   "folder": "2245_2025-04-14",
+   "agenda_text": "agenda.txt",
+   "minutes_text": null,
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2134,
+   "committee": null,
+   "date": "2025-04-14",
+   "time": "19:00",
+   "title": "City Council Meeting - 2nd Monday",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 4818,
+    "packet": 4819,
+    "minutes": 4833
+   },
+   "folder": "2134_2025-04-14",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 1
+   },
+   "lines": {}
+  },
+  {
+   "id": 2260,
+   "committee": null,
+   "date": "2025-04-28",
+   "time": "17:30",
+   "title": "City Council - Special Meeting - Closed Session",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 4830
+   },
+   "folder": "2260_2025-04-28",
+   "agenda_text": "agenda.txt",
+   "minutes_text": null,
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2261,
+   "committee": null,
+   "date": "2025-04-28",
+   "time": "18:00",
+   "title": "City Council - Special Meeting - Study Session",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 4832
+   },
+   "folder": "2261_2025-04-28",
+   "agenda_text": "agenda.txt",
+   "minutes_text": null,
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2123,
+   "committee": null,
+   "date": "2025-04-28",
+   "time": "19:00",
+   "title": "City Council Meeting - 4th Monday",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 4828,
+    "packet": 4829,
+    "minutes": 4858
+   },
+   "folder": "2123_2025-04-28",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2135,
+   "committee": null,
+   "date": "2025-05-12",
+   "time": "19:00",
+   "title": "City Council Meeting - 2nd Monday",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 4852,
+    "packet": 4853,
+    "minutes": 4876
+   },
+   "folder": "2135_2025-05-12",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2275,
+   "committee": null,
+   "date": "2025-05-26",
+   "time": "19:00",
+   "title": "City Council Meeting - Canceled",
+   "meeting_type_id": null,
+   "documents": {
+    "notice": 4864
+   },
+   "folder": null,
+   "agenda_text": null,
+   "minutes_text": null,
+   "counted": false,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2299,
+   "committee": null,
+   "date": "2025-05-27",
+   "time": "18:00",
+   "title": "City Council - Special Meeting - Closed Session",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 4869
+   },
+   "folder": "2299_2025-05-27",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "draft in packet of meeting 2125",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2124,
+   "committee": null,
+   "date": "2025-05-27",
+   "time": "19:00",
+   "title": "City Council Special Meeting",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 4871,
+    "packet": 4872,
+    "minutes": 4893
+   },
+   "folder": "2124_2025-05-27",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2302,
+   "committee": null,
+   "date": "2025-06-09",
+   "time": "18:00",
+   "title": "Special Meeting - Closed Session",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 4887
+   },
+   "folder": "2302_2025-06-09",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "draft in packet of meeting 2125",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2136,
+   "committee": null,
+   "date": "2025-06-09",
+   "time": "19:00",
+   "title": "City Council Meeting - 2nd Monday",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 4889,
+    "packet": 4890,
+    "minutes": 4914
+   },
+   "folder": "2136_2025-06-09",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 1
+   },
+   "lines": {}
+  },
+  {
+   "id": 2304,
+   "committee": null,
+   "date": "2025-06-23",
+   "time": "18:00",
+   "title": "Special Meeting - Closed Session",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 4904
+   },
+   "folder": "2304_2025-06-23",
+   "agenda_text": "agenda.txt",
+   "minutes_text": null,
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2125,
+   "committee": null,
+   "date": "2025-06-23",
+   "time": "19:00",
+   "title": "City Council Meeting - 4th Monday",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 4909,
+    "packet": 4910,
+    "minutes": 4948
+   },
+   "folder": "2125_2025-06-23",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "military equipment": 28,
+    "AB 481": 5,
+    "Assembly Bill 481": 3,
+    "7070": 21,
+    "7072": 5,
+    "drone": 20,
+    "UAS": 12,
+    "unmanned": 12,
+    "complaint": 8,
+    "concern": 26
+   },
+   "lines": {
+    "military equipment": [
+     "15. Annual Report – Military Equipment Use for the Police Department",
+     "Subject: Annual Report – Military Equipment Use for the Police Department",
+     "Staff recommends City Council review and approve the annual Military Equipment Use report as",
+     "adopting a Military Equipment Use Policy, a legislative requirement of California Assembly Bill",
+     "Military Equipment Use Policy. Staff is available to provide any additional information desired by",
+     "Attachments: 1. 2024-2025 Military Equipment Use Annual Report"
+    ],
+    "AB 481": [
+     "Text of AB 481, related California Government Codes, the City Policy, the equipment list and this",
+     "California Assembly Bill 481 (AB 481) was signed into law on September 30, 2021. California",
+     "Government Code §§ 7070, 7071, and 7072 codify the requirements established by AB 481 for",
+     "In enacting AB 481, the Legislature stated the public has a right to know about any funding,",
+     "Unmanned Aerial Systems are considered a Military Equipment Use item (AB 481 and Daly City"
+    ],
+    "Assembly Bill 481": [
+     "required per Assembly Bill 481.",
+     "adopting a Military Equipment Use Policy, a legislative requirement of California Assembly Bill 481 (2021). The legislation requires the Police Department report annually to Council.",
+     "California Assembly Bill 481 (AB 481) was signed into law on September 30, 2021. California"
+    ],
+    "7070": [
+     "Police Department as defined by California Government Code §7070:",
+     "7 7070(c)(1)",
+     "1 7070(c)(1)",
+     "1 7070(c)(2)",
+     "60 7070(c)(10)",
+     "5 7070(c)(10)"
+    ],
+    "7072": [
+     "California Government Code § 7072 requires the annual report outline the purpose, use, acquisition",
+     "Government Code §§ 7070, 7071, and 7072 codify the requirements established by AB 481 for",
+     "California Government Code § 7072 requires law enforcement agencies to prepare annually, a",
+     "California Government Code § 7072.",
+     "Government Code Section § 7072 – Annual Report:"
+    ],
+    "drone": [
+     "Unmanned Aircraft Systems (UAS/Drones)",
+     "Description: Unmanned Aircraft Systems (UAS/Drones)",
+     "DJI Mavic 3T: The Mavic 3 Thermal is a multi-purpose and compact drone built for public",
+     "DJI Matrice 30 Series: The Matrice 30 is a powerful yet portable drone made for public",
+     "Purpose(s)/Authorized Use: UAS/Drones may be utilized to enhance the Department’s mission of protecting lives",
+     "Current uses for the UAS/Drones include traffic collision investigations and/or urgent"
+    ],
+    "UAS": [
+     "Unmanned Aircraft Systems (UAS/Drones)",
+     "Description: Unmanned Aircraft Systems (UAS/Drones)",
+     "Purpose(s)/Authorized Use: UAS/Drones may be utilized to enhance the Department’s mission of protecting lives",
+     "Current uses for the UAS/Drones include traffic collision investigations and/or urgent",
+     "Fiscal Impacts: Ongoing costs associated with UAS operation, software licensing, and maintenance is",
+     "equipment was used and the Examples of the general guidelines for deploying a UAS are outlined under Lexipol"
+    ],
+    "unmanned": [
+     "the Expansion of the Unmanned Aerial Systems Program for the Police Department",
+     "Unmanned Aircraft Systems (UAS/Drones)",
+     "Unmanned Ground Vehicles (Mini Vantage Robot)",
+     "Description: Unmanned Aircraft Systems (UAS/Drones)",
+     "The use of unmanned, remotely piloted, powered ground vehicles potentially involves",
+     "Description: Unmanned Ground Vehicles (Mini Vantage Robot)"
+    ]
+   }
+  },
+  {
+   "id": 2305,
+   "committee": null,
+   "date": "2025-06-24",
+   "time": "18:00",
+   "title": "Special Meeting - Closed Session",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 4905
+   },
+   "folder": "2305_2025-06-24",
+   "agenda_text": "agenda.txt",
+   "minutes_text": null,
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2137,
+   "committee": null,
+   "date": "2025-07-14",
+   "time": "19:00",
+   "title": "City Council Meeting - 2nd Monday",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 4939,
+    "packet": 4940,
+    "minutes": 4953
+   },
+   "folder": "2137_2025-07-14",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2357,
+   "committee": null,
+   "date": "2025-07-15",
+   "time": "18:00",
+   "title": "Special Meeting - Closed Session",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 4942
+   },
+   "folder": "2357_2025-07-15",
+   "agenda_text": "agenda.txt",
+   "minutes_text": null,
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2126,
+   "committee": null,
+   "date": "2025-07-28",
+   "time": "19:00",
+   "title": "City Council Meeting - 4th Monday",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 4951,
+    "packet": 4952,
+    "minutes": 4982
+   },
+   "folder": "2126_2025-07-28",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 1
+   },
+   "lines": {}
+  },
+  {
+   "id": 2138,
+   "committee": null,
+   "date": "2025-08-11",
+   "time": "19:00",
+   "title": "City Council Meeting - 2nd Monday - CANCELED",
+   "meeting_type_id": null,
+   "documents": {
+    "notice": 4956
+   },
+   "folder": null,
+   "agenda_text": null,
+   "minutes_text": null,
+   "counted": false,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2372,
+   "committee": null,
+   "date": "2025-08-12",
+   "time": "18:30",
+   "title": "Special Meeting- Closed Session",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 4960
+   },
+   "folder": "2372_2025-08-12",
+   "agenda_text": "agenda.txt",
+   "minutes_text": null,
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2127,
+   "committee": null,
+   "date": "2025-08-25",
+   "time": "19:00",
+   "title": "City Council Meeting - 4th Monday - CANCELED",
+   "meeting_type_id": null,
+   "documents": {
+    "notice": 4963
+   },
+   "folder": null,
+   "agenda_text": null,
+   "minutes_text": null,
+   "counted": false,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2401,
+   "committee": null,
+   "date": "2025-09-08",
+   "time": "18:00",
+   "title": "Special Meeting - Closed Session",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 4972
+   },
+   "folder": "2401_2025-09-08",
+   "agenda_text": "agenda.txt",
+   "minutes_text": null,
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2139,
+   "committee": null,
+   "date": "2025-09-08",
+   "time": "19:00",
+   "title": "City Council Meeting - 2nd Monday",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 4978,
+    "packet": 4979,
+    "minutes": 4997
+   },
+   "folder": "2139_2025-09-08",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 4
+   },
+   "lines": {}
+  },
+  {
+   "id": 2402,
+   "committee": null,
+   "date": "2025-09-09",
+   "time": "18:00",
+   "title": "Special Meeting - Closed Session",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 4980
+   },
+   "folder": "2402_2025-09-09",
+   "agenda_text": "agenda.txt",
+   "minutes_text": null,
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2403,
+   "committee": null,
+   "date": "2025-09-22",
+   "time": "19:00",
+   "title": "City Council Meeting - 4th Monday - CANCELED",
+   "meeting_type_id": null,
+   "documents": {
+    "notice": 4990
+   },
+   "folder": null,
+   "agenda_text": null,
+   "minutes_text": null,
+   "counted": false,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2183,
+   "committee": null,
+   "date": "2025-09-23",
+   "time": "19:00",
+   "title": "City Council Special Meeting",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 4992,
+    "packet": 4995,
+    "minutes": 5041
+   },
+   "folder": "2183_2025-09-23",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 3
+   },
+   "lines": {}
+  },
+  {
+   "id": 2195,
+   "committee": null,
+   "date": "2025-10-13",
+   "time": "19:00",
+   "title": "City Council Meeting - 2nd Monday",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 5039,
+    "packet": 5040,
+    "minutes": 5057
+   },
+   "folder": "2195_2025-10-13",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2442,
+   "committee": null,
+   "date": "2025-10-14",
+   "time": "18:00",
+   "title": "Special Meeting - Closed Session",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 5037
+   },
+   "folder": "2442_2025-10-14",
+   "agenda_text": "agenda.txt",
+   "minutes_text": null,
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2172,
+   "committee": null,
+   "date": "2025-10-27",
+   "time": "19:00",
+   "title": "City Council Meeting - 4th Monday",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 5054,
+    "packet": 5055,
+    "minutes": 5079
+   },
+   "folder": "2172_2025-10-27",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "complaint": 1,
+    "concern": 2
+   },
+   "lines": {}
+  },
+  {
+   "id": 2196,
+   "committee": null,
+   "date": "2025-11-10",
+   "time": "19:00",
+   "title": "City Council Meeting - 2nd Monday",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 5062,
+    "packet": 5063,
+    "minutes": 5080
+   },
+   "folder": "2196_2025-11-10",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 2
+   },
+   "lines": {}
+  },
+  {
+   "id": 2471,
+   "committee": null,
+   "date": "2025-11-18",
+   "time": "18:00",
+   "title": "Special Meeting - Closed Session",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 5069
+   },
+   "folder": "2471_2025-11-18",
+   "agenda_text": "agenda.txt",
+   "minutes_text": null,
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2185,
+   "committee": null,
+   "date": "2025-11-24",
+   "time": "19:00",
+   "title": "City Council Meeting - 4th Monday",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 5077,
+    "packet": 5078,
+    "minutes": 5090
+   },
+   "folder": "2185_2025-11-24",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 2
+   },
+   "lines": {}
+  },
+  {
+   "id": 2197,
+   "committee": null,
+   "date": "2025-12-08",
+   "time": "19:00",
+   "title": "City Council Meeting - 2nd Monday",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 5086,
+    "packet": 5087,
+    "minutes": 5116
+   },
+   "folder": "2197_2025-12-08",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 2
+   },
+   "lines": {}
+  },
+  {
+   "id": 2486,
+   "committee": null,
+   "date": "2025-12-09",
+   "time": "18:00",
+   "title": "City Council - Special Meeting",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 5088,
+    "minutes": 5117
+   },
+   "folder": "2486_2025-12-09",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2174,
+   "committee": null,
+   "date": "2025-12-22",
+   "time": "19:00",
+   "title": "City Council Meeting - 4th Monday - CANCELED",
+   "meeting_type_id": null,
+   "documents": {
+    "notice": 5095
+   },
+   "folder": null,
+   "agenda_text": null,
+   "minutes_text": null,
+   "counted": false,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2487,
+   "committee": null,
+   "date": "2026-01-06",
+   "time": "19:00",
+   "title": "City Council - Special Meeting",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 5113,
+    "packet": 5114,
+    "minutes": 5135
+   },
+   "folder": "2487_2026-01-06",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 1
+   },
+   "lines": {}
+  },
+  {
+   "id": 2198,
+   "committee": null,
+   "date": "2026-01-12",
+   "time": "19:00",
+   "title": "City Council Meeting - 2nd Monday - CANCELED",
+   "meeting_type_id": null,
+   "documents": {
+    "notice": 5121
+   },
+   "folder": null,
+   "agenda_text": null,
+   "minutes_text": null,
+   "counted": false,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2607,
+   "committee": null,
+   "date": "2026-01-26",
+   "time": "18:00",
+   "title": "Special Meeting - Closed Session",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 5131
+   },
+   "folder": "2607_2026-01-26",
+   "agenda_text": "agenda.txt",
+   "minutes_text": null,
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2175,
+   "committee": null,
+   "date": "2026-01-26",
+   "time": "19:00",
+   "title": "City Council Meeting - 4th Monday",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 5133,
+    "packet": 5134,
+    "minutes": 5173
+   },
+   "folder": "2175_2026-01-26",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "complaint": 1,
+    "concern": 3
+   },
+   "lines": {}
+  },
+  {
+   "id": 2199,
+   "committee": null,
+   "date": "2026-02-09",
+   "time": "19:00",
+   "title": "City Council Meeting - 2nd Monday",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 5165,
+    "packet": 5166,
+    "minutes": 5203
+   },
+   "folder": "2199_2026-02-09",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 1
+   },
+   "lines": {}
+  },
+  {
+   "id": 2635,
+   "committee": null,
+   "date": "2026-02-23",
+   "time": "18:00",
+   "title": "Special Meeting - Closed Session",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 5186
+   },
+   "folder": "2635_2026-02-23",
+   "agenda_text": "agenda.txt",
+   "minutes_text": null,
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2176,
+   "committee": null,
+   "date": "2026-02-23",
+   "time": "19:00",
+   "title": "City Council Meeting - 4th Monday",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 5199,
+    "packet": 5200,
+    "minutes": 5244
+   },
+   "folder": "2176_2026-02-23",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "complaint": 1,
+    "concern": 3
+   },
+   "lines": {}
+  },
+  {
+   "id": 2200,
+   "committee": null,
+   "date": "2026-03-09",
+   "time": "19:00",
+   "title": "City Council Meeting - 2nd Monday",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 5241,
+    "packet": 5242,
+    "minutes": 5262
+   },
+   "folder": "2200_2026-03-09",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 3
+   },
+   "lines": {}
+  },
+  {
+   "id": 2665,
+   "committee": null,
+   "date": "2026-03-23",
+   "time": "18:00",
+   "title": "Special Meeting - Closed Session - CANCELED",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 5253
+   },
+   "folder": null,
+   "agenda_text": null,
+   "minutes_text": null,
+   "counted": false,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2177,
+   "committee": null,
+   "date": "2026-03-23",
+   "time": "19:00",
+   "title": "City Council Meeting - 4th Monday",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 5258,
+    "packet": 5259,
+    "minutes": 5288
+   },
+   "folder": "2177_2026-03-23",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 6
+   },
+   "lines": {}
+  },
+  {
+   "id": 2666,
+   "committee": null,
+   "date": "2026-03-23",
+   "time": "20:00",
+   "title": "Special Meeting - Closed Session",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 5260
+   },
+   "folder": "2666_2026-03-23",
+   "agenda_text": "agenda.txt",
+   "minutes_text": null,
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2669,
+   "committee": null,
+   "date": "2026-04-13",
+   "time": "18:30",
+   "title": "Special Meeting - Closed Session",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 5286
+   },
+   "folder": "2669_2026-04-13",
+   "agenda_text": "agenda.txt",
+   "minutes_text": null,
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2201,
+   "committee": null,
+   "date": "2026-04-13",
+   "time": "19:00",
+   "title": "City Council Meeting - 2nd Monday",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 5282,
+    "packet": 5283,
+    "minutes": 5340
+   },
+   "folder": "2201_2026-04-13",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "complaint": 1,
+    "concern": 2
+   },
+   "lines": {}
+  },
+  {
+   "id": 2178,
+   "committee": null,
+   "date": "2026-04-27",
+   "time": "19:00",
+   "title": "City Council Meeting - 4th Monday",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 5298,
+    "packet": 5299,
+    "minutes": 5341
+   },
+   "folder": "2178_2026-04-27",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 1
+   },
+   "lines": {}
+  },
+  {
+   "id": 2701,
+   "committee": null,
+   "date": "2026-05-11",
+   "time": "18:00",
+   "title": "Special Meeting - Closed Session",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 5332
+   },
+   "folder": "2701_2026-05-11",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "draft in packet of meeting 2203",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2202,
+   "committee": null,
+   "date": "2026-05-11",
+   "time": "19:00",
+   "title": "City Council Meeting - 2nd Monday",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 5333,
+    "packet": 5334,
+    "minutes": 5387
+   },
+   "folder": "2202_2026-05-11",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 4
+   },
+   "lines": {}
+  },
+  {
+   "id": 2191,
+   "committee": null,
+   "date": "2026-05-25",
+   "time": "19:00",
+   "title": "City Council Meeting - 4th Monday - CANCELED",
+   "meeting_type_id": null,
+   "documents": {
+    "notice": 5347
+   },
+   "folder": null,
+   "agenda_text": null,
+   "minutes_text": null,
+   "counted": false,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2696,
+   "committee": null,
+   "date": "2026-05-26",
+   "time": "19:00",
+   "title": "City Council - Special Meeting",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 5356,
+    "packet": 5357,
+    "minutes": 5414
+   },
+   "folder": "2696_2026-05-26",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "complaint": 1,
+    "concern": 4
+   },
+   "lines": {}
+  },
+  {
+   "id": 2203,
+   "committee": null,
+   "date": "2026-06-08",
+   "time": "19:00",
+   "title": "City Council Meeting - 2nd Monday",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 5378,
+    "packet": 5379,
+    "minutes": 5415
+   },
+   "folder": "2203_2026-06-08",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 8
+   },
+   "lines": {}
+  },
+  {
+   "id": 2412,
+   "committee": null,
+   "date": "2026-06-22",
+   "time": "19:00",
+   "title": "City Council Meeting - 4th Monday",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 5409,
+    "packet": 5410,
+    "minutes": 5445
+   },
+   "folder": "2412_2026-06-22",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "military equipment": 1,
+    "AB 481": 1,
+    "drone": 1,
+    "UAS": 9,
+    "unmanned": 6,
+    "complaint": 1,
+    "concern": 8
+   },
+   "lines": {
+    "military equipment": [
+     "(DFR) Program and indoor UAS’s for tactical operations. UAS’s are listed in AB 481 – Military Equipment Use (Daly City Municipal Code 9.56), and as such require Council approval for"
+    ],
+    "AB 481": [
+     "(DFR) Program and indoor UAS’s for tactical operations. UAS’s are listed in AB 481 – Military"
+    ],
+    "drone": [
+     "2025, Council approved our department’s expansion of UAS’s to include a Drone First Responder"
+    ],
+    "UAS": [
+     "place, for a public hearing to approve the purchase of Unmanned Aerial Systems (UAS) for indoor",
+     "In 2023, Council approved our department’s use of Unmanned Aerial Systems (UAS). In June",
+     "2025, Council approved our department’s expansion of UAS’s to include a Drone First Responder",
+     "(DFR) Program and indoor UAS’s for tactical operations. UAS’s are listed in AB 481 – Military",
+     "The police department has an effective UAS program, providing significant benefits towards",
+     "community and officer safety. Our current indoor UAS solution, while effective, requires the"
+    ],
+    "unmanned": [
+     "Unmanned Aerial Systems (Set Time: 7/13/26)",
+     "for Unmanned Aerial Systems",
+     "place, for a public hearing to approve the purchase of Unmanned Aerial Systems (UAS) for indoor",
+     "In 2023, Council approved our department’s use of Unmanned Aerial Systems (UAS). In June",
+     "Set Time and Place of Public Hearing — Approval to Execute Agreement with Axon for Unmanned",
+     "Unmanned Aerial Systems"
+    ]
+   }
+  },
+  {
+   "id": 2769,
+   "committee": null,
+   "date": "2026-07-13",
+   "time": "18:30",
+   "title": "Special Meeting - Closed Session",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 5443
+   },
+   "folder": "2769_2026-07-13",
+   "agenda_text": "agenda.txt",
+   "minutes_text": null,
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2501,
+   "committee": null,
+   "date": "2026-07-13",
+   "time": "19:00",
+   "title": "City Council Meeting - 2nd Monday",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 5441,
+    "packet": 5442,
+    "minutes": 6454
+   },
+   "folder": "2501_2026-07-13",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "military equipment": 29,
+    "AB 481": 5,
+    "Assembly Bill 481": 3,
+    "7070": 21,
+    "7072": 5,
+    "drone": 15,
+    "UAS": 24,
+    "unmanned": 19,
+    "complaint": 10,
+    "concern": 18
+   },
+   "lines": {
+    "military equipment": [
+     "7. Accept Annual Report – Military Equipment Use for the Police Department",
+     "Subject: Annual Report – Military Equipment Use for the Police Department",
+     "Staff recommends City Council review and approve the annual Military Equipment Use report as",
+     "adopting a Military Equipment Use Policy, a legislative requirement of California Assembly Bill",
+     "Staff recommend the City Council review and approve the annual report as required by the Military Equipment Use Policy. Staff are available to provide any additional information desired by the",
+     "Attachments: 1. 2025-2026 Military Equipment Use Annual Report"
+    ],
+    "AB 481": [
+     "Text of AB 481, related California Government Codes, the City Policy, the equipment list and this",
+     "California Assembly Bill 481 (AB 481) was signed into law on September 30, 2021. California",
+     "Government Code §§ 7070, 7071, and 7072 codify the requirements established by AB 481 for",
+     "In enacting AB 481, the Legislature stated the public has a right to know about any funding,",
+     "(DFR) Program and indoor UASs for tactical operations. UASs are listed in AB 481 – Military"
+    ],
+    "Assembly Bill 481": [
+     "required per Assembly Bill 481.",
+     "adopting a Military Equipment Use Policy, a legislative requirement of California Assembly Bill 481 (2021). The legislation requires the Police Department report annually to Council.",
+     "California Assembly Bill 481 (AB 481) was signed into law on September 30, 2021. California"
+    ],
+    "7070": [
+     "Police Department as defined by California Government Code §7070:",
+     "21 7070(c)(1)",
+     "1 7070(c)(1)",
+     "1 7070(c)(2)",
+     "65 7070(c)(10)",
+     "5 7070(c)(10)"
+    ],
+    "7072": [
+     "California Government Code § 7072 requires the annual report outline the purpose, use, acquisition",
+     "Government Code §§ 7070, 7071, and 7072 codify the requirements established by AB 481 for",
+     "California Government Code § 7072 requires law enforcement agencies to prepare annually, a",
+     "California Government Code § 7072.",
+     "Government Code Section § 7072 – Annual Report:"
+    ],
+    "drone": [
+     "operate 7 days a week during peak hours. The RTIC Operator will support the drone as a first",
+     "Unmanned Aircraft Systems (UAS/Drones)",
+     "Description: Unmanned Aircraft Systems (UAS/Drones)",
+     "Skydio X10: The Skydio x10 is a powerful yet portable drone made for public safety,",
+     "Purpose(s)/Authorized Use: UAS/Drones may be utilized to enhance the Department’s mission of protecting lives",
+     "Current uses for the UAS/Drones include traffic collision investigations and/or urgent"
+    ],
+    "UAS": [
+     "incidents. Serves as an unmanned aerial system (UAS) pilot, providing aerial observation",
+     "Experience with Unmanned Aerial Systems (UAS) operations and security camera",
+     "Unmanned Aircraft Systems (UAS/Drones)",
+     "Description: Unmanned Aircraft Systems (UAS/Drones)",
+     "Loki MkII: The Loki MkII is an indoor tactical UAS designed for close-quarter scouting",
+     "ways, including remotely, which would improve the abilities of the UAS program."
+    ],
+    "unmanned": [
+     "11. Authorize the City Manager to Execute Agreement with Axon for Unmanned Aerial Systems",
+     "Set Time and Place of Public Hearing — Approval to Execute Agreement with Axon for Unmanned",
+     "Unmanned Aerial Systems",
+     "operation and upkeep of fixed and mobile camera systems as well as unmanned robotic",
+     "incidents. Serves as an unmanned aerial system (UAS) pilot, providing aerial observation",
+     "regulations related to law enforcement information, data privacy, and unmanned aerial"
+    ]
+   }
+  },
+  {
+   "id": 2413,
+   "committee": null,
+   "date": "2026-07-27",
+   "time": "19:00",
+   "title": "City Council Meeting - 4th Monday",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 6452,
+    "packet": 6453,
+    "minutes": 6517
+   },
+   "folder": "2413_2026-07-27",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 9
+   },
+   "lines": {}
+  },
+  {
+   "id": 2502,
+   "committee": null,
+   "date": "2026-08-10",
+   "time": "19:00",
+   "title": "City Council Meeting - 2nd Monday - CANCELED",
+   "meeting_type_id": null,
+   "documents": {
+    "notice": 6460
+   },
+   "folder": null,
+   "agenda_text": null,
+   "minutes_text": null,
+   "counted": false,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2771,
+   "committee": null,
+   "date": "2026-08-13",
+   "time": "13:00",
+   "title": "City Council Special Meeting",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 6467
+   },
+   "folder": "2771_2026-08-13",
+   "agenda_text": "agenda.txt",
+   "minutes_text": null,
+   "counted": true,
+   "hits": {
+    "concern": 1
+   },
+   "lines": {}
+  },
+  {
+   "id": 2414,
+   "committee": null,
+   "date": "2026-08-24",
+   "time": "19:00",
+   "title": "City Council Meeting - 4th Monday - CANCELED",
+   "meeting_type_id": null,
+   "documents": {
+    "notice": 6471
+   },
+   "folder": null,
+   "agenda_text": null,
+   "minutes_text": null,
+   "counted": false,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2779,
+   "committee": null,
+   "date": "2026-09-14",
+   "time": "17:30",
+   "title": "Special Meeting - Closed Session",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 6509
+   },
+   "folder": "2779_2026-09-14",
+   "agenda_text": "agenda.txt",
+   "minutes_text": null,
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2503,
+   "committee": null,
+   "date": "2026-09-14",
+   "time": "19:00",
+   "title": "City Council Meeting - 2nd Monday",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 6511,
+    "packet": 6512,
+    "minutes": 6543
+   },
+   "folder": "2503_2026-09-14",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "complaint": 1,
+    "concern": 4
+   },
+   "lines": {}
+  },
+  {
+   "id": 2513,
+   "committee": null,
+   "date": "2026-09-28",
+   "time": "19:00",
+   "title": "City Council Meeting - 4th Monday",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 6522,
+    "packet": 6523,
+    "minutes": 6554
+   },
+   "folder": "2513_2026-09-28",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "complaint": 1,
+    "concern": 4
+   },
+   "lines": {}
+  },
+  {
+   "id": 2504,
+   "committee": null,
+   "date": "2026-10-12",
+   "time": "19:00",
+   "title": "City Council Meeting - 2nd Monday",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 6552,
+    "packet": 6553,
+    "minutes": 6586
+   },
+   "folder": "2504_2026-10-12",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 1
+   },
+   "lines": {}
+  },
+  {
+   "id": 2514,
+   "committee": null,
+   "date": "2026-10-26",
+   "time": "19:00",
+   "title": "City Council Meeting - 4th Monday",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 6571,
+    "packet": 6572
+   },
+   "folder": "2514_2026-10-26",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 4
+   },
+   "lines": {}
+  },
+  {
+   "id": 2505,
+   "committee": null,
+   "date": "2026-11-09",
+   "time": "19:00",
+   "title": "City Council Meeting - 2nd Monday",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 6597,
+    "packet": 6598,
+    "minutes": 6618
+   },
+   "folder": "2505_2026-11-09",
+   "agenda_text": "packet.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 5
+   },
+   "lines": {}
+  },
+  {
+   "id": 2515,
+   "committee": null,
+   "date": "2026-11-23",
+   "time": "19:00",
+   "title": "City Council Meeting - 4th Monday",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 6616,
+    "packet": 6617
+   },
+   "folder": "2515_2026-11-23",
+   "agenda_text": "agenda.txt",
+   "minutes_text": null,
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2506,
+   "committee": null,
+   "date": "2026-12-14",
+   "time": "19:00",
+   "title": "City Council Meeting - 2nd Monday",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 6628,
+    "packet": 6631
+   },
+   "folder": "2506_2026-12-14",
+   "agenda_text": "packet.txt",
+   "minutes_text": null,
+   "counted": true,
+   "hits": {
+    "military equipment": 2,
+    "Assembly Bill 481": 1,
+    "complaint": 3,
+    "concern": 3
+   },
+   "lines": {
+    "military equipment": [
+     "defined Military Equipment, which includes diversionary devices, kinetic less-lethal munitions, and",
+     "training, which is reported to Council in the annual Military Equipment report. None of the items"
+    ],
+    "Assembly Bill 481": [
+     "Assembly Bill 481 (DC Municipal Code Chapter 9.56) requires Council approval for purchase of"
+    ]
+   }
+  },
+  {
+   "id": 2794,
+   "committee": null,
+   "date": "2026-12-15",
+   "time": "17:30",
+   "title": "City Council - Special Meeting",
+   "meeting_type_id": null,
+   "documents": {
+    "agenda": 6636
+   },
+   "folder": "2794_2026-12-15",
+   "agenda_text": "agenda.txt",
+   "minutes_text": null,
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  }
+ ]
+}

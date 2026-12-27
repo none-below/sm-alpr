@@ -1,0 +1,27 @@
+{
+  "schema": "ab481-document/1",
+  "search": {
+    "id": "2026-12-27-search-community-meeting",
+    "date": "2026-12-27",
+    "kind": "community_meeting",
+    "year": 2023,
+    "looking_for": "A community meeting on the 2022-23, 2024-25 or 2025-26 report",
+    "elements": ["community_meeting"],
+    "terms": ["military equipment", "AB 481", "Assembly Bill 481", "7070", "7071", "7072"],
+    "window": {"from": "2023-01-01", "to": "2026-12-27"},
+    "places": [
+      {"where": "agency_site", "url": "https://www.dalycity.org/1101/Military-Equipment-Use-Policy-AB-481", "result": "nothing", "capture": "2026-12-26-page-1101"},
+      {"where": "agency_site", "url": "https://www.dalycity.org/549/National-Night-Out", "result": "nothing", "capture": "2026-12-27-page-549"},
+      {
+        "where": "agency_site_search",
+        "url": "https://www.dalycity.org/Search?searchPhrase=military%20equipment%20community%20engagement",
+        "query": "military equipment community engagement",
+        "result": "error"
+      },
+      {"where": "wayback", "url": "https://web.archive.org/web/*/dalycity.org/1101/Military-Equipment-Use-Policy-AB-481", "result": "nothing"},
+      {"where": "web_search", "query": "Daly City Police Department \"National Night Out\" 2023 OR 2025 OR 2026 military equipment report community engagement meeting", "result": "nothing"}
+    ],
+    "found": ["2024-11-11-page-1101"],
+    "notes": "The only notice we found is for the 2023-24 report, on 8/6/2024 at National Night Out. The City held the same event on 8/5/2025 and 8/4/2026, and its notices for those don't mention a report. The copies of the page from 5/14, 6/5 and 11/11/2023 and 11/30/2025 have no notice. The City's own search page needs a browser script, so we couldn't read it. A meeting announced only on social media would not show up here."
+  }
+}

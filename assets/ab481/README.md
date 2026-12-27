@@ -178,6 +178,9 @@ other document that names a model. The findings compare the two.
   replaces one approved before, and has an equipment list, names it in `supersedes`: the approved
   list then starts over, and models it leaves out show as dropped. Without `supersedes`, its
   lines are added to the list.
+  A vote to buy that adopted no policy is an approval of `kind` `purchase`, with its drones in
+  `equipment_approved`, but only if the item told the body that this law covers the purchase. It
+  doesn't add to the approved list. Record the purchase itself in `equipment_events` as well.
 - An annual report's `year` is the calendar year most of its period falls in. Add `period` when
   the report gives its own dates and `titled` when its title uses another year: San Mateo
   County's report "2023" covers 5/1/2022 to 4/30/2023, so its `year` is 2022. A line for drones
@@ -255,6 +258,8 @@ Some models are named only in an annual report the governing body then renewed o
 have approved them or may not (proposed decision `renewal_on_report`), so they come out
 `partial`, and the page shows them as unsettled. A model named only in a report with no renewal
 vote is not approved. If the records only say the agency wants a model, the note says that too.
+A model the body voted to buy, in an item that said this law covers it, comes out `partial` too when no
+approved policy lists it (proposed decision `purchase_vote`).
 
 "Not approved" says something is missing, so it takes a full search of the governing body's
 records up to that date (see "Proving a negative"). Without one the finding is `indeterminate`.
@@ -375,6 +380,10 @@ old one, so search both together.
 **An IQM2 portal.** `scripts/iqm2_meetings.py` reads a portal's calendar and meeting pages,
 saved or live, and writes the list file and the agenda text. Run it with `--help` for the steps.
 
+**A CivicClerk portal.** `scripts/civicclerk_meetings.py` reads the portal's public API, saves the
+agendas, minutes and packets asked for, and writes the list file. The same body's meetings can
+sit under several names and categories, so run `names` first and pick the pattern from what it prints.
+
 **A Legistar portal that refuses scripts.** `scripts/legistar_wayback.py` builds the
 meeting list and texts from the Internet Archive's existing captures and contacts
 nothing else. The Archive saves many county and city Legistar sites often, so most
@@ -460,7 +469,8 @@ A cite opens a saved picture of the page, with what we took from it and a link t
 because many agency sites download the whole meeting packet instead of showing the page. After
 citing a new page, run `uv run python scripts/ab481_pages.py`. It draws each cited page from
 the copy that matches `archive.sha256`, into `docs/img/ab481/pages/`, and deletes pictures
-nothing cites. A test fails if one is missing. **Look at each new picture before committing
+nothing cites. To use copies you already saved and download nothing, add `--docs <folder> --no-fetch`.
+A test fails if one is missing. **Look at each new picture before committing
 it**, since a page may show more than the line it was cited for, such as a person's contact details.
 It may also show words the file's text leaves out: text boxes, stamps, or a flyer in a slide.
 List a page like that in the document's `archive.no_picture`, and its cite links to the original only.

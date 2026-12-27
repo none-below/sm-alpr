@@ -68,9 +68,9 @@ def model_states(rec: dict) -> dict[str, str]:
     }
 
 
-def line_state(line: dict, on: str, states: dict, approved_on: dict, at_renewal=(), by_owner=None, gone=()) -> str:
-    """How to mark the units on one equipment line of a record dated `on`. at_renewal: models
-    only a report the body renewed on names (decision renewal_on_report). by_owner: approved_on
+def line_state(line: dict, on: str, states: dict, approved_on: dict, unsettled=(), by_owner=None, gone=()) -> str:
+    """How to mark the units on one equipment line of a record dated `on`. unsettled: models
+    only a vote that can be read either way covers (ab481_findings.unsettled_votes). by_owner: approved_on
     by (model, owner), with owner None for the agency's own. gone: models the list in force
     then had dropped."""
     if on < LAW_IN_FORCE:
@@ -80,7 +80,7 @@ def line_state(line: dict, on: str, states: dict, approved_on: dict, at_renewal=
     for m in models:
         # A model matched only through could_be may have no result of its own; it is
         # not approved if no approval names it.
-        st = states.get(m) or default_state(m, approved_on, at_renewal)
+        st = states.get(m) or default_state(m, approved_on, unsettled)
         if st == "approved" and on < approved_on.get(m, on):
             st = "before"
         elif st == "approved" and by_owner is not None and on < by_owner.get((m, line.get("owner")), "9999"):
@@ -91,12 +91,12 @@ def line_state(line: dict, on: str, states: dict, approved_on: dict, at_renewal=
     return found.pop() if len(found) == 1 else "unclear"
 
 
-def default_state(m: str, approved_on: dict, at_renewal) -> str:
+def default_state(m: str, approved_on: dict, unsettled) -> str:
     """The state of a model with no policy_approved result."""
-    return "approved" if m in approved_on else "unclear" if m in at_renewal else "not_approved"
+    return "approved" if m in approved_on else "unclear" if m in unsettled else "not_approved"
 
 
-def units(lines: list[dict], on: str, states: dict, approved_on: dict, catalog: dict, at_renewal=(), **more) -> tuple[list, list]:
+def units(lines: list[dict], on: str, states: dict, approved_on: dict, catalog: dict, unsettled=(), **more) -> tuple[list, list]:
     """(aircraft lines, dock lines). Docks launch drones and aren't counted as drones.
     A line for equipment the agency only wants counts the number it wants."""
     air, docks = [], []
@@ -109,7 +109,7 @@ def units(lines: list[dict], on: str, states: dict, approved_on: dict, catalog: 
             "models": models,
             "names": [fnd.model_name(m, catalog) for m in models],
             "matched": ln["type"] is not None,
-            "state": line_state(ln, on, states, approved_on, at_renewal, **more),
+            "state": line_state(ln, on, states, approved_on, unsettled, **more),
             "cite": fnd.cite_of(ln),
             **({"owner": ln["owner"]} if ln.get("owner") else {}),
             **({"together": ln["quantity_together"]} if ln.get("quantity_together") else {}),
@@ -234,11 +234,11 @@ def split_owners(air: list[dict]) -> dict:
 
 
 def fleet(rec: dict, catalog: dict) -> dict:
-    states, approved_on, at_renewal = model_states(rec), approval_dates(rec), fnd.named_at_renewal(rec)
+    states, approved_on, unsettled = model_states(rec), approval_dates(rec), fnd.unsettled_votes(rec)
     listed_on = {k: a["date"] for k, a in fnd.approvals_by_owner(rec).items()}
 
     def split(lines, on):
-        return units(lines, on, states, approved_on, catalog, at_renewal, by_owner=listed_on, gone=fnd.dropped(rec, on))
+        return units(lines, on, states, approved_on, catalog, unsettled, by_owner=listed_on, gone=fnd.dropped(rec, on))
 
     def point(on, what, lines, cite, **extra):
         air, docks = split(lines, on)
@@ -312,7 +312,7 @@ def named(r: dict) -> dict:
 
 def models(rec: dict, catalog: dict) -> list[dict]:
     """One row per model named anywhere in the record: when it first appears, and its policy status."""
-    states, approved_on, at_renewal = model_states(rec), approval_dates(rec), fnd.named_at_renewal(rec)
+    states, approved_on, unsettled = model_states(rec), approval_dates(rec), fnd.unsettled_votes(rec)
     gone, listed, own = fnd.dropped(rec, date.max.isoformat()), fnd.approvals(rec), fnd.approvals(rec, own=True)
     rows = [{"models": fnd.candidates(ln), "matched": bool(ln["type"]), "date": a["adopted"], "what": "approval",
              "n": ln.get("quantity"), "as_written": ln["as_written"], "cite": fnd.cite_of(ln, a.get("sources")),
@@ -333,12 +333,12 @@ def models(rec: dict, catalog: dict) -> list[dict]:
         # A report that has it as the agency's own and as others' shows the agency's own.
         last = max(reversed([r for r in rows if r["what"] == "report"] or rows[-1:]),
                    key=lambda r: (r["date"], not r.get("owner")))
-        state = states.get(m) or default_state(m, approved_on, at_renewal)
+        state = states.get(m) or default_state(m, approved_on, unsettled)
         out.append({
             "id": m, "name": fnd.model_name(m, catalog), "kind": catalog[m]["kind"], "photo": catalog[m].get("photo"),
             "state": "dropped" if state == "approved" and m in gone else state,
             # The agency had it before the first vote on a report naming it.
-            **({"had_before_vote": True} if (v := at_renewal.get(m)) and v["had"] and not v["owner"] else {}),
+            **({"had_before_vote": True} if (v := unsettled.get(m)) and v["had"] and not v["owner"] else {}),
             # Whose the approved list says it is, when it isn't the agency's own.
             **({"owner": listed[m]["owner"]} if m in listed and m not in own else {}),
             "assessed": m in states,
@@ -414,6 +414,8 @@ def timeline(rec: dict) -> list[dict]:
     """The body's agenda items on this equipment, oldest first."""
     kinds = {}
     for a in rec.get("approval_events", []):
+        if a.get("kind") == "purchase":
+            continue  # a vote to buy shows as one, with what it bought
         for h in a["hearings"]:
             kinds[h["meeting"], h.get("item")] = "approval"
     for r in rec.get("annual_reports", []):

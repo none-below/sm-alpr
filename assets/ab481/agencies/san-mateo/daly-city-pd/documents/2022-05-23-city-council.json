@@ -1,0 +1,27 @@
+{
+  "schema": "ab481-document/1",
+  "meeting": {
+    "id": "2022-05-23-city-council",
+    "body": "City Council",
+    "date": "2022-05-23",
+    "type": "regular",
+    "portal_meeting": "1272",
+    "items": [
+      {"item": "18", "title": "Second Reading, Ordinance No. 1458, Adding Chapter 9.56 to the Daly City Municipal Code Re: Police Acquisition and Use of Military Equipment", "on_consent": false}
+    ]
+  },
+  "documents": [
+    {
+      "id": "2022-05-23-minutes",
+      "kind": "minutes",
+      "title": "Council minutes, May 23, 2022",
+      "date": "2022-05-23",
+      "url": "https://dalycityca.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=3496,plainText=false)",
+      "archive": {
+        "sha256": "e7118f7c41850563f46af281f7be6f583f41ceb5521be2fb23b322f74642a9e8",
+        "fetched": "2026-12-27",
+        "no_picture": [5]
+      }
+    }
+  ]
+}

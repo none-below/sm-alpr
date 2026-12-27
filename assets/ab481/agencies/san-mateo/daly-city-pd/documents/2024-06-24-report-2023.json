@@ -1,0 +1,71 @@
+{
+  "schema": "ab481-document/1",
+  "document": {
+    "id": "2024-06-24-report-2023",
+    "kind": "annual_report",
+    "title": "Annual Military Equipment Report, May 2023 to June 2024",
+    "date": "2024-06-24",
+    "url": "https://dalycityca.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=4503,plainText=false)",
+    "meeting": "2024-06-24-city-council",
+    "item": "15",
+    "archive": {"sha256": "7315eb919a31a49880c8ab521372d2c99054b033d6b9cf107c2c804eeee8f673", "fetched": "2026-12-27"}
+  },
+  "says": {
+    "annual_reports": [
+      {
+        "id": "report-2023",
+        "year": 2023,
+        "period": {"from": "2023-05-01", "to": "2024-06-30"},
+        "submitted": {"meeting": "2024-06-24-city-council", "item": "15"},
+        "community_meeting": "2024-08-06-community-meeting",
+        "equipment_reported": [
+          {"as_written": "DJI Phantom 4 Pro V2", "type": "dji-phantom-4-pro-v2", "category": "c1", "quantity_together": 7, "page": 105},
+          {"as_written": "DJI Mavic 3T", "type": "dji-mavic-3-thermal", "category": "c1", "quantity_together": 7, "page": 105},
+          {
+            "as_written": "DJI Matrice 30 Series",
+            "type": "dji-matrice-30t",
+            "category": "c1",
+            "quantity_together": 7,
+            "page": 105,
+            "notes": "The entry covers the Matrice 30 series. The two the City voted to buy in 2023 were the 30T."
+          }
+        ],
+        "complaints": {"page": 106, "quote": "Daly City PD did not receive any complaints or concerns regarding this item."},
+        "audits_violations": {"page": 106, "quote": "Daly City PD conducted an audit of the equipment and accounted for all equipment."},
+        "cites": [
+          {"page": 102},
+          {"page": 104},
+          {"page": 105, "quote": "Quantity: 7"}
+        ],
+        "notes": "It gives its dates only by month."
+      }
+    ],
+    "equipment_events": [
+      {
+        "id": "purchase-2023",
+        "cites": [
+          {"page": 106, "quote": "Purchase of 5 additional UASs, approved through Council during a regularly scheduled meeting on October 23, 2023."}
+        ]
+      }
+    ],
+    "deployments": [
+      {
+        "id": "flights-2023-24",
+        "from": "2023-05-01",
+        "to": "2024-06-30",
+        "count": 473,
+        "equipment": [
+          {"as_written": "Unmanned Aircraft Systems (UAS/Drones)", "type": null, "category": "c1", "page": 106}
+        ],
+        "purposes": [
+          {"purpose": "Training or pre-shift inspection", "count": 385},
+          {"purpose": "Operational", "count": 88}
+        ],
+        "cites": [
+          {"page": 106, "quote": "In total there were 385 training or pre-shift inspection flights, and there were 88 operational flight missions."}
+        ],
+        "notes": "One total for all three models."
+      }
+    ]
+  }
+}

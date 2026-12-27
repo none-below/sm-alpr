@@ -1,0 +1,23 @@
+{
+  "schema": "ab481-document/1",
+  "meeting": {
+    "id": "2022-04-11-city-council",
+    "body": "City Council",
+    "date": "2022-04-11",
+    "type": "regular",
+    "portal_meeting": "216",
+    "items": [
+      {"item": "7", "title": "Setting Time and Place of Public Hearing - Proposed Adoption of Ordinance for Military Equipment Policy (Set Hearing: 5/9/22)", "on_consent": true}
+    ]
+  },
+  "documents": [
+    {
+      "id": "2022-04-11-minutes",
+      "kind": "minutes",
+      "title": "Council minutes, April 11, 2022",
+      "date": "2022-04-11",
+      "url": "https://dalycityca.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=3433,plainText=false)",
+      "archive": {"sha256": "b6314dc0ea373a25bfabd57c01194853c55f76bebe1029d4c3f60b6f596da07d", "fetched": "2026-12-27"}
+    }
+  ]
+}

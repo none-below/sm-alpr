@@ -1,0 +1,55 @@
+{
+  "schema": "ab481-document/1",
+  "document": {
+    "id": "2026-07-13-staff-r10",
+    "kind": "staff_report",
+    "title": "Staff report on buying four Skydio R10 indoor drones",
+    "date": "2026-07-13",
+    "url": "https://dalycityca.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=5442,plainText=false)",
+    "meeting": "2026-07-13-city-council",
+    "item": "11",
+    "archive": {"sha256": "58965ce2a796089aff1d0e39289cc3d0db605998d505362ccc40cddc715a7c26", "fetched": "2026-12-27"}
+  },
+  "says": {
+    "approval_events": [
+      {
+        "id": "buy-2026",
+        "kind": "purchase",
+        "instrument": "resolution",
+        "number": "26-126",
+        "adopted": "2026-07-13",
+        "vote": "4-0 (Daus-Magbual absent)",
+        "hearings": [{"meeting": "2026-07-13-city-council", "item": "11", "action": "adopted"}],
+        "equipment_approved": [
+          {"as_written": "a total of four R10 drones (2-per kit)", "type": "skydio-r10", "category": "c1", "quantity": 4, "page": 97}
+        ],
+        "cites": [
+          {
+            "page": 97,
+            "quote": "UASs are listed in AB 481 – Military Equipment Use (Daly City Municipal Code 9.56), and as such require Council approval for acquisition and use of in a law enforcement capacity."
+          }
+        ],
+        "notes": "It approved a purchase. No policy or equipment list was changed. It followed a public hearing with no speakers."
+      }
+    ],
+    "equipment_events": [
+      {
+        "id": "purchase-2026",
+        "kind": "purchase",
+        "date": "2026-07-13",
+        "vendor": "Axon Enterprise",
+        "amount": 72777.61,
+        "funding": "The police department's operating budget",
+        "meeting": "2026-07-13-city-council",
+        "equipment": [
+          {"as_written": "a total of four R10 drones (2-per kit)", "type": "skydio-r10", "category": "c1", "quantity": 4, "page": 97}
+        ],
+        "cites": [
+          {"page": 97, "quote": "We are requesting approval to purchase (2) Skydio R10 Kits"},
+          {"page": 98, "quote": "in the amount of $72,777.61"}
+        ],
+        "notes": "The date is the Council's vote. We don't have the order or a delivery date."
+      }
+    ]
+  }
+}

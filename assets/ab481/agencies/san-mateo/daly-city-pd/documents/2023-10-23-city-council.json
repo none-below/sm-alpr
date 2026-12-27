@@ -1,0 +1,28 @@
+{
+  "schema": "ab481-document/1",
+  "meeting": {
+    "id": "2023-10-23-city-council",
+    "body": "City Council",
+    "date": "2023-10-23",
+    "type": "regular",
+    "portal_meeting": "1950",
+    "items": [
+      {"item": "8", "title": "Approve Purchase of Unmanned Arial Systems for Use by the Police Department", "on_consent": false}
+    ],
+    "notes": "The item was on the consent calendar. The Council took it off for discussion and voted on it separately."
+  },
+  "documents": [
+    {
+      "id": "2023-10-23-minutes",
+      "kind": "minutes",
+      "title": "Council minutes, October 23, 2023",
+      "date": "2023-10-23",
+      "url": "https://dalycityca.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=4381,plainText=false)",
+      "archive": {
+        "sha256": "853faa8b2cf72cccc1f952935ddfc1a35b0c6ceecaf4c2612c27818791e4f2a9",
+        "fetched": "2026-12-27",
+        "no_picture": [3]
+      }
+    }
+  ]
+}
