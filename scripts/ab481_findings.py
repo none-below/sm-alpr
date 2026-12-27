@@ -264,6 +264,11 @@ def received(r: dict, rec: dict) -> str | None:
     return r.get("sent") or meeting_date(rec, (r.get("submitted") or {}).get("meeting"))
 
 
+def report_cite(r: dict) -> dict | None:
+    """Where a report's date comes from: what says it was sent, else the report itself."""
+    return (r.get("said_by") or {}).get("sent") or cite_of((r.get("equipment_reported") or [{}])[0], r["sources"])
+
+
 def outside_use(d: dict) -> str | None:
     """The other agency that flew here, for a deployment that isn't this agency's own use."""
     return d.get("by_agency") or d.get("by")

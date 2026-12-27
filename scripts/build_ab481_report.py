@@ -9,6 +9,7 @@ Build docs/data/ab481/ for docs/ab481_report.html, the per-agency AB 481
                                plus the rubric text the page shows
   docs/data/ab481/<key>.json   one agency: its record, its findings and the views
                                worked out from them below
+  docs/data/ab481/<key>.ics    the agency's coming due dates, as a calendar file
 
 Input is the store under assets/ab481/ (scripts/ab481_store.py puts each agency's
 document files together, scripts/ab481_findings.py works out what they settle),
@@ -21,6 +22,7 @@ documents say; this script counts and compares:
             unstated / before
   checks    each rubric element's outcomes, tallied over its subjects
   years     each year's report, posting, community meeting and renewal vote
+  next      when the next report and vote are due, with calendar entries (ab481_calendar.py)
   timeline  the governing body's meetings on the subject, with links
   sections  for each section of the page, the documents its data came from
 
@@ -39,6 +41,7 @@ from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
+import ab481_calendar as cal  # noqa: E402
 import ab481_findings as fnd  # noqa: E402
 import ab481_pages as pages  # noqa: E402
 import ab481_store as store  # noqa: E402
@@ -392,9 +395,8 @@ def years(rec: dict) -> list[dict]:
     for yr in sorted(set(reports) | set(votes) | missing):
         rep, vote = reports.get(yr), votes.get(yr)
         m = meetings.get(((rep or {}).get("submitted") or {}).get("meeting"))
-        lines = (rep or {}).get("equipment_reported") or [{}]
         row = {"year": yr, **named(rep or {}), "submitted": rep and fnd.received(rep, rec), "meeting": m and m["id"],
-               "cite": rep and ((rep.get("said_by") or {}).get("sent") or fnd.cite_of(lines[0], rep["sources"])),
+               "cite": rep and fnd.report_cite(rep),
                "checks": {}, "evidence": []}
         if yr in gaps:
             row |= {k: gaps[yr][k] for k in ("days", "since")}
@@ -538,6 +540,7 @@ def build_agency(folder: Path, *, rubric: dict, negatives: dict, catalog: dict, 
         "fleet": fleet(rec, catalog),
         "models": models(rec, catalog),
         "years": years(rec),
+        "next": cal.with_entries(rec),
         "timeline": timeline(rec),
         "policy_versions": rec.get("policy_versions", []),
         "approved_uses": approved_uses(rec),
@@ -556,7 +559,7 @@ def build_agency(folder: Path, *, rubric: dict, negatives: dict, catalog: dict, 
     shown = {
         "drones": views["fleet"],
         "checks": headline,
-        "years": views["years"],
+        "years": [views["years"], views["next"]],
         "models": [views["models"], per_model],
         "policy": [views["policy_versions"], views["approval_events"]],
         "meetings": views["timeline"],
@@ -611,12 +614,13 @@ def build(root: Path = store.AB481, out: Path = OUT) -> dict:
     rubric, negatives, catalog = store.load_rubric(root), store.load_negatives(root), store.load_equipment(root)
     waivers, law = load_waivers(), load_law()
     out.mkdir(parents=True, exist_ok=True)
-    for old in out.glob("*.json"):
+    for old in [*out.glob("*.json"), *out.glob("*.ics")]:
         old.unlink()
     agencies = []
     for folder in store.agency_paths(root):
         a = build_agency(folder, rubric=rubric, negatives=negatives, catalog=catalog, waivers=waivers)
         _write(out / f"{folder.name}.json", a)
+        (out / f"{folder.name}.ics").write_text(cal.ics(a, a["next"]), newline="")
         reported = next((p for p in a["fleet"]["points"] if p.get("id") == a["fleet"]["latest"]), None)
         agencies.append({"key": folder.name, "name": a["agency"]["name"], "county": a["agency"]["county"],
                          "kind": a["agency"]["kind"], "checked": a["checked"],

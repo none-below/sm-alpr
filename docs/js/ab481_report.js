@@ -354,8 +354,56 @@
       <p class="small muted">Point to a question to see the rule, or select it to see the evidence. ${dot(["green", "✓"])} yes, ${dot(["yellow", "~"])} partly or not every time, ${dot(["red", "✕"])} no, ${dot(["grey", "?"])} the records we have don't say.</p>${sourcesFor("checks")}`;
   }
 
+  // --- what's due next -----------------------------------------------------
+  // The dates and the calendar text come from scripts/ab481_calendar.py. Only "today" is worked
+  // out here, since the page is read long after it was built.
+  const pad = (n) => String(n).padStart(2, "0");
+  const iso = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+  const nextDay = (d) => { const [y, m, n] = d.split("-").map(Number); return iso(new Date(y, m - 1, n + 1)); };
+  function googleUrl(e, details) {
+    const day = (d) => d.replace(/-/g, "");
+    return `https://calendar.google.com/calendar/render?${new URLSearchParams({ action: "TEMPLATE", text: e.title, dates: `${day(e.date)}/${day(nextDay(e.date))}`, details })}`;
+  }
+
+  function nextDates() {
+    if (!A.next.length) return "";
+    const today = iso(new Date());
+    const what = {
+      report: `Yearly report to the ${esc(body())}`,
+      vote: `${esc(body())} vote on whether to keep the equipment`,
+      meeting: "Public meeting about the yearly report",
+    };
+    const since = { report: "one year after the last report", renewal: "one year after the last vote", approval: "one year after the approval", release: "30 days after the report came out" };
+    const places = [A.agency.governing_body.agendas && link(A.agency.governing_body.agendas, `${body()} agendas`), A.agency.website && link(A.agency.website, `${who().replace(/^the /, "")} page`)].filter(Boolean);
+    const look = places.length ? ` Look for one: ${places.join(", ")}.` : "";
+    let ahead = 0;
+    const rows = A.next.map((d) => {
+      const from = `<div class="sub">${since[d.since]}, ${cite(d.cite, fmt(d.last), true)}</div>`;
+      const gone = d.due < today;
+      let act;
+      if (d.overdue) {
+        const posted = d.posted ? ` ${cap(who())} released a newer report on ${cite(d.posted.cite, fmt(d.posted.date), true)}, but we found no record that it went to the ${esc(body())}.` : "";
+        act = `${posted || ` We found none through ${fmt(A.checked)}.`}${look}`;
+      } else if (gone) {
+        act = `We last checked on ${fmt(A.checked)}, so it may have happened since.${look}`;
+      } else {
+        ahead += 1;
+        act = `Google Calendar: ${d.entries.filter((e) => e.date >= today).map((e) =>
+          link(googleUrl(e, d.details), e.days_before ? `${e.days_before} days before` : "due date", `${fmt(e.date)}: ${e.title}`)).join(" or ")}`;
+      }
+      const mark = d.overdue ? `<div>${res(["red", "✕", "Overdue"])}</div>` : gone ? `<div>${res(["grey", "?", "Not checked since"])}</div>` : "";
+      return `<tr><td>${what[d.duty]}</td><td>${mark}<span class="nowrap">${d.overdue ? "since " : ""}${fmt(d.due)}</span>${from}</td><td>${act}</td></tr>`;
+    }).join("");
+    const file = `data/ab481/${encodeURIComponent(A.agency.key)}.ics`;
+    const feed = new URL(file, location.href);
+    const all = ahead ? `<p class="small">For Apple Calendar or Outlook, <a href="${esc(file)}" download="${esc(A.agency.key)}-ab481.ics">download ${ahead > 1 ? "these dates" : "this date"} as a calendar file</a>, or <a href="${esc(`webcal://${feed.host}${feed.pathname}`)}">subscribe</a> so your calendar changes when we update this page.</p>` : "";
+    return `<h3 id="next">What's due next</h3>
+      <p>The next report and the next vote are each due within a year of the last one.${ahead ? " A reminder 30 days before leaves time to go to the meeting. Each one has links for checking whether it's been scheduled." : ""}</p>
+      <table><thead><tr><th>What</th><th>Due by</th><th>${ahead ? "Add a reminder" : "Status"}</th></tr></thead><tbody>${rows}</tbody></table>${all}`;
+  }
+
   function yearsSection() {
-    if (!A.years.length) return "";
+    if (!A.years.length && !A.next.length) return "";
     const cols = ["report_on_time", "report_posted", "community_meeting", "renewal_vote"];
     const rows = A.years.map((y) => {
       const sent = y.submitted
@@ -373,7 +421,7 @@
     }).join("");
     return `<h2 id="years">Yearly reports and votes</h2>
       <p>Every year, the agency has to give the ${esc(body())} a report, post it on its website and hold a public meeting about it within 30 days. The ${esc(body())} then has to vote on whether to keep allowing the equipment.</p>
-      <div class="scroll"><table><thead><tr><th>Year</th><th>Report went to the ${esc(body())}</th><th>On time?</th><th>On its website?</th><th>Public meeting?</th><th>Vote to keep it?</th></tr></thead><tbody>${rows}</tbody></table></div>${sourcesFor("years")}`;
+      ${rows ? `<div class="scroll"><table><thead><tr><th>Year</th><th>Report went to the ${esc(body())}</th><th>On time?</th><th>On its website?</th><th>Public meeting?</th><th>Vote to keep it?</th></tr></thead><tbody>${rows}</tbody></table></div>` : ""}${nextDates()}${sourcesFor("years")}`;
   }
 
   function modelsSection() {

@@ -14,6 +14,7 @@ from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
+import ab481_calendar as cal  # noqa: E402
 import ab481_pages as pages  # noqa: E402
 import ab481_store as store  # noqa: E402
 import build_ab481_report as rep  # noqa: E402
@@ -280,7 +281,7 @@ def test_the_list_of_agencies_counts_other_agencies_drones_apart():
 def test_sections_list_exactly_the_documents_they_use(built):
     """Read back from the shipped data: whatever a section's data cites is in its list, and nothing else is."""
     data = {
-        "drones": ["fleet"], "years": ["years"], "policy": ["policy_versions", "approval_events"], "meetings": ["timeline"],
+        "drones": ["fleet"], "years": ["years", "next"], "policy": ["policy_versions", "approval_events"], "meetings": ["timeline"],
         "flights": ["approved_uses", "deployments", "flight_feed", "waivers"], "all": ["results"],
     }
     for key, a in built[1].items():
@@ -420,6 +421,90 @@ def test_every_check_is_a_question_in_plain_words(built):
         assert e["explain"].endswith("."), e["id"]
         text = f"{e['label']} {e['explain']}".replace("{body}", "City Council")
         assert not jargon.search(text) and "{" not in text, (e["id"], text)
+
+
+# --- what's due next ---------------------------------------------------------
+
+def _due(checked="2024-06-01", **more):
+    """Approved 5/2/2022; the year's report went to the Council 4/17/2023."""
+    rec = {"agency": {"key": "x-pd", "name": "X Police Department", "website": "https://x.example/ab481",
+                      "governing_body": {"name": "City Council", "agendas": "https://x.example/agendas"}},
+           "checked": checked, "sources": [{"id": "intro", "date": "2022-04-18"}, {"id": "vote", "date": "2022-05-02"}],
+           "meetings": [{"id": "m23", "date": "2023-04-17", "items": [{"item": "9", "title": "Yearly report; drones, etc."}]}],
+           "approval_events": [{"id": "ok", "adopted": "2022-05-02", "sources": [{"source": "intro", "page": 6}, {"source": "vote", "page": 1}]}],
+           "annual_reports": [{"id": "r22", "year": 2022, "submitted": {"meeting": "m23", "item": "9"}, "sources": [{"source": "r"}]}], **more}
+    return {d["duty"]: d for d in cal.next_due(rec)}, rec
+
+
+def test_next_dates_are_a_year_after_the_last():
+    due, _ = _due(checked="2023-04-20")
+    assert [(k, d["due"], d["since"], d["overdue"]) for k, d in due.items()] == [
+        ("report", "2024-04-17", "report", False), ("vote", "2023-05-02", "approval", False)][::-1]
+    assert due["vote"]["cite"] == {"source": "vote", "page": 1}  # the day of the vote, not the introduction
+    assert due["report"]["item"] == "Yearly report; drones, etc."
+    # No report yet: a year from the approval. A leap day has no anniversary, so the day before.
+    assert _due(annual_reports=[])[0]["report"]["due"] == "2023-05-02"
+    leap = {"id": "ok", "adopted": "2024-02-29", "sources": [{"source": "vote"}]}
+    assert _due(approval_events=[leap], annual_reports=[])[0]["vote"]["due"] == "2025-02-28"
+    # Nothing is due from an agency with no approval, and a vote only to buy isn't one.
+    assert _due(approval_events=[])[0] == {} == _due(approval_events=[{**leap, "kind": "purchase"}])[0]
+
+
+def test_a_renewal_moves_the_vote_and_only_a_renewal_does():
+    vote = {"id": "v", "meeting": "m23", "item": "9", "sources": [{"source": "minutes", "page": 2}]}
+    assert _due(renewal_events=[{**vote, "result": "renewed"}])[0]["vote"]["due"] == "2024-04-17"
+    assert _due(renewal_events=[vote])[0]["vote"]["due"] == "2023-05-02"  # the report was received, not voted on
+
+
+def test_a_date_already_missed_is_overdue_and_gets_no_entry():
+    due, rec = _due(checked="2024-04-17")
+    assert not due["report"]["overdue"] and due["vote"]["overdue"]  # the due date itself isn't late
+    rows = {d["duty"]: d for d in cal.with_entries(rec)}
+    assert "entries" not in rows["vote"]
+    assert [e["date"] for e in rows["report"]["entries"]] == ["2024-03-18", "2024-04-17"]
+    # The report's entry brings up the missed vote, and says where to look.
+    text = rows["report"]["details"]
+    assert "yearly vote on whether to keep the equipment has been due since 5/2/2023, and we found none through 4/17/2024" in text
+    assert "https://x.example/agendas" in text and "https://x.example/ab481" in text and "?agency=x-pd#years" in text
+
+
+def test_a_report_that_never_reached_the_body_does_not_restart_the_year():
+    r23 = {"id": "r23", "year": 2023, "released": "2024-05-20", "sources": [{"source": "r23"}]}
+    old = _due()[1]["annual_reports"]
+    due = _due(annual_reports=[*old, r23])[0]
+    assert (due["report"]["due"], due["report"]["posted"]["date"]) == ("2024-04-17", "2024-05-20")
+    # Its public meeting is due 30 days after it came out, until one is on file or that time is up.
+    assert (due["meeting"]["due"], due["meeting"]["overdue"]) == ("2024-06-19", False)
+    assert "meeting" not in _due(annual_reports=[*old, r23 | {"community_meeting": "held"}])[0]
+    assert "meeting" not in _due(annual_reports=[*old, r23], checked="2024-06-20")[0]
+
+
+def test_calendar_file():
+    _, rec = _due(checked="2023-04-20")
+    rows = cal.with_entries(rec)
+    text = cal.ics(rec, rows)
+    assert text == cal.ics(rec, rows) and text.count("BEGIN:VEVENT") == text.count("END:VEVENT") == 4
+    assert text.endswith("END:VCALENDAR\r\n") and "\n" not in text.replace("\r\n", "")
+    assert all(len(x.encode()) <= 75 for x in text.split("\r\n"))
+    lines = text.replace("\r\n ", "").split("\r\n")  # unfolded
+    assert len({x for x in lines if x.startswith("UID:")}) == 4
+    assert ("DTSTART;VALUE=DATE:20240417", "DTEND;VALUE=DATE:20240418") in zip(lines, lines[1:])
+    said = next(x for x in lines if x.startswith("DESCRIPTION:AB 481") and "etc." in x)
+    back = said[len("DESCRIPTION:"):].replace("\\n", "\n").replace("\\,", ",").replace("\\;", ";")
+    assert back == next(d["details"] for d in rows if d["duty"] == "report")
+
+
+def test_next_dates_on_the_pages(built, tmp_path):
+    """Worked out by hand from the minutes: each is a year after the last report or vote."""
+    due = {k: {d["duty"]: (d["due"], d["overdue"]) for d in a["next"]} for k, a in built[1].items()}
+    assert due["foster-city-pd"] == {"report": ("2027-05-04", False), "vote": ("2027-05-04", False)}
+    assert due["pacifica-pd"] == {"report": ("2027-09-04", False), "vote": ("2027-10-12", False)}
+    assert due["san-mateo-pd"] == {"report": ("2027-03-16", False), "vote": ("2023-05-02", True)}
+    assert due["san-mateo-county-so"] == {"report": ("2026-08-12", True), "vote": ("2026-10-07", True)}
+    rep.build(out=tmp_path)
+    for k, a in built[1].items():
+        n = sum(len(d.get("entries", [])) for d in a["next"])
+        assert (tmp_path / f"{k}.ics").read_text().count("BEGIN:VEVENT") == n, k
 
 
 # --- pictures ----------------------------------------------------------------
