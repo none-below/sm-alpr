@@ -283,9 +283,18 @@ BREAKS = [
     ("a use the policy doesn't name", "documents/2022-04-18-ordinance-2022-05.json",
      lambda f: says(f, "policy_versions")["authorized_uses"][0]["uses"].append("watching a protest"),
      "'watching a protest' is not in the text it quotes"),
+    ("a shared count on one line", REPORT,
+     lambda f: says(f, "annual_reports")["equipment_reported"][0].update(quantity=None, quantity_together=3),
+     "has quantity_together 3; use quantity"),
+    ("a shared count beside a count", REPORT,
+     lambda f: says(f, "annual_reports")["equipment_reported"][0].update(quantity=2, quantity_together=3),
+     "has both quantity and quantity_together"),
+    ("an outside agency named twice", "documents/2026-12-01-flights-2025.json",
+     lambda f: says(f, "deployments").update(by="Bay PD", by_agency="example-county-so"),
+     "has both by and by_agency"),
     ("unknown field", "agency.json", lambda f: f["agency"].update(slug="x"), "Additional properties"),
     ("unknown field in what a document says", REPORT,
-     lambda f: says(f, "annual_reports").update(sent="yes"), "annual_reports/report-cy2024: Additional properties"),
+     lambda f: says(f, "annual_reports").update(mailed="yes"), "annual_reports/report-cy2024: Additional properties"),
     ("unknown section", REPORT, lambda f: f["says"].update(results=[]), "Additional properties"),
 ]
 
@@ -470,6 +479,47 @@ def test_negatives_are_consistent():
             assert any(set(g) & set(neg["meeting_places"]) for g in k["places"]), name
 
 
+def meeting(mid, on, **docs):
+    return {"id": mid, "date": on, "time": "19:00", "title": "City Council Regular Meeting", "documents": docs}
+
+
+def test_meeting_lists_from_two_portals(tmp_path):
+    """A body that changed portals: the old calendar's empty rows for later meetings are dropped."""
+    import ab481_meetings as mt
+
+    old = {"listed_from": [{"url": "old"}], "meetings": [
+        meeting(1, "2026-09-28", agenda=5), meeting(2, "2026-10-12"), meeting(3, "2026-12-28")]}
+    new = {"listed_from": [{"url": "new"}], "meetings": [meeting(191, "2026-10-12", Agenda=950)]}
+    for name, x in (("old", old), ("new", new)):
+        (tmp_path / name).write_text(json.dumps(x))
+    rows, fetched = mt.read_lists([tmp_path / "old", tmp_path / "new"])
+    assert [m["id"] for m in rows] == [1, 191, 3]  # 12/28 is on no other list, so it stays
+    assert [f["url"] for f in fetched] == ["old", "new"]
+    new["meetings"].append(meeting(1, "2026-10-26", Agenda=955))
+    (tmp_path / "new").write_text(json.dumps(new))
+    with pytest.raises(SystemExit):
+        mt.read_lists([tmp_path / "old", tmp_path / "new"])
+
+
+@pytest.mark.parametrize("later_text, searched", [("packet.txt", 2), ("agenda.txt", 1)])
+def test_draft_minutes_count_only_in_a_packet(tmp_path, monkeypatch, later_text, searched):
+    """An agenda that lists earlier minutes for approval doesn't print them; a packet does."""
+    import ab481_meetings as mt
+
+    (tmp_path / "list.json").write_text(json.dumps({"listed_from": [], "meetings": [
+        meeting(1, "2024-03-25", agenda=1), meeting(2, "2024-04-08", agenda=2)]}))
+    for folder, files in {"1_2024-03-25": {"agenda.txt": "Budget"},
+                          "2_2024-04-08": {later_text: "Approve the minutes of March 25, 2024. CEQA", "minutes.txt": "x"}}.items():
+        (tmp_path / folder).mkdir()
+        for name, text in files.items():
+            (tmp_path / folder / name).write_text(text)
+    monkeypatch.setattr(sys, "argv", ["x", "--list", str(tmp_path / "list.json"), "--mirror", str(tmp_path), "--body", "City Council",
+                                      "--portal", "x-ca", "--from", "2024-01-01", "--to", "2024-12-31", "--out", str(tmp_path / "out.json"),
+                                      "--cache", str(tmp_path / "cache")])
+    mt.main()
+    assert json.loads((tmp_path / "out.json").read_text())["coverage"]["searched"] == searched
+
+
 def test_meeting_search_parsing():
     """scripts/ab481_meetings.py: minutes-approval dates and statute terms as clerks print them."""
     import ab481_meetings as mt
@@ -489,6 +539,10 @@ def test_meeting_search_parsing():
     own = mt.re.compile(r"City/EMID\s+(?:Regular|Special)\s+Meeting\s+Minutes\s+of\s+(\w+\s+\d+,\s+\d{4})", mt.re.I)
     text = "City/EMID Special Meeting\nMinutes of April 20, 2026; City/EMID Regular Meeting Minutes of May 18, 2026"
     assert mt.approved_dates(text, "2026-05-04", own) == {"2026-04-20"}
+    # Dates in numbers, as IQM2 names its attachments.
+    own = mt.re.compile(r"Attachment\s+[A-Z]:\s*Minutes\s+of\s+([^\n]{0,40}?\d{1,2}-\d{1,2}-\d{4})", mt.re.I)
+    text = "Attachment A: Minutes of 11-28-2022 Regular Meeting\nAttachment B: Minutes of City Council Special Meeting on 9-27-2022"
+    assert mt.approved_dates(text, "2022-12-12", own) == {"2022-11-28", "2022-09-27"}
     assert mt.term_regex("Assembly Bill 481").search("per California State Assembly Bill No. 481.")
     assert mt.term_regex("AB 481").search("AB481 report")
     assert not mt.term_regex("7070").search("ID: 7070f27d-dfb8")

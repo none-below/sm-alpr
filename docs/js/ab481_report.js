@@ -23,7 +23,7 @@
     approved: "On the approved list",
     over: "More than the number approved",
     dropped: "On an earlier approved list, not the one in force then",
-    theirs: "On the approved list, but as another agency's",
+    theirs: "On the approved list, but as a different agency's",
     not_approved: "Not on the approved list",
     unclear: "Can't tell if it's approved",
     unstated: "Can't tell if it's approved",
@@ -157,6 +157,7 @@
     const lines = [`${name}${u.n ? ` ×${u.n}` : ""}`];
     if (!over) lines.push(STATES[u.state]);
     else lines.push(...(rest ? [`${rest}: ${STATES[u.state]}`] : []), `${over}: ${STATES.over}`);
+    if (u.together) lines.push(`Counted together with other models: ${u.together} in all`);
     if (u.owner) lines.push(`Belongs to ${u.owner}`);
     if (u.as_written) lines.push(`As written: “${u.as_written}”`);
     return lines.join("\n");
@@ -178,6 +179,12 @@
 
   // A line with no quantity still means the agency has some, so the total is a minimum.
   const count = (p) => (p.uncounted ? (p.total ? `${p.total}+` : "?") : p.total);
+  // The agency's own drones, where other agencies' are listed beside them (fleet.mixed).
+  const own = (p) => p.own || p;
+  function counts(p) {
+    const n = (p.others || []).reduce((t, o) => ({ total: t.total + o.total, uncounted: t.uncounted + o.uncounted }), { total: 0, uncounted: 0 });
+    return `${count(own(p))}${p.others && p.others.length ? `<div class="sub">plus ${count(n)} of other agencies'</div>` : ""}`;
+  }
 
   function fleetSection() {
     const f = A.fleet;
@@ -185,17 +192,19 @@
     const approvals = f.points.filter((p) => p.what === "approval");
     if (!latest && !approvals.length) return "";
     const last = approvals[approvals.length - 1];
-    const row = (what, src, n, units) =>
-      `<div class="row"><div class="what">${what}<span class="src">${src}</span></div><div class="n">${n}</div>${icons(units, true)}</div>`;
+    // With other agencies' drones on the list too, this compares its own; theirs get a table.
+    const mine = (p) => (f.mixed ? p.units.filter((u) => !u.owner) : p.units);
+    const row = (what, src, p) =>
+      `<div class="row"><div class="what">${what}<span class="src">${src}</span></div><div class="n">${count(own(p))}</div>${icons(mine(p), true)}</div>`;
 
     const rows = [];
-    if (last) rows.push(row(`Approved by the ${esc(body())}`, cite(last.cite), count(f.approved), f.approved.units));
-    if (latest) rows.push(row(`Reported by ${esc(who())}`, `${reportFor(latest)}, ${cite(latest.cite)}`, count(latest), latest.units));
+    if (last) rows.push(row(`Approved by the ${esc(body())}`, cite(last.cite), f.approved));
+    if (latest) rows.push(row(`Reported by ${esc(who())}`, `${reportFor(latest)}, ${cite(latest.cite)}`, latest));
     const wanted = latest && f.points.find((p) => p.what === "plans" && p.report === latest.id);
-    if (wanted) rows.push(row("More it says it wants to buy", `same report, ${cite(wanted.cite)}`, count(wanted), wanted.units));
+    if (wanted) rows.push(row("More it says it wants to buy", `same report, ${cite(wanted.cite)}`, wanted));
     if (f.later.length) {
       rows.push(row("More drones, not in that report", cite(f.later[0].cite),
-        f.later.reduce((t, u) => t + (u.n || 0), 0), f.later));
+        { units: f.later, total: f.later.reduce((t, u) => t + (u.n || 0), 0) }));
     }
 
     const all = [...f.approved.units, ...f.points.flatMap((p) => p.units)];
@@ -219,8 +228,21 @@
 
     return `<h2 id="drones">What was approved, and what they have</h2>
       <p class="statute">${esc(quoteLaw(EL.acquisition_after_approval))} <span class="nowrap">${lawLink("§ 7071(a)(1)(C)")}</span></p>
-      ${theirs}<div class="compare">${rows.join("")}</div>
+      ${theirs}<div class="compare">${rows.join("")}</div>${f.mixed ? othersTable(f, last, latest) : ""}
       <div class="key">${key}</div>${together}${notes}${quantity}${overTime(f)}${sourcesFor("drones")}`;
+  }
+
+  // Other agencies' drones that the approved list or the newest report names beside its own.
+  function othersTable(f, last, latest) {
+    const at = (p, o) => p && p.others.find((x) => x.owner === o);
+    const owners = [...new Set([f.approved, latest].flatMap((p) => (p ? p.others.map((o) => o.owner) : [])))];
+    if (!owners.length) return "";
+    const cell = (p, o, none) => (at(p, o) ? `<strong>${count(at(p, o))}</strong>${icons(p.units.filter((u) => u.owner === o), true)}` : none);
+    const pooled = [f.approved, latest].some((p) => p && p.units.some((u) => u.together));
+    return `<h3>Other agencies' drones</h3>
+      <p>Other police agencies bring their own drones here. The ${esc(body())} has to approve that too (${lawLink("§ 7071(a)(1)(D)")}).</p>
+      <table class="others"><thead><tr><th>Whose</th><th>Approved list${last ? `<div class="sub">${cite(last.cite)}</div>` : ""}</th>${latest ? `<th>Yearly report ${reportFor(latest)}<div class="sub">${cite(latest.cite)}</div></th>` : ""}</tr></thead><tbody>${owners.map((o) =>
+        `<tr><td>${esc(cap(o))}</td><td>${cell(f.approved, o, "Not on the list")}</td>${latest ? `<td>${cell(latest, o, "Not in the report")}</td>` : ""}</tr>`).join("")}</tbody></table>${pooled ? `<p class="small muted">Where a row shows several models, the records give one number for all of them. They don't say how many of each.</p>` : ""}`;
   }
 
   function overTime(f) {
@@ -236,26 +258,27 @@
     };
     const rows = f.points.map((p) => {
       const docks = p.docks.reduce((t, d) => t + (d.n || 0), 0);
-      return `<tr><td class="date">${fmt(p.date)}</td><td class="what">${what(p)}</td><td class="icons">${icons(p.units)}${docks ? `<div class="sub">plus ${plural(docks, "launch dock")}</div>` : ""}</td><td class="num">${count(p)}</td></tr>`;
+      return `<tr><td class="date">${fmt(p.date)}</td><td class="what">${what(p)}</td><td class="icons">${icons(p.units)}${docks ? `<div class="sub">plus ${plural(docks, "launch dock")}</div>` : ""}</td><td class="num">${counts(p)}</td></tr>`;
     }).join("");
     return `<h3>The count over time</h3><table class="overtime"><thead><tr><th>Date</th><th>Record</th><th>Drones</th><th class="num">Count</th></tr></thead><tbody>${rows}</tbody></table>`;
   }
 
   function lede() {
-    const f = A.fleet, latest = f.points.find((p) => p.id === f.latest);
-    const n = f.approved.units.length, ruled = A.checks.policy_approved;
+    const f = A.fleet, newest = f.points.find((p) => p.id === f.latest);
+    const latest = newest && { ...newest, ...own(newest) }, approved = own(f.approved);
+    const n = f.approved.units.filter((u) => !f.mixed || !u.owner).length, ruled = A.checks.policy_approved;
     if (!n) {
       if (!latest) return "";
       // Say nothing was approved only if that was checked.
-      const none = ruled && !ruled.tally.met ? ` We found no record that the ${body()} approved any.` : "";
+      const none = ruled && (!ruled.tally.met || f.mixed) ? ` We found no record that the ${body()} approved any${f.mixed && f.approved.units.length ? " of its own" : ""}.` : "";
       return `<p class="lede">${esc(`${cap(who())}'s yearly report ${reportFor(latest)} lists ${plural(latest.total, "drone")}.${none}`)}</p>`;
     }
     const adopted = A.approval_events.map((a) => a.adopted.slice(0, 4));
-    const what = f.approved.uncounted ? plural(n, "drone model") : `${plural(f.approved.total, "drone")} of ${plural(n, "model")}`;
+    const what = approved.uncounted ? plural(n, "drone model") : `${plural(approved.total, "drone")} of ${plural(n, "model")}`;
     let s = owner() ? `The ${body()}'s approved list has ${what}. All of them belong to ${owner()}, not to ${who()}.`
       : `${adopted.length === 1 ? `In ${adopted[0]}, the` : "The"} ${body()} approved ${what} for ${who()}.`;
     if (latest) {
-      s += ` The latest yearly report, ${reportFor(latest)}, lists ${latest.uncounted ? "at least " : ""}${latest.total}${f.approved.uncounted ? " drones" : ""}.`;
+      s += ` The latest yearly report, ${reportFor(latest)}, lists ${latest.uncounted ? "at least " : ""}${latest.total}${approved.uncounted ? " drones" : ""}${f.mixed ? " of its own" : ""}.`;
       const no = latest.tally.not_approved || 0, over = latest.tally.over || 0;
       const least = latest.tally.unclear || latest.tally.unstated ? "At least " : "";
       if (no) s += ` ${least}${no} of those are models the approval doesn't include${over ? `, and ${over} more are over the number approved` : ""}.`;
@@ -267,6 +290,11 @@
       if (old) s += ` ${old} of those ${old === 1 ? "is a model" : "are models"} the list approved by then no longer had.`;
       const wanted = f.points.find((p) => p.what === "plans" && p.report === latest.id);
       if (wanted) s += ` It says ${who()} wants ${wanted.uncounted ? "at least " : ""}${wanted.total} more.`;
+      if (f.mixed) {
+        const listed = f.approved.others.map((o) => o.owner), extra = newest.others.filter((o) => !listed.includes(o.owner)).map((o) => o.owner);
+        if (newest.others.length) s += ` The report also lists drones that belong to ${list(newest.others.map((o) => o.owner))}.`;
+        if (extra.length) s += ` The approved list doesn't have ${list(extra.map((o) => `${o}'s`))}.`;
+      }
     }
     // Drones of its own, for an agency whose approved list has only another agency's.
     const plan = owner() && f.points.filter((p) => p.what === "plans" && !p.report && p.action).pop();
@@ -345,7 +373,7 @@
   function modelsSection() {
     if (!A.models.length) return "";
     // What kind of record named it: the event for a purchase, the document otherwise.
-    const WHAT = { approval: "approved list", report: "yearly report", sought: "yearly report, to buy", plans: "staff plan", flights: "flight log", unit: "flight log", "2576a_request": "federal surplus request", proposal_response: "proposal" };
+    const WHAT = { approval: "approved list", report: "yearly report", sought: "yearly report, to buy", plans: "staff plan", flights: "flight log", unit: "flight log", "2576a_request": "federal surplus request", canceled_order: "canceled order", proposal_response: "proposal" };
     const from = (r) => cite(r.cite, WHAT[r.what] || (r.what === "has" ? SRC_WORD[(A.sources[r.cite.source] || {}).kind] || "record" : r.what));
     const uncounted = A.models.filter((m) => !m.assessed).map((m) => m.name);
     const word = { approved: OUTCOME.met, dropped: ["yellow", "~", "Not any more"], not_approved: OUTCOME.not_met, unclear: OUTCOME.indeterminate };
@@ -353,7 +381,8 @@
       const pic = m.photo ? `<img class="photo" loading="lazy" src="${esc(m.photo.file)}" alt="${esc(m.name)}">`
         : `<div class="photo none" title="We don't have a photo we can use"><svg class="outline" aria-hidden="true"><use href="#drone"/></svg></div>`;
       const l = m.last;
-      const count = `${esc(l.n == null ? "" : l.n)}${l.matched ? "" : ` <span class="sub">${m.matched ? "counted together with another model" : "exact version not given"}</span>`}`;
+      const count = l.together ? `${l.together} <span class="sub">counted together with other models${l.owner ? `, all ${esc(l.owner)}'s` : ""}</span>`
+        : `${esc(l.n == null ? "" : l.n)}${l.matched ? "" : ` <span class="sub">${m.matched ? "counted together with another model" : "exact version not given"}</span>`}`;
       return `<tr><td class="pic">${pic}</td><td><strong>${esc(m.name)}</strong>${m.kind === "dock" && !/dock/i.test(m.name) ? ' <span class="tag">dock</span>' : ""}</td>
         <td>${res(word[m.state])}${m.owner ? `<div class="sub">belongs to ${esc(m.owner)}</div>` : ""}</td>
         <td>${fmt(m.first.date)}<div class="sub">${from(m.first)}</div></td>
@@ -369,7 +398,7 @@
     if (!A.policy_versions.length && !A.approval_events.length) return "";
     const approvals = A.approval_events.map((a) => {
       const src = (a.sources || []).map((s) => cite(s)).filter(Boolean).join(", ");
-      return `<p>The ${esc(body())} approved the rules on ${fmt(a.adopted)} by passing <strong>${esc(cap(a.instrument).replace(/_/g, " "))} ${esc(a.number || "")}</strong>${a.vote ? `, ${esc(a.vote)}` : ""}. ${a.notes ? note(a.notes) : ""} <span class="small">${src}</span></p>`;
+      return `<p>The ${esc(body())} approved the rules on ${fmt(a.adopted)} by passing <strong>${esc(`${a.number ? "" : /^[aeiou]/i.test(a.instrument) ? "an " : "a "}${a.number ? cap(a.instrument) : a.instrument} ${a.number || ""}`.replace(/_/g, " ").trim())}</strong>${a.vote ? `, ${esc(a.vote)}` : ""}. ${a.notes ? note(a.notes) : ""} <span class="small">${src}</span></p>`;
     }).join("");
     // Text the agency posts that isn't what the body voted on (stage "posted").
     const unvoted = new Set(A.results.filter((r) => r.element === "posted_policy_not_approved" && r.outcome === "met").map((r) => r.subject.id));
@@ -382,7 +411,9 @@
     const now = A.policy_versions.filter((p) => p.stage === "posted" && p.date > lastVote).sort((a, b) => (a.date < b.date ? 1 : -1))[0];
     const changed = lastVote && now && unvoted.has(now.id) ? `<p>What ${esc(who())} posts now isn't that version. Its wording is different, and we found no vote by the ${esc(body())} on it, so the approved rules are still the ones from ${fmt(lastVote)}. <span class="small"><a href="#el-posted_policy_not_approved">See the evidence</a></span></p>` : "";
     const rows = A.policy_versions.map((p) => {
-      const drones = (p.equipment_listed || []).reduce((t, l) => t + (Number.isInteger(l.quantity) ? l.quantity : 0), 0);
+      // Lines that share one number (quantity_together) count it once.
+      const lines = p.equipment_listed || [], shared = new Map(lines.filter((l) => l.quantity_together).map((l) => [`${l.owner}|${l.quantity_together}`, l.quantity_together]));
+      const drones = lines.reduce((t, l) => t + (Number.isInteger(l.quantity) ? l.quantity : 0), 0) + [...shared.values()].reduce((a, b) => a + b, 0);
       return `<tr><td class="date">${fmt(p.date || p.effective)}</td><td>${esc(p.title)}${tag(p)}${[p.differs, p.notes].filter(Boolean).map((s) => `<div class="sub">${note(s)}</div>`).join("")}</td>
         <td class="num">${p.equipment_total || drones || ""}</td><td>${p.sources.map((s) => cite(s)).join("<br>")}</td></tr>`;
     }).join("");
@@ -409,6 +440,9 @@
       <table><thead><tr><th>Date</th><th>Item</th><th>Documents</th></tr></thead><tbody>${rows}</tbody></table>${sourcesFor("meetings")}`;
   }
 
+  // The other agency that flew here, if the flights weren't this agency's own.
+  const outside = (d) => d.by || ((IDX.agencies.find((a) => a.key === d.by_agency) || {}).name || d.by_agency);
+
   function flightsSection() {
     const f = A.flight_feed;
     const u = A.approved_uses;
@@ -428,10 +462,13 @@
       html += `<h3>What the flight log says</h3><p>${cap(who())} publishes a log of its Skydio drone flights. It starts on ${fmt(f.from)} and showed ${plural(f.count, "flight")} through ${fmt(f.to)}, for the reasons below. Earlier flights aren't in it, and it doesn't name drone models.${A.fleet.approved.units.length && !listed ? " No Skydio model is on the approved list." : ""} See ${src}.</p>
         <table class="purposes"><tbody>${f.purposes.map((p) => `<tr><td>${esc(p.purpose || "(no reason given)")}</td><td class="b"><div class="bar" style="width:${(100 * p.count / max).toFixed(1)}%"></div></td><td class="num">${p.count}</td></tr>`).join("")}</tbody></table>`;
     }
-    if (A.deployments.length) {
-      html += `<h3>Other flight counts the agency has given</h3><table><thead><tr><th>Period</th><th class="num">Flights</th><th>Where</th></tr></thead><tbody>${A.deployments.map((d) =>
-        `<tr><td>${d.from === d.to ? fmt(d.from) : `${fmt(d.from)} to ${fmt(d.to)}`}</td><td class="num">${d.count == null ? "" : d.count.toLocaleString("en-US")}</td><td>${d.sources.map((c) => cite(c)).join(", ")}${d.notes ? `<div class="sub">${note(d.notes)}</div>` : ""}</td></tr>`).join("")}</tbody></table>`;
-    }
+    const uses = (title, rows, whose) => {
+      if (!rows.length) return;
+      html += `<h3>${title}</h3><table><thead><tr><th>Period</th>${whose ? "<th>Whose</th>" : ""}<th class="num">${whose ? "Times" : "Flights"}</th><th>Where</th></tr></thead><tbody>${rows.map((d) =>
+        `<tr><td>${d.from === d.to ? fmt(d.from) : `${fmt(d.from)} to ${fmt(d.to)}`}</td>${whose ? `<td>${esc(cap(whose(d)))}</td>` : ""}<td class="num">${d.count == null ? "" : d.count.toLocaleString("en-US")}</td><td>${d.sources.map((c) => cite(c)).join(", ")}${d.notes ? `<div class="sub">${note(d.notes)}</div>` : ""}</td></tr>`).join("")}</tbody></table>`;
+    };
+    uses("Other flight counts the agency has given", A.deployments.filter((d) => !outside(d)));
+    uses("Other agencies' drones used here", A.deployments.filter(outside), outside);
     if (A.waivers.length) {
       // Known by its year, or by its whole date when two are from the same year.
       const issued = (n) => A.waivers.find((w) => w.waiver_number === n).issued || "";
@@ -455,9 +492,10 @@
     if (s.year) parts.push(r.element.startsWith("renewal_") ? `${s.year + 1} review` : String(s.year));
     if (s.id) {
       if ((x = by("annual_reports"))) parts.push(`Report ${reportFor(x)}`);
-      else if ((x = by("approval_events"))) parts.push(`${x.instrument} ${x.number || ""}, ${fmt(x.adopted)}`);
+      else if ((x = by("approval_events"))) parts.push(`${`${x.instrument} ${x.number || ""}`.trim()}, ${fmt(x.adopted)}`);
       else if ((x = by("policy_versions"))) parts.push(`${x.number || x.title}, ${fmt(x.date)}`);
-      else if ((x = by("equipment_events"))) parts.push(`${fmt(x.date)} ${x.kind}`);
+      else if ((x = by("equipment_events"))) parts.push(`${fmt(x.date)} ${x.canceled ? "order, canceled" : x.kind}`);
+      else if ((x = by("deployments"))) parts.push(`${outside(x) ? `${outside(x)}'s drones, ` : ""}${x.from === x.to ? fmt(x.from) : x.from.slice(0, 4) === x.to.slice(0, 4) ? x.from.slice(0, 4) : `${fmt(x.from)} to ${fmt(x.to)}`}`);
       else if ((x = by("renewal_events"))) {
         const y = A.annual_reports.find((a) => a.id === x.annual_report);
         parts.push(y ? `${y.year + 1} review` : s.id);
@@ -499,7 +537,9 @@
       const k = JSON.stringify([r.outcome, r.calculated, r.overrides, r.notes, r.searches, r.notes ? 0 : r.evidence]);
       groups.set(k, [...(groups.get(k) || []), r]);
     });
-    const outs = Object.keys(tally);
+    // One the question doesn't apply to doesn't mix the answer.
+    const asked = Object.keys(tally).filter((k) => k !== "not_applicable");
+    const outs = asked.length ? asked : Object.keys(tally);
     const mark = outs.length === 1 ? outcomeOf(el, outs[0]) : [color, MARK[color]];
     return `<details class="el" id="el-${esc(el.id)}"><summary><span class="lbl">${esc(el.label)}</span><span class="sum">${esc(tallyText(el, tally))}</span>${dot(mark)}</summary>
       <div class="in"><p>${esc(explain(el))} <span class="small">${lawLink(el.cite)}</span></p>${el.statute ? `<p class="statute">${esc(quoteLaw(el))}</p>` : ""}${[...groups.values()].map((g) => finding(el, g)).join("")}</div></details>`;
@@ -665,7 +705,7 @@
       const group = a.county === county ? "" : `<tr><th colspan="${IDX.headline.length + 3}">${esc(a.county)} County</th></tr>`;
       county = a.county;
       return `${group}<tr><td><a href="?agency=${encodeURIComponent(a.key)}">${esc(a.name)}</a><div class="sub">${a.checked ? `checked ${fmt(a.checked)}` : "not checked yet"}</div></td>
-        <td class="num">${a.approved}</td><td class="num">${a.reported == null ? "" : a.reported}</td>
+        <td class="num">${counts(a.approved)}</td><td class="num">${a.reported ? counts(a.reported) : ""}</td>
         ${IDX.headline.map((id) => { const h = a.headline[id] || NONE; return `<td>${dot([h.color, MARK[h.color]])}<div class="sub">${esc(tallyText(EL[id], h.tally))}</div></td>`; }).join("")}</tr>`;
     }).join("");
     root.innerHTML = `<h1>Police drones: approved and reported</h1>

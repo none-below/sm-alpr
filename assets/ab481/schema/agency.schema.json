@@ -144,6 +144,7 @@
           "pattern": "^c[0-9]{1,2}$"
         },
         "quantity": {"type": ["integer", "string", "null"], "description": "A number, or the record's words when it gives none ('several')."},
+        "quantity_together": {"type": "integer", "minimum": 1, "description": "The one number the record gives for several models of the same owner. Every line it covers has the same number here and no quantity."},
         "quantity_sought": {"type": ["integer", "string", "null"]},
         "owner": {"type": "string", "description": "Who owns it, when the record says it isn't this agency's, as the page should call them: 'the North Central Regional SWAT team (NCR SWAT)'. Leave out for the agency's own."},
         "cost": {"type": ["number", "string", "null"]},
@@ -413,6 +414,7 @@
             "item": {"type": "string"}
           }
         },
+        "sent": {"$ref": "#/$defs/day", "description": "The day the agency says it gave the report to the governing body, when that was before the meeting."},
         "community_meeting": {"$ref": "#/$defs/id"},
         "equipment_reported": {"$ref": "#/$defs/listings"},
         "complaints": {"$ref": "#/$defs/cite", "description": "What the report says about complaints or concerns, quoted."},
@@ -472,6 +474,7 @@
         "amount": {"type": ["number", "null"]},
         "funding": {"type": "string"},
         "counterparty": {"type": "string", "description": "Donor, grantor, buyer or lender."},
+        "canceled": {"type": "boolean", "description": "True for an order called off before anything arrived, so later reports aren't expected to list it."},
         "meeting": {"$ref": "#/$defs/id", "description": "When a governing body acted on it."},
         "sources": {"$ref": "#/$defs/cites"},
         "said_by": {"$ref": "#/$defs/said_by"},
@@ -485,6 +488,7 @@
       "properties": {
         "id": {"$ref": "#/$defs/id"},
         "by_agency": {"$ref": "#/$defs/agency_key", "description": "Another agency's use in this one's jurisdiction (collaboration). Omitted for own use."},
+        "by": {"type": "string", "description": "The same, for an agency that has no folder here yet: its name as the page should say it."},
         "from": {"$ref": "#/$defs/date"},
         "to": {"$ref": "#/$defs/date"},
         "count": {"type": ["integer", "null"]},

@@ -1,0 +1,47 @@
+{
+  "schema": "ab481-document/1",
+  "document": {
+    "id": "2025-10-27-report-2024",
+    "kind": "annual_report",
+    "title": "Military Equipment Use Annual Report 2024 (Attachment A to item 7)",
+    "date": "2025-10-27",
+    "url": "https://pacificacityca.iqm2.com/Citizens/FileOpen.aspx?Type=1&ID=1612&Inline=True",
+    "meeting": "2025-10-27-city-council",
+    "item": "7",
+    "archive": {"sha256": "435e7b606521a4e559558b770202197936417a6810255276d6c1398b55cde277", "fetched": "2026-12-25"},
+    "notes": "The same report as file 21251 on the City's website, dated 9/5/2025."
+  },
+  "says": {
+    "annual_reports": [
+      {
+        "id": "report-2024",
+        "year": 2024,
+        "submitted": {"meeting": "2025-10-27-city-council", "item": "7"},
+        "equipment_reported": [
+          {"as_written": "(2) The Skydio X10", "type": "skydio-x10", "category": "c1", "quantity": 2, "page": 99, "notes": "Not delivered until fall 2025."},
+          {"as_written": "(1) Matrice 210", "type": "dji-matrice-210", "category": "c1", "owner": "the San Bruno Police Department", "quantity_together": 3, "page": 101},
+          {"as_written": "(2) Mavic II Enterprise", "type": "dji-mavic-2-enterprise", "category": "c1", "owner": "the San Bruno Police Department", "quantity_together": 3, "page": 101},
+          {"as_written": "DJI Phantom 4 Pro V2", "type": "dji-phantom-4-pro-v2", "category": "c1", "owner": "the Daly City Police Department", "quantity_together": 7, "page": 102},
+          {"as_written": "DJI Mavic 3T", "type": "dji-mavic-3-thermal", "category": "c1", "owner": "the Daly City Police Department", "quantity_together": 7, "page": 102},
+          {
+            "as_written": "DJI Matrice 30 Series: The Matrice 30",
+            "type": "dji-matrice-30",
+            "category": "c1",
+            "owner": "the Daly City Police Department",
+            "quantity_together": 7,
+            "page": 102,
+            "notes": "The text covers the series. It says only the 30T has the thermal camera."
+          }
+        ],
+        "complaints": {"page": 87, "quote": "The City did not receive any complaints, audits, or policy violations regarding the use or acquisition of the equipment."},
+        "audits_violations": {"page": 91},
+        "cites": [
+          {"page": 87},
+          {"page": 99, "quote": "Quantity Owned: 2 purchased in 2024"},
+          {"page": 101, "quote": "Quantity Owned: 3 owned by San Bruno PD"},
+          {"page": 102, "quote": "Quantity Owned: 7 owned by Daly City PD"}
+        ]
+      }
+    ]
+  }
+}

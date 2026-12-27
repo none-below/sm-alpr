@@ -1,0 +1,21 @@
+{
+  "schema": "ab481-findings/1",
+  "results": [
+    {
+      "element": "renewal_per_type_determination",
+      "subject": {"id": "renew-2024"},
+      "outcome": "partial",
+      "facts": {"types_named": [], "refers_to_report": true},
+      "evidence": [
+        {
+          "source": "2024-10-28-staff-ordinance",
+          "page": 180,
+          "quote": "has determined that use of each type of military equipment identified in that report has complied with the military equipment use policy that was in effect at the time"
+        },
+        {"source": "2024-10-28-ordinance-896", "page": 2}
+      ],
+      "checked": "2026-12-26",
+      "notes": "The Council found that every type in the report complied, in one sentence. It named no type or model."
+    }
+  ]
+}

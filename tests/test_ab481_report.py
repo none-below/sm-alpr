@@ -130,9 +130,11 @@ def test_renewal_only_models_are_marked_unclear():
 
 def test_another_agencys_drones_and_a_dropped_model_are_marked():
     mark = lambda ln, **kw: rep.line_state({"type": "a", **ln}, "2023-01-01", STATES, APPROVED, **kw)  # noqa: E731
-    assert mark({}, own_on={}) == "theirs"                     # the list has it, but as someone else's
-    assert mark({"owner": "SWAT"}, own_on={}) == "approved"
-    assert mark({}, own_on=APPROVED) == "approved"
+    swat, mine = {("a", "SWAT"): "2022-05-02"}, {("a", None): "2022-05-02"}
+    assert mark({}, by_owner=swat) == "theirs"                 # the list has it, but as someone else's
+    assert mark({"owner": "SWAT"}, by_owner=swat) == "approved"
+    assert mark({"owner": "SWAT"}, by_owner=mine) == "theirs"  # and the other way around
+    assert mark({}, by_owner=mine) == "approved"
     assert mark({}, gone={"a"}) == "dropped"
 
 
@@ -159,6 +161,37 @@ def test_one_number_for_all_the_approved_models():
     f = _fleet(policy_versions=[{"id": "p", "stage": "adopted", "equipment_total": 5, "sources": [{"source": "policy"}],
                                  "equipment_listed": [{"as_written": "A", "type": "a"}, {"as_written": "B", "type": "b", "quantity": 3}]}])
     assert f["approved"]["total"] == 5
+
+
+def _shared(owner, n, *models):
+    return [{"as_written": m, "type": m, "quantity_together": n, **({"owner": owner} if owner else {})} for m in models]
+
+
+def test_other_agencies_drones_are_counted_apart():
+    """The list has two of the agency's own, and one number for each neighbor's models."""
+    own = {"as_written": "A", "type": "a", "quantity": 2}
+    f = _fleet(
+        policy_versions=[{"id": "p", "stage": "adopted", "sources": [{"source": "policy"}],
+                          "equipment_listed": [own, *_shared("Bay PD", 3, "a", "b")]}],
+        annual_reports=[{"id": "r", "year": 2022, "submitted": {"meeting": "m"}, "sources": [{"source": "report"}],
+                         "equipment_reported": [own, *_shared("Bay PD", 5, "a", "b"), *_shared("Cove PD", 7, "a", "b")]}])
+    assert f["mixed"] and (f["approved"]["total"], f["approved"]["uncounted"]) == (5, 0)
+    assert (f["approved"]["own"]["total"], [(o["owner"], o["total"]) for o in f["approved"]["others"]]) == (2, [("Bay PD", 3)])
+    report = next(p for p in f["points"] if p["what"] == "report")
+    assert (report["total"], report["own"]["tally"]) == (14, {"approved": 2})
+    # Only Bay PD's are on the list. The same models are there, but not as Cove PD's.
+    assert [(o["owner"], o["tally"]) for o in report["others"]] == [("Bay PD", {"approved": 5}), ("Cove PD", {"theirs": 7})]
+
+
+def test_a_list_of_only_another_agencys_drones_is_not_mixed():
+    f = _fleet(policy_versions=[{"id": "p", "stage": "adopted", "sources": [{"source": "policy"}],
+                                 "equipment_listed": _shared("Bay PD", 3, "a", "b")}])
+    assert "mixed" not in f and "own" not in f["approved"] and f["approved"]["total"] == 3
+
+
+def test_models_that_share_a_count_but_not_a_status():
+    air = [{"n": None, "together": 3, "state": s} for s in ("approved", "not_approved")]
+    assert rep.count_up(air) == {"total": 3, "uncounted": 0, "tally": {"unclear": 3}}
 
 
 def test_what_a_report_wants_is_counted_apart():
@@ -224,6 +257,13 @@ def test_every_cited_source_is_shipped(built):
         for m in a["models"]:
             if m["photo"]:
                 assert (ROOT / "docs" / m["photo"]["file"]).is_file(), m["id"]
+
+
+def test_the_list_of_agencies_counts_other_agencies_drones_apart():
+    own, theirs = {"total": 2, "uncounted": 0}, {"owner": "a neighbor", "total": 7, "uncounted": 1}
+    assert rep.tally({"total": 2, "uncounted": 0, "date": "2025-01-01"}) == own
+    mixed = {"total": 9, "uncounted": 1, "own": own | {"tally": {"approved": 2}}, "others": [theirs]}
+    assert rep.tally(mixed) == own | {"others": [{"total": 7, "uncounted": 1}]}
 
 
 def test_sections_list_exactly_the_documents_they_use(built):

@@ -1,0 +1,52 @@
+{
+  "schema": "ab481-document/1",
+  "document": {
+    "id": "2024-10-28-ordinance-896",
+    "kind": "ordinance",
+    "title": "Ordinance No. 896-C.S.",
+    "date": "2024-10-28",
+    "url": "https://www.cityofpacifica.org/government/city-council/city-council-ordinances",
+    "archive": {"sha256": "22578c136bd49c457a7b2a9948371a98778b3a3a5d211947a68b86d3ca7db217", "fetched": "2026-12-25"},
+    "notes": "A scan with no text, read by eye. The unsigned text is in the 10/28/2024 packet, pp. 179-181."
+  },
+  "says": {
+    "approval_events": [
+      {
+        "id": "approve-2024",
+        "kind": "amendment",
+        "policy_version": "p705-2024",
+        "instrument": "ordinance",
+        "number": "896-C.S.",
+        "adopted": "2024-10-28",
+        "vote": "5-0",
+        "hearings": [
+          {"meeting": "2024-10-14-city-council", "item": "14", "action": "introduced"},
+          {"meeting": "2024-10-28-city-council", "item": "3", "action": "adopted"}
+        ],
+        "cites": [
+          {"page": 2},
+          {"page": 3}
+        ],
+        "notes": "The policy in the packet lists San Bruno's Matrice 210 and no drone of Pacifica's own."
+      }
+    ],
+    "renewal_events": [
+      {
+        "id": "renew-2024",
+        "meeting": "2024-10-28-city-council",
+        "item": "3",
+        "instrument": "ordinance",
+        "number": "896-C.S.",
+        "result": "renewed",
+        "vote": "5-0",
+        "annual_report": "report-2023",
+        "types_named": [],
+        "cites": [
+          {"page": 2},
+          {"page": 3}
+        ],
+        "notes": "Passed in one vote with other items (the consent calendar)."
+      }
+    ]
+  }
+}

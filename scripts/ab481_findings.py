@@ -47,7 +47,7 @@ ORDINANCE = {"ordinance", "urgency_ordinance"}
 HOLDING = {"has", "unit", "flights", "delivery", "loan", "lease", "trial", "demo"}
 ORDERING = {"contract", "purchase", "donation"}
 # What says only that the agency wants it: a report's or a plan's wish, or asking for a price.
-WANTING = {"sought", "plans", "quote", "rfp", "2576a_request", "grant", "proposal_response"}
+WANTING = {"sought", "plans", "quote", "rfp", "2576a_request", "grant", "proposal_response", "canceled_order"}
 RENEWED = "renewed"  # standing(): only a renewal vote on a report that names the model
 THEIRS = "theirs"    # standing(): on the approved list, but as another agency's equipment
 
@@ -152,15 +152,26 @@ def approved_lines(a: dict, rec: dict) -> list[dict]:
             for ln in a["equipment_approved"]]
 
 
-def approvals(rec: dict, own: bool = False) -> dict[str, dict]:
-    """Model -> the first approval that lists it: {date, id, cite}, with the owner when the
-    list says it is another agency's. own: count only the agency's own equipment."""
-    out: dict[str, dict] = {}
+def approvals_by_owner(rec: dict) -> dict[tuple, dict]:
+    """(model, owner) -> the first approval that lists that owner's: {date, id, cite}, with
+    the owner when the list says it is another agency's. The agency's own have owner None."""
+    out: dict[tuple, dict] = {}
     for a in adopted_events(rec):
         for ln in approved_lines(a, rec):
-            if ln["type"] and not (own and ln.get("owner")):
-                out.setdefault(ln["type"], {"date": a["adopted"], "id": a["id"], "cite": cite_of(ln, a.get("sources")),
-                                            **({"owner": ln["owner"]} if ln.get("owner") else {})})
+            if ln["type"]:
+                out.setdefault((ln["type"], ln.get("owner")),
+                               {"date": a["adopted"], "id": a["id"], "cite": cite_of(ln, a.get("sources")),
+                                **({"owner": ln["owner"]} if ln.get("owner") else {})})
+    return out
+
+
+def approvals(rec: dict, own: bool = False) -> dict[str, dict]:
+    """Model -> the first approval that lists it, whoever it belongs to. own: count only
+    the agency's own equipment."""
+    out: dict[str, dict] = {}
+    for (m, owner), a in approvals_by_owner(rec).items():
+        if not (own and owner):
+            out.setdefault(m, a)
     return out
 
 
@@ -224,11 +235,22 @@ def report_date(r: dict, rec: dict) -> str | None:
     return meeting_date(rec, (r.get("submitted") or {}).get("meeting")) or r.get("released")
 
 
+def received(r: dict, rec: dict) -> str | None:
+    """The day a report reached the governing body: when the agency says it sent it, else its meeting."""
+    return r.get("sent") or meeting_date(rec, (r.get("submitted") or {}).get("meeting"))
+
+
+def outside_use(d: dict) -> str | None:
+    """The other agency that flew here, for a deployment that isn't this agency's own use."""
+    return d.get("by_agency") or d.get("by")
+
+
 def sightings(rec: dict) -> list[dict]:
     """Every line of every record that names equipment the agency had, used or sought.
 
-    models is what the line may stand for; matched, whether it names exactly one. A report
-    line for equipment the agency only wants is "sought".
+    models is what the line may stand for; matched, whether it names exactly one; together,
+    the count it shares with other lines. A report line for equipment the agency only wants
+    is "sought".
     An approval's own list is not a sighting: it says what is allowed, not what is there.
     """
     out = []
@@ -240,12 +262,13 @@ def sightings(rec: dict) -> list[dict]:
                 out.append({"models": candidates(ln), "matched": bool(ln.get("type")), "date": on,
                             "what": "sought" if want else what,
                             "n": ln["quantity_sought"] if want else ln.get("quantity"),
-                            "as_written": ln.get("as_written"), "cite": cite_of(ln, sources)})
+                            "as_written": ln.get("as_written"), "cite": cite_of(ln, sources),
+                            **{k: ln[to] for k, to in (("together", "quantity_together"), ("owner", "owner")) if ln.get(to)}})
 
     dates = {s["id"]: s.get("date") for s in rec.get("sources", [])}
     for e in rec.get("equipment_events", []):
         if e["kind"] in SEEKING:
-            add(e.get("equipment"), e["date"], e["kind"], e["sources"])
+            add(e.get("equipment"), e["date"], "canceled_order" if e.get("canceled") else e["kind"], e["sources"])
     for q in rec.get("equipment_counts", []):
         add(q.get("equipment"), q["date"], q["says"], q["sources"])
     for r in rec.get("annual_reports", []):
@@ -254,7 +277,7 @@ def sightings(rec: dict) -> list[dict]:
     for u in units.values():
         add([u], u.get("first_seen") or dates.get(u["sources"][0]["source"]) or "", "unit", u["sources"])
     for d in rec.get("deployments", []):
-        if not d.get("by_agency"):
+        if not outside_use(d):
             add(d.get("equipment"), d["from"], "flights", d["sources"])
     return sorted(out, key=lambda s: s["date"])
 
@@ -265,7 +288,7 @@ def report_gaps(rec: dict) -> list[dict]:
     prev = next((a["adopted"] for a in adopted_events(rec)), None)
     since, out = "approval", []
     for r in sorted(rec.get("annual_reports", []), key=lambda r: r["year"]):
-        on = meeting_date(rec, (r.get("submitted") or {}).get("meeting"))
+        on = received(r, rec)
         if not on:
             continue
         if prev:
@@ -296,7 +319,7 @@ def calculate(rec: dict, *, rubric: dict, catalog: dict, grades: dict) -> list[d
     grades is ab481_store.grade_searches(rec, negatives)."""
     out: list[dict] = []
     body = rec["agency"]["governing_body"]["name"]
-    approved, own = approvals(rec), approvals(rec, own=True)
+    approved, own, by_owner = approvals(rec), approvals(rec, own=True), approvals_by_owner(rec)
     # A person's ruling on a model, which the findings that build on it follow.
     ruled = {r["subject"]["type"]: r["outcome"] for r in rec.get("results", []) if r["element"] == "policy_approved"}
     seen = [s for s in sightings(rec) if last_day(s["date"]) >= LAW_IN_FORCE]
@@ -391,11 +414,11 @@ def calculate(rec: dict, *, rubric: dict, catalog: dict, grades: dict) -> list[d
 
     def standing(m: str, start: str, end: str, element: str, owner: str | None = None):
         """True: approved by `start`. False: not approved by `end`. RENEWED: only on one reading
-        of a renewal vote held by `start`. THEIRS: approved by `start` only as another agency's.
+        of a renewal vote held by `start`. THEIRS: approved by `start` only as someone else's.
         None: can't tell. owner: whose it was, when the record says it wasn't the agency's."""
         if m in ruled and ruled[m] not in ("met", "not_met"):
             return None
-        a = (approved if owner else own).get(m)
+        a = by_owner.get((m, owner))
         if a and a["date"] <= first_day(start):
             return True
         if m in approved and approved[m]["date"] <= first_day(start):
@@ -422,7 +445,8 @@ def calculate(rec: dict, *, rubric: dict, catalog: dict, grades: dict) -> list[d
         notes = []
         if theirs:
             notes.append(f"The approved list has the {series(name(m) for m in theirs)}, but as equipment that belongs to "
-                         f"{series(dict.fromkeys(approved[m]['owner'] for m in theirs))}, not to the agency.")
+                         f"{series(dict.fromkeys(approved[m].get('owner', 'the agency') for m in theirs))}, not to "
+                         f"{series(dict.fromkeys(mine[m] or 'the agency' for m in theirs))}.")
         if either := [m for m in never if ok[m] == RENEWED]:
             on = us_date(max(at_renewal[m]["date"] for m in either))
             notes.append(f"No approval lists the {series((name(m) for m in either), 'or the')}. The report before the {body} at its "
@@ -432,9 +456,10 @@ def calculate(rec: dict, *, rubric: dict, catalog: dict, grades: dict) -> list[d
         if unknown := [m for m in never if ok[m] is None]:
             notes.append(f"No approval on file lists the {series((name(m) for m in unknown), 'or the')}. {unsearched}")
         for m in late:
-            on, then = (own.get(m) or approved[m])["date"], e["date"]
-            gap = f" {(date.fromisoformat(on) - date.fromisoformat(then)).days} days later," if len(then) == 10 else ""
-            notes.append(f"The {name(m)} was approved{gap} on {us_date(on)}.")
+            a, then = own.get(m) or approved[m], e["date"]
+            gap = f" {(date.fromisoformat(a['date']) - date.fromisoformat(then)).days} days later," if len(then) == 10 else ""
+            whose = f", as equipment that belongs to {a['owner']}" if a.get("owner") and not mine[m] else ""
+            notes.append(f"The {name(m)} was approved{gap} on {us_date(a['date'])}{whose}.")
         if notes and e["kind"] in ("trial", "demo"):
             notes.append("A trial counts as acquiring it (decision trials_are_acquisition).")
         add("acquisition_after_approval", {"id": e["id"]}, combine(ok.values()),
@@ -446,7 +471,7 @@ def calculate(rec: dict, *, rubric: dict, catalog: dict, grades: dict) -> list[d
     # to the approved uses takes reading, so those get no finding here.
     units = {u["id"]: u for u in rec.get("equipment_units", [])}
     for d in rec.get("deployments", []):
-        if d.get("by_agency") or last_day(d["to"]) < LAW_IN_FORCE:
+        if outside_use(d) or last_day(d["to"]) < LAW_IN_FORCE:
             continue
         lines = [*d.get("equipment", []), *(units[u] for u in d.get("units", []))]
         mine = {c[0]: ln.get("owner") for ln in lines if len(c := candidates(ln)) == 1}
@@ -483,9 +508,12 @@ def calculate(rec: dict, *, rubric: dict, catalog: dict, grades: dict) -> list[d
 
     for g in report_gaps(rec):
         r, late = g["report"], g["date"] > g["due"]
-        held = next(m for m in rec["meetings"] if m["id"] == r["submitted"]["meeting"])
-        kinds = {s["id"]: s["kind"] for s in rec["sources"]}
-        proof = [{"source": s} for s in held.get("sources", []) if kinds.get(s) == "minutes"]
+        if said := (r.get("said_by") or {}).get("sent"):
+            proof = [said]
+        else:
+            held = next(m for m in rec["meetings"] if m["id"] == r["submitted"]["meeting"])
+            kinds = {s["id"]: s["kind"] for s in rec["sources"]}
+            proof = [{"source": s} for s in held.get("sources", []) if kinds.get(s) == "minutes"]
         add("report_on_time", {"id": r["id"]}, "not_met" if late else "met", proof or r["sources"],
             facts={k: g[k] for k in ("days", "since", "due")},
             notes=f"Reached the {body} {g['days']} days after the "
@@ -504,12 +532,16 @@ def calculate(rec: dict, *, rubric: dict, catalog: dict, grades: dict) -> list[d
         if not lines:
             continue
         vague = [ln for ln in lines if not ln["type"]]
-        blank = [ln for ln in lines if ln["type"] and not isinstance(ln.get("quantity"), int)]
+        # How many another agency has isn't something this report has to say.
+        blank = [ln for ln in lines if ln["type"] and not ln.get("owner") and not isinstance(ln.get("quantity"), int)]
+        pooled = [ln for ln in blank if ln.get("quantity_together")]
         notes = []
         if vague:
             notes.append(f"{series(map(quoted, vague))} {'does' if len(vague) == 1 else 'do'}n't say exactly which model.")
-        if blank:
-            notes.append(f"No number is given for {series(map(quoted, blank))}.")
+        if len(pooled) < len(blank):
+            notes.append(f"No number is given for {series(quoted(ln) for ln in blank if ln not in pooled)}.")
+        if pooled:
+            notes.append(f"It gives one number for {series(map(quoted, pooled))} together, not one for each.")
         bad = len(vague) + len(blank)
         gone, ordered, newer = unreported(r, rec, seen)
         if gone:

@@ -48,6 +48,7 @@ import copy
 import json
 import re
 import sys
+from collections import Counter
 from datetime import date, timedelta
 from pathlib import Path
 
@@ -394,6 +395,13 @@ def check_agency(
                 c.err(f"{what}: {ln['as_written']!r} has both type and could_be; could_be is for unmatched lines")
             ref(ln.get("source"), "sources", what)
             cites((ln.get("said_by") or {}).values(), what)
+        shared = Counter((ln.get("owner"), ln["quantity_together"]) for ln in items or [] if ln.get("quantity_together"))
+        for (owner, n), times in shared.items():
+            if times < 2:
+                c.err(f"{what}: only one line of {owner or 'the agency'}'s has quantity_together {n}; use quantity")
+        for ln in items or []:
+            if ln.get("quantity_together") and ln.get("quantity") is not None:
+                c.err(f"{what}: {ln['as_written']!r} has both quantity and quantity_together")
 
     def agency_ref(value, what):
         if value is not None and value not in agency_keys:
@@ -489,6 +497,8 @@ def check_agency(
     for d in rec.get("deployments", []):
         w = f"deployment {d['id']}"
         agency_ref(d.get("by_agency"), w)
+        if d.get("by") and d.get("by_agency"):
+            c.err(f"{w}: has both by and by_agency; by is for an agency with no folder here")
         refs(d.get("units"), "equipment_units", w)
         listings(d.get("equipment"), w)
         cites(d["sources"], w)

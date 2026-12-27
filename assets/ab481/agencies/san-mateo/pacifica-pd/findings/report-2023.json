@@ -1,0 +1,102 @@
+{
+  "schema": "ab481-findings/1",
+  "results": [
+    {
+      "element": "report_use_summary",
+      "subject": {"id": "report-2023"},
+      "outcome": "partial",
+      "facts": {"total": 4},
+      "evidence": [
+        {"source": "2024-10-14-report-2023", "page": 180, "quote": "on three separate occasions, and Daly City PD’s (DCPD) UAS/Drone on one occasion in 2023"},
+        {"source": "2024-10-14-staff-ordinance", "page": 162}
+      ],
+      "checked": "2026-12-26",
+      "notes": "One total for each department whose drones flew, with the reasons listed together. The staff report describes each flight, but doesn't name the models."
+    },
+    {
+      "element": "report_complaints",
+      "subject": {"id": "report-2023"},
+      "outcome": "met",
+      "evidence": [
+        {"source": "2024-10-14-report-2023", "page": 175, "quote": "The City did not receive any complaints, audits, or policy violations regarding the use or acquisition of the equipment."}
+      ],
+      "checked": "2026-12-26"
+    },
+    {
+      "element": "report_audits_violations",
+      "subject": {"id": "report-2023"},
+      "outcome": "met",
+      "evidence": [
+        {"source": "2024-10-14-report-2023", "page": 175, "quote": "The City did not receive any complaints, audits, or policy violations regarding the use or acquisition of the equipment."},
+        {"source": "2024-10-14-report-2023", "page": 199, "quote": "were accounted for during this period"}
+      ],
+      "checked": "2026-12-26"
+    },
+    {
+      "element": "no_complaints_no_channel",
+      "subject": {"id": "report-2023"},
+      "outcome": "not_met",
+      "evidence": [
+        {"source": "2024-10-14-report-2023", "page": 175, "quote": "The City did not receive any complaints, audits, or policy violations regarding the use or acquisition of the equipment."},
+        {
+          "source": "2024-10-14-report-2023",
+          "page": 200,
+          "quote": "members of the public may register complaints or concerns or submit questions about the use of each specific type of Military Equipment in this policy by any of the following means"
+        }
+      ],
+      "checked": "2026-12-26",
+      "notes": "The report itself gives ways to complain."
+    },
+    {
+      "element": "report_costs",
+      "subject": {"id": "report-2023"},
+      "outcome": "partial",
+      "facts": {"per_type": false, "initial_cost": 61000, "annual": "TBD"},
+      "evidence": [
+        {"source": "2024-10-14-report-2023", "page": 198, "quote": "Annual Maintenance: TBD"},
+        {"source": "2024-10-14-report-2023", "page": 198, "quote": "will come from the Police Departments S.L.E.S (fund 7) account"},
+        {"source": "2024-10-14-staff-ordinance", "page": 165, "quote": "funds acquired through the Department of Justice COPS Technology and Equipment Grant"},
+        {"source": "2024-08-08-report-2023-posted", "page": 30}
+      ],
+      "checked": "2026-12-26",
+      "notes": "It gives one price for the two drones the department wanted and no yearly cost. The report says a state fund would pay, and the staff report says a federal grant. The copy on the City's website says $81,000, not $61,000."
+    },
+    {
+      "element": "report_quantity_sought",
+      "subject": {"id": "report-2023"},
+      "outcome": "partial",
+      "evidence": [
+        {"source": "2024-10-14-report-2023", "page": 198, "quote": "Quantity Sought: (2) UAS"},
+        {"source": "2024-10-14-report-2023", "page": 175, "quote": "The police department identified the DJI Matrice 30T and Mavic 3T UAS’s"},
+        {"source": "2025-10-27-staff-annual-report", "page": 78}
+      ],
+      "checked": "2026-12-26",
+      "notes": "It says the department wanted two DJI drones, one of each model. The next year it bought two Skydio X10s instead, which this report doesn't mention."
+    },
+    {
+      "element": "report_posted",
+      "subject": {"id": "report-2023"},
+      "outcome": "partial",
+      "facts": {"linked": false},
+      "evidence": [
+        {"source": "2024-11-10-page-transparency"},
+        {"source": "2024-08-08-report-2023-posted", "page": 1},
+        {"source": "2026-12-25-page-transparency"}
+      ],
+      "checked": "2026-12-26",
+      "notes": "The file still opened at its old address on 12/25/2026, but the department's page now links only the newest report. The law says each report must stay on the website."
+    },
+    {
+      "element": "community_meeting",
+      "subject": {"id": "report-2023"},
+      "outcome": "met",
+      "facts": {"meeting_date": "2024-08-20", "was_governing_body_hearing": false, "days_after_release": 12},
+      "evidence": [
+        {"source": "2024-10-14-staff-ordinance", "page": 162, "quote": "engagement meeting at a local Starbucks on August 20, 2024"},
+        {"source": "2024-10-14-staff-ordinance", "page": 162, "quote": "website on August 8, 2024"}
+      ],
+      "checked": "2026-12-26",
+      "notes": "At a Starbucks, 12 days after the City says it posted the report. We found no notice of it."
+    }
+  ]
+}

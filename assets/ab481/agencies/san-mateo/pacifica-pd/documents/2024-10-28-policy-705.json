@@ -1,0 +1,61 @@
+{
+  "schema": "ab481-document/1",
+  "document": {
+    "id": "2024-10-28-policy-705",
+    "kind": "policy",
+    "title": "Policy 705 and its equipment list, as approved October 28, 2024 (Attachment B to item 3)",
+    "date": "2024-10-28",
+    "url": "https://pacificacityca.iqm2.com/Citizens/FileOpen.aspx?Type=1&ID=1555&Inline=True",
+    "meeting": "2024-10-28-city-council",
+    "item": "3",
+    "archive": {"sha256": "f841c051c7fe98035209f335359971a246924252bd6e19f91c825e20df248822", "fetched": "2026-12-25"},
+    "notes": "The 10/14/2024 packet has the same text, pp. 201-219."
+  },
+  "says": {
+    "policy_versions": [
+      {
+        "id": "p705-2024",
+        "stage": "adopted",
+        "title": "Policy 705, Military Equipment, with its 2023 equipment list",
+        "number": "Policy 705",
+        "date": "2023-09-13",
+        "approved_by": "approve-2024",
+        "supersedes": "p705-2023",
+        "lexipol_release": "2023-09-13",
+        "equipment_listed": [
+          {"as_written": "Matrice 210: The DJI Matrice 210", "type": "dji-matrice-210", "category": "c1", "owner": "the San Bruno Police Department", "page": 225}
+        ],
+        "authorized_uses": [
+          {
+            "category": "c1",
+            "uses": [
+              "search and rescue",
+              "suspect apprehension",
+              "crime scene documentation",
+              "tactical operations",
+              "scene security",
+              "hazard monitoring",
+              "identification and mitigation",
+              "response to emergency calls",
+              "crisis communications",
+              "legally authorized surveillance"
+            ],
+            "conditions": ["when other means and resources are not available or are less effective"],
+            "open_ended": "may include but are not limited to",
+            "text": [
+              {
+                "page": 225,
+                "quote": "UAS/Drones may be utilized to enhance the Department’s mission of protecting lives and property when other means and resources are not available or are less effective. Uses may include but are not limited to: search and rescue; suspect apprehension; crime scene documentation; tactical operations; scene security; hazard monitoring, identification and mitigation; response to emergency calls; crisis communications; legally authorized surveillance."
+              }
+            ]
+          }
+        ],
+        "cites": [
+          {"page": 214},
+          {"page": 225, "quote": "Quantity Owned/Sought: None (owned by SBPD)"}
+        ],
+        "notes": "The only drone on its list is San Bruno's Matrice 210. The two drones the department asked for in the report beside it aren't in the policy. The City's website had this text by 5/11/2024."
+      }
+    ]
+  }
+}

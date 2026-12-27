@@ -68,10 +68,11 @@ def model_states(rec: dict) -> dict[str, str]:
     }
 
 
-def line_state(line: dict, on: str, states: dict, approved_on: dict, at_renewal=(), own_on=None, gone=()) -> str:
+def line_state(line: dict, on: str, states: dict, approved_on: dict, at_renewal=(), by_owner=None, gone=()) -> str:
     """How to mark the units on one equipment line of a record dated `on`. at_renewal: models
-    only a report the body renewed on names (decision renewal_on_report). own_on: approved_on,
-    counting only the agency's own equipment. gone: models the list in force then had dropped."""
+    only a report the body renewed on names (decision renewal_on_report). by_owner: approved_on
+    by (model, owner), with owner None for the agency's own. gone: models the list in force
+    then had dropped."""
     if on < LAW_IN_FORCE:
         return "before"
     models = fnd.candidates(line)
@@ -82,7 +83,7 @@ def line_state(line: dict, on: str, states: dict, approved_on: dict, at_renewal=
         st = states.get(m) or default_state(m, approved_on, at_renewal)
         if st == "approved" and on < approved_on.get(m, on):
             st = "before"
-        elif st == "approved" and not line.get("owner") and on < (approved_on if own_on is None else own_on).get(m, "9999"):
+        elif st == "approved" and by_owner is not None and on < by_owner.get((m, line.get("owner")), "9999"):
             st = "theirs"
         elif st == "approved" and m in gone:
             st = "dropped"
@@ -111,6 +112,7 @@ def units(lines: list[dict], on: str, states: dict, approved_on: dict, catalog: 
             "state": line_state(ln, on, states, approved_on, at_renewal, **more),
             "cite": fnd.cite_of(ln),
             **({"owner": ln["owner"]} if ln.get("owner") else {}),
+            **({"together": ln["quantity_together"]} if ln.get("quantity_together") else {}),
         }
         kinds = {catalog[m]["kind"] for m in models}
         if kinds <= {"aircraft"}:
@@ -208,12 +210,35 @@ def mark_over(air: list[dict], listed: list[dict], states: dict, catalog: dict) 
             u["over"] = need
 
 
+def count_up(air: list[dict]) -> dict:
+    """How many drones a record's rows add up to, by state. Rows that share one number
+    (`together`) count it once, under their state if they have the same one."""
+    tally, shared = Counter(), {}
+    for u in air:
+        if u.get("together"):
+            shared.setdefault((u.get("owner"), u["together"]), set()).add(u["state"])
+            continue
+        tally[u["state"]] += (u["n"] or 0) - u.get("over", 0)
+        tally["over"] += u.get("over", 0)
+    for (_, n), found in shared.items():
+        tally[found.pop() if len(found) == 1 else "unclear"] += n
+    return {"total": sum(tally.values()), "uncounted": sum(u["n"] is None and not u.get("together") for u in air),
+            "tally": {k: n for k, n in tally.items() if n or k != "over"}}
+
+
+def split_owners(air: list[dict]) -> dict:
+    """The agency's own drones and each other agency's, counted apart."""
+    owners = dict.fromkeys(u["owner"] for u in air if u.get("owner"))
+    return {"own": count_up([u for u in air if not u.get("owner")]),
+            "others": [{"owner": o, **count_up([u for u in air if u.get("owner") == o])} for o in owners]}
+
+
 def fleet(rec: dict, catalog: dict) -> dict:
     states, approved_on, at_renewal = model_states(rec), approval_dates(rec), fnd.named_at_renewal(rec)
-    own_on = {m: a["date"] for m, a in fnd.approvals(rec, own=True).items()}
+    listed_on = {k: a["date"] for k, a in fnd.approvals_by_owner(rec).items()}
 
     def split(lines, on):
-        return units(lines, on, states, approved_on, catalog, at_renewal, own_on=own_on, gone=fnd.dropped(rec, on))
+        return units(lines, on, states, approved_on, catalog, at_renewal, by_owner=listed_on, gone=fnd.dropped(rec, on))
 
     def point(on, what, lines, cite, **extra):
         air, docks = split(lines, on)
@@ -223,13 +248,7 @@ def fleet(rec: dict, catalog: dict) -> dict:
             air.append({"as_written": None, "n": total - listed, "models": [], "names": [], "matched": False,
                         "state": "before" if on < LAW_IN_FORCE else "unstated"})
         mark_over(air, list(fnd.policy_list(rec, on).values()), states, catalog)
-        tally = Counter()
-        for u in air:
-            tally[u["state"]] += (u["n"] or 0) - u.get("over", 0)
-            tally["over"] += u.get("over", 0)
-        return {"date": on, "what": what, "units": air, "docks": docks, "total": sum(tally.values()),
-                "uncounted": sum(u["n"] is None for u in air), "tally": {k: n for k, n in tally.items() if n or k != "over"},
-                "cite": cite, **extra}
+        return {"date": on, "what": what, "units": air, "docks": docks, **count_up(air), "cite": cite, **extra}
 
     def together(p, total):
         """One number for all the models: no count per model, so none is missing one."""
@@ -274,9 +293,16 @@ def fleet(rec: dict, catalog: dict) -> dict:
             if p["what"] == "has" and p["date"] > latest["date"]:
                 later += [{**u, "date": p["date"], "cite": p["cite"]} for u in p["units"]
                           if u["models"] and not set(u["models"]) & known]
-    approved = {"units": air, "total": sum(u["n"] or 0 for u in air), "uncounted": sum(u["n"] is None for u in air)}
-    return {"approved": together(approved, policy_total(rec, today)),
-            "latest": latest and latest["id"], "later": later, "points": points}
+    approved = {"units": air, **{k: v for k, v in count_up(air).items() if k != "tally"}}
+    out = {"approved": together(approved, policy_total(rec, today)),
+           "latest": latest and latest["id"], "later": later, "points": points}
+    # Other agencies' drones listed beside its own: the page counts them apart. When every
+    # drone on the approved list is another agency's, the page says that instead.
+    if any(u.get("owner") for p in (approved, *points) for u in p["units"]) and not (air and all(u.get("owner") for u in air)):
+        for p in (out["approved"], *points):
+            p.update(split_owners(p["units"]))
+        out["mixed"] = True
+    return out
 
 
 def named(r: dict) -> dict:
@@ -289,7 +315,8 @@ def models(rec: dict, catalog: dict) -> list[dict]:
     states, approved_on, at_renewal = model_states(rec), approval_dates(rec), fnd.named_at_renewal(rec)
     gone, listed, own = fnd.dropped(rec, date.max.isoformat()), fnd.approvals(rec), fnd.approvals(rec, own=True)
     rows = [{"models": fnd.candidates(ln), "matched": bool(ln["type"]), "date": a["adopted"], "what": "approval",
-             "n": ln.get("quantity"), "as_written": ln["as_written"], "cite": fnd.cite_of(ln, a.get("sources"))}
+             "n": ln.get("quantity"), "as_written": ln["as_written"], "cite": fnd.cite_of(ln, a.get("sources")),
+             **{k: ln[to] for k, to in (("together", "quantity_together"), ("owner", "owner")) if ln.get(to)}}
             for a in fnd.adopted_events(rec) for ln in fnd.approved_lines(a, rec)]
     seen: dict[str, list] = {}
     for row in rows + fnd.sightings(rec):
@@ -303,7 +330,9 @@ def models(rec: dict, catalog: dict) -> list[dict]:
         rows.sort(key=lambda r: r["date"])
         mine = [r for r in policy if r["subject"]["type"] == m]
         # The newest annual report that lists it; a later slide may count only one program.
-        last = next((r for r in reversed(rows) if r["what"] == "report"), rows[-1])
+        # A report that has it as the agency's own and as others' shows the agency's own.
+        last = max(reversed([r for r in rows if r["what"] == "report"] or rows[-1:]),
+                   key=lambda r: (r["date"], not r.get("owner")))
         state = states.get(m) or default_state(m, approved_on, at_renewal)
         out.append({
             "id": m, "name": fnd.model_name(m, catalog), "kind": catalog[m]["kind"], "photo": catalog[m].get("photo"),
@@ -364,8 +393,9 @@ def years(rec: dict) -> list[dict]:
         rep, vote = reports.get(yr), votes.get(yr)
         m = meetings.get(((rep or {}).get("submitted") or {}).get("meeting"))
         lines = (rep or {}).get("equipment_reported") or [{}]
-        row = {"year": yr, **named(rep or {}), "submitted": m and m["date"], "meeting": m and m["id"],
-               "cite": rep and fnd.cite_of(lines[0], rep["sources"]), "checks": {}, "evidence": []}
+        row = {"year": yr, **named(rep or {}), "submitted": rep and fnd.received(rep, rec), "meeting": m and m["id"],
+               "cite": rep and ((rep.get("said_by") or {}).get("sent") or fnd.cite_of(lines[0], rep["sources"])),
+               "checks": {}, "evidence": []}
         if yr in gaps:
             row |= {k: gaps[yr][k] for k in ("days", "since")}
         if vote:
@@ -568,6 +598,13 @@ def _from_skydio(d: dict, rec: dict) -> bool:
     return any(data.get(c["source"], "").startswith("assets/cloud.skydio.com/") for c in d["sources"])
 
 
+def tally(point: dict) -> dict:
+    """The counts the list of agencies shows: the agency's own drones, and any other agencies' beside them."""
+    pick = lambda p: {k: p[k] for k in ("total", "uncounted")}
+    others = point.get("others") or []
+    return {**pick(point.get("own") or point), **({"others": [pick(o) for o in others]} if others else {})}
+
+
 def build(root: Path = store.AB481, out: Path = OUT) -> dict:
     rubric, negatives, catalog = store.load_rubric(root), store.load_negatives(root), store.load_equipment(root)
     waivers, law = load_waivers(), load_law()
@@ -582,7 +619,7 @@ def build(root: Path = store.AB481, out: Path = OUT) -> dict:
         agencies.append({"key": folder.name, "name": a["agency"]["name"], "county": a["agency"]["county"],
                          "kind": a["agency"]["kind"], "checked": a["checked"],
                          "headline": {e: a["checks"].get(e) for e in rubric["headline"]},
-                         "approved": a["fleet"]["approved"]["total"], "reported": reported and reported["total"]})
+                         "approved": tally(a["fleet"]["approved"]), "reported": reported and tally(reported)})
     index = {
         "agencies": sorted(agencies, key=lambda a: (a["county"], a["name"])),
         "groups": rubric["groups"],

@@ -1,0 +1,60 @@
+{
+  "schema": "ab481-findings/1",
+  "results": [
+    {
+      "element": "approval_regular_meeting",
+      "subject": {"id": "approve-2025"},
+      "outcome": "met",
+      "facts": {"meeting_type": "regular", "adoption_on_consent": true},
+      "evidence": [{"source": "2025-10-27-minutes", "page": 3}],
+      "checked": "2026-12-26"
+    },
+    {
+      "element": "proposed_policy_posted_30_days",
+      "subject": {"id": "approve-2025"},
+      "outcome": "met",
+      "facts": {"proof_kind": "cms_record", "earliest_proven_posting": "2025-09-08", "hearing_date": "2025-10-27", "days_before_hearing": 49},
+      "evidence": [
+        {"source": "2025-12-12-page-transparency"},
+        {"source": "2025-09-06-page-transparency"},
+        {"source": "2025-10-27-policy-705", "page": 113}
+      ],
+      "checked": "2026-12-26",
+      "notes": "The City's link gives the file's date as 9/8/2025, 49 days before the meeting. Our first saved copy of the page with this file is from 12/12/2025. On 9/6/2025 the page had an earlier draft, without Daly City's drones."
+    },
+    {
+      "element": "approval_findings",
+      "subject": {"id": "approve-2025"},
+      "outcome": "met",
+      "facts": {"A": "made", "B": "made", "C": "made", "D": "made"},
+      "evidence": [
+        {"source": "2025-10-27-staff-annual-report", "page": 80, "quote": "necessary, because there are no reasonable alternatives that can achieve the same objectives of officer and civilian safety"},
+        {"source": "2025-10-27-staff-annual-report", "page": 80, "quote": "will safeguard the public’s welfare, safety, civil rights, and civil liberties"},
+        {
+          "source": "2025-10-27-staff-annual-report",
+          "page": 80,
+          "quote": "reasonably cost effective compared to available alternatives that can achieve the same objective of officer and civilian safety"
+        },
+        {
+          "source": "2025-10-27-staff-annual-report",
+          "page": 81,
+          "quote": "has determined that use of each type of military equipment identified in that report has complied with the military equipment use policy that was in effect at the time"
+        },
+        {"source": "2025-10-27-minutes", "page": 4}
+      ],
+      "checked": "2026-12-26",
+      "notes": "The findings are in the resolution, which we have only as the unsigned copy in the packet."
+    },
+    {
+      "element": "prior_use_finding_unsupported",
+      "subject": {"id": "approve-2025"},
+      "outcome": "not_met",
+      "evidence": [
+        {"source": "2025-10-27-staff-annual-report", "page": 76, "quote": "All uses of military equipment complied with the Military Equipment Use Policy."},
+        {"source": "2025-10-27-staff-annual-report", "page": 77}
+      ],
+      "checked": "2026-12-26",
+      "notes": "The staff report says every use complied, and describes each drone flight."
+    }
+  ]
+}

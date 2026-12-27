@@ -1,0 +1,25 @@
+{
+  "schema": "ab481-findings/1",
+  "results": [
+    {
+      "element": "acquisition_after_approval",
+      "subject": {"id": "x10-purchase-2025"},
+      "outcome": "not_met",
+      "overrides": "The dates settle the answer. This adds the City's own account of the approval.",
+      "facts": {"acquired_by": "2025-09", "approval": "2025-10-27"},
+      "evidence": [
+        {
+          "source": "2025-10-27-staff-annual-report",
+          "page": 76,
+          "quote": "In October 2024, the Pacifica Police Department received approval to purchase and deploy Unmanned Aerial Systems (UAS/drones)."
+        },
+        {"source": "2025-10-27-staff-annual-report", "page": 78, "quote": "The Department subsequently purchased two (2) replacement drones from Skydio"},
+        {"source": "2024-10-14-report-2023", "page": 198},
+        {"source": "2024-10-28-policy-705", "page": 225},
+        {"source": "2025-10-27-minutes", "page": 4}
+      ],
+      "checked": "2026-12-26",
+      "notes": "The City says the Council approved buying drones in October 2024. What the Council had then was a report asking for two DJI drones and a policy that lists no drones of Pacifica's own. Neither names the Skydio X10. By September 2025 the City had bought two X10s. The Council approved a policy that lists them on 10/27/2025."
+    }
+  ]
+}
