@@ -299,6 +299,19 @@ it once an approval or a newer posted version is added, so someone reads it agai
   model in the report. Add a per-type result only where a model fares differently,
   such as two models counted in one row.
 
+### What's due next
+
+The page lists the next yearly report and vote, with reminders people can add to a calendar.
+`scripts/ab481_calendar.py` works the dates out: each is a year after the last one (decision
+`annual_timing`), so adding a report or a vote moves them. A report the agency posted but never
+sent to its governing body doesn't restart the year. A date already past on the day in `checked`
+shows as overdue and gets no reminder.
+
+The reminders are read months later, so they link to where the next meeting will show up. Put the
+page where the public finds the body's coming agendas in `governing_body.agendas` in `agency.json`,
+and change it when the body changes portals. The build also writes `docs/data/ab481/<key>.ics`, which
+people can subscribe to, so don't rename an agency's folder.
+
 ### Proving a negative
 
 `negatives.json` sets how hard to look before saying a record isn't there. Each

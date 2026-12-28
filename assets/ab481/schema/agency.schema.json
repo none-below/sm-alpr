@@ -191,7 +191,8 @@
           "required": ["name"],
           "properties": {
             "name": {"type": "string"},
-            "meeting_portal": {"type": "string", "description": "id in assets/meeting_portals.json, when the body's meetings are indexed there."}
+            "meeting_portal": {"type": "string", "description": "id in assets/meeting_portals.json, when the body's meetings are indexed there."},
+            "agendas": {"$ref": "#/$defs/url", "description": "The page where the public finds this body's coming agendas now. Calendar entries for the next due dates link to it."}
           }
         },
         "contracting_agency": {"$ref": "#/$defs/agency_key", "description": "For a contract_city: the agency it contracts with."},

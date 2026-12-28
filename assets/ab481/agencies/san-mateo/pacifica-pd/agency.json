@@ -8,7 +8,7 @@
     "kind": "city_pd",
     "county": "San Mateo",
     "website": "https://www.cityofpacifica.org/departments/police/transparency",
-    "governing_body": {"name": "City Council", "meeting_portal": "pacifica-ca"}
+    "governing_body": {"name": "City Council", "meeting_portal": "pacifica-ca", "agendas": "https://pacificacityca.primegov.com/public/portal"}
   },
   "checked": "2026-12-26",
   "notes": "Scope: drones (§ 7070(c)(1) aerial). Rifles, launchers, munitions, vehicles and robots on the equipment lists are not yet recorded. The department has two drones of its own. Its lists also name drones that belong to three neighboring police departments and are flown here for Pacifica, so those lines have an `owner`. Where a record gives one number for several of a neighbor's models, each line has that number in `quantity_together`. Page numbers are PDF pages of the whole packet unless the source says otherwise.",
