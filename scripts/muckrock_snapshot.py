@@ -18,11 +18,14 @@ produces no churn.
 Redactions, applied to everything written:
   - The requester's surname. The sender of the first communication is the
     requester; their full name becomes their first name. No name is hardcoded.
+    One-letter misspellings are caught too (agencies make them, in filenames
+    as well as letters).
   - MuckRock upload links (agency-facing, carry an access token) and
     *@requests.muckrock.com routing addresses.
   - An agency attachment can't be redacted in place, so one whose text has
     the surname, a routing address or an upload link (an echo of the request
-    form, say) is held back: moved next to --save-html's copy, else deleted.
+    form, say), or whose filename has the surname, is held back: moved next
+    to --save-html's copy, else deleted.
 Cloudflare-obfuscated addresses ("[email protected]") are decoded first, so
 agency addresses read as sent.
 
@@ -298,6 +301,19 @@ def parse_communications(page: str) -> list[dict]:
     return comms
 
 
+def surname_re(surname: str) -> re.Pattern:
+    """Match the surname, and one-letter misspellings of it if it is long enough for those to be safe. The boundaries
+    are letters, not \\b, so it also matches between underscores in a filename (PRAR_Pat_Surname_P0001.pdf)."""
+    forms = {re.escape(surname)}
+    if len(surname) >= 7 and surname.isalpha():
+        for i in range(1, len(surname)):
+            head, tail = surname[:i], surname[i:]
+            forms |= {f"{head}[a-z]{tail[1:]}", f"{head}[a-z]{tail}", head + tail[1:]}  # wrong, extra, missing
+            forms.add(head + tail[1:2] + tail[0] + tail[2:])  # swapped
+        forms.add(f"{surname}[a-z]")
+    return re.compile(rf"(?<![^\W\d_])(?:{'|'.join(sorted(forms))})(?![^\W\d_])", re.I)
+
+
 def redact(req: dict) -> dict:
     """Return a redacted deep copy. The requester is the first sender."""
     req = json.loads(json.dumps(req))
@@ -309,7 +325,7 @@ def redact(req: dict) -> dict:
         first, surname = parts[0], parts[-1]
         subs = [
             (re.compile(re.escape(full), re.I), first),
-            (re.compile(rf"\b{re.escape(surname)}\b", re.I), "[surname redacted]"),
+            (surname_re(surname), "[surname redacted]"),
         ]
 
     def clean(s):
@@ -412,14 +428,15 @@ def attachment_text(path: Path) -> str:
 
 
 def download_attachments(
-    req: dict, folder: Path, requester_first: str, leak_res: list[re.Pattern], hold_dir: Path | None,
+    parsed: dict, folder: Path, requester: str, leak_res: list[re.Pattern], hold_dir: Path | None,
 ) -> list[Path]:
-    """Fetch the agency's attachments. The thread redactions can't be applied inside an attachment, so one whose text
+    """Fetch the agency's attachments, from the unredacted request: redaction can alter a filename, which breaks its
+    URL. The thread redactions can't be applied inside an attachment, so one whose filename or text
     matches leak_res (an agency echo of the request form, say, with the requester's surname or MuckRock's routing
     address) is kept out of the repo: moved to hold_dir if given, else deleted."""
     saved = []
-    for c in req["communications"]:
-        if c["from"] == requester_first:
+    for c in parsed["communications"]:
+        if c["from"].strip() == requester:
             continue  # our own attachments are already in the repo
         for a in c["attachments"]:
             name = Path(a["url"].split("?")[0]).name
@@ -428,7 +445,7 @@ def download_attachments(
             dest = folder / name
             if not dest.exists():
                 subprocess.run(["curl", "-sS", "-f", "-A", USER_AGENT, "-o", str(dest), a["url"]], check=True)
-            text = attachment_text(dest)
+            text = name + "\n" + attachment_text(dest)
             if any(rx.search(text) for rx in leak_res):
                 if hold_dir:
                     hold_dir.mkdir(parents=True, exist_ok=True)
@@ -471,12 +488,11 @@ def snapshot(
         (save_html / f"muckrock_{rid}_{captured_at[:10]}.{suffix}").write_text(page)
     pdf = folder / f"MuckRock_{rid}_Thread.pdf"
     render_pdf(req, captured_at, source.format(source_sha), pdf)
-    first = req["communications"][0]["from"] if req["communications"] else ""
     full = parsed["communications"][0]["from"].strip() if parsed["communications"] else ""
     leak_res = [ROUTING_ADDR_RE, RESPOND_LINK_RE, UPLOAD_LINK_RE]
     if len(full.split()) >= 2:
-        leak_res.append(re.compile(rf"\b{re.escape(full.split()[-1])}\b", re.I))
-    attachments = download_attachments(req, folder, first, leak_res, save_html)
+        leak_res.append(surname_re(full.split()[-1]))
+    attachments = download_attachments(parsed, folder, full, leak_res, save_html)
     meta = {
         "platform": "muckrock",
         **{k: req[k] for k in ("muckrock_id", "url", "title", "agency", "agency_tracking_number", "status", "dates", "overdue")},
