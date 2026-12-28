@@ -190,6 +190,21 @@ def test_a_list_of_only_another_agencys_drones_is_not_mixed():
     assert "mixed" not in f and "own" not in f["approved"] and f["approved"]["total"] == 3
 
 
+def test_its_own_drones_are_counted_apart_when_the_list_has_only_another_agencys():
+    """The approved list has only a neighbor's drones, and a report has some of the agency's own."""
+    report = lambda *lines: _fleet(
+        policy_versions=[{"id": "p", "stage": "adopted", "sources": [{"source": "policy"}], "equipment_listed": _shared("Bay PD", 3, "a", "b")}],
+        annual_reports=[{"id": "r", "year": 2022, "submitted": {"meeting": "m"}, "sources": [{"source": "report"}],
+                         "equipment_reported": [*_shared("Bay PD", 3, "a", "b"), *lines]}])
+    f = report({"as_written": "A", "type": "a", "quantity": 2})
+    assert f["mixed"] and f["approved"]["own"]["total"] == 0
+    assert next(p for p in f["points"] if p["what"] == "report")["own"]["total"] == 2
+    assert "mixed" not in report()
+    # A drone of its own with no model named can't take a place approved for the neighbor's.
+    f = report({"as_written": "drones", "type": None, "quantity": 5})
+    assert next(p for p in f["points"] if p["what"] == "report")["own"]["tally"] == {"not_approved": 5}
+
+
 def test_models_that_share_a_count_but_not_a_status():
     air = [{"n": None, "together": 3, "state": s} for s in ("approved", "not_approved")]
     assert rep.count_up(air) == {"total": 3, "uncounted": 0, "tally": {"unclear": 3}}
@@ -456,6 +471,20 @@ def test_a_renewal_moves_the_vote_and_only_a_renewal_does():
     assert _due(renewal_events=[vote])[0]["vote"]["due"] == "2023-05-02"  # the report was received, not voted on
 
 
+def test_a_vote_that_partly_counts_may_be_overdue():
+    vote = {"id": "v", "meeting": "m23", "item": "9", "sources": [{"source": "minutes", "page": 2}]}
+    scored = {"element": "renewal_vote", "subject": {"id": "v"}, "outcome": "partial"}
+    due, rec = _due(renewal_events=[vote], results=[scored])
+    assert (due["vote"]["due"], due["vote"]["overdue"]) == ("2023-05-02", True)  # counted from the last clear vote
+    assert due["vote"]["partly"] == {"date": "2023-04-17", "due": "2024-04-17", "cite": {"source": "minutes", "page": 2}}
+    assert "partly" not in _due(renewal_events=[vote], results=[{**scored, "outcome": "not_met"}])[0]["vote"]
+    assert "partly" not in _due(renewal_events=[{**vote, "result": "renewed"}], results=[scored])[0]["vote"]
+    # The report's entry says what the vote was, not that there was none.
+    rec["checked"] = "2024-04-01"
+    text = {d["duty"]: d for d in cal.with_entries(rec)}["report"]["details"]
+    assert "On 4/17/2023 it approved the yearly report, but didn't vote on renewing" in text and "found none" not in text
+
+
 def test_a_date_already_missed_is_overdue_and_gets_no_entry():
     due, rec = _due(checked="2024-04-17")
     assert not due["report"]["overdue"] and due["vote"]["overdue"]  # the due date itself isn't late
@@ -501,6 +530,10 @@ def test_next_dates_on_the_pages(built, tmp_path):
     assert due["pacifica-pd"] == {"report": ("2027-09-04", False), "vote": ("2027-10-12", False)}
     assert due["san-mateo-pd"] == {"report": ("2027-03-16", False), "vote": ("2023-05-02", True)}
     assert due["san-mateo-county-so"] == {"report": ("2026-08-12", True), "vote": ("2026-10-07", True)}
+    assert due["san-bruno-pd"] == {"report": ("2027-12-08", False), "vote": ("2027-12-08", False)}
+    assert due["south-san-francisco-pd"] == {"report": ("2027-06-10", False), "vote": ("2023-07-27", True)}
+    assert {k: d["partly"]["due"] for k, a in built[1].items() for d in a["next"] if "partly" in d} == {"south-san-francisco-pd": "2027-06-10"}
+    assert not [k for k, a in built[1].items() if not a["agency"]["governing_body"].get("agendas")]  # the reminders link to it
     rep.build(out=tmp_path)
     for k, a in built[1].items():
         n = sum(len(d.get("entries", [])) for d in a["next"])

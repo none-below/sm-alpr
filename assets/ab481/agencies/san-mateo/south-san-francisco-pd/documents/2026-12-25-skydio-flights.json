@@ -1,0 +1,52 @@
+{
+  "schema": "ab481-document/1",
+  "document": {
+    "id": "2026-12-25-skydio-flights",
+    "kind": "flight_log",
+    "title": "South San Francisco Police Department Skydio flight feed (public ArcGIS layer)",
+    "date": "2026-12-25",
+    "url": "https://services7.arcgis.com/mnhQTdIYDA7UoY2l/arcgis/rest/services/d9f92238-9012-451d-8350-82ece7e59c27-production/FeatureServer",
+    "dataset": "assets/cloud.skydio.com/d9f92238-9012-451d-8350-82ece7e59c27/"
+  },
+  "says": {
+    "deployments": [
+      {
+        "id": "skydio-feed",
+        "from": "2025-10-06",
+        "to": "2026-12-25",
+        "count": 2224,
+        "equipment": [{"as_written": "Skydio (feed names no model)", "type": null}],
+        "purposes": [
+          {"purpose": "Disturbance", "count": 446},
+          {"purpose": "Welfare Check", "count": 316},
+          {"purpose": "Suspicious Person", "count": 249},
+          {"purpose": "Alarm", "count": 242},
+          {"purpose": "Vehicle Collision", "count": 159},
+          {"purpose": "Suspicious Circumstance", "count": 151},
+          {"purpose": "Traffic Motor Vehicle Law", "count": 117},
+          {"purpose": "Suspect Search", "count": 114},
+          {"purpose": "Suspicious Vehicle", "count": 75},
+          {"purpose": "Fire Assist (Other)", "count": 70},
+          {"purpose": "Event Overwatch", "count": 58},
+          {"purpose": "Theft", "count": 54},
+          {"purpose": "Missing Person", "count": 37},
+          {"purpose": "Weapons Call", "count": 27},
+          {"purpose": "Passing Checks", "count": 21},
+          {"purpose": "Public Works Request", "count": 16},
+          {"purpose": "Traffic Stop", "count": 13},
+          {"purpose": "Burglary", "count": 11},
+          {"purpose": "Vehicle Pursuit", "count": 10},
+          {"purpose": "Brush Fire", "count": 8},
+          {"purpose": "(blank)", "count": 8},
+          {"purpose": "Robbery", "count": 6},
+          {"purpose": "Firework Complaint", "count": 5},
+          {"purpose": "Structure Fire", "count": 4},
+          {"purpose": "Infrastructure Inspection", "count": 3},
+          {"purpose": "Evidence Search", "count": 3},
+          {"purpose": "Smoke Investigation", "count": 1}
+        ],
+        "notes": "223 of the flights were in 2025. Flights through 12/25/2026, from our archived copy."
+      }
+    ]
+  }
+}

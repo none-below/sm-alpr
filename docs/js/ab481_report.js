@@ -270,7 +270,10 @@
     if (!n) {
       if (!latest) return "";
       // Say nothing was approved only if that was checked.
-      const none = ruled && (!ruled.tally.met || f.mixed) ? ` We found no record that the ${body()} approved any${f.mixed && f.approved.units.length ? " of its own" : ""}.` : "";
+      const ofIts = f.mixed && f.approved.units.length ? " of its own" : "";
+      // A vote that can be read either way may have approved some of them, but no policy lists them.
+      const none = !ruled || (ruled.tally.met && !f.mixed) ? ""
+        : ruled.tally.partial ? ` No policy the ${body()} approved lists any${ofIts}.` : ` We found no record that the ${body()} approved any${ofIts}.`;
       return `<p class="lede">${esc(`${cap(who())}'s yearly report ${reportFor(latest)} lists ${plural(latest.total, "drone")}.${none}`)}</p>`;
     }
     const adopted = policyVotes().map((a) => a.adopted.slice(0, 4));
@@ -383,7 +386,8 @@
       let act;
       if (d.overdue) {
         const posted = d.posted ? ` ${cap(who())} released a newer report on ${cite(d.posted.cite, fmt(d.posted.date), true)}, but we found no record that it went to the ${esc(body())}.` : "";
-        act = `${posted || ` We found none through ${fmt(A.checked)}.`}${look}`;
+        const partly = d.partly ? ` The ${esc(body())} approved the yearly report on ${cite(d.partly.cite, fmt(d.partly.date), true)}, but didn't vote on renewing the approval itself. If that counts as the yearly vote, the next is due by ${fmt(d.partly.due)}.` : "";
+        act = `${posted || partly || ` We found none through ${fmt(A.checked)}.`}${look}`;
       } else if (gone) {
         act = `We last checked on ${fmt(A.checked)}, so it may have happened since.${look}`;
       } else {
@@ -391,7 +395,7 @@
         act = `Google Calendar: ${d.entries.filter((e) => e.date >= today).map((e) =>
           link(googleUrl(e, d.details), e.days_before ? `${e.days_before} days before` : "due date", `${fmt(e.date)}: ${e.title}`)).join(" or ")}`;
       }
-      const mark = d.overdue ? `<div>${res(["red", "✕", "Overdue"])}</div>` : gone ? `<div>${res(["grey", "?", "Not checked since"])}</div>` : "";
+      const mark = d.overdue ? `<div>${res(d.partly ? ["yellow", "~", "May be overdue"] : ["red", "✕", "Overdue"])}</div>` : gone ? `<div>${res(["grey", "?", "Not checked since"])}</div>` : "";
       return `<tr><td>${what[d.duty]}</td><td>${mark}<span class="nowrap">${d.overdue ? "since " : ""}${fmt(d.due)}</span>${from}</td><td>${act}</td></tr>`;
     }).join("");
     const file = `data/ab481/${encodeURIComponent(A.agency.key)}.ics`;
@@ -503,6 +507,8 @@
   // The other agency that flew here, if the flights weren't this agency's own.
   const outside = (d) => d.by || ((IDX.agencies.find((a) => a.key === d.by_agency) || {}).name || d.by_agency);
 
+  const whose = (name) => `${name}${/agencies$/.test(name) ? "'" : "'s"}`;
+
   function flightsSection() {
     const f = A.flight_feed;
     const u = A.approved_uses;
@@ -555,7 +561,8 @@
       else if ((x = by("approval_events"))) parts.push(`${`${x.instrument} ${x.number || ""}`.trim()}, ${fmt(x.adopted)}`);
       else if ((x = by("policy_versions"))) parts.push(`${x.number || x.title}, ${fmt(x.date)}`);
       else if ((x = by("equipment_events"))) parts.push(`${fmt(x.date)} ${x.canceled ? "order, canceled" : x.kind}`);
-      else if ((x = by("deployments"))) parts.push(`${outside(x) ? `${outside(x)}'s drones, ` : ""}${x.from === x.to ? fmt(x.from) : x.from.slice(0, 4) === x.to.slice(0, 4) ? x.from.slice(0, 4) : `${fmt(x.from)} to ${fmt(x.to)}`}`);
+      else if (A.flight_feed && A.flight_feed.deployments.includes(s.id)) parts.push(`Flight log, ${fmt(A.flight_feed.from)} to ${fmt(A.flight_feed.to)}`);
+      else if ((x = by("deployments"))) parts.push(`${outside(x) ? `${whose(outside(x))} drones, ` : ""}${x.from === x.to ? fmt(x.from) : x.from.slice(0, 4) === x.to.slice(0, 4) ? x.from.slice(0, 4) : `${fmt(x.from)} to ${fmt(x.to)}`}`);
       else if ((x = by("renewal_events"))) {
         const y = A.annual_reports.find((a) => a.id === x.annual_report);
         parts.push(y ? `${y.year + 1} review` : s.id);

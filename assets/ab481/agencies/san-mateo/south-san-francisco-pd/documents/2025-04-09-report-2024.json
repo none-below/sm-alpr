@@ -1,0 +1,57 @@
+{
+  "schema": "ab481-document/1",
+  "document": {
+    "id": "2025-04-09-report-2024",
+    "kind": "annual_report",
+    "title": "Annual Military Equipment Report, 2024",
+    "date": "2025-04-09",
+    "url": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/21c82717-ed8e-4e8b-8dca-6e927ead2b72.pdf",
+    "found_at": "https://ci-ssf-ca.legistar.com/MeetingDetail.aspx?LEGID=2884&GID=642&G=AB0DBA14-2178-44F9-8717-0A485E05DB8B",
+    "meeting": "2025-04-09-city-council",
+    "item": "9",
+    "archive": {"sha256": "6ae74691ce6aab9b32cf9a49a2b8de7849286f6b2d4061e5ac2231dffeb835f1", "fetched": "2026-12-27"},
+    "file_dates": {"created": "2025-04-01"}
+  },
+  "says": {
+    "annual_reports": [
+      {
+        "id": "report-2024",
+        "year": 2024,
+        "period": {"from": "2024-01-01", "to": "2024-12-31"},
+        "submitted": {"meeting": "2025-04-09-city-council", "item": "9"},
+        "community_meeting": "2025-03-17-commission",
+        "equipment_reported": [
+          {"as_written": "Unmanned aircraft systems (commonly known as drones)", "type": null, "category": "c1", "quantity": 14, "page": 1, "notes": "The record names no model."},
+          {"as_written": "Drone Quantity:", "type": null, "category": "c1", "quantity": 2, "owner": "the North Central Regional SWAT team", "page": 9, "notes": "The record names no model."}
+        ],
+        "complaints": {"page": 1, "quote": "Summary of Complaints Received: None"},
+        "audits_violations": {"page": 1, "quote": "The drone use complied with approved South San Francisco Police Department Military Equipment Policy."},
+        "cites": [
+          {"page": 1, "quote": "14"},
+          {"page": 9}
+        ]
+      }
+    ],
+    "deployments": [
+      {
+        "id": "uas-2024",
+        "from": "2024-01-01",
+        "to": "2024-12-31",
+        "count": 20,
+        "equipment": [{"as_written": "Unmanned aircraft systems", "type": null, "category": "c1", "page": 1}],
+        "cites": [{"page": 1, "quote": "Unmanned aircraft systems were used 20 times in 2024."}]
+      },
+      {
+        "id": "swat-2024",
+        "by": "the North Central Regional SWAT team",
+        "count": 2,
+        "equipment": [
+          {"as_written": "A drone", "type": null, "category": "c1", "owner": "the North Central Regional SWAT team", "page": 9}
+        ],
+        "cites": [
+          {"page": 9, "quote": "A drone was used in South San Francisco for 2 incidents by the North Central Regional SWAT team."}
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "schema": "ab481-findings/1",
+  "results": [
+    {
+      "element": "collaboration_approved",
+      "subject": {"id": "outside-2022"},
+      "outcome": "not_met",
+      "evidence": [
+        {"source": "2023-08-23-slides", "page": 6},
+        {"source": "2022-07-27-policy-709", "page": 3, "quote": "enforcement agency or member in this jurisdiction unless the military equipment is approved for use in accordance with this policy."},
+        {"source": "2022-07-27-policy-709", "page": 12}
+      ],
+      "checked": "2026-12-27",
+      "notes": "Seven of the 13 came after the Council approved the policy on 7/27/2022. The policy says another agency's equipment has to be approved under it. Its list has the regional SWAT team's drones and no other agency's."
+    }
+  ]
+}

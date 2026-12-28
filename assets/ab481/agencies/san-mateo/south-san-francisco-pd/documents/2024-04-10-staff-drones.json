@@ -1,0 +1,37 @@
+{
+  "schema": "ab481-document/1",
+  "document": {
+    "id": "2024-04-10-staff-drones",
+    "kind": "staff_report",
+    "title": "Staff report on buying the first drones",
+    "date": "2024-04-10",
+    "url": "https://webapi.legistar.com/v1/ci-ssf-ca/matters/9865/texts/10116",
+    "found_at": "https://ci-ssf-ca.legistar.com/MeetingDetail.aspx?LEGID=2700&GID=642&G=AB0DBA14-2178-44F9-8717-0A485E05DB8B",
+    "meeting": "2024-04-10-city-council",
+    "item": "6",
+    "archive": {"sha256": "7bb18c317e30f99340c9fe7555888905ee594f5b6382131544dee7870febd6cd", "fetched": "2026-12-27"},
+    "notes": "It says the department asked other agencies for help 30 times in the past year, 27 of them for drones."
+  },
+  "says": {
+    "equipment_events": [
+      {
+        "id": "purchase-2024",
+        "kind": "purchase",
+        "date": "2024-04-10",
+        "vendor": "Axon Enterprise",
+        "amount": 136048.11,
+        "funding": "Police asset forfeiture funds",
+        "meeting": "2024-04-10-city-council",
+        "equipment": [
+          {"as_written": "Two Mavic 3T UAS systems", "type": "dji-mavic-3-thermal", "category": "c1", "quantity": 2},
+          {"as_written": "One Mavic 30T UAS system", "type": "dji-matrice-30t", "category": "c1", "quantity": 1, "notes": "Written as “Mavic 30T”. Slides from 1/8/2025 call it a DJI Matrice 30 T."},
+          {"as_written": "Eleven Avata indoor drones", "type": "dji-avata", "category": "c1", "quantity": 11}
+        ],
+        "cites": [
+          {"quote": "a Purchasing Agreement with Axon Enterprise, Inc., to provide an unmanned aerial systems program for a five-year term"}
+        ],
+        "notes": "The date is the Council's vote, 4-0, on the consent calendar. We don't have the order. The staff report and resolution don't mention this law or the military equipment policy."
+      }
+    ]
+  }
+}

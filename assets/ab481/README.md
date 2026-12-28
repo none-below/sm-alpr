@@ -226,7 +226,9 @@ another city's.
 When a record gives one number for several of an owner's models ("7 owned by Daly City PD",
 then three models), put that number in `quantity_together` on each of those lines and leave
 `quantity` out. The page counts it once. For one number that covers a whole policy, use
-`equipment_total` instead.
+`equipment_total` instead. When the record says how many of one model are in its total ("15",
+"added 4 Skydio X10 drones"), give that line its number, put what is left on the unnamed line,
+and say in its notes that it is what is left.
 
 ### Findings
 
@@ -305,7 +307,8 @@ The page lists the next yearly report and vote, with reminders people can add to
 `scripts/ab481_calendar.py` works the dates out: each is a year after the last one (decision
 `annual_timing`), so adding a report or a vote moves them. A report the agency posted but never
 sent to its governing body doesn't restart the year. A date already past on the day in `checked`
-shows as overdue and gets no reminder.
+shows as overdue and gets no reminder. If a later vote is scored `partial` on `renewal_vote`, the page
+says "may be overdue", what the vote was, and when the next is due if it counts.
 
 The reminders are read months later, so they link to where the next meeting will show up. Put the
 page where the public finds the body's coming agendas in `governing_body.agendas` in `agency.json`,

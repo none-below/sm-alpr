@@ -1,0 +1,34 @@
+{
+  "schema": "ab481-document/1",
+  "document": {
+    "id": "2026-02-04-staff-donation",
+    "kind": "staff_report",
+    "title": "Staff report on a donation for more drones",
+    "date": "2026-02-04",
+    "url": "https://webapi.legistar.com/v1/ci-ssf-ca/matters/12237/texts/12505",
+    "found_at": "https://ci-ssf-ca.legistar.com/MeetingDetail.aspx?LEGID=3228&GID=642&G=AB0DBA14-2178-44F9-8717-0A485E05DB8B",
+    "meeting": "2026-02-04-city-council",
+    "item": "5",
+    "archive": {"sha256": "94c8328dbbb21c95cff05d8de33af3df5785a6fe1cd5ffbee2897ee5490825ac", "fetched": "2026-12-27"},
+    "notes": "It says the department flew drones “well over 400 times” in the first year of its program, and began using them on patrol at the beginning of 2025."
+  },
+  "says": {
+    "equipment_events": [
+      {
+        "id": "donation-2026",
+        "kind": "donation",
+        "date": "2026-02-04",
+        "amount": 157573.79,
+        "counterparty": "An anonymous donor, through the 100 Club of San Mateo County",
+        "meeting": "2026-02-04-city-council",
+        "equipment": [
+          {"as_written": "additional outdoor and indoor drone platforms", "type": null, "category": "c1", "notes": "No model or number given."}
+        ],
+        "cites": [
+          {"quote": "to donate $157,573.79 specifically to support and enhance our drone technology and capabilities"}
+        ],
+        "notes": "The date is the Council's vote, 5-0, for Resolution 11-2026, at a special meeting and on the consent calendar. We found no record of what was bought. The staff report and resolution don't mention this law or the military equipment policy."
+      }
+    ]
+  }
+}

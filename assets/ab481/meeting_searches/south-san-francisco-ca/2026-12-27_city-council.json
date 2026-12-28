@@ -1,0 +1,3868 @@
+{
+ "schema": "ab481-meeting-search/1",
+ "portal": "south-san-francisco-ca",
+ "body": "City Council",
+ "run": "2026-12-27T10:49:43Z",
+ "window": {
+  "from": "2021-09-30",
+  "to": "2026-12-27"
+ },
+ "terms": [
+  "military equipment",
+  "AB 481",
+  "Assembly Bill 481",
+  "7070",
+  "7071",
+  "7072",
+  "drone",
+  "UAS",
+  "UAV",
+  "unmanned",
+  "complaint",
+  "concern"
+ ],
+ "listed_from": [
+  {
+   "url": "https://webapi.legistar.com/v1/ci-ssf-ca/events?$filter=EventDate%20ge%20datetime'2020-09-01'&$orderby=EventDate%20asc&$top=1000&$skip=0",
+   "rows": 1000,
+   "sha256": "02aa5f4f59ac1dfaf7b9b7b58ca807419519d0e93a22c283eb4724c497326d41"
+  },
+  {
+   "url": "https://webapi.legistar.com/v1/ci-ssf-ca/events?$filter=EventDate%20ge%20datetime'2020-09-01'&$orderby=EventDate%20asc&$top=1000&$skip=1000",
+   "rows": 96,
+   "sha256": "9825cc8bea06ad3efb836174bc17fa875247672b5728e4e48c7e3978d71a16fc"
+  }
+ ],
+ "coverage": {
+  "meetings": 204,
+  "searched": 198,
+  "missing": [
+   "2022-03-07",
+   "2022-03-22",
+   "2022-09-28",
+   "2026-08-13",
+   "2026-12-08",
+   "2026-12-09"
+  ],
+  "text": "native"
+ },
+ "minutes_chain": {
+  "approved_not_listed": {},
+  "listed_not_approved": [
+   "2022-03-07",
+   "2022-03-22",
+   "2022-08-17",
+   "2022-08-17",
+   "2026-04-22",
+   "2026-08-13",
+   "2026-12-08",
+   "2026-12-09"
+  ]
+ },
+ "meetings": [
+  {
+   "id": 2107,
+   "committee": null,
+   "date": "2021-10-13",
+   "time": "18:00",
+   "title": "City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2021/10/2107_A_City_Council_21-10-13_Regular_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/8ec62ad6-e535-459e-81c1-d8da1cb04d00.pdf"
+   },
+   "folder": "2107_2021-10-13",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 3
+   },
+   "lines": {}
+  },
+  {
+   "id": 2157,
+   "committee": null,
+   "date": "2021-10-19",
+   "time": "18:00",
+   "title": "Special City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2021/10/2157_A_Special_City_Council_21-10-19_Special_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/0a5ae304-fa7d-4973-a519-f33f7a486235.pdf"
+   },
+   "folder": "2157_2021-10-19",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2131,
+   "committee": null,
+   "date": "2021-10-26",
+   "time": "18:00",
+   "title": "Special City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2021/10/2131_A_Special_City_Council_21-10-26_Special_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/ac7486fc-64b6-4fd4-8584-ddb57803f567.pdf"
+   },
+   "folder": "2131_2021-10-26",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 3
+   },
+   "lines": {}
+  },
+  {
+   "id": 2108,
+   "committee": null,
+   "date": "2021-10-27",
+   "time": "18:00",
+   "title": "City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2021/10/2108_A_City_Council_21-10-27_Regular_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/12405398-773b-4394-a75f-c4a08b517ef8.pdf"
+   },
+   "folder": "2108_2021-10-27",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 4
+   },
+   "lines": {}
+  },
+  {
+   "id": 2155,
+   "committee": null,
+   "date": "2021-11-02",
+   "time": "18:00",
+   "title": "Special City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2021/11/2155_A_Special_City_Council_21-11-02_Special_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/b7b14376-2048-4169-afb3-4378376c1e6c.pdf"
+   },
+   "folder": "2155_2021-11-02",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 1
+   },
+   "lines": {}
+  },
+  {
+   "id": 2136,
+   "committee": null,
+   "date": "2021-11-10",
+   "time": "18:00",
+   "title": "City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2021/11/2136_A_City_Council_21-11-10_Regular_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/fcf44175-b684-40d9-ae0f-75739d2da6da.pdf"
+   },
+   "folder": "2136_2021-11-10",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 1
+   },
+   "lines": {}
+  },
+  {
+   "id": 2170,
+   "committee": null,
+   "date": "2021-11-23",
+   "time": "17:00",
+   "title": "Special City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2021/11/2170_A_Special_City_Council_21-11-23_Special_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/9e3dcc02-93b6-4542-9c7c-417b21eefdb3.pdf"
+   },
+   "folder": "2170_2021-11-23",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2164,
+   "committee": null,
+   "date": "2021-11-23",
+   "time": "18:00",
+   "title": "Special City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2021/11/2164_A_Special_City_Council_21-11-23_Special_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/b41c08d9-9136-4b2d-a96d-8be33de1106d.pdf"
+   },
+   "folder": "2164_2021-11-23",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "complaint": 1,
+    "concern": 5
+   },
+   "lines": {}
+  },
+  {
+   "id": 2165,
+   "committee": null,
+   "date": "2021-11-30",
+   "time": "19:00",
+   "title": "Special City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2021/11/2165_A_Special_City_Council_21-11-30_Special_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/a61bae5d-34a0-4c34-888f-7ce8d08fed01.pdf"
+   },
+   "folder": "2165_2021-11-30",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2160,
+   "committee": null,
+   "date": "2021-12-01",
+   "time": "18:30",
+   "title": "Special City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2021/12/2160_A_Special_City_Council_21-12-01_Special_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/f6c6c8ec-db70-4e9d-9844-d15d13ccec73.pdf"
+   },
+   "folder": "2160_2021-12-01",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 1
+   },
+   "lines": {}
+  },
+  {
+   "id": 2115,
+   "committee": null,
+   "date": "2021-12-07",
+   "time": "18:00",
+   "title": "Special City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2021/12/2115_A_Special_City_Council_21-12-07_Special_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/624f4a21-9a78-4381-82ec-75c0776ddf33.pdf"
+   },
+   "folder": "2115_2021-12-07",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2141,
+   "committee": null,
+   "date": "2021-12-08",
+   "time": "18:00",
+   "title": "City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2021/12/2141_A_City_Council_21-12-08_Regular_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/6c2fc03d-b4a5-4b27-84e2-7c2ccd63acbd.pdf"
+   },
+   "folder": "2141_2021-12-08",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 1
+   },
+   "lines": {}
+  },
+  {
+   "id": 2173,
+   "committee": null,
+   "date": "2022-01-12",
+   "time": "18:00",
+   "title": "City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2022/1/2173_A_City_Council_22-01-12_Regular_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/75e399ab-4bae-4211-8b37-4c3819160118.pdf"
+   },
+   "folder": "2173_2022-01-12",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 2
+   },
+   "lines": {}
+  },
+  {
+   "id": 2192,
+   "committee": null,
+   "date": "2022-01-26",
+   "time": "16:45",
+   "title": "Special City Council (Boards and Commission Interviews)",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2022/1/2192_A_Special_City_Council_22-01-26_Special_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/ff431920-ba6e-4b5a-bbf3-781b28c2cda8.pdf"
+   },
+   "folder": "2192_2022-01-26",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2174,
+   "committee": null,
+   "date": "2022-01-26",
+   "time": "18:00",
+   "title": "City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2022/1/2174_A_City_Council_22-01-26_Regular_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/2528ac67-7f29-4ba9-b9f1-0d2070106060.pdf"
+   },
+   "folder": "2174_2022-01-26",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2204,
+   "committee": null,
+   "date": "2022-02-09",
+   "time": "17:30",
+   "title": "Joint Special Meeting City Council and Successor Agency",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2022/2/2204_A_Joint_Special_Meeting_City_Council_and_Successor_Agency_22-02-09_Special_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/8fd47495-918a-4fbe-88c4-fa581ab19d87.pdf"
+   },
+   "folder": "2204_2022-02-09",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2177,
+   "committee": null,
+   "date": "2022-02-09",
+   "time": "18:00",
+   "title": "City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2022/2/2177_A_City_Council_22-02-09_Regular_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/687ed313-2c2f-442c-88d0-2461c992130b.pdf"
+   },
+   "folder": "2177_2022-02-09",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "complaint": 1,
+    "concern": 4
+   },
+   "lines": {}
+  },
+  {
+   "id": 2190,
+   "committee": null,
+   "date": "2022-02-16",
+   "time": "18:00",
+   "title": "Special City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2022/2/2190_A_Special_City_Council_22-02-16_Special_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/7f5e6495-560b-4164-9349-53846dfbf37f.pdf"
+   },
+   "folder": "2190_2022-02-16",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 4
+   },
+   "lines": {}
+  },
+  {
+   "id": 2178,
+   "committee": null,
+   "date": "2022-02-23",
+   "time": "18:00",
+   "title": "City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2022/2/2178_A_City_Council_22-02-23_Regular_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/555a596f-ed28-4182-b5c4-640255888761.pdf"
+   },
+   "folder": "2178_2022-02-23",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 1
+   },
+   "lines": {}
+  },
+  {
+   "id": 2213,
+   "committee": null,
+   "date": "2022-03-01",
+   "time": "16:00",
+   "title": "Special City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2022/3/2213_A_Special_City_Council_22-03-01_Special_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/c1b0fd83-7a33-44e8-8cac-bda5208cca41.pdf"
+   },
+   "folder": "2213_2022-03-01",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 8
+   },
+   "lines": {}
+  },
+  {
+   "id": 2209,
+   "committee": null,
+   "date": "2022-03-02",
+   "time": "18:00",
+   "title": "Joint Special Meeting City Council and Planning Commission",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2022/3/2209_A_Joint_Special_Meeting_City_Council_and_Planning_Commission_22-03-02_Special_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/cfb8d81a-6838-4221-8014-db16b2930482.pdf"
+   },
+   "folder": "2209_2022-03-02",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2212,
+   "committee": null,
+   "date": "2022-03-07",
+   "time": "17:00",
+   "title": "Special City Council (BOARD AND COMMISSION INTERVIEWS)",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2022/3/2212_A_Special_City_Council_22-03-07_Special_Meeting_Agenda.pdf"
+   },
+   "folder": "2212_2022-03-07",
+   "agenda_text": "agenda.txt",
+   "minutes_text": null,
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2181,
+   "committee": null,
+   "date": "2022-03-09",
+   "time": "18:00",
+   "title": "City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2022/3/2181_A_City_Council_22-03-09_Regular_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/3e5e7d93-1f81-43b9-9e88-6c0483510777.pdf"
+   },
+   "folder": "2181_2022-03-09",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2206,
+   "committee": null,
+   "date": "2022-03-16",
+   "time": "18:00",
+   "title": "Special City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2022/3/2206_A_Special_City_Council_22-03-16_Special_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/4068bdd2-b47b-4dd1-88e4-b2db07865a87.pdf"
+   },
+   "folder": "2206_2022-03-16",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 3
+   },
+   "lines": {}
+  },
+  {
+   "id": 2235,
+   "committee": null,
+   "date": "2022-03-22",
+   "time": "15:00",
+   "title": "Community Meeting Joint Special Meeting of the City Council and Planning Commission (IN-PERSON ONLY)",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2022/3/2235_A_Community_Meeting_Joint_Special_Meeting_of_the_City_Council_and_Planning_Commission_22-03-22_Special_Meeting_Agenda.pdf"
+   },
+   "folder": "2235_2022-03-22",
+   "agenda_text": "agenda.txt",
+   "minutes_text": null,
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2182,
+   "committee": null,
+   "date": "2022-03-23",
+   "time": "18:00",
+   "title": "City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2022/3/2182_A_City_Council_22-03-23_Regular_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/ecd2439c-716b-473e-a94a-0d576888f9b3.pdf"
+   },
+   "folder": "2182_2022-03-23",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 3
+   },
+   "lines": {}
+  },
+  {
+   "id": 2210,
+   "committee": null,
+   "date": "2022-04-06",
+   "time": "18:00",
+   "title": "Joint Special Meeting City Council and Planning Commission",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2022/4/2210_A_Joint_Special_Meeting_City_Council_and_Planning_Commission_22-04-06_Special_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/80d68c83-9a1a-488c-856d-a94f6d458bfe.pdf"
+   },
+   "folder": "2210_2022-04-06",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 2
+   },
+   "lines": {}
+  },
+  {
+   "id": 2227,
+   "committee": null,
+   "date": "2022-04-13",
+   "time": "18:00",
+   "title": "City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2022/4/2227_A_City_Council_22-04-13_Regular_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/8b20d40e-3fe0-4b64-826b-7640b5e64356.pdf"
+   },
+   "folder": "2227_2022-04-13",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 4
+   },
+   "lines": {}
+  },
+  {
+   "id": 2211,
+   "committee": null,
+   "date": "2022-04-20",
+   "time": "18:00",
+   "title": "Joint Special Meeting City Council and Planning Commission",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2022/4/2211_A_Joint_Special_Meeting_City_Council_and_Planning_Commission_22-04-20_Special_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/1770fab6-b3a0-476b-9b83-a7b048a390f8.pdf"
+   },
+   "folder": "2211_2022-04-20",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2245,
+   "committee": null,
+   "date": "2022-04-25",
+   "time": "18:00",
+   "title": "Special City Council (BOARD AND COMMISSION INTERVIEWS)",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2022/4/2245_A_Special_City_Council_22-04-25_Special_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/85315bed-5a00-427d-92e4-fd8f71613655.pdf"
+   },
+   "folder": "2245_2022-04-25",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2252,
+   "committee": null,
+   "date": "2022-04-27",
+   "time": "16:00",
+   "title": "Special City Council (BOARD AND COMMISSION INTERVIEWS)",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2022/4/2252_A_Special_City_Council_22-04-27_Special_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/a7ab4b80-faaf-4f98-ba04-48f8abc8b7e7.pdf"
+   },
+   "folder": "2252_2022-04-27",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2228,
+   "committee": null,
+   "date": "2022-04-27",
+   "time": "18:00",
+   "title": "City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2022/4/2228_A_City_Council_22-04-27_Regular_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/fb2a1cd3-1951-49ef-b541-43882af15d34.pdf"
+   },
+   "folder": "2228_2022-04-27",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 2
+   },
+   "lines": {}
+  },
+  {
+   "id": 2262,
+   "committee": null,
+   "date": "2022-04-27",
+   "time": "18:01",
+   "title": "Joint Special Meeting City Council and Successor Agency",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2022/4/2262_A_Joint_Special_Meeting_City_Council_and_Successor_Agency_22-04-27_Special_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/e0647ba0-f5a4-492b-a276-57e1350a46dd.pdf"
+   },
+   "folder": "2262_2022-04-27",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2232,
+   "committee": null,
+   "date": "2022-05-11",
+   "time": "18:00",
+   "title": "City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2022/5/2232_A_City_Council_22-05-11_Regular_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/20ab2afc-bc2d-4e27-adc7-6a98e43f6db9.pdf"
+   },
+   "folder": "2232_2022-05-11",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 7
+   },
+   "lines": {}
+  },
+  {
+   "id": 2233,
+   "committee": null,
+   "date": "2022-05-25",
+   "time": "18:00",
+   "title": "City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2022/5/2233_A_City_Council_22-05-25_Regular_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/4de9956a-80ff-4fc2-a987-a2a54c114512.pdf"
+   },
+   "folder": "2233_2022-05-25",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2281,
+   "committee": null,
+   "date": "2022-06-08",
+   "time": "16:00",
+   "title": "Special City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2022/6/2281_A_Special_City_Council_22-06-08_Special_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/a398d6e9-db85-41c8-91b1-7b2569d4aff1.pdf"
+   },
+   "folder": "2281_2022-06-08",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2256,
+   "committee": null,
+   "date": "2022-06-08",
+   "time": "18:00",
+   "title": "City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2022/6/2256_A_City_Council_22-06-08_Regular_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/56dbbdf5-4fb8-4db9-aa6c-411fde56d396.pdf"
+   },
+   "folder": "2256_2022-06-08",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2286,
+   "committee": null,
+   "date": "2022-06-08",
+   "time": "18:01",
+   "title": "Special City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2022/6/2286_A_Special_City_Council_22-06-08_Special_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/04903534-d084-4d39-bbbd-8fa029b3b29f.pdf"
+   },
+   "folder": "2286_2022-06-08",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2279,
+   "committee": null,
+   "date": "2022-06-09",
+   "time": "16:00",
+   "title": "Special City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2022/6/2279_A_Special_City_Council_22-06-09_Special_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/6a01e2c9-7706-4115-b318-034acfd4c2a2.pdf"
+   },
+   "folder": "2279_2022-06-09",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2296,
+   "committee": null,
+   "date": "2022-06-22",
+   "time": "17:00",
+   "title": "Special City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2022/6/2296_A_Special_City_Council_22-06-22_Special_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/672af9f6-fe9b-4dc2-9f9b-dd5c17ed16ea.pdf"
+   },
+   "folder": "2296_2022-06-22",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 2
+   },
+   "lines": {}
+  },
+  {
+   "id": 2257,
+   "committee": null,
+   "date": "2022-06-22",
+   "time": "18:00",
+   "title": "City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2022/6/2257_A_City_Council_22-06-22_Regular_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/7bdbd68c-e0a5-413d-a109-fbd8ca5ba2fd.pdf"
+   },
+   "folder": "2257_2022-06-22",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "military equipment": 13,
+    "concern": 5,
+    "AB 481": 3,
+    "Assembly Bill 481": 1,
+    "complaint": 2
+   },
+   "lines": {
+    "military equipment": [
+     "military equipment use policy, for continued or future use of specifically defined",
+     "military equipment pursuant to Assembly Bill (AB) 481 as it relates to the funding,",
+     "acquisition, or use of military equipment. (Adam Plank, Police Captain)",
+     "19a. Ordinance authorizing the City of South San Francisco to adopt the military equipment",
+     "use policy, for continued or future use of specifically defined military equipment",
+     "military equipment."
+    ],
+    "AB 481": [
+     "Police Captain Adam Plank presented the report and provided an overview of Assembly Bill 481 (AB 481), which restricts law enforcement purchases and the use of military equipment.",
+     "acquire equipment via an annual report allowing for public comment to comply with AB 481",
+     "Police Captain Plank indicated that staff posted the department's response to AB 481 on the website,"
+    ],
+    "Assembly Bill 481": [
+     "Police Captain Adam Plank presented the report and provided an overview of Assembly Bill 481 (AB"
+    ]
+   }
+  },
+  {
+   "id": 2297,
+   "committee": null,
+   "date": "2022-06-23",
+   "time": "15:00",
+   "title": "Special City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2022/6/2297_A_Special_City_Council_22-06-23_Special_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/bc025ebe-451c-43ce-ae48-c6a4435f535a.pdf"
+   },
+   "folder": "2297_2022-06-23",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2308,
+   "committee": null,
+   "date": "2022-07-11",
+   "time": "16:00",
+   "title": "Special City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2022/7/2308_A_Special_City_Council_22-07-11_Special_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/875b99b2-81e6-4bc9-b882-1f262af308bf.pdf"
+   },
+   "folder": "2308_2022-07-11",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2265,
+   "committee": null,
+   "date": "2022-07-13",
+   "time": "18:00",
+   "title": "City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2022/7/2265_A_City_Council_22-07-13_Regular_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/27341bff-87fb-4458-9a61-fcd962735188.pdf"
+   },
+   "folder": "2265_2022-07-13",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 6
+   },
+   "lines": {}
+  },
+  {
+   "id": 2316,
+   "committee": null,
+   "date": "2022-07-27",
+   "time": "17:00",
+   "title": "Special City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2022/7/2316_A_Special_City_Council_22-07-27_Special_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/35d68898-231d-4d2e-a436-af15ebaefe02.pdf"
+   },
+   "folder": "2316_2022-07-27",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 5
+   },
+   "lines": {}
+  },
+  {
+   "id": 2266,
+   "committee": null,
+   "date": "2022-07-27",
+   "time": "18:00",
+   "title": "City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2022/7/2266_A_City_Council_22-07-27_Regular_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/67e3b28d-a8c2-47c5-893b-77f6e23304b1.pdf"
+   },
+   "folder": "2266_2022-07-27",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "military equipment": 9
+   },
+   "lines": {
+    "military equipment": [
+     "3. Report regarding adoption of an ordinance for military equipment use policy, for",
+     "continued or future use of specifically defined military equipment pursuant to",
+     "Assembly Bill (AB) 481 as it relates to the funding, acquisition, or use of military equipment. (Adam Plank, Police Captain)",
+     "3a. Ordinance authorizing the City of South San Francisco to adopt the military equipment",
+     "use policy, for continued or future use of specifically defined military equipment",
+     "military equipment."
+    ]
+   }
+  },
+  {
+   "id": 2319,
+   "committee": null,
+   "date": "2022-08-01",
+   "time": "17:00",
+   "title": "Special City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2022/8/2319_A_Special_City_Council_22-08-01_Special_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/29415224-4e52-4604-813b-53f466e9182a.pdf"
+   },
+   "folder": "2319_2022-08-01",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2321,
+   "committee": null,
+   "date": "2022-08-04",
+   "time": "16:00",
+   "title": "Special City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2022/8/2321_A_Special_City_Council_22-08-04_Special_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/bf4d33a5-7e01-42cf-b7e8-4c1fc3dbbb94.pdf"
+   },
+   "folder": "2321_2022-08-04",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2312,
+   "committee": null,
+   "date": "2022-08-09",
+   "time": "18:00",
+   "title": "Joint Special Meeting City Council and Planning Commission",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2022/8/2312_A_Joint_Special_Meeting_City_Council_and_Planning_Commission_22-08-09_Special_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/e532cd32-ed5a-4833-be9c-22c9991fa874.pdf"
+   },
+   "folder": "2312_2022-08-09",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2298,
+   "committee": null,
+   "date": "2022-08-10",
+   "time": "18:00",
+   "title": "City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2022/8/2298_A_City_Council_22-08-10_Regular_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/73d8ac91-0404-4010-bf3f-1dbc804f9cb8.pdf"
+   },
+   "folder": "2298_2022-08-10",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 2
+   },
+   "lines": {}
+  },
+  {
+   "id": 2324,
+   "committee": null,
+   "date": "2022-08-17",
+   "time": "17:00",
+   "title": "Special City Council (BOARDS AND COMMISSIONS INTERVIEWS)",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2022/8/2324_A_Special_City_Council_22-08-17_Special_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/f5620d52-0a85-4def-8d27-5e237667098a.pdf"
+   },
+   "folder": "2324_2022-08-17",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2325,
+   "committee": null,
+   "date": "2022-08-17",
+   "time": "19:00",
+   "title": "Special City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2022/8/2325_A_Special_City_Council_22-08-17_Special_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/f2677a95-87bb-4211-8441-ac27f498571e.pdf"
+   },
+   "folder": "2325_2022-08-17",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2329,
+   "committee": null,
+   "date": "2022-08-30",
+   "time": "17:00",
+   "title": "Special City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2022/8/2329_A_Special_City_Council_22-08-30_Special_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/df1414c1-9b88-4dd0-87be-d5bccd51fa41.pdf"
+   },
+   "folder": "2329_2022-08-30",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2302,
+   "committee": null,
+   "date": "2022-09-14",
+   "time": "18:00",
+   "title": "City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2022/9/2302_A_City_Council_22-09-14_Regular_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/08957cae-6384-4fd9-9731-29781fb0ebfb.pdf"
+   },
+   "folder": "2302_2022-09-14",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 4
+   },
+   "lines": {}
+  },
+  {
+   "id": 2334,
+   "committee": null,
+   "date": "2022-09-20",
+   "time": "16:30",
+   "title": "Special City Council (BOARDS AND COMMISSIONS INTERVIEWS)",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2022/9/2334_A_Special_City_Council_22-09-20_Special_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/89d157d9-cef1-4217-b97d-ff104dd46481.pdf"
+   },
+   "folder": "2334_2022-09-20",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2352,
+   "committee": null,
+   "date": "2022-09-28",
+   "time": "16:30",
+   "title": "Special City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2022/9/2352_A_Special_City_Council_22-09-28_Special_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/9daafe05-82a1-47a6-87de-0cc5f8c26ec6.pdf"
+   },
+   "folder": "2352_2022-09-28",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2303,
+   "committee": null,
+   "date": "2022-09-28",
+   "time": "18:00",
+   "title": "City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2022/9/2303_A_City_Council_22-09-28_Regular_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/6ceb4630-b747-4650-9127-276e0513377c.pdf"
+   },
+   "folder": "2303_2022-09-28",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 3
+   },
+   "lines": {}
+  },
+  {
+   "id": 2356,
+   "committee": null,
+   "date": "2022-09-28",
+   "time": "18:01",
+   "title": "Joint Special Meeting City Council and Successor Agency",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2022/9/2356_A_Joint_Special_Meeting_City_Council_and_Successor_Agency_22-09-28_Special_Meeting_Agenda.pdf"
+   },
+   "folder": "2356_2022-09-28",
+   "agenda_text": "agenda.txt",
+   "minutes_text": null,
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2373,
+   "committee": null,
+   "date": "2022-10-12",
+   "time": "17:00",
+   "title": "Special City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2022/10/2373_A_Special_City_Council_22-10-12_Special_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/84fd614a-0012-4832-b2ad-ddb3c18e7660.pdf"
+   },
+   "folder": "2373_2022-10-12",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2309,
+   "committee": null,
+   "date": "2022-10-12",
+   "time": "18:00",
+   "title": "City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2022/10/2309_A_City_Council_22-10-12_Regular_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/f51df12d-fcb1-44d7-9f8b-a5935019ae76.pdf"
+   },
+   "folder": "2309_2022-10-12",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 2
+   },
+   "lines": {}
+  },
+  {
+   "id": 2374,
+   "committee": null,
+   "date": "2022-10-12",
+   "time": "18:01",
+   "title": "Joint Special Meeting City Council and Successor Agency",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2022/10/2374_A_Joint_Special_Meeting_City_Council_and_Successor_Agency_22-10-12_Special_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/6283ce50-711b-43a7-8252-569f05c0a3ee.pdf"
+   },
+   "folder": "2374_2022-10-12",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2330,
+   "committee": null,
+   "date": "2022-10-26",
+   "time": "18:00",
+   "title": "City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2022/10/2330_A_City_Council_22-10-26_Regular_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/8e69fb1f-fec1-4d48-99da-3a1280c9ff68.pdf"
+   },
+   "folder": "2330_2022-10-26",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2410,
+   "committee": null,
+   "date": "2022-11-09",
+   "time": "17:00",
+   "title": "Special City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2022/11/2410_A_Special_City_Council_22-11-09_Special_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/b949ebcf-9b20-4d25-bd15-3ff0ad136cae.pdf"
+   },
+   "folder": "2410_2022-11-09",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2331,
+   "committee": null,
+   "date": "2022-11-09",
+   "time": "18:00",
+   "title": "City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2022/11/2331_A_City_Council_22-11-09_Regular_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/f9816050-b8c9-4c61-ad05-e76025d39f46.pdf"
+   },
+   "folder": "2331_2022-11-09",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 7
+   },
+   "lines": {}
+  },
+  {
+   "id": 2388,
+   "committee": null,
+   "date": "2022-11-16",
+   "time": "18:00",
+   "title": "Special City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2022/11/2388_A_Special_City_Council_22-11-16_Special_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/1cd75f95-cd32-4c6a-a3e5-c6421c904f61.pdf"
+   },
+   "folder": "2388_2022-11-16",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2417,
+   "committee": null,
+   "date": "2022-12-05",
+   "time": "19:00",
+   "title": "Special City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2022/12/2417_A_Special_City_Council_22-12-05_Special_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/554aa7e1-b93e-458c-8323-05cb796abfa2.pdf"
+   },
+   "folder": "2417_2022-12-05",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2411,
+   "committee": null,
+   "date": "2022-12-13",
+   "time": "18:00",
+   "title": "Special City Council (COUNCIL REORGANIZATION)",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2022/12/2411_A_Special_City_Council_22-12-13_Special_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/f8cdbf0a-c92e-44ff-b1a9-5936cc93d7a8.pdf"
+   },
+   "folder": "2411_2022-12-13",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2418,
+   "committee": null,
+   "date": "2022-12-14",
+   "time": "18:00",
+   "title": "City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2022/12/2418_A_City_Council_22-12-14_Regular_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/538562e3-848c-4780-8d22-7be46a448a0c.pdf"
+   },
+   "folder": "2418_2022-12-14",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 3
+   },
+   "lines": {}
+  },
+  {
+   "id": 2430,
+   "committee": null,
+   "date": "2022-12-19",
+   "time": "16:00",
+   "title": "Special City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2022/12/2430_A_Special_City_Council_22-12-19_Special_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/31124e69-9cc5-4216-b07c-6d1c7fbba1de.pdf"
+   },
+   "folder": "2430_2022-12-19",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2403,
+   "committee": null,
+   "date": "2023-01-11",
+   "time": "18:00",
+   "title": "City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2023/1/2403_A_City_Council_23-01-11_Regular_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/36fc9578-84f0-432a-914b-dd333be0f82b.pdf"
+   },
+   "folder": "2403_2023-01-11",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 2
+   },
+   "lines": {}
+  },
+  {
+   "id": 2420,
+   "committee": null,
+   "date": "2023-01-17",
+   "time": "18:00",
+   "title": "Special City Council (Boards and Commissions Interviews)",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2023/1/2420_A_Special_City_Council_23-01-17_Special_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/e3de2847-f002-43d7-9c2d-eabbddfb7c73.pdf"
+   },
+   "folder": "2420_2023-01-17",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2421,
+   "committee": null,
+   "date": "2023-01-18",
+   "time": "18:00",
+   "title": "Special City Council (Boards and Commissions Interviews)",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2023/1/2421_A_Special_City_Council_23-01-18_Special_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/3d4df68c-5862-4286-a8ec-94b7f48b9084.pdf"
+   },
+   "folder": "2421_2023-01-18",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2405,
+   "committee": null,
+   "date": "2023-01-25",
+   "time": "18:00",
+   "title": "City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2023/1/2405_A_City_Council_23-01-25_Regular_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/a5a28094-4c5a-4c28-92ec-8d5be1bed11a.pdf"
+   },
+   "folder": "2405_2023-01-25",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 1
+   },
+   "lines": {}
+  },
+  {
+   "id": 2424,
+   "committee": null,
+   "date": "2023-02-08",
+   "time": "18:00",
+   "title": "City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2023/2/2424_A_City_Council_23-02-08_Regular_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/58f0f9b8-6b8a-4a53-8002-61fc5963e8f4.pdf"
+   },
+   "folder": "2424_2023-02-08",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 2
+   },
+   "lines": {}
+  },
+  {
+   "id": 2450,
+   "committee": null,
+   "date": "2023-02-11",
+   "time": "09:00",
+   "title": "Special City Council (CITY COUNCIL RETREAT)",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2023/2/2450_A_Special_City_Council_23-02-11_Special_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/31aa71b8-2771-4e8c-a29e-6212d9d332cc.pdf"
+   },
+   "folder": "2450_2023-02-11",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 1
+   },
+   "lines": {}
+  },
+  {
+   "id": 2461,
+   "committee": null,
+   "date": "2023-02-15",
+   "time": "16:30",
+   "title": "Special City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2023/2/2461_A_Special_City_Council_23-02-15_Special_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/14ae7833-4871-46dc-b310-c5d79fac1d84.pdf"
+   },
+   "folder": "2461_2023-02-15",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2462,
+   "committee": null,
+   "date": "2023-02-22",
+   "time": "18:00",
+   "title": "City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2023/2/2462_A_City_Council_23-02-22_Regular_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/b47eb1d5-b66a-46b3-bfc1-d535257cfa9d.pdf"
+   },
+   "folder": "2462_2023-02-22",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 3
+   },
+   "lines": {}
+  },
+  {
+   "id": 2463,
+   "committee": null,
+   "date": "2023-03-08",
+   "time": "18:00",
+   "title": "City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2023/3/2463_A_City_Council_23-03-08_Regular_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/118dd58e-755c-4104-a2b1-75476f3acb1c.pdf"
+   },
+   "folder": "2463_2023-03-08",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2477,
+   "committee": null,
+   "date": "2023-03-22",
+   "time": "17:00",
+   "title": "Special City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2023/3/2477_A_Special_City_Council_23-03-22_Special_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/3117e695-e7bf-4e1f-bedc-b655399f1996.pdf"
+   },
+   "folder": "2477_2023-03-22",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2464,
+   "committee": null,
+   "date": "2023-03-22",
+   "time": "18:00",
+   "title": "City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2023/3/2464_A_City_Council_23-03-22_Regular_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/e3d14242-e38b-4901-8d05-1342e36e6b02.pdf"
+   },
+   "folder": "2464_2023-03-22",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 1
+   },
+   "lines": {}
+  },
+  {
+   "id": 2479,
+   "committee": null,
+   "date": "2023-03-28",
+   "time": "17:00",
+   "title": "Special City Council (Boards and Commissions Interviews)",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2023/3/2479_A_Special_City_Council_23-03-28_Special_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/223f2cfb-4bad-470d-88dc-ef92e7d0e6db.pdf"
+   },
+   "folder": "2479_2023-03-28",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2484,
+   "committee": null,
+   "date": "2023-04-04",
+   "time": "17:00",
+   "title": "Special City Council (Boards and Commissions Interviews)",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2023/4/2484_A_Special_City_Council_23-04-04_Special_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/9ea9d3ef-a141-4ece-8590-bda435d8c645.pdf"
+   },
+   "folder": "2484_2023-04-04",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2483,
+   "committee": null,
+   "date": "2023-04-04",
+   "time": "18:00",
+   "title": "Special City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2023/4/2483_A_Special_City_Council_23-04-04_Special_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/30b01b84-5907-4c37-8d81-ee3bd6b14dbb.pdf"
+   },
+   "folder": "2483_2023-04-04",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2465,
+   "committee": null,
+   "date": "2023-04-12",
+   "time": "18:00",
+   "title": "City Council (Municipal Services Building, Council Chambers 33 Arroyo Drive, South San Francis)",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2023/4/2465_A_City_Council_23-04-12_Regular_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/90017782-0708-479b-b841-859e9c369e08.pdf"
+   },
+   "folder": "2465_2023-04-12",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 1
+   },
+   "lines": {}
+  },
+  {
+   "id": 2489,
+   "committee": null,
+   "date": "2023-04-19",
+   "time": "17:00",
+   "title": "Special City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2023/4/2489_A_Special_City_Council_23-04-19_Special_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/7a5fb937-4f49-4ab9-a5ae-a49ca98c97a1.pdf"
+   },
+   "folder": "2489_2023-04-19",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2500,
+   "committee": null,
+   "date": "2023-04-26",
+   "time": "18:00",
+   "title": "City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2023/4/2500_A_City_Council_23-04-26_Regular_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/fc1e7959-a51c-497c-93da-5575ca595f57.pdf"
+   },
+   "folder": "2500_2023-04-26",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2506,
+   "committee": null,
+   "date": "2023-05-10",
+   "time": "18:00",
+   "title": "City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2023/5/2506_A_City_Council_23-05-10_Regular_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/a53c8d8c-40dc-4e6f-891f-09258c24c657.pdf"
+   },
+   "folder": "2506_2023-05-10",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2508,
+   "committee": null,
+   "date": "2023-05-24",
+   "time": "18:00",
+   "title": "City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2023/5/2508_A_City_Council_23-05-24_Regular_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/c0e693e1-a4bf-4e6a-af81-92c106ac5512.pdf"
+   },
+   "folder": "2508_2023-05-24",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2533,
+   "committee": null,
+   "date": "2023-06-14",
+   "time": "18:00",
+   "title": "City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2023/6/2533_A_City_Council_23-06-14_Regular_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/89f6f710-db05-47a9-96ae-3e50f741888b.pdf"
+   },
+   "folder": "2533_2023-06-14",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 2
+   },
+   "lines": {}
+  },
+  {
+   "id": 2532,
+   "committee": null,
+   "date": "2023-06-16",
+   "time": "18:00",
+   "title": "Special City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2023/6/2532_A_Special_City_Council_23-06-16_Special_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/57c20fad-d220-47b1-a3bd-fb41a4a7e44e.pdf"
+   },
+   "folder": "2532_2023-06-16",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2510,
+   "committee": null,
+   "date": "2023-06-28",
+   "time": "18:00",
+   "title": "City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2023/6/2510_A_City_Council_23-06-28_Regular_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/16e085a3-3569-4f34-b952-dd50a9ffc845.pdf"
+   },
+   "folder": "2510_2023-06-28",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2512,
+   "committee": null,
+   "date": "2023-07-12",
+   "time": "18:00",
+   "title": "City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2023/7/2512_A_City_Council_23-07-12_Regular_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/4e042d08-a610-4a53-8532-e65f48dfa653.pdf"
+   },
+   "folder": "2512_2023-07-12",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2553,
+   "committee": null,
+   "date": "2023-07-19",
+   "time": "18:00",
+   "title": "Special City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2023/7/2553_A_Special_City_Council_23-07-19_Special_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/0bb5d2ce-2c4c-4178-b37d-0c5266b95123.pdf"
+   },
+   "folder": "2553_2023-07-19",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2511,
+   "committee": null,
+   "date": "2023-07-26",
+   "time": "18:00",
+   "title": "City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2023/7/2511_A_City_Council_23-07-26_Regular_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/3a25d7a3-6a7c-4528-bea7-1491cf828c58.pdf"
+   },
+   "folder": "2511_2023-07-26",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2570,
+   "committee": null,
+   "date": "2023-07-26",
+   "time": "18:01",
+   "title": "Joint Special Meeting City Council and Successor Agency",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2023/7/2570_A_Joint_Special_Meeting_City_Council_and_Successor_Agency_23-07-26_Special_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/2a996be6-8f39-43dd-94d8-867d25fcb6b9.pdf"
+   },
+   "folder": "2570_2023-07-26",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2515,
+   "committee": null,
+   "date": "2023-08-23",
+   "time": "18:00",
+   "title": "City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2023/8/2515_A_City_Council_23-08-23_Regular_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/233408de-dc70-4796-91c3-30ee0f476256.pdf"
+   },
+   "folder": "2515_2023-08-23",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "military equipment": 4,
+    "Assembly Bill 481": 4
+   },
+   "lines": {
+    "military equipment": [
+     "11. Report regarding a resolution approving the annual Military Equipment Report for the",
+     "11a. Resolution approving the annual Military Equipment Report for the South San",
+     "11. Report regarding Resolution No. 132-2023 approving the annual Military Equipment Report",
+     "2023 approving the annual Military Equipment Report for the South San Francisco Police Department"
+    ],
+    "Assembly Bill 481": [
+     "South San Francisco Police Department in compliance with Assembly Bill 481. (Adam",
+     "Francisco Police Department in compliance with Assembly Bill 481.",
+     "for the South San Francisco Police Department in compliance with Assembly Bill 481. (Adam",
+     "in compliance with Assembly Bill 481, by roll call vote: AYES: Councilmembers Addiego, Coleman,"
+    ]
+   }
+  },
+  {
+   "id": 2591,
+   "committee": null,
+   "date": "2023-08-29",
+   "time": "18:00",
+   "title": "Special City Council (Boards and Commissions Interviews)",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2023/8/2591_A_Special_City_Council_23-08-29_Special_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/3bac1a0a-1114-451e-b664-263c224824f6.pdf"
+   },
+   "folder": "2591_2023-08-29",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2592,
+   "committee": null,
+   "date": "2023-08-30",
+   "time": "18:40",
+   "title": "Special City Council (Boards and Commissions Interviews)",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2023/8/2592_A_Special_City_Council_23-08-30_Special_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/6be20d12-4ecb-4c82-9fee-10bcd74b08dc.pdf"
+   },
+   "folder": "2592_2023-08-30",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2516,
+   "committee": null,
+   "date": "2023-09-13",
+   "time": "18:00",
+   "title": "City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2023/9/2516_A_City_Council_23-09-13_Regular_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/a1ea86d8-c620-4741-b0b0-d873fc558f9f.pdf"
+   },
+   "folder": "2516_2023-09-13",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2600,
+   "committee": null,
+   "date": "2023-09-13",
+   "time": "18:01",
+   "title": "Joint Special Meeting City Council and Successor Agency",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2023/9/2600_A_Joint_Special_Meeting_City_Council_and_Successor_Agency_23-09-13_Special_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/86706a93-0d03-4500-a66c-34d1d501c330.pdf"
+   },
+   "folder": "2600_2023-09-13",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2517,
+   "committee": null,
+   "date": "2023-09-27",
+   "time": "18:30",
+   "title": "City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2023/9/2517_A_City_Council_23-09-27_Regular_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/61b40d54-9875-4a17-8186-eef38e87e8bc.pdf"
+   },
+   "folder": "2517_2023-09-27",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 2
+   },
+   "lines": {}
+  },
+  {
+   "id": 2603,
+   "committee": null,
+   "date": "2023-09-27",
+   "time": "18:31",
+   "title": "Joint Special Meeting City Council and Successor Agency",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2023/9/2603_A_Joint_Special_Meeting_City_Council_and_Successor_Agency_23-09-27_Special_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/6b5cad89-0898-40ca-8121-8679237cbcc6.pdf"
+   },
+   "folder": "2603_2023-09-27",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2514,
+   "committee": null,
+   "date": "2023-10-11",
+   "time": "18:30",
+   "title": "City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2023/10/2514_A_City_Council_23-10-11_Regular_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/271d1cfe-e738-4ac9-b78e-edeadd4aa87c.pdf"
+   },
+   "folder": "2514_2023-10-11",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2619,
+   "committee": null,
+   "date": "2023-10-23",
+   "time": "18:30",
+   "title": "Special City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2023/10/2619_A_Special_City_Council_23-10-23_Special_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/f672e37a-cba8-4cc3-9744-4b5b3854b26c.pdf"
+   },
+   "folder": "2619_2023-10-23",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2518,
+   "committee": null,
+   "date": "2023-10-25",
+   "time": "18:30",
+   "title": "City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2023/10/2518_A_City_Council_23-10-25_Regular_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/594bd20d-6d96-4afb-b10c-dbb817408571.pdf"
+   },
+   "folder": "2518_2023-10-25",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 2
+   },
+   "lines": {}
+  },
+  {
+   "id": 2574,
+   "committee": null,
+   "date": "2023-11-01",
+   "time": "18:30",
+   "title": "Special City Council (State of the City)",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2023/11/2574_A_Special_City_Council_23-11-01_Special_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/a3b19539-2179-4057-9132-8b3b1b1ce9fa.pdf"
+   },
+   "folder": "2574_2023-11-01",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2621,
+   "committee": null,
+   "date": "2023-11-08",
+   "time": "18:30",
+   "title": "City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2023/11/2621_A_City_Council_23-11-08_Regular_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/18386598-46ea-4ff2-add1-c6b61ab9850d.pdf"
+   },
+   "folder": "2621_2023-11-08",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 1
+   },
+   "lines": {}
+  },
+  {
+   "id": 2637,
+   "committee": null,
+   "date": "2023-11-21",
+   "time": "18:30",
+   "title": "Special City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2023/11/2637_A_Special_City_Council_23-11-21_Special_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/c888f806-74fc-4189-b6ed-15b7e545c325.pdf"
+   },
+   "folder": "2637_2023-11-21",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2634,
+   "committee": null,
+   "date": "2023-12-05",
+   "time": "18:30",
+   "title": "Special City Council (Council Reorganization Event)",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2023/12/2634_A_Special_City_Council_23-12-05_Special_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/bad0a7e9-8084-4ba4-bd1d-88214465b991.pdf"
+   },
+   "folder": "2634_2023-12-05",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2623,
+   "committee": null,
+   "date": "2023-12-13",
+   "time": "18:30",
+   "title": "City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2023/12/2623_A_City_Council_23-12-13_Regular_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/9cb8c516-c371-4809-81b2-706975e7d84e.pdf"
+   },
+   "folder": "2623_2023-12-13",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 3
+   },
+   "lines": {}
+  },
+  {
+   "id": 2659,
+   "committee": null,
+   "date": "2024-01-10",
+   "time": "18:30",
+   "title": "City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2024/1/2659_A_City_Council_24-01-10_Regular_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/26918ab2-6992-4dc7-a41b-b4feff55d397.pdf"
+   },
+   "folder": "2659_2024-01-10",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2660,
+   "committee": null,
+   "date": "2024-01-24",
+   "time": "18:30",
+   "title": "City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2024/1/2660_A_City_Council_24-01-24_Regular_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/e1126ba7-2447-4df5-9ff7-7e1a1466bf0b.pdf"
+   },
+   "folder": "2660_2024-01-24",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 1
+   },
+   "lines": {}
+  },
+  {
+   "id": 2638,
+   "committee": null,
+   "date": "2024-01-27",
+   "time": "09:00",
+   "title": "Special City Council (City Council Retreat)",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2024/1/2638_A_Special_City_Council_24-01-27_Special_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/9a6a2ed9-a1c8-492d-99ad-bcae27fe62a0.pdf"
+   },
+   "folder": "2638_2024-01-27",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 4
+   },
+   "lines": {}
+  },
+  {
+   "id": 2661,
+   "committee": null,
+   "date": "2024-02-14",
+   "time": "18:30",
+   "title": "City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2024/2/2661_A_City_Council_24-02-14_Regular_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/86ff04c0-2b9f-4fa0-94bc-6106aa0e74fb.pdf"
+   },
+   "folder": "2661_2024-02-14",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 1
+   },
+   "lines": {}
+  },
+  {
+   "id": 2670,
+   "committee": null,
+   "date": "2024-02-14",
+   "time": "18:31",
+   "title": "Joint Special Meeting City Council and Successor Agency",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2024/2/2670_A_Joint_Special_Meeting_City_Council_and_Successor_Agency_24-02-14_Special_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/3ce9e18b-72e8-4b95-b343-f570514074f4.pdf"
+   },
+   "folder": "2670_2024-02-14",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2672,
+   "committee": null,
+   "date": "2024-02-21",
+   "time": "18:30",
+   "title": "Special City Council (Boards and Commissions Interviews *NO AUDIO RECORDING DUE TO TECHNICAL DIFFICULT)",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2024/2/2672_A_Special_City_Council_24-02-21_Special_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/2ae543c6-b94a-41f6-b319-e094c08f2873.pdf"
+   },
+   "folder": "2672_2024-02-21",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2662,
+   "committee": null,
+   "date": "2024-02-28",
+   "time": "18:30",
+   "title": "City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2024/2/2662_A_City_Council_24-02-28_Regular_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/072371b9-dad7-4b0c-a631-0612e3d8654e.pdf"
+   },
+   "folder": "2662_2024-02-28",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 4
+   },
+   "lines": {}
+  },
+  {
+   "id": 2698,
+   "committee": null,
+   "date": "2024-03-13",
+   "time": "18:30",
+   "title": "City Council (Library Parks & Recreation Building, Council Chambers 901 Civic Campus Way, Sout)",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2024/3/2698_A_City_Council_24-03-13_Regular_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/d9718e0b-e25d-4e12-b2e2-42bd9f48154b.pdf"
+   },
+   "folder": "2698_2024-03-13",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 2
+   },
+   "lines": {}
+  },
+  {
+   "id": 2699,
+   "committee": null,
+   "date": "2024-03-27",
+   "time": "18:30",
+   "title": "City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2024/3/2699_A_City_Council_24-03-27_Regular_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/994e04ab-e91c-4437-b52e-d0b3c763949d.pdf"
+   },
+   "folder": "2699_2024-03-27",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2700,
+   "committee": null,
+   "date": "2024-04-10",
+   "time": "18:30",
+   "title": "City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2024/4/2700_A_City_Council_24-04-10_Regular_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/8cf24532-34d8-4eba-a3e6-6af4798aabcc.pdf"
+   },
+   "folder": "2700_2024-04-10",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "military equipment": 4,
+    "Assembly Bill 481": 4,
+    "unmanned": 3,
+    "drone": 2
+   },
+   "lines": {
+    "military equipment": [
+     "9. Report regarding a resolution approving the 2023 Military Equipment Annual Report",
+     "9a. Resolution approving the 2023 Military Equipment Annual Report for the South San",
+     "9. Report regarding Resolution No. 61-2024 approving the 2023 Military Equipment Annual",
+     "61-2024 approving the 2023 Military Equipment Annual Report for the South San Francisco Police"
+    ],
+    "Assembly Bill 481": [
+     "for the South San Francisco Police Department in compliance with Assembly Bill 481",
+     "Francisco Police Department in compliance with Assembly Bill 481",
+     "Report for the South San Francisco Police Department in compliance with Assembly Bill 481",
+     "Department in compliance with Assembly Bill 481, by roll call vote: AYES: Councilmember,"
+    ],
+    "unmanned": [
+     "Forfeiture Funds to purchase Unmanned Aerial Systems in conjunction with Axon Air",
+     "purchase Unmanned Aerial Systems in conjunction with Axon Air",
+     "Forfeiture Funds to purchase Unmanned Aerial Systems in conjunction with Axon Air (Scott"
+    ],
+    "drone": [
+     "of equipment and purchase of the drone. Captain Plank provided clarification of the current use of",
+     "equipment and overview of the drone purchase."
+    ]
+   }
+  },
+  {
+   "id": 2738,
+   "committee": null,
+   "date": "2024-04-10",
+   "time": "18:31",
+   "title": "Special City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2024/4/2738_A_Special_City_Council_24-04-10_Special_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/eb20abd9-b1c9-437f-91bb-d7d2c3f7cf2a.pdf"
+   },
+   "folder": "2738_2024-04-10",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2744,
+   "committee": null,
+   "date": "2024-04-24",
+   "time": "18:30",
+   "title": "City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2024/4/2744_A_City_Council_24-04-24_Regular_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/d1ad2435-3d97-4557-8569-13cba42485e7.pdf"
+   },
+   "folder": "2744_2024-04-24",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2702,
+   "committee": null,
+   "date": "2024-05-08",
+   "time": "18:30",
+   "title": "City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2024/5/2702_A_City_Council_24-05-08_Regular_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/8c0bdda6-a494-44d2-af0a-915c7796f027.pdf"
+   },
+   "folder": "2702_2024-05-08",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 2
+   },
+   "lines": {}
+  },
+  {
+   "id": 2766,
+   "committee": null,
+   "date": "2024-05-17",
+   "time": "16:30",
+   "title": "Special City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2024/5/2766_A_Special_City_Council_24-05-17_Special_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/703b8ec1-b2e5-466a-924e-54b7e4e1e9a3.pdf"
+   },
+   "folder": "2766_2024-05-17",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2706,
+   "committee": null,
+   "date": "2024-05-22",
+   "time": "18:30",
+   "title": "City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2024/5/2706_A_City_Council_24-05-22_Regular_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/f47ea151-aeb6-4ac8-a8d2-3183e90d456c.pdf"
+   },
+   "folder": "2706_2024-05-22",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 1
+   },
+   "lines": {}
+  },
+  {
+   "id": 2708,
+   "committee": null,
+   "date": "2024-06-12",
+   "time": "18:30",
+   "title": "City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2024/6/2708_A_City_Council_24-06-12_Regular_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/4d00dd94-7702-4428-9380-218413c96768.pdf"
+   },
+   "folder": "2708_2024-06-12",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "complaint": 1,
+    "concern": 1
+   },
+   "lines": {}
+  },
+  {
+   "id": 2710,
+   "committee": null,
+   "date": "2024-06-26",
+   "time": "18:30",
+   "title": "City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2024/6/2710_A_City_Council_24-06-26_Regular_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/114fcc8b-2287-4d51-b55c-017c22ad6d61.pdf"
+   },
+   "folder": "2710_2024-06-26",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 2
+   },
+   "lines": {}
+  },
+  {
+   "id": 2778,
+   "committee": null,
+   "date": "2024-07-24",
+   "time": "18:30",
+   "title": "City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2024/7/2778_A_City_Council_24-07-24_Regular_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/4a198f6e-76cd-403a-95ab-f16c2a1ef49c.pdf"
+   },
+   "folder": "2778_2024-07-24",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 3
+   },
+   "lines": {}
+  },
+  {
+   "id": 2784,
+   "committee": null,
+   "date": "2024-08-14",
+   "time": "18:30",
+   "title": "City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2024/8/2784_A_City_Council_24-08-14_Regular_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/369a6564-8ed5-44f9-aa65-c347d327d15c.pdf"
+   },
+   "folder": "2784_2024-08-14",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 3
+   },
+   "lines": {}
+  },
+  {
+   "id": 2830,
+   "committee": null,
+   "date": "2024-08-27",
+   "time": "18:30",
+   "title": "Special City Council (Boards and Commissions Interviews)",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2024/8/2830_A_Special_City_Council_24-08-27_Special_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/6925233e-920d-420f-bf73-8926911911a4.pdf"
+   },
+   "folder": "2830_2024-08-27",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2785,
+   "committee": null,
+   "date": "2024-08-28",
+   "time": "18:30",
+   "title": "City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2024/8/2785_A_City_Council_24-08-28_Regular_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/cc1fbbde-daa3-4e53-a038-33329a4f51ba.pdf"
+   },
+   "folder": "2785_2024-08-28",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 1
+   },
+   "lines": {}
+  },
+  {
+   "id": 2835,
+   "committee": null,
+   "date": "2024-09-11",
+   "time": "18:30",
+   "title": "City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2024/9/2835_A_City_Council_24-09-11_Regular_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/e7873dfa-54d1-46d9-a143-ed84ac54a839.pdf"
+   },
+   "folder": "2835_2024-09-11",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 2
+   },
+   "lines": {}
+  },
+  {
+   "id": 2836,
+   "committee": null,
+   "date": "2024-09-25",
+   "time": "18:30",
+   "title": "City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2024/9/2836_A_City_Council_24-09-25_Regular_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/c78b61d4-a6f2-4af3-b4ca-afa0b1cddec9.pdf"
+   },
+   "folder": "2836_2024-09-25",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 1
+   },
+   "lines": {}
+  },
+  {
+   "id": 2865,
+   "committee": null,
+   "date": "2024-10-01",
+   "time": "18:30",
+   "title": "Special City Council (STATE OF THE CITY)",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2024/10/2865_A_Special_City_Council_24-10-01_Special_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/524c7d0d-bd19-4dbd-ae52-abc828c3f54b.pdf"
+   },
+   "folder": "2865_2024-10-01",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2840,
+   "committee": null,
+   "date": "2024-10-09",
+   "time": "18:30",
+   "title": "City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2024/10/2840_A_City_Council_24-10-09_Regular_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/8a109220-1e9a-428c-832a-6acadaef93be.pdf"
+   },
+   "folder": "2840_2024-10-09",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2841,
+   "committee": null,
+   "date": "2024-10-23",
+   "time": "18:30",
+   "title": "City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2024/10/2841_A_City_Council_24-10-23_Regular_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/1a1fc69c-061d-48b7-b3eb-c485b1f598da.pdf"
+   },
+   "folder": "2841_2024-10-23",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2875,
+   "committee": null,
+   "date": "2024-11-13",
+   "time": "18:30",
+   "title": "City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2024/11/2875_A_City_Council_24-11-13_Regular_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/896450d4-5c57-40bf-8160-f9e8b5eb8b28.pdf"
+   },
+   "folder": "2875_2024-11-13",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2867,
+   "committee": null,
+   "date": "2024-12-10",
+   "time": "18:30",
+   "title": "Special City Council (COUNCIL REORGANIZATION EVENT)",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2024/12/2867_A_Special_City_Council_24-12-10_Special_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/ac164063-8b2e-4027-9fdb-abe4facd4dc1.pdf"
+   },
+   "folder": "2867_2024-12-10",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2945,
+   "committee": null,
+   "date": "2024-12-11",
+   "time": "18:30",
+   "title": "City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2024/12/2945_A_City_Council_24-12-11_Regular_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/1b8dd22d-b924-4449-9945-da7eedeee607.pdf"
+   },
+   "folder": "2945_2024-12-11",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 1
+   },
+   "lines": {}
+  },
+  {
+   "id": 2877,
+   "committee": null,
+   "date": "2025-01-08",
+   "time": "18:30",
+   "title": "City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2025/1/2877_A_City_Council_25-01-08_Regular_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/3a6d9648-67be-4623-a027-ef4d5c294aaa.pdf"
+   },
+   "folder": "2877_2025-01-08",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "drone": 3
+   },
+   "lines": {
+    "drone": [
+     "3. Presentation on new Police Department Drone Program. (Chris Devan, Police",
+     "3. Presentation on the new Police Department Drone Program. (Chris Devan, Police",
+     "and community of the Drone Program. The Council engaged in questions and discussions and"
+    ]
+   }
+  },
+  {
+   "id": 2876,
+   "committee": null,
+   "date": "2025-01-22",
+   "time": "18:30",
+   "title": "City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2025/1/2876_A_City_Council_25-01-22_Regular_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/3f3fe4dd-4dbf-4208-b092-3854e2c5ca5e.pdf"
+   },
+   "folder": "2876_2025-01-22",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2988,
+   "committee": null,
+   "date": "2025-02-08",
+   "time": "08:30",
+   "title": "Special City Council (City Council Retreat)",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2025/2/2988_A_Special_City_Council_25-02-08_Special_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/9b98b3ef-f949-4e81-a2e4-5675f805a68a.pdf"
+   },
+   "folder": "2988_2025-02-08",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "complaint": 1,
+    "concern": 2
+   },
+   "lines": {}
+  },
+  {
+   "id": 2972,
+   "committee": null,
+   "date": "2025-02-11",
+   "time": "18:30",
+   "title": "Special City Council (Boards and Commissions Interviews)",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2025/2/2972_A_Special_City_Council_25-02-11_Special_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/e540fc63-1589-4242-a2e4-e5a49ae2106d.pdf"
+   },
+   "folder": "2972_2025-02-11",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2880,
+   "committee": null,
+   "date": "2025-02-12",
+   "time": "18:30",
+   "title": "City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2025/2/2880_A_City_Council_25-02-12_Regular_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/1771ff56-6ef7-4657-a054-65d0d31aa1a8.pdf"
+   },
+   "folder": "2880_2025-02-12",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2881,
+   "committee": null,
+   "date": "2025-02-26",
+   "time": "18:30",
+   "title": "City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2025/2/2881_A_City_Council_25-02-26_Regular_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/29230e8d-b554-4964-85eb-9c4e84cc8034.pdf"
+   },
+   "folder": "2881_2025-02-26",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 2
+   },
+   "lines": {}
+  },
+  {
+   "id": 2882,
+   "committee": null,
+   "date": "2025-03-12",
+   "time": "18:30",
+   "title": "City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2025/3/2882_A_City_Council_25-03-12_Regular_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/4597d5e0-a6e5-4b0d-8b73-b5a1727046c6.pdf"
+   },
+   "folder": "2882_2025-03-12",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2883,
+   "committee": null,
+   "date": "2025-03-26",
+   "time": "18:30",
+   "title": "City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2025/3/2883_A_City_Council_25-03-26_Regular_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/d39ea060-3283-4b2c-8ff9-28eac95aac49.pdf"
+   },
+   "folder": "2883_2025-03-26",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 3026,
+   "committee": null,
+   "date": "2025-04-01",
+   "time": "18:30",
+   "title": "Special City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2025/4/3026_A_Special_City_Council_25-04-01_Special_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/f1ff1bc3-b8fa-4772-bf7d-9d443cca6d84.pdf"
+   },
+   "folder": "3026_2025-04-01",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 1
+   },
+   "lines": {}
+  },
+  {
+   "id": 2884,
+   "committee": null,
+   "date": "2025-04-09",
+   "time": "18:30",
+   "title": "City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2025/4/2884_A_City_Council_25-04-09_Regular_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/8c64e2a6-1ebc-41b1-b198-29f3fdb08d8b.pdf"
+   },
+   "folder": "2884_2025-04-09",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "military equipment": 3,
+    "Assembly Bill 481": 3
+   },
+   "lines": {
+    "military equipment": [
+     "9. Report regarding a resolution approving the 2024 Military Equipment Annual Report",
+     "9a. Resolution approving the 2024 Annual Military Equipment Report for the South San",
+     "9. Report regarding Resolution No. 38-2025 approving the 2024 Military Equipment Annual"
+    ],
+    "Assembly Bill 481": [
+     "for the South San Francisco Police Department in compliance with Assembly Bill 481.",
+     "Francisco Police Department in compliance with Assembly Bill 481.",
+     "Report for the South San Francisco Police Department in compliance with Assembly Bill 481. (Adam Plank, Police Captain)"
+    ]
+   }
+  },
+  {
+   "id": 3027,
+   "committee": null,
+   "date": "2025-04-29",
+   "time": "18:30",
+   "title": "Special City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2025/4/3027_A_Special_City_Council_25-04-29_Special_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/c7bd29d0-d91f-40a6-9930-52c0a50027b0.pdf"
+   },
+   "folder": "3027_2025-04-29",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 3041,
+   "committee": null,
+   "date": "2025-04-30",
+   "time": "18:30",
+   "title": "Special City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2025/4/3041_A_Special_City_Council_25-04-30_Special_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/fabfa3e7-a78f-4b5d-ba8c-a954558a0ad6.pdf"
+   },
+   "folder": "3041_2025-04-30",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2886,
+   "committee": null,
+   "date": "2025-05-14",
+   "time": "18:30",
+   "title": "City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2025/5/2886_A_City_Council_25-05-14_Regular_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/f6c47066-1a88-4d58-852a-224e3effe79b.pdf"
+   },
+   "folder": "2886_2025-05-14",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 2
+   },
+   "lines": {}
+  },
+  {
+   "id": 3055,
+   "committee": null,
+   "date": "2025-05-27",
+   "time": "18:30",
+   "title": "Special City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2025/5/3055_A_Special_City_Council_25-05-27_Special_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/f9b32eff-b4da-4e02-8a74-7cddddef87f8.pdf"
+   },
+   "folder": "3055_2025-05-27",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2887,
+   "committee": null,
+   "date": "2025-05-28",
+   "time": "18:30",
+   "title": "City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2025/5/2887_A_City_Council_25-05-28_Regular_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/47d16df9-a990-47ad-bbc2-a8996292a24b.pdf"
+   },
+   "folder": "2887_2025-05-28",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "drone": 1,
+    "concern": 2
+   },
+   "lines": {
+    "drone": [
+     "first responders. He discussed the importance of expanding our drone program and adding a mental"
+    ]
+   }
+  },
+  {
+   "id": 2888,
+   "committee": null,
+   "date": "2025-06-11",
+   "time": "18:30",
+   "title": "City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2025/6/2888_A_City_Council_25-06-11_Regular_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/bcd18ee7-baf8-4c23-b1cd-efae0b8f9d23.pdf"
+   },
+   "folder": "2888_2025-06-11",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2889,
+   "committee": null,
+   "date": "2025-06-25",
+   "time": "18:30",
+   "title": "City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2025/6/2889_A_City_Council_25-06-25_Regular_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/1b87bf49-afad-45cf-85da-a2115e113f46.pdf"
+   },
+   "folder": "2889_2025-06-25",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2896,
+   "committee": null,
+   "date": "2025-07-09",
+   "time": "18:30",
+   "title": "City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2025/7/2896_A_City_Council_25-07-09_Regular_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/8bff7021-c7c5-4c6a-a6b0-c2acd79b86d4.pdf"
+   },
+   "folder": "2896_2025-07-09",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "drone": 5,
+    "unmanned": 4
+   },
+   "lines": {
+    "drone": [
+     "Systems with Drone as a First Responder technology in conjunction with Axon Air for",
+     "Drone as a First Responder technology in conjunction with Axon Air for a five-year",
+     "Mayor Flores expressed his desire to explore drone detection programs to address the issue of",
+     "Systems with Drone as a First Responder technology in conjunction with Axon Air for a",
+     "the purchase of additional Unmanned Aircraft Systems with Drone as a First Responder"
+    ],
+    "unmanned": [
+     "with Axon Enterprises, Inc., for the purchase of additional Unmanned Aircraft",
+     "Enterprises, Inc., for the purchase of additional Unmanned Aircraft Systems with",
+     "agreement with Axon Enterprises, Inc., for the purchase of additional Unmanned Aircraft",
+     "the purchase of additional Unmanned Aircraft Systems with Drone as a First Responder"
+    ]
+   }
+  },
+  {
+   "id": 3052,
+   "committee": null,
+   "date": "2025-07-15",
+   "time": "18:30",
+   "title": "Special City Council (Boards and Commissions Interviews)",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2025/7/3052_A_Special_City_Council_25-07-15_Special_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/34b2d841-c76c-4263-8866-e3ac1097fd3d.pdf"
+   },
+   "folder": "3052_2025-07-15",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 2
+   },
+   "lines": {}
+  },
+  {
+   "id": 2899,
+   "committee": null,
+   "date": "2025-08-13",
+   "time": "18:30",
+   "title": "City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2025/8/2899_A_City_Council_25-08-13_Regular_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/825069cc-1464-41c3-bae6-ae4acd04bb61.pdf"
+   },
+   "folder": "2899_2025-08-13",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 1
+   },
+   "lines": {}
+  },
+  {
+   "id": 2900,
+   "committee": null,
+   "date": "2025-08-27",
+   "time": "18:30",
+   "title": "City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2025/8/2900_A_City_Council_25-08-27_Regular_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/c3074abf-2eb8-4842-9876-1a8af8ad2e9a.pdf"
+   },
+   "folder": "2900_2025-08-27",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 3111,
+   "committee": null,
+   "date": "2025-09-05",
+   "time": "08:30",
+   "title": "Special City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2025/9/3111_A_Special_City_Council_25-09-05_Special_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/e4606b6d-5b39-4e89-b475-5b5af3a472a6.pdf"
+   },
+   "folder": "3111_2025-09-05",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2903,
+   "committee": null,
+   "date": "2025-09-10",
+   "time": "18:30",
+   "title": "City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2025/9/2903_A_City_Council_25-09-10_Regular_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/c84cf7ae-dc06-47a7-8b81-9343977ad9e9.pdf"
+   },
+   "folder": "2903_2025-09-10",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2902,
+   "committee": null,
+   "date": "2025-09-24",
+   "time": "18:30",
+   "title": "City Council (Shinagawa Prince Hotel, 10-30 Takanawa 4-chome, Minato-ku Tokyo, 108-8611 Japan)",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2025/9/2902_A_City_Council_25-09-24_Regular_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/e110bf85-7090-4005-b6c6-33ab367a0c06.pdf"
+   },
+   "folder": "2902_2025-09-24",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 3121,
+   "committee": null,
+   "date": "2025-10-04",
+   "time": "13:00",
+   "title": "Special City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2025/10/3121_A_Special_City_Council_25-10-04_Special_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/abf7a0d7-739a-4644-a35f-31d8629517fc.pdf"
+   },
+   "folder": "3121_2025-10-04",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 3122,
+   "committee": null,
+   "date": "2025-10-18",
+   "time": "09:00",
+   "title": "Special City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2025/10/3122_A_Special_City_Council_25-10-18_Special_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/59fbf7b2-1e39-41c5-b2a8-7a236ebbfedb.pdf"
+   },
+   "folder": "3122_2025-10-18",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2906,
+   "committee": null,
+   "date": "2025-10-22",
+   "time": "18:30",
+   "title": "City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2025/10/2906_A_City_Council_25-10-22_Regular_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/506c2dd5-a78e-4563-85db-d8422843227e.pdf"
+   },
+   "folder": "2906_2025-10-22",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 5
+   },
+   "lines": {}
+  },
+  {
+   "id": 3135,
+   "committee": null,
+   "date": "2025-10-28",
+   "time": "18:15",
+   "title": "Special City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2025/10/3135_A_Special_City_Council_25-10-28_Special_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/45d652ac-2b47-45c5-9fa1-e0c920d9331f.pdf"
+   },
+   "folder": "3135_2025-10-28",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 3134,
+   "committee": null,
+   "date": "2025-10-29",
+   "time": "18:30",
+   "title": "Special City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2025/10/3134_A_Special_City_Council_25-10-29_Special_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/6de83729-0ef7-40d2-872b-667b47fcf7c8.pdf"
+   },
+   "folder": "3134_2025-10-29",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 3141,
+   "committee": null,
+   "date": "2025-11-03",
+   "time": "18:30",
+   "title": "Special City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2025/11/3141_A_Special_City_Council_25-11-03_Special_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/8a6d2373-7a9d-4b28-a13d-42436ecff044.pdf"
+   },
+   "folder": "3141_2025-11-03",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2908,
+   "committee": null,
+   "date": "2025-11-12",
+   "time": "18:30",
+   "title": "City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2025/11/2908_A_City_Council_25-11-12_Regular_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/fa802141-4a51-49a7-9674-d0ce12efd287.pdf"
+   },
+   "folder": "2908_2025-11-12",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "drone": 1
+   },
+   "lines": {
+    "drone": [
+     "department’s new drone and Star Chase tracking system enabled officers to safely locate and"
+    ]
+   }
+  },
+  {
+   "id": 3125,
+   "committee": null,
+   "date": "2025-11-13",
+   "time": "11:30",
+   "title": "Special City Council (STATE OF THE CITY)",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2025/11/3125_A_Special_City_Council_25-11-13_Special_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/c934a12e-0f82-4fba-a745-9b5fb0fe501f.pdf"
+   },
+   "folder": "3125_2025-11-13",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2909,
+   "committee": null,
+   "date": "2025-11-26",
+   "time": "18:30",
+   "title": "City Council (CANCELED)",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2025/11/2909_A_City_Council_25-11-26_Regular_Meeting_Agenda.pdf"
+   },
+   "folder": "2909_2025-11-26",
+   "agenda_text": "agenda.txt",
+   "minutes_text": null,
+   "counted": false,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 3152,
+   "committee": null,
+   "date": "2025-12-09",
+   "time": "18:30",
+   "title": "Special City Council (Council Reorganization Event)",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2025/12/3152_A_Special_City_Council_25-12-09_Special_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/e13102b0-e6a5-4b6e-b143-91e21455b2f1.pdf"
+   },
+   "folder": "3152_2025-12-09",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 2911,
+   "committee": null,
+   "date": "2025-12-10",
+   "time": "18:30",
+   "title": "City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2025/12/2911_A_City_Council_25-12-10_Regular_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/4a5fd875-be8a-4ef5-ae72-02db1bec9a77.pdf"
+   },
+   "folder": "2911_2025-12-10",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 3165,
+   "committee": null,
+   "date": "2025-12-16",
+   "time": "18:30",
+   "title": "Special City Council (Boards and Commissions Interviews)",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2025/12/3165_A_Special_City_Council_25-12-16_Special_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/bcfd2093-996d-43d4-a912-75fddb8a5853.pdf"
+   },
+   "folder": "3165_2025-12-16",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 3170,
+   "committee": null,
+   "date": "2026-01-14",
+   "time": "18:30",
+   "title": "City Council (Godfrey Hotel 505 Washington Street, Boston, Massachusetts, 02111)",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2026/1/3170_A_City_Council_26-01-14_Regular_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/2eca89bd-02b0-48dc-8778-7c8706200a19.pdf"
+   },
+   "folder": "3170_2026-01-14",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 3220,
+   "committee": null,
+   "date": "2026-01-24",
+   "time": "08:30",
+   "title": "Special City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2026/1/3220_A_Special_City_Council_26-01-24_Special_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/b3eb684f-0f0f-4de8-bcbc-32f0820d0c50.pdf"
+   },
+   "folder": "3220_2026-01-24",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 1
+   },
+   "lines": {}
+  },
+  {
+   "id": 3171,
+   "committee": null,
+   "date": "2026-01-28",
+   "time": "18:30",
+   "title": "City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2026/1/3171_A_City_Council_26-01-28_Regular_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/bb4e851c-5d81-4ce8-9095-23b10f1aac97.pdf"
+   },
+   "folder": "3171_2026-01-28",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 3
+   },
+   "lines": {}
+  },
+  {
+   "id": 3228,
+   "committee": null,
+   "date": "2026-02-04",
+   "time": "18:30",
+   "title": "Special City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2026/2/3228_A_Special_City_Council_26-02-04_Special_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/3df93d1e-2278-4a5b-8377-a1abac776576.pdf"
+   },
+   "folder": "3228_2026-02-04",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "drone": 3,
+    "concern": 3
+   },
+   "lines": {
+    "drone": [
+     "the police department’s drone program and approving Budget Amendment Number",
+     "San Mateo County to support and enhance the Police Department’s drone program",
+     "police department’s drone program and approving Budget Amendment Number 26.055 to"
+    ]
+   }
+  },
+  {
+   "id": 3173,
+   "committee": null,
+   "date": "2026-02-25",
+   "time": "18:30",
+   "title": "City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2026/2/3173_A_City_Council_26-02-25_Regular_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/713c732c-5086-4877-9713-442b38241426.pdf"
+   },
+   "folder": "3173_2026-02-25",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 2
+   },
+   "lines": {}
+  },
+  {
+   "id": 3174,
+   "committee": null,
+   "date": "2026-03-11",
+   "time": "18:30",
+   "title": "City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2026/3/3174_A_City_Council_26-03-11_Regular_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/438e3e8d-1bc8-4654-8d06-ed1f68ac21f9.pdf"
+   },
+   "folder": "3174_2026-03-11",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 2
+   },
+   "lines": {}
+  },
+  {
+   "id": 3246,
+   "committee": null,
+   "date": "2026-03-18",
+   "time": "18:30",
+   "title": "Special City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2026/3/3246_A_Special_City_Council_26-03-18_Special_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/238da67e-e1eb-47e8-9039-673fcc41078b.pdf"
+   },
+   "folder": "3246_2026-03-18",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 1
+   },
+   "lines": {}
+  },
+  {
+   "id": 3175,
+   "committee": null,
+   "date": "2026-03-25",
+   "time": "18:30",
+   "title": "City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2026/3/3175_A_City_Council_26-03-25_Regular_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/7736ca99-8830-4da3-8db8-c40a9bac4e40.pdf"
+   },
+   "folder": "3175_2026-03-25",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 2
+   },
+   "lines": {}
+  },
+  {
+   "id": 3265,
+   "committee": null,
+   "date": "2026-03-31",
+   "time": "18:30",
+   "title": "Special City Council (Boards and Commissions Interviews)",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2026/3/3265_A_Special_City_Council_26-03-31_Special_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/0f4e0576-b22b-4dad-a074-99b380a104ca.pdf"
+   },
+   "folder": "3265_2026-03-31",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 3176,
+   "committee": null,
+   "date": "2026-04-08",
+   "time": "18:30",
+   "title": "City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2026/4/3176_A_City_Council_26-04-08_Regular_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/7244581d-dc6a-4f84-b389-889679f9ccd1.pdf"
+   },
+   "folder": "3176_2026-04-08",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 2
+   },
+   "lines": {}
+  },
+  {
+   "id": 3177,
+   "committee": null,
+   "date": "2026-04-22",
+   "time": "18:30",
+   "title": "City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2026/4/3177_A_City_Council_26-04-22_Regular_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/84d4741d-0544-476d-8cad-abfe119c3f0c.pdf"
+   },
+   "folder": "3177_2026-04-22",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 5
+   },
+   "lines": {}
+  },
+  {
+   "id": 3187,
+   "committee": null,
+   "date": "2026-05-13",
+   "time": "18:30",
+   "title": "City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2026/5/3187_A_City_Council_26-05-13_Regular_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/9b751c5b-ef19-44bd-80e6-47f464f41ce2.pdf"
+   },
+   "folder": "3187_2026-05-13",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 3189,
+   "committee": null,
+   "date": "2026-05-27",
+   "time": "18:30",
+   "title": "City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2026/5/3189_A_City_Council_26-05-27_Regular_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/cd547464-19a0-4a99-ad5d-d1e9319d04c8.pdf"
+   },
+   "folder": "3189_2026-05-27",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "complaint": 1,
+    "concern": 1
+   },
+   "lines": {}
+  },
+  {
+   "id": 3190,
+   "committee": null,
+   "date": "2026-06-10",
+   "time": "18:30",
+   "title": "City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2026/6/3190_A_City_Council_26-06-10_Regular_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/52b2706f-2468-4f3a-b34c-658c1ba2fece.pdf"
+   },
+   "folder": "3190_2026-06-10",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "military equipment": 3,
+    "Assembly Bill 481": 3
+   },
+   "lines": {
+    "military equipment": [
+     "15. Report regarding a resolution approving the 2025 Military Equipment Annual Report",
+     "15a. Resolution approving the 2025 Annual Military Equipment Report for the South San",
+     "15. Report regarding Resolution No. 76-2026 approving the 2025 Military Equipment Annual"
+    ],
+    "Assembly Bill 481": [
+     "for the South San Francisco Police Department in compliance with Assembly Bill 481.",
+     "Francisco Police Department in compliance with Assembly Bill 481.",
+     "Report for the South San Francisco Police Department in compliance with Assembly Bill 481."
+    ]
+   }
+  },
+  {
+   "id": 3310,
+   "committee": null,
+   "date": "2026-06-10",
+   "time": "18:31",
+   "title": "Special City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2026/6/3310_A_Special_City_Council_26-06-10_Special_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/9b1123f2-d5c6-4f0c-8300-f92c485372e8.pdf"
+   },
+   "folder": "3310_2026-06-10",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 3192,
+   "committee": null,
+   "date": "2026-07-08",
+   "time": "18:30",
+   "title": "City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2026/7/3192_A_City_Council_26-07-08_Regular_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/bb0a22da-7d33-4ba3-a374-4f25d59d0be3.pdf"
+   },
+   "folder": "3192_2026-07-08",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 3324,
+   "committee": null,
+   "date": "2026-07-13",
+   "time": "18:30",
+   "title": "Special City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2026/7/3324_A_Special_City_Council_26-07-13_Special_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/ae675af2-674c-4373-800c-54d924c8d87a.pdf"
+   },
+   "folder": "3324_2026-07-13",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 3329,
+   "committee": null,
+   "date": "2026-07-20",
+   "time": "18:30",
+   "title": "Special City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2026/7/3329_A_Special_City_Council_26-07-20_Special_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/64a8fa82-a665-4663-bda8-e44394c3a476.pdf"
+   },
+   "folder": "3329_2026-07-20",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 3195,
+   "committee": null,
+   "date": "2026-08-12",
+   "time": "18:30",
+   "title": "City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2026/8/3195_A_City_Council_26-08-12_Regular_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/39258967-350c-4bce-9505-b53d4edab4d9.pdf"
+   },
+   "folder": "3195_2026-08-12",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "drone": 1
+   },
+   "lines": {
+    "drone": [
+     "and the Bay Trail, and noted the city’s work with drones."
+    ]
+   }
+  },
+  {
+   "id": 3344,
+   "committee": null,
+   "date": "2026-08-13",
+   "time": "13:00",
+   "title": "Special City Council (Notice of a Special Meeting of Multiagency Significance Pursuant to Gov’t Code S)",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2026/8/3344_A_Special_City_Council_26-08-13_Special_Meeting_Agenda.pdf"
+   },
+   "folder": "3344_2026-08-13",
+   "agenda_text": "agenda.txt",
+   "minutes_text": null,
+   "counted": true,
+   "hits": {
+    "concern": 1
+   },
+   "lines": {}
+  },
+  {
+   "id": 3347,
+   "committee": null,
+   "date": "2026-08-19",
+   "time": "18:00",
+   "title": "Special City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2026/8/3347_A_Special_City_Council_26-08-19_Special_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/992126bc-3c86-438c-b1e9-4d39bdbf9b1f.pdf"
+   },
+   "folder": "3347_2026-08-19",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 3196,
+   "committee": null,
+   "date": "2026-08-26",
+   "time": "18:30",
+   "title": "City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2026/8/3196_A_City_Council_26-08-26_Regular_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/b609e3f7-c02e-456a-a154-2f92566f86e6.pdf"
+   },
+   "folder": "3196_2026-08-26",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "drone": 2,
+    "concern": 1
+   },
+   "lines": {
+    "drone": [
+     "expansion plans. He highlighted Zipline’s work in drone delivery and expressed appreciation for",
+     "regarding the integrated technology and services, including body-worn cameras, drones, AI"
+    ]
+   }
+  },
+  {
+   "id": 3197,
+   "committee": null,
+   "date": "2026-09-09",
+   "time": "18:30",
+   "title": "City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2026/9/3197_A_City_Council_26-09-09_Regular_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/6972b071-f18d-4323-ab01-b340aa2d174b.pdf"
+   },
+   "folder": "3197_2026-09-09",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 2
+   },
+   "lines": {}
+  },
+  {
+   "id": 3281,
+   "committee": null,
+   "date": "2026-09-30",
+   "time": "18:30",
+   "title": "Special City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2026/9/3281_A_Special_City_Council_26-09-30_Special_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/9dce5303-efed-42b9-94dd-c41f09a9827e.pdf"
+   },
+   "folder": "3281_2026-09-30",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 4
+   },
+   "lines": {}
+  },
+  {
+   "id": 3199,
+   "committee": null,
+   "date": "2026-10-14",
+   "time": "18:30",
+   "title": "City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2026/10/3199_A_City_Council_26-10-14_Regular_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/af37a3a7-c319-4b9e-b184-0d71279078dd.pdf"
+   },
+   "folder": "3199_2026-10-14",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 3200,
+   "committee": null,
+   "date": "2026-10-28",
+   "time": "18:30",
+   "title": "City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2026/10/3200_A_City_Council_26-10-28_Regular_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/c703166e-5ca9-473e-97c8-09bbf646cbb8.pdf"
+   },
+   "folder": "3200_2026-10-28",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 9
+   },
+   "lines": {}
+  },
+  {
+   "id": 3282,
+   "committee": null,
+   "date": "2026-11-10",
+   "time": "18:30",
+   "title": "Special City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2026/11/3282_A_Special_City_Council_26-11-10_Special_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/011081e4-c97e-46a3-b35c-514bbd1e4ba7.pdf"
+   },
+   "folder": "3282_2026-11-10",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "complaint": 1,
+    "concern": 4
+   },
+   "lines": {}
+  },
+  {
+   "id": 3381,
+   "committee": null,
+   "date": "2026-11-16",
+   "time": "17:00",
+   "title": "Special City Council (STATE OF THE CITY)",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2026/11/3381_A_Special_City_Council_26-11-16_Special_Meeting_Agenda.pdf",
+    "Minutes": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/b82c4379-d73a-4fbe-a377-c67e9c67576b.pdf"
+   },
+   "folder": "3381_2026-11-16",
+   "agenda_text": "agenda.txt",
+   "minutes_text": "minutes.txt",
+   "counted": true,
+   "hits": {
+    "concern": 2
+   },
+   "lines": {}
+  },
+  {
+   "id": 3355,
+   "committee": null,
+   "date": "2026-12-08",
+   "time": "18:00",
+   "title": "Special City Council (City Council Reorganization Event)",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2026/12/3355_A_Special_City_Council_26-12-08_Special_Meeting_Agenda.pdf"
+   },
+   "folder": "3355_2026-12-08",
+   "agenda_text": "agenda.txt",
+   "minutes_text": null,
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  },
+  {
+   "id": 3202,
+   "committee": null,
+   "date": "2026-12-09",
+   "time": "18:30",
+   "title": "City Council",
+   "documents": {
+    "Agenda": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/meetings/2026/12/3202_A_City_Council_26-12-09_Regular_Meeting_Agenda.pdf"
+   },
+   "folder": "3202_2026-12-09",
+   "agenda_text": "agenda.txt",
+   "minutes_text": null,
+   "counted": true,
+   "hits": {},
+   "lines": {}
+  }
+ ]
+}

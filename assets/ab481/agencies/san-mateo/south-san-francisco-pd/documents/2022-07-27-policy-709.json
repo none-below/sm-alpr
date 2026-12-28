@@ -1,0 +1,38 @@
+{
+  "schema": "ab481-document/1",
+  "document": {
+    "id": "2022-07-27-policy-709",
+    "kind": "policy",
+    "title": "Policy 709, Military Equipment, with its equipment list (Attachment A), as adopted",
+    "date": "2022-07-27",
+    "url": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/31e2101e-e368-4df3-9e3c-f4caf401dc42.pdf",
+    "found_at": "https://ci-ssf-ca.legistar.com/MeetingDetail.aspx?LEGID=2266&GID=642&G=AB0DBA14-2178-44F9-8717-0A485E05DB8B",
+    "meeting": "2022-07-27-city-council",
+    "item": "3",
+    "archive": {"sha256": "3aa116e9943db269cd5ddb0c740075044ded9b14e298d3b08b53f9dcd5c5050b", "fetched": "2026-12-27"},
+    "file_dates": {"created": "2022-07-14"},
+    "notes": "A scan with no text, 17 pages. The policy is pp. 1-4 and the list pp. 5-17."
+  },
+  "says": {
+    "policy_versions": [
+      {
+        "id": "p709-2022",
+        "stage": "adopted",
+        "title": "Policy 709, Military Equipment, 2022, with its equipment list (Attachment A)",
+        "number": "Policy 709",
+        "date": "2022-07-14",
+        "approved_by": "approve-2022",
+        "lexipol_release": "2022/07/14",
+        "equipment_listed": [
+          {"as_written": "2 drones, 4 robots", "type": null, "category": "c1", "quantity": 2, "owner": "the North Central Regional SWAT team", "page": 12, "notes": "The record names no model."}
+        ],
+        "cites": [
+          {"page": 1},
+          {"page": 5},
+          {"page": 12, "quote": "Quantity: 2 drones, 4 robots"}
+        ],
+        "notes": "The department's own part of the list has a ground robot and no drones. The only drones on it are two that belong to the regional SWAT team."
+      }
+    ]
+  }
+}

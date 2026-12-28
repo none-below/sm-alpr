@@ -193,17 +193,25 @@ def mark_over(air: list[dict], listed: list[dict], states: dict, catalog: dict) 
     """Give each row `over`: how many of its drones can't fit in the number approved,
     whatever models they turn out to be. Sixteen unnamed drones against an approval for
     four are at least twelve over. Drones of unapproved models are marked already and use
-    up no room; an approval that gives no number sets no limit."""
+    up no room; an approval that gives no number sets no limit. Unnamed drones whose owner
+    has none on the list aren't on it."""
     lines = [ln for ln in listed if not ln["type"] or catalog[ln["type"]]["kind"] == "aircraft"]
     left = [ln["quantity"] if isinstance(ln.get("quantity"), int) else math.inf for ln in lines]
     if not left:
         return
     order = {"approved": 0, "unclear": 1, "unstated": 2}
     for u in sorted((u for u in air if u["n"] and u["state"] in order), key=lambda u: (order[u["state"]], len(u["models"]) != 1)):
-        # An unnamed drone, or one that may be a listed model by another name, could take any place.
+        # An unnamed drone, or one that may be a listed model by another name, could take any
+        # place approved for whoever owns it. A bare total doesn't say whose the drones are.
         anywhere = not u["models"] or any(states.get(m) == "unclear" for m in u["models"])
+        bare = not u["models"] and not u.get("as_written")
         places = [i for i, ln in enumerate(lines)
-                  if anywhere or (ln["type"] in u["models"] and ln.get("owner") == u.get("owner"))]
+                  if (bare or ln.get("owner") == u.get("owner")) and (anywhere or ln["type"] in u["models"])]
+        if anywhere and not places:
+            # The list has none of its owner's drones, whatever model these are.
+            if not u["models"]:
+                u["state"] = "not_approved"
+            continue
         need = u["n"]
         for i in places:
             took = min(need, left[i])
@@ -300,8 +308,9 @@ def fleet(rec: dict, catalog: dict) -> dict:
     out = {"approved": together(approved, policy_total(rec, today)),
            "latest": latest and latest["id"], "later": later, "points": points}
     # Other agencies' drones listed beside its own: the page counts them apart. When every
-    # drone on the approved list is another agency's, the page says that instead.
-    if any(u.get("owner") for p in (approved, *points) for u in p["units"]) and not (air and all(u.get("owner") for u in air)):
+    # drone on the approved list and in the reports is another agency's, the page says that instead.
+    held = [u for p in (approved, *(p for p in points if p["what"] == "report")) for u in p["units"]]
+    if any(u.get("owner") for p in (approved, *points) for u in p["units"]) and not (air and all(u.get("owner") for u in held)):
         for p in (out["approved"], *points):
             p.update(split_owners(p["units"]))
         out["mixed"] = True
@@ -546,8 +555,10 @@ def build_agency(folder: Path, *, rubric: dict, negatives: dict, catalog: dict, 
         "approved_uses": approved_uses(rec),
         "approval_events": rec.get("approval_events", []),
         # The feed's own totals are fresher than a count typed into the record.
-        "deployments": [d for d in rec.get("deployments", []) if not (feed and _from_skydio(d, rec))],
-        "flight_feed": feed,
+        "deployments": sorted((d for d in rec.get("deployments", []) if not (feed and _from_skydio(d, rec))),
+                              key=lambda d: (d["from"], d["to"])),
+        # The feed's own entries in the record, so a finding about one can say what it is.
+        "flight_feed": feed and feed | {"deployments": [d["id"] for d in rec.get("deployments", []) if _from_skydio(d, rec)]},
         "waivers": held,
         "searches": searches,
         "results": results,

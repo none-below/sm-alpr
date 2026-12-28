@@ -1,0 +1,46 @@
+{
+  "schema": "ab481-findings/1",
+  "results": [
+    {
+      "element": "policy_compliance_mechanisms",
+      "subject": {"id": "p709-2022"},
+      "outcome": "partial",
+      "facts": {"overseer": "a department member (coordinator); the Council receives the annual report", "independent": false, "sanctions_stated": "none"},
+      "evidence": [
+        {"source": "2022-07-27-policy-709", "page": 2, "quote": "The Chief of Police should designate a member of this department to act as the military equipment"},
+        {"source": "2022-07-27-ordinance-1635", "quote": "the policies of the Police Department and the City provide the mechanisms to ensure compliance"}
+      ],
+      "checked": "2026-12-27",
+      "notes": "It names a coordinator inside the department, and no one outside it who checks. The ordinance says other policies cover this."
+    },
+    {
+      "element": "policy_public_complaints",
+      "subject": {"id": "p709-2022"},
+      "outcome": "not_met",
+      "facts": {"submission": "assigned", "response_commitment": "assigned"},
+      "evidence": [
+        {"source": "2022-07-27-policy-709", "page": 2, "quote": "Establishing the procedure for a person to register a complaint or concern"}
+      ],
+      "checked": "2026-12-27",
+      "notes": "It gives the coordinator the job of setting up a way to complain, but doesn't say what it is. The military equipment page does."
+    },
+    {
+      "element": "exigent_bypass_clause",
+      "subject": {"id": "p709-2022"},
+      "outcome": "met",
+      "evidence": [
+        {"source": "2022-07-27-policy-709", "page": 3, "quote": "Department may acquire, borrow, and/or use military equipment that is not included in this policy"}
+      ],
+      "checked": "2026-12-27",
+      "notes": "In section 709.6. The department must then tell the Council within 30 days."
+    },
+    {
+      "element": "open_ended_uses",
+      "subject": {"id": "p709-2022"},
+      "outcome": "not_met",
+      "evidence": [{"source": "2022-07-27-policy-709", "page": 12}],
+      "checked": "2026-12-27",
+      "notes": "This is about the entry for the regional SWAT team's drones, the only ones on the list."
+    }
+  ]
+}
