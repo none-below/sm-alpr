@@ -307,7 +307,8 @@ The page lists the next yearly report and vote, with reminders people can add to
 `scripts/ab481_calendar.py` works the dates out: each is a year after the last one (decision
 `annual_timing`), so adding a report or a vote moves them. A report the agency posted but never
 sent to its governing body doesn't restart the year. A date already past on the day in `checked`
-shows as overdue and gets no reminder.
+shows as overdue and gets no reminder. If a later vote is scored `partial` on `renewal_vote`, the page
+says "may be overdue", what the vote was, and when the next is due if it counts.
 
 The reminders are read months later, so they link to where the next meeting will show up. Put the
 page where the public finds the body's coming agendas in `governing_body.agendas` in `agency.json`,

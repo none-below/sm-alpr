@@ -386,7 +386,8 @@
       let act;
       if (d.overdue) {
         const posted = d.posted ? ` ${cap(who())} released a newer report on ${cite(d.posted.cite, fmt(d.posted.date), true)}, but we found no record that it went to the ${esc(body())}.` : "";
-        act = `${posted || ` We found none through ${fmt(A.checked)}.`}${look}`;
+        const partly = d.partly ? ` The ${esc(body())} approved the yearly report on ${cite(d.partly.cite, fmt(d.partly.date), true)}, but didn't vote on renewing the approval itself. If that counts as the yearly vote, the next is due by ${fmt(d.partly.due)}.` : "";
+        act = `${posted || partly || ` We found none through ${fmt(A.checked)}.`}${look}`;
       } else if (gone) {
         act = `We last checked on ${fmt(A.checked)}, so it may have happened since.${look}`;
       } else {
@@ -394,7 +395,7 @@
         act = `Google Calendar: ${d.entries.filter((e) => e.date >= today).map((e) =>
           link(googleUrl(e, d.details), e.days_before ? `${e.days_before} days before` : "due date", `${fmt(e.date)}: ${e.title}`)).join(" or ")}`;
       }
-      const mark = d.overdue ? `<div>${res(["red", "✕", "Overdue"])}</div>` : gone ? `<div>${res(["grey", "?", "Not checked since"])}</div>` : "";
+      const mark = d.overdue ? `<div>${res(d.partly ? ["yellow", "~", "May be overdue"] : ["red", "✕", "Overdue"])}</div>` : gone ? `<div>${res(["grey", "?", "Not checked since"])}</div>` : "";
       return `<tr><td>${what[d.duty]}</td><td>${mark}<span class="nowrap">${d.overdue ? "since " : ""}${fmt(d.due)}</span>${from}</td><td>${act}</td></tr>`;
     }).join("");
     const file = `data/ab481/${encodeURIComponent(A.agency.key)}.ics`;

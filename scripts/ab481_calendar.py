@@ -32,7 +32,8 @@ def next_due(rec: dict) -> list[dict]:
     """The next report, vote and public meeting, soonest first. Nothing before the first approval.
 
     last and since are what the time is counted from. posted: a newer report the agency put
-    out that has no record of reaching the governing body, so it doesn't restart the year."""
+    out that has no record of reaching the governing body, so it doesn't restart the year.
+    partly: a later vote scored as only partly the yearly one, and the next due date if it counts."""
     adopted = fnd.adopted_events(rec)
     if not adopted:
         return []
@@ -60,6 +61,12 @@ def next_due(rec: dict) -> list[dict]:
     votes += [{"last": v["date"], "since": "renewal", "cite": fnd.plain(v["sources"][0]),
                "item": item_title(rec, v["meeting"], v.get("item"))} for v in fnd.renewals(rec)]
     row = max(votes, key=lambda v: (v["last"], v["since"] == "renewal"))  # both on one day are the same vote
+    half = {(x.get("subject") or {}).get("id") for x in rec.get("results", []) if x["element"] == "renewal_vote" and x["outcome"] == "partial"}
+    partly = [(fnd.meeting_date(rec, v["meeting"]), v) for v in rec.get("renewal_events", []) if v["id"] in half and v.get("result") != "renewed"]
+    if partly:
+        on, v = max(partly, key=lambda p: p[0])
+        if on > row["last"]:
+            row = {**row, "partly": {"date": on, "due": fnd.year_after(on).isoformat(), "cite": fnd.plain(v["sources"][0])}}
     add("vote", fnd.year_after(row["last"]), **row)
 
     # Only while its 30 days are running. After that the yearly table says whether it was held.
@@ -121,7 +128,9 @@ def details(d: dict, rec: dict, others: list[dict]) -> str:
     parts += ["To see if it's scheduled, or has already happened:", *look]
     if d["duty"] != "meeting":
         late = {"report": f"The {name}'s yearly report to the {body}", "vote": f"The {body}'s yearly vote on whether to keep the equipment"}
-        parts += [f"{late[o['duty']]} has been due since {fnd.us_date(o['due'])}, and we found none through {fnd.us_date(checked)}. "
+        parts += [f"The {body} also has to vote every year on whether to keep the equipment. On {fnd.us_date(o['partly']['date'])} it approved "
+                  "the yearly report, but didn't vote on renewing the approval itself. See if the same meeting takes that up." if o.get("partly") else
+                  f"{late[o['duty']]} has been due since {fnd.us_date(o['due'])}, and we found none through {fnd.us_date(checked)}. "
                   "See if the same meeting takes it up." for o in others if o["overdue"]]
     parts.append(f"If the date passes and nothing is scheduled, you can send the agency a concern: {SITE}ab481_concern.html")
     if checked:
