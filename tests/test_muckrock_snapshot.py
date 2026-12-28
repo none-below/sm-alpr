@@ -117,6 +117,24 @@ def test_redactions():
     assert "[MuckRock request address]" in text
 
 
+def test_surname_re_misspellings_and_filenames():
+    rx = ms.surname_re("Requesterson")
+    for hit in ("Requesterson", "REQUESTERSON", "Requestarson", "Requestrson", "Requessterson", "Requetserson",
+                "Requestersons", "26-1_PRAR_Pat_Requesterson_P01.pdf", "Pat_Requestarson_P01.pdf"):
+        assert rx.search(hit), hit
+    for miss in ("requester", "Requesting", "Peterson", "Requastarson", "xRequestersonville"):
+        assert not rx.search(miss), miss
+    # Too short to allow misspellings: "Lee" must not take out "Let" or "See".
+    assert ms.surname_re("Lee").search("Pat Lee") and not ms.surname_re("Lee").search("Let me see")
+
+
+def test_misspelled_surname_redacted_in_attachment_name():
+    raw = {**API_RAW, "files": {"500": {
+        "title": "26-1_PRAR_Pat_Requestarson_P01", "ffile": "https://cdn.muckrock.com/26-1_PRAR_Pat_Requestarson_P01.pdf"}}}
+    text = ms.thread_text(ms.redact(ms.parse_api(raw, URL, ms.date.fromisoformat("2026-10-09"))))
+    assert "Requestarson" not in text and "PRAR_Pat_[surname redacted]_P01" in text
+
+
 def test_thread_hash_stable():
     assert ms.thread_text(parsed()) == ms.thread_text(parsed())
 
@@ -196,18 +214,20 @@ def test_bare_respond_link_removed():
 def test_leaking_attachment_held_back(tmp_path, monkeypatch):
     folder, hold = tmp_path / "muckrock-1", tmp_path / "hold"
     folder.mkdir()
-    bodies = {"echo.csv": b"Name: Pat Requesterson\nEmail: 1-2@requests.muckrock.com\n", "letter.csv": b"Records attached.\n"}
+    bodies = {"echo.csv": b"Name: Pat Requesterson\nEmail: 1-2@requests.muckrock.com\n", "letter.csv": b"Records attached.\n",
+              "PRAR_Pat_Requestarson_P01.csv": b"Records attached.\n"}
 
     def fake_curl(cmd, check):
         Path(cmd[cmd.index("-o") + 1]).write_bytes(bodies[Path(cmd[-1]).name])
 
     monkeypatch.setattr(ms.subprocess, "run", fake_curl)
     req = {"communications": [
-        {"from": "Pat", "attachments": []},
+        {"from": "Pat Requesterson", "attachments": [{"url": "https://cdn.muckrock.com/our-own-exhibit.csv"}]},
         {"from": "Agency", "attachments": [{"url": f"https://cdn.muckrock.com/{n}"} for n in bodies]},
     ]}
-    leak = [ms.ROUTING_ADDR_RE, ms.RESPOND_LINK_RE, ms.re.compile(r"\bRequesterson\b", ms.re.I)]
-    saved = ms.download_attachments(req, folder, "Pat", leak, hold)
+    leak = [ms.ROUTING_ADDR_RE, ms.RESPOND_LINK_RE, ms.surname_re("Requesterson")]
+    saved = ms.download_attachments(req, folder, "Pat Requesterson", leak, hold)
     assert saved == [folder / "letter.csv"]
     assert not (folder / "echo.csv").exists()
     assert (hold / "muckrock-1__echo.csv").exists()
+    assert (hold / "muckrock-1__PRAR_Pat_Requestarson_P01.csv").exists()

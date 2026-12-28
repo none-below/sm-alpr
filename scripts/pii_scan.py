@@ -167,6 +167,7 @@ ALLOWED_EMAIL_DOMAINS = {
     "pacifica.gov",  # pacifica, City Clerk office
     "riovistapd.com",  # rio-vista, PD records inbox
     "sausalito.gov",  # sausalito, City Clerk inbox
+    "cityofvallejo.net",  # vallejo, PD records inbox
 }
 
 # Known public phone numbers from published City of San Mateo records.
