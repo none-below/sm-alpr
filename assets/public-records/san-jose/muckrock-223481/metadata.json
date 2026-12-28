@@ -5,16 +5,16 @@
   "title": "SJPD Flock ALPR misuse matter (disclosed Sept. 11, 2026): investigation, audit-trail, and access-suspension records",
   "agency": "San Jose Police Department",
   "agency_tracking_number": "P010209-100826",
-  "status": "Partially Completed",
+  "status": "Processing",
   "dates": {
     "submitted": "2026-10-09",
     "due": "2026-10-19",
     "completed": "2026-11-12"
   },
   "overdue": [],
-  "captured_at_utc": "2026-12-28T18:30:30Z",
-  "api_sha256": "5e7232c4a1e95361ac90b6686242f4fac2b9063c8c9a20cd5b2a1b1031e44b4a",
-  "thread_sha256": "466ca56b406c0b4ea0e4a029a04e8fcb6f0f54175347d8a5fa65ca5860f41e28",
+  "captured_at_utc": "2026-12-28T21:41:23Z",
+  "api_sha256": "46442ed046c8ee5e4211b7617b884e1c87fc29a180b2a6901478efe9b61b933c",
+  "thread_sha256": "8e3c86fa722cc410c16bbfb6c263e18b14c03a38e0c621976df91232f4203172",
   "redactions": [
     "requester surname (first sender's full name reduced to first name)",
     "MuckRock upload links",
@@ -65,6 +65,14 @@
           "url": "https://cdn.muckrock.com/foia_files/2026/11/12/26-1217_PRAR_Brian_[surname redacted]_P010209_11.12.26.pdf"
         }
       ]
+    },
+    {
+      "id": "comm-2503930",
+      "from": "Brian",
+      "datetime": "2026-12-28T16:41:06.375588-05:00",
+      "subject": "RE: California Public Records Act Request #P010209-100826",
+      "channel": null,
+      "attachments": []
     }
   ]
 }
