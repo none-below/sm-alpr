@@ -1,0 +1,46 @@
+{
+  "schema": "ab481-document/1",
+  "document": {
+    "id": "2025-12-09-staff-renewal",
+    "kind": "staff_report",
+    "title": "Staff report on the 2025 report, two more drones and the renewal, with the resolution",
+    "date": "2025-12-09",
+    "url": "https://www.sanbruno.ca.gov/AgendaCenter/ViewFile/Agenda/_12092025-2470",
+    "meeting": "2025-12-09-city-council",
+    "item": "9c",
+    "archive": {"sha256": "b88180bd44f6dc0a9694441d63be4f994092b53471821d71271be36a0b854411", "fetched": "2026-12-27"},
+    "notes": "It says the department got no new military equipment since the last report. The resolution, pp. 439-440, is an unsigned copy with no number."
+  },
+  "says": {
+    "renewal_events": [
+      {
+        "id": "renew-2025",
+        "cites": [
+          {"page": 439, "quote": "NOW, THEREFORE, BE IT RESOLVED that the City Council hereby determines"}
+        ]
+      }
+    ],
+    "annual_reports": [
+      {
+        "id": "report-2025",
+        "complaints": {"page": 437, "quote": "There were none"},
+        "audits_violations": {"page": 437, "quote": "Nothing to report"},
+        "cites": [{"page": 437}]
+      }
+    ],
+    "approval_events": [
+      {
+        "id": "update-2025",
+        "kind": "amendment",
+        "policy_version": "p-2025",
+        "instrument": "resolution",
+        "hearings": [{"meeting": "2025-12-09-city-council", "item": "9c", "action": "adopted"}],
+        "cites": [
+          {"page": 437, "quote": "This equipment will consist of two (2) new Unmanned Aircraft Systems"},
+          {"page": 439, "quote": "the military equipment use policy is updated to include two (2) additional Unmanned Aircraft Systems (UAS)"}
+        ],
+        "notes": "The same vote renewed the ordinance. The resolution and the staff report mention two added drones. The policy text also adds six DJI Mini 2 drones, listed as already owned, and neither says so."
+      }
+    ]
+  }
+}

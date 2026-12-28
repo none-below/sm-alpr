@@ -1,0 +1,114 @@
+{
+  "schema": "ab481-findings/1",
+  "results": [
+    {
+      "element": "report_use_summary",
+      "subject": {"id": "report-2022"},
+      "outcome": "partial",
+      "evidence": [
+        {
+          "source": "2023-05-23-report-2022",
+          "page": 331,
+          "quote": "Uses this reporting period included: search and rescue; suspect apprehension; crime scene documentation; tactical operations; scene security; hazard monitoring, identification and mitigation; response to emergency calls; crisis communications; and legally authorized surveillance."
+        },
+        {
+          "source": "2022-03-01-staff-policy",
+          "page": 147,
+          "quote": "Uses may include but are not limited to: search and rescue; suspect apprehension; crime scene documentation; tactical operations; scene security; hazard monitoring, identification and mitigation; response to emergency calls; crisis communications; legally authorized surveillance."
+        }
+      ],
+      "checked": "2026-12-27",
+      "notes": "It lists nine reasons for using drones, with no number of uses. The nine are the same, in the same order, as the uses the policy allows."
+    },
+    {
+      "element": "report_complaints",
+      "subject": {"id": "report-2022"},
+      "outcome": "met",
+      "evidence": [
+        {"source": "2023-05-23-report-2022", "page": 331, "quote": "Summary of Complaints/Concerns: None received"}
+      ],
+      "checked": "2026-12-27"
+    },
+    {
+      "element": "report_audits_violations",
+      "subject": {"id": "report-2022"},
+      "outcome": "met",
+      "evidence": [
+        {"source": "2023-05-23-report-2022", "page": 331, "quote": "Audits/Violations of Policy/Actions Taken: None"}
+      ],
+      "checked": "2026-12-27"
+    },
+    {
+      "element": "no_complaints_no_channel",
+      "subject": {"id": "report-2022"},
+      "outcome": "not_met",
+      "evidence": [
+        {"source": "2023-05-23-report-2022", "page": 331, "quote": "Summary of Complaints/Concerns: None received"},
+        {"source": "2022-03-01-staff-policy", "page": 146}
+      ],
+      "checked": "2026-12-27",
+      "notes": "The policy gives ways to complain."
+    },
+    {
+      "element": "report_costs",
+      "subject": {"id": "report-2022"},
+      "outcome": "partial",
+      "facts": {"per_type": false, "total": 6900, "funding": "Equitable Sharing (asset forfeiture)"},
+      "evidence": [
+        {"source": "2023-05-23-report-2022", "page": 331, "quote": "Total Annual Cost: Approximately $6,900 (Equitable Sharing)"},
+        {"source": "2022-06-14-budget", "page": 467, "quote": "Ongoing equipment purchases to suport UAS"},
+        {"source": "2023-06-13-budget", "page": 308, "quote": "Ongoing equipment purchases to suport UAS"}
+      ],
+      "checked": "2026-12-27",
+      "notes": "One total for all the drones, with nothing on what it covers. The money is from the federal Equitable Sharing program. The City's proposed budgets for 2022-23 and 2023-24 also cite drones on a line paid from that program, for tools and equipment: $10,000 and $20,000."
+    },
+    {
+      "element": "report_quantity_sought",
+      "subject": {"id": "report-2022"},
+      "outcome": "met",
+      "evidence": [
+        {"source": "2023-05-23-report-2022", "page": 331, "quote": "Quantity Owned: 2 Quantity Sought: 0"}
+      ],
+      "checked": "2026-12-27"
+    },
+    {
+      "element": "report_count_mismatch",
+      "subject": {"id": "report-2022"},
+      "outcome": "met",
+      "facts": {"report_value": 2, "other_value": 3, "other_source": "2022-03-01-staff-policy"},
+      "evidence": [
+        {"source": "2023-05-23-report-2022", "page": 331, "quote": "Quantity Owned: 2 Quantity Sought: 0"},
+        {"source": "2022-03-01-staff-policy", "page": 147, "quote": "Quantity Owned/Sought: 1 owned"},
+        {"source": "2022-03-01-staff-policy", "page": 148, "quote": "Quantity Owned/Sought: 2 owned"},
+        {"source": "2022-03-01-staff-policy", "page": 114, "quote": "possesses three (3) unmanned, remotely piloted aircrafts (drones)"}
+      ],
+      "checked": "2026-12-27",
+      "notes": "The report says the department has two drones. The policy approved in 2022 lists three, and so does the policy in the next year's packet. The staff report says nothing was bought, and it doesn't mention a drone lost or retired."
+    },
+    {
+      "element": "report_posted",
+      "subject": {"id": "report-2022"},
+      "outcome": "not_met",
+      "facts": {"linked": false},
+      "evidence": [
+        {"source": "2023-12-11-page-530"},
+        {"source": "2024-05-12-page-530"},
+        {"source": "2026-12-26-page-2349"}
+      ],
+      "checked": "2026-12-27",
+      "notes": "The page doesn't link it today, and didn't in the copies saved on 12/11/2023, 5/12/2024 and 11/10/2025."
+    },
+    {
+      "element": "community_meeting",
+      "subject": {"id": "report-2022"},
+      "outcome": "met",
+      "facts": {"meeting_date": "2023-05-23", "was_governing_body_hearing": true, "on_consent": false},
+      "evidence": [
+        {"source": "2023-05-23-staff-renewal", "page": 325, "quote": "including the community engagement meeting on the report"},
+        {"source": "2023-05-23-minutes", "page": 3}
+      ],
+      "checked": "2026-12-27",
+      "notes": "The City used the Council meeting for this. The item had its own presentation, public comment and vote. The only notice we found is the meeting's agenda. We don't know when the packet with the report first went online."
+    }
+  ]
+}

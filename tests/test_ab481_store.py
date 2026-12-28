@@ -501,6 +501,17 @@ def test_meeting_lists_from_two_portals(tmp_path):
         mt.read_lists([tmp_path / "old", tmp_path / "new"])
 
 
+def test_draft_minutes_printed_in_a_later_agenda():
+    """A packet saved as agenda.txt: a page headed Minutes, for the same kind of meeting on that day."""
+    import ab481_meetings as mt
+
+    page = "\f".join(["Approve the Draft Special Meeting Minutes for June 23, 2026", "  MINUTES\n SAN BRUNO CITY COUNCIL SPECIAL MEETING\n June 23, 2026"])
+    assert mt.prints_minutes(page, "2026-06-23", "City Council Special Meeting")
+    assert not mt.prints_minutes(page, "2026-06-23", "City Council Regular Meeting")
+    assert not mt.prints_minutes(page, "2026-06-09", "City Council Special Meeting")
+    assert not mt.prints_minutes(page.split("\f")[0], "2026-06-23")
+
+
 @pytest.mark.parametrize("later_text, searched", [("packet.txt", 2), ("agenda.txt", 1)])
 def test_draft_minutes_count_only_in_a_packet(tmp_path, monkeypatch, later_text, searched):
     """An agenda that lists earlier minutes for approval doesn't print them; a packet does."""
@@ -543,8 +554,15 @@ def test_meeting_search_parsing():
     own = mt.re.compile(r"Attachment\s+[A-Z]:\s*Minutes\s+of\s+([^\n]{0,40}?\d{1,2}-\d{1,2}-\d{4})", mt.re.I)
     text = "Attachment A: Minutes of 11-28-2022 Regular Meeting\nAttachment B: Minutes of City Council Special Meeting on 9-27-2022"
     assert mt.approved_dates(text, "2022-12-12", own) == {"2022-11-28", "2022-09-27"}
+    # A page footer in the middle of a date.
+    own = mt.re.compile(r"(?s)Special Meeting Minutes for the Meetings of (.*?)\n\s*b\.")
+    text = "Special Meeting Minutes for the Meetings of January 24, 2025 and January\n    1 of 305\n28, 2025\n b. Accept"
+    assert mt.approved_dates(text, "2025-02-11", own) == {"2025-01-24"}
     assert mt.term_regex("Assembly Bill 481").search("per California State Assembly Bill No. 481.")
     assert mt.term_regex("AB 481").search("AB481 report")
     assert not mt.term_regex("7070").search("ID: 7070f27d-dfb8")
+    # A clerk's phone number isn't the statute, with a plain hyphen or a soft one.
+    assert not mt.term_regex("7070").search("(650) 616-7070 or 616\u00ad7070")
+    assert mt.term_regex("7072").search("Sections 7070, 7071 and 7072")
     assert not mt.term_regex("7070").search("7070 of 11211")
     assert mt.term_regex("7070").search("Government Code section 7070(d)")

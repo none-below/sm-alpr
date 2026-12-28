@@ -1,0 +1,119 @@
+{
+  "schema": "ab481-findings/1",
+  "results": [
+    {
+      "element": "report_use_summary",
+      "subject": {"id": "report-2025"},
+      "outcome": "not_met",
+      "evidence": [
+        {"source": "2025-12-09-report-2025", "page": 444},
+        {"source": "2025-12-09-report-2025", "page": 445},
+        {"source": "2025-12-09-report-2025", "page": 446},
+        {"source": "2025-12-09-staff-renewal", "page": 437, "quote": "All uses were in compliance with this ordinance"},
+        {"source": "2024-07-09-slides-july-4", "page": 9, "quote": "Drones/UAS"},
+        {"source": "2025-07-22-slides-july-4", "page": 58, "quote": "Uniformed, plainclothes, and drone operators"},
+        {"source": "2026-06-23-staff-axon", "page": 233, "quote": "crime scene documentation, and situational awareness during evolving incidents"}
+      ],
+      "checked": "2026-12-27",
+      "notes": "It gives the uses the policy allows for each drone, and nothing on how any drone was used. The staff report says only that all uses followed the rules. The City's own slides have drones among the police staffing on July 4, 2024 and July 4, 2025. A staff report of 6/23/2026 lists seven kinds of work the drones had done."
+    },
+    {
+      "element": "report_complaints",
+      "subject": {"id": "report-2025"},
+      "outcome": "partial",
+      "evidence": [
+        {"source": "2025-12-09-staff-renewal", "page": 437, "quote": "There were none"},
+        {"source": "2025-12-09-report-2025", "page": 444}
+      ],
+      "checked": "2026-12-27",
+      "notes": "The report itself doesn't mention complaints. The staff report says there were none about any military equipment."
+    },
+    {
+      "element": "report_audits_violations",
+      "subject": {"id": "report-2025"},
+      "outcome": "partial",
+      "evidence": [
+        {"source": "2025-12-09-staff-renewal", "page": 437, "quote": "Nothing to report"},
+        {"source": "2025-12-09-report-2025", "page": 444}
+      ],
+      "checked": "2026-12-27",
+      "notes": "The report itself doesn't mention audits or broken rules. The staff report has “Nothing to report” for all military equipment."
+    },
+    {
+      "element": "no_complaints_no_channel",
+      "subject": {"id": "report-2025"},
+      "outcome": "not_met",
+      "evidence": [
+        {"source": "2025-12-09-staff-renewal", "page": 437, "quote": "There were none"},
+        {"source": "2025-12-09-report-2025", "page": 442}
+      ],
+      "checked": "2026-12-27",
+      "notes": "The report gives ways to complain."
+    },
+    {
+      "element": "report_costs",
+      "subject": {"id": "report-2025"},
+      "outcome": "partial",
+      "facts": {"per_type": false, "annual": 15000, "funding": "asset forfeiture for past purchases; grant funds in part for the X10s"},
+      "evidence": [
+        {"source": "2025-12-09-report-2025", "page": 444, "quote": "approximately $15,000 per year total, for this"},
+        {"source": "2025-12-09-report-2025", "page": 446, "quote": "approximately $4,000.00"},
+        {"source": "2025-12-09-report-2025", "page": 447, "quote": "total approximately $150,000"}
+      ],
+      "checked": "2026-12-27",
+      "notes": "It gives what each model first cost and one yearly estimate for all the drones, the same $15,000 as in 2022. It doesn't give what was spent."
+    },
+    {
+      "element": "report_quantity_sought",
+      "subject": {"id": "report-2025"},
+      "outcome": "met",
+      "evidence": [
+        {"source": "2025-12-09-report-2025", "page": 447, "quote": "Quantity Owned/Sought: 2 Sought"}
+      ],
+      "checked": "2026-12-27"
+    },
+    {
+      "element": "report_count_mismatch",
+      "subject": {"id": "report-2025"},
+      "outcome": "met",
+      "facts": {"report_value": 9, "other_value": 6, "other_source": "2024-03-12-report-2023"},
+      "evidence": [
+        {"source": "2025-12-09-report-2025", "page": 446, "quote": "Quantity Owned/Sought: 6 owned"},
+        {"source": "2025-12-09-report-2025", "page": 445, "quote": "Quantity Owned/Sought: 2 owned"},
+        {"source": "2024-03-12-policy", "page": 350},
+        {"source": "2024-03-12-report-2023", "page": 328, "quote": "Quantity Owned: 6 Quantity Sought: 2"},
+        {"source": "2025-12-09-staff-renewal", "page": 437, "quote": "The Police Department did not acquire any new military equipment during the reporting period."},
+        {"source": "2025-02-25-staff-dronesense", "page": 114},
+        {"source": "2026-06-23-staff-axon", "page": 238, "quote": "the City’s current UAS fleet is over five years old"}
+      ],
+      "checked": "2026-12-27",
+      "notes": "It lists nine drones, six of them DJI Mini 2s that no earlier list or report names. The report before it said six drones in all, and the policy of 2024 listed three. The staff report says none were bought in between. The City's drone software quote of 12/3/2024 already covered nine, and the staff report of 6/23/2026 says the drones were over five years old."
+    },
+    {
+      "element": "report_posted",
+      "subject": {"id": "report-2025"},
+      "outcome": "partial",
+      "facts": {"linked": false},
+      "evidence": [
+        {"source": "2025-11-07-policy-proposed-posted", "page": 1},
+        {"source": "2025-11-10-page-530"},
+        {"source": "2026-12-26-page-2349"}
+      ],
+      "checked": "2026-12-27",
+      "notes": "The page linked it in November 2025 as the proposed policy. It doesn't now, though the file still opens."
+    },
+    {
+      "element": "community_meeting",
+      "subject": {"id": "report-2025"},
+      "outcome": "indeterminate",
+      "facts": {"meeting_date": "2025-12-09", "was_governing_body_hearing": true, "on_consent": false, "days_after_release": 32},
+      "evidence": [
+        {"source": "2025-12-09-staff-renewal", "page": 437, "quote": "including the community engagement meeting on the report"},
+        {"source": "2025-12-09-minutes", "page": 5},
+        {"source": "2025-11-07-policy-proposed-posted", "page": 1}
+      ],
+      "checked": "2026-12-27",
+      "notes": "The City used the Council meeting for this. It was 32 days after the same text went on the City's website as a proposed policy, and 5 days after the City posted the packet that has it as the yearly report. The law counts 30 days from submitting the report and releasing it, so it can be read either way."
+    }
+  ]
+}

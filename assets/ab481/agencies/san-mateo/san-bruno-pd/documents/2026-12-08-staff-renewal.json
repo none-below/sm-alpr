@@ -1,0 +1,62 @@
+{
+  "schema": "ab481-document/1",
+  "document": {
+    "id": "2026-12-08-staff-renewal",
+    "kind": "staff_report",
+    "title": "Staff report on the 2026 report and the renewal, with the resolution",
+    "date": "2026-12-08",
+    "url": "https://www.sanbruno.ca.gov/AgendaCenter/ViewFile/Agenda/_12082026-2696",
+    "meeting": "2026-12-08-city-council",
+    "item": "7a",
+    "archive": {"sha256": "4ccb5b9740a03868a191bc54717142bbb9733801ebdb9cdc2810df6263c16cb4", "fetched": "2026-12-27"},
+    "notes": "The resolution, pp. 407-408, is an unsigned copy with no number. It counts the four drones the department had already ordered."
+  },
+  "says": {
+    "annual_reports": [
+      {
+        "id": "report-2026",
+        "released": "2026-11-09",
+        "complaints": {"page": 362, "quote": "There were none"},
+        "audits_violations": {"page": 362, "quote": "Nothing to report"},
+        "cites": [
+          {"page": 362},
+          {"page": 363, "quote": "which the Department posted on its website on November 9, 2026"}
+        ]
+      }
+    ],
+    "approval_events": [
+      {
+        "id": "update-2026",
+        "kind": "amendment",
+        "policy_version": "p-2026",
+        "instrument": "resolution",
+        "hearings": [{"meeting": "2026-12-08-city-council", "item": "7a", "action": "adopted"}],
+        "cites": [
+          {"page": 407, "quote": "the military equipment use policy is updated to include four (4) additional Unmanned Aircraft Systems (UAS)"}
+        ],
+        "notes": "The same vote renewed the ordinance. The resolution names no model. The text the Council had lists all four as Skydio X10s, and says nothing of the two Skydio R10s in the contract."
+      }
+    ],
+    "renewal_events": [
+      {
+        "id": "renew-2026",
+        "meeting": "2026-12-08-city-council",
+        "item": "7a",
+        "instrument": "resolution",
+        "annual_report": "report-2026",
+        "types_named": [],
+        "cites": [
+          {"page": 407, "quote": "the City Council hereby renews the Military Equipment Use Ordinance No. 1909"}
+        ]
+      }
+    ],
+    "equipment_events": [
+      {
+        "id": "axon-2026",
+        "cites": [
+          {"page": 362, "quote": "The Department has ordered four new Skydio unmanned aircraft systems, which are anticipated to be placed into service during 2027."}
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "schema": "ab481-document/1",
+  "meeting": {
+    "id": "2026-06-23-city-council",
+    "body": "City Council",
+    "date": "2026-06-23",
+    "type": "regular",
+    "portal_meeting": "2598",
+    "items": [
+      {
+        "item": "6r",
+        "title": "Consider Adoption of a Resolution Authorizing the City Manager to Execute a Five-Year Agreement with Axon Enterprise, Inc. for National Defense Authorization Act (NDDA) Compliant Replacement Unmanned Aircraft System Airframes, Management Software, Support Services, and FAA Certificate of Waiver Regulatory Filing Support",
+        "on_consent": true,
+        "public_comment": 0
+      }
+    ],
+    "notes": "No one spoke on the consent items, and the Council didn't discuss this one. The minutes weren't posted when we checked on 12/27/2026, so the vote is from the recording."
+  },
+  "documents": [
+    {
+      "id": "2026-06-23-agenda",
+      "kind": "agenda",
+      "title": "Council agenda, June 23, 2026",
+      "date": "2026-06-23",
+      "url": "https://www.sanbruno.ca.gov/AgendaCenter/ViewFile/Agenda/_06232026-2598",
+      "archive": {"sha256": "0233eca8b1cfbb5a71ef49d9b84d30f4216491daf2df2e65a788090b4a1154e5", "fetched": "2026-12-27"}
+    },
+    {
+      "id": "2026-06-23-video",
+      "kind": "meeting_video",
+      "title": "Video of the Council meeting, June 23, 2026",
+      "date": "2026-06-23",
+      "url": "https://www.youtube.com/watch?v=SeffeKdYrf4&t=7508s",
+      "notes": "The consent items run from 2:05:08 to 2:07:37. All five members answered the roll call at 1:51:20. The recording has no captions. The times and the vote are from our own transcript of it, made by computer."
+    }
+  ],
+  "says": {
+    "approval_events": [
+      {
+        "id": "buy-2026",
+        "source": "2026-06-23-video",
+        "adopted": "2026-06-23",
+        "vote": "5-0",
+        "cites": [{"page": "2:07:23"}]
+      }
+    ]
+  }
+}

@@ -397,6 +397,11 @@ saved or live, and writes the list file and the agenda text. Run it with `--help
 agendas, minutes and packets asked for, and writes the list file. The same body's meetings can
 sit under several names and categories, so run `names` first and pick the pattern from what it prints.
 
+**A CivicPlus Agenda Center.** `scripts/agendacenter_meetings.py` saves the year-by-year tables at
+`<city site>/AgendaCenter`, the agendas and minutes in them, and the list file. Slides, letters and
+cancellation notices are rows of their own there. Keep them in the list, and use `--skip` on
+`ab481_meetings.py` to leave them out of the count.
+
 **A Legistar portal that refuses scripts.** `scripts/legistar_wayback.py` builds the
 meeting list and texts from the Internet Archive's existing captures and contacts
 nothing else. The Archive saves many county and city Legistar sites often, so most

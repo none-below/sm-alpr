@@ -1,0 +1,49 @@
+{
+  "schema": "ab481-document/1",
+  "meeting": {
+    "id": "2025-12-09-city-council",
+    "body": "City Council",
+    "date": "2025-12-09",
+    "type": "regular",
+    "portal_meeting": "2470",
+    "items": [
+      {
+        "item": "9c",
+        "title": "Receive Annual Military Equipment Use Report, Review the Military Equipment Use Ordinance, and Adopt a Resolution Renewing the Military Equipment Use Ordinance Number 1909",
+        "on_consent": false,
+        "public_comment": 0
+      }
+    ],
+    "notes": "The staff report says the Council meeting itself was meant to be the community meeting on the report. No one spoke on the item."
+  },
+  "documents": [
+    {
+      "id": "2025-12-09-minutes",
+      "kind": "minutes",
+      "title": "Council minutes, December 9, 2025",
+      "date": "2025-12-09",
+      "url": "https://www.sanbruno.ca.gov/AgendaCenter/ViewFile/Minutes/_12092025-2470",
+      "archive": {
+        "sha256": "7d1157ba686f55f3334c343a0d411fb341fa1667f137cf8916d4e6a5fd9c61e2",
+        "fetched": "2026-12-27",
+        "no_picture": [1, 5]
+      }
+    }
+  ],
+  "says": {
+    "renewal_events": [
+      {
+        "id": "renew-2025",
+        "meeting": "2025-12-09-city-council",
+        "item": "9c",
+        "instrument": "resolution",
+        "result": "renewed",
+        "vote": "5-0",
+        "annual_report": "report-2025",
+        "types_named": [],
+        "cites": [{"page": 5, "quote": "to adopt the resolution"}]
+      }
+    ],
+    "approval_events": [{"id": "update-2025", "adopted": "2025-12-09", "vote": "5-0", "cites": [{"page": 5}]}]
+  }
+}

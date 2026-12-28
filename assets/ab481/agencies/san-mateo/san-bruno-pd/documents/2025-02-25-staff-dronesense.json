@@ -1,0 +1,35 @@
+{
+  "schema": "ab481-document/1",
+  "document": {
+    "id": "2025-02-25-staff-dronesense",
+    "kind": "staff_report",
+    "title": "Staff report on drone tracking and video software, with the DroneSense quote",
+    "date": "2025-02-25",
+    "url": "https://www.sanbruno.ca.gov/AgendaCenter/ViewFile/Agenda/_02252025-2295",
+    "meeting": "2025-02-25-city-council",
+    "item": "6h",
+    "archive": {
+      "sha256": "258c403f36273662892dda5b0094894bf0296f7813139d9f7ff21edc7dc05727",
+      "fetched": "2026-12-27",
+      "no_picture": [114]
+    }
+  },
+  "says": {
+    "equipment_events": [
+      {
+        "id": "dronesense-2025",
+        "kind": "other",
+        "date": "2025-02-25",
+        "vendor": "DroneSense",
+        "amount": 58500,
+        "funding": "The police department's drone budget",
+        "meeting": "2025-02-25-city-council",
+        "cites": [
+          {"page": 110, "quote": "The Department has been using DroneSense on a free evaluation basis for the past several months"},
+          {"page": 111, "quote": "this contract has a duration of five years totaling $58,500"}
+        ],
+        "notes": "Software, not drones. The quote, dated 12/3/2024, has licenses for nine drones: two under 250 grams, four used for training and three larger ones. The staff report says the software can show flights to the public on a website, and doesn't mention the military equipment law."
+      }
+    ]
+  }
+}

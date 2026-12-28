@@ -1,0 +1,31 @@
+{
+  "schema": "ab481-document/1",
+  "document": {
+    "id": "2023-05-23-staff-renewal",
+    "kind": "staff_report",
+    "title": "Staff report on the first yearly report and renewal, with the resolution",
+    "date": "2023-05-23",
+    "url": "https://www.sanbruno.ca.gov/AgendaCenter/ViewFile/Agenda/_05232023-1867",
+    "meeting": "2023-05-23-city-council",
+    "item": "6b",
+    "archive": {"sha256": "ae2a813b1c4eb9c22ebdd49cef5ffae42953ac35e050230e8c789d434ab27fdc", "fetched": "2026-12-27"},
+    "notes": "The resolution, pp. 327-328, is an unsigned copy with no number. It calls the ordinance No. 2022-1910. The signed ordinance is No. 1909."
+  },
+  "says": {
+    "renewal_events": [
+      {
+        "id": "renew-2023",
+        "cites": [
+          {"page": 327, "quote": "NOW, THEREFORE, BE IT RESOLVED that the City Council hereby determines"},
+          {"page": 328, "quote": "the City Council hereby renews the"}
+        ]
+      }
+    ],
+    "annual_reports": [
+      {
+        "id": "report-2022",
+        "cites": [{"page": 325, "quote": "All uses were in compliance with this ordinance"}]
+      }
+    ]
+  }
+}

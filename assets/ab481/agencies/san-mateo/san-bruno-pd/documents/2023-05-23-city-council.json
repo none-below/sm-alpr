@@ -1,0 +1,48 @@
+{
+  "schema": "ab481-document/1",
+  "meeting": {
+    "id": "2023-05-23-city-council",
+    "body": "City Council",
+    "date": "2023-05-23",
+    "type": "regular",
+    "portal_meeting": "1867",
+    "items": [
+      {
+        "item": "6b",
+        "title": "Receive Annual Military Equipment Use Report, Review the Military Equipment Use Ordinance, and Adopt a Resolution Renewing the Military Equipment Use Ordinance Number 2022-1910",
+        "on_consent": false,
+        "public_comment": 0
+      }
+    ],
+    "notes": "The staff report says the Council meeting itself was meant to be the community meeting on the report. No one spoke on the item."
+  },
+  "documents": [
+    {
+      "id": "2023-05-23-minutes",
+      "kind": "minutes",
+      "title": "Council minutes, May 23, 2023",
+      "date": "2023-05-23",
+      "url": "https://www.sanbruno.ca.gov/AgendaCenter/ViewFile/Minutes/_05232023-1867",
+      "archive": {
+        "sha256": "f0feedbd54e3eb41016e617daa5613773cf0fe60545f768cc17bcf556cf4208a",
+        "fetched": "2026-12-27",
+        "no_picture": [1]
+      }
+    }
+  ],
+  "says": {
+    "renewal_events": [
+      {
+        "id": "renew-2023",
+        "meeting": "2023-05-23-city-council",
+        "item": "6b",
+        "instrument": "resolution",
+        "result": "renewed",
+        "vote": "5-0",
+        "annual_report": "report-2022",
+        "types_named": [],
+        "cites": [{"page": 3, "quote": "M/S Salazar/Alvarez to approve the resolution"}]
+      }
+    ]
+  }
+}

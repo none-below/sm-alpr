@@ -1,0 +1,39 @@
+{
+  "schema": "ab481-document/1",
+  "meeting": {
+    "id": "2022-04-26-city-council",
+    "body": "City Council",
+    "date": "2022-04-26",
+    "type": "regular",
+    "portal_meeting": "1566",
+    "items": [
+      {"item": "7c", "title": "Waive Second Reading and Adopt Ordinance (Chapter 2.52) Regarding Police Department Acquisition and Use of Military Equipment", "on_consent": false}
+    ]
+  },
+  "documents": [
+    {
+      "id": "2022-04-26-minutes",
+      "kind": "minutes",
+      "title": "Council minutes, April 26, 2022",
+      "date": "2022-04-26",
+      "url": "https://www.sanbruno.ca.gov/AgendaCenter/ViewFile/Minutes/_04262022-1566",
+      "archive": {
+        "sha256": "8b355b83a6226c544957be584c40c9f5c35460425edbf1e91778921837e418fa",
+        "fetched": "2026-12-27",
+        "no_picture": [1]
+      }
+    }
+  ],
+  "says": {
+    "approval_events": [
+      {
+        "id": "approve-2022",
+        "adopted": "2022-04-26",
+        "vote": "4-0 (Hamilton absent)",
+        "cites": [
+          {"page": 2, "quote": "moved to adopt an Ordinance (Chapter 2.52) Regarding Police Department Acquisition and Use of Military Equipment"}
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "schema": "ab481-findings/1",
+  "results": [
+    {
+      "element": "agency_covered",
+      "outcome": "met",
+      "facts": {"kind": "city_pd"},
+      "evidence": [{"source": "2022-04-26-ordinance-1909", "page": 332}],
+      "checked": "2026-12-27"
+    },
+    {
+      "element": "legacy_process_started",
+      "outcome": "met",
+      "facts": {"first_submission": "2022-03-01"},
+      "evidence": [
+        {"source": "2022-03-01-minutes", "page": 1, "quote": "to approve the Military Equipment Use Policy"},
+        {"source": "2022-03-01-staff-policy", "page": 118}
+      ],
+      "checked": "2026-12-27"
+    },
+    {
+      "element": "legacy_cease_use",
+      "outcome": "met",
+      "facts": {"approval": "2022-04-26"},
+      "evidence": [
+        {"source": "2022-03-01-minutes", "page": 1},
+        {"source": "2022-04-26-minutes", "page": 2}
+      ],
+      "checked": "2026-12-27",
+      "notes": "The Council approved the policy the day it was submitted, and adopted the ordinance 56 days later."
+    },
+    {
+      "element": "policy_posted",
+      "outcome": "met",
+      "facts": {"url": "https://www.sanbruno.ca.gov/2349/Use-of-Military-Equipment", "found": true, "complete": true},
+      "evidence": [
+        {"source": "2026-12-26-page-2349"},
+        {"source": "2026-11-08-report-2026-posted", "page": 4},
+        {"source": "2026-11-08-policy-706-posted", "page": 2},
+        {"source": "2025-11-10-page-530"}
+      ],
+      "checked": "2026-12-27",
+      "notes": "The page links the text the Council had on 12/8/2026, as “2026 Report”. The file it links as the policy is a different one, Policy 706, which has no models or numbers."
+    },
+    {
+      "element": "complaint_channel_published",
+      "outcome": "met",
+      "facts": {"route": "email, phone or mail", "scope": "military equipment"},
+      "evidence": [
+        {"source": "2026-11-08-report-2026-posted", "page": 2},
+        {"source": "2026-12-26-page-2349"}
+      ],
+      "checked": "2026-12-27",
+      "notes": "The 2026 report, linked from the page, gives an email address, a phone number and a mailing address for complaints about military equipment. The page itself doesn't. This is about whether a route is published; we don't test whether it works."
+    },
+    {
+      "element": "posted_only_in_packet",
+      "outcome": "met",
+      "facts": {
+        "documents": [
+          {"document": "report-2022", "where_found": "5/23/2023 Council packet", "agency_site_links": false},
+          {"document": "report-2023", "where_found": "3/12/2024 Council packet", "agency_site_links": false}
+        ]
+      },
+      "evidence": [
+        {"source": "2023-05-23-report-2022", "page": 331},
+        {"source": "2024-03-12-report-2023", "page": 328},
+        {"source": "2026-12-26-page-2349"},
+        {"source": "2023-12-11-page-530"},
+        {"source": "2024-05-12-page-530"},
+        {"source": "2025-11-10-page-530"}
+      ],
+      "checked": "2026-12-27",
+      "notes": "The first two yearly reports. We found neither on the page today, or in saved copies from 12/11/2023, 5/12/2024 and 11/10/2025."
+    }
+  ]
+}
