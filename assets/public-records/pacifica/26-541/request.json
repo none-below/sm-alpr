@@ -10,8 +10,19 @@
  "anticipated_fulfilled_at": null,
  "exempt_from_retention": false,
  "exempt_documents_from_retention": false,
- "department_names": "None assigned",
- "departments": [],
+ "department_names": "City Clerk, Police",
+ "departments": [
+  {
+   "id": 9022,
+   "name": "City Clerk",
+   "poc_id": 317094
+  },
+  {
+   "id": 9035,
+   "name": "Police",
+   "poc_id": 377725
+  }
+ ],
  "request_staff_hours": null,
  "request_staff_cost": null,
  "custom_fields": null,
@@ -19,7 +30,7 @@
  "request_field_values": [],
  "poc": {
   "id": 317094,
-  "has_tasks": false
+  "has_tasks": true
  },
  "is_current_requester": true
 }
