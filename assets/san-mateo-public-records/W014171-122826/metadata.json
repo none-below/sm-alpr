@@ -1,0 +1,40 @@
+{
+  "title": "Flock account activity after a member's January 2025 separation",
+  "summary": "Asks for records about one San Mateo Police Department Flock account whose holder is listed on the Department's former-employee list with a January 2025 resignation, and which was given the \"Admin\" role ten days after that date. It follows records produced under W013606-100826 and W013992-113026. The period is January 1, 2025 through the date of production.\n\n- Items 1-2: the audit-log entries for every search under the account, in native format, and its login and session records.\n- Items 3, 5, 8 and 16: records requesting, approving or explaining the January 31, 2025 role change, any later access to the ALPR systems, and the August 25, 2025 deletion of the account, and any record authorizing the person who changed the role to manage ALPR accounts.\n- Items 4, 6 and 7: any City position held after the resignation, the offboarding records, and the date the City email and network logins were disabled.\n- Items 9-11: City-issued devices signed in to the account, any record of another person using it, and duty rosters for the listed search times.\n- Items 12-13: assignment records for five case numbers entered as search reasons, and outside-agency requests behind three other typed reasons.\n- Items 14-15: any audit, review or corrective record about use of the account after the resignation, and any record assessing whether that use was unauthorized access, including any notice under Civil Code § 1798.29.\n\nIt asks for withheld fields to be marked in place with the legal authority for each, and for the account's audit and login records to be preserved.",
+  "tags": [
+    "policy-463",
+    "audit-compliance"
+  ],
+  "policy_promises": [
+    {
+      "policy": "Policy 463.4",
+      "quote": "An ALPR shall only be used for official law enforcement business by any Department member(s) or authorized designee whose job duties necessitate the use of ALPR and that have completed Department approved training.",
+      "tests": "Whether any record shows a City position (item 4) or an approval (item 5) covering use of the account after the resignation date."
+    },
+    {
+      "policy": "Policy 463.6(a)",
+      "quote": "All ALPR data downloaded to the mobile workstation and in storage shall be accessible only through a login/password-protected system capable of documenting all access of information by name, date and time.",
+      "tests": "Whether the Department can produce the access records for the account by name, date and time (items 1 and 2)."
+    },
+    {
+      "policy": "Civil Code § 1798.90.52(b)",
+      "quote": "[r]equire that ALPR information only be used for the authorized purposes described in the usage and privacy policy required by subdivision (b) of Section 1798.90.51.",
+      "tests": "Whether use of the account after the resignation date was reviewed or assessed (items 14 and 15)."
+    }
+  ],
+  "prior_pra_refs": [
+    {
+      "ref": "W013606-100826",
+      "relation": "follow-up",
+      "note": "Produced the former-employee list, the Flock user list and the Flock event log the request relies on. Its item 10, on accounts used after the holder's employment ended, was answered \"No responsive records.\""
+    },
+    {
+      "ref": "W013992-113026",
+      "relation": "follow-up",
+      "note": "Produced the Axon user list. Its response said \"Flock does not maintain login records\"; item 2 asks for the records behind the Flock user list's \"Last Login\" column."
+    }
+  ],
+  "filed_because": "Records produced under W013606 show a Flock account that stayed active for about seven months after its holder's listed resignation date. This request asks for the records that would show who used it, who approved that, and whether the Department reviewed it.",
+  "status_override": null,
+  "notes": "Filed 2026-12-28 7:37 PM on GovQA; auto-acknowledged and forwarded to department(s). Statutory determination due 2027-01-07."
+}
