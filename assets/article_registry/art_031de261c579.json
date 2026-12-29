@@ -22,6 +22,16 @@
   "wayback_source": "existing",
   "pdf_status": "rendered",
   "tags": [
+    "genre:investigative",
+    "incident:misuse",
+    "legal:ag-bulletin",
+    "legal:legislation",
+    "policy:audit",
+    "policy:hotlist",
+    "policy:purpose-limitation",
+    "policy:retention",
+    "policy:sharing",
+    "scope:state",
     "vendor:axon",
     "vendor:flock",
     "vendor:motorola"
@@ -128,10 +138,29 @@
       ]
     }
   ],
-  "primary_subject_agency_ids": [],
-  "summary": null,
-  "key_quotes": [],
-  "curation_status": "mechanical",
-  "curated_at": "2026-12-29T04:02:59Z",
+  "primary_subject_agency_ids": [
+    "b6134b21-a8be-50ab-aff8-7516fbb803bd"
+  ],
+  "summary": "Footnote4a analyzes the Northern California Regional Intelligence Center (NCRIC), arguing that after California AG bulletins on SB 34 in 2023, NCRIC revised its ALPR policy to strip security, audit, retention, and MFA requirements while Flock audit logs show explosive bot-like search activity from single-letter anonymous accounts. The author compares NCRIC to Colorado's ATICC data warehouse model and suggests NCRIC may be laundering out-of-state access to California ALPR data.",
+  "key_quotes": [
+    {
+      "quote": "NCRIC updated its ALPR policy accordingly, but in a way that created performative compliance and resulted in less oversight.",
+      "paragraph_idx": 21
+    },
+    {
+      "quote": "NCRIC's users are nearly all identified with single, lowercase letters like \"a.\" or \"c.\". These users show remarkably consistent around-the-clock activity. NCRIC's users are either bots, or shared accounts.",
+      "paragraph_idx": 29
+    },
+    {
+      "quote": "the other, in my opinion more plausible, explanation is that NCRIC shares its user accounts with external, out-of-state agencies",
+      "paragraph_idx": 32
+    },
+    {
+      "quote": "When a fusion center rewrites its policies to remove the very mechanisms that would detect abuse, the question is no longer whether the data is being shared in violation of California law.",
+      "paragraph_idx": 37
+    }
+  ],
+  "curation_status": "enriched",
+  "curated_at": "2026-12-29T10:48:08Z",
   "article_id": "art_031de261c579"
 }
