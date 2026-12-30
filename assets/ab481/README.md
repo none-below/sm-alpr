@@ -92,7 +92,7 @@ claim leads to one file and that file to the original.
 ```
 agencies/<county>/<key>/agency.json                    who the agency is (schema/info.schema.json)
 agencies/<county>/<key>/documents/<date>-<name>.json   one document and what it says (schema/document.schema.json)
-agencies/<county>/<key>/findings/<subject>.json        what takes a person's reading (schema/findings.schema.json)
+agencies/<county>/<key>/findings/<subject>.json        what a person puts over or adds to a calculated finding (schema/findings.schema.json)
 equipment/<id>.json                                    one manufacturer model (schema/equipment.schema.json)
 ```
 
@@ -121,6 +121,9 @@ A file holds one of three things:
   `documents`. Staff reports and attachments are files of their own that name the meeting.
 - `search`: a look for a record, including one that found nothing.
 
+`readings` is what a person read in the document that takes judgment, such as whether a paragraph counts as a
+summary of use. See "Findings" below.
+
 `says` is what the document says, sorted into the record's sections. Several documents can
 speak to one thing by using the same id. For a contract, the quote lists the drones, the
 staff report names the vendor, and the minutes give the vote and the amount. `cites` gives
@@ -146,8 +149,16 @@ page follow on the next build. `tests/test_ab481_findings.py` does exactly that 
 
 - Record only what the document itself says. Its contradiction with another document is what
   the page is for.
-- When two documents give different values for the same field of the same thing, the checker
-  stops and names both. Keep the right one and put the other in that document's `notes`.
+- When two documents give different values for the same field of the same thing, one wins. A record of the
+  thing (a contract, a price quote, a flight log, or for a vote the minutes or the ordinance) beats what the agency
+  says about it elsewhere. Between two alike, the later document wins. The order they were added in makes no
+  difference. The checker prints each one it passed over, so look: it may be a typing mistake.
+- **Paperwork or the agency's word.** Each purchase, drone count and set of flights has a `basis`: `record` if a document made by the
+  thing itself says so, `claim` if only the agency does. It is worked out from the kinds of the documents
+  (`RECORD_KINDS` in `scripts/ab481_findings.py`), and the page tags figures "paperwork" or "agency says". A yearly
+  report, a policy and a staff report are all the agency's word. Type `basis` only when a document has a
+  copy of the record inside, such as a staff report with the vendor's quote attached. A contract is a record of what was
+  ordered, not of what came.
 - A later document can fill in what an earlier one left out, down to a single line's
   quantity. The record keeps which document gave each field (`said_by`).
 - To fix a mistake, edit the file it's in. Git keeps the old version.
@@ -175,7 +186,7 @@ other document that names a model. The findings compare the two.
   grains, so a result can point at exactly one of them. A policy version's `stage` is
   `proposed`, `adopted` (the text attached to an approval) or `posted` (text the agency
   published as its policy, with different wording). A posted version says what it changes
-  in `differs`. Whether anyone voted on it is worked out from the approvals, so it adds to
+  in `differs`, one line for each change (`about`, `text`). Whether anyone voted on it is worked out from the approvals, so it adds to
   the approved list only once an approval names it. A policy that gives one count for several
   models puts it in `equipment_total` and leaves the lines without a quantity. A version that
   replaces one approved before, and has an equipment list, names it in `supersedes`: the approved
@@ -287,7 +298,7 @@ So is a model first named after the latest report, which the next report should 
 Some models are named only in an annual report the governing body then renewed on. That vote may
 have approved them or may not (proposed decision `renewal_on_report`), so they come out
 `partial`, and the page shows them as unsettled. A model named only in a report with no renewal
-vote is not approved. If the records only say the agency wants a model, the note says that too.
+vote is not approved. If the records only say the agency wants a model, the table says that too.
 A model the body voted to buy, in an item that said this law covers it, comes out `partial` too when no
 approved policy lists it (proposed decision `purchase_vote`).
 
@@ -296,32 +307,45 @@ records up to that date (see "Proving a negative"). Without one the finding is `
 A line that could be either of two models is evidence of neither. Records from before 2022,
 when the law took effect, are left out.
 
-**Store facts, not sentences.** A finding holds numbers, dates, model ids and quotes. The sentence
-the page shows is written from them on every build by `scripts/ab481_wording.py`, whose `WORDS` map
-has one function per rubric element. So a new document changes the numbers and the sentence follows,
-and one edit there rewords every agency. A function may only say what the facts hold: if a sentence
-needs more, record it in the document it comes from and add it to the facts. Where a
-finding is a set of parts the law asks for, use `TABLES` in the same file instead of a sentence: it
-returns one row per part and a short name for each gap, and "partly" says how many gaps there are.
-Don't type `notes` in a new finding. Some older ones still have them, and `SENTENCES_LEFT` in `tests/test_ab481_findings.py`
-caps how many for each element. When you convert some, lower the cap. It never goes up.
+**Store facts, not sentences.** A finding holds numbers, dates, model ids, quotes and words from a set list. The
+table the page shows is written from them on every build, so a new document changes the numbers and the table
+follows, and one edit rewords every agency. Nothing in the store has a sentence of its own (`notes` on a finding is an error).
+
+- For a finding worked out from the documents, `TABLES` in `scripts/ab481_wording.py` has a function per rubric element. It
+  returns one row for each part the law asks for, and a short name for each gap.
+- For one a person reads, `wording.json` has the facts each element takes, the values each can have, and how each value
+  reads, whether it is right, and what the gap is called. To record something new, add a value there, not a sentence in a finding.
+- **An oddity is still a fact.** When no value fits, the fact's value is the text: `{"text": "six. The contract doesn't say which models.",
+  "right": "unclear"}`. `right` is `true`, `false` or `"unclear"`, and `gap` names what is missing. A line that is about nothing on the list goes in
+  `also`. Text can't follow a new document, so `MOST_TYPED` in `tests/test_ab481_findings.py` counts these.
+- The checker compares each status with its table: a `met` with a wrong row, or a `partial` with nothing right, is an error.
 
 **One agency's record can answer another's.** A report that lists a neighbor's drones is compared with
 that neighbor's own newest report from before it. The match is the `owner` on the line ("the Daly City
 Police Department") against the names in `agency.json`, so write the owner's full name. Adding a city
 checks every report that names it. `--show` and the build load all agencies first for this.
 
-**Findings that take reading are typed**, in `findings/`, one file per subject and named for it:
-a policy version, approval, report or renewal by id, a model, `agency`, or `missing-<year>`.
-Whether a paragraph counts as a summary of use is one of these. The page marks them "our
-reading". Each has the date it was `checked`. The checker rejects a typed finding that repeats
-a calculated one. To overrule a calculation, type the finding with `overrides` saying why, and
-the findings that build on it follow. San Mateo's Matrice 300 RTK is an example: no approved
-list names it, but it may be the drone the list calls a Matrice 210.
+**What takes reading goes in the document it was read in**, under `readings`: the rubric element, the subject (a
+policy version, approval, report or renewal by id, or a model), the outcome, the facts, and the day it was `checked`. Its evidence is
+that document unless it names another. The page marks these "our reading".
 
-A typed finding can rest on something the documents may change later. One that rests on a
-posted policy having no vote names that version in `assumes_no_vote_on`. The checker rejects
-it once an approval or a newer posted version is added, so someone reads it again.
+A reading has its document's date, and **the latest document wins** (`latest` in `scripts/ab481_findings.py`). An older document that
+turns up slots in behind the newer ones. What a policy says about a model holds only while that policy is the last approved
+one listing the model. When a newer one is added, the old answer isn't carried over: the page shows "Not checked" until someone
+reads the new policy, and `scripts/ab481_store.py` prints each point left to read. A reading that rests on a posted policy having no vote names
+that version in `assumes_no_vote_on`, and ends the same way once there is a vote or a newer text.
+
+```json
+"readings": [
+  {"element": "policy_training", "subject": {"type": "dji-matrice-210"}, "outcome": "met", "facts": {"own": "faa_license"},
+   "evidence": [{"page": 9}], "checked": "2026-12-21"}
+]
+```
+
+**`findings/` is for a person's answer on a point the documents settle**, one file per subject. With an `outcome` and
+`overrides`, which names the calculated outcome it replaces, it goes in that one's place, and the findings that build on it follow. San Mateo's
+Matrice 300 RTK is an example: no approved list names it, but it may be the drone the list calls a Matrice 210. It applies only while
+the documents still give the outcome it replaced. Without an `outcome` it adds facts or lines to the calculated finding.
 
 Another agency's document can go in an agency's folder for what it says about that agency. Give it
 `from_agency` with the other agency's name, so its links say whose it is, and leave out `meeting`.
@@ -382,8 +406,8 @@ skips on a line of their own, with their numbers (“(2) to (4) …”). The law
 for each way of getting equipment, so `acquisition_after_approval` is split by the kind of
 `equipment_events` record: a quote's note points at (F), a donation's at (B).
 
-A margin note is the finding's sentence, or the quote in its evidence if it has none. For anything but
-a `met`, the wording function should say what's missing, so it makes sense beside the law. When a report's
+A margin note is the finding's gaps, or the quote in its evidence if it has none. For anything but
+a `met`, the gap should say what's missing, so it makes sense beside the law. When a report's
 counts for other agencies' drones don't match, the note shows a table of the numbers instead.
 
 ### Proving a negative

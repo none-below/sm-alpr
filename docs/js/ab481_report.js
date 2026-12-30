@@ -495,7 +495,7 @@
         const n = new Map();
         for (const e of p.equipment) if (e.type) n.set(e.type, (n.get(e.type) || 0) + (e.quantity || 0));
         const eq = [...n].map(([m, q]) => `${q || ""} ${A.model_names[m]}`.trim());
-        return `<div class="sub">${p.amount ? `${p.cite ? cite(p.cite, money(p.amount), true) : money(p.amount)} ` : ""}${esc(p.kind)}${p.vendor ? ` with ${esc(p.vendor)}` : ""}${eq.length ? `, including ${esc(list(eq))}` : ""}</div>`;
+        return `<div class="sub">${p.amount ? `${p.cite ? cite(p.cite, money(p.amount), true) : money(p.amount)} ` : ""}${esc(p.kind)}${p.vendor ? ` with ${esc(p.vendor)}` : ""}${eq.length ? `, including ${esc(list(eq))}` : ""}${restsOn(p.basis)}</div>`;
       }).join("");
       const seen = new Set();
       const docs = [...t.sources, ...t.minutes].map((s) => cite({ source: s })).filter((h) => h && !seen.has(h) && seen.add(h)).join("<br>");
@@ -593,11 +593,13 @@
         has("theirs") ? (o.theirs ? cell(o, "theirs", o.theirs.n, cite(o.theirs.cite, fmt(o.theirs.date))) : "<td></td>") : ""}</tr>`).join("")}</tbody></table>`;
   }
 
+  // Whether a figure comes from a contract or a log, or is only what the agency says.
+  const restsOn = (b) => (b ? ` <span class="tag">${b === "record" ? "paperwork" : "agency says"}</span>` : "");
   // What the law asks for beside what the document gives, one row each (ab481_wording.py TABLES).
   function rowsTable(r, caption) {
     if (!r || !r.rows) return "";
     return `<table class="nums asked">${caption ? `<caption>${esc(caption)}</caption>` : ""}<tbody>${r.rows.map((x) =>
-      `<tr><td>${x.ok == null ? "" : dot(x.ok === "unclear" ? ["grey", "?"] : x.ok ? ["green", "✓"] : ["red", "✕"])}</td><td>${esc(x.label)}</td><td>${esc(x.says)}</td></tr>`).join("")}</tbody></table>`;
+      `<tr><td>${x.ok == null ? "" : dot(x.ok === "unclear" ? ["grey", "?"] : x.ok ? ["green", "✓"] : ["red", "✕"])}</td><td>${esc(x.label)}</td><td>${esc(x.says)}${restsOn(x.basis)}</td></tr>`).join("")}</tbody></table>`;
   }
   // Not on an approved list, but there was a vote that may have covered it: partly, on one reading.
   const twoWays = (r) => ["policy_approved", "acquisition_after_approval"].includes(r.element) && r.outcome === "partial" && !(r.rows || []).some((x) => x.ok === true);

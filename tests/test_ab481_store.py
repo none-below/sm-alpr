@@ -208,9 +208,6 @@ BREAKS = [
     ("typed sources in place of cites", REPORT,
      lambda f: says(f, "annual_reports").update(sources=[]),
      "should not be valid under"),
-    ("two documents that disagree", "documents/2022-04-18-city-council.json",
-     lambda f: says(f, "approval_events").update(adopted="2022-04-19"),
-     "adopted differs from 2022-04-18-city-council.json"),
     ("a finding typed as calculated", "documents/2026-12-01-ab481-page.json",
      lambda f: result(f, "policy_posted").update(calculated=True),
      "'calculated' was unexpected"),
@@ -375,10 +372,10 @@ def test_meeting_documents_are_worked_out():
     assert m["items"][0]["sources"] == ["2022-04-04-staff-report"]
 
 
-def doc(name, **event):
+def doc(name, of="contract", **event):
     """A document that says something about one contract."""
     return f"{name}.json", {"schema": "ab481-document/1",
-                            "document": {"id": name, "kind": "contract", "title": name, "date": name[:10]},
+                            "document": {"id": name, "kind": of, "title": name, "date": name[:10]},
                             "says": {"equipment_events": [{"id": "buy", **event}]}}
 
 
@@ -398,12 +395,45 @@ def test_a_later_document_fills_in_a_contract_line():
     assert [c["source"] for c in e["sources"]] == ["2024-03-04-staff", "2024-04-01-quote"]
 
 
-def test_documents_that_disagree_are_an_error():
-    a = doc("2024-03-04-staff", amount=100, equipment=[{"as_written": "Hawk II", "type": "acme-hawk-2", "quantity": 1}])
-    b = doc("2024-04-01-quote", amount=120, equipment=[{"as_written": "Hawk II", "type": "acme-hawk-2", "quantity": 2}])
-    errors = store.assemble({"agency": {}}, [a, b], [])[1]
-    assert any("amount differs from 2024-03-04-staff" in e for e in errors), errors
-    assert any("acme-hawk-2 quantity differs from 2024-03-04-staff" in e for e in errors), errors
+def costs(name, amount, n, of="staff_report"):
+    return doc(name, of, amount=amount, equipment=[{"as_written": "Hawk II", "type": "acme-hawk-2", "quantity": n}])
+
+
+@pytest.mark.parametrize("docs,want", [
+    # Two staff reports: the later one is right.
+    ([costs("2024-03-04-staff", 100, 1), costs("2024-04-01-staff", 120, 2)], "2024-04-01-staff"),
+    # The contract beats what the agency says about it, before or after.
+    ([costs("2024-03-04-contract", 100, 1, "contract"), costs("2024-04-01-staff", 120, 2)], "2024-03-04-contract"),
+    ([costs("2024-03-04-staff", 120, 2), costs("2024-04-01-contract", 100, 1, "contract")], "2024-04-01-contract"),
+    # A later contract beats an earlier one, with staff reports on both sides.
+    ([costs("2024-03-04-contract", 100, 1, "contract"), costs("2024-04-01-contract", 90, 3, "contract"), costs("2024-05-01-staff", 120, 2)],
+     "2024-04-01-contract"),
+])
+def test_which_document_wins_when_two_differ(docs, want):
+    """The same whatever order they were added in, and the other's word is kept too."""
+    right = next(d for _, d in docs if d["document"]["id"] == want)["says"]["equipment_events"][0]
+    for order in (docs, docs[::-1]):
+        rec, errors = store.assemble({"agency": {}}, order, [])
+        e = rec["equipment_events"][0]
+        assert errors == []
+        assert (e["amount"], e["said_by"]["amount"]["source"]) == (right["amount"], want)
+        assert e["equipment"][0]["quantity"] == right["equipment"][0]["quantity"]
+        assert {d["field"] for d in rec["differ"]} == {"amount", "acme-hawk-2 quantity"}
+        assert all(d["kept"]["source"] == want for d in rec["differ"][-2:])
+
+
+def test_a_record_and_a_claim():
+    """A contract or a flight log is a record of what it says. What the agency says about it is a claim."""
+    basis = lambda *docs: store.assemble({"agency": {}}, list(docs), [])[0]["equipment_events"][0]["basis"]
+    staff, contract = costs("2024-03-04-staff", 100, 1), costs("2024-04-01-contract", 100, 1, "contract")
+    assert (basis(staff), basis(contract), basis(staff, contract)) == ("claim", "record", "record")
+    # A staff report with the contract attached, which a person has to say.
+    assert basis(doc("2024-03-04-staff", "staff_report", basis="record")) == "record"
+    assert fnd.RECORD_KINDS | fnd.VOTE_RECORDS <= set(store.load_rubric()["evidence_kinds"])
+    # A total is only as good as its weakest part.
+    assert fnd.resting([{"basis": "record"}, {"basis": "claim"}]) == {"basis": "claim"}
+    # For a vote, the minutes are the record.
+    assert (fnd.basis_of(["minutes"], "approval_events"), fnd.basis_of(["minutes"])) == ("record", "claim")
 
 
 def page(day, outcome, **more):

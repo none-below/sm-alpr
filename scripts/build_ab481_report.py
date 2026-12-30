@@ -453,7 +453,7 @@ def timeline(rec: dict) -> list[dict]:
             if events and row["kind"] == "other":
                 row["kind"] = "purchase"
                 row["purchases"] = [{"id": e["id"], "kind": e["kind"], "vendor": e.get("vendor"),
-                                     "amount": e.get("amount"), "equipment": e.get("equipment", []),
+                                     "amount": e.get("amount"), "equipment": e.get("equipment", []), "basis": e.get("basis"),
                                      "cite": (e.get("said_by") or {}).get("amount")} for e in events]
             out.append(row)
     return sorted(out, key=lambda r: r["date"])

@@ -928,7 +928,7 @@ def test_a_plan_it_spoke_of_before_a_report_that_says_none():
 def test_the_next_reports_own_number_counts():
     later = count_report(2025, line("a", 1), bought={"n": 17, "source": "report-2025", "quote": "seventeen"})
     assert plans([line("a", 1)], [{"n": 3}], later=later) == \
-        ("not_met", "What it says the agency wants: 3 drones, with no model\nBought by the next report: 17\nno model\nthen got 17")
+        ("not_met", "What it says the agency wants: 3 drones, with no model\nBought by the next report, it says: 17\nno model\nthen got 17")
 
 
 def test_a_policy_line_says_how_many_it_wants_or_only_how_many_there_are():

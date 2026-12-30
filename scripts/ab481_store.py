@@ -12,16 +12,18 @@ Layout (see assets/ab481/README.md):
     agencies/<county>/<key>/      one agency; <county> is lowercase with hyphens
       agency.json                 who the agency is
       documents/<date>-<name>.json  one published document, meeting or search each,
-                                  with what it says
-      findings/<subject>.json     what takes a person's reading, with its evidence
+                                  with what it says and what a person read in it
+      findings/<subject>.json     what a person puts over or adds to a calculated finding
 
 A document file is named for its document: the date on it, then a short name.
 That name is also the id every cite uses, so any claim leads to one file and
 that file to the original. assemble() puts an agency's files together into one
 record: when several documents describe the same thing (a quote, a staff report
 and the minutes for one contract), each adds what it says, and the record keeps
-which said what (`sources`, `said_by`). Two documents that disagree on a field
-are an error, never a silent choice.
+which said what (`sources`, `said_by`). When two disagree on a field, a record of the
+thing (a contract, a flight log) beats what the agency says about it, and after that the
+later document wins. The order the files were added in makes no difference. The one passed
+over is kept in `differ`, and the check prints it.
 
 Findings that follow from the documents are not stored. ab481_findings.py works
 them out on every run.
@@ -96,6 +98,8 @@ SAYS = tuple(x for x in SECTIONS if x not in ("sources", "meetings", "searches")
 LINE_LISTS = {"equipment", "equipment_listed", "equipment_reported", "equipment_approved", "types_named", "about"}
 CITE_FIELDS = {"complaints", "audits_violations", "response", "bought", "payments", "determination", "asks",
                "first_sent"}
+# Sections that say what there was or what happened to it, so the page shows what each entry rests on.
+RESTS_ON = ("equipment_events", "equipment_counts", "deployments")
 # Facts each document about a thing adds to, so the page can compare what they say.
 ADDED_UP = {"costs", "funds", "seeking", "promises", "vote_records", "posted", "community_meeting_said"}
 
@@ -137,6 +141,8 @@ class _Assembly:
         self.errors: list[str] = []
         self.entries: dict[str, dict[str, dict]] = {}
         self.set_by: dict[tuple, str] = {}  # (section, id, field) -> file
+        self.sources: dict[str, dict] = {}  # what each document is, to weigh it against another
+        self.differ: list[dict] = []
 
     def say(self, name: str, sec: str, item: dict, default: str | None):
         """Add what one document says about one entry."""
@@ -157,7 +163,7 @@ class _Assembly:
                 for ln in value:
                     ln.setdefault("source", src)
                 if field in entry and sec == "equipment_events":
-                    self.merge_lines(where, entry[field], value, slot)
+                    self.merge_lines(entry[field], value, slot)
                     continue
             elif field in CITE_FIELDS:
                 value.setdefault("source", src)
@@ -182,10 +188,26 @@ class _Assembly:
                 entry[field] = value
                 self.set_by[slot] = name
             elif entry[field] != value:
-                self.errors.append(f"{where}: {field} differs from {self.set_by[slot]}. Keep the one that's right "
-                                   "and put the other in that document's notes")
+                held = entry.get("said_by", {}).get(field) or {"source": self.set_by[slot].removesuffix(".json")}
+                if self.outranks(sec, src, held["source"]):
+                    self.log(sec, item["id"], field, value, src, entry[field], held["source"])
+                    entry[field] = value
+                    self.set_by[slot] = name
+                    if field in entry.get("said_by", {}):
+                        entry["said_by"][field] = fnd.plain(cites[0])
+                else:
+                    self.log(sec, item["id"], field, entry[field], held["source"], value, src)
 
-    def merge_lines(self, where: str, have: list, new: list, slot: tuple):
+    def outranks(self, sec: str, new: str, old: str) -> bool:
+        """Whether one document's word on a fact replaces another's. A record, such as a contract, beats a
+        claim about it, such as a staff report, whichever came first. Between two alike, the later one does."""
+        rank = lambda sid: (fnd.basis_of([s["kind"]], sec) == fnd.RECORD, s.get("date", "")) if (s := self.sources.get(sid)) else (False, "")
+        return rank(new) > rank(old)
+
+    def log(self, sec: str, eid: str, field: str, kept, by: str, other, other_by: str):
+        self.differ.append({"in": sec, "id": eid, "field": field, "kept": {"value": kept, "source": by}, "other": {"value": other, "source": other_by}})
+
+    def merge_lines(self, have: list, new: list, slot: tuple):
         """Two documents list one contract's equipment: a later one fills in what the
         first left out, such as the quantity a staff report doesn't give."""
         for ln in new:
@@ -201,8 +223,13 @@ class _Assembly:
                     old[k] = v
                     old.setdefault("said_by", {})[k] = fnd.cite_of(ln)
                 elif old[k] != v:
-                    self.errors.append(f"{where}: {ln['type']} {k} differs from {old['source']}. Keep the one that's "
-                                       "right and put the other in that document's notes")
+                    by, what = old.get("said_by", {}).get(k, old)["source"], f"{ln['type'] or ln['as_written']} {k}"
+                    if self.outranks(slot[0], ln["source"], by):
+                        self.log(slot[0], slot[1], what, v, ln["source"], old[k], by)
+                        old[k] = v
+                        old.setdefault("said_by", {})[k] = fnd.cite_of(ln)
+                    else:
+                        self.log(slot[0], slot[1], what, old[k], by, v, ln["source"])
 
 
 def subject_name(r: dict) -> str:
@@ -241,6 +268,7 @@ def assemble(info: dict, documents: list[tuple[str, dict]], findings: list[tuple
             head["sources"] = [d["id"] for d in own]
             meetings.append(head)
         sources += own
+        asm.sources.update({d["id"]: d for d in own})
         only = own[0]["id"] if len(own) == 1 else head["id"] if "search" in f else None
         for r in copy.deepcopy(f.get("readings", [])):
             r["read_in"] = r.pop("source", only)
@@ -281,7 +309,11 @@ def assemble(info: dict, documents: list[tuple[str, dict]], findings: list[tuple
     rec = {"schema": "ab481-agency/1", **{k: v for k, v in info.items() if k != "schema"},
            "sources": sorted(sources, key=lambda s: s["id"]), "meetings": meetings, "searches": searches}
     rec.update({sec: list(asm.entries[sec].values()) for sec in SAYS if sec in asm.entries})
-    rec["readings"], rec["additions"] = readings, additions
+    kinds = {s["id"]: s["kind"] for s in sources}
+    for sec in RESTS_ON:
+        for e in rec.get(sec, []):
+            e.setdefault("basis", fnd.basis_of((kinds.get(c["source"]) for c in e.get("sources", [])), sec))
+    rec["readings"], rec["additions"], rec["differ"] = readings, additions, asm.differ
     rec["results"] = fnd.latest(rec, readings)[0] + replaced
     return {k: v for k, v in rec.items() if v != [] or k == "sources"}, asm.errors
 
@@ -305,7 +337,7 @@ def with_findings(rec: dict, rubric: dict, catalog: dict, negatives: dict, peers
     """The record with every finding the documents settle worked out and added, and the other
     agencies' documents those findings use. peers: ab481_findings.peer_counts() of every agency."""
     results = fnd.findings(rec, rubric=rubric, catalog=catalog, grades=grade_searches(rec, negatives), peers=peers)
-    return {**{k: v for k, v in rec.items() if k not in ("additions", "readings")}, "results": results,
+    return {**{k: v for k, v in rec.items() if k not in ("additions", "readings", "differ")}, "results": results,
             "sources": rec.get("sources", []) + peer_sources(results, peers or {})}
 
 
@@ -892,6 +924,10 @@ def main() -> int:
         print(e, file=sys.stderr)
     for key, line in to_read() if not errors else []:
         print(f"to read, {key}: {line}")
+    for key, rec in load_agencies().items() if not errors else []:
+        for d in rec.get("differ", []):
+            print(f"documents differ, {key}: {d['id']} {d['field']}: kept {d['kept']['value']!r} from {d['kept']['source']}, "
+                  f"over {d['other']['value']!r} from {d['other']['source']}")
     n_ag, n_eq = len(agency_paths()), len(load_equipment())
     print(f"{n_ag} agencies, {n_eq} equipment types, {len(errors)} errors")
     return 1 if errors else 0

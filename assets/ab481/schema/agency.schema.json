@@ -84,6 +84,11 @@
       "type": "array",
       "items": {"$ref": "#/$defs/result"}
     },
+    "differ": {
+      "description": "Set by ab481_store.py: facts two documents give differently, with the one kept. A record beats a claim, then the later document wins.",
+      "type": "array",
+      "items": {"type": "object"}
+    },
     "additions": {
       "description": "What a person added to findings the documents settle: extra lines, and facts of their own. Merged into the finding on every run.",
       "type": "array",
@@ -633,6 +638,7 @@
         "notes": {"type": "string"}
       }
     },
+    "basis": {"enum": ["record", "claim"], "description": "Whether this rests on a record of the thing itself, such as a contract, price quote or flight log, or only on what the agency says. Worked out from the kinds of the documents that say it. Type it only when a document has a copy of the record inside, such as a contract attached to a staff report."},
     "equipment_count": {
       "type": "object",
       "additionalProperties": false,
@@ -644,6 +650,7 @@
         "covers": {"enum": ["all", "part", "unstated"], "description": "Whether the record says it counts every drone the agency had, only some (one program), or doesn't say."},
         "total": {"type": "integer", "description": "The record's own total, when it gives one without a list."},
         "equipment": {"$ref": "#/$defs/listings"},
+        "basis": {"$ref": "#/$defs/basis"},
         "sources": {"$ref": "#/$defs/cites"},
         "said_by": {"$ref": "#/$defs/said_by"},
         "notes": {"type": "string"}
@@ -680,6 +687,7 @@
         "counterparty": {"type": "string", "description": "Donor, grantor, buyer or lender."},
         "canceled": {"type": "boolean", "description": "True for an order called off before anything arrived, so later reports aren't expected to list it."},
         "meeting": {"$ref": "#/$defs/id", "description": "When a governing body acted on it."},
+        "basis": {"$ref": "#/$defs/basis"},
         "sources": {"$ref": "#/$defs/cites"},
         "said_by": {"$ref": "#/$defs/said_by"},
         "notes": {"type": "string"}
@@ -707,6 +715,7 @@
             "properties": {"purpose": {"type": "string"}, "count": {"type": "integer"}}
           }
         },
+        "basis": {"$ref": "#/$defs/basis"},
         "sources": {"$ref": "#/$defs/cites"},
         "said_by": {"$ref": "#/$defs/said_by"},
         "notes": {"type": "string"}
