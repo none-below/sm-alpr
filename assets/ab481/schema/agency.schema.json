@@ -419,6 +419,18 @@
         "sent": {"$ref": "#/$defs/day", "description": "The day the agency says it gave the report to the governing body, when that was before the meeting."},
         "community_meeting": {"$ref": "#/$defs/id"},
         "equipment_reported": {"$ref": "#/$defs/listings"},
+        "bought": {
+          "description": "How many drones the report, or the staff report with it, says were bought since the last report. 0 when it says none were. Leave out when it doesn't say.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["n", "quote"],
+          "properties": {
+            "n": {"type": "integer", "minimum": 0},
+            "source": {"$ref": "#/$defs/id"},
+            "page": {"type": ["string", "integer"]},
+            "quote": {"type": "string"}
+          }
+        },
         "complaints": {"$ref": "#/$defs/cite", "description": "What the report says about complaints or concerns, quoted."},
         "audits_violations": {"$ref": "#/$defs/cite"},
         "sources": {"$ref": "#/$defs/cites"},

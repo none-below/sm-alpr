@@ -522,14 +522,21 @@ def with_pictures(sources: dict, rec: dict) -> None:
             sources[sid].setdefault("pages", {})[str(page)] = f
 
 
-def build_agency(folder: Path, *, rubric: dict, negatives: dict, catalog: dict, waivers: dict) -> dict:
+def build_agency(folder: Path, *, rubric: dict, negatives: dict, catalog: dict, waivers: dict, peers: dict | None = None) -> dict:
     typed = store.load_agency(folder)
-    rec = store.with_findings(typed, rubric, catalog, negatives)
+    rec = store.with_findings(typed, rubric, catalog, negatives, peers)
     aid = rec["agency"]["agency_id"]
     results = rec["results"]
     files = store.document_files(folder)
     base = str(folder.relative_to(ROOT)) if folder.is_relative_to(ROOT) else folder.name
-    sources = {s["id"]: {**s, "file": f"{base}/{files[s['id']]}"} for s in rec.get("sources", [])}
+    # Another agency's document is recorded in that agency's folder, under its own id there.
+    theirs = {s["from_key"]: store.document_files(folder.parent / s["from_key"]) for s in rec["sources"] if "from_key" in s}
+
+    def file_of(s):
+        if "from_key" not in s:
+            return f"{base}/{files[s['id']]}"
+        return f"{base.rsplit('/', 1)[0]}/{s['from_key']}/{theirs[s['from_key']][s['id'].split('/', 1)[1]]}"
+    sources = {s["id"]: {**s, "file": file_of(s)} for s in rec["sources"]}
 
     def joined(dataset, **new):
         s = joined_source(rec, dataset, new)
@@ -568,6 +575,11 @@ def build_agency(folder: Path, *, rubric: dict, negatives: dict, catalog: dict, 
         "searches": searches,
         "results": results,
     }
+    # What the agencies whose drones the newest report lists say they have themselves.
+    counted = next((r for r in results if r["element"] == "report_count_mismatch"
+                    and r["subject"].get("id") == views["fleet"]["latest"]), {}).get("facts", {})
+    if own := {o["owner"]: o["theirs"] for o in counted.get("owners", []) if o.get("theirs")}:
+        views["fleet"]["own_reports"] = own
     # What each section of the page is built from. Worked out from the very data the
     # section shows, so a section can't use a document it doesn't list.
     headline = [r for r in results if r["element"] in rubric["headline"]]
@@ -629,13 +641,13 @@ def tally(point: dict) -> dict:
 
 def build(root: Path = store.AB481, out: Path = OUT) -> dict:
     rubric, negatives, catalog = store.load_rubric(root), store.load_negatives(root), store.load_equipment(root)
-    waivers, law = load_waivers(), load_law()
+    waivers, law, peers = load_waivers(), load_law(), store.load_peers(root, catalog)
     out.mkdir(parents=True, exist_ok=True)
     for old in [*out.glob("*.json"), *out.glob("*.ics")]:
         old.unlink()
     agencies = []
     for folder in store.agency_paths(root):
-        a = build_agency(folder, rubric=rubric, negatives=negatives, catalog=catalog, waivers=waivers)
+        a = build_agency(folder, rubric=rubric, negatives=negatives, catalog=catalog, waivers=waivers, peers=peers)
         _write(out / f"{folder.name}.json", a)
         (out / f"{folder.name}.ics").write_text(cal.ics(a, a["next"]), newline="")
         reported = next((p for p in a["fleet"]["points"] if p.get("id") == a["fleet"]["latest"]), None)

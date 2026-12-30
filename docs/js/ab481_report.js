@@ -241,11 +241,12 @@
     const owners = [...new Set([f.approved, latest].flatMap((p) => (p ? p.others.map((o) => o.owner) : [])))];
     if (!owners.length) return "";
     const cell = (p, o, none) => (at(p, o) ? `<strong>${count(at(p, o))}</strong>${icons(p.units.filter((u) => u.owner === o), true)}` : none);
+    const said = f.own_reports || {}, told = Object.keys(said).length > 0;
     const pooled = [f.approved, latest].some((p) => p && p.units.some((u) => u.together));
     return `<h3>Other agencies' drones</h3>
       <p>Other police agencies bring their own drones here. The ${esc(body())} has to approve that too (${lawLink("§ 7071(a)(1)(D)")}).</p>
-      <table class="others"><thead><tr><th>Whose</th><th>Approved list${last ? `<div class="sub">${cite(last.cite)}</div>` : ""}</th>${latest ? `<th>Yearly report ${reportFor(latest)}<div class="sub">${cite(latest.cite)}</div></th>` : ""}</tr></thead><tbody>${owners.map((o) =>
-        `<tr><td>${esc(cap(o))}</td><td>${cell(f.approved, o, "Not on the list")}</td>${latest ? `<td>${cell(latest, o, "Not in the report")}</td>` : ""}</tr>`).join("")}</tbody></table>${pooled ? `<p class="small muted">Where a row shows several models, the records give one number for all of them. They don't say how many of each.</p>` : ""}`;
+      <table class="others"><thead><tr><th>Whose</th><th>Approved list${last ? `<div class="sub">${cite(last.cite)}</div>` : ""}</th>${latest ? `<th>Yearly report ${reportFor(latest)}<div class="sub">${cite(latest.cite)}</div></th>` : ""}${told ? "<th>Their own newest report by then</th>" : ""}</tr></thead><tbody>${owners.map((o) =>
+        `<tr><td>${esc(cap(o))}</td><td>${cell(f.approved, o, "Not on the list")}</td>${latest ? `<td>${cell(latest, o, "Not in the report")}</td>` : ""}${told ? `<td>${said[o] ? `<strong>${said[o].n}</strong><div class="sub">${cite(said[o].cite)}</div>` : ""}</td>` : ""}</tr>`).join("")}</tbody></table>${pooled ? `<p class="small muted">Where a row shows several models, the records give one number for all of them. They don't say how many of each.</p>` : ""}`;
   }
 
   function overTime(f) {
@@ -576,6 +577,21 @@
     return t.charAt(0).toUpperCase() + t.slice(1);
   }
 
+  // A report's numbers for other agencies' drones beside the approved list's and each owner's
+  // own, from the finding's facts. One owner fits in the finding's sentence.
+  const place = (o) => cap(o.replace(/^the /, "").replace(/ Police Department$/, ""));
+  function ownersTable(r, caption) {
+    const rows = ((r || {}).facts || {}).owners || [];
+    if (rows.length < 2) return "";
+    const has = (k) => rows.some((o) => o[k] != null);
+    const cell = (o, k, n, more) => `<td${o.differs[k] ? ' class="off"' : ""}><strong>${n}</strong>${more ? `<div class="sub">${more}</div>` : ""}</td>`;
+    const names = (ms) => esc(list(ms.map((m) => A.model_names[m] || m)));
+    return `<table class="nums">${caption ? `<caption>${esc(caption)}</caption>` : ""}<thead><tr><th>Whose drones</th><th>This report</th>${has("approved") ? "<th>Approved list</th>" : ""}${has("theirs") ? "<th>Their own report</th>" : ""}</tr></thead><tbody>${rows.map((o) =>
+      `<tr><td>${esc(place(o.owner))}${o.used ? `<div class="sub">used here ${o.used === 1 ? "once" : `${o.used} times`}</div>` : ""}</td>${cell(o, "", o.report, o.models && names(o.models.report))}${
+        has("approved") ? (o.approved == null ? "<td></td>" : cell(o, o.models ? "models" : "approved", o.approved || "none", o.models && names(o.models.approved))) : ""}${
+        has("theirs") ? (o.theirs ? cell(o, "theirs", o.theirs.n, cite(o.theirs.cite, fmt(o.theirs.date))) : "<td></td>") : ""}</tr>`).join("")}</tbody></table>`;
+  }
+
   function finding(el, rs) {
     const r = rs[0], o = outcomeOf(el, r.outcome);
     const who = rs.map(subjectName).filter(Boolean).join("; ");
@@ -595,7 +611,7 @@
       return `<div class="sub">See the search <a href="#s-${esc(id)}">${esc(s.looking_for)}</a>.${cav}</div>`;
     }).join("");
     const read = r.calculated ? "" : ' <span class="tag">our reading</span>';
-    return `<div class="finding">${res(o)}${who ? ` <span class="who">${esc(who)}</span>` : ""}${read}${r.overrides ? `<p>${note(r.overrides)}</p>` : ""}${r.notes ? `<p>${note(r.notes)}</p>` : ""}${ev ? `<ul>${ev}</ul>` : ""}${looked}</div>`;
+    return `<div class="finding">${res(o)}${who ? ` <span class="who">${esc(who)}</span>` : ""}${read}${r.overrides ? `<p>${note(r.overrides)}</p>` : ""}${r.notes ? `<p>${note(r.notes)}</p>` : ""}${rs.map((x) => ownersTable(x, rs.length > 1 ? subjectName(x) : "")).join("")}${ev ? `<ul>${ev}</ul>` : ""}${looked}</div>`;
   }
 
   function elementBlock(el, rs) {
@@ -850,6 +866,7 @@
       groups.set(k, { o: r.outcome, text, rs: [...((groups.get(k) || {}).rs || []), r] });
     });
     let last = "";
+    const tabled = bad.filter((r) => r.facts && r.facts.owners).pop();
     // Three notes at most. The rest are named, with the evidence one click away.
     const shown = [...groups.values()], rest = shown.length > 4 ? shown.splice(3) : [];
     const lines = shown.map((g) => {
@@ -858,7 +875,8 @@
       const name = subjects(g.rs), text = g.rs.length > 1 ? g.text.replace("doesn&#39;t list this model.", "doesn&#39;t list these models.") : g.text;
       const label = g.o === last ? "" : `${chip(lawWord(el, g.o))} `;
       last = g.o;
-      return `<p>${label}${name ? `<strong>${esc(name)}.</strong> ` : ""}${text}${cites.length ? ` <span class="src">(${cites.join("; ")})</span>` : ""}</p>`;
+      const newest = g.rs.find((r) => r === tabled);
+      return `<p>${label}${name ? `<strong>${esc(name)}.</strong> ` : ""}${text}${cites.length ? ` <span class="src">(${cites.join("; ")})</span>` : ""}</p>${ownersTable(newest, g.rs.length > 1 && newest ? subjectName(newest) : "")}`;
     });
     for (const o of new Set(rest.map((g) => g.o))) {
       const more = subjects(rest.filter((g) => g.o === o).flatMap((g) => g.rs));

@@ -15,6 +15,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import ab481_findings as fnd  # noqa: E402
 import ab481_store as store  # noqa: E402
 import build_ab481_report as rep  # noqa: E402
+from ab481_wording import WORDS, Names, say  # noqa: E402
 
 FIXTURE = ROOT / "tests" / "fixtures" / "ab481"
 CATALOG = {k: {"manufacturer": "Acme", "model": k.upper(), "kind": "aircraft"} for k in "abc"}
@@ -567,3 +568,98 @@ def test_repo_stores_no_calculated_finding():
     for folder in store.agency_paths():
         rec = store.load_agency(folder)
         assert fnd.override_errors(rec, rubric=RUBRIC, catalog=catalog, grades=store.grade_searches(rec, NEGATIVES)) == []
+
+
+# --- a report's drone counts beside the others on file ------------------------
+
+def count_report(year, *lines, on=None, **more):
+    return {"id": f"r{year}", "year": year, "released": on or f"{year + 1}-03-01", "equipment_reported": list(lines),
+            "sources": [{"source": f"report-{year}"}], **more}
+
+
+def mismatch(rec, rid, peers=None):
+    out = fnd.calculate(rec, rubric=RUBRIC, catalog=CATALOG, grades={"look": {"level": "medium"}}, peers=peers)
+    r = next((r for r in out if r["element"] == "report_count_mismatch" and r["subject"]["id"] == rid), None)
+    names = Names({m: f"Acme {m.upper()}" for m in CATALOG}, "City Council")
+    return (r["outcome"], r["facts"], say(r, names)) if r else None
+
+
+THEIRS = "the Next City Police Department"
+
+
+def next_city(*counts):
+    """Next City's own yearly reports: (year, how many drones)."""
+    rec = {"agency": {"name": "Next City Police Department"}, "sources": [{"id": f"report-{y}"} for y, _ in counts],
+           "annual_reports": [count_report(y, line("b", n)) for y, n in counts]}
+    return fnd.peer_counts({"next-city-pd": rec}, CATALOG)
+
+
+def test_a_neighbors_new_report_changes_the_comparison():
+    """Nothing about it is typed here: the other city's next report is enough."""
+    rec = record(annual_reports=[count_report(2025, line("b", 3, owner=THEIRS), on="2026-10-12")])
+    rec["policy_versions"][0]["equipment_listed"].append(line("b", 3, owner=THEIRS, source="ordinance"))
+    outcome_, facts, _ = mismatch(rec, "r2025", next_city((2024, 3)))
+    assert outcome_ == "not_met" and facts["owners"][0]["theirs"]["n"] == 3
+    outcome_, facts, text = mismatch(rec, "r2025", next_city((2024, 3), (2025, 9)))
+    assert outcome_ == "met" and facts["owners"][0]["theirs"] == {
+        "date": "2026-03-01", "n": 9, "cite": {"source": "next-city-pd/report-2025"}}
+    assert "own report of 3/1/2026 says 9" in text
+    # A report that came out later than this one can't show it was wrong.
+    assert mismatch(rec, "r2025", next_city((2024, 3), (2026, 9)))[0] == "not_met"
+
+
+def test_a_neighbors_drones_beside_the_approved_list():
+    rec = record(annual_reports=[count_report(2023, line("b", 14, owner=THEIRS))])
+    outcome_, facts, text = mismatch(rec, "r2023")
+    assert (outcome_, facts["owners"][0]["approved"]) == ("met", 0)
+    assert text == f"It lists 14 drones from {THEIRS}. The approved list has none."
+    # The same number of another model.
+    rec["policy_versions"][0]["equipment_listed"].append(line("c", 14, owner=THEIRS, source="ordinance"))
+    outcome_, facts, text = mismatch(rec, "r2023")
+    assert outcome_ == "met" and facts["owners"][0]["models"] == {"report": ["b"], "approved": ["c"]}
+    assert text == f"For {THEIRS}, it lists the Acme B where the approved list has the Acme C."
+
+
+@pytest.mark.parametrize("last,now,bought,said,want", [
+    (2, 2, 0, None, "not_met"),
+    (2, 5, 3, None, "not_met"),
+    (2, 4, 3, None, "met"),      # fewer than it had and bought
+    (2, 6, 0, None, None),       # our records of what it bought may be short
+    (2, 6, 0, 0, "met"),         # it says it bought none
+    (2, 6, 0, 4, "not_met"),
+])
+def test_a_report_beside_the_last_one_and_what_was_bought(last, now, bought, said, want):
+    more = {"bought": {"n": said, "source": "report-2024", "page": 1, "quote": "x"}} if said is not None else {}
+    lines = [line("a", now - bought), *([line("b", bought)] if bought else [])]
+    rec = record([event("2024-05-01", line("b", bought))] if bought else [],
+                 annual_reports=[count_report(2023, line("a", last)), count_report(2024, *lines, **more)])
+    rec["policy_versions"][0]["equipment_listed"] = [line("a", None, source="ordinance")]
+    got = mismatch(rec, "r2024")
+    assert (got and got[0]) == want
+
+
+def test_a_purchase_on_the_day_of_the_report_is_not_in_it():
+    rec = record([event("2025-03-01", line("b", 3))], annual_reports=[
+        count_report(2023, line("a", 1)), count_report(2024, line("a", 1), period={"from": "2024-07-01", "to": "2025-06-30"})])
+    assert mismatch(rec, "r2024")[0] == "not_met"
+
+
+def test_a_report_beside_another_records_count():
+    q = {"id": "q", "date": "2024-02-10", "says": "has", "covers": "unstated", "total": 16, "sources": [{"source": "invoice"}]}
+    rec = record(annual_reports=[count_report(2023, line("a", 24))], equipment_counts=[q])
+    outcome_, _, text = mismatch(rec, "r2023")
+    assert outcome_ == "met" and "dated 2/10/2024 says 16, and doesn't say whether that's all of them." in text
+    # A count of one program, or one from another year, is about other drones.
+    for other in ({"covers": "part"}, {"date": "2022-10-01"}, {"says": "plans"}):
+        got = mismatch(record(annual_reports=rec["annual_reports"], equipment_counts=[{**q, **other}]), "r2023")
+        assert got is None or got[0] == "not_met", other
+
+
+def test_every_finding_with_facts_to_word_gets_its_sentences():
+    """The page has no blank note where the map knows how to say one."""
+    peers = store.load_peers()
+    for folder in store.agency_paths():
+        rec = store.with_findings(store.load_agency(folder), RUBRIC, store.load_equipment(), NEGATIVES, peers)
+        for r in rec["results"]:
+            if r["element"] in WORDS:
+                assert r.get("notes"), (folder.name, fnd.result_key(r))

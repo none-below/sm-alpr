@@ -21,6 +21,9 @@ nothing here is ever stored:
   report_on_time              the first report within a year of the approval, then one
                               each calendar year
   report_each_model           whether a report covers every model on the approved list
+  report_count_mismatch       a report's drone counts beside the approved list, other
+                              records, the report before it plus what was bought since,
+                              and the own reports of agencies whose drones it lists
   renewal_vote                one each calendar year, for a vote that renewed (`result`)
   report_quantity_possessed   whether each line of a report names one model
                               and a number, and whether it leaves out equipment
@@ -39,7 +42,12 @@ typed in findings/ (see ab481_store.py). A typed finding may also overrule a
 calculated one, and has to say why (`overrides`).
 """
 
-from datetime import date
+import sys
+from datetime import date, timedelta
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from ab481_wording import Names, series, us_date, worded  # noqa: E402
 
 LAW_IN_FORCE = "2022-01-01"  # AB 481 (Stats. 2021, ch. 406) took effect
 # equipment_events kinds that seek or get equipment (§ 7071(a)(1)(A)-(C), (F), (G)).
@@ -71,11 +79,6 @@ def last_day(d: str) -> str:
     return d + "-12-31"[len(d) - 4:] if len(d) < 10 else d
 
 
-def us_date(d: str) -> str:
-    y, *rest = d.split("-")
-    return "/".join([str(int(x)) for x in rest] + [y])
-
-
 def year_after(d: str) -> date:
     x = date.fromisoformat(d)
     return date(x.year + 1, 2, 28) if (x.month, x.day) == (2, 29) else x.replace(year=x.year + 1)
@@ -91,11 +94,6 @@ def yearly_due(last: str) -> date:
     """When something the law asks for "annually" is next due: by the end of the next
     calendar year (decision annual_timing)."""
     return date(int(last[:4]) + 1, 12, 31)
-
-
-def series(names, joiner="and") -> str:
-    a = list(names)
-    return f" {joiner} ".join(a) if len(a) < 3 else f"{', '.join(a[:-1])} {joiner} {a[-1]}"
 
 
 def candidates(line: dict) -> list[str]:
@@ -353,9 +351,9 @@ def renewal_gaps(rec: dict) -> list[dict]:
 
 # --- findings ----------------------------------------------------------------
 
-def calculate(rec: dict, *, rubric: dict, catalog: dict, grades: dict) -> list[dict]:
+def calculate(rec: dict, *, rubric: dict, catalog: dict, grades: dict, peers: dict | None = None) -> list[dict]:
     """Every finding the documents settle, each with the records it rests on.
-    grades is ab481_store.grade_searches(rec, negatives)."""
+    grades is ab481_store.grade_searches(rec, negatives); peers, peer_counts() of every agency."""
     out: list[dict] = []
     body = rec["agency"]["governing_body"]["name"]
     approved, own, by_owner = approvals(rec), approvals(rec, own=True), approvals_by_owner(rec)
@@ -615,6 +613,11 @@ def calculate(rec: dict, *, rubric: dict, catalog: dict, grades: dict) -> list[d
             notes=" ".join(notes))
 
     for r in rec.get("annual_reports", []):
+        if found := count_checks(r, rec, catalog, peers or {}):
+            facts, proof = found
+            add("report_count_mismatch", {"id": r["id"]}, "met" if mismatched(facts) else "not_met", proof, facts=facts)
+
+    for r in rec.get("annual_reports", []):
         lines = [ln for ln in r.get("equipment_reported", []) if not sought_only(ln)]
         if not lines:
             continue
@@ -644,6 +647,218 @@ def calculate(rec: dict, *, rubric: dict, catalog: dict, grades: dict) -> list[d
             notes=" ".join(notes))
     return out
 
+
+# --- drone counts, compared ----------------------------------------------------
+
+NEAR = 120  # days between a report and another record's count for the two to be about the same drones
+
+
+def tallies(lines, catalog: dict) -> dict[str | None, dict]:
+    """How many drones each owner has in a list or a report (None: the agency's own).
+    n: the total. vague: lines with no number, so n is a minimum. models: each one's number,
+    or None. cites: where it says so. Docks launch drones and aren't counted."""
+    out: dict[str | None, dict] = {}
+    for ln in lines:
+        if not {catalog[m]["kind"] for m in candidates(ln)} <= {"aircraft"}:
+            continue
+        t = out.setdefault(ln.get("owner"), {"n": 0, "vague": 0, "models": {}, "cites": [], "pools": set()})
+        q, pool = ln.get("quantity"), ln.get("quantity_together")
+        if pool:
+            t["n"] += pool if pool not in t["pools"] else 0
+            t["pools"].add(pool)
+        elif isinstance(q, int):
+            t["n"] += q
+        else:
+            t["vague"] += 1
+        key = ln["type"] or ln["as_written"]
+        t["models"][key] = (t["models"].get(key) or 0) + q if isinstance(q, int) else None
+        t["cites"].append(cite_of(ln))
+    return out
+
+
+def reported(r: dict, catalog: dict) -> dict[str | None, dict]:
+    """What a yearly report says there is, by owner. What it says the agency wants is left out."""
+    return tallies([ln for ln in r.get("equipment_reported", []) if not sought_only(ln)], catalog)
+
+
+def peer_counts(recs: dict[str, dict], catalog: dict) -> dict[str, dict]:
+    """Each agency under the name other agencies' records use for it as an owner ("the X Police
+    Department"): its key, and how many drones of its own each of its yearly reports gives."""
+    out = {}
+    for key, rec in recs.items():
+        rows = []
+        for r in rec.get("annual_reports", []):
+            t, on = reported(r, catalog).get(None), report_date(r, rec)
+            if t and on and not t["vague"]:
+                rows.append({"date": on, "n": t["n"], "cite": plain(t["cites"][0] or r["sources"][0])})
+        sources = {s["id"]: s for s in rec.get("sources", [])}
+        out[f"the {rec['agency']['name']}"] = {"key": key, "name": rec["agency"]["name"], "sources": sources,
+                                               "reports": sorted(rows, key=lambda x: x["date"])}
+    return out
+
+
+def peer_source(peer: dict, sid: str) -> str:
+    """The id another agency's document goes by in this agency's record."""
+    return f"{peer['key']}/{sid}"
+
+
+def own_report_of(owner: str, on: str, peers: dict) -> dict | None:
+    """The newest count an owner's own yearly report gave by a date."""
+    peer = peers.get(owner)
+    last = next((x for x in reversed(peer["reports"]) if x["date"] <= on), None) if peer else None
+    return last and {**last, "cite": {**last["cite"], "source": peer_source(peer, last["cite"]["source"])}}
+
+
+def orders(rec: dict, start: str, end: str) -> list[dict]:
+    """Orders and donations from start up to, and not on, end."""
+    return [e for e in rec.get("equipment_events", []) if e["kind"] in ORDERING and not e.get("canceled")
+            and start <= first_day(e["date"]) and last_day(e["date"]) < end]
+
+
+def bought_between(rec: dict, start: str, end: str, known, wanted, catalog: dict) -> tuple[int, list[dict]]:
+    """How many drones the orders from start to end were for, with their cites. A model in
+    `known` was already counted, so more of it may be too: it is left out. So is an order with a
+    model in `wanted`, which the report says hasn't come yet."""
+    n, cites = 0, []
+    for e in orders(rec, start, end):
+        if wanted & {ln["type"] for ln in e.get("equipment", [])}:
+            continue
+        for ln in e.get("equipment", []):
+            if ln["type"] and ln["type"] not in known and not ln.get("owner") and catalog[ln["type"]]["kind"] == "aircraft" \
+                    and isinstance(ln.get("quantity"), int):
+                n += ln["quantity"]
+                cites.append(cite_of(ln, e["sources"]))
+    return n, cites
+
+
+def got_rid_of_any(rec: dict, end: str) -> bool:
+    return any(e["kind"] in ("disposal", "transfer_out") and first_day(e["date"]) <= end for e in rec.get("equipment_events", []))
+
+
+def said_counts(rec: dict, catalog: dict) -> list[dict]:
+    """Every full count of the agency's own drones in a record that isn't a yearly report."""
+    kinds, out = {s["id"]: s["kind"] for s in rec.get("sources", [])}, []
+    for q in rec.get("equipment_counts", []):
+        t = tallies(q.get("equipment", []), catalog).get(None)
+        n = q["total"] if isinstance(q.get("total"), int) else t["n"] if t and not t["vague"] else None
+        if q["says"] == "has" and q["covers"] != "part" and n is not None:
+            out.append({"id": q["id"], "date": q["date"], "n": n, "covers": q["covers"], "models": t["models"] if t else {},
+                        "cite": plain(q["sources"][0]), "kind": kinds.get(q["sources"][0]["source"])})
+    return sorted(out, key=lambda q: q["date"])
+
+
+def days_apart(a: str, b: str) -> int:
+    return abs((date.fromisoformat(first_day(a)) - date.fromisoformat(first_day(b))).days)
+
+
+def count_checks(r: dict, rec: dict, catalog: dict, peers: dict) -> tuple[dict, list[dict]] | None:
+    """A report's drone counts beside every other count of the same drones: (facts, cites), or
+    None when there is nothing to compare.
+
+    counts: the agency's own drones, one entry per comparison. against approved_list, record,
+      last_report (plus what was bought since) or order (what the report wants, by model).
+    owners: one row per other agency whose drones it lists: what this report, the approved list
+      and that agency's own newest report say. A count nobody gives is left out.
+    repeats: the year of an older report with the same list, when the last one's was different.
+
+    A report with more drones than its last one is no mismatch by itself: our records of what
+    was bought may be short. It is one when the agency says how many it bought (`bought`)."""
+    on, mine = report_date(r, rec), reported(r, catalog)
+    if not on or not r.get("equipment_reported"):
+        return None
+    end, own = covers(r)[1], mine.get(None)
+    n = own["n"] if own else 0
+    kinds = {s["id"]: s["kind"] for s in rec.get("sources", [])}
+    counts, proof = [], []
+    want = {ln["type"]: ln["quantity_sought"] for ln in r["equipment_reported"]
+            if sought_only(ln) and ln["type"] and not ln.get("owner") and isinstance(ln["quantity_sought"], int)}
+    # What was ordered by the end of the time it covers, and before the day it was presented.
+    until = min(on, (date.fromisoformat(end) + timedelta(days=1)).isoformat())
+
+    def compare(against, other, differs, cites, value=n, **more):
+        counts.append({"against": against, "report": value, "other": other, "differs": differs,
+                       **{k: v for k, v in more.items() if v not in (None, [], 0) or k == "said_bought"}})
+        proof.extend((not differs, c) for c in cites)
+
+    before = [x for x in sorted(rec.get("annual_reports", []), key=lambda x: x["year"]) if x["year"] < r["year"] and x.get("equipment_reported")]
+    if not (own and own["vague"]):
+        records = said_counts(rec, catalog)
+        listed = tallies(policy_list(rec, end).values(), catalog).get(None)
+        if own and listed and not got_rid_of_any(rec, end) and (n < listed["n"] or (n == listed["n"] and not listed["vague"])):
+            compare("approved_list", listed["n"], n < listed["n"], listed["cites"])
+        near = [q for q in records if days_apart(q["date"], on) <= NEAR]
+        for q in near:
+            ordered = next((e["date"] for e in rec.get("equipment_events", []) if q["n"] != n and e["kind"] in ORDERING
+                            and tallies([ln for ln in e.get("equipment", [])], catalog).get(None, {}).get("n") == n), None)
+            compare("record", q["n"], q["n"] != n, [q["cite"]], date=q["date"], kind=q["kind"], covers=q["covers"], ordered=ordered)
+        if own and not got_rid_of_any(rec, end):
+            last = before[-1] if before else None
+            then = last and reported(last, catalog).get(None)
+            if then and not then["vague"]:
+                start = min(report_date(last, rec) or covers(last)[1], covers(last)[1])
+                k, cites = bought_between(rec, start, until, then["models"], set(want), catalog)
+                said = r.get("bought")
+                older = [(q, *bought_between(rec, q["date"], until, q["models"], set(want), catalog)) for q in records
+                         if q["date"] <= (report_date(last, rec) or start) and q not in near]
+                if fits := next(((q, m, c) for q, m, c in older if q["n"] + m == n != then["n"] + k), None):
+                    q, m, c = fits
+                    compare("record", q["n"], False, [q["cite"], *c], date=q["date"], kind=q["kind"], bought=m)
+                elif n <= then["n"] + k or said:
+                    off = n != then["n"] + k if n <= then["n"] + k else n != then["n"] + said["n"]
+                    compare("last_report", then["n"], off, [then["cites"][0], *cites, *([plain(said)] if said and off else [])],
+                            bought=k, **({"said_bought": said["n"]} if said and off else {}),
+                            gone=[m for m in then["models"] if m in catalog and m not in own["models"]] if off and k else [])
+        for e in orders(rec, before and report_date(before[-1], rec) or covers(r)[0], on) if want else []:
+            got = tallies(e.get("equipment", []), catalog).get(None)
+            if got and set(got["models"]) & set(want):
+                compare("order", got["models"], got["models"] != want, got["cites"], want, date=e["date"], kind=e["kind"])
+
+    listed, owners = tallies(policy_list(rec, on).values(), catalog), []
+    for o, t in mine.items():
+        if o is None or t["vague"]:
+            continue
+        row, differs = {"owner": o, "report": t["n"]}, {}
+        if listed:
+            had = listed.get(o, {"n": 0, "vague": 0, "models": {}, "cites": []})
+            if not had["vague"]:
+                row["approved"], differs["approved"] = had["n"], had["n"] != t["n"]
+                # The same number, but not the same models.
+                a, b = set(t["models"]) - set(had["models"]), set(had["models"]) - set(t["models"])
+                if had["n"] == t["n"] and a and b and a | b <= set(catalog):
+                    row["models"], differs["models"] = {"report": sorted(a), "approved": sorted(b)}, True
+            proof += [(not any(differs.values()), c) for c in had["cites"][:1]]
+        if theirs := own_report_of(o, on, peers):
+            row["theirs"], differs["theirs"] = theirs, theirs["n"] != t["n"]
+            proof.append((theirs["n"] == t["n"], theirs["cite"]))
+        if key := (peers.get(o) or {}).get("key"):
+            start = covers(r)[0]
+            flew = [d for d in rec.get("deployments", []) if d.get("by_agency") == key and d.get("count")
+                    and start <= first_day(d["from"]) and last_day(d["to"]) <= end]
+            if flew:
+                row["used"] = sum(d["count"] for d in flew)
+                proof += [(False, c) for d in flew for c in d["sources"]]
+        if differs:
+            owners.append({**row, "differs": differs, "cite": t["cites"][0]})
+    if not counts and not owners:
+        return None
+    facts = {**({"counts": counts} if counts else {}), **({"owners": owners} if owners else {})}
+
+    def lines(x):
+        return sorted((ln["type"] or ln["as_written"], ln.get("owner") or "", str(ln.get("quantity"))) for ln in x["equipment_reported"])
+
+    if mismatched(facts) and len(before) > 1 and len(lines(r)) > 1 and lines(before[-1]) != lines(r):
+        if same := next((x for x in reversed(before[:-1]) if lines(x) == lines(r)), None):
+            facts["repeats"] = same["year"]
+            proof.append((False, report_cite(same)))
+    here = [c for t in mine.values() for c in t["cites"][:1]] or [plain(r["sources"][0])]
+    return facts, [*here, *(c for _, c in sorted(proof, key=lambda x: x[0]))]
+
+
+def mismatched(facts: dict) -> bool:
+    return any(c["differs"] for c in facts.get("counts", [])) or any(any(o["differs"].values()) for o in facts.get("owners", []))
+
+
+# --- what a report covers and leaves out ---------------------------------------
 
 def covers(r: dict) -> tuple[str, str]:
     """The first and last day a report covers: its own dates, else its calendar year."""
@@ -720,10 +935,12 @@ def combine(oks) -> str:
 
 
 def findings(rec: dict, **kw) -> list[dict]:
-    """The typed findings, plus every calculated one they don't overrule."""
+    """The typed findings, plus every calculated one they don't overrule. One that holds facts
+    gets its sentences from them (ab481_wording.py)."""
     typed = rec.get("results", [])
     taken = {result_key(r) for r in typed}
-    return typed + [r for r in calculate(rec, **kw) if result_key(r) not in taken]
+    names = Names({m: model_name(m, kw["catalog"]) for m in kw["catalog"]}, rec["agency"]["governing_body"]["name"])
+    return [worded(r, names) for r in typed + [r for r in calculate(rec, **kw) if result_key(r) not in taken]]
 
 
 def override_errors(rec: dict, **kw) -> list[str]:

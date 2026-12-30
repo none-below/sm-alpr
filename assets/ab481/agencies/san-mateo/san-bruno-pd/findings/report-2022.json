@@ -72,20 +72,6 @@
       "checked": "2026-12-27"
     },
     {
-      "element": "report_count_mismatch",
-      "subject": {"id": "report-2022"},
-      "outcome": "met",
-      "facts": {"report_value": 2, "other_value": 3, "other_source": "2022-03-01-staff-policy"},
-      "evidence": [
-        {"source": "2023-05-23-report-2022", "page": 331, "quote": "Quantity Owned: 2 Quantity Sought: 0"},
-        {"source": "2022-03-01-staff-policy", "page": 147, "quote": "Quantity Owned/Sought: 1 owned"},
-        {"source": "2022-03-01-staff-policy", "page": 148, "quote": "Quantity Owned/Sought: 2 owned"},
-        {"source": "2022-03-01-staff-policy", "page": 114, "quote": "possesses three (3) unmanned, remotely piloted aircrafts (drones)"}
-      ],
-      "checked": "2026-12-27",
-      "notes": "The report says the department has two drones. The policy approved in 2022 lists three, and so does the policy in the next year's packet. The staff report says nothing was bought, and it doesn't mention a drone lost or retired."
-    },
-    {
       "element": "report_posted",
       "subject": {"id": "report-2022"},
       "outcome": "not_met",

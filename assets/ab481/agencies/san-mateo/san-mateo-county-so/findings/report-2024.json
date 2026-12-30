@@ -93,7 +93,14 @@
       "element": "report_count_mismatch",
       "subject": {"id": "report-2024"},
       "outcome": "met",
-      "facts": {"report_value": 49, "other_value": 46, "other_source": "2024-06-11-slides"},
+      "facts": {
+        "counts": [
+          {"of": "drones", "against": "record", "report": 49, "other": 46, "differs": true, "kind": "staff_report", "date": "2024-06-11"},
+          {"of": "drones", "against": "last_report", "report": 49, "other": 46, "differs": true},
+          {"of": "bomb squad robots", "against": "record", "report": 60, "other": 57, "differs": true, "kind": "staff_report", "date": "2024-06-11"},
+          {"of": "bomb squad robots", "against": "last_report", "report": 60, "other": 57, "differs": true}
+        ]
+      },
       "evidence": [
         {
           "source": "2024-06-11-report-2024",
@@ -109,8 +116,7 @@
           "quote": "Any or all of these assets were deployed during (60) different Bomb Squad"
         }
       ],
-      "checked": "2026-12-25",
-      "notes": "The report and the slides went to the Board together. 46 is the number in the report from the year before. The slides' count for bomb squad robots, 57, is also from the year before, and this report says 60."
+      "checked": "2026-12-25"
     }
   ]
 }

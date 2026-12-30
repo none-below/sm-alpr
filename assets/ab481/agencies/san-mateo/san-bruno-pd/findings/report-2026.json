@@ -72,20 +72,6 @@
       "checked": "2026-12-27"
     },
     {
-      "element": "report_count_mismatch",
-      "subject": {"id": "report-2026"},
-      "outcome": "met",
-      "facts": {"report_value": 4, "other_value": 2, "other_source": "2026-06-23-staff-axon"},
-      "evidence": [
-        {"source": "2026-12-08-report-2026", "page": 371, "quote": "Quantity Owned/Sought: 4 ordered"},
-        {"source": "2026-12-08-report-2026", "page": 371, "quote": "Skydio X10"},
-        {"source": "2026-06-23-staff-axon", "page": 234, "quote": "Two Skydio X10 Patrol DFR hardware kits"},
-        {"source": "2026-06-23-staff-axon", "page": 234, "quote": "Two Skydio R10 Patrol hardware kits"}
-      ],
-      "checked": "2026-12-27",
-      "notes": "It lists the four drones on order as Skydio X10s. The contract the Council had on 6/23/2026 is for two X10s and two Skydio R10s, a smaller model for flying indoors. The report doesn't mention the R10."
-    },
-    {
       "element": "report_posted",
       "subject": {"id": "report-2026"},
       "outcome": "met",

@@ -93,7 +93,7 @@ YEAR_GRAINS = {"annual_report", "renewal_event"}
 SAYS = tuple(x for x in SECTIONS if x not in ("sources", "meetings", "searches"))
 # Lists of equipment lines, and single cites, that name the document they come from.
 LINE_LISTS = {"equipment", "equipment_listed", "equipment_reported", "equipment_approved", "types_named", "about"}
-CITE_FIELDS = {"complaints", "audits_violations", "response"}
+CITE_FIELDS = {"complaints", "audits_violations", "response", "bought"}
 
 
 def county_dir(county: str) -> str:
@@ -280,9 +280,27 @@ def load_agency(folder: Path) -> dict:
     return rec
 
 
-def with_findings(rec: dict, rubric: dict, catalog: dict, negatives: dict) -> dict:
-    """The record with every finding the documents settle worked out and added."""
-    return {**rec, "results": fnd.findings(rec, rubric=rubric, catalog=catalog, grades=grade_searches(rec, negatives))}
+def with_findings(rec: dict, rubric: dict, catalog: dict, negatives: dict, peers: dict | None = None) -> dict:
+    """The record with every finding the documents settle worked out and added, and the other
+    agencies' documents those findings use. peers: ab481_findings.peer_counts() of every agency."""
+    results = fnd.findings(rec, rubric=rubric, catalog=catalog, grades=grade_searches(rec, negatives), peers=peers)
+    return {**rec, "results": results, "sources": rec.get("sources", []) + peer_sources(results, peers or {})}
+
+
+def peer_sources(results: list[dict], peers: dict) -> list[dict]:
+    """The other agencies' documents a record's findings cite, named as theirs."""
+    ids = {fnd.peer_source(p, sid): (p, s) for p in peers.values() for sid, s in p["sources"].items()}
+    out = []
+    for sid in fnd.cited_sources(results, ids):
+        peer, s = ids[sid]
+        out.append({**{k: v for k, v in s.items() if k not in ("meeting", "item")}, "id": sid, "from_key": peer["key"],
+                    "from_agency": re.sub(r" Police Department$", "", peer["name"])})
+    return out
+
+
+def load_peers(root: Path = AB481, catalog: dict | None = None) -> dict[str, dict]:
+    """What each agency's own reports say it has, for the agencies that list its drones."""
+    return fnd.peer_counts({p.name: load_agency(p) for p in agency_paths(root)}, catalog or load_equipment(root))
 
 
 def document_files(folder: Path) -> dict[str, str]:
@@ -469,7 +487,7 @@ def check_agency(
         ref((r.get("submitted") or {}).get("meeting"), "meetings", w)
         ref(r.get("community_meeting"), "meetings", w)
         listings(r.get("equipment_reported"), w)
-        cites([x for x in (r.get("complaints"), r.get("audits_violations")) if x], w)
+        cites([x for x in (r.get("complaints"), r.get("audits_violations"), r.get("bought")) if x], w)
 
     for u in rec.get("equipment_units", []):
         w = f"equipment_unit {u['id']}"
@@ -759,6 +777,7 @@ def check_all(root: Path = AB481, registry_path: Path = REGISTRY, repo_root: Pat
         errors.append(f"agency key {k!r} is used by more than one folder")
     keys = set(names)
     registry = registry_ids(registry_path) if registry_path.exists() else None
+    loaded = []
     for p in paths:
         if not (p / "agency.json").exists():
             errors.append(f"{p}: no agency.json")
@@ -770,14 +789,20 @@ def check_all(root: Path = AB481, registry_path: Path = REGISTRY, repo_root: Pat
         if not errs:
             rec, problems = assemble(info, documents, findings)
             errs = [f"{p}/{e}" for e in problems] + _schema_errors(validators["agency"], rec, p)
+        errors += errs
+        if not errs:
+            loaded.append((p, rec))
+    # An agency can list another's drones, so its findings may use the other's reports.
+    peers = fnd.peer_counts({p.name: rec for p, rec in loaded}, catalog)
+    for p, rec in loaded:
         kw = dict(rubric=rubric, catalog=catalog, agency_keys=keys, registry=registry, repo_root=repo_root,
                   negatives=negatives)
-        errs = errs or check_agency(rec, p, **kw)
+        errs = check_agency(rec, p, **kw)
         if not errs and negatives:
             # The calculated findings answer to the same rules as the typed ones.
-            calc = dict(rubric=rubric, catalog=catalog, grades=grade_searches(rec, negatives))
+            calc = dict(rubric=rubric, catalog=catalog, grades=grade_searches(rec, negatives), peers=peers)
             errs = [f"{p}: {e}" for e in fnd.override_errors(rec, **calc)] \
-                or check_agency({**rec, "results": fnd.findings(rec, **calc)}, p, **kw)
+                or check_agency(with_findings(rec, rubric, catalog, negatives, peers), p, **kw)
         errors += errs
     return errors
 
@@ -791,7 +816,7 @@ def main() -> int:
         if folder is None:
             print(f"no agency folder {a.show!r}", file=sys.stderr)
             return 1
-        rec = with_findings(load_agency(folder), load_rubric(), load_equipment(), load_negatives())
+        rec = with_findings(load_agency(folder), load_rubric(), load_equipment(), load_negatives(), load_peers())
         print(json.dumps(rec, ensure_ascii=False, indent=2))
         return 0
     errors = check_all()

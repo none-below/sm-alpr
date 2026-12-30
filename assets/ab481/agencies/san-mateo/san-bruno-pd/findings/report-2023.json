@@ -69,21 +69,6 @@
       "notes": "It says the department wanted two more drones, and names no model. The policy in the same packet names the DJI FPV."
     },
     {
-      "element": "report_count_mismatch",
-      "subject": {"id": "report-2023"},
-      "outcome": "met",
-      "facts": {"report_value": 6, "other_value": 3, "other_source": "2024-03-12-policy"},
-      "evidence": [
-        {"source": "2024-03-12-report-2023", "page": 328, "quote": "Quantity Owned: 6 Quantity Sought: 2"},
-        {"source": "2024-03-12-policy", "page": 350, "quote": "Quantity Owned/Sought: 1 owned"},
-        {"source": "2024-03-12-policy", "page": 351, "quote": "Quantity Owned/Sought: 2 owned"},
-        {"source": "2023-05-23-report-2022", "page": 331, "quote": "Quantity Owned: 2 Quantity Sought: 0"},
-        {"source": "2024-03-12-staff-renewal", "page": 324, "quote": "The Police Department did not acquire any new military equipment during the reporting period."}
-      ],
-      "checked": "2026-12-27",
-      "notes": "The report says the department has six drones. The policy in the same packet lists three. The report before it said two, and the staff report says none were bought since."
-    },
-    {
       "element": "report_posted",
       "subject": {"id": "report-2023"},
       "outcome": "not_met",

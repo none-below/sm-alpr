@@ -109,26 +109,6 @@
       ],
       "checked": "2026-12-25",
       "notes": "A Coffee with a Cop event, 6 days after the City says it posted the report. We know of it from the City's resolution. We found no notice of it, so we can't tell how well it was publicized."
-    },
-    {
-      "element": "report_count_mismatch",
-      "subject": {"id": "report-2024"},
-      "outcome": "met",
-      "facts": {
-        "report_value": "DJI M3T: 6",
-        "other_value": "Mavik II Enterprise: 6",
-        "other_source": "2025-04-21-policy-709"
-      },
-      "evidence": [
-        {"source": "2025-04-21-report-2024", "page": 29},
-        {
-          "source": "2025-04-21-policy-709",
-          "page": 44,
-          "quote": "Mavik II Enterprise, cost $6,500.00, quantity 6"
-        }
-      ],
-      "checked": "2026-12-25",
-      "notes": "The report lists six DJI M3T. The equipment list in the same packet has six “Mavik II Enterprise” in their place, and no M3T."
     }
   ]
 }
