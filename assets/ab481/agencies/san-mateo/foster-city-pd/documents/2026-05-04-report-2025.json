@@ -54,5 +54,21 @@
         "notes": "The drone rows are the same as in the report for 2022. The equipment list in the same packet has 24 drones of 7 models."
       }
     ]
-  }
+  },
+  "readings": [
+    {
+      "element": "report_complaints",
+      "subject": {"id": "report-2025"},
+      "outcome": "met",
+      "evidence": [
+        {"page": 44},
+        {
+          "source": "2026-05-04-staff-annual-report",
+          "page": 38,
+          "quote": "During the 2025 calendar year, no complaints related to military equipment were received by the Police Department."
+        }
+      ],
+      "checked": "2026-12-25"
+    }
+  ]
 }

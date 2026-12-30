@@ -567,10 +567,9 @@ def test_posted_policy_that_was_never_voted_on():
 def test_a_vote_found_later_clears_the_posted_policy():
     """Only the approval is added. Nothing about the posted version is edited."""
     rec = posted("2026-10-01", events=[event("2026-11-01", line("b"))])
-    kw = {"rubric": RUBRIC, "catalog": CATALOG, "grades": {"look": {"level": "medium"}}}
     rec["results"] = [{"element": "complaint_channel_published", "outcome": "partial", "assumes_no_vote_on": "web",
-                       "evidence": [{"source": "invoice"}], "checked": "2026-10-02"}]
-    assert fnd.override_errors(rec, **kw) == []
+                       "evidence": [{"source": "invoice"}], "checked": "2026-10-02", "read_in": "invoice"}]
+    assert fnd.latest(rec, rec["results"]) == (rec["results"], [])
     rec["approval_events"].append({"id": "second", "adopted": "2026-10-20", "policy_version": "web", "instrument": "resolution",
                                    "sources": [{"source": "invoice"}]})
     out = calc(rec)
@@ -580,7 +579,8 @@ def test_a_vote_found_later_clears_the_posted_policy():
     assert out["policy_approved", "b"]["outcome"] == "met"  # the version's list now counts
     assert out["acquisition_after_approval", "buy"]["outcome"] == "met"
     # A person's reading that rested on there being no vote has to be read again.
-    assert any("read the documents again" in e for e in fnd.override_errors(rec, **kw))
+    held, left = fnd.latest(rec, rec["results"])
+    assert held == [] and "web was the newest posted policy and had no vote" in left[0]
 
 
 def test_posted_policy_needs_a_search_up_to_its_date():
@@ -596,7 +596,7 @@ def test_a_typed_finding_overrules_a_calculated_one():
     rec = record([event("2023-02-01", line("b"))], results=[ruling])
     kw = {"rubric": RUBRIC, "catalog": CATALOG, "grades": {"look": {"level": "medium"}}}
     assert any("calculated from the documents" in e for e in fnd.override_errors(rec, **kw))
-    ruling["overrides"] = True
+    ruling["overrides"] = "not_met"
     assert fnd.override_errors(rec, **kw) == []
     final = {fnd.result_key(r): r for r in fnd.findings(rec, **kw)}
     got = final["policy_approved", None, None, "b"]
@@ -607,6 +607,12 @@ def test_a_typed_finding_overrules_a_calculated_one():
     # The findings that build on it follow the ruling.
     assert not any((el, None, None, "b") in final for el in PER_MODEL)
     assert final["acquisition_after_approval", "buy", None, None]["outcome"] == "indeterminate"
+    # Once a new document changes the answer it replaced, the calculated one is back.
+    rec["approval_events"] += bought("2022-06-01")["approval_events"][1:]
+    assert next(r for r in fnd.findings(rec, **kw) if fnd.result_key(r) == ("policy_approved", None, None, "b"))["outcome"] == "partial"
+    assert fnd.lapsed(rec, **kw) == ["policy_approved b: indeterminate was put in place of not_met, and the documents now say partial"]
+    rec["approval_events"].pop()
+    assert fnd.lapsed(rec, **kw) == []
     # Saying what the documents say isn't overruling them.
     ruling["outcome"] = "not_met"
     assert any("the calculated answer is the same" in e for e in fnd.override_errors(rec, **kw))

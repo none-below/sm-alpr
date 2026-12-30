@@ -25,5 +25,26 @@
         "cites": [{"page": 80}]
       }
     ]
-  }
+  },
+  "readings": [
+    {
+      "element": "report_complaints",
+      "subject": {"id": "report-cy2022"},
+      "outcome": "met",
+      "evidence": [{"page": 80}],
+      "checked": "2026-12-21"
+    },
+    {
+      "element": "report_audits_violations",
+      "subject": {"id": "report-cy2022"},
+      "outcome": "met",
+      "evidence": [
+        {
+          "page": 80,
+          "quote": "There were no violations of department policy related to the deployment of military equipment by department personnel."
+        }
+      ],
+      "checked": "2026-12-21"
+    }
+  ]
 }

@@ -74,5 +74,48 @@
         "cites": [{"page": 10, "quote": "was used 3 times in South San Francisco in 2025."}]
       }
     ]
-  }
+  },
+  "readings": [
+    {
+      "element": "report_use_summary",
+      "subject": {"id": "report-2025"},
+      "outcome": "incorrect",
+      "facts": {"uses": 551, "by_model": "no", "reasons": "none"},
+      "also": [{"about": "The slides", "text": "293 flights by patrol officers and 258 from docks"}],
+      "evidence": [
+        {"page": 1, "quote": "Unmanned aircraft systems were used 551 times in 2025."},
+        {"source": "2026-06-10-slides", "page": 6}
+      ],
+      "checked": "2026-12-27"
+    },
+    {
+      "element": "report_complaints",
+      "subject": {"id": "report-2025"},
+      "outcome": "met",
+      "evidence": [{"page": 1, "quote": "Summary of Complaints Received: None"}],
+      "checked": "2026-12-27"
+    },
+    {
+      "element": "report_audits_violations",
+      "subject": {"id": "report-2025"},
+      "outcome": "met",
+      "facts": {"report": "followed", "policy_list": "none_own"},
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "The drone use complied with approved South San Francisco Police Department Military Equipment Policy."
+        },
+        {"source": "2022-07-27-policy-709", "page": 12}
+      ],
+      "checked": "2026-12-27"
+    },
+    {
+      "element": "no_complaints_no_channel",
+      "subject": {"id": "report-2025"},
+      "outcome": "not_met",
+      "facts": {"way": "page"},
+      "evidence": [{"page": 1, "quote": "Summary of Complaints Received: None"}, {"source": "2026-07-11-page"}],
+      "checked": "2026-12-27"
+    }
+  ]
 }

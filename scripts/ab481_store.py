@@ -206,7 +206,7 @@ class _Assembly:
 
 
 def subject_name(r: dict) -> str:
-    """The findings file a typed result belongs in: the id or model it is about."""
+    """The findings file for what a person puts over or adds to a calculated finding: the id or model it is about."""
     s = r.get("subject") or {}
     return s.get("id") or s.get("type") or (f"missing-{s['year']}" if s.get("year") else "agency")
 
@@ -216,7 +216,7 @@ def assemble(info: dict, documents: list[tuple[str, dict]], findings: list[tuple
     it holds, or two documents that say different things about one field."""
     asm = _Assembly()
     err = asm.errors.append
-    sources, meetings, searches = [], [], []
+    sources, meetings, searches, readings = [], [], [], []
     for name, f in sorted(documents, key=lambda t: t[0]):
         head = copy.deepcopy(next(f[k] for k in ("document", "meeting", "search") if k in f))
         day = head.get("date")
@@ -241,6 +241,16 @@ def assemble(info: dict, documents: list[tuple[str, dict]], findings: list[tuple
             head["sources"] = [d["id"] for d in own]
             meetings.append(head)
         sources += own
+        only = own[0]["id"] if len(own) == 1 else head["id"] if "search" in f else None
+        for r in copy.deepcopy(f.get("readings", [])):
+            r["read_in"] = r.pop("source", only)
+            if r["read_in"] is None:
+                err(f"{name}: a reading of {r['element']}: this file holds several documents; name one in source")
+                continue
+            r["evidence"] = [{"source": r["read_in"], **c} for c in r.get("evidence", [] if "search" in f else [{}])]
+            if any(x["read_in"] == r["read_in"] and fnd.result_key(x) == fnd.result_key(r) for x in readings):
+                err(f"{name}: a second reading of {r['element']} for the same subject")
+            readings.append({k: v for k, v in r.items() if v != []})
         for sec, items in f.get("says", {}).items():
             for item in items:
                 asm.say(name, sec, item, own[0]["id"] if len(own) == 1 else None)
@@ -260,18 +270,19 @@ def assemble(info: dict, documents: list[tuple[str, dict]], findings: list[tuple
         else:
             err(f"{s['id']}.json: meeting {m['id']} lists no item {s['item']!r}")
 
-    results, additions = [], []
+    replaced, additions = [], []
     for name, f in sorted(findings, key=lambda t: t[0]):
         for r in f["results"]:
             if f"{subject_name(r)}.json" != name:
                 err(f"{name}: a finding about {subject_name(r)} belongs in findings/{subject_name(r)}.json")
             # One with no outcome only adds to a finding the documents settle.
-            (results if "outcome" in r else additions).append(r)
+            (replaced if "outcome" in r else additions).append(r)
 
     rec = {"schema": "ab481-agency/1", **{k: v for k, v in info.items() if k != "schema"},
            "sources": sorted(sources, key=lambda s: s["id"]), "meetings": meetings, "searches": searches}
     rec.update({sec: list(asm.entries[sec].values()) for sec in SAYS if sec in asm.entries})
-    rec["results"], rec["additions"] = results, additions
+    rec["readings"], rec["additions"] = readings, additions
+    rec["results"] = fnd.latest(rec, readings)[0] + replaced
     return {k: v for k, v in rec.items() if v != [] or k == "sources"}, asm.errors
 
 
@@ -283,7 +294,7 @@ def load_files(folder: Path) -> tuple[dict, list[tuple[str, dict]], list[tuple[s
 
 
 def load_agency(folder: Path) -> dict:
-    """One agency's record as its files give it: typed findings only."""
+    """One agency's record as its files give it: only the findings a person read out of a document."""
     rec, errors = assemble(*load_files(folder))
     if errors:
         raise ValueError(f"{folder}: " + "; ".join(errors))
@@ -294,7 +305,7 @@ def with_findings(rec: dict, rubric: dict, catalog: dict, negatives: dict, peers
     """The record with every finding the documents settle worked out and added, and the other
     agencies' documents those findings use. peers: ab481_findings.peer_counts() of every agency."""
     results = fnd.findings(rec, rubric=rubric, catalog=catalog, grades=grade_searches(rec, negatives), peers=peers)
-    return {**{k: v for k, v in rec.items() if k != "additions"}, "results": results,
+    return {**{k: v for k, v in rec.items() if k not in ("additions", "readings")}, "results": results,
             "sources": rec.get("sources", []) + peer_sources(results, peers or {})}
 
 
@@ -854,6 +865,16 @@ def check_all(root: Path = AB481, registry_path: Path = REGISTRY, repo_root: Pat
     return errors
 
 
+def to_read(root: Path = AB481) -> list[tuple[str, str]]:
+    """(agency, what to read again): the points where a newer document has passed what someone read or ruled."""
+    rubric, catalog, negatives, peers = load_rubric(root), load_equipment(root), load_negatives(root), load_peers(root)
+    out = []
+    for key, rec in load_agencies(root).items():
+        kw = dict(rubric=rubric, catalog=catalog, grades=grade_searches(rec, negatives), peers=peers)
+        out += [(key, x) for x in fnd.latest(rec, rec.get("readings", []))[1] + fnd.lapsed(rec, **kw)]
+    return out
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="Check the AB 481 per-agency store.")
     ap.add_argument("--show", metavar="KEY", help="print one agency's record instead, findings included")
@@ -869,6 +890,8 @@ def main() -> int:
     errors = check_all()
     for e in errors:
         print(e, file=sys.stderr)
+    for key, line in to_read() if not errors else []:
+        print(f"to read, {key}: {line}")
     n_ag, n_eq = len(agency_paths()), len(load_equipment())
     print(f"{n_ag} agencies, {n_eq} equipment types, {len(errors)} errors")
     return 1 if errors else 0

@@ -45,5 +45,37 @@
         "notes": "Introduced 5-0 on 6/22/2022. The adoption passed in one vote with other items (the consent calendar). The minutes give the number."
       }
     ]
-  }
+  },
+  "readings": [
+    {
+      "element": "agency_covered",
+      "outcome": "met",
+      "facts": {"kind": "city_pd"},
+      "checked": "2026-12-27"
+    },
+    {
+      "element": "approval_findings",
+      "subject": {"id": "approve-2022"},
+      "outcome": "met",
+      "facts": {"A": "made", "B": "made", "C": "made", "D": "made", "found_in": "ordinance", "section": "2"},
+      "evidence": [
+        {"quote": "is necessary because there are no reasonable alternatives"},
+        {"quote": "corrective action has been taken to remedy non-conforming uses"}
+      ],
+      "checked": "2026-12-27"
+    },
+    {
+      "element": "prior_use_finding_unsupported",
+      "subject": {"id": "approve-2022"},
+      "outcome": "met",
+      "facts": {"decision": "followed_or_fixed", "support": "nothing"},
+      "evidence": [
+        {
+          "quote": "complied with the military equipment use policy although it was not yet in effect at the time, or if prior uses did not comply"
+        },
+        {"source": "2022-06-22-staff-policy"}
+      ],
+      "checked": "2026-12-27"
+    }
+  ]
 }

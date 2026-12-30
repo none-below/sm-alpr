@@ -44,5 +44,34 @@
         "notes": "The staff report says it was posted at least 30 days before the meeting; no capture of page 4614 between 11/12/2024 and 2/13/2026 exists to show it."
       }
     ]
-  }
+  },
+  "readings": [
+    {
+      "element": "report_complaints",
+      "subject": {"id": "report-cy2024"},
+      "outcome": "met",
+      "evidence": [{"page": 96}],
+      "checked": "2026-12-21"
+    },
+    {
+      "element": "report_audits_violations",
+      "subject": {"id": "report-cy2024"},
+      "outcome": "met",
+      "evidence": [
+        {
+          "page": 96,
+          "quote": "There were no violations of department policy related to the deployment of military equipment by department personnel."
+        }
+      ],
+      "checked": "2026-12-21"
+    },
+    {
+      "element": "no_complaints_no_channel",
+      "subject": {"id": "report-cy2024"},
+      "outcome": "met",
+      "facts": {"page_then": "no_way"},
+      "evidence": [{"page": 96}, {"source": "2024-11-12-page-4614"}],
+      "checked": "2026-12-21"
+    }
+  ]
 }

@@ -29,5 +29,49 @@
         "notes": "Three pages, with no equipment list of its own. It points to the yearly report on the department's website. That report describes San Bruno's Matrice 210."
       }
     ]
-  }
+  },
+  "readings": [
+    {
+      "element": "policy_compliance_mechanisms",
+      "subject": {"id": "p705-2023"},
+      "outcome": "partial",
+      "facts": {"outside": "gets_report", "inside": "coordinator", "penalty": "none", "earlier": "had_discipline"},
+      "evidence": [
+        {
+          "page": 294,
+          "quote": "The Chief of Police should designate a member of this department to act as the military equipment coordinator."
+        }
+      ],
+      "checked": "2026-12-26"
+    },
+    {
+      "element": "policy_public_complaints",
+      "subject": {"id": "p705-2023"},
+      "outcome": "not_met",
+      "facts": {"submission": "assigned", "response": "assigned", "elsewhere": ["first_policy", "yearly_reports"]},
+      "evidence": [
+        {
+          "page": 294,
+          "quote": "Establishing the procedure for a person to register a complaint or concern, or how that person may submit a question about the use of a type of military equipment, and how the Department will respond in a timely manner."
+        }
+      ],
+      "checked": "2026-12-26"
+    },
+    {
+      "element": "exigent_bypass_clause",
+      "subject": {"id": "p705-2023"},
+      "outcome": "not_met",
+      "facts": {"clause": "no"},
+      "evidence": [{"page": 294}],
+      "checked": "2026-12-26"
+    },
+    {
+      "element": "open_ended_uses",
+      "subject": {"id": "p705-2023"},
+      "outcome": "not_applicable",
+      "facts": {"uses": "no_list"},
+      "evidence": [{"page": 294}],
+      "checked": "2026-12-26"
+    }
+  ]
 }

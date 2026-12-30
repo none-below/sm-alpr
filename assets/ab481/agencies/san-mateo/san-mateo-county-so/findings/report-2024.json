@@ -2,76 +2,10 @@
   "schema": "ab481-findings/1",
   "results": [
     {
-      "element": "report_use_summary",
-      "subject": {"id": "report-2024"},
-      "outcome": "incorrect",
-      "facts": {"uses": 49, "by_model": "no", "reasons": "together"},
-      "evidence": [
-        {
-          "source": "2024-06-11-report-2024",
-          "page": 5,
-          "quote": "Unmanned Aerial Systems were deployed (49) times in the past year"
-        }
-      ],
-      "checked": "2026-12-25"
-    },
-    {
-      "element": "report_complaints",
-      "subject": {"id": "report-2024"},
-      "outcome": "partial",
-      "facts": {"report": "not_mentioned", "slides": "none"},
-      "evidence": [
-        {
-          "source": "2024-06-11-slides",
-          "page": 6,
-          "quote": "No complaints received related to any Military Equipment."
-        },
-        {"source": "2024-06-11-report-2024", "page": 5}
-      ],
-      "checked": "2026-12-25"
-    },
-    {
-      "element": "report_audits_violations",
-      "subject": {"id": "report-2024"},
-      "outcome": "not_met",
-      "facts": {"report": "not_mentioned", "slides": {"text": "only uses of pepperballs"}},
-      "evidence": [{"source": "2024-06-11-report-2024", "page": 5}, {"source": "2024-06-11-slides", "page": 6}],
-      "checked": "2026-12-25"
-    },
-    {
       "element": "community_meeting",
       "subject": {"id": "report-2024"},
       "also": [{"about": "Slides for the Board", "text": "describe only the open house of 6/8/2023"}],
       "evidence": [{"source": "2024-06-11-slides", "page": 8, "quote": "The previous open house was held on June 8th 2023"}],
-      "checked": "2026-12-25"
-    },
-    {
-      "element": "report_count_mismatch",
-      "subject": {"id": "report-2024"},
-      "outcome": "met",
-      "facts": {
-        "counts": [
-          {"of": "drones", "against": "record", "report": 49, "other": 46, "differs": true, "kind": "staff_report", "date": "2024-06-11"},
-          {"of": "drones", "against": "last_report", "report": 49, "other": 46, "differs": true},
-          {"of": "bomb squad robots", "against": "record", "report": 60, "other": 57, "differs": true, "kind": "staff_report", "date": "2024-06-11"},
-          {"of": "bomb squad robots", "against": "last_report", "report": 60, "other": 57, "differs": true}
-        ]
-      },
-      "evidence": [
-        {
-          "source": "2024-06-11-report-2024",
-          "page": 5,
-          "quote": "Unmanned Aerial Systems were deployed (49) times in the past year"
-        },
-        {"source": "2024-06-11-slides", "page": 5, "quote": "UAS/Drones-46 Deployments"},
-        {"source": "2024-06-11-slides", "page": 5, "quote": "Bomb Squad Robot-57 Deployments"},
-        {"source": "2023-06-13-report-2023", "page": 3, "quote": "deployed during (57) different Bomb Squad"},
-        {
-          "source": "2024-06-11-report-2024",
-          "page": 3,
-          "quote": "Any or all of these assets were deployed during (60) different Bomb Squad"
-        }
-      ],
       "checked": "2026-12-25"
     }
   ]

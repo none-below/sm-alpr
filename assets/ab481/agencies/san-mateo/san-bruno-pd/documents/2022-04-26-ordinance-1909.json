@@ -41,5 +41,38 @@
         "notes": "Two votes. On 3/1/2022 the Council approved the policy by motion at a special meeting, 4-0, with Vice Mayor Mason abstaining. On 4/26/2022 it adopted the ordinance, which sets rules for approving a policy but doesn't name this one."
       }
     ]
-  }
+  },
+  "readings": [
+    {
+      "element": "agency_covered",
+      "outcome": "met",
+      "facts": {"kind": "city_pd"},
+      "evidence": [{"page": 332}],
+      "checked": "2026-12-27"
+    },
+    {
+      "element": "approval_findings",
+      "subject": {"id": "approve-2022"},
+      "outcome": "not_met",
+      "facts": {
+        "A": "not_made",
+        "B": "not_made",
+        "C": "not_needed",
+        "D": "not_made",
+        "looked_in": ["motion", "ordinance"],
+        "ordinance_requires": "yes"
+      },
+      "also": [{"about": "Staff report", "text": "says the equipment was necessary"}],
+      "evidence": [{"source": "2022-03-01-minutes", "page": 1}, {"page": 335}, {"source": "2022-03-01-staff-policy", "page": 114}],
+      "checked": "2026-12-27"
+    },
+    {
+      "element": "prior_use_finding_unsupported",
+      "subject": {"id": "approve-2022"},
+      "outcome": "not_met",
+      "facts": {"decision": "none"},
+      "evidence": [{"source": "2022-03-01-minutes", "page": 1}, {"page": 332}],
+      "checked": "2026-12-27"
+    }
+  ]
 }

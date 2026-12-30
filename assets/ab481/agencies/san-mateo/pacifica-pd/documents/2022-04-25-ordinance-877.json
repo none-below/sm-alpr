@@ -54,5 +54,82 @@
         "notes": "The list it approved has no drones."
       }
     ]
-  }
+  },
+  "readings": [
+    {
+      "element": "agency_covered",
+      "outcome": "met",
+      "facts": {"kind": "city_pd"},
+      "evidence": [{"page": 1}],
+      "checked": "2026-12-26"
+    },
+    {
+      "element": "approval_findings",
+      "subject": {"id": "approve-2022"},
+      "outcome": "met",
+      "facts": {"A": "made", "B": "made", "C": "made", "D": "not_needed"},
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "necessary, because there are no reasonable alternatives that can achieve the same objectives of officer and civilian safety"
+        },
+        {"page": 1, "quote": "will safeguard the public’s welfare, safety, civil rights, and civil liberties"},
+        {
+          "page": 1,
+          "quote": "reasonably cost effective compared to available alternatives that can achieve the same objective of officer and civilian safety"
+        },
+        {"page": 1, "quote": "no prior military use policy has existed in the City of Pacifica"}
+      ],
+      "checked": "2026-12-26"
+    },
+    {
+      "element": "prior_use_finding_unsupported",
+      "subject": {"id": "approve-2022"},
+      "outcome": "not_met",
+      "facts": {"decision": "no_policy"},
+      "evidence": [{"page": 1, "quote": "no prior military use policy has existed in the City of Pacifica"}],
+      "checked": "2026-12-26"
+    },
+    {
+      "element": "policy_compliance_mechanisms",
+      "subject": {"id": "p705-2022"},
+      "outcome": "partial",
+      "facts": {"outside": "gets_report", "inside": "coordinator", "penalty": "discipline"},
+      "evidence": [{"page": 10, "quote": "policy are subject to investigation and discipline in accordance with Policy 1010"}, {"page": 4}],
+      "checked": "2026-12-26"
+    },
+    {
+      "element": "policy_public_complaints",
+      "subject": {"id": "p705-2022"},
+      "outcome": "met",
+      "facts": {"submission": "stated", "response": "stated"},
+      "evidence": [
+        {
+          "page": 10,
+          "quote": "members of the public may register complaints or concerns or submit questions about the use of each specific type of Military Equipment in this policy by any of the following means"
+        },
+        {
+          "page": 11,
+          "quote": "is committed to responding to complaints, concerns and/or questions received through any of the above methods in a timely manner"
+        }
+      ],
+      "checked": "2026-12-26"
+    },
+    {
+      "element": "exigent_bypass_clause",
+      "subject": {"id": "p705-2022"},
+      "outcome": "not_met",
+      "facts": {"clause": "no"},
+      "evidence": [{"page": 9}],
+      "checked": "2026-12-26"
+    },
+    {
+      "element": "open_ended_uses",
+      "subject": {"id": "p705-2022"},
+      "outcome": "not_applicable",
+      "facts": {"uses": "no_drones"},
+      "evidence": [{"page": 4}],
+      "checked": "2026-12-26"
+    }
+  ]
 }

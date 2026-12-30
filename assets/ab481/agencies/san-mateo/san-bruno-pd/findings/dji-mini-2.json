@@ -18,64 +18,7 @@
         {"source": "2025-12-09-staff-renewal", "page": 439, "quote": "the military equipment use policy is updated to include two (2) additional Unmanned Aircraft Systems (UAS)"},
         {"source": "2025-12-09-staff-renewal", "page": 437, "quote": "This equipment will consist of two (2) new Unmanned Aircraft Systems"}
       ],
-      "overrides": true,
-      "checked": "2026-12-27"
-    },
-    {
-      "element": "policy_type_description",
-      "subject": {"type": "dji-mini-2"},
-      "outcome": "met",
-      "evidence": [{"source": "2025-11-07-policy-proposed-posted", "page": 6}],
-      "checked": "2026-12-27"
-    },
-    {
-      "element": "policy_capabilities",
-      "subject": {"type": "dji-mini-2"},
-      "outcome": "met",
-      "evidence": [{"source": "2025-11-07-policy-proposed-posted", "page": 6}],
-      "checked": "2026-12-27"
-    },
-    {
-      "element": "policy_lifespan",
-      "subject": {"type": "dji-mini-2"},
-      "outcome": "met",
-      "facts": {"text": "Approximately 5 years", "per_type": true},
-      "evidence": [
-        {"source": "2025-11-07-policy-proposed-posted", "page": 6, "quote": "Approximately 5 years"}
-      ],
-      "checked": "2026-12-27"
-    },
-    {
-      "element": "policy_manufacturer_description",
-      "subject": {"type": "dji-mini-2"},
-      "outcome": "met",
-      "evidence": [{"source": "2025-11-07-policy-proposed-posted", "page": 6}],
-      "checked": "2026-12-27"
-    },
-    {
-      "element": "policy_authorized_uses",
-      "subject": {"type": "dji-mini-2"},
-      "outcome": "met",
-      "evidence": [
-        {"source": "2025-11-07-policy-proposed-posted", "page": 6, "quote": "Uses may include but are not limited to"}
-      ],
-      "checked": "2026-12-27"
-    },
-    {
-      "element": "policy_legal_rules",
-      "subject": {"type": "dji-mini-2"},
-      "outcome": "met",
-      "evidence": [{"source": "2025-11-07-policy-proposed-posted", "page": 6}],
-      "checked": "2026-12-27"
-    },
-    {
-      "element": "policy_training",
-      "subject": {"type": "dji-mini-2"},
-      "outcome": "met",
-      "facts": {"own": "faa_license"},
-      "evidence": [
-        {"source": "2025-11-07-policy-proposed-posted", "page": 6, "quote": "secure an FAA Remote Pilot"}
-      ],
+      "overrides": "met",
       "checked": "2026-12-27"
     }
   ]

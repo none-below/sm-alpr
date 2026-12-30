@@ -50,7 +50,7 @@ from datetime import date, timedelta
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from ab481_wording import Names, odd, worded  # noqa: E402
+from ab481_wording import Names, odd, us_date, worded  # noqa: E402
 
 LAW_IN_FORCE = "2022-01-01"  # AB 481 (Stats. 2021, ch. 406) took effect
 # equipment_events kinds that seek or get equipment (§ 7071(a)(1)(A)-(C), (F), (G)).
@@ -1484,6 +1484,35 @@ def combine(oks) -> str:
     return "not_met" if False in oks else "indeterminate"
 
 
+def latest(rec: dict, readings: list[dict]) -> tuple[list[dict], list[str]]:
+    """What each document was read to say (its `readings`), narrowed to what holds now, and what is
+    left to read. The latest document wins, whatever order they were added in, so an older one that
+    turns up slots in behind the newer. For a model, that is the last approved policy that lists it:
+    an answer read in the policy before that one isn't carried over, and the point is unchecked until
+    someone reads the new policy. One that rests on a posted policy having no vote stops holding once
+    there is a vote or a newer text."""
+    day = {s["id"]: s.get("date", "") for s in [*rec.get("sources", []), *rec.get("searches", [])]}
+    policies = {p["id"]: p for p in rec.get("policy_versions", [])}
+    lists: dict[str, tuple[str, set]] = {}  # model -> when the last policy listing it was approved, and the documents that have that policy
+    for a in adopted_events(rec):
+        p = policies.get(a.get("policy_version"), {})
+        for ln in p.get("equipment_listed", []):
+            for m in candidates(ln):
+                lists[m] = (a["adopted"], {c["source"] for c in p["sources"]})
+    unvoted = (newest_without_vote(rec) or {}).get("id")
+    held: dict[tuple, dict] = {}
+    passed: dict[tuple, str] = {}
+    for r in sorted(readings, key=lambda r: (day.get(r["read_in"], ""), r["read_in"])):
+        m, key = (r.get("subject") or {}).get("type"), result_key(r)
+        if m in lists and "id" not in r["subject"] and r["read_in"] not in lists[m][1]:
+            passed[key] = f"the policy approved {us_date(lists[m][0])} lists the {m}, and was last read for this in {r['read_in']}"
+        elif r.get("assumes_no_vote_on", unvoted) != unvoted:
+            passed[key] = f"{r['assumes_no_vote_on']} was the newest posted policy and had no vote when {r['read_in']} was read. That changed"
+        else:
+            held[key] = r
+    return list(held.values()), [f"{' '.join(str(x) for x in k if x is not None)}: {why}" for k, why in sorted(passed.items(), key=str) if k not in held]
+
+
 def merged(a: dict, b: dict) -> dict:
     """Facts with a person's on top. A fact that is itself a set of facts, such as one per model, keeps
     the ones the person said nothing about."""
@@ -1508,30 +1537,35 @@ def findings(rec: dict, **kw) -> list[dict]:
     more = {result_key(r): r for r in rec.get("additions", [])}
     calc = {result_key(r): r for r in calculate(rec, **kw)}
     names = Names({m: model_name(m, kw["catalog"]) for m in kw["catalog"]}, rec["agency"]["governing_body"]["name"])
-    out = [added(calc[k], r) if k in calc and r.get("overrides") else r for k, r in typed.items()]
+    # A person's answer in place of a calculated one holds as long as the documents still give the
+    # answer it replaced. Once a new document changes that, the calculated one is back.
+    typed = {k: r for k, r in typed.items() if not r.get("overrides") or (k in calc and calc[k]["outcome"] == r["overrides"])}
+    out = [added(calc[k], r) if r.get("overrides") else r for k, r in typed.items()]
     out += [added(r, more[k]) if k in more else r for k, r in calc.items() if k not in typed]
     return [worded(r, names) for r in out]
 
 
 def override_errors(rec: dict, **kw) -> list[str]:
-    """A typed finding on a point the documents already settle has to say why it
-    overrules them; one that claims to overrule something has to have a target. One that
-    rests on a posted policy having no vote is out of date once there is a vote or a newer text."""
+    """A typed answer on a point the documents settle has to say which calculated answer it
+    replaces (`overrides`), and be a different one. An addition has to have a finding to add to."""
     done = {result_key(r): r["outcome"] for r in calculate(rec, **kw)}
-    out = [f"result {' '.join(str(x) for x in result_key(r) if x is not None)}: adds to a finding, but nothing is calculated for it"
-           for r in rec.get("additions", []) if result_key(r) not in done]
+    name = lambda r: f"result {' '.join(str(x) for x in result_key(r) if x is not None)}"
+    out = [f"{name(r)}: adds to a finding, but nothing is calculated for it" for r in rec.get("additions", []) if result_key(r) not in done]
     for r in rec.get("results", []):
-        where = f"result {' '.join(str(x) for x in result_key(r) if x is not None)}"
         if result_key(r) in done and not r.get("overrides"):
-            out.append(f"{where}: this is calculated from the documents. Remove it, or give it overrides if it's wrong")
+            out.append(f"{name(r)}: this is calculated from the documents. Remove it, or if it's wrong, put the right answer in findings/ with overrides")
         elif result_key(r) not in done and r.get("overrides"):
-            out.append(f"{where}: has overrides, but nothing is calculated for it")
-        elif r.get("overrides") and done[result_key(r)] == r["outcome"]:
-            out.append(f"{where}: has overrides, but the calculated answer is the same. Leave out overrides and outcome, so it only adds to that")
-        if (pid := r.get("assumes_no_vote_on")) and pid != (newest_without_vote(rec) or {}).get("id"):
-            out.append(f"{where}: was written when {pid} was the newest posted policy and had no vote. "
-                       "That changed, so read the documents again and update it")
+            out.append(f"{name(r)}: has overrides, but nothing is calculated for it")
+        elif r.get("overrides") == r["outcome"]:
+            out.append(f"{name(r)}: has overrides, but the calculated answer is the same. Leave out overrides and outcome, so it only adds to that")
     return out
+
+
+def lapsed(rec: dict, **kw) -> list[str]:
+    """The answers put in place of a calculated one that no longer apply, since the documents now give another."""
+    done = {result_key(r): r["outcome"] for r in calculate(rec, **kw)}
+    return [f"{' '.join(str(x) for x in k if x is not None)}: {r['outcome']} was put in place of {r['overrides']}, and the documents now say {done[k]}"
+            for r in rec.get("results", []) if r.get("overrides") and done.get(k := result_key(r), r["overrides"]) != r["overrides"]]
 
 
 def cited_sources(obj, known) -> list[str]:

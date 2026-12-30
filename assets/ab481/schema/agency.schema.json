@@ -79,6 +79,11 @@
       "type": "array",
       "items": {"$ref": "#/$defs/result"}
     },
+    "readings": {
+      "description": "Every reading of every document, in force or not. results has the ones in force (ab481_findings.latest).",
+      "type": "array",
+      "items": {"$ref": "#/$defs/result"}
+    },
     "additions": {
       "description": "What a person added to findings the documents settle: extra lines, and facts of their own. Merged into the finding on every run.",
       "type": "array",
@@ -847,9 +852,10 @@
         "searches": {"$ref": "#/$defs/refs"},
         "checked": {"$ref": "#/$defs/day"},
         "calculated": {"const": true, "description": "Set by ab481_findings.py on findings worked out from the documents. Never typed."},
-        "overrides": {"const": true, "description": "On a typed finding for a point the documents settle: this answer replaces the calculated one. Its facts go on top of the calculated ones. Say why there or in also."},
+        "overrides": {"type": "string", "description": "In findings/, on a point the documents settle: the calculated outcome this answer replaces. Its facts go on top of the calculated ones. Say why there or in also. It applies only while the documents still give that outcome."},
         "also": {"$ref": "#/$defs/also"},
-        "assumes_no_vote_on": {"$ref": "#/$defs/id", "description": "On a typed finding that rests on a posted policy version having no vote: that version's id. The check fails once an approval or a newer posted version changes that, so the finding gets read again."}
+        "read_in": {"$ref": "#/$defs/id", "description": "Set by ab481_store.py: the document this was read in. Its date is the finding's date."},
+        "assumes_no_vote_on": {"$ref": "#/$defs/id", "description": "On a reading that rests on a posted policy version having no vote: that version's id. The reading stops holding once an approval or a newer posted version changes that."}
       }
     }
   }

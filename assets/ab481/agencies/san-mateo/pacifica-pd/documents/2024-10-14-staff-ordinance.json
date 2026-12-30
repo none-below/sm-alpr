@@ -59,5 +59,47 @@
         "notes": "Daly City's drone, flown here for Pacifica in the search for a homicide suspect."
       }
     ]
-  }
+  },
+  "readings": [
+    {
+      "element": "prior_use_finding_unsupported",
+      "subject": {"id": "approve-2024"},
+      "outcome": "not_met",
+      "facts": {"decision": "followed", "support": "each_flight"},
+      "evidence": [{"page": 161, "quote": "All uses complied with the Military Equipment Use Policy."}, {"page": 162}],
+      "checked": "2026-12-26"
+    },
+    {
+      "element": "collaboration_approved",
+      "subject": {"id": "daly-city-2023"},
+      "outcome": "not_met",
+      "facts": {"listed": "no_list", "mutual_aid": "removed"},
+      "also": [{"about": "The report it points to", "text": "lists San Bruno's drone and none of Daly City's"}],
+      "evidence": [
+        {
+          "source": "2023-08-28-policy-705",
+          "page": 295,
+          "quote": "Military equipment should not be used by any other law enforcement agency or member in this jurisdiction unless the military equipment is approved for use in accordance with this policy."
+        },
+        {"source": "2023-08-28-report-2022", "page": 283},
+        {"page": 162}
+      ],
+      "checked": "2026-12-26"
+    },
+    {
+      "element": "collaboration_approved",
+      "subject": {"id": "san-bruno-2023"},
+      "outcome": "partial",
+      "facts": {"listed": "no", "mutual_aid": "general"},
+      "evidence": [
+        {
+          "source": "2022-04-25-ordinance-877",
+          "page": 9,
+          "quote": "Law enforcement agencies responding to a call for mutual aid within this jurisdiction shall adhere to their own policies on the use of military equipment."
+        },
+        {"page": 162}
+      ],
+      "checked": "2026-12-26"
+    }
+  ]
 }

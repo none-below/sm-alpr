@@ -2,48 +2,6 @@
   "schema": "ab481-findings/1",
   "results": [
     {
-      "element": "report_use_summary",
-      "subject": {"id": "report-2023"},
-      "outcome": "met",
-      "facts": {"uses": 29, "outside": 27, "swat": 2, "whose": "not_said", "reasons": "given"},
-      "evidence": [
-        {"source": "2024-04-10-report-2023", "page": 1, "quote": "agencies were used 27 times to locate individuals associated with violent/armed crimes and search large areas."},
-        {"source": "2024-04-10-report-2023", "page": 8}
-      ],
-      "checked": "2026-12-27"
-    },
-    {
-      "element": "report_complaints",
-      "subject": {"id": "report-2023"},
-      "outcome": "met",
-      "evidence": [
-        {"source": "2024-04-10-report-2023", "page": 1, "quote": "Summary of Complaints Received: None"}
-      ],
-      "checked": "2026-12-27"
-    },
-    {
-      "element": "report_audits_violations",
-      "subject": {"id": "report-2023"},
-      "outcome": "met",
-      "facts": {"report": "followed", "policy_list": "swat_only"},
-      "evidence": [
-        {"source": "2024-04-10-report-2023", "page": 1, "quote": "The drone use complied with approved South San Francisco Police Department Military Equipment Policy."},
-        {"source": "2022-07-27-policy-709", "page": 12}
-      ],
-      "checked": "2026-12-27"
-    },
-    {
-      "element": "no_complaints_no_channel",
-      "subject": {"id": "report-2023"},
-      "outcome": "not_met",
-      "facts": {"way": "page"},
-      "evidence": [
-        {"source": "2024-04-10-report-2023", "page": 1, "quote": "Summary of Complaints Received: None"},
-        {"source": "2024-07-17-page"}
-      ],
-      "checked": "2026-12-27"
-    },
-    {
       "element": "community_meeting",
       "subject": {"id": "report-2023"},
       "also": [{"about": "A captain told the Council", "text": "the meeting was not well attended"}],

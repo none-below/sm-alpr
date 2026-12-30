@@ -74,5 +74,93 @@
         "notes": "The staff report calls it the approved policy, though the page for the DJI FPV was new. The date is when the copy on the City’s website was made."
       }
     ]
-  }
+  },
+  "readings": [
+    {
+      "element": "policy_type_description",
+      "subject": {"type": "dji-fpv"},
+      "outcome": "met",
+      "evidence": [{"page": 352}],
+      "checked": "2026-12-27"
+    },
+    {
+      "element": "policy_capabilities",
+      "subject": {"type": "dji-fpv"},
+      "outcome": "met",
+      "evidence": [{"page": 352}],
+      "checked": "2026-12-27"
+    },
+    {
+      "element": "policy_lifespan",
+      "subject": {"type": "dji-fpv"},
+      "outcome": "met",
+      "facts": {"text": "Approximately 5 years", "per_type": true},
+      "evidence": [{"page": 352, "quote": "Approximately 5 years"}],
+      "checked": "2026-12-27"
+    },
+    {
+      "element": "policy_manufacturer_description",
+      "subject": {"type": "dji-fpv"},
+      "outcome": "met",
+      "evidence": [{"page": 352}],
+      "checked": "2026-12-27"
+    },
+    {
+      "element": "policy_authorized_uses",
+      "subject": {"type": "dji-fpv"},
+      "outcome": "met",
+      "evidence": [{"page": 352, "quote": "Uses may include but are not limited to"}],
+      "checked": "2026-12-27"
+    },
+    {
+      "element": "policy_legal_rules",
+      "subject": {"type": "dji-fpv"},
+      "outcome": "met",
+      "evidence": [{"page": 352}],
+      "checked": "2026-12-27"
+    },
+    {
+      "element": "policy_training",
+      "subject": {"type": "dji-fpv"},
+      "outcome": "met",
+      "facts": {"own": "faa_license"},
+      "evidence": [{"page": 352, "quote": "secure an FAA Remote Pilot"}],
+      "checked": "2026-12-27"
+    },
+    {
+      "element": "policy_compliance_mechanisms",
+      "subject": {"id": "p-2024"},
+      "outcome": "met",
+      "facts": {"outside": "body", "penalty": "none"},
+      "evidence": [{"page": 348}],
+      "checked": "2026-12-27"
+    },
+    {
+      "element": "policy_public_complaints",
+      "subject": {"id": "p-2024"},
+      "outcome": "met",
+      "facts": {"submission": "stated", "ways": ["email", "phone", "mail"], "response": "stated"},
+      "evidence": [{"page": 348, "quote": "militaryequipment@sanbruno.ca.gov"}],
+      "checked": "2026-12-27"
+    },
+    {
+      "element": "open_ended_uses",
+      "subject": {"id": "p-2024"},
+      "outcome": "met",
+      "evidence": [
+        {"page": 350, "quote": "Uses may include but are not limited to"},
+        {"page": 351, "quote": "Uses may include but are not limited to"},
+        {"page": 352, "quote": "Uses may include but are not limited to"}
+      ],
+      "checked": "2026-12-27"
+    },
+    {
+      "element": "exigent_bypass_clause",
+      "subject": {"id": "p-2024"},
+      "outcome": "not_met",
+      "facts": {"clause": "no", "ordinance": "§ 2.52.040", "tell_within": 30},
+      "evidence": [{"page": 348}, {"source": "2022-04-26-ordinance-1909", "page": 335}],
+      "checked": "2026-12-27"
+    }
+  ]
 }

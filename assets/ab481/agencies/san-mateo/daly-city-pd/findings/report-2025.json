@@ -2,50 +2,6 @@
   "schema": "ab481-findings/1",
   "results": [
     {
-      "element": "report_use_summary",
-      "subject": {"id": "report-2025"},
-      "outcome": "incorrect",
-      "facts": {"uses": 523, "incidents": 235, "training": 404, "report_before": "same_numbers", "by_model": "no", "reasons": "together"},
-      "evidence": [
-        {
-          "source": "2026-07-13-report-2025",
-          "page": 22,
-          "quote": "In total there were 404 training or pre-shift inspection flights, and there were 523 operational flight missions. The 523 operational flights were related to 235 separate incidents."
-        },
-        {"source": "2025-06-23-report-2024", "page": 164}
-      ],
-      "checked": "2026-12-27"
-    },
-    {
-      "element": "report_complaints",
-      "subject": {"id": "report-2025"},
-      "outcome": "met",
-      "evidence": [
-        {"source": "2026-07-13-report-2025", "page": 22, "quote": "Daly City PD did not receive any complaints or concerns regarding this item."}
-      ],
-      "checked": "2026-12-27"
-    },
-    {
-      "element": "report_audits_violations",
-      "subject": {"id": "report-2025"},
-      "outcome": "met",
-      "evidence": [
-        {"source": "2026-07-13-report-2025", "page": 22, "quote": "Daly City PD conducted an audit of the equipment and accounted for all equipment."}
-      ],
-      "checked": "2026-12-27"
-    },
-    {
-      "element": "no_complaints_no_channel",
-      "subject": {"id": "report-2025"},
-      "outcome": "not_met",
-      "facts": {"way": "page"},
-      "evidence": [
-        {"source": "2026-07-13-report-2025", "page": 22, "quote": "Daly City PD did not receive any complaints or concerns regarding this item."},
-        {"source": "2026-12-26-page-1101"}
-      ],
-      "checked": "2026-12-27"
-    },
-    {
       "element": "report_posted",
       "subject": {"id": "report-2025"},
       "also": [{"about": "Staff report", "text": "said it would be on the website"}],

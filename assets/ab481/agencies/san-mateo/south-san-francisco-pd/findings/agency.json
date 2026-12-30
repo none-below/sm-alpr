@@ -2,47 +2,6 @@
   "schema": "ab481-findings/1",
   "results": [
     {
-      "element": "agency_covered",
-      "outcome": "met",
-      "facts": {"kind": "city_pd"},
-      "evidence": [{"source": "2022-07-27-ordinance-1635"}],
-      "checked": "2026-12-27"
-    },
-    {
-      "element": "policy_posted",
-      "outcome": "met",
-      "facts": {
-        "url": "https://www.ssfca.gov/Departments/Police-Department/Archives",
-        "found": true,
-        "complete": true,
-        "lists": ["p709-2022"],
-        "approved": "on_page",
-        "as_of": "2026-12-05"
-      },
-      "also": [
-        {
-          "about": "The department's drone rules",
-          "text": "Policy 610, on another site, with no models, numbers or costs. We found no Council vote on them."
-        }
-      ],
-      "evidence": [
-        {"source": "2026-12-05-page-archives"},
-        {"source": "2022-12-05-policy-709-posted", "page": 12},
-        {"source": "2026-08-18-policy-610", "page": 1}
-      ],
-      "checked": "2026-12-27"
-    },
-    {
-      "element": "complaint_channel_published",
-      "outcome": "met",
-      "facts": {"where": "page", "ways": ["email", "phone", "visit"], "approved_policy": "missing_too"},
-      "evidence": [
-        {"source": "2026-07-11-page"},
-        {"source": "2023-05-24-page"}
-      ],
-      "checked": "2026-12-27"
-    },
-    {
       "element": "posted_only_in_packet",
       "also": [{"about": "Why no newer copy", "text": "the City's website refuses scripts, so we couldn't check after 12/5/2026"}],
       "checked": "2026-12-27"

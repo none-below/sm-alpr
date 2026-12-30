@@ -101,5 +101,55 @@
         "notes": "The slides shown to the Board that day say 46, the number from the year before."
       }
     ]
-  }
+  },
+  "readings": [
+    {
+      "element": "report_use_summary",
+      "subject": {"id": "report-2024"},
+      "outcome": "incorrect",
+      "facts": {"uses": 49, "by_model": "no", "reasons": "together"},
+      "evidence": [{"page": 5, "quote": "Unmanned Aerial Systems were deployed (49) times in the past year"}],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "report_complaints",
+      "subject": {"id": "report-2024"},
+      "outcome": "partial",
+      "facts": {"report": "not_mentioned", "slides": "none"},
+      "evidence": [
+        {"source": "2024-06-11-slides", "page": 6, "quote": "No complaints received related to any Military Equipment."},
+        {"page": 5}
+      ],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "report_audits_violations",
+      "subject": {"id": "report-2024"},
+      "outcome": "not_met",
+      "facts": {"report": "not_mentioned", "slides": {"text": "only uses of pepperballs"}},
+      "evidence": [{"page": 5}, {"source": "2024-06-11-slides", "page": 6}],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "report_count_mismatch",
+      "subject": {"id": "report-2024"},
+      "outcome": "met",
+      "facts": {
+        "counts": [
+          {"of": "drones", "against": "record", "report": 49, "other": 46, "differs": true, "kind": "staff_report", "date": "2024-06-11"},
+          {"of": "drones", "against": "last_report", "report": 49, "other": 46, "differs": true},
+          {"of": "bomb squad robots", "against": "record", "report": 60, "other": 57, "differs": true, "kind": "staff_report", "date": "2024-06-11"},
+          {"of": "bomb squad robots", "against": "last_report", "report": 60, "other": 57, "differs": true}
+        ]
+      },
+      "evidence": [
+        {"page": 5, "quote": "Unmanned Aerial Systems were deployed (49) times in the past year"},
+        {"source": "2024-06-11-slides", "page": 5, "quote": "UAS/Drones-46 Deployments"},
+        {"source": "2024-06-11-slides", "page": 5, "quote": "Bomb Squad Robot-57 Deployments"},
+        {"source": "2023-06-13-report-2023", "page": 3, "quote": "deployed during (57) different Bomb Squad"},
+        {"page": 3, "quote": "Any or all of these assets were deployed during (60) different Bomb Squad"}
+      ],
+      "checked": "2026-12-25"
+    }
+  ]
 }

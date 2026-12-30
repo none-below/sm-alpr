@@ -57,5 +57,61 @@
         "notes": "The only drone on its list is San Bruno's Matrice 210. The two drones the department asked for in the report beside it aren't in the policy. The City's website had this text by 5/11/2024."
       }
     ]
-  }
+  },
+  "readings": [
+    {
+      "element": "policy_compliance_mechanisms",
+      "subject": {"id": "p705-2024"},
+      "outcome": "partial",
+      "facts": {"outside": "gets_report", "inside": "coordinator", "penalty": "none", "earlier": "had_discipline"},
+      "evidence": [
+        {
+          "page": 215,
+          "quote": "The Chief of Police should designate a member of this department to act as the military equipment coordinator."
+        }
+      ],
+      "checked": "2026-12-26"
+    },
+    {
+      "element": "policy_public_complaints",
+      "subject": {"id": "p705-2024"},
+      "outcome": "not_met",
+      "facts": {"submission": "assigned", "response": "assigned", "elsewhere": ["first_policy", "yearly_reports"]},
+      "evidence": [
+        {
+          "page": 215,
+          "quote": "Establishing the procedure for a person to register a complaint or concern, or how that person may submit a question about the use of a type of military equipment, and how the Department will respond in a timely manner."
+        }
+      ],
+      "checked": "2026-12-26"
+    },
+    {
+      "element": "exigent_bypass_clause",
+      "subject": {"id": "p705-2024"},
+      "outcome": "not_met",
+      "facts": {"clause": "no"},
+      "evidence": [{"page": 216}],
+      "checked": "2026-12-26"
+    },
+    {
+      "element": "open_ended_uses",
+      "subject": {"id": "p705-2024"},
+      "outcome": "met",
+      "evidence": [{"page": 225, "quote": "Uses may include but are not limited to"}],
+      "checked": "2026-12-26"
+    },
+    {
+      "element": "collaboration_approved",
+      "subject": {"id": "san-bruno-2025"},
+      "outcome": "met",
+      "facts": {"listed": "yes"},
+      "evidence": [
+        {
+          "page": 216,
+          "quote": "Pacifica Police collaborates with the San Bruno Police Department in the use of their UAV's (drones) within the City limits"
+        }
+      ],
+      "checked": "2026-12-26"
+    }
+  ]
 }

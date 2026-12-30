@@ -2,57 +2,6 @@
   "schema": "ab481-findings/1",
   "results": [
     {
-      "element": "report_use_summary",
-      "subject": {"id": "report-2025"},
-      "outcome": "partial",
-      "facts": {
-        "own": "not_used",
-        "others": {"South San Francisco": 12, "San Bruno": 2, "Daly City": 2},
-        "training_counted": "left_out",
-        "by_model": "no",
-        "reasons": "together"
-      },
-      "evidence": [
-        {"source": "2026-10-12-report-2025", "page": 143, "quote": "The Pacifica PD UAS/Drones were not utilized in the field in 2025."},
-        {"source": "2026-10-12-report-2025", "page": 143, "quote": "These incidents consisted of search and rescue efforts, suspect apprehension, crime documentation and tactical operations."},
-        {"source": "2026-10-12-staff-annual-report", "page": 127}
-      ],
-      "checked": "2026-12-26"
-    },
-    {
-      "element": "report_complaints",
-      "subject": {"id": "report-2025"},
-      "outcome": "met",
-      "evidence": [
-        {"source": "2026-10-12-report-2025", "page": 138, "quote": "The City did not receive any complaints regarding the use or acquisition of the equipment"}
-      ],
-      "checked": "2026-12-26"
-    },
-    {
-      "element": "report_audits_violations",
-      "subject": {"id": "report-2025"},
-      "outcome": "met",
-      "evidence": [
-        {"source": "2026-10-12-report-2025", "page": 143, "quote": "There were no violations of policy, no actions taken in response, and all equipment was accounted for during the internal audit."}
-      ],
-      "checked": "2026-12-26"
-    },
-    {
-      "element": "no_complaints_no_channel",
-      "subject": {"id": "report-2025"},
-      "outcome": "not_met",
-      "facts": {"way": "report"},
-      "evidence": [
-        {"source": "2026-10-12-report-2025", "page": 138, "quote": "The City did not receive any complaints regarding the use or acquisition of the equipment"},
-        {
-          "source": "2026-10-12-report-2025",
-          "page": 164,
-          "quote": "members of the public may register complaints or concerns or submit questions about the use of each specific type of Military Equipment in this policy by any of the following means"
-        }
-      ],
-      "checked": "2026-12-26"
-    },
-    {
       "element": "report_each_model",
       "subject": {
         "id": "report-2025"

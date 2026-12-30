@@ -60,5 +60,43 @@
         "notes": "It gives no number of uses. The sentence is the same as in the report before it."
       }
     ]
-  }
+  },
+  "readings": [
+    {
+      "element": "report_use_summary",
+      "subject": {"id": "report-2023"},
+      "outcome": "incorrect",
+      "facts": {"counted": "no", "reasons": "as_last_report"},
+      "evidence": [
+        {
+          "page": 328,
+          "quote": "Uses this reporting period included: search and rescue; suspect apprehension; crime scene documentation; tactical operations; scene security; hazard monitoring, identification and mitigation; response to emergency calls; crisis communications; and legally authorized surveillance."
+        },
+        {"source": "2023-05-23-report-2022", "page": 331}
+      ],
+      "checked": "2026-12-27"
+    },
+    {
+      "element": "report_complaints",
+      "subject": {"id": "report-2023"},
+      "outcome": "met",
+      "evidence": [{"page": 328, "quote": "Summary of Complaints/Concerns: None received"}],
+      "checked": "2026-12-27"
+    },
+    {
+      "element": "report_audits_violations",
+      "subject": {"id": "report-2023"},
+      "outcome": "met",
+      "evidence": [{"page": 328, "quote": "Audits/Violations of Policy/Actions Taken: None"}],
+      "checked": "2026-12-27"
+    },
+    {
+      "element": "no_complaints_no_channel",
+      "subject": {"id": "report-2023"},
+      "outcome": "not_met",
+      "facts": {"way": "policy"},
+      "evidence": [{"page": 328, "quote": "Summary of Complaints/Concerns: None received"}, {"source": "2024-03-12-policy", "page": 348}],
+      "checked": "2026-12-27"
+    }
+  ]
 }

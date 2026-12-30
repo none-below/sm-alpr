@@ -2,76 +2,10 @@
   "schema": "ab481-findings/1",
   "results": [
     {
-      "element": "report_use_summary",
-      "subject": {"id": "report-2025"},
-      "outcome": "incorrect",
-      "facts": {"uses": 66, "by_model": "no", "reasons": "together"},
-      "also": [
-        {
-          "about": "Its count for flash-bangs",
-          "text": "7 devices in two operations, the same in the 2023, 2024 and 2025 reports. That could be a coincidence."
-        }
-      ],
-      "evidence": [
-        {
-          "source": "2025-08-12-report-2025",
-          "page": 5,
-          "quote": "Unmanned Aerial Systems were deployed (66) times in the past year"
-        },
-        {
-          "source": "2023-06-13-report-2023",
-          "page": 13,
-          "quote": "(7) Devices were deployed during two different high-risk search warrant operations"
-        },
-        {
-          "source": "2024-06-11-report-2024",
-          "page": 16,
-          "quote": "(7) Devices were deployed during two different high-risk search warrant operations"
-        },
-        {
-          "source": "2025-08-12-report-2025",
-          "page": 14,
-          "quote": "(7) Devices were deployed during two different high-risk search warrant operations"
-        }
-      ],
-      "checked": "2026-12-25"
-    },
-    {
-      "element": "report_complaints",
-      "subject": {"id": "report-2025"},
-      "outcome": "met",
-      "evidence": [{"source": "2025-08-12-report-2025", "page": 5, "quote": "Complaints/Concerns raised: None."}],
-      "checked": "2026-12-25"
-    },
-    {
-      "element": "report_audits_violations",
-      "subject": {"id": "report-2025"},
-      "outcome": "met",
-      "evidence": [
-        {
-          "source": "2025-08-12-report-2025",
-          "page": 5,
-          "quote": "Internal Audits, Violations and Actions Taken in Response: None."
-        }
-      ],
-      "checked": "2026-12-25"
-    },
-    {
-      "element": "no_complaints_no_channel",
-      "subject": {"id": "report-2025"},
-      "outcome": "not_met",
-      "facts": {"way": ["report", "policy"]},
-      "evidence": [
-        {"source": "2025-08-12-report-2025", "page": 5, "quote": "Complaints/Concerns raised: None."},
-        {"source": "2025-08-12-report-2025", "page": 1}
-      ],
-      "checked": "2026-12-25"
-    },
-    {
       "element": "community_meeting",
       "subject": {"id": "report-2025"},
       "outcome": "indeterminate",
-      "overrides": true,
+      "overrides": "not_found",
       "facts": {
         "held": {"text": "a captain told the Board on 10/7/2025 that they held an open house, and gave no date", "right": "unclear"}
       },

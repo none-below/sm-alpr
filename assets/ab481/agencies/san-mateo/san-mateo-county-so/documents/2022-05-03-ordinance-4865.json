@@ -42,5 +42,57 @@
         ]
       }
     ]
-  }
+  },
+  "readings": [
+    {
+      "element": "agency_covered",
+      "outcome": "met",
+      "facts": {"kind": "sheriff"},
+      "evidence": [{"page": 1}],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "approval_findings",
+      "subject": {"id": "approve-2022"},
+      "outcome": "met",
+      "facts": {
+        "A": "made",
+        "B": "made",
+        "C": {"text": "decided, though it says nothing was being bought", "right": true},
+        "D": "made",
+        "found_in": "ordinance",
+        "section": "2"
+      },
+      "evidence": [
+        {
+          "page": 2,
+          "quote": "is necessary, because there are no reasonable alternatives that can achieve the same objectives of officer and civilian safety"
+        },
+        {"page": 2, "quote": "Policy 705 will safeguard the public’s welfare, safety, civil rights, and civil liberties"},
+        {
+          "page": 2,
+          "quote": "although there is no intent to purchase additional equipment at this time, Policy 705 reflects tools that are reasonably cost effective"
+        },
+        {
+          "page": 2,
+          "quote": "the prior “military equipment” use complied with the policies that were in effect at the time as evidenced by the memorandum accompanying this ordinance"
+        }
+      ],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "prior_use_finding_unsupported",
+      "subject": {"id": "approve-2022"},
+      "outcome": "met",
+      "facts": {"decision": "followed", "support": "what_would_happen", "count": "none"},
+      "evidence": [
+        {
+          "source": "2022-04-19-staff-policy",
+          "quote": "Any use of the equipment would have been investigated and, in the event any use was deemed outside of policy, corrective action would have been taken through retraining and/or discipline."
+        },
+        {"page": 2, "quote": "as evidenced by the memorandum accompanying this ordinance"}
+      ],
+      "checked": "2026-12-25"
+    }
+  ]
 }

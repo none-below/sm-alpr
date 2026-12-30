@@ -105,5 +105,32 @@
         "notes": "San Bruno's drones, flown here for Pacifica on 2/1, 2/25, 7/8 and 11/22/2024."
       }
     ]
-  }
+  },
+  "readings": [
+    {
+      "element": "prior_use_finding_unsupported",
+      "subject": {"id": "approve-2025"},
+      "outcome": "not_met",
+      "facts": {"decision": "followed", "support": "each_flight"},
+      "evidence": [{"page": 76, "quote": "All uses of military equipment complied with the Military Equipment Use Policy."}, {"page": 77}],
+      "checked": "2026-12-26"
+    },
+    {
+      "element": "collaboration_approved",
+      "subject": {"id": "san-bruno-2024"},
+      "outcome": "partial",
+      "facts": {"listed": "yes", "listed_since": "2024-10-28", "after": 1, "before": 3},
+      "also": [{"about": "The policy before that vote", "text": "had no equipment list of its own"}],
+      "evidence": [
+        {"source": "2023-08-28-policy-705", "page": 295},
+        {
+          "source": "2024-10-28-policy-705",
+          "page": 216,
+          "quote": "Pacifica Police collaborates with the San Bruno Police Department in the use of their UAV's (drones) within the City limits"
+        },
+        {"page": 77}
+      ],
+      "checked": "2026-12-26"
+    }
+  ]
 }

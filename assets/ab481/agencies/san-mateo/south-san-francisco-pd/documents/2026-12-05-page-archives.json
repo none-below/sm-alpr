@@ -14,5 +14,27 @@
       "fetched": "2026-12-27"
     },
     "notes": "Links the policy and the 2022, 2023 and 2024 reports. It doesn't have the 2025 report. The copies from 4/12, 5/15, 8/19 and 10/13/2026 don't either."
-  }
+  },
+  "readings": [
+    {
+      "element": "policy_posted",
+      "outcome": "met",
+      "facts": {
+        "url": "https://www.ssfca.gov/Departments/Police-Department/Archives",
+        "found": true,
+        "complete": true,
+        "lists": ["p709-2022"],
+        "approved": "on_page",
+        "as_of": "2026-12-05"
+      },
+      "also": [
+        {
+          "about": "The department's drone rules",
+          "text": "Policy 610, on another site, with no models, numbers or costs. We found no Council vote on them."
+        }
+      ],
+      "evidence": [{}, {"source": "2022-12-05-policy-709-posted", "page": 12}, {"source": "2026-08-18-policy-610", "page": 1}],
+      "checked": "2026-12-27"
+    }
+  ]
 }

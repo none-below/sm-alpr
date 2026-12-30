@@ -50,5 +50,125 @@
         "notes": "Each policy page is marked DRAFT. Where the equipment list belongs, it says “[Insert attachment here]”, and the list is a separate file. Some of the template's bracketed words, like “[department/office]”, are still in the text. The department's separate drone policy, 612, has a longer list of uses. We found no Council vote on that one."
       }
     ]
-  }
+  },
+  "readings": [
+    {
+      "element": "policy_type_description",
+      "subject": {"type": "dji-phantom-4-pro-v2"},
+      "outcome": "met",
+      "evidence": [{"page": 179}],
+      "checked": "2026-12-27"
+    },
+    {
+      "element": "policy_capabilities",
+      "subject": {"type": "dji-phantom-4-pro-v2"},
+      "outcome": "met",
+      "evidence": [{"page": 179}],
+      "checked": "2026-12-27"
+    },
+    {
+      "element": "policy_lifespan",
+      "subject": {"type": "dji-phantom-4-pro-v2"},
+      "outcome": "met",
+      "facts": {"text": "Approximately 5 years", "per_type": true},
+      "evidence": [{"page": 179, "quote": "Lifespan: Approximately 5 years"}],
+      "checked": "2026-12-27"
+    },
+    {
+      "element": "policy_manufacturer_description",
+      "subject": {"type": "dji-phantom-4-pro-v2"},
+      "outcome": "met",
+      "evidence": [{"page": 179}],
+      "checked": "2026-12-27"
+    },
+    {
+      "element": "policy_authorized_uses",
+      "subject": {"type": "dji-phantom-4-pro-v2"},
+      "outcome": "met",
+      "evidence": [
+        {
+          "page": 179,
+          "quote": "Current uses for the UAS/Drones include traffic collision investigations and/or urgent community safety needs."
+        }
+      ],
+      "checked": "2026-12-27"
+    },
+    {
+      "element": "policy_legal_rules",
+      "subject": {"type": "dji-phantom-4-pro-v2"},
+      "outcome": "met",
+      "evidence": [
+        {
+          "page": 179,
+          "quote": "Any use of a UAS will be in strict accordance with constitutional and privacy rights and Federal Aviation Administration (FAA) regulations."
+        }
+      ],
+      "checked": "2026-12-27"
+    },
+    {
+      "element": "policy_training",
+      "subject": {"type": "dji-phantom-4-pro-v2"},
+      "outcome": "met",
+      "facts": {"own": "faa_license"},
+      "evidence": [
+        {
+          "page": 179,
+          "quote": "Prior to piloting any UAS/Drone, staff members must secure an FAA Remote Pilot License and complete all training required by the FAA."
+        }
+      ],
+      "checked": "2026-12-27"
+    },
+    {
+      "element": "policy_compliance_mechanisms",
+      "subject": {"id": "p708-2022"},
+      "outcome": "partial",
+      "facts": {"outside": "gets_report", "inside": "coordinator", "penalty": "none"},
+      "evidence": [
+        {
+          "page": 176,
+          "quote": "The Chief of Police should designate a member of this [department/office] to act as the military equipment coordinator."
+        }
+      ],
+      "checked": "2026-12-27"
+    },
+    {
+      "element": "policy_public_complaints",
+      "subject": {"id": "p708-2022"},
+      "outcome": "not_met",
+      "facts": {"submission": "assigned", "response": "assigned", "elsewhere": "page"},
+      "evidence": [
+        {
+          "page": 177,
+          "quote": "Establishing the procedure for a person to register a complaint or concern, or how that person may submit a question about the use of a type of military equipment, and how the [Department/Office] will respond in a timely manner."
+        }
+      ],
+      "checked": "2026-12-27"
+    },
+    {
+      "element": "exigent_bypass_clause",
+      "subject": {"id": "p708-2022"},
+      "outcome": "met",
+      "facts": {"clause": "yes", "ordinance": "§ 9.56.040", "tell_within": 30},
+      "evidence": [
+        {
+          "page": 177,
+          "quote": "In exigent circumstances and with the approval of the Chief of Police or their designee, the department may acquire, borrow and/or use military equipment that is not included in this policy."
+        },
+        {"source": "2022-05-23-ordinance-1458", "page": 150}
+      ],
+      "checked": "2026-12-27"
+    },
+    {
+      "element": "open_ended_uses",
+      "subject": {"id": "p708-2022"},
+      "outcome": "met",
+      "evidence": [
+        {
+          "page": 179,
+          "quote": "Current uses for the UAS/Drones include traffic collision investigations and/or urgent community safety needs."
+        }
+      ],
+      "checked": "2026-12-27"
+    }
+  ]
 }

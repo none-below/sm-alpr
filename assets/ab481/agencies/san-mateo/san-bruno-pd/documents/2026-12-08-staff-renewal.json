@@ -71,5 +71,54 @@
         ]
       }
     ]
-  }
+  },
+  "readings": [
+    {
+      "element": "report_complaints",
+      "subject": {"id": "report-2026"},
+      "outcome": "partial",
+      "facts": {"report": "not_mentioned", "staff_report": "none"},
+      "evidence": [{"page": 362, "quote": "There were none"}, {"source": "2026-12-08-report-2026", "page": 368}],
+      "checked": "2026-12-27"
+    },
+    {
+      "element": "report_audits_violations",
+      "subject": {"id": "report-2026"},
+      "outcome": "partial",
+      "facts": {"report": "not_mentioned", "staff_report": "nothing_to_report"},
+      "evidence": [{"page": 362, "quote": "Nothing to report"}, {"source": "2026-12-08-report-2026", "page": 368}],
+      "checked": "2026-12-27"
+    },
+    {
+      "element": "no_complaints_no_channel",
+      "subject": {"id": "report-2026"},
+      "outcome": "not_met",
+      "facts": {"way": "report"},
+      "evidence": [{"page": 362, "quote": "There were none"}, {"source": "2026-12-08-report-2026", "page": 366}],
+      "checked": "2026-12-27"
+    },
+    {
+      "element": "approval_findings",
+      "subject": {"id": "update-2026"},
+      "outcome": "met",
+      "facts": {"A": "made", "B": "made", "C": "made", "D": "made", "found_in": "unsigned_resolution"},
+      "evidence": [
+        {"page": 407, "quote": "NOW, THEREFORE, BE IT RESOLVED that the City Council hereby determines"},
+        {"source": "2026-12-08-video", "page": "1:47:51"}
+      ],
+      "checked": "2026-12-27"
+    },
+    {
+      "element": "prior_use_finding_unsupported",
+      "subject": {"id": "update-2026"},
+      "outcome": "met",
+      "facts": {"decision": "followed", "support": "one_sentence", "report": "nothing"},
+      "evidence": [
+        {"page": 362, "quote": "All uses were in compliance with this ordinance"},
+        {"page": 407},
+        {"source": "2026-12-08-report-2026", "page": 368}
+      ],
+      "checked": "2026-12-27"
+    }
+  ]
 }

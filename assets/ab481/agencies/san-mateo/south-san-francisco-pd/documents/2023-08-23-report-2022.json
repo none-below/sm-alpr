@@ -64,5 +64,44 @@
         "cites": [{"page": 8, "quote": "A drone was used in 1 incident by NCR SWAT team"}]
       }
     ]
-  }
+  },
+  "readings": [
+    {
+      "element": "report_use_summary",
+      "subject": {"id": "report-2022"},
+      "outcome": "met",
+      "facts": {"uses": 14, "outside": 13, "swat": 1, "whose": "not_said", "reasons": "given"},
+      "evidence": [
+        {"page": 1, "quote": "agencies were used 13 times to locate individuals associated with violent/armed crimes."},
+        {"page": 8}
+      ],
+      "checked": "2026-12-27"
+    },
+    {
+      "element": "report_complaints",
+      "subject": {"id": "report-2022"},
+      "outcome": "met",
+      "evidence": [{"page": 1, "quote": "Summary of Complaints Received: None"}],
+      "checked": "2026-12-27"
+    },
+    {
+      "element": "report_audits_violations",
+      "subject": {"id": "report-2022"},
+      "outcome": "met",
+      "facts": {"report": "followed", "policy_list": "swat_only"},
+      "evidence": [
+        {"page": 1, "quote": "Use of drones complied with South San Francisco Police Department Military Equipment Policy."},
+        {"source": "2022-07-27-policy-709", "page": 12}
+      ],
+      "checked": "2026-12-27"
+    },
+    {
+      "element": "no_complaints_no_channel",
+      "subject": {"id": "report-2022"},
+      "outcome": "not_met",
+      "facts": {"way": "page"},
+      "evidence": [{"page": 1, "quote": "Summary of Complaints Received: None"}, {"source": "2023-05-24-page"}],
+      "checked": "2026-12-27"
+    }
+  ]
 }

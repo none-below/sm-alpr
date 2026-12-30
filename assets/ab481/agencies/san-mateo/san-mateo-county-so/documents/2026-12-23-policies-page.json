@@ -15,5 +15,42 @@
       "fetched": "2026-12-23"
     },
     "notes": "Links the 2026 report and Policy 705 (the file dated 1/7/2026). It doesn't link the 2023, 2024 or 2025 reports, though those files still open at their old addresses. The page was the same on 12/25/2026."
-  }
+  },
+  "readings": [
+    {
+      "element": "policy_posted",
+      "outcome": "met",
+      "facts": {
+        "url": "https://www.smcsheriff.com/policies-and-procedures",
+        "found": true,
+        "complete": true,
+        "lists": ["p705-2022-adopted"],
+        "approved": "on_page"
+      },
+      "also": [{"about": "Added to it since", "text": "a section on enforcement (705.9), with no Board vote that we found"}],
+      "evidence": [
+        {},
+        {"source": "2026-01-07-policy-705-posted", "page": 10, "quote": "Quantity Owned/Sought: 11 owned"},
+        {"source": "2022-04-02-policy-705-posted"}
+      ],
+      "assumes_no_vote_on": "p705-2024-posted",
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "complaint_channel_published",
+      "outcome": "met",
+      "facts": {"where": ["policy", "yearly_report"], "ways": ["email", "phone", "mail"]},
+      "evidence": [
+        {
+          "source": "2026-01-07-policy-705-posted",
+          "page": 7,
+          "quote": "members of the public may register complaints or concerns or submit questions about the use of each specific type of Military Equipment in this policy to the San Mateo County Sheriff’s Office Professional Standards Bureau by any of the following means"
+        },
+        {"source": "2022-05-03-policy-705", "page": 7},
+        {},
+        {"source": "2022-04-02-policy-705-posted", "page": 7}
+      ],
+      "checked": "2026-12-25"
+    }
+  ]
 }

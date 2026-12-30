@@ -42,5 +42,14 @@
         ]
       }
     ]
-  }
+  },
+  "readings": [
+    {
+      "element": "agency_covered",
+      "outcome": "met",
+      "facts": {"kind": "city_pd"},
+      "evidence": [{"page": 30}],
+      "checked": "2026-12-25"
+    }
+  ]
 }

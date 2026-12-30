@@ -14,5 +14,29 @@
       "fetched": "2026-12-21"
     },
     "notes": "Links five files: the 2025 report, a proposed 2026 report, an equipment list, Policy 709 and the text of AB 481. It had the same links on 12/25/2026."
-  }
+  },
+  "readings": [
+    {
+      "element": "policy_posted",
+      "outcome": "incorrect",
+      "facts": {
+        "url": "https://www.fostercity.org/DocumentCenter/View/2618/Military-Equipment-Use-Policy-PDF",
+        "found": true,
+        "complete": false,
+        "lists": ["list-2026-12-posted"],
+        "only_in_packet": ["p709-2026"],
+        "approved": "not_on_page",
+        "linked": "older",
+        "list": "unvoted"
+      },
+      "evidence": [
+        {},
+        {"source": "2026-12-21-policy-709-posted", "page": 4},
+        {"source": "2026-12-21-equipment-list-posted", "page": 1},
+        {"source": "2026-05-04-policy-709", "page": 53}
+      ],
+      "assumes_no_vote_on": "list-2026-12-posted",
+      "checked": "2026-12-25"
+    }
+  ]
 }

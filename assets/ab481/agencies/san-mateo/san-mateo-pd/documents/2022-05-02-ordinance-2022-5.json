@@ -109,5 +109,238 @@
         "cites": [{"page": 2, "quote": "This ordinance was introduced on April 18, 2022, and adopted"}]
       }
     ]
-  }
+  },
+  "readings": [
+    {
+      "element": "agency_covered",
+      "outcome": "met",
+      "facts": {"kind": "city_pd"},
+      "evidence": [{"page": 1}],
+      "checked": "2026-12-21"
+    },
+    {
+      "element": "approval_findings",
+      "subject": {"id": "approve-2022"},
+      "outcome": "partial",
+      "facts": {"A": "made", "B": "made", "C": "not_needed", "D": "not_made", "found_in": "ordinance", "section": "3"},
+      "also": [{"about": "The department's drones", "text": "had flown since 2020, so there was past use to decide on"}],
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "(a) The military equipment identified in SMPD Policy 709 is necessary because there are no reasonable alternatives that can achieve the same objectives of officer and civilian safety."
+        },
+        {
+          "source": "2022-04-18-staff-policy",
+          "page": 487,
+          "quote": "The Police Department is not requesting to purchase any new equipment."
+        }
+      ],
+      "checked": "2026-12-21"
+    },
+    {
+      "element": "policy_type_description",
+      "subject": {"type": "dji-matrice-210"},
+      "outcome": "met",
+      "evidence": [{"page": 8}],
+      "checked": "2026-12-21"
+    },
+    {
+      "element": "policy_capabilities",
+      "subject": {"type": "dji-matrice-210"},
+      "outcome": "met",
+      "evidence": [{"page": 8}],
+      "checked": "2026-12-21"
+    },
+    {
+      "element": "policy_lifespan",
+      "subject": {"type": "dji-matrice-210"},
+      "outcome": "met",
+      "facts": {"text": "All UAS equipment, 5-7 years", "per_type": false},
+      "evidence": [{"page": 9}],
+      "checked": "2026-12-21"
+    },
+    {
+      "element": "policy_manufacturer_description",
+      "subject": {"type": "dji-matrice-210"},
+      "outcome": "met",
+      "evidence": [{"page": 8}],
+      "checked": "2026-12-21"
+    },
+    {
+      "element": "policy_authorized_uses",
+      "subject": {"type": "dji-matrice-210"},
+      "outcome": "met",
+      "evidence": [{"page": 8}],
+      "checked": "2026-12-21"
+    },
+    {
+      "element": "policy_legal_rules",
+      "subject": {"type": "dji-matrice-210"},
+      "outcome": "met",
+      "evidence": [{"page": 9}],
+      "checked": "2026-12-21"
+    },
+    {
+      "element": "policy_training",
+      "subject": {"type": "dji-matrice-210"},
+      "outcome": "met",
+      "facts": {"own": "faa_license"},
+      "evidence": [{"page": 9}],
+      "checked": "2026-12-21"
+    },
+    {
+      "element": "policy_type_description",
+      "subject": {"type": "dji-mavic-2-enterprise"},
+      "outcome": "met",
+      "evidence": [{"page": 8}],
+      "checked": "2026-12-21"
+    },
+    {
+      "element": "policy_capabilities",
+      "subject": {"type": "dji-mavic-2-enterprise"},
+      "outcome": "met",
+      "evidence": [{"page": 8}],
+      "checked": "2026-12-21"
+    },
+    {
+      "element": "policy_lifespan",
+      "subject": {"type": "dji-mavic-2-enterprise"},
+      "outcome": "met",
+      "facts": {"text": "All UAS equipment, 5-7 years", "per_type": false},
+      "evidence": [{"page": 9}],
+      "checked": "2026-12-21"
+    },
+    {
+      "element": "policy_manufacturer_description",
+      "subject": {"type": "dji-mavic-2-enterprise"},
+      "outcome": "met",
+      "evidence": [{"page": 8}],
+      "checked": "2026-12-21"
+    },
+    {
+      "element": "policy_authorized_uses",
+      "subject": {"type": "dji-mavic-2-enterprise"},
+      "outcome": "met",
+      "evidence": [{"page": 8}],
+      "checked": "2026-12-21"
+    },
+    {
+      "element": "policy_legal_rules",
+      "subject": {"type": "dji-mavic-2-enterprise"},
+      "outcome": "met",
+      "evidence": [{"page": 9}],
+      "checked": "2026-12-21"
+    },
+    {
+      "element": "policy_training",
+      "subject": {"type": "dji-mavic-2-enterprise"},
+      "outcome": "met",
+      "facts": {"own": "faa_license"},
+      "evidence": [{"page": 9}],
+      "checked": "2026-12-21"
+    },
+    {
+      "element": "policy_compliance_mechanisms",
+      "subject": {"id": "p709-2022-adopted"},
+      "outcome": "partial",
+      "facts": {"outside": "gets_report", "inside": "coordinator", "penalty": "none"},
+      "evidence": [
+        {
+          "page": 4,
+          "quote": "The Chief of Police shall designate a member of this Department to act as the military equipment coordinator."
+        }
+      ],
+      "checked": "2026-12-21"
+    },
+    {
+      "element": "policy_public_complaints",
+      "subject": {"id": "p709-2022-adopted"},
+      "outcome": "not_met",
+      "facts": {"submission": "assigned", "response": "assigned", "elsewhere": "unvoted_policy"},
+      "evidence": [
+        {
+          "page": 4,
+          "quote": "(g) Establishing the procedure for a person to register a complaint or concern, or how that person may submit a question about the use of a type of military equipment, and how the Department will respond in a timely manner."
+        }
+      ],
+      "assumes_no_vote_on": "p706-2026-posted",
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "exigent_bypass_clause",
+      "subject": {"id": "p709-2022-adopted"},
+      "outcome": "met",
+      "facts": {"clause": "yes"},
+      "evidence": [
+        {
+          "page": 5,
+          "quote": "In exigent circumstances and with the approval of the Chief of Police or his/her designee, the Police Department may acquire, borrow and/or use military equipment that is not included in this policy."
+        }
+      ],
+      "checked": "2026-12-21"
+    },
+    {
+      "element": "open_ended_uses",
+      "subject": {"id": "p709-2022-adopted"},
+      "outcome": "met",
+      "evidence": [
+        {
+          "page": 8,
+          "quote": "Uses may include but are not limited to: search and rescue; suspect apprehension; crime scene documentation; tactical operations; scene security;"
+        }
+      ],
+      "checked": "2026-12-21"
+    },
+    {
+      "element": "policy_type_description",
+      "subject": {"type": "sky-hero-loki-mk2"},
+      "outcome": "met",
+      "evidence": [{"page": 8}],
+      "checked": "2026-12-21"
+    },
+    {
+      "element": "policy_capabilities",
+      "subject": {"type": "sky-hero-loki-mk2"},
+      "outcome": "met",
+      "evidence": [{"page": 8}],
+      "checked": "2026-12-21"
+    },
+    {
+      "element": "policy_lifespan",
+      "subject": {"type": "sky-hero-loki-mk2"},
+      "outcome": "met",
+      "facts": {"text": "All UAS equipment, 5-7 years", "per_type": false},
+      "evidence": [{"page": 9}],
+      "checked": "2026-12-21"
+    },
+    {
+      "element": "policy_manufacturer_description",
+      "subject": {"type": "sky-hero-loki-mk2"},
+      "outcome": "met",
+      "evidence": [{"page": 8}],
+      "checked": "2026-12-21"
+    },
+    {
+      "element": "policy_authorized_uses",
+      "subject": {"type": "sky-hero-loki-mk2"},
+      "outcome": "met",
+      "evidence": [{"page": 8}],
+      "checked": "2026-12-21"
+    },
+    {
+      "element": "policy_legal_rules",
+      "subject": {"type": "sky-hero-loki-mk2"},
+      "outcome": "met",
+      "evidence": [{"page": 9}],
+      "checked": "2026-12-21"
+    },
+    {
+      "element": "policy_training",
+      "subject": {"type": "sky-hero-loki-mk2"},
+      "outcome": "met",
+      "facts": {"own": "faa_license"},
+      "evidence": [{"page": 9}],
+      "checked": "2026-12-21"
+    }
+  ]
 }

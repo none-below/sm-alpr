@@ -57,5 +57,51 @@
         "notes": "The same vote renewed the ordinance. The resolution and the staff report mention two added drones. The policy text also adds six DJI Mini 2 drones, listed as already owned, and neither says so."
       }
     ]
-  }
+  },
+  "readings": [
+    {
+      "element": "report_complaints",
+      "subject": {"id": "report-2025"},
+      "outcome": "partial",
+      "facts": {"report": "not_mentioned", "staff_report": "none"},
+      "evidence": [{"page": 437, "quote": "There were none"}, {"source": "2025-12-09-report-2025", "page": 444}],
+      "checked": "2026-12-27"
+    },
+    {
+      "element": "report_audits_violations",
+      "subject": {"id": "report-2025"},
+      "outcome": "partial",
+      "facts": {"report": "not_mentioned", "staff_report": "nothing_to_report"},
+      "evidence": [{"page": 437, "quote": "Nothing to report"}, {"source": "2025-12-09-report-2025", "page": 444}],
+      "checked": "2026-12-27"
+    },
+    {
+      "element": "no_complaints_no_channel",
+      "subject": {"id": "report-2025"},
+      "outcome": "not_met",
+      "facts": {"way": "report"},
+      "evidence": [{"page": 437, "quote": "There were none"}, {"source": "2025-12-09-report-2025", "page": 442}],
+      "checked": "2026-12-27"
+    },
+    {
+      "element": "approval_findings",
+      "subject": {"id": "update-2025"},
+      "outcome": "met",
+      "facts": {"A": "made", "B": "made", "C": "made", "D": "made", "found_in": "unsigned_resolution"},
+      "evidence": [{"page": 439, "quote": "NOW, THEREFORE, BE IT RESOLVED that the City Council hereby determines"}],
+      "checked": "2026-12-27"
+    },
+    {
+      "element": "prior_use_finding_unsupported",
+      "subject": {"id": "update-2025"},
+      "outcome": "met",
+      "facts": {"decision": "followed", "support": "one_sentence", "report": "nothing"},
+      "evidence": [
+        {"page": 437, "quote": "All uses were in compliance with this ordinance"},
+        {"page": 439},
+        {"source": "2025-12-09-report-2025", "page": 444}
+      ],
+      "checked": "2026-12-27"
+    }
+  ]
 }

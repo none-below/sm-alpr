@@ -90,5 +90,137 @@
         ]
       }
     ]
-  }
+  },
+  "readings": [
+    {
+      "element": "approval_findings",
+      "subject": {"id": "approve-2022"},
+      "outcome": "met",
+      "facts": {"A": "made", "B": "made", "C": "not_needed", "D": "made"},
+      "evidence": [
+        {
+          "page": 184,
+          "quote": "is necessary because there is no reasonable alternative that can achieve the same objective of officer and civilian safety"
+        },
+        {"page": 184, "quote": "will safeguard the public’s welfare, safety, civil rights, and civil liberties"},
+        {
+          "page": 184,
+          "quote": "The Foster City Police Department is not proposing to purchase any military equipment, as defined in AB 481, at this time."
+        },
+        {"page": 185, "quote": "complied with applicable policies in effect at the time of the use"}
+      ],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "prior_use_finding_unsupported",
+      "subject": {"id": "approve-2022"},
+      "outcome": "met",
+      "facts": {"decision": "followed", "support": "one_sentence", "count": "none"},
+      "evidence": [
+        {
+          "page": 176,
+          "quote": "The equipment under Government Code 7070(c) was used in compliance with the various applicable and existing policies of the Foster City Police Department."
+        },
+        {"page": 185, "quote": "complied with applicable policies in effect at the time of the use"}
+      ],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "policy_type_description",
+      "subject": {"type": "dji-matrice-210"},
+      "outcome": "met",
+      "evidence": [{"page": 202}],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "policy_capabilities",
+      "subject": {"type": "dji-matrice-210"},
+      "outcome": "met",
+      "evidence": [{"page": 202}],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "policy_lifespan",
+      "subject": {"type": "dji-matrice-210"},
+      "outcome": "met",
+      "facts": {"text": "All UAS equipment, 5-7 years", "per_type": false},
+      "evidence": [{"page": 202}],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "policy_manufacturer_description",
+      "subject": {"type": "dji-matrice-210"},
+      "outcome": "met",
+      "evidence": [{"page": 202}],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "policy_authorized_uses",
+      "subject": {"type": "dji-matrice-210"},
+      "outcome": "met",
+      "evidence": [{"page": 202}],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "policy_legal_rules",
+      "subject": {"type": "dji-matrice-210"},
+      "outcome": "met",
+      "evidence": [{"page": 202}],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "policy_training",
+      "subject": {"type": "dji-matrice-210"},
+      "outcome": "met",
+      "facts": {"own": "faa_license"},
+      "evidence": [{"page": 203}],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "policy_compliance_mechanisms",
+      "subject": {"id": "p709-2022"},
+      "outcome": "partial",
+      "facts": {"outside": "gets_report", "inside": "coordinator", "penalty": "discipline"},
+      "evidence": [
+        {
+          "page": 212,
+          "quote": "Complaints regarding violations of this policy are subject to investigation and discipline in accordance with Policy 1020"
+        },
+        {"page": 212, "quote": "The Chief will designate a Military Equipment Coordinator"}
+      ],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "policy_public_complaints",
+      "subject": {"id": "p709-2022"},
+      "outcome": "met",
+      "facts": {"submission": "stated", "response": "stated"},
+      "evidence": [
+        {
+          "page": 212,
+          "quote": "members of the public may register complaints or concerns or submit questions about the use of each specific type of Military Equipment in this policy by any of the following means"
+        },
+        {
+          "page": 212,
+          "quote": "is committed to responding to complaints, concerns and/or questions received through any of the above methods in a timely manner"
+        }
+      ],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "exigent_bypass_clause",
+      "subject": {"id": "p709-2022"},
+      "outcome": "not_met",
+      "facts": {"clause": "no"},
+      "evidence": [{"page": 209}],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "open_ended_uses",
+      "subject": {"id": "p709-2022"},
+      "outcome": "met",
+      "evidence": [{"page": 202, "quote": "Uses may include but are not limited to"}],
+      "checked": "2026-12-25"
+    }
+  ]
 }

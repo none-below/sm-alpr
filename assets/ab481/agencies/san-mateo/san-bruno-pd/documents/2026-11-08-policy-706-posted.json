@@ -21,5 +21,15 @@
         ]
       }
     ]
-  }
+  },
+  "readings": [
+    {
+      "element": "exigent_bypass_clause",
+      "subject": {"id": "p706"},
+      "outcome": "met",
+      "facts": {"clause": "yes", "section": "706.7", "ordinance": "§ 2.52.040", "tell_within": 30},
+      "evidence": [{"page": 4, "quote": "may acquire, borrow and/or use military equipment in exigent circumstance without following the"}],
+      "checked": "2026-12-27"
+    }
+  ]
 }

@@ -68,5 +68,37 @@
         "notes": "The same vote renewed the ordinance and took in a new version of the policy. It is the first one the Council approved that lists drones of Pacifica's own. The staff report doesn't say the list changed."
       }
     ]
-  }
+  },
+  "readings": [
+    {
+      "element": "approval_findings",
+      "subject": {"id": "approve-2025"},
+      "outcome": "met",
+      "facts": {"A": "made", "B": "made", "C": "made", "D": "made", "found_in": "unsigned_resolution"},
+      "evidence": [
+        {
+          "source": "2025-10-27-staff-annual-report",
+          "page": 80,
+          "quote": "necessary, because there are no reasonable alternatives that can achieve the same objectives of officer and civilian safety"
+        },
+        {
+          "source": "2025-10-27-staff-annual-report",
+          "page": 80,
+          "quote": "will safeguard the public’s welfare, safety, civil rights, and civil liberties"
+        },
+        {
+          "source": "2025-10-27-staff-annual-report",
+          "page": 80,
+          "quote": "reasonably cost effective compared to available alternatives that can achieve the same objective of officer and civilian safety"
+        },
+        {
+          "source": "2025-10-27-staff-annual-report",
+          "page": 81,
+          "quote": "has determined that use of each type of military equipment identified in that report has complied with the military equipment use policy that was in effect at the time"
+        },
+        {"page": 4}
+      ],
+      "checked": "2026-12-26"
+    }
+  ]
 }

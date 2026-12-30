@@ -103,5 +103,61 @@
         "notes": "The report doesn't give its dates. The number and the sentence are the same as in the year before."
       }
     ]
-  }
+  },
+  "readings": [
+    {
+      "element": "report_use_summary",
+      "subject": {"id": "report-2026"},
+      "outcome": "incorrect",
+      "facts": {"uses": 66, "report_before": "same_number", "by_model": "no", "reasons": "together"},
+      "also": [
+        {
+          "about": "Its count for bomb squad robots",
+          "text": "60, the same in the 2024, 2025 and 2026 reports. That could be a coincidence."
+        }
+      ],
+      "evidence": [
+        {"page": 8, "quote": "Unmanned Aerial Systems were deployed (66) times in the past year"},
+        {
+          "source": "2025-08-12-report-2025",
+          "page": 5,
+          "quote": "Unmanned Aerial Systems were deployed (66) times in the past year"
+        },
+        {
+          "source": "2024-06-11-report-2024",
+          "page": 3,
+          "quote": "Any or all of these assets were deployed during (60) different Bomb Squad"
+        },
+        {
+          "source": "2025-08-12-report-2025",
+          "page": 3,
+          "quote": "Any or all of these assets were deployed during (60) different Bomb Squad"
+        },
+        {"page": 3, "quote": "Any or all of these assets were deployed during (60) different Bomb Squad"}
+      ],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "report_complaints",
+      "subject": {"id": "report-2026"},
+      "outcome": "met",
+      "evidence": [{"page": 8, "quote": "Complaints/Concerns raised: None."}],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "report_audits_violations",
+      "subject": {"id": "report-2026"},
+      "outcome": "met",
+      "evidence": [{"page": 8, "quote": "Internal Audits, Violations and Actions Taken in Response: None."}],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "no_complaints_no_channel",
+      "subject": {"id": "report-2026"},
+      "outcome": "not_met",
+      "facts": {"way": ["report", "policy"]},
+      "evidence": [{"page": 8, "quote": "Complaints/Concerns raised: None."}, {"page": 1}],
+      "checked": "2026-12-25"
+    }
+  ]
 }

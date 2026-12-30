@@ -14,5 +14,57 @@
       "fetched": "2026-12-25"
     },
     "notes": "Links Policy 706 (DocumentCenter 108635) in place of 87368, and the 2025 report (102010). It has a new section, Ways to File a Complaint. It says the linked policy \"was adopted by the City Council on May 2, 2022\"."
-  }
+  },
+  "readings": [
+    {
+      "element": "policy_posted",
+      "outcome": "incorrect",
+      "facts": {
+        "url": "https://www.cityofsanmateo.org/DocumentCenter/View/108635/Policy-706-Military-Equipment-",
+        "found": true,
+        "complete": false,
+        "lists": ["p706-2026-posted"],
+        "approved": "not_on_page",
+        "linked": "unvoted",
+        "list": "cut_off"
+      },
+      "also": [
+        {"about": "The page says", "text": "the policy was adopted on 5/2/2022"},
+        {"about": "The file it linked before", "text": "stops at the same place"},
+        {"about": "The full approved text", "text": "is in the City's law library, which the page doesn't link"}
+      ],
+      "evidence": [
+        {"quote": "which was adopted by the City Council on May 2, 2022"},
+        {"source": "2026-12-23-policy-706-posted", "page": 15},
+        {"source": "2023-03-09-policy-file-87368", "page": 15}
+      ],
+      "assumes_no_vote_on": "p706-2026-posted",
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "complaint_channel_published",
+      "outcome": "partial",
+      "facts": {"where": "unvoted_policy", "approved_policy": "missing", "page": "general"},
+      "also": [
+        {"about": "The page on 12/21/2026", "text": "no section on complaints"},
+        {
+          "about": "Older saved copies",
+          "text": "an officer to contact in 3/2022, 3/2023 and 2/2026, no one in 11/2023 and 11/2024"
+        }
+      ],
+      "evidence": [
+        {"quote": "Ways to File a Complaint"},
+        {"source": "2026-12-23-policy-706-posted", "page": 4, "quote": "706.10 PUBLIC COMPLAINTS, CONCERNS AND QUESTION"},
+        {"source": "2026-12-21-page-4614"},
+        {"source": "2022-03-20-page-4614"},
+        {"source": "2023-03-31-page-4614"},
+        {"source": "2023-11-14-page-4614"},
+        {"source": "2024-11-12-page-4614"},
+        {"source": "2026-02-13-page-4614"}
+      ],
+      "searches": ["2026-12-21-search-complaint-route"],
+      "assumes_no_vote_on": "p706-2026-posted",
+      "checked": "2026-12-25"
+    }
+  ]
 }

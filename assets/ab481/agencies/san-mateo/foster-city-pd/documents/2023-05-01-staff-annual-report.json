@@ -27,5 +27,33 @@
         "cites": [{"page": 235, "quote": "wishes to renew that ordinance for an additional year"}]
       }
     ]
-  }
+  },
+  "readings": [
+    {
+      "element": "report_audits_violations",
+      "subject": {"id": "report-2022"},
+      "outcome": "met",
+      "evidence": [
+        {
+          "page": 229,
+          "quote": "The Department did not receive any complaints or have any reports of any internal audits regarding this equipment."
+        }
+      ],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "no_complaints_no_channel",
+      "subject": {"id": "report-2022"},
+      "outcome": "not_met",
+      "facts": {"way": "policy_online"},
+      "evidence": [
+        {
+          "page": 229,
+          "quote": "The Department did not receive any complaints or have any reports of any internal audits regarding this equipment."
+        },
+        {"source": "2023-05-14-page-ab481"}
+      ],
+      "checked": "2026-12-25"
+    }
+  ]
 }

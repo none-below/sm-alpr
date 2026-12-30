@@ -26,5 +26,37 @@
         "notes": "The slides put the second one in Brisbane, the next city over."
       }
     ]
-  }
+  },
+  "readings": [
+    {
+      "element": "collaboration_approved",
+      "subject": {"id": "uas-2024"},
+      "outcome": "not_met",
+      "facts": {"listed": "swat_only", "requires": "approved_here"},
+      "also": [
+        {"about": "Uses this is about", "text": "about 15 of the 20, with other agencies' drones"},
+        {
+          "about": "The department's first drones",
+          "text": "came in about 11/2024. The slides date 14 of the uses to 11/8/2024 or earlier."
+        },
+        {
+          "about": "Said at the 1/8/2025 meeting",
+          "text": "a Council member: the department was always borrowing San Bruno's drone"
+        }
+      ],
+      "evidence": [
+        {"page": 6},
+        {"source": "2025-01-08-video", "page": "0:50:07"},
+        {"source": "2025-01-08-video", "page": "0:50:43"},
+        {"source": "2025-01-08-video", "page": "0:50:52"},
+        {
+          "source": "2022-07-27-policy-709",
+          "page": 3,
+          "quote": "enforcement agency or member in this jurisdiction unless the military equipment is approved for use in accordance with this policy."
+        },
+        {"source": "2022-07-27-policy-709", "page": 12}
+      ],
+      "checked": "2026-12-27"
+    }
+  ]
 }

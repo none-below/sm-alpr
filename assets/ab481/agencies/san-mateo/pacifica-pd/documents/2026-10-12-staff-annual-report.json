@@ -30,5 +30,30 @@
         ]
       }
     ]
-  }
+  },
+  "readings": [
+    {
+      "element": "collaboration_approved",
+      "subject": {"id": "daly-city-2025"},
+      "outcome": "indeterminate",
+      "facts": {"listed": "yes", "listed_since": "2025-10-27", "dates": "not_given"},
+      "evidence": [{"page": 127}, {"source": "2025-10-27-policy-705", "page": 127, "quote": "7 owned by Daly City PD"}],
+      "checked": "2026-12-26"
+    },
+    {
+      "element": "collaboration_approved",
+      "subject": {"id": "south-san-francisco-2025"},
+      "outcome": "not_met",
+      "facts": {"listed": "no"},
+      "also": [{"about": "Policy dated 10/27/2026", "text": "the first to list them, posted after the Council's last vote"}],
+      "evidence": [
+        {"page": 127},
+        {"source": "2024-10-28-policy-705", "page": 216},
+        {"source": "2024-10-28-policy-705", "page": 225},
+        {"source": "2025-10-27-policy-705", "page": 115},
+        {"source": "2025-10-27-policy-705", "page": 126}
+      ],
+      "checked": "2026-12-26"
+    }
+  ]
 }

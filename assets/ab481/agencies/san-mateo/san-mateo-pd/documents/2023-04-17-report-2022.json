@@ -42,5 +42,20 @@
         "cites": [{"page": 82}]
       }
     ]
-  }
+  },
+  "readings": [
+    {
+      "element": "report_use_summary",
+      "subject": {"id": "report-cy2022"},
+      "outcome": "incorrect",
+      "facts": {"counted": "no", "reasons": "every_year"},
+      "evidence": [
+        {
+          "page": 82,
+          "quote": "UAS/Drones and robots were utilized to enhance the Department's mission of protecting lives and property when other means and resources are not available or less effective."
+        }
+      ],
+      "checked": "2026-12-21"
+    }
+  ]
 }

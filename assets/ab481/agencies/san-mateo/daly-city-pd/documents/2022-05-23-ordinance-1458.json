@@ -46,5 +46,45 @@
         "notes": "The ordinance sets rules for approving a policy, but doesn't name Policy 708 or its equipment list. Both were before the Council on 5/9/2022, and every yearly report since says the Council approved the policy on this date. We count both as approved."
       }
     ]
-  }
+  },
+  "readings": [
+    {
+      "element": "agency_covered",
+      "outcome": "met",
+      "facts": {"kind": "city_pd"},
+      "evidence": [{"page": 147}],
+      "checked": "2026-12-27"
+    },
+    {
+      "element": "approval_findings",
+      "subject": {"id": "approve-2022"},
+      "outcome": "not_met",
+      "facts": {
+        "A": "not_made",
+        "B": "not_made",
+        "C": "not_needed",
+        "D": "not_made",
+        "looked_in": ["ordinance", "staff_report", "minutes"],
+        "ordinance_requires": "yes"
+      },
+      "evidence": [
+        {"page": 147},
+        {
+          "page": 150,
+          "quote": "The City Council shall only approve a Military Equipment Use Policy pursuant to this chapter if it determines all the following"
+        },
+        {"source": "2022-05-09-staff-policy", "page": 158},
+        {"source": "2022-05-23-minutes", "page": 5}
+      ],
+      "checked": "2026-12-27"
+    },
+    {
+      "element": "prior_use_finding_unsupported",
+      "subject": {"id": "approve-2022"},
+      "outcome": "not_met",
+      "facts": {"decision": "none"},
+      "evidence": [{"page": 147}, {"source": "2022-05-23-minutes", "page": 5}],
+      "checked": "2026-12-27"
+    }
+  ]
 }

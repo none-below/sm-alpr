@@ -28,5 +28,14 @@
         "complaints": {"page": 3, "quote": "No complaints were received."}
       }
     ]
-  }
+  },
+  "readings": [
+    {
+      "element": "report_complaints",
+      "subject": {"id": "report-cy2024", "type": "acme-hawk-2"},
+      "outcome": "met",
+      "evidence": [{"page": 3}],
+      "checked": "2026-12-01"
+    }
+  ]
 }

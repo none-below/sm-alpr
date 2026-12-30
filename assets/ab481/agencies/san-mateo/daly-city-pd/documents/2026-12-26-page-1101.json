@@ -10,5 +10,38 @@
     "found_at": "https://www.dalycity.org/1101/Military-Equipment-Use-Policy-AB-481",
     "archive": {"sha256": "ae2c2cb9041083ce1df8988abd06e2d002193d9c49e6378c2c77e8a3ce8e0f7a", "fetched": "2026-12-25"},
     "notes": "Links Policy 708 (file 11880), the equipment list (11881), the ordinance (6175) and the first three yearly reports (9854, 9855 and 11879). It doesn't have the 2025-26 report. The Internet Archive's copies from 11/30/2025 and 12/4/2026 have the same links. It gives an email address, a phone number and a mailing address for complaints about military equipment."
-  }
+  },
+  "readings": [
+    {
+      "element": "policy_posted",
+      "outcome": "met",
+      "facts": {
+        "url": "https://public.powerdms.com/DalyCityPD/documents/3613990",
+        "found": true,
+        "complete": true,
+        "lists": ["p708-2022", "p708-2025-posted"],
+        "approved": "in_manual"
+      },
+      "also": [
+        {
+          "about": "The military equipment page",
+          "text": "links a version of the policy that uses the 2024-25 yearly report as its list"
+        }
+      ],
+      "evidence": [
+        {},
+        {"source": "2025-12-23-policy-manual", "page": 526},
+        {"source": "2025-12-23-policy-manual", "page": 707, "quote": "Quantity Owned/Sought: 2 owned"},
+        {"source": "2025-10-14-policy-708-posted", "page": 3}
+      ],
+      "checked": "2026-12-27"
+    },
+    {
+      "element": "complaint_channel_published",
+      "outcome": "met",
+      "facts": {"where": "page", "ways": ["email", "phone", "mail"], "approved_policy": "missing_too"},
+      "evidence": [{}, {"source": "2022-05-15-page-1101"}],
+      "checked": "2026-12-27"
+    }
+  ]
 }

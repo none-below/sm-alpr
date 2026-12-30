@@ -98,5 +98,203 @@
         "notes": "The policy describes these three models and gives one count for all of them."
       }
     ]
-  }
+  },
+  "readings": [
+    {
+      "element": "policy_type_description",
+      "subject": {"type": "dji-matrice-300-rtk"},
+      "outcome": "met",
+      "evidence": [{"page": 10}],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "policy_capabilities",
+      "subject": {"type": "dji-matrice-300-rtk"},
+      "outcome": "met",
+      "evidence": [{"page": 10}],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "policy_lifespan",
+      "subject": {"type": "dji-matrice-300-rtk"},
+      "outcome": "met",
+      "facts": {"text": "Approximately 5 years", "per_type": false},
+      "evidence": [{"page": 10, "quote": "Lifespan: Approximately 5 years"}],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "policy_manufacturer_description",
+      "subject": {"type": "dji-matrice-300-rtk"},
+      "outcome": "met",
+      "evidence": [{"page": 10}],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "policy_authorized_uses",
+      "subject": {"type": "dji-matrice-300-rtk"},
+      "outcome": "met",
+      "evidence": [{"page": 10}],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "policy_legal_rules",
+      "subject": {"type": "dji-matrice-300-rtk"},
+      "outcome": "met",
+      "evidence": [{"page": 11}],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "policy_training",
+      "subject": {"type": "dji-matrice-300-rtk"},
+      "outcome": "met",
+      "facts": {"own": "faa_license"},
+      "evidence": [{"page": 11}],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "policy_type_description",
+      "subject": {"type": "dji-mavic-2-enterprise-advanced"},
+      "outcome": "met",
+      "evidence": [{"page": 10}],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "policy_capabilities",
+      "subject": {"type": "dji-mavic-2-enterprise-advanced"},
+      "outcome": "met",
+      "evidence": [{"page": 10}],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "policy_lifespan",
+      "subject": {"type": "dji-mavic-2-enterprise-advanced"},
+      "outcome": "met",
+      "facts": {"text": "Approximately 5 years", "per_type": false},
+      "evidence": [{"page": 10, "quote": "Lifespan: Approximately 5 years"}],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "policy_manufacturer_description",
+      "subject": {"type": "dji-mavic-2-enterprise-advanced"},
+      "outcome": "met",
+      "evidence": [{"page": 10}],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "policy_authorized_uses",
+      "subject": {"type": "dji-mavic-2-enterprise-advanced"},
+      "outcome": "met",
+      "evidence": [{"page": 10}],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "policy_legal_rules",
+      "subject": {"type": "dji-mavic-2-enterprise-advanced"},
+      "outcome": "met",
+      "evidence": [{"page": 11}],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "policy_training",
+      "subject": {"type": "dji-mavic-2-enterprise-advanced"},
+      "outcome": "met",
+      "facts": {"own": "faa_license"},
+      "evidence": [{"page": 11}],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "policy_type_description",
+      "subject": {"type": "dji-mavic-2-enterprise-dual"},
+      "outcome": "met",
+      "evidence": [{"page": 10}],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "policy_capabilities",
+      "subject": {"type": "dji-mavic-2-enterprise-dual"},
+      "outcome": "met",
+      "evidence": [{"page": 10}],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "policy_lifespan",
+      "subject": {"type": "dji-mavic-2-enterprise-dual"},
+      "outcome": "met",
+      "facts": {"text": "Approximately 5 years", "per_type": false},
+      "evidence": [{"page": 10, "quote": "Lifespan: Approximately 5 years"}],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "policy_manufacturer_description",
+      "subject": {"type": "dji-mavic-2-enterprise-dual"},
+      "outcome": "met",
+      "evidence": [{"page": 10}],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "policy_authorized_uses",
+      "subject": {"type": "dji-mavic-2-enterprise-dual"},
+      "outcome": "met",
+      "evidence": [{"page": 10}],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "policy_legal_rules",
+      "subject": {"type": "dji-mavic-2-enterprise-dual"},
+      "outcome": "met",
+      "evidence": [{"page": 11}],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "policy_training",
+      "subject": {"type": "dji-mavic-2-enterprise-dual"},
+      "outcome": "met",
+      "facts": {"own": "faa_license"},
+      "evidence": [{"page": 11}],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "policy_compliance_mechanisms",
+      "subject": {"id": "p705-2022-adopted"},
+      "outcome": "partial",
+      "facts": {"outside": "gets_report", "inside": "coordinator", "penalty": "none"},
+      "evidence": [
+        {
+          "page": 2,
+          "quote": "The Sheriff should designate a member of this office to act as the military equipment coordinator."
+        },
+        {"page": 2, "quote": "Conducting an inventory of all military equipment at least annually."}
+      ],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "policy_public_complaints",
+      "subject": {"id": "p705-2022-adopted"},
+      "outcome": "partial",
+      "facts": {"submission": "stated", "response": "assigned"},
+      "evidence": [
+        {
+          "page": 7,
+          "quote": "members of the public may register complaints or concerns or submit questions about the use of each specific type of Military Equipment in this policy to the San Mateo County Sheriff’s Office Professional Standards Bureau by any of the following means"
+        },
+        {"page": 2, "quote": "how the Office will respond in a timely manner"}
+      ],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "exigent_bypass_clause",
+      "subject": {"id": "p705-2022-adopted"},
+      "outcome": "not_met",
+      "facts": {"clause": "no"},
+      "evidence": [{"page": 3}],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "open_ended_uses",
+      "subject": {"id": "p705-2022-adopted"},
+      "outcome": "met",
+      "evidence": [{"page": 10, "quote": "Uses may include but are not limited to"}],
+      "checked": "2026-12-25"
+    }
+  ]
 }

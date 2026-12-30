@@ -70,5 +70,15 @@
         "notes": "The date is the Council's vote. We don't have the contract. The amount is for ten years, and also covers body cameras, Tasers and other Axon products. Internet lines for five drone sites are extra: $275,000 to install and $75,000 a year."
       }
     ]
-  }
+  },
+  "readings": [
+    {
+      "element": "approval_findings",
+      "subject": {"id": "buy-2025"},
+      "outcome": "indeterminate",
+      "facts": {"A": "unknown", "B": "unknown", "C": "unknown", "D": "unknown", "found_in": "title_only", "asked": "no"},
+      "evidence": [{"source": "2025-06-23-minutes", "page": 4}, {"page": 185}],
+      "checked": "2026-12-27"
+    }
+  ]
 }

@@ -2,40 +2,6 @@
   "schema": "ab481-findings/1",
   "results": [
     {
-      "element": "report_use_summary",
-      "subject": {"id": "report-cy2023"},
-      "outcome": "incorrect",
-      "facts": {"counted": "no", "reasons": "every_year"},
-      "evidence": [
-        {
-          "source": "2024-03-04-report-2023",
-          "page": 22,
-          "quote": "UAS/Drones and robots were utilized to enhance the Department's mission of protecting lives and property when other means and resources are not available or less effective."
-        }
-      ],
-      "checked": "2026-12-21"
-    },
-    {
-      "element": "report_complaints",
-      "subject": {"id": "report-cy2023"},
-      "outcome": "met",
-      "evidence": [{"source": "2024-03-04-staff-annual-report", "page": 20}],
-      "checked": "2026-12-21"
-    },
-    {
-      "element": "report_audits_violations",
-      "subject": {"id": "report-cy2023"},
-      "outcome": "met",
-      "evidence": [
-        {
-          "source": "2024-03-04-staff-annual-report",
-          "page": 20,
-          "quote": "There were no violations of department policy related to the deployment of military equipment by department personnel."
-        }
-      ],
-      "checked": "2026-12-21"
-    },
-    {
       "element": "report_each_model",
       "subject": {
         "id": "report-cy2023"
@@ -58,7 +24,7 @@
           "quote": "i. Matrice 210, cost $15,000, quantity 1"
         }
       ],
-      "overrides": true,
+      "overrides": "partial",
       "checked": "2026-12-30"
     }
   ]

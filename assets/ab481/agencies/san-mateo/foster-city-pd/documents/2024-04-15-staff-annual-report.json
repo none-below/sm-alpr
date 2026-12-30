@@ -52,5 +52,80 @@
         "notes": "No models are named. The equipment list in the same packet says its seven drones are “not owned by FCPD”. The staff reports of 2023, 2025 and 2026 don't have this sentence."
       }
     ]
-  }
+  },
+  "readings": [
+    {
+      "element": "approval_findings",
+      "subject": {"id": "approve-2024"},
+      "outcome": "met",
+      "facts": {"A": "made", "B": "made", "C": "not_needed", "D": "made"},
+      "evidence": [
+        {
+          "page": 27,
+          "quote": "is necessary because there is no reasonable alternative that can achieve the same objective of officer and civilian safety"
+        },
+        {"page": 27, "quote": "will safeguard the public’s welfare, safety, civil rights, and civil liberties"},
+        {"page": 27, "quote": "is not proposing to purchase any military equipment, as defined in AB 481, at this time"},
+        {"page": 27, "quote": "complied with applicable policies in effect at the time of the use"}
+      ],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "prior_use_finding_unsupported",
+      "subject": {"id": "approve-2024"},
+      "outcome": "not_met",
+      "facts": {"decision": "followed", "support": "no_use"},
+      "evidence": [
+        {"page": 27, "quote": "complied with applicable policies in effect at the time of the use"},
+        {"page": 24, "quote": "Although the Department did not deploy any such equipment, nor did NCR SWAT"}
+      ],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "report_use_summary",
+      "subject": {"id": "report-2023"},
+      "outcome": "partial",
+      "facts": {"training_counted": "not_said", "reasons": "allowed_only", "staff_report": "none_used"},
+      "also": [
+        {"about": "Where that was", "text": "it may mean only in Foster City, as the report for 2022 did", "right": "unclear"},
+        {"about": "South San Francisco's report", "text": "says this SWAT team used a drone there in 2 incidents in 2023"}
+      ],
+      "evidence": [
+        {"page": 24, "quote": "Although the Department did not deploy any such equipment, nor did NCR SWAT"},
+        {
+          "source": "2024-04-10-ssf-report-2023",
+          "page": 8,
+          "quote": "A drone was used in South San Francisco for 2 incidents by the North Central Regional SWAT team."
+        },
+        {"source": "2024-04-15-report-2023", "page": 29}
+      ],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "report_audits_violations",
+      "subject": {"id": "report-2023"},
+      "outcome": "met",
+      "evidence": [
+        {
+          "page": 23,
+          "quote": "There were no violations of department policy related to the deployment of military equipment by department personnel."
+        }
+      ],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "no_complaints_no_channel",
+      "subject": {"id": "report-2023"},
+      "outcome": "not_met",
+      "facts": {"way": "policy_online"},
+      "evidence": [
+        {
+          "page": 23,
+          "quote": "During the 2023 calendar year, no complaints related to military equipment were received by the Police Department."
+        },
+        {"source": "2024-11-11-page-ab481"}
+      ],
+      "checked": "2026-12-25"
+    }
+  ]
 }

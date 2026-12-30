@@ -86,5 +86,56 @@
         "notes": "It first came to the Board on 8/12/2025, when the item was taken off the agenda. The Board voted on it on 10/7/2025."
       }
     ]
-  }
+  },
+  "readings": [
+    {
+      "element": "report_use_summary",
+      "subject": {"id": "report-2025"},
+      "outcome": "incorrect",
+      "facts": {"uses": 66, "by_model": "no", "reasons": "together"},
+      "also": [
+        {
+          "about": "Its count for flash-bangs",
+          "text": "7 devices in two operations, the same in the 2023, 2024 and 2025 reports. That could be a coincidence."
+        }
+      ],
+      "evidence": [
+        {"page": 5, "quote": "Unmanned Aerial Systems were deployed (66) times in the past year"},
+        {
+          "source": "2023-06-13-report-2023",
+          "page": 13,
+          "quote": "(7) Devices were deployed during two different high-risk search warrant operations"
+        },
+        {
+          "source": "2024-06-11-report-2024",
+          "page": 16,
+          "quote": "(7) Devices were deployed during two different high-risk search warrant operations"
+        },
+        {"page": 14, "quote": "(7) Devices were deployed during two different high-risk search warrant operations"}
+      ],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "report_complaints",
+      "subject": {"id": "report-2025"},
+      "outcome": "met",
+      "evidence": [{"page": 5, "quote": "Complaints/Concerns raised: None."}],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "report_audits_violations",
+      "subject": {"id": "report-2025"},
+      "outcome": "met",
+      "evidence": [{"page": 5, "quote": "Internal Audits, Violations and Actions Taken in Response: None."}],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "no_complaints_no_channel",
+      "subject": {"id": "report-2025"},
+      "outcome": "not_met",
+      "facts": {"way": ["report", "policy"]},
+      "evidence": [{"page": 5, "quote": "Complaints/Concerns raised: None."}, {"page": 1}],
+      "checked": "2026-12-25"
+    }
+  ]
 }
