@@ -873,6 +873,18 @@
 
   // One check's note, or "" if it has nothing to report (all: show the ones that were met too).
   // spec: a rubric element, or "element@quote+rfp" for its results about those kinds only.
+  // What's missing, as one sentence. "Leaves out the A, leaves out the B" says it once.
+  function gapsText(gaps) {
+    const heads = gaps.map((g) => (g.match(/^.*? the (?=[A-Z])/) || [""])[0]);
+    const once = gaps.length > 1 && heads[0] && heads.every((h) => h === heads[0]), not = "doesn't say ";
+    if (gaps.length === 2 && gaps.every((g) => g.startsWith(not))) return `${cap(gaps[0])} or ${gaps[1].slice(not.length)}.`;
+    return `${cap(once ? heads[0] + list(gaps.map((g) => g.slice(heads[0].length))) : list(gaps))}.`;
+  }
+
+  // Tables with a row that says what the law asks. The line under the question would repeat it.
+  const SAYS_LAW = ["State law", "The law's definition"];
+
+  // A note: the question and its answer, what the law asks, then what we found.
   function lawBubble(spec, hit, words, all) {
     const [id, only] = spec.split("@"), kinds = only && only.split("+");
     const el = EL[id], rs = lawResults(id, kinds), bad = rs.filter((r) => raised(el, r.outcome));
@@ -886,10 +898,11 @@
     const groups = new Map();
     bad.slice().sort((a, b) => order.indexOf(a.outcome) - order.indexOf(b.outcome)).forEach((r) => {
       const said = (r.evidence || []).find((c) => c.quote);
-      const open = (r.rows || []).filter((x) => x.ok === "unclear").map((x) => `${x.label}: ${x.says.replace(/\.$/, "")}.`).join(" ");
-      const text = r.outcome === "indeterminate" && open ? esc(open) : r.gaps ? `${esc(cap(r.gaps.join(", ")))}.` : said ? `It says <q>${esc(said.quote.replace(/[.,;]$/, ""))}</q>.` : r.outcome === "not_found" ? "We looked and found no record of it." : "";
+      const open = (r.rows || []).filter((x) => x.ok === "unclear" && x.says !== "we can't tell").map((x) => `${x.label}: ${x.says.replace(/\.$/, "")}.`).join(" ");
+      // One that can be read two ways needs the other way too.
+      const text = r.outcome === "indeterminate" && open ? esc(open) : r.gaps ? esc(gapsText(r.gaps) + (twoWays(r) && !each && open ? ` But ${open.replace(/^Vote /, "there was a vote ")}` : "")) : said ? `It says <q>${esc(said.quote.replace(/[.,;]$/, ""))}</q>.` : r.outcome === "not_found" ? "We looked and found no record of it." : "";
       const k = JSON.stringify([r.outcome, each ? "" : text]);
-      groups.set(k, { o: r.outcome, chip: twoWays(r) ? TWO_WAYS : counted(lawWord(el, r.outcome), r), text, rs: [...((groups.get(k) || {}).rs || []), r] });
+      groups.set(k, { o: r.outcome, chip: twoWays(r) || lawWord(el, r.outcome) === TWO_WAYS ? TWO_WAYS : counted(lawWord(el, r.outcome), r), text, rs: [...((groups.get(k) || {}).rs || []), r] });
     });
     let last = "";
     const tabled = bad.filter((r) => r.facts && r.facts.owners).pop();
@@ -932,8 +945,11 @@
     if (out.length) lines.push(`<p>${last === lawWord(el, "not_met")[2] ? "" : `${chip(lawWord(el, "not_met"))} `}<strong>${esc(list(out))}.</strong> Not in the approved policy at all.</p>`);
     const extra = bad.length || partial ? lawExtra(id) : "";
     const tally = (A.checks[id] || NONE).tally;
-    return `<div class="bub" data-hit="${hit}"><div class="on">On “${esc(words)}”</div>${lines.join("")}${extra ? `<p>${esc(extra)}</p>` : ""}
-      <div class="more"><a href="${esc(viewUrl())}#el-${esc(id)}">${esc(el.label)}</a> ${esc(tallyText(el, tally))}</div></div>`;
+    const answer = tallyText(el, tally), law = bad.some((r) => (r.rows || []).some((x) => SAYS_LAW.includes(x.label)));
+    return `<div class="bub" data-hit="${hit}"><div class="on">On “${esc(words)}”</div>
+      <p class="hd"><strong>${esc(el.label)}</strong>${el.tier === "flag" && bad.length && answer === outcomeOf(el, "met")[2] ? "" : ` <span class="ans">${esc(el.tier === "flag" ? cap(answer) : answer)}</span>`}</p>${law ? "" : `<p class="asks">${esc(explain(el))}</p>`}
+      ${lines.join("")}${extra ? `<p>${esc(extra)}</p>` : ""}
+      <div class="more"><a href="${esc(viewUrl())}#el-${esc(id)}" aria-label="${esc(el.label)} In the full report">In the full report</a></div></div>`;
   }
 
   // What each defined word means here.

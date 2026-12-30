@@ -334,7 +334,7 @@ def decided(rec, **facts):
 
 def test_no_decision_on_cost_is_fine_only_until_something_is_bought():
     buys = [event("2023-03-20", line("b"), eid="one"), event("2024-10", line("b"), eid="two")]
-    cost = lambda r: next(x for x in r["rows"] if x["label"] == "Cost effective")
+    cost = lambda r: next(x for x in r["rows"] if x["label"] == "The cost is reasonable")
     before = decided(record())
     assert before["outcome"] == "met" and "ok" not in cost(before)
     after = decided(record(buys))
@@ -645,7 +645,7 @@ def posted(on, **kw):
 def test_posted_policy_that_was_never_voted_on():
     out = calc(posted("2026-10-01", events=[event("2025-01-01", line("b"))]))
     flag = out["posted_policy_not_approved", "web"]
-    assert flag["outcome"] == "met" and shown(flag) == "City Council vote on this version: none that we found\nAdded: a section\nno vote on it"
+    assert flag["outcome"] == "met" and shown(flag) == "City Council vote on this version: none that we found\nAdded: a section\nwe found no City Council vote to adopt it"
     # The vote on the version before it still counts, and says which version that was.
     vote = out["approval_by_ordinance", "ok"]
     assert vote["outcome"] == "met" and shown(vote).endswith("On the website now: a different version, with no vote that we found")
@@ -841,13 +841,13 @@ def test_typed_facts_read_from_the_map():
     rows, gaps = typed_lines("approval_findings", {"looked_in": ["ordinance", "minutes"], "ordinance_requires": "yes", "A": "not_made",
                                                    "C": {"text": "decided out loud", "right": True}}, names)
     assert [(x["label"], x["says"], x.get("ok")) for x in rows] == [
-        ("No reasonable alternative", "not decided", False), ("Cost effective", "decided out loud", True),
+        ("There's no reasonable alternative", "not decided", False), ("The cost is reasonable", "decided out loud", True),
         ("Where we looked", "the ordinance and the minutes", None), ("The ordinance itself", "says the City Council must decide these first", None)]
     assert gaps == ["no decision on alternatives"]
     # A use with no date leaves open whether it had to be on the list.
     rows, gaps = typed_lines("collaboration_approved", {"listed": "own_only", "dates": "not_given"}, names)
     assert ([x["ok"] for x in rows], gaps) == (["unclear", "unclear"], [])
-    assert typed_lines("collaboration_approved", {"before": 3}, names)[1] == ["3 before the vote"]
+    assert typed_lines("collaboration_approved", {"before": 3}, names)[1] == ["3 of the uses came before the vote"]
     assert typed_lines("policy_manufacturer_description", {"describes": "a"}, names)[0][0]["says"] == "the Acme A"
 
 
@@ -1005,7 +1005,7 @@ def test_a_report_nobody_read_for_its_plans_has_no_finding():
 def test_an_order_that_turns_up_changes_the_table():
     before, after = plans([line("a", 1)], [{"n": 0}]), plans([line("a", 1)], [{"n": 0}], [BUY_C])
     assert before == ("met", "What it says the agency wants: none")
-    assert after == ("not_met", "What it says the agency wants: none\nPurchase of 6/1/2025: 2 Acme C\nthen got 2")
+    assert after == ("not_met", "What it says the agency wants: none\nPurchase of 6/1/2025: 2 Acme C\nnames none, but the agency then got 2")
 
 
 def test_a_plan_it_spoke_of_before_a_report_that_says_none():
@@ -1018,14 +1018,14 @@ def test_a_plan_it_spoke_of_before_a_report_that_says_none():
 def test_the_next_reports_own_number_counts():
     later = count_report(2025, line("a", 1), bought={"n": 17, "source": "report-2025", "quote": "seventeen"})
     assert plans([line("a", 1)], [{"n": 3}], later=later) == \
-        ("not_met", "What it says the agency wants: 3 drones, with no model\nBought by the next report, it says: 17\nno model\nthen got 17")
+        ("not_met", "What it says the agency wants: 3 drones, with no model\nBought by the next report, it says: 17\ndoesn't name a model\nthe agency then got 17")
 
 
 def test_a_policy_line_says_how_many_it_wants_or_only_how_many_there_are():
     rec = record()
     first = rec["policy_versions"][0]["equipment_listed"][0]
     get = lambda: table(rec, "policy_quantity_sought", "a")
-    gaps = ["no number for how many more it wants"]
+    gaps = ["doesn't say how many more the agency wants"]
     assert get() == ("not_met", {"How many it has": "1", "How many more it wants": "not given"}, gaps)
     first.update(quantity=None, quantity_together=7)
     rec["policy_versions"][0]["equipment_listed"].append(line("b", None, quantity_together=7, source="ordinance"))

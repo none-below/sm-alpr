@@ -441,6 +441,8 @@ def test_every_check_is_a_question_in_plain_words(built):
     jargon = re.compile(r"\b(UAS|governing body|type 1|subdivision|instrument|element|adopted policy|in the policy|named since)\b|§", re.I)
     for e in built[0]["elements"]:
         assert e["label"].endswith("?") != (e["tier"] == "flag"), e["id"]  # a flag is a sign to look at, not a question
+        # The law view puts it at the top of a note of its own, with nothing above it to say what "it" is.
+        assert not re.match(r"\w+ (it|they|them)\b", e["label"]), e["id"]
         assert e["explain"].endswith("."), e["id"]
         text = f"{e['label']} {e['explain']}".replace("{body}", "City Council")
         assert not jargon.search(text) and "{" not in text, (e["id"], text)

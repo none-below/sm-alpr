@@ -416,7 +416,7 @@
     },
     {
       "id": "equipment_in_scope",
-      "label": "Does it have equipment the law covers?",
+      "label": "Does the agency have equipment the law covers?",
       "explain": "The law has its own list of what counts as military equipment. Drones are the first item on it.",
       "group": "scope",
       "tier": "gate",
@@ -477,7 +477,7 @@
     {
       "id": "policy_approved",
       "label": "Was each model approved?",
-      "explain": "The {body} has to approve a written policy that covers the model.",
+      "explain": "The {body} has to approve a written policy that covers each model.",
       "statute": "A law enforcement agency shall obtain approval of the governing body, by an ordinance adopting a military equipment use policy at a regular meeting",
       "group": "approval",
       "tier": "requirement",
@@ -537,7 +537,7 @@
     },
     {
       "id": "approval_regular_meeting",
-      "label": "Was it on the agenda of a regular public meeting?",
+      "label": "Was the approval voted on at a regular public meeting?",
       "explain": "The {body} has to take it up in public, at a regular meeting, and let people comment.",
       "group": "approval",
       "tier": "requirement",
@@ -562,7 +562,7 @@
     },
     {
       "id": "proposed_policy_posted_30_days",
-      "label": "Could the public read the draft 30 days ahead?",
+      "label": "Was the draft policy public 30 days before the hearing?",
       "explain": "The draft policy has to be on the agency's website at least 30 days before the public hearing.",
       "statute": "a law enforcement agency shall submit a proposed military equipment use policy to the governing body and make those documents available on the law enforcement agency’s internet website at least 30 days prior to any public hearing concerning the military equipment at issue",
       "group": "approval",
@@ -623,7 +623,7 @@
     },
     {
       "id": "acquisition_after_approval",
-      "label": "Was it approved before it was bought?",
+      "label": "Was equipment approved before it was bought?",
       "explain": "Approval has to come before the agency seeks funding or a donation, asks for bids, signs a contract, or takes the equipment on trial or loan.",
       "statute": "A law enforcement agency shall obtain approval of the governing body … prior to engaging in any of the following: … Acquiring military equipment",
       "group": "approval",
@@ -660,7 +660,7 @@
     },
     {
       "id": "use_within_approval",
-      "label": "Was it used only in approved ways?",
+      "label": "Was equipment used only in approved ways?",
       "explain": "Each use has to be for a purpose, in a way and by a person that the approved policy allows.",
       "group": "approval",
       "tier": "requirement",
@@ -686,7 +686,7 @@
     },
     {
       "id": "collaboration_approved",
-      "label": "Is other agencies' equipment covered?",
+      "label": "Does the policy cover equipment that other agencies bring in?",
       "explain": "When another police agency brings its own military equipment here to work together, the local policy has to cover that.",
       "group": "approval",
       "tier": "requirement",
@@ -715,7 +715,7 @@
     },
     {
       "id": "legacy_process_started",
-      "label": "Did they ask for approval by May 1, 2022?",
+      "label": "Did the agency ask for approval by May 1, 2022?",
       "explain": "Agencies that already had equipment when the law took effect had until that date to start asking.",
       "group": "approval",
       "tier": "requirement",
@@ -741,7 +741,7 @@
     },
     {
       "id": "legacy_cease_use",
-      "label": "Was it approved within 180 days?",
+      "label": "Was the equipment it already had approved within 180 days?",
       "explain": "If the {body} hadn't approved it within 180 days, the agency had to stop using it until it did.",
       "group": "approval",
       "tier": "requirement",
@@ -770,8 +770,8 @@
     },
     {
       "id": "policy_covers_new_models",
-      "label": "Does the approved policy still describe every model?",
-      "explain": "The law defines a policy as a document that describes each type of equipment, and each model is its own type. So a policy approved earlier isn't a policy for a drone it doesn't describe. As we read it, once the agency gets a new model, the old policy no longer meets the law's definition for what the agency has. It takes a policy that describes the new model, approved before the agency gets it.",
+      "label": "Did the approved policy keep up with new equipment?",
+      "explain": "The policy has to describe each model the agency has. As we read the law, a policy approved earlier doesn't count for a model it doesn't describe, so a new model needs a policy that describes it, approved before the agency gets it.",
       "group": "policy",
       "tier": "requirement",
       "cite": "§ 7071(a)(1); § 7070(d)(1), (f)",
@@ -796,7 +796,7 @@
     },
     {
       "id": "policy_type_description",
-      "label": "Does it describe each model?",
+      "label": "Does the policy describe each model?",
       "explain": "The policy has to describe each type of equipment. The law defines a type as items that share the same manufacturer model number, so each model needs its own description.",
       "group": "policy",
       "tier": "requirement",
@@ -822,7 +822,7 @@
     },
     {
       "id": "policy_quantity_sought",
-      "label": "Does it say how many of each model the agency wants?",
+      "label": "Does the policy say how many of each model the agency wants?",
       "explain": "The policy has to give a number for each model.",
       "group": "policy",
       "tier": "requirement",
@@ -848,7 +848,7 @@
     },
     {
       "id": "policy_capabilities",
-      "label": "Does it say what each model can do?",
+      "label": "Does the policy say what each model can do?",
       "explain": "The policy has to list each one's capabilities.",
       "group": "policy",
       "tier": "requirement",
@@ -874,7 +874,7 @@
     },
     {
       "id": "policy_lifespan",
-      "label": "Does it say how long each model should last?",
+      "label": "Does the policy say how long each model should last?",
       "explain": "The policy has to give each one's expected lifespan.",
       "group": "policy",
       "tier": "requirement",
@@ -900,7 +900,7 @@
     },
     {
       "id": "policy_manufacturer_description",
-      "label": "Does it include the manufacturer's description?",
+      "label": "Does the policy include the maker's description of each model?",
       "explain": "The policy has to include the maker's own product description for each model.",
       "group": "policy",
       "tier": "requirement",
@@ -926,7 +926,7 @@
     },
     {
       "id": "policy_authorized_uses",
-      "label": "Does it say what each model may be used for?",
+      "label": "Does the policy say what each model may be used for?",
       "explain": "The policy has to list the allowed uses and the reasons for them.",
       "group": "policy",
       "tier": "requirement",
@@ -952,7 +952,7 @@
     },
     {
       "id": "policy_fiscal_impact",
-      "label": "Does it give the costs?",
+      "label": "Does the policy give the costs of each model?",
       "explain": "The policy has to give what each model costs to buy and what it costs to keep each year.",
       "group": "policy",
       "tier": "requirement",
@@ -978,7 +978,7 @@
     },
     {
       "id": "policy_legal_rules",
-      "label": "Does it give the legal rules for each use?",
+      "label": "Does the policy give the legal rules for using each model?",
       "explain": "The policy has to state the laws and procedures that apply.",
       "group": "policy",
       "tier": "requirement",
@@ -1002,7 +1002,7 @@
     },
     {
       "id": "policy_training",
-      "label": "Does it say what training is required?",
+      "label": "Does the policy say what training each model requires?",
       "explain": "The policy must say what training someone needs before using each model.",
       "group": "policy",
       "tier": "requirement",
@@ -1026,7 +1026,7 @@
     },
     {
       "id": "policy_compliance_mechanisms",
-      "label": "Does it say who checks that the rules are followed?",
+      "label": "Does the policy say who checks that the rules are followed?",
       "explain": "The policy has to name the independent people or bodies with oversight, and any legal penalties.",
       "group": "policy",
       "tier": "requirement",
@@ -1049,7 +1049,7 @@
     },
     {
       "id": "policy_public_complaints",
-      "label": "Does it explain how to complain?",
+      "label": "Does the policy explain how to complain?",
       "explain": "The policy must say how the public can complain or ask questions, and how the agency makes sure everyone gets a timely answer.",
       "group": "policy",
       "tier": "requirement",
@@ -1077,7 +1077,7 @@
     },
     {
       "id": "policy_posted",
-      "label": "Is the policy on the agency's website?",
+      "label": "Is the approved policy on the agency's website?",
       "explain": "The draft and final policy have to stay on the agency's website for as long as the equipment can be used.",
       "statute": "any proposed or final military equipment use policy shall be made publicly available on the internet website of the relevant law enforcement agency for as long as the military equipment is available for use",
       "group": "policy",
@@ -1102,7 +1102,7 @@
     },
     {
       "id": "complaint_channel_published",
-      "label": "Can the public find how to complain?",
+      "label": "Can the public find out how to complain?",
       "explain": "The steps the policy has to describe should be somewhere people can find them. We don't test whether it works, but a way that we know doesn't work isn't counted.",
       "group": "policy",
       "tier": "requirement",
@@ -1163,7 +1163,7 @@
     },
     {
       "id": "report_each_model",
-      "label": "Does it cover every approved model?",
+      "label": "Does the yearly report cover every approved model?",
       "explain": "The law asks for a yearly report on each model the {body} approved, for as long as it can be used.",
       "statute": "shall submit to the governing body an annual military equipment report for each type of military equipment approved by the governing body",
       "group": "report",
@@ -1213,7 +1213,7 @@
     },
     {
       "id": "report_use_summary",
-      "label": "Does it say how each model was used?",
+      "label": "Does the yearly report say how each model was used?",
       "explain": "The report must say how each one was used that year, and why.",
       "group": "report",
       "tier": "requirement",
@@ -1238,7 +1238,7 @@
     },
     {
       "id": "report_complaints",
-      "label": "Does it cover complaints?",
+      "label": "Does the yearly report cover complaints?",
       "explain": "The report has to sum up the complaints and concerns people sent in.",
       "group": "report",
       "tier": "requirement",
@@ -1261,7 +1261,7 @@
     },
     {
       "id": "known_concern_reported",
-      "label": "Did known complaints make it into the report?",
+      "label": "Did known complaints make it into the yearly report?",
       "explain": "A complaint the agency is known to have received should be in that year's report.",
       "group": "report",
       "tier": "requirement",
@@ -1284,7 +1284,7 @@
     },
     {
       "id": "report_audits_violations",
-      "label": "Does it cover audits and broken rules?",
+      "label": "Does the yearly report cover audits and broken rules?",
       "explain": "The report has to give the results of any audits, any violations of the policy, and what was done about them.",
       "group": "report",
       "tier": "requirement",
@@ -1307,7 +1307,7 @@
     },
     {
       "id": "report_costs",
-      "label": "Does it give the yearly cost?",
+      "label": "Does the yearly report say what each model cost?",
       "explain": "The report has to give each model's full cost for the year, with staff, training and upkeep, and where next year's money comes from.",
       "group": "report",
       "tier": "requirement",
@@ -1330,7 +1330,7 @@
     },
     {
       "id": "report_quantity_possessed",
-      "label": "Does it say how many the agency has?",
+      "label": "Does the yearly report say how many of each model the agency has?",
       "explain": "The report has to give a count for each model.",
       "group": "report",
       "tier": "requirement",
@@ -1353,7 +1353,7 @@
     },
     {
       "id": "report_quantity_sought",
-      "label": "Does it say how many more of each model it plans to get?",
+      "label": "Does the yearly report say how many more of each model the agency plans to get?",
       "explain": "If the agency plans to buy more in the next year, the report must say how many.",
       "group": "report",
       "tier": "requirement",
@@ -1381,7 +1381,7 @@
     },
     {
       "id": "community_meeting",
-      "label": "Was there a community meeting within 30 days?",
+      "label": "Was there a community meeting within 30 days of the yearly report?",
       "explain": "After the report comes out, the agency has 30 days to hold a well-publicized meeting where people can ask about it.",
       "group": "report",
       "tier": "requirement",
@@ -1411,7 +1411,7 @@
     },
     {
       "id": "renewal_vote",
-      "label": "Is there a yearly vote on whether to keep them?",
+      "label": "Is there a yearly vote on whether to keep the equipment?",
       "explain": "At least once each calendar year, the {body} has to review its approval and vote on whether to renew it.",
       "statute": "The governing body shall review any ordinance that it has adopted … at least annually and … vote on whether to renew the ordinance at a regular meeting",
       "group": "renewal",
@@ -1445,7 +1445,7 @@
     },
     {
       "id": "renewal_per_type_determination",
-      "label": "Was each model reviewed every year?",
+      "label": "Is there a yearly decision on each model?",
       "explain": "Using the report, the {body} has to decide whether each model still meets the standards. If one doesn't, it has to end the approval or change the rules.",
       "group": "renewal",
       "tier": "requirement",
@@ -1473,7 +1473,7 @@
     },
     {
       "id": "posted_policy_not_approved",
-      "label": "The posted policy isn't the one that was approved",
+      "label": "The policy on the website isn't the one that was approved",
       "explain": "The {body} approves the policy by passing an ordinance. If the agency later posts a different version, the policy the public reads isn't the one that was voted on. The law doesn't say directly whether an edit needs another vote.",
       "group": "flags",
       "tier": "flag",
@@ -1498,7 +1498,7 @@
     },
     {
       "id": "ordinance_exigent_bypass",
-      "label": "The local ordinance allows what state law doesn't",
+      "label": "The local ordinance skips approval in an emergency, which state law doesn't allow",
       "explain": "State law says the {body} has to approve equipment before the agency gets, borrows or uses it, with no exception for emergencies. Some local ordinances make one anyway. An ordinance is a local law, so it holds whatever the policy says.",
       "group": "flags",
       "tier": "flag",
@@ -1521,7 +1521,7 @@
     },
     {
       "id": "exigent_bypass_clause",
-      "label": "The policy allows what state law doesn't",
+      "label": "The policy skips approval in an emergency, which state law doesn't allow",
       "explain": "State law says the {body} has to approve equipment before the agency gets, borrows or uses it, with no exception for emergencies. Some policies make one anyway.",
       "group": "flags",
       "tier": "flag",
@@ -1545,7 +1545,7 @@
     },
     {
       "id": "open_ended_uses",
-      "label": "The list of allowed uses is open-ended",
+      "label": "The policy's list of allowed uses is open-ended",
       "explain": "With wording like “including but not limited to”, almost any use could count as allowed.",
       "group": "flags",
       "tier": "flag",
@@ -1567,7 +1567,7 @@
     },
     {
       "id": "prior_use_finding_unsupported",
-      "label": "Past use was approved without evidence",
+      "label": "Past use was found to follow the rules, with no evidence shown",
       "explain": "The {body} declared that past use followed the rules, but the record shows no review of it.",
       "group": "flags",
       "tier": "flag",
@@ -1591,7 +1591,7 @@
     },
     {
       "id": "report_count_mismatch",
-      "label": "The report's numbers don't match other records",
+      "label": "The yearly report's numbers don't match other records",
       "explain": "Its counts differ from flight logs, purchases or other records.",
       "group": "flags",
       "tier": "flag",
@@ -1618,7 +1618,7 @@
     },
     {
       "id": "posted_only_in_packet",
-      "label": "A document is only in a meeting packet",
+      "label": "A policy or yearly report isn't on the website, only in meeting papers",
       "explain": "The policy or a report is in the papers for a {body} meeting but not on the agency's own website.",
       "group": "flags",
       "tier": "flag",
@@ -1643,7 +1643,7 @@
     },
     {
       "id": "no_complaints_no_channel",
-      "label": "“No complaints”, but no way to complain",
+      "label": "The report says “no complaints”, but there was no published way to complain",
       "explain": "The report says nobody complained, in a year when there was no published way to do it.",
       "group": "flags",
       "tier": "flag",
