@@ -559,7 +559,7 @@ def calculate(rec: dict, *, rubric: dict, catalog: dict, grades: dict, peers: di
             note = (f"{note} This is about the version approved on {us_date(a['adopted'])}. The agency now posts "
                     f"a different version, and we found no vote on it.").strip()
         add("approval_by_ordinance", {"id": a["id"]},
-            "met" if how in ORDINANCE else "indeterminate" if how == "unknown" else "not_met",
+            "met" if how in ORDINANCE else "indeterminate" if how == "unknown" else "incorrect",
             [(a.get("said_by") or {}).get("instrument")] if (a.get("said_by") or {}).get("instrument")
             else a.get("sources", []), facts={"instrument": how, **({"number": a["number"]} if a.get("number") else {})},
             notes=note)
@@ -625,7 +625,7 @@ def calculate(rec: dict, *, rubric: dict, catalog: dict, grades: dict, peers: di
         if not v.get("result") and v.get("annual_report"):
             keep, own_text = (asks or {}).get("for") == "continued_use", promised.get("yearly_vote")
             votes = [{"by": kind_of.get(x["source"]), **{k: x[k] for k in ("for", "against") if k in x}} for x in v.get("vote_records", [])]
-            add("renewal_vote", {"id": v["id"]}, "partial" if keep else "not_met",
+            add("renewal_vote", {"id": v["id"]}, "incorrect" if keep else "not_met",
                 [*v["sources"], *([asks] if asks else []), *([own_text] if own_text else []), *v.get("vote_records", [])],
                 facts={"instrument": v["instrument"], "instead": "report", "law": "ordinance" if last and last[0]["instrument"] in ORDINANCE else "approval",
                        **({"asks": asks["for"]} if asks else {}), **({"where": own_text["where"]} if own_text else {}),
@@ -634,7 +634,7 @@ def calculate(rec: dict, *, rubric: dict, catalog: dict, grades: dict, peers: di
             named, own_text = [ln["type"] or ln["as_written"] for ln in v.get("types_named", [])], promised.get("each_type")
             how = "each_named" if named else said["says"]
             add("renewal_per_type_determination", {"id": v["id"]},
-                {"each_named": "met", "each_type": "partial", "as_a_group": "partial", "nothing": "not_met", "title_only": "indeterminate"}[how],
+                {"each_named": "met", "each_type": "partial", "as_a_group": "incorrect", "nothing": "not_met", "title_only": "indeterminate"}[how],
                 [said, *([asks] if asks and how == "title_only" else []), *([own_text] if own_text and how == "nothing" else []), *v["sources"]],
                 facts={"says": how, "instrument": v["instrument"], **({"asks": asks["for"]} if asks and how == "title_only" else {}),
                        **({"where": own_text["where"]} if own_text and how == "nothing" else {})})
@@ -992,6 +992,8 @@ def policy_costs(m: str, rec: dict, catalog: dict) -> tuple[str, dict, list[dict
                     cites.insert(1, plain(now))
                 break
     ok = [h in ("alone", "none") for h in (hp, hy)]
+    if hp == hy == "together":
+        return "incorrect", facts, cites
     return "met" if all(ok) else "partial" if hp or hy not in (None, "tbd") else "not_met", facts, cites
 
 
@@ -1063,7 +1065,9 @@ def yearly_costs(r: dict, rec: dict, catalog: dict) -> tuple[str, dict, list[dic
     # A price it paid once, or hopes to pay, isn't a cost for the year.
     given = bool(y and y.get("given") != "tbd") or any(first[k] and "amount" in first[k] for k in ("buy", "training", "staff"))
     full = not facts["missing"] and not whole and facts.get("yearly", {}).get("how") == "alone"
-    return "met" if full else "partial" if given else "not_met", facts, plain_cites(cites)
+    # One figure for everything, and no funding source either: no part is what the law asks for.
+    lumped = facts.get("yearly", {}).get("how") == "together" and not funds
+    return "met" if full else "incorrect" if lumped else "partial" if given else "not_met", facts, plain_cites(cites)
 
 
 # --- how many more -------------------------------------------------------------
@@ -1189,8 +1193,10 @@ def report_wants(r: dict, rec: dict, catalog: dict) -> tuple[str, dict, list[dic
 
     got = max(sum(a["n"] for a in after if a["kind"] in ORDERING), facts.get("next_bought", 0))
     # The law asks for the number of each type, so one with no model doesn't answer it (decision type_is_model).
-    if facts.get("given") == "vague" or (not known and (facts.get("n") or got)):
+    if facts.get("given") == "vague" or (not known and got > facts.get("n", 0)):
         outcome = "not_met"
+    elif not known and facts.get("n"):
+        outcome = "incorrect"
     elif not known and not facts.get("n"):
         outcome = "indeterminate" if "open" in facts else "met"
     else:

@@ -35,7 +35,7 @@ def next_due(rec: dict) -> list[dict]:
 
     last and since are what the time is counted from, and likely is the day a year is up. posted: a newer report the agency put
     out that has no record of reaching the governing body, so it doesn't restart the year.
-    partly: a later vote scored as only partly the yearly one, and the next due date if it counts."""
+    partly: a later vote taken in place of the yearly one, and the next due date if it counts."""
     adopted = fnd.adopted_events(rec)
     if not adopted:
         return []
@@ -64,7 +64,7 @@ def next_due(rec: dict) -> list[dict]:
     votes += [{"last": v["date"], "since": "renewal", "cite": fnd.plain(v["sources"][0]),
                "item": item_title(rec, v["meeting"], v.get("item"))} for v in fnd.renewals(rec)]
     row = max(votes, key=lambda v: (v["last"], v["since"] == "renewal"))  # both on one day are the same vote
-    half = {(x.get("subject") or {}).get("id") for x in rec.get("results", []) if x["element"] == "renewal_vote" and x["outcome"] == "partial"}
+    half = {(x.get("subject") or {}).get("id") for x in rec.get("results", []) if x["element"] == "renewal_vote" and x["outcome"] == "incorrect"}
     partly = [(fnd.meeting_date(rec, v["meeting"]), v) for v in rec.get("renewal_events", []) if v["id"] in half and v.get("result") != "renewed"]
     if partly:
         on, v = max(partly, key=lambda p: p[0])

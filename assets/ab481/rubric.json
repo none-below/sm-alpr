@@ -14,6 +14,7 @@
     "not_assessed": "Nobody has looked yet.",
     "met": "The records show the requirement was met.",
     "partial": "Met for some of what the element covers but not all (for example, 3 of 5 equipment types), or met only under a reading listed in 'decisions' as contested.",
+    "incorrect": "The records show something done toward the requirement, but not what the law says, and no part of it is right (decision incorrectly_followed). It counts as a failure, never as met.",
     "not_met": "The records show the requirement was not met. For an act that must happen at a governing-body meeting, a complete search of that body's agendas and minutes that finds no item is such a record (decisions absence_closed_set, annual_report_absence).",
     "not_found": "We looked for the record that would show the requirement was met and did not find it. The search must reach the sweep defined in negatives.json (decision not_found_minimum); its grade, computed from what it covered, is shown with the result. Kept distinct from not_met: absence of a record is not proof the act never happened.",
     "indeterminate": "Records were found but cannot settle it (for example, a hearing date is known but no record fixes when the policy went online).",
@@ -105,6 +106,16 @@
       "basis": [
         "gov-7071",
         "gov-7070"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "incorrectly_followed",
+      "question": "How is it scored when the agency or its governing body did something aimed at a requirement, but not what the law says?",
+      "decision": "As incorrect, shown as 'incorrectly followed'. It takes a record of the act or answer, aimed at this requirement. Examples: approving by resolution where the law says ordinance, one number for all the drones where it says each type, approving the report for continued use where it says a vote to renew, or posting a policy that isn't the approved one. partial is for when some part is right and the rest is missing or wrong. not_met is for when nothing was done toward it, or the answer turned out wrong. The page says what was done and what the law asks. It doesn't say why, since the records rarely do.",
+      "basis": [
+        "gov-7071",
+        "gov-7072"
       ],
       "status": "proposed"
     },
@@ -502,7 +513,7 @@
         "minutes",
         "agenda"
       ],
-      "test": "Read the adopted instrument. Two readings plus an ordinance number means ordinance. Note an 'emergency' or urgency ordinance in the result.",
+      "test": "Read the adopted instrument. Two readings plus an ordinance number means ordinance. A resolution or a motion is incorrect. Note an 'emergency' or urgency ordinance in the result.",
       "automation": "assisted",
       "decisions": [
         "approval_instrument"
@@ -866,7 +877,7 @@
       "evidence": [
         "policy"
       ],
-      "test": "Text from the manufacturer, quoted or attached.",
+      "test": "Text from the manufacturer, quoted or attached. Text for another model is incorrect.",
       "automation": "assisted",
       "decisions": [
         "type_is_model"
@@ -918,7 +929,7 @@
       "evidence": [
         "policy"
       ],
-      "test": "Both figures per type. One of the two is partial. Calculated from the policy's `costs`. The page shows the figures, what each covers, and beside them what a contract on file costs. Don't call one false.",
+      "test": "Both figures per type. One of the two is partial. Only one figure of each for several types together is incorrect. Calculated from the policy's `costs`. The page shows the figures, what each covers, and beside them what a contract on file costs. Don't call one false.",
       "automation": "assisted",
       "decisions": [
         "type_is_model"
@@ -944,7 +955,7 @@
       "evidence": [
         "policy"
       ],
-      "test": "Rules tied to the uses (who authorizes, under what conditions, legal limits), not only a general statement that law will be followed.",
+      "test": "Rules tied to the uses (who authorizes, under what conditions, legal limits), not only a general statement that law will be followed. Rules written for other equipment are incorrect.",
       "automation": "manual",
       "decisions": [],
       "records": [
@@ -1043,7 +1054,7 @@
         "web_capture",
         "agency_page"
       ],
-      "test": "At each check, the current adopted policy is reachable from the agency's site. Earlier captures show gaps. A policy on a meeting portal only, or only in a Lexipol manual that does not include the equipment list, is partial.",
+      "test": "At each check, the current adopted policy is reachable from the agency's site. Earlier captures show gaps. A policy on a meeting portal only, or only in a Lexipol manual that does not include the equipment list, is partial. A policy on the site that isn't the one approved is incorrect.",
       "automation": "auto",
       "decisions": [],
       "records": [
@@ -1178,7 +1189,7 @@
       "evidence": [
         "annual_report"
       ],
-      "test": "Per type. Counts by purpose are expected. A single total across all drones is partial.",
+      "test": "Per type. Counts by purpose are expected. One total or one list of reasons for all the drones together is incorrect (decision incorrectly_followed).",
       "automation": "assisted",
       "decisions": [
         "use_includes_all_flights",
@@ -1272,7 +1283,7 @@
       "evidence": [
         "annual_report"
       ],
-      "test": "A per-type total and the funding source. A total that leaves out personnel, or gives no funding source, is partial. A license fee alone doesn't count as personnel. Calculated from the report's `costs` and `funds`. The page shows the figures, and beside them what a contract on file costs that year.",
+      "test": "A per-type total and the funding source. A total that leaves out personnel, or gives no funding source, is partial. Figures for all the drones together, with no funding source either, are incorrect. A license fee alone doesn't count as personnel. Calculated from the report's `costs` and `funds`. The page shows the figures, and beside them what a contract on file costs that year.",
       "automation": "assisted",
       "decisions": [
         "type_is_model"
@@ -1322,7 +1333,7 @@
         "contract",
         "council_item"
       ],
-      "test": "§ 7072(a) asks for the quantity sought for each type, so a number for each model, or a statement that it wants none. A number with no model is not_met (decision type_is_model), and so is no number. So is a report that says none when the agency ordered some in the year after; the order is the evidence. Naming some models and leaving out one it then ordered is partial. A price quote or a plan is shown and doesn't change the result.",
+      "test": "§ 7072(a) asks for the quantity sought for each type, so a number for each model, or a statement that it wants none. A number with no model is incorrect (decisions type_is_model, incorrectly_followed). No number is not_met. So is a report that says none, or a number with no model, when the agency ordered more than that in the year after; the order is the evidence. Naming some models and leaving out one it then ordered is partial. A price quote or a plan is shown and doesn't change the result.",
       "automation": "assisted",
       "decisions": [
         "type_is_model"
@@ -1379,7 +1390,7 @@
         "resolution",
         "ordinance"
       ],
-      "test": "List each renewal vote with its date and instrument. Apply decision annual_timing. A report 'received and filed' with no renewal vote is not_met. A year with no vote is a result keyed to that year; a closed search of the body's meetings makes it not_met (decision absence_closed_set).",
+      "test": "List each renewal vote with its date and instrument. Apply decision annual_timing. A report 'received and filed' with no renewal vote is not_met. A vote to approve the report so the equipment can stay in use, in place of a vote to renew, is incorrect. A year with no vote is a result keyed to that year; a closed search of the body's meetings makes it not_met (decision absence_closed_set).",
       "automation": "assisted",
       "decisions": [
         "renewal_form",
@@ -1412,7 +1423,7 @@
         "minutes",
         "staff_report"
       ],
-      "test": "A determination the body adopted that refers to the annual report. A blanket finding that names no types is partial. A renewal with no annual report before the body is not_met.",
+      "test": "A determination the body adopted that refers to the annual report. One sentence that covers every type and names none is partial. A finding about the equipment as a whole is incorrect. A renewal with no annual report before the body is not_met.",
       "automation": "manual",
       "decisions": [
         "type_is_model",

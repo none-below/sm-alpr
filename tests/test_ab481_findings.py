@@ -315,7 +315,7 @@ def test_report_sent_before_the_meeting():
     assert (got["facts"]["days"], got["outcome"], got["evidence"]) == (353, "met", [said])
 
 
-@pytest.mark.parametrize("instrument,want", [("ordinance", "met"), ("urgency_ordinance", "met"), ("resolution", "not_met"), ("unknown", "indeterminate")])
+@pytest.mark.parametrize("instrument,want", [("ordinance", "met"), ("urgency_ordinance", "met"), ("resolution", "incorrect"), ("unknown", "indeterminate")])
 def test_approval_by_ordinance(instrument, want):
     assert outcome(record(instrument=instrument), "approval_by_ordinance", "ok") == want
 
@@ -468,7 +468,7 @@ def test_a_model_only_a_vote_to_buy_names_is_partly_approved():
     # The vote isn't a policy, so it isn't on the approved list and isn't scored as one.
     assert list(fnd.approvals(bought())) == ["a"]
     assert c["policy_approved", "a"]["outcome"] == "met"
-    assert c["approval_by_ordinance", "to-buy"]["outcome"] == "not_met"
+    assert c["approval_by_ordinance", "to-buy"]["outcome"] == "incorrect"
 
 
 @pytest.mark.parametrize("on,want", [
@@ -534,7 +534,7 @@ def test_a_vote_found_later_clears_the_posted_policy():
     out = calc(rec)
     assert ("posted_policy_not_approved", "web") not in out
     assert "notes" not in out["approval_by_ordinance", "ok"]
-    assert out["approval_by_ordinance", "second"]["outcome"] == "not_met"
+    assert out["approval_by_ordinance", "second"]["outcome"] == "incorrect"
     assert out["policy_approved", "b"]["outcome"] == "met"  # the version's list now counts
     assert out["acquisition_after_approval", "buy"]["outcome"] == "met"
     # A person's reading that rested on there being no vote has to be read again.
@@ -736,7 +736,8 @@ R24 = "report-2024"
     ([], [], "not_met"),
     ([{"for": "start", "amount": 40000}, {"for": "plan", "amount": 150000}], [], "not_met"),  # old and hoped-for prices only
     ([{"for": "upkeep", "given": "tbd"}], [{"from": "a grant"}], "not_met"),
-    ([upkeep(15000, R24)], [], "partial"),
+    ([upkeep(15000, R24)], [], "incorrect"),                                    # one figure for every drone, and no source
+    ([upkeep(15000, R24)], [{"from": "a grant"}], "partial"),                   # the source is right
     ([{"for": "total", "amount": 6900}], [{"from": "a grant"}], "partial"),   # doesn't say what it covers
     ([upkeep(300, R24, types=["a"]), {"for": "training", "amount": 50}, {"for": "staff", "amount": 900}], [{"from": "a grant"}], "met"),
     ([upkeep(300, R24, types=["a"]), {"for": "training", "amount": 50}, {"for": "staff", "amount": 100, "only": "a license"}],
@@ -780,9 +781,9 @@ BUY_C = event("2025-06-01", line("c", 2, source="invoice"))
     ([], [{"n": 0}], [BUY_C], "not_met"),                                  # said none, then bought
     ([], [{"n": 0}], [event("2027-06-01", line("c", 2))], "met"),          # more than a year later
     ([], [{"n": 0}], [event("2025-06-01", line("c", 2, owner=THEIRS))], "met"),  # someone else's
-    ([], [{"n": 2}], [], "not_met"),                                       # no model, and the law asks for each type
-    ([], [{"n": 3, "owner": THEIRS}], [], "not_met"),
-    ([], [{"n": 1}], [BUY_C], "not_met"),
+    ([], [{"n": 2}], [], "incorrect"),                                     # no model, and the law asks for each type
+    ([], [{"n": 3, "owner": THEIRS}], [], "incorrect"),
+    ([], [{"n": 1}], [BUY_C], "not_met"),                                  # and then bought more than that
     ([], [{"given": "vague"}], [], "not_met"),
     ([SOUGHT], [], [], "met"),
     ([SOUGHT], [], [event("2025-06-01", line("b", 2))], "met"),
@@ -845,8 +846,8 @@ def test_approving_the_report_is_not_a_vote_to_renew():
     assert said(rec, "renewal_vote", "v") == ("not_met", text)
     rec["approval_events"][0]["promises"] = [{"what": "yearly_vote", "where": "section 5", "source": "ordinance"}]
     assert said(rec, "renewal_vote", "v")[1] == f"{text} The ordinance itself, section 5, calls for a yearly vote on renewing it."
-    # A staff report that asked for it so the equipment could stay in use is in between.
-    assert said(review(asks={"for": "continued_use", "source": "staff"}), "renewal_vote", "v")[0] == "partial"
+    # A staff report that asked for it so the equipment could stay in use was after the same thing, another way.
+    assert said(review(asks={"for": "continued_use", "source": "staff"}), "renewal_vote", "v")[0] == "incorrect"
 
 
 def test_records_that_disagree_on_a_vote_are_both_given():
@@ -856,7 +857,7 @@ def test_records_that_disagree_on_a_vote_are_both_given():
 
 
 @pytest.mark.parametrize("says,named,want", [
-    ("each_type", [], "partial"), ("as_a_group", [], "partial"), ("nothing", [], "not_met"), ("title_only", [], "indeterminate"),
+    ("each_type", [], "partial"), ("as_a_group", [], "incorrect"), ("nothing", [], "not_met"), ("title_only", [], "indeterminate"),
     ("each_type", [line("a")], "met"),
 ])
 def test_whether_a_vote_decided_on_each_model(says, named, want):

@@ -332,7 +332,11 @@ newer records, so the page can say which models the posted policy names and whic
 - `not_found` must cite a search that found nothing and reached the sweep (see
   "Proving a negative" below). That is how "we haven't looked" stays apart from "we
   looked and found nothing".
-- `met`, `partial`, `not_met` and `indeterminate` must cite evidence. A `not_met` may
+- `incorrect` means the records show something done toward the requirement, but not what the law
+  says (decision `incorrectly_followed`): one total for every drone where the law says each type, or a
+  resolution where it says ordinance. Use `partial` when some part is right and `not_met` when nothing was
+  done. Say what was done and what the law asks, never why.
+- `met`, `partial`, `incorrect`, `not_met` and `indeterminate` must cite evidence. A `not_met` may
   instead rest on a search that closed the record set (below).
 - A missing annual report or renewal vote has no record to point to, so its result, typed or calculated,
   names the year instead: `"subject": {"year": 2023}`. Only `not_found` and `not_met`
@@ -355,7 +359,7 @@ The page lists the next yearly report and vote, with reminders people can add to
 `scripts/ab481_calendar.py` works the dates out: the first report is due a year after the approval, and a later
 report or vote by the end of the calendar year after the last one (decision `annual_timing`), so adding a report or a vote moves them. A report the agency posted but never
 sent to its governing body doesn't restart the year. A date already past on the day in `checked`
-shows as overdue and gets no reminder. If a later vote is scored `partial` on `renewal_vote`, the page
+shows as overdue and gets no reminder. If a later vote is scored `incorrect` on `renewal_vote`, the page
 says "may be overdue", what the vote was, and when the next is due if it counts.
 
 The reminders are read months later, so they link to where the next meeting will show up. Put the

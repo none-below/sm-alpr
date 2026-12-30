@@ -84,7 +84,7 @@ SECTIONS = (
     "searches",
 )
 # Outcomes that claim something about the record need a record to point to.
-NEEDS_EVIDENCE = {"met", "partial", "not_met", "indeterminate"}
+NEEDS_EVIDENCE = {"met", "partial", "incorrect", "not_met", "indeterminate"}
 # Grains whose record can be missing: a result names the year instead of an id.
 YEAR_GRAINS = {"annual_report", "renewal_event"}
 

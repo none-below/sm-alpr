@@ -94,6 +94,11 @@ def test_a_model_that_may_be_a_listed_one_takes_any_place():
     ({"not_met": 1, "indeterminate": 3}, "grey"),
     ({"not_met": 3, "indeterminate": 1}, "red"),
     ({"indeterminate": 1}, "grey"),
+    ({"incorrect": 2}, "ring"),
+    ({"incorrect": 1, "not_met": 1}, "ring"),
+    ({"incorrect": 1, "not_met": 2}, "red"),
+    ({"incorrect": 1, "indeterminate": 1}, "grey"),
+    ({"incorrect": 3, "partial": 1}, "yellow"),
 ])
 def test_color(tally, want):
     assert rep.color(Counter(tally)) == want
@@ -564,9 +569,9 @@ def test_a_renewal_moves_the_vote_and_only_a_renewal_does():
     assert _due(renewal_events=[vote])[0]["vote"]["due"] == "2023-12-31"  # the report was received, not voted on
 
 
-def test_a_vote_that_partly_counts_may_be_overdue():
+def test_a_vote_taken_in_place_of_a_renewal_may_be_overdue():
     vote = {"id": "v", "meeting": "m23", "item": "9", "sources": [{"source": "minutes", "page": 2}]}
-    scored = {"element": "renewal_vote", "subject": {"id": "v"}, "outcome": "partial"}
+    scored = {"element": "renewal_vote", "subject": {"id": "v"}, "outcome": "incorrect"}
     due, rec = _due(renewal_events=[vote], results=[scored])
     assert (due["vote"]["due"], due["vote"]["overdue"]) == ("2023-12-31", True)  # counted from the last clear vote
     assert due["vote"]["partly"] == {"date": "2023-04-17", "due": "2024-12-31", "cite": {"source": "minutes", "page": 2}}

@@ -36,6 +36,7 @@
   const OUTCOME = {
     met: ["green", "✓", "Yes"],
     partial: ["yellow", "~", "Partly"],
+    incorrect: ["ring", "≠", "Done incorrectly"],
     not_met: ["red", "✕", "No"],
     not_found: ["red", "–", "Not found"],
     indeterminate: ["grey", "?", "Unclear"],
@@ -48,7 +49,7 @@
     not_met: ["green", "✓", "Not found"],
   };
   const NONE = { tally: {}, color: "grey" };
-  const MARK = { green: "✓", yellow: "~", red: "✕", grey: "?" };
+  const MARK = { green: "✓", yellow: "~", ring: "≠", red: "✕", grey: "?" };
   const NOUN = {
     equipment_type: "models", acquisition_event: "purchases", approval_event: "approvals", policy_version: "versions",
     annual_report: "reports", renewal_event: "years", deployment: "uses", agency: "",
@@ -342,7 +343,7 @@
       const votes = A && el.grain === "approval_event" ? A.approval_events.filter((a) => a.adopted) : [];
       return outcomeOf(el, Object.keys(tally).find((k) => k !== "not_applicable") || "not_applicable")[2] + (votes.length === 1 ? ` (${fmt(votes[0].adopted)} vote)` : "");
     }
-    const extra = [["partial", "partly"], ["indeterminate", "unclear"], ["not_found", "not found"]]
+    const extra = [["partial", "partly"], ["incorrect", "done incorrectly"], ["indeterminate", "unclear"], ["not_found", "not found"]]
       .filter(([k]) => tally[k]).map(([k, w]) => `${tally[k]} ${w}`);
     const word = el.tier === "flag" ? "found in " : "";
     const trial = el.grain === "acquisition_event" && A && A.equipment_events.some((e) => e.kind === "trial");
@@ -358,7 +359,7 @@
     }).join("");
     return `<h2 id="checks">Did they follow the law's steps?</h2>
       <table><thead><tr><th></th><th>Question</th><th>What the records show</th><th class="law">Law</th></tr></thead><tbody>${rows}</tbody></table>
-      <p class="small muted">Point to a question to see the rule, or select it to see the evidence. ${dot(["green", "✓"])} yes, ${dot(["yellow", "~"])} partly or not every time, ${dot(["red", "✕"])} no, ${dot(["grey", "?"])} the records we have don't say.</p>${sourcesFor("checks")}`;
+      <p class="small muted">Point to a question to see the rule, or select it to see the evidence. ${dot(["green", "✓"])} yes, ${dot(["yellow", "~"])} partly or not every time, ${dot(["ring", "≠"])} they did something, but not what the law says, ${dot(["red", "✕"])} no, ${dot(["grey", "?"])} the records we have don't say.</p>${sourcesFor("checks")}`;
   }
 
   // --- what's due next -----------------------------------------------------
@@ -617,7 +618,7 @@
   function elementBlock(el, rs) {
     const { tally, color } = A.checks[el.id];
     // Subjects with the same outcome and reasoning read as one finding.
-    const order = ["not_met", "not_found", "partial", "indeterminate", "met", "not_applicable"];
+    const order = ["not_met", "not_found", "incorrect", "partial", "indeterminate", "met", "not_applicable"];
     const groups = new Map();
     rs.slice().sort((a, b) => order.indexOf(a.outcome) - order.indexOf(b.outcome)).forEach((r) => {
       const k = JSON.stringify([r.outcome, r.calculated, r.overrides, r.notes, r.searches, r.notes ? 0 : r.evidence]);
@@ -790,13 +791,13 @@
   // The statute's words, and which of them each check is about, come from IDX.law_view
   // (scripts/ab481_law_view.py). The margin notes are the report's own findings.
   const LAW_WORD = {
-    met: ["green", "✓", "Followed"], partial: ["yellow", "~", "Partly followed"], not_met: ["red", "✕", "Not followed"],
+    met: ["green", "✓", "Followed"], partial: ["yellow", "~", "Partly followed"], incorrect: ["ring", "≠", "Incorrectly followed"], not_met: ["red", "✕", "Not followed"],
     not_found: ["red", "–", "No record found"], indeterminate: ["grey", "?", "Can't tell"], not_applicable: ["grey", "·", "Doesn't apply"],
   };
   const LAW_FLAG = { met: ["yellow", "!", "Warning sign"], not_met: ["green", "✓", "No warning sign"], not_applicable: LAW_WORD.not_applicable };
   // On whether a model was approved, "partial" means a vote that can be read either way.
   const lawWord = (el, o) => (el.tier === "flag" ? LAW_FLAG[o] : el.id === "policy_approved" && o === "partial" ? ["grey", "?", "Can be read two ways"] : LAW_WORD[o]) || OUTCOME.not_assessed;
-  const raised = (el, o) => (el.tier === "flag" ? o === "met" : ["not_met", "not_found", "partial", "indeterminate"].includes(o));
+  const raised = (el, o) => (el.tier === "flag" ? o === "met" : ["not_met", "not_found", "incorrect", "partial", "indeterminate"].includes(o));
 
   const viewUrl = (view) => `?agency=${encodeURIComponent(A.agency.key)}${view ? `&view=${view}` : ""}`;
   const viewNav = (law) => `<nav class="views" aria-label="View">${[["", "Report"], ["law", "The law, annotated"]].map(([v, name]) =>
@@ -857,7 +858,7 @@
     const partial = id === "policy_posted" && A.posted && (A.posted.leaves_out.length || !A.posted.names.length);
     if (!bad.length && !partial && (!all || (kinds && !rs.length))) return "";
     const chip = (o) => `<span class="chip">${dot(o)}${esc(o[2])}</span>`;
-    const order = ["not_met", "not_found", "met", "partial", "indeterminate"];
+    const order = ["not_met", "not_found", "met", "incorrect", "partial", "indeterminate"];
     const groups = new Map();
     bad.slice().sort((a, b) => order.indexOf(a.outcome) - order.indexOf(b.outcome)).forEach((r) => {
       const said = (r.evidence || []).find((c) => c.quote);

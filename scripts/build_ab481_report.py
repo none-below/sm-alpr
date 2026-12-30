@@ -381,13 +381,13 @@ def checks(rec: dict) -> dict[str, dict]:
 
 
 def color(tally: Counter) -> str:
-    """One dot for a set of outcomes. Green: all met. Red: none met. Grey: at least half
-    unsettled and none met. Yellow: anything between."""
+    """One dot for a set of outcomes. Green: all met. Yellow: some met. With none met, grey if at
+    least half are unsettled, a ring if at least half were done incorrectly, and red otherwise."""
     n = sum(v for k, v in tally.items() if k != "not_applicable")
     unsettled = tally.get("indeterminate", 0)
     some = tally.get("met", 0) + tally.get("partial", 0)
     if not some:
-        return "grey" if unsettled * 2 >= n else "red"
+        return "grey" if unsettled * 2 >= n else "ring" if tally.get("incorrect", 0) * 2 >= n else "red"
     return "green" if tally.get("met", 0) == n else "yellow"
 
 
