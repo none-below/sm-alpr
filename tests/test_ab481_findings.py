@@ -120,7 +120,8 @@ def test_seen_against_approved():
     assert b["notes"] == "Named in no policy the City Council approved. The approved list has the Acme A only."
     assert b["evidence"] == [{"source": "ordinance", "page": 8}, {"source": "invoice", "page": 1}]
     assert [c[el, "b"]["outcome"] for el in PER_MODEL] == ["not_met"] * len(PER_MODEL)
-    assert not any((el, "a") in c for el in PER_MODEL)  # what the policy says about a takes reading
+    # What the policy says about a takes reading, all but the numbers on its own line.
+    assert [el for el in PER_MODEL if (el, "a") in c] == ["policy_quantity_sought"]
     assert c["equipment_in_scope",]["facts"] == {"types": ["a", "b"]}
 
 
@@ -662,7 +663,7 @@ def test_every_finding_with_facts_to_word_gets_its_sentences():
     for folder in store.agency_paths():
         rec = store.with_findings(store.load_agency(folder), RUBRIC, store.load_equipment(), NEGATIVES, peers)
         for r in rec["results"]:
-            if r["element"] in WORDS:
+            if r["element"] in WORDS and (r["outcome"] != "met" or r["element"] == "report_count_mismatch"):
                 assert r.get("notes"), (folder.name, fnd.result_key(r))
 
 
@@ -762,6 +763,99 @@ def test_two_copies_of_a_report_that_differ():
     assert "It says the money comes from a state fund, and the staff report with it says a federal grant." in text
 
 
+# --- how many more -------------------------------------------------------------
+
+def plans(report_lines, seeking, events=(), later=None, **more):
+    """What the report for 2024, presented 3/1/2025, says about getting more."""
+    reports = [count_report(2024, *report_lines, **({"seeking": [{"source": "report-2024", **x} for x in seeking]} if seeking else {}))]
+    return said(record(events, annual_reports=reports + ([later] if later else []), **more), "report_quantity_sought", "r2024")
+
+
+SOUGHT = {"as_written": "Model B", "type": "b", "quantity_sought": 2, "source": "report-2024"}
+BUY_C = event("2025-06-01", line("c", 2, source="invoice"))
+
+
+@pytest.mark.parametrize("lines,seeking,events,want", [
+    ([], [{"n": 0}], [], "met"),
+    ([], [{"n": 0}], [BUY_C], "not_met"),                                  # said none, then bought
+    ([], [{"n": 0}], [event("2027-06-01", line("c", 2))], "met"),          # more than a year later
+    ([], [{"n": 0}], [event("2025-06-01", line("c", 2, owner=THEIRS))], "met"),  # someone else's
+    ([], [{"n": 2}], [], "partial"),                                       # no model
+    ([], [{"n": 1}], [BUY_C], "not_met"),
+    ([], [{"given": "vague"}], [], "not_met"),
+    ([SOUGHT], [], [], "met"),
+    ([SOUGHT], [], [event("2025-06-01", line("b", 2))], "met"),
+    ([SOUGHT], [], [BUY_C], "partial"),                                    # bought a model it didn't name
+    ([], [{"given": "bought"}], [], "met"),
+    ([], [{"given": "bought"}], [event("2025-01-05", {"as_written": "more drones", "type": None}, kind="donation")], "indeterminate"),
+])
+def test_what_a_report_says_it_wants_beside_what_came_next(lines, seeking, events, want):
+    assert plans([line("a", 1), *lines], seeking, events)[0] == want
+
+
+def test_a_report_nobody_read_for_its_plans_has_no_finding():
+    assert plans([line("a", 1)], []) is None
+
+
+def test_an_order_that_turns_up_changes_the_sentence():
+    before, after = plans([line("a", 1)], [{"n": 0}]), plans([line("a", 1)], [{"n": 0}], [BUY_C])
+    assert before == ("met", "")
+    assert after == ("not_met", "It says the agency didn't plan to get more drones. The purchase of 6/1/2025 is for 2 of the Acme C.")
+
+
+def test_the_next_reports_own_number_counts():
+    later = count_report(2025, line("a", 1), bought={"n": 17, "source": "report-2025", "quote": "seventeen"})
+    assert plans([line("a", 1)], [{"n": 3}], later=later) == \
+        ("not_met", "It says the agency wanted 3 more drones, and names no model. The next report says 17 were bought.")
+
+
+def test_a_policy_line_says_how_many_it_wants_or_only_how_many_there_are():
+    rec = record()
+    first = rec["policy_versions"][0]["equipment_listed"][0]
+    assert said(rec, "policy_quantity_sought", "a") == ("not_met", "It says how many the agency has, and not how many more it wants.")
+    first.update(quantity=None, quantity_together=7)
+    rec["policy_versions"][0]["equipment_listed"].append(line("b", None, quantity_together=7, source="ordinance"))
+    assert said(rec, "policy_quantity_sought", "a")[1] == "It gives one number, 7, for 2 models together, and doesn't say how many more it wants."
+    del first["quantity_together"]
+    first["quantity_sought"] = 2
+    assert said(rec, "policy_quantity_sought", "a") == ("met", "")
+
+
+# --- yearly votes ----------------------------------------------------------------
+
+def review(**more):
+    """A vote on 6/1/2023 that approved the yearly report and renewed nothing."""
+    v = {"id": "v", "meeting": "m", "instrument": "resolution", "annual_report": "r2022", "sources": [{"source": "resolution"}], **more}
+    rec = record(annual_reports=[count_report(2022, line("a", 1))], renewal_events=[v], meetings=[{"id": "m", "date": "2023-06-01"}])
+    rec["sources"] += [{"id": "minutes", "kind": "minutes"}, {"id": "votes", "kind": "web_capture"}]
+    return rec
+
+
+def test_approving_the_report_is_not_a_vote_to_renew():
+    rec = review()
+    text = "The City Council approved the yearly report, and held no vote on renewing the ordinance."
+    assert said(rec, "renewal_vote", "v") == ("not_met", text)
+    rec["approval_events"][0]["promises"] = [{"what": "yearly_vote", "where": "section 5", "source": "ordinance"}]
+    assert said(rec, "renewal_vote", "v")[1] == f"{text} The ordinance itself, section 5, calls for a yearly vote on renewing it."
+    # A staff report that asked for it so the equipment could stay in use is in between.
+    assert said(review(asks={"for": "continued_use", "source": "staff"}), "renewal_vote", "v")[0] == "partial"
+
+
+def test_records_that_disagree_on_a_vote_are_both_given():
+    text = said(review(vote_records=[{"for": 2, "against": 2, "source": "minutes"}, {"for": 4, "source": "votes"}]), "renewal_vote", "v")[1]
+    assert text.endswith("The minutes have 2 votes for it and 2 against. The meeting site's own record has 4 votes for it. "
+                         "The resolution has a number, so we count it as passed.")
+
+
+@pytest.mark.parametrize("says,named,want", [
+    ("each_type", [], "partial"), ("as_a_group", [], "partial"), ("nothing", [], "not_met"), ("title_only", [], "indeterminate"),
+    ("each_type", [line("a")], "met"),
+])
+def test_whether_a_vote_decided_on_each_model(says, named, want):
+    rec = review(determination={"says": says, "source": "resolution"}, types_named=named)
+    assert said(rec, "renewal_per_type_determination", "v")[0] == want
+
+
 # --- facts, not sentences -----------------------------------------------------
 
 # Typed findings that still carry a sentence of their own, by element. A sentence can't follow
@@ -787,20 +881,15 @@ SENTENCES_LEFT = {
     "policy_manufacturer_description": 4,
     "policy_posted": 7,
     "policy_public_complaints": 7,
-    "policy_quantity_sought": 25,
     "policy_training": 5,
     "policy_type_description": 2,
     "posted_only_in_packet": 6,
     "prior_use_finding_unsupported": 16,
     "proposed_policy_posted_30_days": 20,
-    "renewal_per_type_determination": 27,
-    "renewal_vote": 13,
     "report_audits_violations": 7,
     "report_complaints": 4,
     "report_each_model": 2,
-    "report_on_time": 1,
     "report_posted": 24,
-    "report_quantity_sought": 20,
     "report_use_summary": 27,
     "use_within_approval": 2,
 }

@@ -62,6 +62,8 @@ HOLDING = {"has", "unit", "flights", "delivery", "loan", "lease", "trial", "demo
 ORDERING = {"contract", "purchase", "donation"}
 # What says only that the agency wants it: a report's or a plan's wish, or asking for a price.
 WANTING = {"sought", "plans", "quote", "rfp", "2576a_request", "grant", "proposal_response", "canceled_order"}
+# What a yearly search can show was missed (negatives.json, absence_elements).
+YEARLY_DUTY = {"renewal_vote", "renewal_per_type_determination", "report_on_time"}
 UNSETTLED = "unsettled"  # standing(): only a vote that may or may not have approved it (unsettled_votes)
 THEIRS = "theirs"    # standing(): on the approved list, but as another agency's equipment
 
@@ -380,7 +382,7 @@ def calculate(rec: dict, *, rubric: dict, catalog: dict, grades: dict, peers: di
     def add(element, subject, outcome, evidence, **more):
         out.append({"element": element, **({"subject": subject} if subject else {}), "outcome": outcome,
                     "calculated": True, **{k: v for k, v in more.items() if v},
-                    "evidence": plain_cites(evidence)})
+                    **({"evidence": plain_cites(evidence)} if evidence else {})})
 
     def searched(element: str, on: str) -> list[str]:
         """Full searches for an approval that cover the period up to `on`."""
@@ -593,6 +595,50 @@ def calculate(rec: dict, *, rubric: dict, catalog: dict, grades: dict, peers: di
         add("renewal_vote", {"id": v["id"]}, "not_met" if g["late"] else "met", v["sources"],
             facts={"instrument": v["instrument"], **{k: g[k] for k in ("days", "since", "due")}}, notes=note)
 
+    # A yearly report or vote we looked for and didn't find. It goes away once one is on file.
+    have = {"annual_report": {r["year"] for r in rec.get("annual_reports", [])},
+            "renewal": {int(d[:4]) - 1 for v in rec.get("renewal_events", []) if (d := meeting_date(rec, v["meeting"]))}}
+    for s in rec.get("searches", []):
+        g = grades[s["id"]]
+        if s["kind"] not in have or not s.get("year") or g["level"] == "low":
+            continue
+        if s["year"] in have[s["kind"]]:
+            # The agency made the report. The search was for whether its governing body got it.
+            r = next((r for r in rec.get("annual_reports", []) if r["year"] == s["year"]), None)
+            if s["kind"] == "annual_report" and r and not received(r, rec) and "report_on_time" in s.get("elements", []):
+                add("report_on_time", {"id": r["id"]}, "not_met" if g["proves_absence"] else "not_found", r["sources"][:1],
+                    searches=[s["id"]], facts={"not_sent": True})
+            continue
+        dates = [d for v in rec.get("renewal_events", []) if (d := meeting_date(rec, v["meeting"]))] if s["kind"] == "renewal" else \
+            [d for r in rec.get("annual_reports", []) if (d := received(r, rec))]
+        dates = [d for d in dates if int(d[:4]) <= s["year"]]
+        for el in s.get("elements", []):
+            if el in YEARLY_DUTY:
+                add(el, {"year": s["year"]}, "not_met" if g["proves_absence"] else "not_found", [], searches=[s["id"]],
+                    facts={"none_in": s["year"] + 1, "as_of": s["date"], **({"last": max(dates)} if dates else {})})
+
+    # What the ordinance itself says the body will do each year.
+    promised = {p["what"]: p for a in rec.get("approval_events", []) for p in a.get("promises", [])}
+    kind_of = {s["id"]: s["kind"] for s in rec.get("sources", [])}
+    for v in rec.get("renewal_events", []):
+        asks, said = v.get("asks"), v.get("determination")
+        if not v.get("result") and v.get("annual_report"):
+            keep, own_text = (asks or {}).get("for") == "continued_use", promised.get("yearly_vote")
+            votes = [{"by": kind_of.get(x["source"]), **{k: x[k] for k in ("for", "against") if k in x}} for x in v.get("vote_records", [])]
+            add("renewal_vote", {"id": v["id"]}, "partial" if keep else "not_met",
+                [*v["sources"], *([asks] if asks else []), *([own_text] if own_text else []), *v.get("vote_records", [])],
+                facts={"instrument": v["instrument"], "instead": "report", "law": "ordinance" if last and last[0]["instrument"] in ORDINANCE else "approval",
+                       **({"asks": asks["for"]} if asks else {}), **({"where": own_text["where"]} if own_text else {}),
+                       **({"votes": votes} if votes else {})})
+        if said:
+            named, own_text = [ln["type"] or ln["as_written"] for ln in v.get("types_named", [])], promised.get("each_type")
+            how = "each_named" if named else said["says"]
+            add("renewal_per_type_determination", {"id": v["id"]},
+                {"each_named": "met", "each_type": "partial", "as_a_group": "partial", "nothing": "not_met", "title_only": "indeterminate"}[how],
+                [said, *([asks] if asks and how == "title_only" else []), *([own_text] if own_text and how == "nothing" else []), *v["sources"]],
+                facts={"says": how, "instrument": v["instrument"], **({"asks": asks["for"]} if asks and how == "title_only" else {}),
+                       **({"where": own_text["where"]} if own_text and how == "nothing" else {})})
+
     for r in rec.get("annual_reports", []):
         if not r.get("equipment_reported") or not (owed := owed_models(r, rec)):
             continue
@@ -618,9 +664,13 @@ def calculate(rec: dict, *, rubric: dict, catalog: dict, grades: dict, peers: di
     for m in approved:
         if found := policy_costs(m, rec, catalog):
             add("policy_fiscal_impact", {"type": m}, found[0], found[2], facts=found[1])
+        found = policy_wants(m, rec)
+        add("policy_quantity_sought", {"type": m}, found[0], found[2], facts=found[1])
     for r in rec.get("annual_reports", []):
         if found := yearly_costs(r, rec, catalog):
             add("report_costs", {"id": r["id"]}, found[0], found[2], facts=found[1])
+        if found := report_wants(r, rec, catalog):
+            add("report_quantity_sought", {"id": r["id"]}, found[0], found[2], facts=found[1])
         if found := count_checks(r, rec, catalog, peers or {}):
             facts, proof = found
             add("report_count_mismatch", {"id": r["id"]}, "met" if mismatched(facts) else "not_met", proof, facts=facts)
@@ -813,8 +863,9 @@ def count_checks(r: dict, rec: dict, catalog: dict, peers: dict) -> tuple[dict, 
                     compare("record", q["n"], False, [q["cite"], *c], date=q["date"], kind=q["kind"], bought=m)
                 elif n <= then["n"] + k or said:
                     off = n != then["n"] + k if n <= then["n"] + k else n != then["n"] + said["n"]
-                    compare("last_report", then["n"], off, [then["cites"][0], *cites, *([plain(said)] if said and off else [])],
-                            bought=k, **({"said_bought": said["n"]} if said and off else {}),
+                    told = bool(said) and n > then["n"] + k  # its own number explains what our records don't
+                    compare("last_report", then["n"], off, [then["cites"][0], *cites, *([plain(said)] if said and (off or told) else [])],
+                            bought=said["n"] if told and not off else k, **({"said_bought": said["n"]} if said and off else {}),
                             gone=[m for m in then["models"] if m in catalog and m not in own["models"]] if off and k else [])
         for e in orders(rec, before and report_date(before[-1], rec) or covers(r)[0], on) if want else []:
             got = tallies(e.get("equipment", []), catalog).get(None)
@@ -1013,6 +1064,128 @@ def yearly_costs(r: dict, rec: dict, catalog: dict) -> tuple[str, dict, list[dic
     given = bool(y and y.get("given") != "tbd") or any(first[k] and "amount" in first[k] for k in ("buy", "training", "staff"))
     full = not facts["missing"] and not whole and facts.get("yearly", {}).get("how") == "alone"
     return "met" if full else "partial" if given else "not_met", facts, plain_cites(cites)
+
+
+# --- how many more -------------------------------------------------------------
+
+def policy_wants(m: str, rec: dict) -> tuple[str, dict, list[dict]]:
+    """Whether the newest approved list with a model says how many of it the agency wants:
+    (outcome, facts, cites). held: how many it says there are; together: how many models share that number."""
+    a, ln = next((a, ln) for a in reversed(adopted_events(rec)) for ln in approved_lines(a, rec) if ln["type"] == m)
+    if ln.get("quantity_sought") is not None:
+        return "met", {"wants": ln["quantity_sought"]}, [cite_of(ln, a["sources"])]
+    pool, lines = ln.get("quantity_together"), [x for x in approved_lines(a, rec) if x.get("owner") == ln.get("owner")]
+    total = next((p.get("equipment_total") for p in rec.get("policy_versions", []) if p["id"] == a.get("policy_version")), None)
+    shared = [x for x in lines if x.get("quantity_together") == pool] if pool else \
+        lines if total and all(x.get("quantity") is None for x in lines) else []
+    facts = {"held": pool or ln.get("quantity"), **({"theirs": True} if ln.get("owner") else {})}
+    if shared:
+        facts |= {"held": pool or total, "together": len(shared)}
+    return "not_met", facts, [cite_of(ln, a["sources"])]
+
+
+def drones_in(lines, catalog: dict) -> tuple[int, dict]:
+    """How many of the agency's own drones some lines are for, and how many of each model."""
+    n, models = 0, {}
+    for ln in lines or []:
+        c = candidates(ln)
+        if ln.get("owner") or not isinstance(ln.get("quantity"), int) or not {catalog[m]["kind"] for m in c} <= {"aircraft"}:
+            continue
+        n += ln["quantity"]
+        if len(c) == 1:
+            models[c[0]] = models.get(c[0], 0) + ln["quantity"]
+    return n, models
+
+
+def report_wants(r: dict, rec: dict, catalog: dict) -> tuple[str, dict, list[dict]] | None:
+    """What a yearly report says about getting more drones, beside what the agency then ordered:
+    (outcome, facts, cites). None if nobody has read it for that.
+
+    n: how many it wants, or given: vague, na or bought. models: the ones it names. others: more
+      it wants, with no model. owner: whose plan it is, if not the agency's.
+    after: orders in the year after it, and price quotes and plans no order followed. unnamed:
+      the models in one that the report doesn't name. before: an order for the same number,
+      placed between the time it covers and the day it was presented.
+    next_bought: how many the next report says were bought. next_has: models in it that this one doesn't name.
+    open: an order or donation since the last report with no number, which this one doesn't mention."""
+    lines, said = [ln for ln in r.get("equipment_reported", []) if isinstance(ln.get("quantity_sought"), int)], r.get("seeking", [])
+    on = report_date(r, rec)
+    if not on or not (lines or said):
+        return None
+    cites = [cite_of(ln, r["sources"]) for ln in lines] + plain_cites(said)
+    facts: dict = {}
+    if given := next((x["given"] for x in said if x.get("given")), None):
+        facts["given"] = given
+    else:
+        facts["n"] = sum(ln["quantity_sought"] for ln in lines) + sum(x["n"] for x in said)
+    if owner := next((x["owner"] for x in [*said, *lines] if x.get("owner")), None):
+        facts["owner"] = owner
+    named = [ln for ln in lines if candidates(ln)]
+    known = {m for ln in named for m in candidates(ln)}
+    if named:
+        facts["models"] = {(ln["type"] or ln["as_written"]): ln["quantity_sought"] for ln in named}
+    if others := facts.get("n", 0) - sum(ln["quantity_sought"] for ln in named):
+        facts["others"] = others
+        # The policy before the body the same day can name what the report doesn't.
+        for a in adopted_events(rec):
+            if a["adopted"] == on and (inside := [ln for ln in approved_lines(a, rec) if ln.get("quantity_sought") and ln["type"]]):
+                facts["policy_names"] = [ln["type"] for ln in inside]
+                cites += [cite_of(ln, a["sources"]) for ln in inside]
+
+    by, ordered, after = year_after(on).isoformat(), set(), []
+    rows = [(e["kind"], e) for e in rec.get("equipment_events", []) if e["kind"] in ORDERING | {"quote"} and not e.get("canceled")]
+    rows += [("plan", q) for q in rec.get("equipment_counts", []) if q["says"] == "plans"]
+    rank = {k: i for i, k in enumerate((*ORDERING, "quote", "plan"))}
+    for kind, e in sorted(rows, key=lambda x: (x[0] not in ORDERING, rank[x[0]], x[1]["date"])):
+        n, models = drones_in(e.get("equipment"), catalog)
+        if not n or first_day(e["date"]) < on or last_day(e["date"]) > by or (kind not in ORDERING and set(models) & ordered):
+            continue
+        ordered |= set(models)
+        unnamed = {m: k for m, k in models.items() if m not in known} if known else {}
+        more = {m: k for m, k in models.items() if m in known and kind == "plan" and k > facts.get("models", {}).get(m, k)}
+        if kind in ORDERING or not known or unnamed or more:
+            after.append({"kind": kind, "date": e["date"], "n": n, "models": models, **({"unnamed": unnamed} if unnamed else {}),
+                          **({"same_day": True} if e["date"] == on else {}), **({"outcome": e["outcome"]} if e.get("outcome") else {})})
+            cites += plain_cites(e["sources"][:1])
+    if after:
+        facts["after"] = sorted(after, key=lambda x: x["date"])
+    elif facts.get("others") and not owner:
+        # An order placed after the time it covers, and before it was presented, can say which models.
+        for e in orders(rec, covers(r)[1], on):
+            n, models = drones_in(e.get("equipment"), catalog)
+            if n == facts["others"] and models:
+                facts["before"] = {"kind": e["kind"], "date": e["date"], "n": n, "models": models}
+                cites += plain_cites(e["sources"][:1])
+    mine = [ln for ln in r.get("equipment_reported", []) if not sought_only(ln) and not ln.get("owner")]
+    later = next((x for x in sorted(rec["annual_reports"], key=lambda x: x["year"]) if x["year"] > r["year"] and x.get("equipment_reported")), None)
+    if later:
+        said_bought = (later.get("bought") or {}).get("n")
+        if isinstance(said_bought, int) and (said_bought == 0 or said_bought > sum(a["n"] for a in after)):
+            facts["next_bought"] = said_bought
+            cites.insert(1, plain(later["bought"]))
+        before = {m for e in rec.get("equipment_events", []) if first_day(e["date"]) < on for ln in e.get("equipment", []) for m in candidates(ln)}
+        if known and all(candidates(ln) for ln in mine):
+            have = before | known | ordered | {m for ln in mine for m in candidates(ln)}
+            new = [ln for ln in later["equipment_reported"] if not sought_only(ln) and not ln.get("owner") and ln["type"]
+                   and ln["type"] not in have and isinstance(ln.get("quantity"), int) and catalog[ln["type"]]["kind"] == "aircraft"]
+            if new:
+                facts["next_has"] = {ln["type"]: ln["quantity"] for ln in new}
+                cites += [cite_of(ln, later["sources"]) for ln in new]
+    last = max((d for x in rec["annual_reports"] if x["year"] < r["year"] and (d := report_date(x, rec))), default=LAW_IN_FORCE)
+    for e in orders(rec, last, on):
+        if not lines and any(not candidates(ln) and ln.get("quantity") is None and not ln.get("owner") for ln in e.get("equipment", [])):
+            facts["open"] = {"kind": e["kind"], "date": e["date"], **({"amount": e["amount"]} if e.get("amount") else {})}
+            cites += plain_cites(e["sources"][:1])
+
+    got = max(sum(a["n"] for a in after if a["kind"] in ORDERING), facts.get("next_bought", 0))
+    if facts.get("given") == "vague" or (not known and got > facts.get("n", 0)):
+        outcome = "not_met"
+    elif not known and not facts.get("n"):
+        outcome = "indeterminate" if "open" in facts else "met"
+    else:
+        extra = any(a.get("unnamed") for a in after if a["kind"] in ORDERING)
+        outcome = "partial" if facts.get("others") or extra or facts.get("next_has") else "met"
+    return outcome, facts, plain_cites(cites)
 
 
 # --- what a report covers and leaves out ---------------------------------------

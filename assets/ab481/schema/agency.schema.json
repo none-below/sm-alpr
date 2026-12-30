@@ -358,6 +358,21 @@
         "adopted": {"$ref": "#/$defs/day"},
         "vote": {"type": "string", "description": "As recorded, e.g. '5-0' or '4-1 (Smith no)'."},
         "delegates_amendments_to_resolution": {"type": "boolean"},
+        "promises": {
+          "type": "array",
+          "minItems": 1,
+          "description": "What the ordinance itself says the body will do later, in its own text.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["what", "where"],
+            "properties": {
+              "what": {"enum": ["yearly_vote", "each_type"], "description": "yearly_vote: vote each year on whether to renew it. each_type: decide whether each type of equipment met the standards."},
+              "where": {"type": "string", "description": "The section, as the page should print it."},
+              "source": {"$ref": "#/$defs/id"}, "page": {"type": ["string", "integer"]}, "quote": {"type": "string"}
+            }
+          }
+        },
         "hearings": {
           "type": "array",
           "minItems": 1,
@@ -391,6 +406,37 @@
         "result": {"enum": ["renewed", "not_renewed", "modified"]},
         "vote": {"type": "string"},
         "annual_report": {"$ref": "#/$defs/id", "description": "The report it acted on, if it names one."},
+        "determination": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["says"],
+          "description": "What the vote decided about whether each type met the law's standards. types_named has the types, if it names any.",
+          "properties": {
+            "says": {"enum": ["each_type", "as_a_group", "nothing", "title_only"], "description": "each_type: one sentence that covers every type in the report. as_a_group: the equipment as a whole. nothing: we read the action and it decides nothing about this. title_only: we have only its title."},
+            "source": {"$ref": "#/$defs/id"}, "page": {"type": ["string", "integer"]}, "quote": {"type": "string"}
+          }
+        },
+        "asks": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["for"],
+          "description": "What the staff report asked the body to do.",
+          "properties": {
+            "for": {"enum": ["renew", "continued_use", "approve_report"], "description": "continued_use: approve the report so the equipment can stay in use."},
+            "source": {"$ref": "#/$defs/id"}, "page": {"type": ["string", "integer"]}, "quote": {"type": "string"}
+          }
+        },
+        "vote_records": {
+          "type": "array",
+          "minItems": 2,
+          "description": "Each record's count, when the records of the vote disagree.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["for"],
+            "properties": {"for": {"type": "integer"}, "against": {"type": "integer"}, "source": {"$ref": "#/$defs/id"}, "page": {"type": ["string", "integer"]}, "quote": {"type": "string"}}
+          }
+        },
         "types_named": {"$ref": "#/$defs/listings", "description": "Each type the action names, with action per type in notes."},
         "sources": {"$ref": "#/$defs/cites"},
         "said_by": {"$ref": "#/$defs/said_by"},
@@ -465,6 +511,22 @@
         "community_meeting": {"$ref": "#/$defs/id"},
         "equipment_reported": {"$ref": "#/$defs/listings"},
         "costs": {"type": "array", "items": {"$ref": "#/$defs/cost"}, "description": "Every cost it gives for its drones. An empty list means it was read and gives none. Another document about the same costs adds its own, so the two can be compared."},
+        "seeking": {
+          "type": "array",
+          "minItems": 1,
+          "description": "What it says about getting more drones, when that isn't on an equipment line with a quantity_sought.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "oneOf": [{"required": ["n"]}, {"required": ["given"]}],
+            "properties": {
+              "n": {"type": "integer", "minimum": 0, "description": "How many. 0 when it says none."},
+              "given": {"enum": ["vague", "na", "bought"], "description": "vague: it says there may be more, with no number. na: it says N/A. bought: where the plans belong, it lists drones already bought."},
+              "owner": {"type": "string", "description": "Who wants them, when it isn't the agency."},
+              "source": {"$ref": "#/$defs/id"}, "page": {"type": ["string", "integer"]}, "quote": {"type": "string"}
+            }
+          }
+        },
         "funds": {"type": "array", "items": {"$ref": "#/$defs/fund"}, "description": "Where it says the money for the next year comes from. An empty list means it was read and doesn't say."},
         "bought": {
           "description": "How many drones the report, or the staff report with it, says were bought since the last report. 0 when it says none were. Leave out when it doesn't say.",
@@ -514,6 +576,7 @@
         "date": {"$ref": "#/$defs/date"},
         "says": {"enum": ["has", "plans"], "description": "Whether the record says the agency had this equipment or meant to get it."},
         "covers": {"enum": ["all", "part", "unstated"], "description": "Whether the record says it counts every drone the agency had, only some (one program), or doesn't say."},
+        "outcome": {"enum": ["tabled", "rejected", "withdrawn"], "description": "What the body did with a plan, when it wasn't approved."},
         "total": {"type": "integer", "description": "The record's own total, when it gives one without a list."},
         "equipment": {"$ref": "#/$defs/listings"},
         "sources": {"$ref": "#/$defs/cites"},

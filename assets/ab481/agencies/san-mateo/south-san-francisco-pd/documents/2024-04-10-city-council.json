@@ -35,5 +35,18 @@
       "archive": {"sha256": "64a0cb9b669ad4e3d1ede03f6331f9f45ef3ce2bd51d6a1a95b01a083a5bd0c4", "fetched": "2026-12-27"},
       "notes": "Data from the site, with one line per member."
     }
-  ]
+  ],
+  "says": {
+    "renewal_events": [
+      {
+        "id": "review-2024",
+        "source": "2024-04-10-minutes",
+        "vote_records": [
+          {"for": 2, "against": 2, "source": "2024-04-10-minutes", "page": 5},
+          {"for": 4, "source": "2024-04-10-vote-record"}
+        ],
+        "cites": [{"page": 5}]
+      }
+    ]
+  }
 }

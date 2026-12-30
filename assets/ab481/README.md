@@ -198,6 +198,11 @@ other document that names a model. The findings compare the two.
   the document was read and gives no costs. Leave the field out if nobody has read it for costs, and nothing is scored.
 - `funds`, on an annual report: where it says next year's money comes from. Empty means it doesn't say.
 - `bought`, on an annual report: how many drones it says were bought since the last report, 0 included.
+- `seeking`, on an annual report: what it says about getting more drones when that isn't on an equipment line. `n` is
+  how many (0 for none), or `given` says it was `vague`, `na`, or listed only drones already `bought`.
+- `determination`, on a renewal event: what the vote decided about each type. Also `asks`, what the staff report
+  asked for, and `vote_records`, each record's count when they disagree.
+- `promises`, on an approval event: what the ordinance itself says the body will do each year, and in which section.
 - `payments`, on an equipment event: what a contract costs each year (`first`, `each_year`, `years`), and
   in `also` what else that price pays for.
 - `equipment_counts`: how many the agency said it had or planned at a date, from records
@@ -262,8 +267,12 @@ used or sought is a sighting. The approved lists say what is allowed. Comparing 
 - whether the first report came within a year of the approval, and whether each calendar year after had one
   (decision `annual_timing`);
 - whether each report covers every model on the approved list (decision `report_each_approved_model`);
-- whether each calendar year had a vote to renew. Type a `renewal_vote` only for a vote that didn't renew, such
-  as one that only received the report, or for a year with no vote;
+- whether each calendar year had a vote to renew, or only a vote to approve the report, and whether that vote
+  decided if each model met the standards (from `determination`);
+- whether a year has no report or no vote at all, from the search that looked for one. The finding goes away once
+  one is on file;
+- whether a policy or a report says how many more drones the agency wants, beside what it ordered in the year
+  after (`policy_quantity_sought`, `report_quantity_sought`);
 - whether each line of an annual report names one model and a number, and whether the report
   leaves out equipment other records name;
 - whether a report's drone counts agree with the approved list, the report before it, what was bought
@@ -325,7 +334,7 @@ newer records, so the page can say which models the posted policy names and whic
   looked and found nothing".
 - `met`, `partial`, `not_met` and `indeterminate` must cite evidence. A `not_met` may
   instead rest on a search that closed the record set (below).
-- A missing annual report or renewal vote has no record to point to, so its result
+- A missing annual report or renewal vote has no record to point to, so its result, typed or calculated,
   names the year instead: `"subject": {"year": 2023}`. Only `not_found` and `not_met`
   take a year.
 - `facts` holds only what the file doesn't already record elsewhere: quotes, and

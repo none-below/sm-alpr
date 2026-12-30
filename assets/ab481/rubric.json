@@ -1322,7 +1322,7 @@
         "contract",
         "council_item"
       ],
-      "test": "If an acquisition of the type happened in the year after the report, the report should have named it. If it did not, not_met; the later acquisition is the evidence.",
+      "test": "A number for each model, or that it wants none. A number with no model is partial. So is a report that names some models and leaves out one the agency ordered in the year after. No number, or fewer than it then ordered with no model named, is not_met; the order is the evidence. A price quote or a plan is shown and doesn't change the result.",
       "automation": "assisted",
       "decisions": [
         "type_is_model"

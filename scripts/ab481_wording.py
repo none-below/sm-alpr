@@ -247,7 +247,116 @@ def report_cost(f: dict, names: Names) -> str:
     return " ".join(out)
 
 
+# --- how many more -------------------------------------------------------------
+
+def policy_wants(f: dict, names: Names) -> str:
+    if "wants" in f:
+        return ""
+    if f.get("together"):
+        return f"It gives one number, {f['held']}, for {f['together']} models together, and doesn't say how many more it wants."
+    if f.get("held") is None:
+        return "It gives no number for this model."
+    return f"It says how many {'another agency' if f.get('theirs') else 'the agency'} has, and not how many more it wants."
+
+
+def _order(a: dict, names: Names, body: str) -> str:
+    """An order, price quote or plan from after a report."""
+    what = f"The {'price quote' if a['kind'] == 'quote' else a['kind']} of {us_date(a['date'])}{', the same day,' if a.get('same_day') else ''}"
+    if a.get("unnamed") and a["kind"] != "plan":
+        also = "also " if len(a["models"]) > len(a["unnamed"]) else ""
+        return f"{what} is {also}for {_by_model(a['unnamed'], names)}, which this report doesn't name."
+    known = a["models"] and sum(a["models"].values()) == a["n"]
+    text = f"{what} is for {_by_model(a['models'], names) if known else drones(a['n'])}."
+    return f"{text} The {body} {a['outcome']} it." if a.get("outcome") in ("tabled", "rejected") else text
+
+
+def report_wants(f: dict, names: Names) -> str:
+    who, n, models = f.get("owner", "the agency"), f.get("n"), f.get("models", {})
+    out, extra = [], [*f.get("after", []), *([1] if f.get("next_has") or f.get("open") or f.get("next_bought", 0) > (n or 0) else [])]
+    given = f.get("given")
+    if given == "vague":
+        out.append(f"It says {who} may get more drones, with no number or model.")
+    elif given == "bought":
+        out.append("Where its plans belong, it lists drones already bought.")
+    elif given == "na":
+        out.append("It says “N/A” for more drones.")
+    elif n == 0:
+        out.append(f"It says {who} didn't plan to get more drones." if extra else "")
+    elif not models:
+        out.append(f"It says {who} wanted {n} more drone{'' if n == 1 else 's'}, and names no model.")
+        if f.get("policy_names"):
+            out.append(f"The policy approved that day names the {series(map(names.model, f['policy_names']))}.")
+        if b := f.get("before"):
+            out.append(f"The {b['kind']} of {us_date(b['date'])}, before this report, is for {_by_model(b['models'], names)}.")
+    elif extra:
+        out.append(f"It names {len(models)} models it wanted, {drones(n)} in all." if len(models) > 3 else f"It says {who} wanted {_by_model(models, names)}.")
+    if f.get("next_bought", 0) > sum(a["n"] for a in f.get("after", [])):
+        out.append(f"The next report says {f['next_bought']} were bought.")
+    else:
+        out += [_order(a, names, names.body) for a in f.get("after", [])]
+    if f.get("next_has"):
+        out.append(f"The next report has {_by_model(f['next_has'], names)}, which this one doesn't name.")
+    if o := f.get("open"):
+        out.append(f"On {us_date(o['date'])} the agency accepted a {money(o['amount']) + ' ' if o.get('amount') else ''}{o['kind']} for more drones. "
+                   "The report doesn't mention it, and we don't know what was bought.")
+    return " ".join(x for x in out if x)
+
+
+# --- yearly votes ----------------------------------------------------------------
+
+def missing(f: dict, what: str) -> str:
+    """A year with no report or vote on file."""
+    last = f"The last {what} was on {us_date(f['last'])}. " if f.get("last") else ""
+    return f"{last}We found none in {f['none_in']}, as of {us_date(f['as_of'])}."
+
+
+def on_time(f: dict, names: Names) -> str:
+    if f.get("not_sent"):
+        return f"The report is on the agency's website, but we found no record that it went to the {names.body}."
+    return missing(f, "report") if "none_in" in f else ""
+
+
+def renewal(f: dict, names: Names) -> str:
+    if "none_in" in f:
+        return missing(f, "vote")
+    if f.get("instead") != "report":
+        return ""
+    out = [f"The {names.body} approved the yearly report, and held no vote on renewing the {f['law']}."]
+    if f.get("asks") == "continued_use":
+        out.append("The staff report asked for that “for continued use” of the equipment.")
+    if f.get("where"):
+        out.append(f"The ordinance itself, {f['where']}, calls for a yearly vote on renewing it.")
+    if votes := f.get("votes"):
+        for v in votes:
+            who = "The minutes have" if v["by"] == "minutes" else "The meeting site's own record has"
+            out.append(f"{who} {v['for']} votes for it{' and ' + str(v['against']) + ' against' if v.get('against') else ''}.")
+        out.append(f"The {f['instrument']} has a number, so we count it as passed.")
+    return " ".join(out)
+
+
+def each_type(f: dict, names: Names) -> str:
+    if "none_in" in f:
+        return missing(f, "vote")
+    how = f.get("says")
+    if how == "each_type":
+        return f"The {names.body} said in one sentence that every type in the report complied. It named no model."
+    if how == "as_a_group":
+        return f"The {names.body} said the equipment as a whole met the standards. It named no model."
+    if how == "title_only":
+        asked = " The staff report doesn't ask for a decision on each model." if f.get("asks") == "approve_report" else ""
+        return f"We have only the title of the {f['instrument']}, not its text.{asked}"
+    if how == "nothing":
+        must = f" The ordinance itself, {f['where']}, says it must." if f.get("where") else ""
+        return f"The {names.body} approved the yearly report without deciding whether each model met the standards.{must}"
+    return ""
+
+
 WORDS = {
+    "policy_quantity_sought": policy_wants,
+    "report_quantity_sought": report_wants,
+    "report_on_time": on_time,
+    "renewal_vote": renewal,
+    "renewal_per_type_determination": each_type,
     "policy_fiscal_impact": policy_cost,
     "report_costs": report_cost,
     "report_count_mismatch": count_mismatch,

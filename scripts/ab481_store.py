@@ -93,9 +93,9 @@ YEAR_GRAINS = {"annual_report", "renewal_event"}
 SAYS = tuple(x for x in SECTIONS if x not in ("sources", "meetings", "searches"))
 # Lists of equipment lines, and single cites, that name the document they come from.
 LINE_LISTS = {"equipment", "equipment_listed", "equipment_reported", "equipment_approved", "types_named", "about"}
-CITE_FIELDS = {"complaints", "audits_violations", "response", "bought", "payments"}
+CITE_FIELDS = {"complaints", "audits_violations", "response", "bought", "payments", "determination", "asks"}
 # Facts each document about a thing adds to, so the page can compare what they say.
-ADDED_UP = {"costs", "funds"}
+ADDED_UP = {"costs", "funds", "seeking", "promises", "vote_records"}
 
 
 def county_dir(county: str) -> str:

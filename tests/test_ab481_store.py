@@ -239,18 +239,6 @@ BREAKS = [
     ("not_found on a short window", SEARCH.format("report-2023"),
      lambda f: f["search"]["window"].update(to="2025-06"),
      "window ends before"),
-    ("not_met by absence with a gap in the meeting list", SEARCH.format("renewal-2023"),
-     lambda f: f["search"]["places"][0]["coverage"].update(missing=["2024-03-04"]),
-     "needs a search whose kind lets absence prove it"),
-    ("not_met by absence with an unchecked meeting list", SEARCH.format("renewal-2023"),
-     lambda f: f["search"]["places"][0]["coverage"].pop("checked_against"),
-     "needs a search whose kind lets absence prove it"),
-    ("missing report as not_met with the meeting list unchecked for gaps", SEARCH.format("report-2023"),
-     lambda f: f["search"]["places"][2]["coverage"].pop("checked_against"),
-     "needs a search whose kind lets absence prove it"),
-    ("missing report as not_met with meetings left unsearched", SEARCH.format("report-2023"),
-     lambda f: f["search"]["places"][2]["coverage"].update(searched=90),
-     "needs a search whose kind lets absence prove it"),
     ("not_met by absence for an element absence can't prove", "findings/missing-2023.json",
      lambda f: result(f, "report_posted", year=2023).update(outcome="not_met"),
      "needs a search whose kind lets absence prove it"),
@@ -307,12 +295,44 @@ def test_break_is_caught(tree, what, rel, fn, expect):
 
 
 def test_not_found_needs_a_search_of_that_year(tree):
-    for r in ("report_on_time", "renewal_vote"):  # leave only the finding under test
-        edit(tree, f"{CITY}/findings/missing-2023.json", lambda f: f["results"].remove(result(f, r, year=2023)))
     edit(tree, f"{CITY}/findings/missing-2023.json", lambda f: result(f, "report_posted", year=2023)["subject"].update(year=2022))
     p = tree / CITY / "findings"
     (p / "missing-2023.json").rename(p / "missing-2022.json")
     assert any("not_found needs a search of this element" in e for e in run(tree)), run(tree)
+
+
+def missed(root):
+    """What the city's record says about the years with no report or vote on file."""
+    rec = store.with_findings(store.load_agency(root / CITY), store.load_rubric(root), store.load_equipment(root), store.load_negatives(root))
+    return {(r["element"], r["subject"]["year"]): r for r in rec["results"] if r.get("calculated") and "year" in (r.get("subject") or {})}
+
+
+def test_a_missed_year_comes_from_its_search(tree):
+    got = missed(tree)
+    assert {k: r["outcome"] for k, r in got.items()} == {("report_on_time", 2023): "not_met", ("renewal_vote", 2023): "not_met"}
+    assert got["renewal_vote", 2023]["notes"] == "We found none in 2024, as of 12/1/2026."
+
+
+@pytest.mark.parametrize("sid,element,place,fn", [
+    ("renewal-2023", "renewal_vote", 0, lambda c: c.update(missing=["2024-03-04"])),  # a gap in the meeting list
+    ("renewal-2023", "renewal_vote", 0, lambda c: c.pop("checked_against")),          # or nobody looked for one
+    ("report-2023", "report_on_time", 2, lambda c: c.pop("checked_against")),
+    ("report-2023", "report_on_time", 2, lambda c: c.update(searched=90)),
+])
+def test_a_search_with_a_hole_proves_no_missed_year(tree, sid, element, place, fn):
+    edit(tree, f"{CITY}/{SEARCH.format(sid)}", lambda f: fn(f["search"]["places"][place]["coverage"]))
+    assert run(tree) == []
+    assert missed(tree)[element, 2023]["outcome"] == "not_found"
+
+
+def test_a_vote_that_turns_up_ends_the_missed_year(tree):
+    old = json.loads((tree / CITY / RENEWAL_MEETING).read_text())
+    text = json.dumps(old).replace("2025-04-21", "2024-04-22").replace("renew-2025", "renew-2024").replace("report-cy2024", "report-cy2023")
+    doc = json.loads(text)
+    doc["says"] = {"renewal_events": [{"id": "renew-2024", "meeting": "2024-04-22-city-council", "instrument": "resolution", "result": "renewed",
+                                       **({"source": doc["documents"][0]["id"]} if len(doc.get("documents", [])) > 1 else {}), "cites": [{"page": 1}]}]}
+    (tree / CITY / "documents/2024-04-22-city-council.json").write_text(json.dumps(doc))
+    assert ("renewal_vote", 2023) not in missed(tree)
 
 
 def test_contract_city_needs_its_agency(tree):

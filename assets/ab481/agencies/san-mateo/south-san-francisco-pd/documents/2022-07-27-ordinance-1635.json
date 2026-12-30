@@ -15,6 +15,10 @@
     "approval_events": [
       {
         "id": "approve-2022",
+        "promises": [
+          {"what": "yearly_vote", "where": "section 4", "quote": "The City Council shall vote by resolution on whether to renew this ordinance"},
+          {"what": "each_type", "where": "section 4", "quote": "whether each type of military equipment identified in that report has complied with the standards for approval"}
+        ],
         "kind": "initial",
         "policy_version": "p709-2022",
         "instrument": "ordinance",

@@ -18,7 +18,7 @@
         "date": "2025-03-17",
         "date_basis": "scheduled",
         "counterparty": "San Mateo Police Activities League",
-        "equipment": [{"as_written": "two UAS devices", "type": null, "quantity": 2, "page": 96}],
+        "equipment": [{"as_written": "two UAS devices", "type": null, "owner": "the San Mateo Police Activities League", "quantity": 2, "page": 96}],
         "cites": [
           {
             "page": 96,
@@ -31,6 +31,10 @@
     "annual_reports": [
       {
         "id": "report-cy2024",
+        "bought": {"n": 17, "page": 96, "quote": "The Police Department acquired seventeen unmanned aerial system (UAS) devices in 2024, largely as part of the effort to stand up the Real Time Information Center."},
+        "seeking": [
+          {"n": 0, "page": 96, "quote": "the Police Department does not have any plans to acquire additional military equipment"}
+        ],
         "complaints": {"page": 96, "quote": "no complaints related to military equipment were received by the Police Department"},
         "audits_violations": {
           "page": 96,
