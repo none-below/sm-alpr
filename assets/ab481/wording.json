@@ -96,6 +96,20 @@
         "general": {"says": "has the department's general steps, and doesn't mention military equipment", "ok": false, "gap": "the page doesn't mention military equipment"}
       }}
     },
+    "ordinance_exigent_bypass": {
+      "clause": {
+        "before": {"label": "State law", "says": "the {body} has to approve equipment before the agency gets, borrows or uses it. There is no exception for emergencies."},
+        "label": "This ordinance", "values": {
+          "yes": {
+            "says": "in an emergency, police can get, borrow or use equipment without following its rules. It's a local law, so that holds whatever the policy says.",
+            "ok": false, "gap": "skips the {body}'s approval in an emergency, which state law doesn't allow"
+          },
+          "no": {"says": "makes no exception for emergencies", "ok": true}
+        }
+      },
+      "where": {"label": "Where it says so", "words": true},
+      "tell_within": {"label": "Telling the {body}", "count": ["at once", "within a day of when the emergency starts", "within {n} days of when the emergency starts"]}
+    },
     "exigent_bypass_clause": {
       "clause": {
         "before": {"label": "State law", "says": "the {body} has to approve equipment before the agency gets, borrows or uses it. There is no exception for emergencies."},
@@ -108,7 +122,6 @@
         }
       },
       "section": {"label": "Where it says so", "says": "section {words}", "words": true},
-      "ordinance": {"label": "The agency's ordinance", "says": "makes an exception for emergencies, {words}", "words": true},
       "tell_within": {"label": "Telling the {body}", "count": ["at once", "within a day of when the emergency starts", "within {n} days of when the emergency starts"]}
     },
     "no_complaints_no_channel": {

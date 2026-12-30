@@ -4,28 +4,30 @@
     {
       "element": "approval_by_ordinance",
       "subject": {"id": "approve-2022"},
-      "outcome": "incorrect",
-      "facts": {"instrument": {"text": "by a motion on the policy itself", "right": false, "gap": "a motion, not an ordinance"}},
-      "also": [
-        {
-          "about": "The ordinance",
-          "text": "was adopted 56 days later. It sets the rules for approving a policy, and doesn't name or attach this one."
-        }
-      ],
+      "facts": {"rules_ordinance": {"number": "1909", "on": "2022-04-26", "says_by": "resolution"}},
       "evidence": [
-        {"source": "2022-03-01-minutes", "page": 1, "quote": "to approve the Military Equipment Use Policy"},
-        {"source": "2022-04-26-ordinance-1909", "page": 334, "quote": "by a resolution adopting a Military Equipment Use Policy (MEUP) at a regular meeting of the City Council"},
-        {"source": "2022-04-26-minutes", "page": 2}
+        {
+          "source": "2022-03-01-staff-policy",
+          "page": 118,
+          "line": "instrument",
+          "quote": "Staff has drafted the attached Military Equipment Use Policy, as required by law, for City Council to consider adopting by motion."
+        },
+        {
+          "source": "2022-04-26-ordinance-1909",
+          "page": 334,
+          "line": "rules_ordinance",
+          "quote": "The San Bruno Police Department shall obtain approval of the City Council, by a resolution adopting a Military Equipment Use Policy (MEUP) at a regular meeting of the City Council"
+        },
+        {"source": "2022-04-26-minutes", "page": 2, "line": "rules_ordinance"}
       ],
-      "overrides": "met",
-      "checked": "2026-12-27"
+      "checked": "2026-12-30"
     },
     {
       "element": "approval_regular_meeting",
       "subject": {"id": "approve-2022"},
-      "also": [{"about": "The clerk's certificate", "text": "calls both meetings regular"}],
+      "also": [{"about": "The clerk's certificate", "text": "calls the 3/1/2022 meeting regular. Its minutes say special."}],
       "evidence": [{"source": "2022-04-26-ordinance-1909", "page": 337}],
-      "checked": "2026-12-27"
+      "checked": "2026-12-30"
     }
   ]
 }

@@ -894,11 +894,11 @@
     let last = "";
     const tabled = bad.filter((r) => r.facts && r.facts.owners).pop();
     // The figures: once if every finding here has the same ones, else the newest report's.
-    const tables = bad.filter((r) => r.rows), latest = tables[tables.length - 1];
-    const same = tables.every((r) => JSON.stringify(r.rows) === JSON.stringify(latest.rows));
+    const tables = bad.filter((r) => r.rows && !(r.facts || {}).unlisted), latest = tables[tables.length - 1];
+    const same = latest && tables.every((r) => JSON.stringify(r.rows) === JSON.stringify(latest.rows));
     // Votes and policies are few, and each says its own thing. Yearly reports repeat, so the newest will do.
     const own = ["approval_event", "policy_version"].includes(el.grain);
-    const figures = (of) => (own ? of.filter((r, n) => r.rows && of.findIndex((x) => JSON.stringify(x.rows) === JSON.stringify(r.rows)) === n).map((r, n, all) => rowsTable(r, all.length > 1 ? subjectName(r) : "")).join("") : !of.includes(latest) ? "" : same ? rowsTable(latest) : (latest.subject || {}).id ? rowsTable(latest, of.length > 1 ? subjectName(latest) : "") : "");
+    const figures = (of) => (own ? of.filter((r, n) => r.rows && of.findIndex((x) => JSON.stringify(x.rows) === JSON.stringify(r.rows)) === n).map((r, n, all) => rowsTable(r, all.length > 1 ? subjectName(r) : "")).join("") : !latest || !of.includes(latest) ? "" : same ? rowsTable(latest) : (latest.subject || {}).id ? rowsTable(latest, of.length > 1 ? subjectName(latest) : "") : "");
     // Three notes at most. The rest are named, with the evidence one click away.
     const shown = [...groups.values()], rest = shown.length > 4 ? shown.splice(3) : [];
     // Models the policy leaves out have nothing here either. Without them it would look like the rest are covered.

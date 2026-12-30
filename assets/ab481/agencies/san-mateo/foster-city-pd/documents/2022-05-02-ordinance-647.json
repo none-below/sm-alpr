@@ -45,6 +45,13 @@
   },
   "readings": [
     {
+      "element": "ordinance_exigent_bypass",
+      "outcome": "not_met",
+      "facts": {"clause": "no"},
+      "evidence": [{"page": 31}, {"page": 32}],
+      "checked": "2026-12-30"
+    },
+    {
       "element": "agency_covered",
       "outcome": "met",
       "facts": {"kind": "city_pd"},

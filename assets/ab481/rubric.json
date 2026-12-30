@@ -130,9 +130,19 @@
       "status": "proposed"
     },
     {
+      "id": "new_model_new_policy",
+      "question": "Does a policy approved earlier count as the approved policy for a model the agency gets later?",
+      "decision": "No. § 7070(d) defines a military equipment use policy as a document that addresses, at a minimum, 'a description of each type of military equipment', and § 7070(f) makes each manufacturer model number a type. A document that doesn't describe a model isn't a policy for it, and once the agency has that model the document no longer describes each type it has. § 7071(a)(1) asks for an ordinance adopting such a policy before the model is acquired. This is our reading of the text, and the page says so. An agency could answer that the earlier approval still stands for the models it does describe, so those stay met on policy_approved.",
+      "basis": [
+        "gov-7070",
+        "gov-7071"
+      ],
+      "status": "decided"
+    },
+    {
       "id": "exigent_clause",
       "question": "How to score a policy clause (common in the Lexipol template) letting the chief acquire, borrow or use military equipment without prior approval in 'exigent circumstances'?",
-      "decision": "As a flag on the policy (exigent_bypass_clause), not a requirement failure by itself: the statute has no exigency exception, but a clause is not an act. Any actual acquisition or use under such a clause is scored on the acquisition and use elements like any other unapproved act.",
+      "decision": "As a flag on the policy (exigent_bypass_clause), or on the ordinance when it is in the ordinance's own text (ordinance_exigent_bypass), not a requirement failure by itself: the statute has no exigency exception, but a clause is not an act. Any actual acquisition or use under such a clause is scored on the acquisition and use elements like any other unapproved act.",
       "basis": [
         "gov-7071",
         "afsc-2022-equipped-for-war"
@@ -756,6 +766,32 @@
         "approval_date",
         "day_180",
         "uses_after_day_180 (count, sources)"
+      ]
+    },
+    {
+      "id": "policy_covers_new_models",
+      "label": "Does the approved policy still describe every model?",
+      "explain": "The law defines a policy as a document that describes each type of equipment, and each model is its own type. So a policy approved earlier isn't a policy for a drone it doesn't describe. As we read it, once the agency gets a new model, the old policy no longer meets the law's definition for what the agency has. It takes a policy that describes the new model, approved before the agency gets it.",
+      "group": "policy",
+      "tier": "requirement",
+      "cite": "§ 7071(a)(1); § 7070(d)(1), (f)",
+      "owner": "agency",
+      "grain": "approval_event",
+      "requirement": "Until the next approval, the approved policy describes every model the agency has or gets.",
+      "evidence": [
+        "policy",
+        "contract",
+        "annual_report"
+      ],
+      "test": "List the models of the agency's own that each record shows it had or bought while this was the approved policy. Any the policy doesn't list ends its fit with § 7070(d), from the day the agency got it. Models it only asked about or wanted don't count.",
+      "automation": "auto",
+      "decisions": [
+        "type_is_model",
+        "new_model_new_policy"
+      ],
+      "records": [
+        "models listed",
+        "per later model: date, how it was obtained, source"
       ]
     },
     {
@@ -1458,6 +1494,29 @@
       "records": [
         "date",
         "what differs"
+      ]
+    },
+    {
+      "id": "ordinance_exigent_bypass",
+      "label": "The local ordinance allows what state law doesn't",
+      "explain": "State law says the {body} has to approve equipment before the agency gets, borrows or uses it, with no exception for emergencies. Some local ordinances make one anyway. An ordinance is a local law, so it holds whatever the policy says.",
+      "group": "flags",
+      "tier": "flag",
+      "cite": "§ 7071(a)(1)",
+      "owner": "governing_body",
+      "grain": "agency",
+      "requirement": "The local ordinance itself, not a policy it attaches, lets the agency acquire, borrow or use military equipment without prior governing-body approval in an emergency. The statute has no such exception.",
+      "evidence": [
+        "ordinance"
+      ],
+      "test": "Read the ordinance's own text and quote the clause. A clause that is only in the policy the ordinance attaches is scored on exigent_bypass_clause.",
+      "automation": "manual",
+      "decisions": [
+        "exigent_clause"
+      ],
+      "records": [
+        "present: yes | no",
+        "quote and page"
       ]
     },
     {

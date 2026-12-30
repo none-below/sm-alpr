@@ -56,6 +56,20 @@
       "checked": "2026-12-27"
     },
     {
+      "element": "ordinance_exigent_bypass",
+      "outcome": "met",
+      "facts": {"clause": "yes", "where": "§ 9.56.040 (Ordinance 1458)", "tell_within": 30},
+      "evidence": [
+        {
+          "page": 150,
+          "line": "clause",
+          "quote": "Notwithstanding the provisions of this Chapter, the Police Department may acquire, borrow and/or use Military Equipment in Exigent Circumstances without following the requirements of this code."
+        },
+        {"page": 150, "line": "where"}
+      ],
+      "checked": "2026-12-30"
+    },
+    {
       "element": "approval_findings",
       "subject": {"id": "approve-2022"},
       "outcome": "not_met",

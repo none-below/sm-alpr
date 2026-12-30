@@ -1,0 +1,27 @@
+{
+  "schema": "ab481-findings/1",
+  "results": [
+    {
+      "element": "approval_by_ordinance",
+      "subject": {"id": "approve-2022"},
+      "outcome": "indeterminate",
+      "overrides": "met",
+      "facts": {"rules_ordinance": {"number": "1458", "on": "2022-05-23", "says_by": "motion", "staff_says_adopts": true}},
+      "evidence": [
+        {
+          "source": "2022-05-23-ordinance-1458",
+          "page": 149,
+          "line": "rules_ordinance",
+          "quote": "The Daly City Police Department shall obtain approval of the City Council, by a motion adopting a Military Equipment Use Policy at a regular meeting of the City Council"
+        },
+        {
+          "source": "2022-05-09-staff-policy",
+          "page": 158,
+          "line": "rules_ordinance",
+          "quote": "the ordinance (Chapter 9.56 – Attachment #2), which would adopt the Military Equipment Policy (Attachment #3) for the Police Department"
+        }
+      ],
+      "checked": "2026-12-30"
+    }
+  ]
+}

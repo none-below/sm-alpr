@@ -13,6 +13,8 @@ nothing here is ever stored:
   equipment_in_scope          every model seen, with the first record of it
   policy_approved             each model seen, against the approved lists
   policy_* (per model)        a model in no adopted policy has none of its items
+  policy_covers_new_models    each approved policy, against the models the agency got
+                              while it was in force
   acquisition_after_approval  each request, quote or purchase, against the date
                               its models were approved
   use_within_approval         flights by models nobody had approved
@@ -82,6 +84,7 @@ def resting(entries) -> dict:
     known = {e["basis"] for e in entries if e.get("basis")}
     return {"basis": CLAIM if CLAIM in known else RECORD} if known else {}
 # What says only that the agency wants it: a report's or a plan's wish, or asking for a price.
+HELD = HOLDING | ORDERING | {"report"}
 WANTING = {"sought", "plans", "quote", "rfp", "2576a_request", "grant", "proposal_response", "canceled_order"}
 # What a yearly search can show was missed (negatives.json, absence_elements).
 YEARLY_DUTY = {"renewal_vote", "renewal_per_type_determination", "report_on_time"}
@@ -514,6 +517,33 @@ def calculate(rec: dict, *, rubric: dict, catalog: dict, grades: dict, peers: di
                 for m in unlisted:
                     add(el["id"], {"type": m}, "not_met", lists or policies[0]["sources"],
                         facts={"unlisted": True, **({"class_wide": wide} if wide else {})})
+
+    # A policy describes each type (§ 7070(d)(1)), so it stops being the policy for what the agency has on the
+    # day the agency gets a model it leaves out.
+    votes, texts = adopted_events(rec), {p["id"]: p for p in rec.get("policy_versions", [])}
+    had = [s for s in seen if s["what"] in HELD and not s.get("owner") and len(s["models"]) == 1 and ruled.get(s["models"][0], "met") in ("met", "not_met")]
+    for a, after in zip(votes, [*votes[1:], None]):
+        until, text = after["adopted"] if after else date.max.isoformat(), texts.get(a.get("policy_version"))
+        describes = {m for m, _ in policy_list(rec, a["adopted"])}
+        mine = {}  # model -> the first record of it from this policy's time
+        for s in had:
+            # What it bought before the vote is still its own, though no later record may name it.
+            if (last_day(s["date"]) >= a["adopted"] or s["what"] in ORDERING) and first_day(s["date"]) < until and (after or searched("policy_approved", s["date"])):
+                mine.setdefault(s["models"][0], s)
+        out_of_it = {m: s for m, s in mine.items() if m not in describes}
+        if not mine or not text:
+            continue
+        before = [m for m in out_of_it if any(s["models"] == [m] and last_day(s["date"]) < a["adopted"] for s in had)]
+        new: dict[tuple, list] = {}
+        for m, s in out_of_it.items():
+            if m not in before:
+                new.setdefault((s["date"], s["what"], s["cite"]["source"]), []).append(m)
+        add("policy_covers_new_models", {"id": a["id"]}, "not_met" if out_of_it else "met",
+            [cite_of(text["equipment_listed"][0], text["sources"]) if text.get("equipment_listed") else text["sources"][0]],
+            searches=[] if after or not out_of_it else searched("policy_approved", max(s["date"] for s in out_of_it.values())),
+            facts={"listed": [m for m in catalog if m in describes], **({"until": until} if after else {}),
+                   **({"had": before, "had_in": plain_cites(out_of_it[m]["cite"] for m in before)} if before else {}),
+                   "later": [{"on": on, "how": how, "models": ms, "cite": plain(out_of_it[ms[0]]["cite"])} for (on, how, _), ms in sorted(new.items())]})
 
     def standing(m: str, start: str, end: str, element: str, owner: str | None = None):
         """True: approved by `start`. False: not approved by `end`. UNSETTLED: only on one

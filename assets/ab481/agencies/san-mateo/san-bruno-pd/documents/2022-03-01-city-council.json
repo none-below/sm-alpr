@@ -26,5 +26,31 @@
       "url": "https://www.sanbruno.ca.gov/AgendaCenter/ViewFile/Minutes/_03012022-1527",
       "archive": {"sha256": "1f53639c0c8f90680053c88127229ee3d3be3281d0a19151aa73f13aa2029622", "fetched": "2026-12-27"}
     }
-  ]
+  ],
+  "says": {
+    "approval_events": [
+      {
+        "id": "approve-2022",
+        "kind": "initial",
+        "policy_version": "p-2022",
+        "adopted": "2022-03-01",
+        "instrument": "motion",
+        "vote": "4-0 (Mason abstained)",
+        "hearings": [{"meeting": "2022-03-01-city-council", "item": "4b", "action": "adopted"}],
+        "posted": [
+          {
+            "on": "2022-01-26",
+            "how": "agency_says",
+            "source": "2022-03-01-staff-policy",
+            "page": 114,
+            "quote": "to its public website, on January 26, 2022"
+          },
+          {"on": "2022-01-29", "how": "saved_copy", "source": "2022-01-29-page-530"},
+          {"on": "2022-02-22", "how": "file_made", "source": "2022-02-22-draft-policy-posted", "page": 1}
+        ],
+        "cites": [{"page": 1, "quote": "to approve the Military Equipment Use Policy"}],
+        "notes": "The ordinance introduced the same night and adopted on 4/26/2022 (No. 1909) sets rules for approving a policy. It doesn't approve, name or attach one, and the policy wasn't voted on again, so the approval is this motion."
+      }
+    ]
+  }
 }

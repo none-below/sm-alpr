@@ -281,6 +281,49 @@ def test_a_purchase_is_held_to_the_policy_of_its_day():
     assert table(rec, "acquisition_after_approval", "buy")[1]["Policy in force"] == "Policy 9, approved 5/2/2022 or Policy 9, approved 6/10/2024"
 
 
+def test_an_old_policy_is_not_a_policy_for_a_new_drone():
+    """§ 7070(d)(1): a policy describes each type. So the approved one stops fitting on the day the agency gets a
+    model it leaves out."""
+    def fits(events, vote="ok", **kw):
+        r = calc(record(events, **kw)).get(("policy_covers_new_models", vote))
+        return r and (r["outcome"], [(x["on"], x["models"]) for x in r["facts"].get("later", [])], r["facts"].get("had", []))
+    assert fits([]) is None  # nothing says what it has
+    assert fits([event("2023-01-01", line("a"))]) == ("met", [], [])
+    late = [event("2024-10-21", line("b"), eid="two"), event("2023-03-20", line("a"), line("b"), line("c"), eid="one")]
+    assert fits(late) == ("not_met", [("2023-03-20", ["b", "c"])], [])
+    r = calc(record(late))["policy_covers_new_models", "ok"]
+    assert r["gaps"] == ["hasn't described every model the agency has since 3/20/2023"]
+    assert "3/20/2023: bought the Acme B and Acme C. Not described." in shown(r) and "a policy approved earlier isn't a policy for it" in shown(r)
+    # A quote or a canceled order isn't getting it, and another agency's drone isn't its own.
+    for e in (event("2023-01-01", line("b"), kind="quote"), {**event("2023-01-01", line("b")), "canceled": "2023-02-01"}, event("2023-01-01", line("b", owner="Bay PD"))):
+        assert fits([e, event("2023-01-02", line("a"), eid="own")]) == ("met", [], []), e
+    # No search reaches that far, so there may be a newer policy.
+    assert fits([event("2026-12-20", line("b"))]) is None
+    # A new policy that describes it ends the gap. One that doesn't starts out with it.
+    for listed, want in (([line("a"), line("b")], ("met", [], [])), ([line("a")], ("not_met", [], ["b"]))):
+        rec = record([event("2023-03-20", line("b"))])
+        rec["policy_versions"].append({"id": "p2", "stage": "adopted", "supersedes": "p", "sources": [{"source": "ordinance"}],
+                                       "equipment_listed": [{**ln, "source": "ordinance", "page": 9} for ln in listed]})
+        rec["approval_events"].append({"id": "ok2", "adopted": "2024-06-10", "policy_version": "p2", "instrument": "ordinance", "sources": [{"source": "ordinance"}]})
+        old, new = (calc(rec)["policy_covers_new_models", v] for v in ("ok", "ok2"))
+        assert old["outcome"] == "not_met" and old["facts"]["until"] == "2024-06-10"
+        assert (new["outcome"], new["facts"]["later"] if "later" in new["facts"] else [], new["facts"].get("had", [])) == want
+
+
+def test_an_ordinance_that_only_sets_rules_approves_nothing():
+    rules = {"number": "9", "on": "2022-04-26", "says_by": "resolution"}
+    quote = {"source": "ordinance", "page": 3, "line": "rules_ordinance", "quote": "by a resolution"}
+    by = lambda how, outcome, **more: worded({"element": "approval_by_ordinance", "outcome": outcome, "evidence": [quote],
+                                              "facts": {"instrument": how, "number": "9", "rules_ordinance": {**rules, **more}}}, NAMES)
+    motion = by("motion", "incorrect")
+    assert "so it isn't a late approval" in shown(motion) and motion["gaps"] == ["a motion, not an ordinance"] and not disagrees(motion)
+    assert next(x for x in motion["rows"] if x["label"] == "Ordinance 9, 4/26/2022")["cites"] == [{"source": "ordinance", "page": 3, "quote": "by a resolution"}]
+    # The only vote was on it, and staff said it would adopt the policy.
+    only = by("ordinance", "indeterminate", staff_says_adopts=True)
+    assert only["rows"][0]["ok"] == "unclear" and "said it would adopt the policy" in shown(only) and not disagrees(only)
+    assert not any("key" in x for r in (motion, only) for x in r["rows"])
+
+
 def decided(rec, **facts):
     """The finding on a vote's decisions, as the page gets it."""
     reading = {"element": "approval_findings", "subject": {"id": "ok"}, "outcome": "met", "checked": "2026-12-01",
@@ -1029,7 +1072,7 @@ def test_whether_a_vote_decided_on_each_model(says, named, want):
 
 # Words a person typed on a finding: odd cases ({"text": ...}) and extra lines (`also`). They can't
 # follow a new document, so a fact the map knows is better. Raise this only for a real oddity.
-MOST_TYPED = {"odd": 10, "also": 61}
+MOST_TYPED = {"odd": 9, "also": 60}
 
 
 def test_findings_are_facts_not_sentences():

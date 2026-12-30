@@ -220,18 +220,55 @@ def flown(f: dict, names: Names) -> tuple[list[dict], list[str]]:
     return rows, gaps
 
 
+ORDINANCES = ("ordinance", "urgency_ordinance")
+
+
 def instrument(f: dict, names: Names) -> tuple[list[dict], list[str]]:
-    how, label, gaps = f["instrument"], "How it was approved", []
-    if odd(how):
+    how, label, gaps, rules = f["instrument"], "How it was approved", [], f.get("rules_ordinance")
+    if rules and how in ORDINANCES:
+        rows = [_row(label, f"the only vote was on ordinance {f['number']}, and its text approves no policy", "unclear")]
+    elif odd(how):
         rows, gaps = [told(label, how)], [how["gap"]] if "gap" in how else []
-    elif how in ("ordinance", "urgency_ordinance"):
+    elif how in ORDINANCES:
         rows = [_row(label, f"by {how.replace('_', ' ')}{' ' + f['number'] if f.get('number') else ''}", True)]
     elif how == "unknown":
         rows = [_row(label, "we don't know", "unclear")]
     else:
         rows, gaps = [_row(label, f"by {how.replace('_', ' ')}{' ' + f['number'] if f.get('number') else ''}", False)], [f"a {how.replace('_', ' ')}, not an ordinance"]
+    if rules:
+        # An ordinance that says how a policy gets approved isn't one that approves a policy.
+        rows.append({**_row(f"Ordinance {rules['number']}, {us_date(rules['on'])}", "sets the rules for approving a policy. It doesn't approve, name or attach one"
+                            + (", so it isn't a late approval." if how not in ORDINANCES else ".")
+                            + (" The staff report said it would adopt the policy." if rules.get("staff_says_adopts") else ""),
+                            None if how in ORDINANCES else False), "key": "rules_ordinance"})
+        rows.append(_row("What it asks for", f"approval by a {rules['says_by']}. State law says by an ordinance."))
+    rows[0]["key"] = "instrument"
     if f.get("now_posted"):
         rows.append(_row("On the website now", "a different version, with no vote that we found"))
+    return rows, gaps
+
+
+HOW_GOT = {"contract": "bought", "purchase": "bought", "donation": "was given", "delivery": "received", "trial": "tried out", "demo": "tried out",
+       "loan": "borrowed", "lease": "leased"}
+
+
+def still_describes(f: dict, names: Names) -> tuple[list[dict], list[str]]:
+    """An approved policy beside each model the agency got while it was in force."""
+    rows = [_row("The law's definition", "a policy describes each type of equipment, and each model is its own type"),
+            _row("So for a new drone", "a policy approved earlier isn't a policy for it. It takes one that describes the new model, approved before the agency gets it."),
+            _row("This policy describes", all_of(f["listed"], names) if f["listed"] else "no model by name")]
+    gaps = []
+    if f.get("had"):
+        rows.append({**_row("Already had or had bought", f"the {all_of(f['had'], names)}. Not described.", False), "cites": f["had_in"]})
+        gaps.append("never described every model the agency had")
+    for x in f.get("later", []):
+        what = f"the {all_of(x['models'], names)}"
+        rows.append({**_row(us_date(x["on"]), f"{HOW_GOT[x['how']]} {what}. Not described." if x["how"] in HOW_GOT else
+                            f"{'its yearly report first lists ' if x['how'] == 'report' else 'its records first show '}{what}. Not described.", False), "cites": [x["cite"]]})
+    if f.get("later") and not gaps:
+        gaps.append(f"hasn't described every model the agency has since {us_date(f['later'][0]['on'])}")
+    if not gaps:
+        rows.append(_row("Models it had by the next vote" if f.get("until") else "Models it has", "all described", True))
     return rows, gaps
 
 
@@ -827,6 +864,7 @@ TABLES = {
     "acquisition_after_approval": bought_after,
     "use_within_approval": flown,
     "approval_by_ordinance": instrument,
+    "policy_covers_new_models": still_describes,
     "posted_policy_not_approved": no_vote_on_it,
     "policy_quantity_sought": policy_wants,
     "report_quantity_sought": report_wants,
@@ -848,7 +886,7 @@ TABLES = {
 }
 # Outcomes that have gaps to name. For a flag, that is when it is raised.
 SHORT = {"partial", "incorrect", "not_met"}
-FLAGS = {"exigent_bypass_clause", "no_complaints_no_channel", "open_ended_uses", "posted_only_in_packet",
+FLAGS = {"exigent_bypass_clause", "ordinance_exigent_bypass", "no_complaints_no_channel", "open_ended_uses", "posted_only_in_packet",
          "posted_policy_not_approved", "prior_use_finding_unsupported", "report_count_mismatch"}
 
 
@@ -863,6 +901,9 @@ def worded(r: dict, names: Names) -> dict:
         rows, gaps = TABLES[el](f, names)
     elif f and el in TYPED:
         rows, gaps = typed_lines(el, f, names, r.get("evidence", []))
+    # A calculated line takes the words that are for it, as a typed one does (typed_lines).
+    said = lambda key: [{k: v for k, v in c.items() if k != "line"} for c in r.get("evidence", []) if c.get("line") == key]
+    rows = [{**{k: v for k, v in x.items() if k != "key"}, **({"cites": c} if (c := said(x["key"])) else {})} if "key" in x else x for x in rows]
     rows = rows + [told(x["about"], x) for x in also]
     gaps = gaps + [x["gap"] for x in also if "gap" in x]
     return {**r, **({"rows": rows} if rows else {}), **({"gaps": gaps} if gaps and (r["outcome"] in SHORT) != (el in FLAGS) else {})}
