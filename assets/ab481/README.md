@@ -206,7 +206,7 @@ other document that names a model. The findings compare the two.
 - `payments`, on an equipment event: what a contract costs each year (`first`, `each_year`, `years`), and
   in `also` what else that price pays for.
 - `equipment_counts`: how many the agency said it had or planned at a date, from records
-  other than its annual reports, with whether the count covers everything.
+  other than its annual reports, with whether the count covers everything. A plan can have no number.
 - `equipment_units`: single pieces of equipment, with room for serial numbers, FAA
   registrations and call signs as they turn up.
 - `equipment_events`: quotes, grants, donations, purchases, trials, deliveries,

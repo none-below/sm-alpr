@@ -803,6 +803,13 @@ def test_an_order_that_turns_up_changes_the_sentence():
     assert after == ("not_met", "It says the agency didn't plan to get more drones. The purchase of 6/1/2025 is for 2 of the Acme C.")
 
 
+def test_a_plan_it_spoke_of_before_a_report_that_says_none():
+    told = {"id": "q", "date": "2025-01-08", "says": "plans", "covers": "unstated", "sources": [{"source": "video", "page": "0:53:09"}]}
+    outcome_, text = plans([line("a", 1)], [{"n": 0}], equipment_counts=[told])
+    assert outcome_ == "met"  # it bought none
+    assert text.endswith("On 1/8/2025, before this report, it had told the City Council it was looking at more.")
+
+
 def test_the_next_reports_own_number_counts():
     later = count_report(2025, line("a", 1), bought={"n": 17, "source": "report-2025", "quote": "seventeen"})
     assert plans([line("a", 1)], [{"n": 3}], later=later) == \

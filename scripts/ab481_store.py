@@ -520,7 +520,7 @@ def check_agency(
 
     for q in rec.get("equipment_counts", []):
         w = f"equipment_count {q['id']}"
-        if "total" not in q and not q.get("equipment"):
+        if "total" not in q and not q.get("equipment") and q["says"] != "plans":
             c.err(f"{w}: give the record's total, its equipment list, or both")
         listings(q.get("equipment"), w)
         cites(q["sources"], w)

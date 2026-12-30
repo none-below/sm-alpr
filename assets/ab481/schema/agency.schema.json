@@ -576,7 +576,6 @@
         "date": {"$ref": "#/$defs/date"},
         "says": {"enum": ["has", "plans"], "description": "Whether the record says the agency had this equipment or meant to get it."},
         "covers": {"enum": ["all", "part", "unstated"], "description": "Whether the record says it counts every drone the agency had, only some (one program), or doesn't say."},
-        "outcome": {"enum": ["tabled", "rejected", "withdrawn"], "description": "What the body did with a plan, when it wasn't approved."},
         "total": {"type": "integer", "description": "The record's own total, when it gives one without a list."},
         "equipment": {"$ref": "#/$defs/listings"},
         "sources": {"$ref": "#/$defs/cites"},

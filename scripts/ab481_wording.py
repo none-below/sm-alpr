@@ -267,12 +267,12 @@ def _order(a: dict, names: Names, body: str) -> str:
         return f"{what} is {also}for {_by_model(a['unnamed'], names)}, which this report doesn't name."
     known = a["models"] and sum(a["models"].values()) == a["n"]
     text = f"{what} is for {_by_model(a['models'], names) if known else drones(a['n'])}."
-    return f"{text} The {body} {a['outcome']} it." if a.get("outcome") in ("tabled", "rejected") else text
+    return f"{text} The item was {a['action']}, with no vote." if a.get("action") else text
 
 
 def report_wants(f: dict, names: Names) -> str:
     who, n, models = f.get("owner", "the agency"), f.get("n"), f.get("models", {})
-    out, extra = [], [*f.get("after", []), *([1] if f.get("next_has") or f.get("open") or f.get("next_bought", 0) > (n or 0) else [])]
+    out, extra = [], [*f.get("after", []), *([1] if f.get("next_has") or f.get("open") or f.get("told") or f.get("next_bought", 0) > (n or 0) else [])]
     given = f.get("given")
     if given == "vague":
         out.append(f"It says {who} may get more drones, with no number or model.")
@@ -290,6 +290,8 @@ def report_wants(f: dict, names: Names) -> str:
             out.append(f"The {b['kind']} of {us_date(b['date'])}, before this report, is for {_by_model(b['models'], names)}.")
     elif extra:
         out.append(f"It names {len(models)} models it wanted, {drones(n)} in all." if len(models) > 3 else f"It says {who} wanted {_by_model(models, names)}.")
+    if f.get("told"):
+        out.append(f"On {us_date(f['told'])}, before this report, it had told the {names.body} it was looking at more.")
     if f.get("next_bought", 0) > sum(a["n"] for a in f.get("after", [])):
         out.append(f"The next report says {f['next_bought']} were bought.")
     else:

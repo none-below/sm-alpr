@@ -1097,6 +1097,12 @@ def drones_in(lines, catalog: dict) -> tuple[int, dict]:
     return n, models
 
 
+def no_vote(rec: dict) -> dict[str, str]:
+    """Document -> what became of the agenda item it was filed under, when that never came to a vote."""
+    return {s: it["action"] for m in rec.get("meetings", []) for it in m.get("items", []) if "action" in it
+            for s in it.get("sources", [])}
+
+
 def report_wants(r: dict, rec: dict, catalog: dict) -> tuple[str, dict, list[dict]] | None:
     """What a yearly report says about getting more drones, beside what the agency then ordered:
     (outcome, facts, cites). None if nobody has read it for that.
@@ -1107,6 +1113,7 @@ def report_wants(r: dict, rec: dict, catalog: dict) -> tuple[str, dict, list[dic
       the models in one that the report doesn't name. before: an order for the same number,
       placed between the time it covers and the day it was presented.
     next_bought: how many the next report says were bought. next_has: models in it that this one doesn't name.
+    told: for a report that says none, the day since the last report the agency said it had plans.
     open: an order or donation since the last report with no number, which this one doesn't mention."""
     lines, said = [ln for ln in r.get("equipment_reported", []) if isinstance(ln.get("quantity_sought"), int)], r.get("seeking", [])
     on = report_date(r, rec)
@@ -1132,7 +1139,7 @@ def report_wants(r: dict, rec: dict, catalog: dict) -> tuple[str, dict, list[dic
                 facts["policy_names"] = [ln["type"] for ln in inside]
                 cites += [cite_of(ln, a["sources"]) for ln in inside]
 
-    by, ordered, after = year_after(on).isoformat(), set(), []
+    by, ordered, after, dropped_at = year_after(on).isoformat(), set(), [], no_vote(rec)
     rows = [(e["kind"], e) for e in rec.get("equipment_events", []) if e["kind"] in ORDERING | {"quote"} and not e.get("canceled")]
     rows += [("plan", q) for q in rec.get("equipment_counts", []) if q["says"] == "plans"]
     rank = {k: i for i, k in enumerate((*ORDERING, "quote", "plan"))}
@@ -1145,7 +1152,7 @@ def report_wants(r: dict, rec: dict, catalog: dict) -> tuple[str, dict, list[dic
         more = {m: k for m, k in models.items() if m in known and kind == "plan" and k > facts.get("models", {}).get(m, k)}
         if kind in ORDERING or not known or unnamed or more:
             after.append({"kind": kind, "date": e["date"], "n": n, "models": models, **({"unnamed": unnamed} if unnamed else {}),
-                          **({"same_day": True} if e["date"] == on else {}), **({"outcome": e["outcome"]} if e.get("outcome") else {})})
+                          **({"same_day": True} if e["date"] == on else {}), **({"action": dropped_at[src]} if (src := e["sources"][0]["source"]) in dropped_at else {})})
             cites += plain_cites(e["sources"][:1])
     if after:
         facts["after"] = sorted(after, key=lambda x: x["date"])
@@ -1172,6 +1179,9 @@ def report_wants(r: dict, rec: dict, catalog: dict) -> tuple[str, dict, list[dic
                 facts["next_has"] = {ln["type"]: ln["quantity"] for ln in new}
                 cites += [cite_of(ln, later["sources"]) for ln in new]
     last = max((d for x in rec["annual_reports"] if x["year"] < r["year"] and (d := report_date(x, rec))), default=LAW_IN_FORCE)
+    if facts.get("n") == 0 and (told := [q for q in rec.get("equipment_counts", []) if q["says"] == "plans" and last <= first_day(q["date"]) < on]):
+        facts["told"] = told[-1]["date"]
+        cites[1:1] = plain_cites(told[-1]["sources"][:1])
     for e in orders(rec, last, on):
         if not lines and any(not candidates(ln) and ln.get("quantity") is None and not ln.get("owner") for ln in e.get("equipment", [])):
             facts["open"] = {"kind": e["kind"], "date": e["date"], **({"amount": e["amount"]} if e.get("amount") else {})}

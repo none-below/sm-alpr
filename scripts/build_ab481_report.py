@@ -286,10 +286,10 @@ def fleet(rec: dict, catalog: dict) -> dict:
         for what, eid, mine in (("report", r["id"], lines[False]), ("plans", f"{r['id']}-sought", lines[True])):
             if on and mine:
                 points.append(point(on, what, mine, fnd.cite_of(mine[0], r["sources"]), id=eid, report=r["id"], **named(r)))
-    # What became of the agenda item a document was filed under, when it never came to a vote.
-    action = {s: it["action"] for m in rec.get("meetings", []) for it in m.get("items", []) if "action" in it
-              for s in it.get("sources", [])}
+    action = fnd.no_vote(rec)
     for q in rec.get("equipment_counts", []):
+        if "total" not in q and not q.get("equipment"):
+            continue  # a plan with no number has nothing to count
         cite = q["sources"][0]
         fate = {"action": action[cite["source"]]} if q["says"] == "plans" and cite["source"] in action else {}
         points.append(point(q["date"], q["says"], q.get("equipment", []), cite, id=q["id"],
