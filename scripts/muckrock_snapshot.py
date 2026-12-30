@@ -25,7 +25,8 @@ Redactions, applied to everything written:
   - An agency attachment can't be redacted in place, so one whose text has
     the surname, a routing address or an upload link (an echo of the request
     form, say), or whose filename has the surname, is held back: moved next
-    to --save-html's copy, else deleted.
+    to --save-html's copy, else deleted. So is one over MAX_REPO_BYTES, which
+    is too big for git.
 Cloudflare-obfuscated addresses ("[email protected]") are decoded first, so
 agency addresses read as sent.
 
@@ -64,6 +65,7 @@ import fitz  # pymupdf
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_ROOT = REPO_ROOT / "assets" / "public-records"
 ATTACHMENT_EXTENSIONS = {"pdf", "doc", "docx", "xls", "xlsx", "csv", "zip"}
+MAX_REPO_BYTES = 25_000_000  # audit-log zips run to 1 GB (#230168); GitHub refuses a file over 100 MB
 
 REQUEST_ID_RE = re.compile(r"-(\d+)/?(?:#.*)?$")
 COMM_START_RE = re.compile(
@@ -433,7 +435,8 @@ def download_attachments(
     """Fetch the agency's attachments, from the unredacted request: redaction can alter a filename, which breaks its
     URL. The thread redactions can't be applied inside an attachment, so one whose filename or text
     matches leak_res (an agency echo of the request form, say, with the requester's surname or MuckRock's routing
-    address) is kept out of the repo: moved to hold_dir if given, else deleted."""
+    address) is kept out of the repo: moved to hold_dir if given, else deleted. The same goes for one over
+    MAX_REPO_BYTES. A file an earlier run already holds, in hold_dir or a folder beside it, isn't fetched again."""
     saved = []
     for c in parsed["communications"]:
         if c["from"].strip() == requester:
@@ -443,17 +446,26 @@ def download_attachments(
             if name.rsplit(".", 1)[-1].lower() not in ATTACHMENT_EXTENSIONS:
                 continue
             dest = folder / name
+            held_name = f"{folder.name}__{name}"
+            if hold_dir and any((d / held_name).exists() for d in hold_dir.parent.glob("*/")):
+                print(f"  already held back: {name}", file=sys.stderr)
+                continue
             if not dest.exists():
                 subprocess.run(["curl", "-sS", "-f", "-A", USER_AGENT, "-o", str(dest), a["url"]], check=True)
-            text = name + "\n" + attachment_text(dest)
-            if any(rx.search(text) for rx in leak_res):
+            size, why = dest.stat().st_size, None
+            if size > MAX_REPO_BYTES:
+                why = f"{size / 1e6:.0f} MB is too big for git"
+            else:
+                text = name + "\n" + attachment_text(dest)
+                if any(rx.search(text) for rx in leak_res):
+                    why = "it carries the requester's surname or a MuckRock routing/upload link"
+            if why:
                 if hold_dir:
                     hold_dir.mkdir(parents=True, exist_ok=True)
-                    dest.replace(hold_dir / f"{folder.name}__{name}")
+                    dest.replace(hold_dir / held_name)
                 else:
                     dest.unlink()
-                print(f"  held back {name}: it carries the requester's surname or a MuckRock routing/upload link",
-                      file=sys.stderr)
+                print(f"  held back {name}: {why}", file=sys.stderr)
                 continue
             saved.append(dest)
     return saved
