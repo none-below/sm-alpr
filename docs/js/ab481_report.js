@@ -3,8 +3,10 @@
 //
 // Per-agency AB 481 (military equipment) report.
 //
-// URL: docs/ab481_report.html[?agency=<key>][#el-<element>]
+// URL: docs/ab481_report.html[?agency=<key>[&view=law[&show=all]]][#el-<element>]
 //   no agency  the list of agencies on file
+//   view=law   the statute word for word, with the findings as margin notes: only the parts
+//              with something to report, or with show=all the whole law
 //
 // Loads docs/data/ab481/index.json and docs/data/ab481/<key>.json, both from
 // scripts/build_ab481_report.py. Every count comes from those files; none is
@@ -56,6 +58,7 @@
     annual_report: "annual report", ordinance: "ordinance", resolution: "resolution", policy: "policy",
     purchase_record: "price quote", web_capture: "saved web page", agency_page: "agency publication", flight_log: "flight log",
     faa_waiver: "FAA waiver", meeting_video: "meeting video", pra_response: "released record", contract: "contract", meeting_notice: "meeting notice",
+    delivery_failure: "returned email",
   };
   // An agenda item that never came to a vote.
   const FATE = { pulled: "taken off the agenda" };
@@ -653,8 +656,8 @@
         <table><thead><tr><th>Date</th><th>Document</th><th>Used in</th><th>What we took from it</th></tr></thead><tbody>${rows}</tbody></table></div></details>`;
   }
 
-  function footer() {
-    const photos = A.models.filter((m) => m.photo).map((m) => {
+  function footer(shown = true) {
+    const photos = A.models.filter((m) => shown && m.photo).map((m) => {
       const p = m.photo;
       return `${esc(m.name)}: ${link(p.source_url, p.author)} (${p.license_url ? link(p.license_url, p.license) : esc(p.license.toLowerCase())}${p.shows ? `, shows ${esc(p.shows)}` : ""})`;
     });
@@ -671,7 +674,7 @@
     const contract = police ? ` Policed under contract by the <a href="?agency=${encodeURIComponent(by)}">${esc(police.name)}</a>, whose report covers the equipment used here.` : "";
     root.innerHTML = `<h1>${esc(A.agency.name)}</h1>
       <p class="subtitle">${esc(A.agency.county)} County. ${A.checked ? `Public records checked through ${fmt(A.checked)}.` : "Not checked yet."}${contract} This page covers drones only, not the other equipment the law covers.</p>
-      ${lede()}${lawBox()}${fleetSection()}${headlineSection()}${yearsSection()}${modelsSection()}${policySection()}${timelineSection()}${flightsSection()}${allChecks()}${searchesSection()}${documentsSection()}${footer()}`;
+      ${viewNav(false)}${lede()}${lawBox()}${fleetSection()}${headlineSection()}${yearsSection()}${modelsSection()}${policySection()}${timelineSection()}${flightsSection()}${allChecks()}${searchesSection()}${documentsSection()}${footer()}`;
     wireTips();
     wireViewer();
     openHash();
@@ -764,6 +767,236 @@
     });
   }
 
+  // --- the law, annotated (?view=law) ---------------------------------------
+  // The statute's words, and which of them each check is about, come from IDX.law_view
+  // (scripts/ab481_law_view.py). The margin notes are the report's own findings.
+  const LAW_WORD = {
+    met: ["green", "✓", "Followed"], partial: ["yellow", "~", "Partly followed"], not_met: ["red", "✕", "Not followed"],
+    not_found: ["red", "–", "No record found"], indeterminate: ["grey", "?", "Can't tell"], not_applicable: ["grey", "·", "Doesn't apply"],
+  };
+  const LAW_FLAG = { met: ["yellow", "!", "Warning sign"], not_met: ["green", "✓", "No warning sign"], not_applicable: LAW_WORD.not_applicable };
+  // On whether a model was approved, "partial" means a vote that can be read either way.
+  const lawWord = (el, o) => (el.tier === "flag" ? LAW_FLAG[o] : el.id === "policy_approved" && o === "partial" ? ["grey", "?", "Can be read two ways"] : LAW_WORD[o]) || OUTCOME.not_assessed;
+  const raised = (el, o) => (el.tier === "flag" ? o === "met" : ["not_met", "not_found", "partial", "indeterminate"].includes(o));
+
+  const viewUrl = (view) => `?agency=${encodeURIComponent(A.agency.key)}${view ? `&view=${view}` : ""}`;
+  const viewNav = (law) => `<nav class="views" aria-label="View">${[["", "Report"], ["law", "The law, annotated"]].map(([v, name]) =>
+    `<a href="${esc(viewUrl(v))}"${(v === "law") === law ? ' aria-current="page"' : ""}>${name}</a>`).join("")}</nav>`;
+
+  // A model the policy doesn't list fails every part of § 7070(d) for that one reason, so the
+  // note on "each type" says it and the notes on the other parts leave those models out.
+  // kinds: only the results about these kinds of purchase record (see lawBubble's spec).
+  function lawResults(id, kinds) {
+    const event = (r) => A.equipment_events.find((e) => e.id === (r.subject || {}).id) || {};
+    const rs = A.results.filter((r) => r.element === id && (!kinds || kinds.includes(event(r).kind)));
+    if (id === "policy_type_description" || !id.startsWith("policy_")) return rs;
+    const unlisted = new Map(A.results.filter((r) => r.element === "policy_type_description" && r.outcome === "not_met").map((r) => [r.subject.type, r.notes]));
+    return rs.filter((r) => !(r.outcome === "not_met" && r.notes && r.subject && unlisted.get(r.subject.type) === r.notes));
+  }
+
+  // "Report for 2022" and "Report for 2023" read as "Reports for 2022 and 2023".
+  function subjects(rs) {
+    // A policy with no number goes by its date; the titles are long and much alike.
+    const unnumbered = (r) => A.policy_versions.find((p) => p.id === (r.subject || {}).id && !p.number);
+    const names = rs.map((r) => (unnumbered(r) ? `Policy, ${fmt(unnumbered(r).date)}` : subjectName(r))).filter(Boolean);
+    for (const [re, many] of [[/^Report for (\d{4})$/, (y) => `Reports for ${y}`], [/^Report titled (\d{4})$/, (y) => `Reports titled ${y}`], [/^(\d{4}) review$/, (y) => `${y} reviews`]]) {
+      const m = names.map((n) => re.exec(n));
+      if (names.length > 1 && m.every(Boolean)) return many(list(m.map((x) => x[1])));
+    }
+    // "Policy 709, 5/2/2022" and "Policy 709, 4/15/2024" are one policy on two dates.
+    const split = names.map((n) => n.split(", "));
+    if (names.length > 1 && split.every((x) => x.length === 2 && x[0] === split[0][0])) return `${split[0][0].replace(/^Resolution$/, "$&s")} of ${list(split.map((x) => x[1]))}`;
+    return names.some((n) => n.includes(",")) ? names.join("; ") : list(names);
+  }
+
+  // Which models the posted policy names and leaves out: having a policy online isn't
+  // enough if it's not one that covers the drones (A.posted, from the builder).
+  function postedLine() {
+    const p = A.posted, the = (a) => `the ${list(a)}`;
+    if (!p) return "";
+    const doc = A.policy_versions.find((v) => v.id === p.lists[p.lists.length - 1]);
+    const what = !doc.number ? "policy" : /^Policy/.test(doc.number) ? doc.number : doc.number.toLowerCase();
+    const says = p.names.length ? `The posted ${what} names ${the(p.names)}.` : `The posted ${what} names no model.`;
+    const out = p.leaves_out.length ? ` It leaves out ${the(p.leaves_out)}, which newer ${who().replace(/^the /, "")} records name.` : "";
+    const unvoted = p.never_voted_on.filter((m) => !p.leaves_out.includes(m));
+    return `${out ? "Having a policy online isn't enough. It has to cover each model. " : ""}${says}${out}${unvoted.length ? ` No version the ${body()} has voted on names ${the(unvoted)}.` : ""}`;
+  }
+  function lawExtra(id) {
+    if (id === "policy_posted") return postedLine();
+    if (id === "policy_type_description" && lawResults(id).some((r) => r.outcome === "not_met")) return "Models the policy doesn't list count as missing from the rest of (1) through (5) for the same reason.";
+    if (id === "proposed_policy_posted_30_days" && A.posted && A.posted.never_voted_on.length)
+      return `The 30 days are for the policy that's up for a vote. No version the ${body()} has voted on names the ${list(A.posted.never_voted_on)}.`;
+    return "";
+  }
+
+  // One check's note, or "" if it has nothing to report (all: show the ones that were met too).
+  // spec: a rubric element, or "element@quote+rfp" for its results about those kinds only.
+  function lawBubble(spec, hit, words, all) {
+    const [id, only] = spec.split("@"), kinds = only && only.split("+");
+    const el = EL[id], rs = lawResults(id, kinds), bad = rs.filter((r) => raised(el, r.outcome));
+    const unlisted = !kinds && rs.length < A.results.filter((r) => r.element === id).length;
+    const partial = id === "policy_posted" && A.posted && (A.posted.leaves_out.length || !A.posted.names.length);
+    if (!bad.length && !partial && (!all || (kinds && !rs.length))) return "";
+    const chip = (o) => `<span class="chip">${dot(o)}${esc(o[2])}</span>`;
+    const order = ["not_met", "not_found", "met", "partial", "indeterminate"];
+    const groups = new Map();
+    bad.slice().sort((a, b) => order.indexOf(a.outcome) - order.indexOf(b.outcome)).forEach((r) => {
+      const said = (r.evidence || []).find((c) => c.quote);
+      const text = r.notes ? note(r.notes) : said ? `It says <q>${esc(said.quote.replace(/[.,;]$/, ""))}</q>.` : r.outcome === "not_found" ? "We looked and found no record of it." : "";
+      const k = JSON.stringify([r.outcome, text]);
+      groups.set(k, { o: r.outcome, text, rs: [...((groups.get(k) || {}).rs || []), r] });
+    });
+    let last = "";
+    // Three notes at most. The rest are named, with the evidence one click away.
+    const shown = [...groups.values()], rest = shown.length > 4 ? shown.splice(3) : [];
+    const lines = shown.map((g) => {
+      const seen = new Set(), cites = g.rs.flatMap((r) => r.evidence || []).map((c) => cite(c)).filter((h) => h && !seen.has(h) && seen.add(h)).slice(0, 2);
+      if (!cites.length) cites.push(...[...new Set(g.rs.flatMap((r) => r.searches || []))].map((s) => `<a href="${esc(viewUrl())}#s-${esc(s)}">where we looked</a>`));
+      const name = subjects(g.rs), text = g.rs.length > 1 ? g.text.replace("doesn&#39;t list this model.", "doesn&#39;t list these models.") : g.text;
+      const label = g.o === last ? "" : `${chip(lawWord(el, g.o))} `;
+      last = g.o;
+      return `<p>${label}${name ? `<strong>${esc(name)}.</strong> ` : ""}${text}${cites.length ? ` <span class="src">(${cites.join("; ")})</span>` : ""}</p>`;
+    });
+    for (const o of new Set(rest.map((g) => g.o))) {
+      const more = subjects(rest.filter((g) => g.o === o).flatMap((g) => g.rs));
+      lines.push(`<p>${o === last ? "" : `${chip(lawWord(el, o))} `}<strong>${esc(more)}.</strong> The reasons are in <a href="${esc(viewUrl())}#el-${esc(id)}">the full report</a>.</p>`);
+      last = o;
+    }
+    if (!bad.length) {
+      const met = rs.find((r) => r.outcome === "met" || (el.tier === "flag" && r.outcome === "not_met")) || rs[0];
+      lines.push(`<p>${chip(partial ? ["yellow", "!", "Doesn't cover every model"] : !unlisted ? lawWord(el, met && met.outcome)
+        : rs.length ? ["yellow", "~", "Only for the models it lists"] : LAW_WORD.not_met)}${unlisted && !rs.length ? " The policy doesn't list any of the models." : ""}${met && met.outcome === "not_applicable" && met.overrides ? ` ${note(met.overrides)}` : ""}</p>`);
+    }
+    const extra = bad.length || partial ? lawExtra(id) : "";
+    const tally = (A.checks[id] || NONE).tally;
+    return `<div class="bub" data-hit="${hit}"><div class="on">On “${esc(words)}”</div>${lines.join("")}${extra ? `<p>${esc(extra)}</p>` : ""}
+      <div class="more"><a href="${esc(viewUrl())}#el-${esc(id)}">${esc(el.label)}</a> ${esc(tallyText(el, tally))}</div></div>`;
+  }
+
+  // What each defined word means here.
+  function here(term) {
+    const vote = policyVotes().sort((a, b) => (a.adopted < b.adopted ? 1 : -1))[0];
+    if (term === "type") {
+      // The agency's newest models, two by one maker if it has them: "a Skydio" isn't a type.
+      const all = A.models.filter((m) => m.kind === "aircraft").sort((a, b) => Boolean(a.last.owner) - Boolean(b.last.owner) || (a.last.date < b.last.date ? 1 : -1));
+      const one = all[0], two = all.find((m) => m !== one && m.name.split(" ")[0] === one.name.split(" ")[0]) || all[1];
+      return two ? `The ${one.name} and the ${two.name} are two types, so the policy needs an entry for each.` : "Each model is its own type.";
+    }
+    if (term === "military equipment") return "Here, drones. The law's list has other kinds, which this page doesn't cover.";
+    if (term === "law enforcement agency") return `Here, ${who()}.`;
+    if (term === "governing body") return `Here, the ${body()}.`;
+    const v = vote && A.policy_versions.find((p) => p.id === vote.policy_version);
+    return vote ? `Here, ${(v && v.number) || "the policy"}, as the ${body()} approved it on ${fmt(vote.adopted)}.` : "";
+  }
+
+  // The statute's text with its defined words underlined: every "type", and the first use of
+  // each other word in a passage.
+  function lawText(text, at, seen) {
+    const terms = IDX.law_view.terms;
+    const re = new RegExp(`\\b(${terms.map((t) => t.term).sort((a, b) => b.length - a.length).join("|")})\\b`, "g");
+    return esc(text).replace(re, (w) => {
+      const t = terms.find((x) => x.term === w);
+      if (t.at === at || (w !== "type" && seen.has(w))) return w;
+      seen.add(w);
+      const tip = `${t.words} (§ ${t.at})\n${here(w)}`;
+      return `<span class="tm" tabindex="0" data-tip="${esc(tip)}" aria-description="${esc(tip)}">${w}</span>`;
+    });
+  }
+
+  // One line of the law beside its notes. gap: the law goes on, but the next lines aren't shown.
+  function lawRow(ln, { all, seen, gap, head }) {
+    let hit = 0;
+    const bubs = [];
+    const text = ln.parts.map((p) => {
+      if (typeof p === "string") return lawText(p, ln.at, seen);
+      const [words, els] = p, mine = els.map((id) => lawBubble(id, hit, words, all)).filter(Boolean);
+      if (!mine.length) return lawText(words, ln.at, seen);
+      bubs.push(...mine);
+      hit += 1;
+      return `<mark>${lawText(words, ln.at, seen)}</mark>`;
+    }).join("");
+    const sec = /^§/.test(head) ? link(`${LAW}${ln.at.slice(0, 4)}.`, head) : esc(head);
+    const wide = all && ln.at.startsWith("7070");
+    return `<div class="lr${bubs.length ? "" : ` bare${wide ? " wide" : ""}`}"><div class="lt d${ln.depth || 0}">${sec ? `<span class="sec">${sec}</span> ` : ""}${text}${gap ? " …" : ""}</div><div class="mn">${bubs.join("")}</div></div>`;
+  }
+
+  function lawShort() {
+    const shows = (ids) => ids.some((id) => lawBubble(id, 0, "", false));
+    const marked = (ln) => ln.parts.flatMap((p) => (typeof p === "string" ? [] : p[1]));
+    return IDX.law_view.groups.map((g) => {
+      const passages = g.passages.map((lines) => {
+        if (!lines.some((ln) => shows(marked(ln)))) return "";
+        const mine = lines.filter((ln) => {
+          const ids = [...marked(ln), ...(ln.with || [])];
+          return ln.lead || !ids.length || shows(ids);
+        });
+        const seen = new Set();
+        const ends = (ln) => { const p = ln.parts[ln.parts.length - 1]; return (typeof p === "string" ? p : p[0]).endsWith("…"); };
+        return `<div class="passage">${mine.map((ln, n) =>
+          lawRow(ln, { all: false, seen, head: n ? ln.name : `§ ${ln.at}`, gap: mine[n + 1] && mine[n + 1].i > ln.i + 1 && !ends(ln) })).join("")}</div>`;
+      }).join("");
+      return passages ? `<h3>${esc(g.label)}</h3>${passages}` : "";
+    }).join("");
+  }
+
+  function lawFull() {
+    const NAMES = { 7070: "What the words mean", 7071: "Approval", 7072: "The yearly report" };
+    let sec = "", seen = new Set();
+    return IDX.law_view.full.map((ln) => {
+      const now = ln.at.slice(0, 4), title = now === sec ? "" : `${sec ? "</div>" : ""}<h3>${link(`${LAW}${now}.`, `§ ${now}`)} ${NAMES[now]}</h3><div class="passage">`;
+      sec = now;
+      if (ln.depth < 2) seen = new Set();
+      return title + lawRow(ln, { all: true, seen, head: ln.name });
+    }).join("") + "</div>";
+  }
+
+  // Beside each marked phrase, a bar; from each note, an arrow to the bar of the words it's about.
+  function drawArrows() {
+    const narrow = matchMedia("screen and (max-width: 720px)").matches;
+    root.querySelectorAll(".lr").forEach((row) => {
+      row.querySelectorAll("svg.arr").forEach((s) => s.remove());
+      const bubs = row.querySelectorAll(".bub");
+      if (narrow || !bubs.length) return;
+      const R = row.getBoundingClientRect(), L = row.querySelector(".lt").getBoundingClientRect(), marks = row.querySelectorAll("mark");
+      const x = L.right - R.left + 6, bars = new Set();
+      let s = "";
+      bubs.forEach((b) => {
+        const m = marks[b.dataset.hit].getBoundingClientRect(), B = b.getBoundingClientRect();
+        const y0 = m.top - R.top + 1, y1 = m.bottom - R.top - 1, sx = B.left - R.left;
+        const sy = Math.min(Math.max((y0 + y1) / 2, B.top - R.top + 12), B.bottom - R.top - 12);
+        const ex = x + 2, ey = Math.min(Math.max(sy, y0 + 3), y1 - 3);
+        const d = Math.hypot(ex - sx, ey - sy), ux = (ex - sx) / d, uy = (ey - sy) / d, bx = ex - 7 * ux, by = ey - 7 * uy;
+        const n = (v) => v.toFixed(1);
+        if (!bars.has(y0 + "," + y1)) s += `<path d="M${n(x)} ${n(y0)}V${n(y1)}" stroke-width="2.6"/>`;
+        bars.add(y0 + "," + y1);
+        s += `<path d="M${n(sx)} ${n(sy)}L${n(bx)} ${n(by)}" stroke-width="1.2"/><path class="tip-end" d="M${n(ex)} ${n(ey)}L${n(bx - 3.2 * uy)} ${n(by + 3.2 * ux)}L${n(bx + 3.2 * uy)} ${n(by - 3.2 * ux)}Z"/>`;
+      });
+      row.insertAdjacentHTML("beforeend", `<svg class="arr" aria-hidden="true">${s}</svg>`);
+    });
+  }
+
+  function renderLaw(all) {
+    document.title = `${A.agency.name}: the law, annotated (AB 481)`;
+    const rows = all ? lawFull() : lawShort();
+    const toggle = all ? `This is the whole law for local agencies. A part with no note is one this page doesn't check. <a href="${esc(viewUrl("law"))}">Show only what wasn't followed</a>`
+      : `This shows only the parts that weren't followed, or that the records don't show were followed. <a href="${esc(viewUrl("law"))}&amp;show=all">Show the whole law</a>`;
+    const words = IDX.law_view.terms.map((t) => `<dt>${esc(cap(t.term))}</dt><dd>${esc(t.words)} <span class="nowrap">(§ ${esc(t.at)})</span> ${esc(here(t.term))}</dd>`).join("");
+    root.innerHTML = `<h1>${esc(A.agency.name)}</h1>
+      <p class="subtitle">${esc(A.agency.county)} County. ${A.checked ? `Public records checked through ${fmt(A.checked)}.` : "Not checked yet."} This page covers drones only, not the other equipment the law covers.</p>
+      ${viewNav(true)}<h2 id="law">The law. Annotated.</h2>
+      <p>This is ${link(`${LAW}7070.`, "AB 481")}, Gov. Code §§ 7070 to 7072, word for word. … marks a cut. The highlighting and the notes in boxes are ours. A “warning sign” doesn't break the law by itself. It's a place where the paperwork and the other records don't line up.</p>
+      <p class="small">${toggle}</p>
+      <div class="law-view">${rows || "<p>We found nothing in the records we checked that wasn't followed.</p>"}</div>
+      <div class="defs"><h3>Words the law defines</h3><dl>${words}</dl></div>${footer(false)}`;
+    wireTips();
+    wireViewer();
+    drawArrows();
+    new ResizeObserver(drawArrows).observe(root);
+    // The arrows are drawn to measure, so measure at the printed width.
+    addEventListener("beforeprint", () => { root.classList.add("printing"); drawArrows(); });
+    addEventListener("afterprint", () => { root.classList.remove("printing"); drawArrows(); });
+  }
+
   // --- list of agencies ----------------------------------------------------
   function renderIndex() {
     const heads = IDX.headline.map((id) => `<th>${esc(EL[id].label)}</th>`).join("");
@@ -790,19 +1023,19 @@
   get("index").then(async (idx) => {
     IDX = idx;
     EL = Object.fromEntries(idx.elements.map((e) => [e.id, e]));
-    const key = new URLSearchParams(location.search).get("agency");
+    const asked = new URLSearchParams(location.search), key = asked.get("agency"), law = asked.get("view") === "law";
     const picker = document.getElementById("picker");
     if (idx.agencies.length > 1) {
       picker.innerHTML = `<option value="">All agencies</option>${idx.agencies.map((a) => `<option value="${esc(a.key)}">${esc(a.name)}</option>`).join("")}`;
       picker.value = key || "";
       picker.hidden = false;
-      picker.addEventListener("change", () => { location.search = picker.value ? `?agency=${encodeURIComponent(picker.value)}` : ""; });
+      picker.addEventListener("change", () => { location.search = picker.value ? `?agency=${encodeURIComponent(picker.value)}${law ? "&view=law" : ""}` : ""; });
     }
     if (!key) return renderIndex();
     // Only fetch a key the index lists.
     if (!idx.agencies.some((a) => a.key === key)) throw new Error(`No report for “${key}” yet`);
     A = await get(key);
-    renderAgency();
+    if (law) renderLaw(asked.get("show") === "all"); else renderAgency();
   }).catch((err) => {
     root.innerHTML = `<div class="error-box"><h1 style="margin-top:0">Couldn't load the report</h1><p>${esc(err.message || String(err))}</p><p><a href="ab481_report.html">All AB 481 reports</a></p></div>`;
   });

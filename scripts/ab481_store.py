@@ -597,6 +597,8 @@ def check_agency(
 
         cites(r.get("evidence"), w)
         refs(r.get("searches"), "searches", w)
+        if r["element"] == "policy_posted":
+            refs(r.get("facts", {}).get("lists"), "policy_versions", w)
         if r["outcome"] == "not_found" and not r.get("searches"):
             c.err(f"{w}: not_found must cite the searches that found nothing")
         if r["outcome"] in NEEDS_EVIDENCE and not (r.get("evidence") or r.get("searches")):

@@ -128,6 +128,45 @@
   .finding .who { font-weight: 600; }
   .finding ul { margin: 4px 0; padding-left: 18px; font-size: 10pt; }
   .finding q { color: #374151; }
+
+  .views { display: flex; gap: 4px; border-bottom: 1px solid var(--border); margin: 0 0 14px; }
+  .views a { padding: 7px 14px; font-size: 10.5pt; text-decoration: none; color: #374151; border: 1px solid transparent; border-bottom: none; border-radius: 6px 6px 0 0; }
+  .views a:hover { background: #eff6ff; }
+  .views a[aria-current] { color: #111; font-weight: 600; background: white; border-color: var(--border); margin-bottom: -1px; }
+
+  /* The law view: the statute on the left, notes on the right, an arrow from each note to the
+     words it's about (drawn by drawArrows). */
+  .law-view h3 { font-size: 13pt; margin: 22px 0 4px; }
+  .passage { border-top: 1px solid var(--border); padding: 8px 0; }
+  .lr { position: relative; display: grid; grid-template-columns: 1fr 1.12fr; gap: 38px; padding: 4px 0; align-items: start; }
+  .lt { font-family: Georgia, "Times New Roman", serif; font-size: 10.5pt; line-height: 1.5; }
+  .lt.d3 { padding-left: 14px; }
+  .lr.wide { display: block; }
+  .lt mark { background: #cfe2f6; color: inherit; padding: 1px 1px; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .lt .sec { white-space: nowrap; }
+  .tm { border-bottom: 1.5px dotted #0a4a8f; cursor: help; }
+  .tm:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .mn { display: flex; flex-direction: column; gap: 7px; }
+  .bub { border: 1.2px solid #0a4a8f; border-radius: 8px; background: #eef4fb; padding: 5px 10px 6px; font-size: 9pt; line-height: 1.36; overflow-wrap: anywhere; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .bub p { margin: 0; }
+  .bub p + p { margin-top: 5px; }
+  .bub q { color: #374151; }
+  .bub .on { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .bub .more { margin-top: 4px; font-size: 8.5pt; color: var(--muted); }
+  .chip { display: inline-flex; gap: 4px; align-items: center; font-size: 8pt; font-weight: 700; text-transform: uppercase; letter-spacing: 0.02em; margin-right: 3px; white-space: nowrap; vertical-align: 1px; }
+  .chip .dot { width: 14px; height: 14px; font-size: 9px; }
+  svg.arr { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+  svg.arr path { fill: none; stroke: #0a4a8f; }
+  svg.arr .tip-end { fill: #0a4a8f; stroke: none; }
+  .defs { border: 1px dotted #0a4a8f; border-radius: 6px; padding: 8px 14px; margin-top: 18px; font-size: 9.5pt; }
+  .defs h3 { margin: 0 0 4px; font-size: 10pt; color: #0a4a8f; }
+  .defs dl { margin: 0; }
+  .defs dt { font-weight: 600; float: left; clear: left; margin-right: 6px; }
+  .defs dt::after { content: ":"; }
+  .defs dd { margin: 0 0 3px; }
+  .page.printing { width: 7.2in; max-width: none; padding: 0; box-shadow: none; }
+  .page.printing .lr { gap: 34px; }
+
   .footer { margin-top: 30px; padding-top: 8px; border-top: 1px solid var(--border-light); font-size: 9pt; color: var(--muted); }
   .error-box { padding: 20px; border: 1px solid var(--red); background: #fef2f2; border-radius: 6px; }
 
@@ -149,7 +188,16 @@
     details.el > summary { flex-wrap: wrap; }
     .law { display: none; }
   }
+  @media screen and (max-width: 720px) {
+    .lr { grid-template-columns: 1fr; gap: 6px; }
+    .lr.bare .mn { display: none; }
+    .bub { margin-left: 14px; }
+    .bub .on { position: static; width: auto; height: auto; clip-path: none; color: var(--muted); font-size: 8.5pt; }
+  }
   @media print {
+    .views { display: none; }
+    .lr, .defs { break-inside: avoid; }
+    .law-view h3 { break-after: avoid; }
     body { background: white; padding: 0; }
     .toolbar { display: none; }
     .page { box-shadow: none; max-width: none; padding: 0; }

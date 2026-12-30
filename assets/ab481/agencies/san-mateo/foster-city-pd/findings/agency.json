@@ -29,7 +29,8 @@
       "facts": {
         "url": "https://www.fostercity.org/DocumentCenter/View/2618/Military-Equipment-Use-Policy-PDF",
         "found": true,
-        "complete": false
+        "complete": false,
+        "lists": ["list-2026-12-posted"]
       },
       "evidence": [
         {"source": "2026-12-21-page-583"},
@@ -43,19 +44,24 @@
     },
     {
       "element": "complaint_channel_published",
-      "outcome": "met",
-      "facts": {"route": "email", "other_routes": ["phone", "mail"], "scope": "military_equipment"},
+      "outcome": "partial",
+      "facts": {"route": "email", "other_routes": ["phone", "mail"], "failed_routes": ["email"], "scope": "military_equipment"},
       "evidence": [
         {
           "source": "2026-12-21-policy-709-posted",
           "page": 3,
           "quote": "members of the public may register complaints or concerns or submit questions about the use of each specific type of Military Equipment in this policy by any of the following means"
         },
-        {"source": "2026-05-04-policy-709", "page": 52},
+        {
+          "source": "2026-12-22-email-returned",
+          "page": 1,
+          "quote": "Your message couldn't be delivered. The Domain Name System (DNS) reported that the recipient's domain does not exist."
+        },
+        {"source": "2026-05-04-policy-709", "page": 52, "quote": "Via email to: Police@fostercity.org"},
         {"source": "2026-12-21-page-583"}
       ],
-      "checked": "2026-12-25",
-      "notes": "The policy gives an email address, a phone number and a mailing address for complaints about military equipment. This is about whether a route is published; we don't test whether it works."
+      "checked": "2026-12-27",
+      "notes": "The policy on the City's website gives an email address for complaints that didn't work on 12/22/2026. A complaint sent there that day came back undelivered. The policy the Council approved on 5/4/2026 gives a different address, but the website still has the older policy. The posted policy also gives a phone number and a mailing address, and we know of no problem with those."
     },
     {
       "element": "posted_only_in_packet",

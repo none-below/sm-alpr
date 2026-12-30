@@ -1,0 +1,92 @@
+{
+  "schema": "ab481-law-view/1",
+  "about": "The law view of docs/ab481_report.html: which words of the statute each check is about. scripts/ab481_law_view.py checks every line against law/gov_7070-7075_*.txt and stops the build on a mismatch. In a line, … marks a cut and [[element|words]] marks the words a margin note points at; two elements can share words ([[a,b|words]]). Every requirement and flag in rubric.json is marked once, except a check the law splits by kind of purchase record: element@quote+rfp marks the words about those kinds, and between them its marks take every kind. A line with marks shows when one of them has something to report. One without shows whenever its passage does. `lead` lines always show with their passage. `with` ties a line to other elements.",
+  "groups": [
+    {
+      "label": "Before police get or use equipment",
+      "passages": [
+        [
+          {"at": "7071(a)(1)", "lead": true, "text": "A law enforcement agency shall [[policy_approved|obtain approval of the governing body]], [[approval_by_ordinance|by an ordinance]] adopting a military equipment use policy [[approval_regular_meeting|at a regular meeting of the governing body]] … [[exigent_bypass_clause|prior to engaging in any of the following]]:"},
+          {"at": "7071(a)(1)(A)", "text": "[[acquisition_after_approval@2576a_request|Requesting military equipment]] made available pursuant to Section 2576a of Title 10 of the United States Code."},
+          {"at": "7071(a)(1)(B)", "text": "[[acquisition_after_approval@grant+donation|Seeking funds]] for military equipment, including, but not limited to, applying for a grant, soliciting or accepting private, local, state, or federal funds, in-kind donations, or other donations or transfers."},
+          {"at": "7071(a)(1)(C)", "text": "[[acquisition_after_approval@contract+delivery+demo+lease+loan+purchase+trial|Acquiring military equipment]] either permanently or temporarily, including by borrowing or leasing."},
+          {"at": "7071(a)(1)(D)", "text": "[[collaboration_approved|Collaborating with another law enforcement agency]] in the deployment or other use of military equipment within the territorial jurisdiction of the governing body."},
+          {"at": "7071(a)(1)(E)", "text": "Using any new or existing military equipment for a purpose, in a manner, or by a person [[use_within_approval|not previously approved]] by the governing body pursuant to this chapter."},
+          {"at": "7071(a)(1)(F)", "text": "[[acquisition_after_approval@rfp+quote+proposal_response|Soliciting or responding to a proposal]] for, or entering into an agreement with, any other person or entity to seek funds for, apply to receive, acquire, use, or collaborate in the use of, military equipment."}
+        ],
+        [
+          {"at": "7071(a)(2)", "text": "No later than May 1, 2022, a law enforcement agency seeking to continue the use of any military equipment that was acquired prior to January 1, 2022, shall [[legacy_process_started|commence a governing body approval process]] in accordance with this section. If the governing body does not approve the continuing use of military equipment … [[legacy_cease_use|within 180 days of submission]] of the proposed military equipment use policy to the governing body, the law enforcement agency shall cease its use of the military equipment until it receives the approval of the governing body in accordance with this section."}
+        ],
+        [
+          {"at": "7071(d)(1)", "lead": true, "text": "The governing body shall only approve a military equipment use policy pursuant to this chapter if it [[approval_findings|determines all of the following]]:"},
+          {"at": "7071(d)(1)(A)", "with": ["approval_findings"], "text": "The military equipment is necessary because there is no reasonable alternative that can achieve the same objective of officer and civilian safety."},
+          {"at": "7071(d)(1)(B)", "with": ["approval_findings"], "text": "The proposed military equipment use policy will safeguard the public’s welfare, safety, civil rights, and civil liberties."},
+          {"at": "7071(d)(1)(C)", "with": ["approval_findings"], "text": "If purchasing the equipment, the equipment is reasonably cost effective compared to available alternatives that can achieve the same objective of officer and civilian safety."},
+          {"at": "7071(d)(1)(D)", "with": ["approval_findings"], "text": "[[prior_use_finding_unsupported|Prior military equipment use complied]] with the military equipment use policy that was in effect at the time, or if prior uses did not comply with the accompanying military equipment use policy, corrective action has been taken to remedy nonconforming uses and ensure future compliance."}
+        ]
+      ]
+    },
+    {
+      "label": "What the policy has to say",
+      "passages": [
+        [
+          {"at": "7070(d)", "lead": true, "text": "“Military equipment use policy” means a publicly released, written document governing the use of military equipment by a law enforcement agency … that addresses, at a minimum, all of the following:"},
+          {"at": "7070(d)(1)", "text": "A description of [[policy_type_description|each type of military equipment]], [[policy_quantity_sought|the quantity sought]], [[policy_capabilities|its capabilities]], [[policy_lifespan|expected lifespan]], and [[policy_manufacturer_description|product descriptions from the manufacturer]] of the military equipment."},
+          {"at": "7070(d)(2)", "text": "The [[policy_authorized_uses,open_ended_uses|purposes and authorized uses]] for which the law enforcement agency … proposes to use each type of military equipment."},
+          {"at": "7070(d)(3)", "text": "The [[policy_fiscal_impact|fiscal impact of each type of military equipment]], including the initial costs of obtaining the equipment and estimated annual costs of maintaining the equipment."},
+          {"at": "7070(d)(4)", "text": "The [[policy_legal_rules|legal and procedural rules]] that govern each authorized use."},
+          {"at": "7070(d)(5)", "text": "[[policy_training|The training]] … that must be completed before any officer, agent, or employee of the law enforcement agency … is allowed to use each specific type of military equipment …"},
+          {"at": "7070(d)(6)", "text": "The [[policy_compliance_mechanisms|mechanisms to ensure compliance]] with the military equipment use policy, including which independent persons or entities have oversight authority, and, if applicable, what legally enforceable sanctions are put in place for violations of the policy."}
+        ]
+      ]
+    },
+    {
+      "label": "What the public gets to see",
+      "passages": [
+        [
+          {"at": "7071(b)", "text": "In seeking the approval of the governing body … a law enforcement agency shall submit a proposed military equipment use policy to the governing body and make those documents available on the law enforcement agency’s internet website [[proposed_policy_posted_30_days|at least 30 days prior to any public hearing]] concerning the military equipment at issue."}
+        ],
+        [
+          {"at": "7071(d)(2)", "text": "In order to facilitate public participation, any [[posted_policy_not_approved|proposed or final military equipment use policy]] shall be made [[policy_posted,posted_only_in_packet|publicly available on the internet website]] of the relevant law enforcement agency for as long as the military equipment is available for use."}
+        ],
+        [
+          {"at": "7070(d)(7)", "text": "… the [[policy_public_complaints|procedures by which members of the public]] may [[complaint_channel_published|register complaints or concerns]] or submit questions about the use of each specific type of military equipment, and how the law enforcement agency will ensure that each complaint, concern, or question receives a response in a timely manner."}
+        ],
+        [
+          {"at": "7072(a)", "text": "… The law enforcement agency shall also make each annual military equipment report required by this section [[report_posted|publicly available on its internet website]] for as long as the military equipment is available for use. …"}
+        ]
+      ]
+    },
+    {
+      "label": "Every year",
+      "passages": [
+        [
+          {"at": "7072(a)", "text": "A law enforcement agency that receives approval for a military equipment use policy … shall submit to the governing body an annual military equipment report for each type of military equipment approved by the governing body [[report_on_time|within one year of approval, and annually thereafter]] for as long as the military equipment is available for use. …"}
+        ],
+        [
+          {"at": "7072(a)", "lead": true, "text": "… The annual military equipment report shall, at a minimum, include the following information for the immediately preceding calendar year for each type of military equipment:"},
+          {"at": "7072(a)(1)", "text": "A summary of [[report_use_summary|how the military equipment was used]] and the purpose of its use."},
+          {"at": "7072(a)(2)", "text": "A summary of [[report_complaints,known_concern_reported,no_complaints_no_channel|any complaints or concerns received]] concerning the military equipment."},
+          {"at": "7072(a)(3)", "text": "The results of [[report_audits_violations|any internal audits, any information about violations]] of the military equipment use policy, and any actions taken in response."},
+          {"at": "7072(a)(4)", "text": "The [[report_costs|total annual cost for each type]] of military equipment, including acquisition, personnel, training, transportation, maintenance, storage, upgrade, and other ongoing costs, and from what source funds will be provided for the military equipment in the calendar year following submission of the annual military equipment report."},
+          {"at": "7072(a)(5)", "text": "The [[report_quantity_possessed,report_count_mismatch|quantity possessed for each type]] of military equipment."},
+          {"at": "7072(a)(6)", "text": "If the law enforcement agency intends to acquire additional military equipment in the next year, the [[report_quantity_sought|quantity sought for each type]] of military equipment."}
+        ],
+        [
+          {"at": "7072(b)", "text": "[[community_meeting|Within 30 days]] of submitting and publicly releasing an annual military equipment report pursuant to this section, the law enforcement agency shall hold at least one well-publicized and conveniently located community engagement meeting, at which the general public may discuss and ask questions …"}
+        ],
+        [
+          {"at": "7071(e)(1)", "text": "The governing body shall review any ordinance that it has adopted pursuant to this section approving the funding, acquisition, or use of military equipment at least annually and, subject to paragraph (2), [[renewal_vote|vote on whether to renew the ordinance]] at a regular meeting …"},
+          {"at": "7071(e)(2)", "text": "[[renewal_per_type_determination|The governing body shall determine]], based on the annual military equipment report submitted pursuant to Section 7072, whether each type of military equipment identified in that report has complied with the standards for approval set forth in subdivision (d). …"}
+        ]
+      ]
+    }
+  ],
+  "terms": [
+    {"term": "type", "at": "7070(f)", "words": "“Type” means each item that shares the same manufacturer model number."},
+    {"term": "military equipment use policy", "at": "7070(d)", "words": "“Military equipment use policy” means a publicly released, written document governing the use of military equipment by a law enforcement agency …"},
+    {"term": "military equipment", "at": "7070(c)", "words": "“Military equipment” means the following: (1) Unmanned, remotely piloted, powered aerial or ground vehicles. …"},
+    {"term": "law enforcement agency", "at": "7070(b)", "words": "“Law enforcement agency” means any of the following: (1) A police department … (2) A sheriff’s department. (3) A district attorney’s office. (4) A county probation department."},
+    {"term": "governing body", "at": "7070(a)", "words": "“Governing body” means the elected body that oversees a law enforcement agency …"}
+  ]
+}

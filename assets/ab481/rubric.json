@@ -225,6 +225,16 @@
       "decided": "2026-12-17"
     },
     {
+      "id": "quote_is_proposal",
+      "question": "Does getting a price quote from a vendor need prior approval?",
+      "decision": "Yes. § 7071(a)(1)(F) requires approval before 'Soliciting or responding to a proposal for ... any other person or entity to ... acquire' military equipment. A vendor's written quote for named models at a price is a proposal to sell them, so a quote is an acquisition_event dated the day it was issued, and it is not_met when no approval then covered those models for the agency itself. The law doesn't use the word 'quote', so the notes say what the quote was for and, when nothing was bought, that nothing was.",
+      "basis": [
+        "gov-7071"
+      ],
+      "status": "decided",
+      "decided": "2026-12-27"
+    },
+    {
       "id": "contract_cities",
       "question": "How are cities that contract for police services scored?",
       "decision": "§ 7071(f) lets a contract city adopt its own policy but does not require one. The contract city gets kind contract_city: the approval, policy, report and renewal requirements are not_applicable to it, and equipment used in the city is scored against the contracting agency (usually the sheriff, approved by the board of supervisors). The city is also scored on the optional element contract_city_policy: adopted its own policy = green, none = yellow, never a violation.",
@@ -604,6 +614,7 @@
       "automation": "assisted",
       "decisions": [
         "trials_are_acquisition",
+        "quote_is_proposal",
         "renewal_on_report",
         "purchase_vote",
         "approval_instrument"
@@ -1034,7 +1045,7 @@
     {
       "id": "complaint_channel_published",
       "label": "Can the public find how to complain?",
-      "explain": "The steps the policy has to describe should be somewhere people can find them.",
+      "explain": "The steps the policy has to describe should be somewhere people can find them. A way that we know doesn't work isn't counted.",
       "group": "policy",
       "tier": "requirement",
       "cite": "§ 7070(d)(7)",
@@ -1044,9 +1055,10 @@
       "evidence": [
         "agency_page",
         "web_capture",
-        "policy"
+        "policy",
+        "delivery_failure"
       ],
-      "test": "At each check, the agency's military equipment page or its posted policy names a concrete route for military equipment complaints or concerns (a form, email address, phone number or mailing address). A link only to the general personnel-complaint process, which never mentions military equipment, is partial. So is a route given only in posted policy text that no approval names. No route is not_met.",
+      "test": "At each check, the agency's military equipment page or its posted policy names a concrete route for military equipment complaints or concerns (a form, email address, phone number or mailing address). A link only to the general personnel-complaint process, which never mentions military equipment, is partial. So is a route given only in posted policy text that no approval names. No route is not_met. We don't test routes, but one that a dated record shows to have failed, such as a returned email, doesn't count: partial if the agency publishes another concrete route, not_met if it doesn't.",
       "automation": "assisted",
       "decisions": [
         "complaint_procedure_stated"
@@ -1057,6 +1069,7 @@
         "capture",
         "route: form | email | phone | mail | in_person | none",
         "scope: military_equipment | general_complaints | none",
+        "failed_routes: routes a dated record shows to have failed",
         "route text as written"
       ]
     },
@@ -1574,6 +1587,7 @@
     "pra_response": "Records or a response produced under the Public Records Act, including a statement that no records exist.",
     "other_agency_record": "A record from a different agency (for example its annual report listing equipment it deployed here).",
     "federal_property_record": "A federal surplus-property record (DLA LESO 1033 holdings or shipments file) naming the agency.",
-    "submission_receipt": "A dated record that a complaint or concern reached the agency: a sent email with its delivery record, a form confirmation, a mail receipt, or the agency's acknowledgment."
+    "submission_receipt": "A dated record that a complaint or concern reached the agency: a sent email with its delivery record, a form confirmation, a mail receipt, or the agency's acknowledgment.",
+    "delivery_failure": "A mail system's notice that a message to an address the agency published couldn't be delivered."
   }
 }

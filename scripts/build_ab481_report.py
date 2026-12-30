@@ -25,6 +25,10 @@ documents say; this script counts and compares:
   next      when the next report and vote are due, with calendar entries (ab481_calendar.py)
   timeline  the governing body's meetings on the subject, with links
   sections  for each section of the page, the documents its data came from
+  posted    the models the policy on the agency's website names, and the ones it leaves out
+
+The page's law view (?view=law) shows the statute with these same findings as margin
+notes. scripts/ab481_law_view.py checks its passages; they go in index.json.
 
 Usage:
   uv run python scripts/build_ab481_report.py
@@ -43,6 +47,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 import ab481_calendar as cal  # noqa: E402
 import ab481_findings as fnd  # noqa: E402
+import ab481_law_view as law_view  # noqa: E402
 import ab481_pages as pages  # noqa: E402
 import ab481_store as store  # noqa: E402
 
@@ -588,6 +593,7 @@ def build_agency(folder: Path, *, rubric: dict, negatives: dict, catalog: dict, 
         # A search is a source for the findings resting on it, not for the list of searches.
         "sections": {k: fnd.cited_sources(v, set(sources) if k == "searches" else known) for k, v in shown.items()},
         "checks": checks(rec),
+        "posted": law_view.posted_models(rec, views["models"], {m: fnd.model_name(m, catalog) for m in catalog}),
         "waiver_terms": waiver_terms(held),
         "model_names": {m: fnd.model_name(m, catalog) for m in used | set(model_states(rec))},
         "annual_reports": rec.get("annual_reports", []),
@@ -644,6 +650,7 @@ def build(root: Path = store.AB481, out: Path = OUT) -> dict:
         "elements": [{k: e[k] for k in ("id", "label", "explain", "statute", "group", "tier", "cite", "grain") if k in e}
                      for e in rubric["elements"]],
         "law": {c: law_text(c, law) for c in sorted({e["cite"] for e in rubric["elements"]} | set(PAGE_CITES))},
+        "law_view": law_view.load(root, rubric["elements"]),
         "caveats": {d["id"]: d["caveat"] for d in rubric["decisions"] if d.get("caveat")},
     }
     _write(out / "index.json", index)

@@ -168,6 +168,10 @@ ALLOWED_EMAIL_DOMAINS = {
     "riovistapd.com",  # rio-vista, PD records inbox
     "sausalito.gov",  # sausalito, City Clerk inbox
     "cityofvallejo.net",  # vallejo, PD records inbox
+    # City of Foster City: the complaint address printed in its police department's
+    # posted military equipment policy, and the postmaster that returned mail to it
+    # (assets/ab481/held/foster-city-pd/).
+    "fostercity.org",
 }
 
 # Known public phone numbers from published City of San Mateo records.

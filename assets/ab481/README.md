@@ -75,7 +75,10 @@ The FAA's list of Part 91 drone waivers is archived one file per waiver under
 list's unstable paging and links each holder to an agency in the registry.
 
 Copies of the documents themselves are kept outside the repo. The sha256 values let
-anyone confirm a fresh download matches what was read.
+anyone confirm a fresh download matches what was read. The exception is `held/<key>/`: a document
+sent to a person and posted nowhere, such as a returned email, has no URL to link. Its copy goes
+there with personal details taken out before it was printed, `dataset` in its document file gives the
+path, and the document's `notes` say what was left out. Only add one the recipient agreed to publish.
 
 ## Per-agency records
 
@@ -280,6 +283,10 @@ A typed finding can rest on something the documents may change later. One that r
 posted policy having no vote names that version in `assumes_no_vote_on`. The checker rejects
 it once an approval or a newer posted version is added, so someone reads it again.
 
+The typed `policy_posted` finding names, in `facts.lists`, the policy versions whose equipment
+lists the text on the agency's website carries. The build compares those lists with the agency's
+newer records, so the page can say which models the posted policy names and which it leaves out.
+
 - No result means `not_assessed`. It is never stored.
 - `not_found` must cite a search that found nothing and reached the sweep (see
   "Proving a negative" below). That is how "we haven't looked" stays apart from "we
@@ -314,6 +321,20 @@ The reminders are read months later, so they link to where the next meeting will
 page where the public finds the body's coming agendas in `governing_body.agendas` in `agency.json`,
 and change it when the body changes portals. The build also writes `docs/data/ab481/<key>.ics`, which
 people can subscribe to, so don't rename an agency's folder.
+
+### The law view
+
+`docs/ab481_report.html?agency=<key>&view=law` shows the statute word for word, with the same
+findings as margin notes. `law_view.json` holds the passages: which lines to show, where they are
+cut (…), and which words each rubric element is about (`[[element|words]]`).
+`scripts/ab481_law_view.py` checks every line against `law/gov_7070-7075_*.txt` and stops the
+build if a word differs, if a requirement or flag isn't marked, or if one is marked twice. It finds
+the same words in the uncut text for the whole-law version (`&show=all`). The law has a paragraph
+for each way of getting equipment, so `acquisition_after_approval` is split by the kind of
+`equipment_events` record: a quote's note points at (F), a donation's at (B).
+
+A margin note is the finding's `notes`, or the quote in its evidence if it has none. So `notes` on
+anything but a `met` should say what's missing, in a sentence that makes sense beside the law.
 
 ### Proving a negative
 

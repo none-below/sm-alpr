@@ -15,6 +15,8 @@ from PIL import Image, ImageDraw
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 import ab481_calendar as cal  # noqa: E402
+import ab481_findings as fnd  # noqa: E402
+import ab481_law_view as law_view  # noqa: E402
 import ab481_pages as pages  # noqa: E402
 import ab481_store as store  # noqa: E402
 import build_ab481_report as rep  # noqa: E402
@@ -436,6 +438,91 @@ def test_every_check_is_a_question_in_plain_words(built):
         assert e["explain"].endswith("."), e["id"]
         text = f"{e['label']} {e['explain']}".replace("{body}", "City Council")
         assert not jargon.search(text) and "{" not in text, (e["id"], text)
+
+
+# --- the law view -------------------------------------------------------------
+
+STATUTE = next((ROOT / "assets" / "ab481" / "law").glob("gov_7070-7075_*.txt")).read_text()
+VIEW = json.loads((ROOT / "assets" / "ab481" / "law_view.json").read_text())
+ELEMENTS = json.loads((ROOT / "assets" / "ab481" / "rubric.json").read_text())["elements"]
+
+
+def _plain(parts):
+    return "".join(p if isinstance(p, str) else p[0] for p in parts)
+
+
+def _marks(parts):
+    return [(spec, p[0]) for p in parts if not isinstance(p, str) for spec in p[1]]
+
+
+def test_law_view_is_word_for_word(built):
+    view = built[0]["law_view"]
+    # The whole law, uncut: every line of our copy, in order.
+    body = STATUTE.replace("\xa0", " ").split("§ 7070\n")[1].split("\n§ 7073")[0]
+    lines = [x for x in body.splitlines() if x and not re.match(r"§ \d+$|\[", x)]
+    assert [re.sub(r"^(\(\w+\) )*", "", x) for x in lines] == [_plain(p["parts"]) for p in view["full"]]
+    # The short view: each stretch between cuts is in its paragraph, and marks the same words.
+    for g in view["groups"]:
+        for ln in (ln for p in g["passages"] for ln in p):
+            whole, at = view["full"][ln["i"]], 0
+            assert whole["at"] == ln["at"]
+            for words in filter(None, (x.strip() for x in _plain(ln["parts"]).split("…"))):
+                at = _plain(whole["parts"]).index(words, at) + len(words)
+            assert set(_marks(ln["parts"])) <= set(_marks(whole["parts"]))
+
+
+def test_every_check_has_its_words_in_the_law(built):
+    view = built[0]["law_view"]
+    want = {e["id"] for e in ELEMENTS if e["tier"] in ("requirement", "flag")}
+    short = [m for g in view["groups"] for p in g["passages"] for ln in p for m in _marks(ln["parts"])]
+    for marks in (short, [m for p in view["full"] for m in _marks(p["parts"])]):
+        assert {spec.split("@")[0] for spec, _ in marks} == want
+    # A price quote is (F), money or gifts (B), and a purchase (C).
+    at = {k: p["at"] for p in view["full"] for spec, _ in _marks(p["parts"]) if "@" in spec for k in spec.split("@")[1].split("+")}
+    assert set(at) == fnd.SEEKING
+    assert [at[k][-3:] for k in ("2576a_request", "donation", "purchase", "quote")] == ["(A)", "(B)", "(C)", "(F)"]
+
+
+@pytest.mark.parametrize("old,new,error", [
+    ("Within 30 days", "Within 60 days", "not in the statute"),
+    ("[[community_meeting|Within 30 days]]", "Within 30 days", "not marked in the law"),
+    ("[[community_meeting|", "[[renewal_vote|", "marked twice"),
+    ("[[community_meeting|", "[[no_such_check|", "marked but not checks"),
+    ("[[legacy_process_started|commence a governing body approval process]] in", "[[legacy_process_started|commence … process]] in", "run over a cut"),
+    ("@grant+donation|", "@grant|", "no marks for"),
+    ("@grant+donation|", "@grant+donation+quote|", "marked twice"),
+])
+def test_a_bad_passage_stops_the_build(old, new, error):
+    text = json.dumps(VIEW, ensure_ascii=False)
+    assert text.count(old) == 1
+    with pytest.raises(law_view.LawViewError, match=error):
+        law_view.build(json.loads(text.replace(old, new)), STATUTE, ELEMENTS)
+
+
+def test_every_margin_note_has_something_to_say(built):
+    """A note is the finding's `notes`, else a quote, else that we looked and found nothing."""
+    tier = {e["id"]: e["tier"] for e in ELEMENTS}
+    for key, a in built[1].items():
+        for r in a["results"]:
+            if tier[r["element"]] not in ("requirement", "flag") or r["outcome"] == "not_applicable":
+                continue
+            if (r["outcome"] == "met") != (tier[r["element"]] == "flag"):
+                continue
+            assert r.get("notes") or any(c.get("quote") for c in r.get("evidence", [])) or r["outcome"] == "not_found", (key, r["element"], r.get("subject"))
+
+
+def test_which_models_the_posted_policy_covers(built):
+    posted = {k: a["posted"] for k, a in built[1].items()}
+    assert all(posted.values())
+    sm = posted["san-mateo-pd"]
+    assert sm["names"] == ["DJI Matrice 210", "DJI Mavic 2 Enterprise", "Sky-Hero Loki Mk2"]
+    assert {"Skydio X10", "Skydio R10", "DJI Mavic Mini"} <= set(sm["leaves_out"]) and sm["leaves_out"] == sm["never_voted_on"]
+    # Foster City posts a list with the two models it wants. The Council has voted on the X10
+    # only as the SWAT team's, and never on the R10. The posted list leaves out the team's Neo.
+    fc = posted["foster-city-pd"]
+    assert {"Skydio X10", "Skydio R10"} <= set(fc["names"]) and "DJI Neo" not in fc["names"]
+    assert (fc["leaves_out"], fc["never_voted_on"]) == ([], ["Skydio R10"])
+    assert posted["south-san-francisco-pd"]["names"] == []  # "2 drones, 4 robots"
 
 
 # --- what's due next ---------------------------------------------------------
