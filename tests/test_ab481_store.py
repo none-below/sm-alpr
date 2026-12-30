@@ -455,6 +455,12 @@ def test_the_latest_document_wins_whatever_order_they_come_in():
     assert now(b, a) == [("partial", "2025-01-10-page")]
 
 
+def test_words_for_a_line_need_that_fact(tree):
+    """Evidence that names a line is shown there, so the finding has to have that fact."""
+    edit(tree, f"{CITY}/{ORDINANCE}", lambda f: f["readings"][0].setdefault("evidence", []).append({"page": 1, "line": "Z"}))
+    assert any("evidence for Z" in e for e in run(tree))
+
+
 def test_a_reading_cites_its_own_document():
     rec, _ = store.assemble({"agency": {}}, [page("2023-05-01", "met"), page("2025-01-10", "met", evidence=[
         {"quote": "Call us"}, {"source": "2023-05-01-page", "page": 2}])], [])

@@ -1,6 +1,6 @@
 {
   "schema": "ab481-wording/1",
-  "about": "The facts a person types on a finding, and the words the page shows for each. A finding's facts may use only these keys and values; scripts/ab481_store.py checks that. Each key is one line of the finding's table, in this order. values: what the fact can be, with the words for it (says), whether that is what the law asks for (ok: true, false, or \"unclear\" when it can be read either way; left out for a line that only helps to read the rest) and, for what's missing, a few words that name it (gap). A list of values is joined. unsettles: the lines this value leaves open, so they are neither right nor wrong. Instead of values: count (a number, with the words for none, one and more), each (a number for each name), day, model, models, or words (the document's own, or a section number). hidden: used by the code, not shown. {body} is the governing body. A fact that fits none of its values is {\"text\": \"the words to show\", \"right\": true, false or \"unclear\", \"gap\": \"...\"}, for the odd case only.",
+  "about": "The facts a person types on a finding, and the words the page shows for each. A finding's facts may use only these keys and values; scripts/ab481_store.py checks that. Each key is one line of the finding's table, in this order. values: what the fact can be, with the words for it (says), whether that is what the law asks for (ok: true, false, or \"unclear\" when it can be read either way; left out for a line that only helps to read the rest) and, for what's missing, a few words that name it (gap). A list of values is joined. unsettles: the lines this value leaves open, so they are neither right nor wrong. Instead of values: count (a number, with the words for none, one and more), each (a number for each name), day, model, models, or words (the document's own, or a section number). hidden: not a line of its own (days: a list of dates). {body} is the governing body, and {another fact} is that fact of the same finding. A fact that fits none of its values is {\"text\": \"the words to show\", \"right\": true, false or \"unclear\", \"gap\": \"...\"}, for the odd case only.",
   "elements": {
     "agency_covered": {
       "kind": {"label": "It is", "values": {
@@ -23,6 +23,7 @@
         "made": {"says": "decided", "ok": true},
         "not_made": {"says": "not decided", "ok": false, "gap": "no decision on cost"},
         "not_needed": {"says": "not needed, nothing was being bought"},
+        "not_since": {"says": "not decided, as nothing was being bought then. The agency has bought drones since, on {bought}.", "ok": false, "gap": "no decision on cost for the drones bought since"},
         "unknown": {"says": "we can't tell", "ok": "unclear"}
       }},
       "D": {"label": "Past use followed the rules", "values": {
@@ -31,12 +32,12 @@
         "not_needed": {"says": "not needed, it says there was no earlier policy"},
         "unknown": {"says": "we can't tell", "ok": "unclear"}
       }},
+      "drones_since": {"label": "Has used drones since", "words": true},
       "found_in": {"label": "Where it says so", "values": {
-        "ordinance": {"says": "the ordinance"},
         "unsigned_resolution": {"says": "the resolution, which we have only as the unsigned copy in the packet"},
         "title_only": {"says": "we have only the resolution's title, from the minutes"}
       }},
-      "section": {"label": "Section", "words": true},
+      "bought": {"days": true, "hidden": true},
       "looked_in": {"label": "Where we looked", "values": {
         "ordinance": {"says": "the ordinance"},
         "staff_report": {"says": "the staff report"},
@@ -96,13 +97,19 @@
       }}
     },
     "exigent_bypass_clause": {
-      "clause": {"label": "In the policy", "values": {
-        "yes": {"says": "yes", "ok": false, "gap": "the policy allows it"},
-        "no": {"says": "no", "ok": true}
-      }},
-      "section": {"label": "Section", "words": true},
-      "ordinance": {"label": "In the ordinance", "says": "yes, {words}", "words": true},
-      "tell_within": {"label": "It must then tell the {body}", "count": ["at once", "within a day", "within {n} days"]}
+      "clause": {
+        "before": {"label": "State law", "says": "the {body} has to approve equipment before the agency gets, borrows or uses it. There is no exception for emergencies."},
+        "label": "This policy", "values": {
+          "yes": {
+            "says": "in an emergency, the agency can get, borrow or use equipment the policy doesn't list. That's up to the chief, not the {body}.",
+            "ok": false, "gap": "skips the {body}'s approval in an emergency, which state law doesn't allow"
+          },
+          "no": {"says": "makes no exception for emergencies", "ok": true}
+        }
+      },
+      "section": {"label": "Where it says so", "says": "section {words}", "words": true},
+      "ordinance": {"label": "The agency's ordinance", "says": "makes an exception for emergencies, {words}", "words": true},
+      "tell_within": {"label": "Telling the {body}", "count": ["at once", "within a day of when the emergency starts", "within {n} days of when the emergency starts"]}
     },
     "no_complaints_no_channel": {
       "way": {"label": "How to complain", "ok": true, "values": {

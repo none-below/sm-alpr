@@ -146,6 +146,14 @@ COUNTS_AS = {
 }
 
 
+def policy_then(p: dict, names: Names) -> dict:
+    """Which approved policy was in force on the day. There can be several over the years, and
+    what counts is the one approved by then, not today's."""
+    if not p["approved"]:
+        return _row("Policy in force", "none approved yet" + (f". The first was approved {us_date(p['first'])}" if p.get("first") else ""))
+    return _row("Policy in force", series([f"{x['name']}, approved {us_date(x['on'])}" if x.get("name") else f"the one approved {us_date(x['on'])}" for x in p["approved"]], "or"))
+
+
 def bought_after(f: dict, names: Names) -> tuple[list[dict], list[str]]:
     rows, gaps, states = [], [], []
     for m, a in f.get("models", {}).items():
@@ -156,21 +164,21 @@ def bought_after(f: dict, names: Names) -> tuple[list[dict], list[str]]:
             continue
         states.append(how)
         if how == "approved":
-            rows.append(_row(label, f"approved {us_date(a['on'])}", True))
+            rows.append(_row(label, f"listed since {us_date(a['on'])}", True))
         elif how == "later":
             whose = f", as {a['owner']}'s" if a.get("owner") else ""
-            late = f", {a['days']} day{'' if a['days'] == 1 else 's'} later" if "days" in a else ", later"
-            rows.append(_row(label, f"approved {us_date(a['on'])}{late}{whose}", False))
+            late = f", {a['days']} day{'' if a['days'] == 1 else 's'} later" if "days" in a else ""
+            rows.append(_row(label, f"not listed until {us_date(a['on'])}{late}{whose}", False))
             gaps.append(f"no approval yet for the {label}")
         elif how == "none":
-            rows.append(_row(label, "on no approved list", False))
+            rows.append(_row(label, "not listed, then or since", False))
             gaps.append(f"no approval for the {label}")
         elif how == "theirs":
-            rows.append(_row(label, f"on the approved list only as {a['owner']}'s", "unclear"))
+            rows.append(_row(label, f"listed only as {a['owner']}'s", "unclear"))
         elif how == "buy":
-            rows.append(_row(label, f"on no approved list. The {names.body} voted to buy it on {us_date(a['on'])}, without changing the policy.", "unclear"))
+            rows.append(_row(label, f"not listed. The {names.body} voted to buy it on {us_date(a['on'])}, without changing the policy.", "unclear"))
         elif how in ("renew", "keep_using"):
-            rows.append(_row(label, f"on no approved list, but in the yearly report the {names.body} voted on {us_date(a['on'])}", "unclear"))
+            rows.append(_row(label, f"not listed, but in the yearly report the {names.body} voted on {us_date(a['on'])}", "unclear"))
         else:
             rows.append(_row(label, f"approved {us_date(a['on'])}, and we can't tell which came first" if a.get("on") else
                              f"no approval on file, and the {names.body}'s records haven't been fully searched", "unclear"))
@@ -186,6 +194,8 @@ def bought_after(f: dict, names: Names) -> tuple[list[dict], list[str]]:
         ok = states.count("approved")
         rows.insert(0, _row("On the approved list by then", f"{ok} of {len(states)} models" if ok else "no", False))
         gaps.append("not on the approved list by then")
+    if "policy" in f:
+        rows.insert(0, policy_then(f["policy"], names))
     if any(x.get("ok") is not True for x in rows) and f["kind"] in COUNTS_AS:
         rows.append(_row("The rule covers", COUNTS_AS[f["kind"]]))
     if f.get("basis"):
@@ -641,17 +651,17 @@ def cease_use(f: dict, names: Names) -> tuple[list[dict], list[str]]:
 
 
 def only_in_packet(f: dict, names: Names) -> tuple[list[dict], list[str]]:
-    rows, gaps = [], []
+    rows, missing = [], []
     for d in f.get("documents", []):
         what = f"Policy of {us_date(d['policy'])}" if "policy" in d else f"Report {'titled' if d.get('titled') else 'for'} {d.get('titled') or d['report']}"
         rows.append(_row(what, f"in the {us_date(d['packet'])} packet, {NOT_ON_PAGE} {us_date(d['as_of'])}", False))
-        gaps.append(what[0].lower() + what[1:])
+        missing.append(what[0].lower() + what[1:])
     if f.get("unlinked"):
         rows.append(_row(f"Older report{'s' if len(f['unlinked']) > 1 else ''}, {series(map(str, f['unlinked']))}", "still open at their old addresses, no link on the page"
                          if len(f["unlinked"]) > 1 else "still opens at its old address, no link on the page"))
     if f.get("all"):
         rows.append(_row("Yearly reports", "all on the page", True))
-    return rows, gaps
+    return rows, [f"{series(missing)} {'is' if len(missing) == 1 else 'are'} in a meeting packet and not on the website"] if missing else []
 
 
 # --- once a year ------------------------------------------------------------------
@@ -740,9 +750,15 @@ def _as_words(spec: dict, v, names: Names) -> str:
     return (says or "{words}").format(words=v)
 
 
-def typed_lines(element: str, f: dict, names: Names) -> tuple[list[dict], list[str]]:
-    """The table for facts a person typed: a line for each, and the gaps."""
-    lines, unsettled = {}, set()  # fact -> (line, gaps)
+def _fill(element: str, f: dict, names: Names) -> dict:
+    """What a line's words can use besides its own fact: {body}, and any other fact of the finding."""
+    return {**{k: series(map(us_date, v)) if TYPED[element].get(k, {}).get("days") else v for k, v in f.items()}, "body": names.body}
+
+
+def typed_lines(element: str, f: dict, names: Names, cites: list[dict] = ()) -> tuple[list[dict], list[str]]:
+    """The table for facts a person typed: a line for each, with the words it rests on (evidence that
+    names the line), and the gaps."""
+    lines, unsettled, fill = {}, set(), _fill(element, f, names)  # lines: fact -> (line, gaps)
     for key, spec in TYPED[element].items():
         if key not in f or spec.get("hidden"):
             continue
@@ -757,11 +773,18 @@ def typed_lines(element: str, f: dict, names: Names) -> tuple[list[dict], list[s
             continue
         picked = [spec["values"][x] for x in (v if isinstance(v, list) else [v])]
         ok = next((p["ok"] for p in picked if "ok" in p), spec.get("ok"))
-        lines[key] = _row(label, series(p["says"] for p in picked).format(body=names.body), ok), [p["gap"] for p in picked if "gap" in p]
+        lines[key] = _row(label, series(p["says"] for p in picked).format(**fill), ok), [p["gap"].format(**fill) for p in picked if "gap" in p]
         unsettled.update(k for p in picked for k in p.get("unsettles", []))
     for key in unsettled & set(lines):
         lines[key] = {**lines[key][0], "ok": "unclear"}, []
-    return [ln for ln, _ in lines.values()], list(dict.fromkeys(g for _, gaps in lines.values() for g in gaps))
+    rows = []
+    for key, (ln, _) in lines.items():
+        if said := [{k: v for k, v in c.items() if k != "line"} for c in cites if c.get("line") == key]:
+            ln = {**ln, "cites": said}  # the document's own words for it
+        if first := TYPED[element][key].get("before"):  # what the law says, for the line to be read against
+            rows.append(_row(first["label"], first["says"].format(body=names.body)))
+        rows.append(ln)
+    return rows, list(dict.fromkeys(g for _, gaps in lines.values() for g in gaps))
 
 
 def fact_errors(element: str, facts: dict) -> list[str]:
@@ -839,7 +862,7 @@ def worded(r: dict, names: Names) -> dict:
     elif f and el in TABLES:
         rows, gaps = TABLES[el](f, names)
     elif f and el in TYPED:
-        rows, gaps = typed_lines(el, f, names)
+        rows, gaps = typed_lines(el, f, names, r.get("evidence", []))
     rows = rows + [told(x["about"], x) for x in also]
     gaps = gaps + [x["gap"] for x in also if "gap" in x]
     return {**r, **({"rows": rows} if rows else {}), **({"gaps": gaps} if gaps and (r["outcome"] in SHORT) != (el in FLAGS) else {})}

@@ -202,7 +202,7 @@ def test_approval_of_another_agencys_equipment_is_not_for_buying_your_own():
     assert found["policy_approved", "a"]["outcome"] == "met"
     assert f"Listed as belonging to: {SWAT}" in shown(found["policy_approved", "a"])
     buy = found["acquisition_after_approval", "buy"]
-    assert buy["outcome"] != "met" and f"Acme A: on the approved list only as {SWAT}'s" in shown(buy)
+    assert buy["outcome"] != "met" and f"Acme A: listed only as {SWAT}'s" in shown(buy)
     # Listed for both, or bought for the team: the approval covers it.
     assert outcome(lists([line("a", owner=SWAT), line("a")], events=[event("2023-01-01", line("a"))]),
                    "acquisition_after_approval", "buy") == "met"
@@ -224,11 +224,12 @@ def test_a_purchase_or_flight_with_no_model_named():
     rec = lambda *listed, **kw: lists(list(listed), events=[event("2023-01-01", bare)], **kw, deployments=[
         {"id": "f", "from": "2023-05-01", "to": "2023-05-01", "equipment": [bare], "sources": [{"source": "invoice"}]}])
     keys = (("acquisition_after_approval", "buy"), ("use_within_approval", "f"))
-    for key in keys:
+    then = {"Policy in force": "the one approved 5/2/2022"}
+    for key, more in zip(keys, (then, {})):
         assert table(rec(line("a", owner=SWAT)), *key) == (
-            "not_met", {"The approved list": "had no drone of the agency's own"}, ["no approval for any drone of its own"])
+            "not_met", {**more, "The approved list": "had no drone of the agency's own"}, ["no approval for any drone of its own"])
     # One of its own is on the list, and this may be it.
-    assert table(rec(line("a")), *keys[0]) == ("indeterminate", {"Which drones": "the record doesn't say"}, [])
+    assert table(rec(line("a")), *keys[0]) == ("indeterminate", {**then, "Which drones": "the record doesn't say"}, [])
     assert outcome(rec(line("a")), *keys[1]) is None
     # Nobody has looked through that far.
     assert outcome(rec(line("a", owner=SWAT), searched_to="2022-12"), *keys[0]) == "indeterminate"
@@ -262,8 +263,52 @@ def test_a_new_list_replaces_the_one_before():
 
 def test_late_approval_says_how_late():
     r = calc(record([event("2022-04-01", line("a"), kind="trial")]))["acquisition_after_approval", "buy"]
-    assert shown(r) == "Acme A: approved 5/2/2022, 31 days later\nThe rule covers: a trial too, as we read it\nno approval yet for the Acme A"
+    assert shown(r) == "Policy in force: none approved yet. The first was approved 5/2/2022\nAcme A: not listed until 5/2/2022, 31 days later\nThe rule covers: a trial too, as we read it\nno approval yet for the Acme A"
     assert "searches" not in r  # nothing is claimed to be missing
+
+
+def test_a_purchase_is_held_to_the_policy_of_its_day():
+    """There can be several approved policies over the years. Each purchase names the one that counted."""
+    rec = record()
+    rec["policy_versions"][0]["number"] = "Policy 9"
+    rec["policy_versions"].append({"id": "p2", "number": "Policy 9", "stage": "adopted", "sources": [{"source": "ordinance"}], "equipment_listed": []})
+    rec["approval_events"].append({"id": "ok2", "adopted": "2024-06-10", "policy_version": "p2", "instrument": "resolution", "sources": []})
+    then = lambda on: [x["on"] for x in fnd.policy_on(rec, on)["approved"]]
+    assert then("2023-01-01") == ["2022-05-02"] and then("2024-06-10") == ["2024-06-10"]
+    assert then("2024-06") == ["2022-05-02", "2024-06-10"]  # only the month is known, and a vote was in it
+    assert fnd.policy_on(rec, "2022-01-05") == {"approved": [], "first": "2022-05-02"}
+    rec["equipment_events"] = [event("2024-06", line("b"))]
+    assert table(rec, "acquisition_after_approval", "buy")[1]["Policy in force"] == "Policy 9, approved 5/2/2022 or Policy 9, approved 6/10/2024"
+
+
+def decided(rec, **facts):
+    """The finding on a vote's decisions, as the page gets it."""
+    reading = {"element": "approval_findings", "subject": {"id": "ok"}, "outcome": "met", "checked": "2026-12-01",
+               "facts": {"A": "made", "B": "made", "C": "not_needed", "D": "made", **facts}, "evidence": [{"source": "ordinance", "page": 2, "line": "C", "quote": "nothing to buy"}]}
+    out = fnd.findings({**rec, "results": [reading]}, rubric=RUBRIC, catalog=CATALOG, grades={"look": {"level": "medium"}})
+    return next(r for r in out if r["element"] == "approval_findings")
+
+
+def test_no_decision_on_cost_is_fine_only_until_something_is_bought():
+    buys = [event("2023-03-20", line("b"), eid="one"), event("2024-10", line("b"), eid="two")]
+    cost = lambda r: next(x for x in r["rows"] if x["label"] == "Cost effective")
+    before = decided(record())
+    assert before["outcome"] == "met" and "ok" not in cost(before)
+    after = decided(record(buys))
+    assert (after["outcome"], after["gaps"], cost(after)["ok"]) == ("partial", ["no decision on cost for the drones bought since"], False)
+    assert "3/20/2023 and 10/2024" in cost(after)["says"]
+    # The words it rests on, then where each purchase is.
+    assert cost(after)["cites"] == [{"source": "ordinance", "page": 2, "quote": "nothing to buy"}] + [{"source": "invoice", "page": 1}] * 2
+    # It doesn't count a quote, a canceled order, one from before the vote, or one no search reaches.
+    for e in (event("2023-01-01", line("b"), kind="quote"), {**event("2023-01-01", line("b")), "canceled": "2023-02-01"}, event("2022-03-01", line("b")), event("2026-12-20", line("b"))):
+        assert decided(record([e]))["outcome"] == "met", e
+    # The next vote on a policy, or a vote of its own on the purchase, has its own decisions.
+    rec = record([event("2024-10", line("b"))])
+    for vote in ({"adopted": "2024-06-10", "policy_version": "p"}, {"adopted": "2023-03-20", "kind": "purchase"}):
+        rec["equipment_events"] = [event("2024-10" if "policy_version" in vote else "2023-03-20", line("b"))]
+        rec["approval_events"][1:] = [{"id": "ok2", "instrument": "resolution", "sources": [], **vote}]
+        assert decided(rec)["outcome"] == "met", vote
+    assert decided(record(buys), C="made")["outcome"] == "met"
 
 
 def test_getting_rid_of_equipment_is_not_acquiring_it():
@@ -762,8 +807,8 @@ def test_typed_facts_read_from_the_map():
 
 
 def test_a_typed_fact_needs_words_for_it():
-    assert not fact_errors("approval_findings", {"A": "made", "C": {"text": "x"}, "looked_in": ["minutes"], "section": "2"})
-    assert len(fact_errors("approval_findings", {"A": "maybe", "looked_in": ["attic"], "section": 2, "Z": "made"})) == 4
+    assert not fact_errors("approval_findings", {"A": "made", "C": {"text": "x"}, "looked_in": ["minutes"], "drones_since": "2020"})
+    assert len(fact_errors("approval_findings", {"A": "maybe", "looked_in": ["attic"], "drones_since": 2020, "Z": "made"})) == 4
     assert fact_errors("equipment_in_scope", {"A": "made"})
 
 
@@ -984,7 +1029,7 @@ def test_whether_a_vote_decided_on_each_model(says, named, want):
 
 # Words a person typed on a finding: odd cases ({"text": ...}) and extra lines (`also`). They can't
 # follow a new document, so a fact the map knows is better. Raise this only for a real oddity.
-MOST_TYPED = {"odd": 11, "also": 62}
+MOST_TYPED = {"odd": 10, "also": 61}
 
 
 def test_findings_are_facts_not_sentences():

@@ -65,7 +65,8 @@
         "properties": {
           "source": {"$ref": "agency.schema.json#/$defs/id"},
           "page": {"$ref": "agency.schema.json#/$defs/cite/properties/page"},
-          "quote": {"$ref": "agency.schema.json#/$defs/cite/properties/quote"}
+          "quote": {"$ref": "agency.schema.json#/$defs/cite/properties/quote"},
+          "line": {"$ref": "agency.schema.json#/$defs/cite/properties/line"}
         }
       }
     },

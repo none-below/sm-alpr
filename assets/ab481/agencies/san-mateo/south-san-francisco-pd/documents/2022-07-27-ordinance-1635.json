@@ -57,10 +57,10 @@
       "element": "approval_findings",
       "subject": {"id": "approve-2022"},
       "outcome": "met",
-      "facts": {"A": "made", "B": "made", "C": "made", "D": "made", "found_in": "ordinance", "section": "2"},
+      "facts": {"A": "made", "B": "made", "C": "made", "D": "made"},
       "evidence": [
-        {"quote": "is necessary because there are no reasonable alternatives"},
-        {"quote": "corrective action has been taken to remedy non-conforming uses"}
+        {"line": "A", "quote": "is necessary because there are no reasonable alternatives"},
+        {"line": "D", "quote": "corrective action has been taken to remedy non-conforming uses"}
       ],
       "checked": "2026-12-27"
     },

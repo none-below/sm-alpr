@@ -315,6 +315,8 @@ follows, and one edit rewords every agency. Nothing in the store has a sentence 
   returns one row for each part the law asks for, and a short name for each gap.
 - For one a person reads, `wording.json` has the facts each element takes, the values each can have, and how each value
   reads, whether it is right, and what the gap is called. To record something new, add a value there, not a sentence in a finding.
+- **Show the document's own words.** Evidence with a `line` (the fact it is for) is shown in that line of the table, quote and
+  link: `{"page": 1, "line": "A", "quote": "..."}`. Quote the sentence, not a few words of it.
 - **An oddity is still a fact.** When no value fits, the fact's value is the text: `{"text": "six. The contract doesn't say which models.",
   "right": "unclear"}`. `right` is `true`, `false` or `"unclear"`, and `gap` names what is missing. A line that is about nothing on the list goes in
   `also`. Text can't follow a new document, so `MOST_TYPED` in `tests/test_ab481_findings.py` counts these.

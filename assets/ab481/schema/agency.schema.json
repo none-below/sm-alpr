@@ -129,7 +129,8 @@
       "properties": {
         "source": {"$ref": "#/$defs/id"},
         "page": {"type": ["string", "integer"], "description": "Page number, or a section, timestamp or field name."},
-        "quote": {"type": "string", "description": "Exact text, as written."}
+        "quote": {"type": "string", "description": "Exact text, as written."},
+        "line": {"type": "string", "description": "On a finding's evidence: the fact (a key of its facts) these words or this page are for. The page shows them in that line of the table."}
       }
     },
     "cites": {"type": "array", "items": {"$ref": "#/$defs/cite"}},

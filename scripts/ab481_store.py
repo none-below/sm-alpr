@@ -699,6 +699,8 @@ def check_agency(
         if not r.get("calculated") and "rows" not in r and not r.get("overrides"):
             for problem in wording.fact_errors(r["element"], r["facts"]) if r.get("facts") else []:
                 c.err(f"{w}: {problem}")
+        if stray := {c["line"] for c in r.get("evidence", []) if "line" in c} - set(r.get("facts", {})):
+            c.err(f"{w}: evidence for {', '.join(sorted(stray))}, which isn't one of its facts")
         if r.get("facts") and r.get("rows") and (problem := wording.disagrees(r)):
             c.err(f"{w}: {problem}")
 

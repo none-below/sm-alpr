@@ -122,18 +122,24 @@
       "element": "approval_findings",
       "subject": {"id": "approve-2022"},
       "outcome": "partial",
-      "facts": {"A": "made", "B": "made", "C": "not_needed", "D": "not_made", "found_in": "ordinance", "section": "3"},
-      "also": [{"about": "The department's drones", "text": "had flown since 2020, so there was past use to decide on"}],
+      "facts": {"A": "made", "B": "made", "C": "not_needed", "D": "not_made", "drones_since": "2020", "looked_in": ["ordinance", "staff_report"]},
       "evidence": [
         {
           "page": 1,
-          "quote": "(a) The military equipment identified in SMPD Policy 709 is necessary because there are no reasonable alternatives that can achieve the same objectives of officer and civilian safety."
+          "line": "A",
+          "quote": "The military equipment identified in SMPD Policy 709 is necessary because there are no reasonable alternatives that can achieve the same objectives of officer and civilian safety."
         },
+        {"page": 1, "line": "B", "quote": "SMPD Policy 709 will safeguard the public’s welfare, safety, civil rights, and civil liberties."},
+        {"source": "2022-04-18-staff-policy", "page": 487, "line": "C", "quote": "The Police Department is not requesting to purchase any new equipment."},
         {
           "source": "2022-04-18-staff-policy",
           "page": 487,
-          "quote": "The Police Department is not requesting to purchase any new equipment."
-        }
+          "line": "C",
+          "quote": "Future acquisition of any military equipment, as defined, will require a further public meeting, policy update and City Council approval."
+        },
+        {"source": "2023-03-20-staff-axon-air", "page": 103, "line": "drones_since", "quote": "The San Mateo Police Department has utilized unmanned aerial system (UAS) technology since 2020."},
+        {"page": 1, "line": "looked_in"},
+        {"source": "2022-04-18-staff-policy", "page": 488, "line": "looked_in"}
       ],
       "checked": "2026-12-21"
     },
@@ -270,12 +276,13 @@
       "element": "exigent_bypass_clause",
       "subject": {"id": "p709-2022-adopted"},
       "outcome": "met",
-      "facts": {"clause": "yes"},
+      "facts": {"clause": "yes", "section": "709.6", "tell_within": 30},
       "evidence": [
         {
           "page": 5,
-          "quote": "In exigent circumstances and with the approval of the Chief of Police or his/her designee, the Police Department may acquire, borrow and/or use military equipment that is not included in this policy."
-        }
+          "line": "clause", "quote": "In exigent circumstances and with the approval of the Chief of Police or his/her designee, the Police Department may acquire, borrow and/or use military equipment that is not included in this policy."
+        },
+        {"page": 5, "line": "section"}
       ],
       "checked": "2026-12-21"
     },

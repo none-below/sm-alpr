@@ -55,26 +55,22 @@
       "element": "approval_findings",
       "subject": {"id": "approve-2022"},
       "outcome": "met",
-      "facts": {
-        "A": "made",
-        "B": "made",
-        "C": {"text": "decided, though it says nothing was being bought", "right": true},
-        "D": "made",
-        "found_in": "ordinance",
-        "section": "2"
-      },
+      "facts": {"A": "made", "B": "made", "C": "made", "D": "made"},
       "evidence": [
         {
           "page": 2,
+          "line": "A",
           "quote": "is necessary, because there are no reasonable alternatives that can achieve the same objectives of officer and civilian safety"
         },
-        {"page": 2, "quote": "Policy 705 will safeguard the public’s welfare, safety, civil rights, and civil liberties"},
+        {"page": 2, "line": "B", "quote": "Policy 705 will safeguard the public’s welfare, safety, civil rights, and civil liberties"},
         {
           "page": 2,
-          "quote": "although there is no intent to purchase additional equipment at this time, Policy 705 reflects tools that are reasonably cost effective"
+          "line": "C",
+          "quote": "although there is no intent to purchase additional equipment at this time, Policy 705 reflects tools that are reasonably cost effective compared to available alternatives that can achieve the same objective of officer and civilian safety"
         },
         {
           "page": 2,
+          "line": "D",
           "quote": "the prior “military equipment” use complied with the policies that were in effect at the time as evidenced by the memorandum accompanying this ordinance"
         }
       ],

@@ -596,11 +596,20 @@
   // Whether a figure comes from a contract or a log, or is only what the agency says.
   const restsOn = (b) => (b ? ` <span class="tag">${b === "record" ? "paperwork" : "agency says"}</span>` : "");
   // What the law asks for beside what the document gives, one row each (ab481_wording.py TABLES).
-  function rowsTable(r, caption) {
+  // from: links that go with the caption, as HTML.
+  function rowsTable(r, caption, from = "") {
     if (!r || !r.rows) return "";
-    return `<table class="nums asked">${caption ? `<caption>${esc(caption)}</caption>` : ""}<tbody>${r.rows.map((x) =>
-      `<tr><td>${x.ok == null ? "" : dot(x.ok === "unclear" ? ["grey", "?"] : x.ok ? ["green", "✓"] : ["red", "✕"])}</td><td>${esc(x.label)}</td><td>${esc(x.says)}${restsOn(x.basis)}</td></tr>`).join("")}</tbody></table>`;
+    return `<table class="nums asked">${caption ? `<caption>${esc(caption)}${from}</caption>` : ""}<tbody>${r.rows.map((x) =>
+      `<tr><td>${x.ok == null ? "" : dot(x.ok === "unclear" ? ["grey", "?"] : x.ok ? ["green", "✓"] : ["red", "✕"])}</td><td>${esc(x.label)}</td><td>${esc(x.says)}${restsOn(x.basis)}${wordsOf(x.cites)}</td></tr>`).join("")}</tbody></table>`;
   }
+  // The document's own words for a line, each with its link, then the links that have none.
+  function wordsOf(cites = []) {
+    const src = (cs) => ` <span class="src">(${cs.map((c) => cite(c)).join("; ")})</span>`;
+    const bare = cites.filter((c) => !c.quote);
+    return cites.filter((c) => c.quote).map((c) => `<div class="own"><q>${esc(c.quote)}</q>${src([c])}</div>`).join("") + (bare.length ? src(bare) : "");
+  }
+  // Evidence for the finding as a whole. The rest is in the lines it's for.
+  const general = (r) => (r.evidence || []).filter((c) => !(c.line && r.rows));
   // Not on an approved list, but there was a vote that may have covered it: partly, on one reading.
   const twoWays = (r) => ["policy_approved", "acquisition_after_approval"].includes(r.element) && r.outcome === "partial" && !(r.rows || []).some((x) => x.ok === true);
   // "Partly" says how many gaps there are, when they can be counted.
@@ -611,7 +620,7 @@
     const who = rs.map(subjectName).filter(Boolean).join("; ");
     // Evidence every subject shares is listed once; the rest names its subject.
     const cites = new Map();
-    rs.forEach((x) => (x.evidence || []).forEach((c) => {
+    rs.forEach((x) => general(x).forEach((c) => {
       const k = JSON.stringify(c);
       if (!cites.has(k)) cites.set(k, { c, of: [] });
       cites.get(k).of.push(subjectName(x));
@@ -872,12 +881,14 @@
     if (!bad.length && !partial && (!all || (kinds && !rs.length))) return "";
     const chip = (o) => `<span class="chip">${dot(o)}${esc(o[2])}</span>`;
     const order = ["not_met", "not_found", "met", "incorrect", "partial", "indeterminate"];
+    // Purchases and flights are each checked against the policy of their day, so each gets its own table.
+    const each = ["acquisition_after_approval", "use_within_approval"].includes(id);
     const groups = new Map();
     bad.slice().sort((a, b) => order.indexOf(a.outcome) - order.indexOf(b.outcome)).forEach((r) => {
       const said = (r.evidence || []).find((c) => c.quote);
-      const open = (r.rows || []).filter((x) => x.ok === "unclear").map((x) => `${x.label}: ${x.says}.`).join(" ");
+      const open = (r.rows || []).filter((x) => x.ok === "unclear").map((x) => `${x.label}: ${x.says.replace(/\.$/, "")}.`).join(" ");
       const text = r.outcome === "indeterminate" && open ? esc(open) : r.gaps ? `${esc(cap(r.gaps.join(", ")))}.` : said ? `It says <q>${esc(said.quote.replace(/[.,;]$/, ""))}</q>.` : r.outcome === "not_found" ? "We looked and found no record of it." : "";
-      const k = JSON.stringify([r.outcome, text]);
+      const k = JSON.stringify([r.outcome, each ? "" : text]);
       groups.set(k, { o: r.outcome, chip: twoWays(r) ? TWO_WAYS : counted(lawWord(el, r.outcome), r), text, rs: [...((groups.get(k) || {}).rs || []), r] });
     });
     let last = "";
@@ -885,28 +896,40 @@
     // The figures: once if every finding here has the same ones, else the newest report's.
     const tables = bad.filter((r) => r.rows), latest = tables[tables.length - 1];
     const same = tables.every((r) => JSON.stringify(r.rows) === JSON.stringify(latest.rows));
-    const figures = (of) => (!of.includes(latest) ? "" : same ? rowsTable(latest) : (latest.subject || {}).id ? rowsTable(latest, of.length > 1 ? subjectName(latest) : "") : "");
+    // Votes and policies are few, and each says its own thing. Yearly reports repeat, so the newest will do.
+    const own = ["approval_event", "policy_version"].includes(el.grain);
+    const figures = (of) => (own ? of.filter((r, n) => r.rows && of.findIndex((x) => JSON.stringify(x.rows) === JSON.stringify(r.rows)) === n).map((r, n, all) => rowsTable(r, all.length > 1 ? subjectName(r) : "")).join("") : !of.includes(latest) ? "" : same ? rowsTable(latest) : (latest.subject || {}).id ? rowsTable(latest, of.length > 1 ? subjectName(latest) : "") : "");
     // Three notes at most. The rest are named, with the evidence one click away.
     const shown = [...groups.values()], rest = shown.length > 4 ? shown.splice(3) : [];
+    // Models the policy leaves out have nothing here either. Without them it would look like the rest are covered.
+    const out = unlisted ? A.results.filter((r) => r.element === id && !rs.includes(r)).map((r) => A.model_names[r.subject.type]) : [];
     const lines = shown.map((g) => {
-      const seen = new Set(), cites = g.rs.flatMap((r) => r.evidence || []).map((c) => cite(c)).filter((h) => h && !seen.has(h) && seen.add(h)).slice(0, 2);
-      if (!cites.length) cites.push(...[...new Set(g.rs.flatMap((r) => r.searches || []))].map((s) => `<a href="${esc(viewUrl())}#s-${esc(s)}">where we looked</a>`));
+      const sources = (rs, tabled) => [...new Set(rs.flatMap((r) => (tabled ? general(r) : r.evidence || [])).map((c) => cite(c)).filter(Boolean))].slice(0, 2);
+      if (each) {
+        const head = g.chip[2] === last ? "" : `<p>${chip(g.chip)}</p>`;
+        last = g.chip[2];
+        // The links beside its name show it when that's paperwork.
+        const paper = (r) => ({ ...r, rows: r.rows.filter((x) => !(x.label === "How we know of it" && r.facts.basis === "record")) });
+        return head + g.rs.map((r) => rowsTable(paper(r), subjectName(r), ` <span class="src">(${sources([r], true).join("; ")})</span>`)).join("");
+      }
+      const nums = figures(g.rs), cites = sources(g.rs, nums), inLines = nums && g.rs.some((r) => (r.evidence || []).some((c) => c.line));
+      if (!cites.length && !inLines) cites.push(...[...new Set(g.rs.flatMap((r) => r.searches || []))].map((s) => `<a href="${esc(viewUrl())}#s-${esc(s)}">where we looked</a>`));
       const name = subjects(g.rs), text = g.text;
       const label = g.chip[2] === last ? "" : `${chip(g.chip)} `;
       last = g.chip[2];
       const newest = g.rs.find((r) => r === tabled);
-      return `<p>${label}${name ? `<strong>${esc(name)}.</strong> ` : ""}${text}${cites.length ? ` <span class="src">(${cites.join("; ")})</span>` : ""}</p>${ownersTable(newest, g.rs.length > 1 && newest ? subjectName(newest) : "")}${figures(g.rs)}`;
+      return `<p>${label}${name ? `<strong>${esc(name)}.</strong> ` : ""}${text}${cites.length ? ` <span class="src">(${cites.join("; ")})</span>` : ""}</p>${ownersTable(newest, g.rs.length > 1 && newest ? subjectName(newest) : "")}${nums}`;
     });
     for (const o of new Set(rest.map((g) => g.o))) {
       const more = subjects(rest.filter((g) => g.o === o).flatMap((g) => g.rs));
       lines.push(`<p>${lawWord(el, o)[2] === last ? "" : `${chip(lawWord(el, o))} `}<strong>${esc(more)}.</strong> The reasons are in <a href="${esc(viewUrl())}#el-${esc(id)}">the full report</a>.</p>`);
       last = lawWord(el, o)[2];
     }
-    if (!bad.length) {
+    if (!bad.length && (rs.length || !unlisted)) {
       const met = rs.find((r) => r.outcome === "met" || (el.tier === "flag" && r.outcome === "not_met")) || rs[0];
-      lines.push(`<p>${chip(partial ? ["yellow", "!", "Doesn't cover every model"] : !unlisted ? lawWord(el, met && met.outcome)
-        : rs.length ? ["yellow", "~", "Only for the models it lists"] : LAW_WORD.not_met)}${unlisted && !rs.length ? " The policy doesn't list any of the models." : ""}</p>${met && met.outcome === "not_applicable" ? rowsTable(met) : ""}`);
+      lines.push(`<p>${chip(partial ? ["yellow", "!", "Doesn't cover every model"] : unlisted ? ["yellow", "~", "Only for the models it lists"] : lawWord(el, met && met.outcome))}</p>${met && met.outcome === "not_applicable" ? rowsTable(met) : ""}`);
     }
+    if (out.length) lines.push(`<p>${last === lawWord(el, "not_met")[2] ? "" : `${chip(lawWord(el, "not_met"))} `}<strong>${esc(list(out))}.</strong> Not in the approved policy at all.</p>`);
     const extra = bad.length || partial ? lawExtra(id) : "";
     const tally = (A.checks[id] || NONE).tally;
     return `<div class="bub" data-hit="${hit}"><div class="on">On “${esc(words)}”</div>${lines.join("")}${extra ? `<p>${esc(extra)}</p>` : ""}

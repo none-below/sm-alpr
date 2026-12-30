@@ -156,7 +156,7 @@ def quoted_cites(items) -> list[dict]:
     out: dict[tuple, dict] = {}
     for c in items:
         k = (c["source"], c.get("page"))
-        out[k] = {**out.get(k, {}), **{x: c[x] for x in ("source", "page", "quote") if x in c and x not in out.get(k, {})}}
+        out[k] = {**out.get(k, {}), **{x: c[x] for x in ("source", "page", "quote", "line") if x in c and x not in out.get(k, {})}}
     return list(out.values())
 
 
@@ -399,6 +399,42 @@ def renewal_gaps(rec: dict) -> list[dict]:
 
 # --- findings ----------------------------------------------------------------
 
+def full_searches(rec: dict, grades: dict, element: str, on: str) -> list[str]:
+    """Full searches for an approval that cover the period up to `on`."""
+    return [s["id"] for s in rec.get("searches", [])
+            if s["kind"] == "approval" and element in s.get("elements", [])
+            and grades[s["id"]]["level"] in ("medium", "high")
+            and last_day((s.get("window") or {}).get("to") or "0000") >= last_day(on)[:10]]
+
+
+def policy_on(rec: dict, on: str) -> dict:
+    """The approved policy in force on a day: the last one approved by then. Two if the record gives
+    only the month or the year and another was approved in it."""
+    votes, texts = adopted_events(rec), {p["id"]: p for p in rec.get("policy_versions", [])}
+    then = [a for a in votes if a["adopted"] <= first_day(on)][-1:] + [a for a in votes if first_day(on) < a["adopted"] <= last_day(on)]
+    return {"approved": [{"on": a["adopted"], **({"name": n} if (n := texts.get(a.get("policy_version"), {}).get("number")) else {})} for a in then],
+            **({"first": votes[0]["adopted"]} if votes and not then else {})}
+
+
+def bought_since(r: dict, rec: dict, grades: dict) -> dict:
+    """A vote on a policy can skip the decision on cost if nothing is being bought. That stops being
+    enough once the agency buys with no vote on a policy in between. A purchase with a vote of its own is
+    read there."""
+    vote = next((a for a in adopted_events(rec) if a["id"] == (r.get("subject") or {}).get("id")), None)
+    if r["element"] != "approval_findings" or r.get("facts", {}).get("C") != "not_needed" or not vote:
+        return r
+    until = next((a["adopted"] for a in adopted_events(rec) if a["adopted"] > vote["adopted"]), date.max.isoformat())
+    own_vote = {a["adopted"] for a in purchase_votes(rec)}
+    buys = sorted((e for e in rec.get("equipment_events", []) if e["kind"] in ("contract", "purchase") and not e.get("canceled")
+                   and vote["adopted"] < first_day(e["date"]) and last_day(e["date"]) < until and e["date"] not in own_vote
+                   and full_searches(rec, grades, "acquisition_after_approval", e["date"])), key=lambda e: e["date"])
+    if not buys:
+        return r
+    cites = [{**plain((e.get("said_by") or {}).get("date") or e["sources"][0]), "line": "C"} for e in buys]
+    return {**r, "outcome": "partial" if r["outcome"] == "met" else r["outcome"], "evidence": [*r.get("evidence", []), *cites],
+            "facts": {**r["facts"], "C": "not_since", "bought": [e["date"] for e in buys]}}
+
+
 def calculate(rec: dict, *, rubric: dict, catalog: dict, grades: dict, peers: dict | None = None) -> list[dict]:
     """Every finding the documents settle, each with the records it rests on.
     grades is ab481_store.grade_searches(rec, negatives); peers, peer_counts() of every agency."""
@@ -427,11 +463,7 @@ def calculate(rec: dict, *, rubric: dict, catalog: dict, grades: dict, peers: di
                     **({"evidence": quoted_cites(evidence) if quotes else plain_cites(evidence)} if evidence else {})})
 
     def searched(element: str, on: str) -> list[str]:
-        """Full searches for an approval that cover the period up to `on`."""
-        return [s["id"] for s in rec.get("searches", [])
-                if s["kind"] == "approval" and element in s.get("elements", [])
-                and grades[s["id"]]["level"] in ("medium", "high")
-                and last_day((s.get("window") or {}).get("to") or "0000") >= last_day(on)[:10]]
+        return full_searches(rec, grades, element, on)
 
     # Where the approved lists are printed, for a claim that they leave something out.
     voted = voted_versions(rec)
@@ -514,7 +546,7 @@ def calculate(rec: dict, *, rubric: dict, catalog: dict, grades: dict, peers: di
                 continue  # another agency's, or one of two models
             none = looks and not lists_own(rec, last_day(e["date"]))
             add("acquisition_after_approval", {"id": e["id"]}, "not_met" if none else "indeterminate", [*e["sources"], *(lists if none else [])],
-                searches=looks if none else [], facts={"kind": e["kind"], **resting([e]), **({"none_own": True} if none else {})})
+                searches=looks if none else [], facts={"kind": e["kind"], **resting([e]), "policy": policy_on(rec, e["date"]), **({"none_own": True} if none else {})})
             continue
         ok = {m: standing(m, e["date"], e["date"], "acquisition_after_approval", o) for m, o in mine.items()}
 
@@ -537,7 +569,7 @@ def calculate(rec: dict, *, rubric: dict, catalog: dict, grades: dict, peers: di
         add("acquisition_after_approval", {"id": e["id"]}, combine(ok.values()),
             [*e["sources"], *[approved[m]["cite"] for m in mine if m in approved], *(lists if never else []),
              *[unsettled[m]["vote"] for m in mine if ok[m] == UNSETTLED]],
-            searches=looks if never or THEIRS in ok.values() else [], facts={"kind": e["kind"], **resting([e]), "models": {m: approval(m) for m in mine}})
+            searches=looks if never or THEIRS in ok.values() else [], facts={"kind": e["kind"], **resting([e]), "policy": policy_on(rec, e["date"]), "models": {m: approval(m) for m in mine}})
 
     # Flights by a model nobody had approved. Whether an approved model's flights kept
     # to the approved uses takes reading, so those get no finding here.
@@ -1565,7 +1597,7 @@ def findings(rec: dict, **kw) -> list[dict]:
     typed = {k: r for k, r in typed.items() if not r.get("overrides") or (k in calc and calc[k]["outcome"] == r["overrides"])}
     out = [added(calc[k], r) if r.get("overrides") else r for k, r in typed.items()]
     out += [added(r, more[k]) if k in more else r for k, r in calc.items() if k not in typed]
-    return [worded(r, names) for r in out]
+    return [worded(bought_since(r, rec, kw["grades"]), names) for r in out]
 
 
 def override_errors(rec: dict, **kw) -> list[str]:

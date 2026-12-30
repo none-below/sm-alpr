@@ -88,7 +88,28 @@
       "subject": {"id": "update-2025"},
       "outcome": "met",
       "facts": {"A": "made", "B": "made", "C": "made", "D": "made", "found_in": "unsigned_resolution"},
-      "evidence": [{"page": 439, "quote": "NOW, THEREFORE, BE IT RESOLVED that the City Council hereby determines"}],
+      "evidence": [
+        {
+          "page": 439,
+          "line": "A",
+          "quote": "The military equipment is necessary because there is no reasonable alternative that can achieve the same objective of officer and civilian safety"
+        },
+        {
+          "page": 439,
+          "line": "B",
+          "quote": "The military equipment use policy safeguards the public’s welfare, safety, civil rights, and civil liberties"
+        },
+        {
+          "page": 439,
+          "line": "C",
+          "quote": "If purchasing the equipment, the equipment is reasonably cost effective compared to available alternatives that can achieve the same objective of officer and civilian safety"
+        },
+        {
+          "page": 439,
+          "line": "D",
+          "quote": "Prior military equipment use complied with the military equipment use policy that was in effect at the time, or if prior uses did not comply with the accompanying military equipment use policy, corrective action has been taken to remedy nonconforming uses and ensure future compliance"
+        }
+      ],
       "checked": "2026-12-27"
     },
     {
