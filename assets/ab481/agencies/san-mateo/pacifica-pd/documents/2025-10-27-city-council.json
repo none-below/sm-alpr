@@ -7,7 +7,7 @@
     "type": "regular",
     "portal_meeting": "1690",
     "items": [
-      {"item": "7", "title": "2024 Annual Military Equipment Use Report and renewal of Military Equipment Use Policy", "on_consent": true}
+      {"item": "7", "title": "2024 Annual Military Equipment Use Report and renewal of Military Equipment Use Policy", "on_consent": true, "minutes_page": 3}
     ]
   },
   "documents": [
@@ -45,6 +45,16 @@
     "approval_events": [
       {
         "id": "approve-2025",
+        "posted": [
+          {"on": "2025-09-08", "how": "link_date", "source": "2025-12-12-page-transparency"},
+          {
+            "on": "2025-09-06",
+            "how": "saved_copy",
+            "older_text": true,
+            "without": "Daly City's drones",
+            "source": "2025-09-06-page-transparency"
+          }
+        ],
         "kind": "amendment",
         "policy_version": "p705-2025",
         "instrument": "resolution",

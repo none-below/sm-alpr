@@ -2,27 +2,6 @@
   "schema": "ab481-findings/1",
   "results": [
     {
-      "element": "approval_regular_meeting",
-      "subject": {"id": "approve-2022"},
-      "outcome": "met",
-      "facts": {"meeting_type": "regular", "introduction": "2022-05-09", "adoption_on_consent": false},
-      "evidence": [{"source": "2022-05-23-minutes", "page": 5}],
-      "checked": "2026-12-27"
-    },
-    {
-      "element": "proposed_policy_posted_30_days",
-      "subject": {"id": "approve-2022"},
-      "outcome": "met",
-      "facts": {"proof_kind": "agency_statement", "agency_stated_posting": "2022-04-08", "hearing_date": "2022-05-09", "days_before_hearing": 31},
-      "evidence": [
-        {"source": "2022-05-09-staff-policy", "page": 158, "quote": "On April 8, 2022, the draft Military Use Policy, Draft Ordinance and related documents were posted on the City’s website"},
-        {"source": "2022-04-08-list-posted", "page": 1},
-        {"source": "2022-05-15-page-1101"}
-      ],
-      "checked": "2026-12-27",
-      "notes": "The date is the City's own statement, 31 days before the hearing. The file with the equipment list was made that day. The first saved copy of the page is from 5/15/2022, after the hearing."
-    },
-    {
       "element": "approval_findings",
       "subject": {"id": "approve-2022"},
       "outcome": "not_met",

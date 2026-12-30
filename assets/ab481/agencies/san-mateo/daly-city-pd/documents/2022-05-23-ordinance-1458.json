@@ -15,6 +15,17 @@
     "approval_events": [
       {
         "id": "approve-2022",
+        "first_sent": {"meeting": "2022-04-11-city-council", "source": "2022-04-11-minutes", "page": 2},
+        "posted": [
+          {
+            "on": "2022-04-08",
+            "how": "agency_says",
+            "source": "2022-05-09-staff-policy",
+            "page": 158,
+            "quote": "On April 8, 2022, the draft Military Use Policy, Draft Ordinance and related documents were posted on the City’s website"
+          },
+          {"on": "2022-04-08", "how": "file_made", "source": "2022-04-08-list-posted", "page": 1}
+        ],
         "promises": [
           {"what": "yearly_vote", "where": "§ 9.56.030(F)", "page": 150, "quote": "The City Council shall review this ordinance at least annually and vote on whether to renew it at a regular meeting"}
         ],

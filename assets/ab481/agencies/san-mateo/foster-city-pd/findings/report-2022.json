@@ -62,41 +62,6 @@
       ],
       "checked": "2026-12-25",
       "notes": "The policy gave ways to complain, and it was on the City's website."
-    },
-    {
-      "element": "report_posted",
-      "subject": {"id": "report-2022"},
-      "outcome": "not_met",
-      "facts": {"linked": false},
-      "evidence": [
-        {"source": "2026-12-21-page-583"},
-        {"source": "2023-05-14-page-ab481"},
-        {"source": "2023-11-13-page-ab481"},
-        {"source": "2024-11-11-page-ab481"}
-      ],
-      "checked": "2026-12-25",
-      "notes": "The City's page linked it in copies saved in 2023 and 2024. After the City changed its website, the page no longer does."
-    },
-    {
-      "element": "community_meeting",
-      "subject": {"id": "report-2022"},
-      "outcome": "met",
-      "facts": {
-        "meeting_date": "2023-05-01",
-        "was_governing_body_hearing": true,
-        "on_consent": false,
-        "days_after_release": 12
-      },
-      "evidence": [
-        {
-          "source": "2023-05-01-staff-annual-report",
-          "page": 226,
-          "quote": "This agenda item accomplishes that meeting."
-        },
-        {"source": "2023-05-01-minutes", "page": 7}
-      ],
-      "checked": "2026-12-25",
-      "notes": "The City used the Council meeting for this, 12 days after it posted the report. The item had its own presentation, discussion and vote."
     }
   ]
 }

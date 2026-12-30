@@ -9,26 +9,6 @@
       "checked": "2026-12-27"
     },
     {
-      "element": "legacy_process_started",
-      "outcome": "partial",
-      "facts": {"first_submission": "2022-06-22"},
-      "evidence": [
-        {"source": "2022-07-27-ordinance-1635", "quote": "was published on the South San Francisco Police Department"},
-        {"source": "2022-05-09-page"},
-        {"source": "2022-06-22-minutes", "page": 6}
-      ],
-      "checked": "2026-12-27",
-      "notes": "The City says the draft was posted on 4/22/2022, before the deadline of 5/1/2022. The first saved copy of the page that gives a Council date is from 5/9/2022, and the draft went to the Council on 6/22/2022."
-    },
-    {
-      "element": "legacy_cease_use",
-      "outcome": "met",
-      "facts": {"approval": "2022-07-27"},
-      "evidence": [{"source": "2022-07-27-minutes", "page": 3}],
-      "checked": "2026-12-27",
-      "notes": "Approved 35 days after the draft first went to the Council."
-    },
-    {
       "element": "policy_posted",
       "outcome": "met",
       "facts": {"url": "https://www.ssfca.gov/Departments/Police-Department/Archives", "found": true, "complete": true, "lists": ["p709-2022"]},
@@ -53,19 +33,8 @@
     },
     {
       "element": "posted_only_in_packet",
-      "outcome": "met",
-      "facts": {
-        "documents": [
-          {"document": "report-2025", "where_found": "6/10/2026 Council agenda", "agency_site_links": false}
-        ]
-      },
-      "evidence": [
-        {"source": "2026-06-10-report-2025", "page": 1},
-        {"source": "2026-12-05-page-archives"},
-        {"source": "2026-07-11-page"}
-      ],
-      "checked": "2026-12-27",
-      "notes": "The 2025 report. The page had the first three yearly reports and not this one in the newest saved copy, from 12/5/2026. The City's website refuses scripts, so we couldn't check it later than that."
+      "also": [{"about": "Why no newer copy", "text": "the City's website refuses scripts, so we couldn't check after 12/5/2026"}],
+      "checked": "2026-12-27"
     }
   ]
 }

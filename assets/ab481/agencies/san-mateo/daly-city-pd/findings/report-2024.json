@@ -46,24 +46,16 @@
       "notes": "The military equipment page gives ways to complain."
     },
     {
-      "element": "report_posted",
-      "subject": {"id": "report-2024"},
-      "outcome": "met",
-      "facts": {"linked": true},
-      "evidence": [
-        {"source": "2026-12-26-page-1101"},
-        {"source": "2025-06-16-report-2024-posted", "page": 1}
-      ],
-      "checked": "2026-12-27"
-    },
-    {
       "element": "community_meeting",
       "subject": {"id": "report-2024"},
-      "outcome": "not_found",
+      "also": [
+        {
+          "about": "National Night Out",
+          "text": "8/5/2025, 43 days after the Council had it. The notice says nothing about the report."
+        }
+      ],
       "evidence": [{"source": "2025-07-31-newsletter"}],
-      "searches": ["2026-12-27-search-community-meeting"],
-      "checked": "2026-12-27",
-      "notes": "The Council approved the report in one vote with other items. The City held National Night Out on 8/5/2025, 43 days later, and its notice says nothing about the report."
+      "checked": "2026-12-27"
     }
   ]
 }

@@ -16,7 +16,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import ab481_findings as fnd  # noqa: E402
 import ab481_store as store  # noqa: E402
 import build_ab481_report as rep  # noqa: E402
-from ab481_wording import TABLES, WORDS, Names, say, worded  # noqa: E402
+from ab481_wording import FLAGS, TABLES, WORDS, Names, say, worded  # noqa: E402
 
 FIXTURE = ROOT / "tests" / "fixtures" / "ab481"
 CATALOG = {k: {"manufacturer": "Acme", "model": k.upper(), "kind": "aircraft"} for k in "abc"}
@@ -556,7 +556,7 @@ def test_a_typed_finding_overrules_with_a_reason():
     ruling["overrides"] = "It may be the A under another name."
     assert fnd.override_errors(rec, **kw) == []
     final = {fnd.result_key(r): r for r in fnd.findings(rec, **kw)}
-    assert final["policy_approved", None, None, "b"] is ruling
+    assert final["policy_approved", None, None, "b"] == ruling
     # The findings that build on it follow the ruling.
     assert not any((el, None, None, "b") in final for el in PER_MODEL)
     assert final["acquisition_after_approval", "buy", None, None]["outcome"] == "indeterminate"
@@ -668,20 +668,21 @@ def test_every_finding_with_facts_to_word_gets_its_sentences():
 
 
 def test_a_status_says_what_its_rows_say():
-    """Met has no gap, partly has some of each, and incorrectly has no part right."""
-    names, peers, seen = Names(), store.load_peers(), set()
-    for folder in store.agency_paths():
-        rec = store.with_findings(store.load_agency(folder), RUBRIC, store.load_equipment(), NEGATIVES, peers)
+    """Yes has no gap, partly has some of each, no and incorrectly have only gaps, and unclear has
+    something unsettled. A flag that is raised is the one with a gap."""
+    seen = set()
+    for folder, rec in store.load_with_findings().items():
         for r in rec["results"]:
             if r["element"] not in TABLES or not r.get("facts"):
                 continue
-            r = worded({k: v for k, v in r.items() if k not in ("rows", "gaps")}, names)
-            right, gaps = [x["label"] for x in r["rows"] if x.get("ok")], r.get("gaps", [])
-            seen.add(r["outcome"])
-            assert {"met": right and not gaps, "partial": right and gaps, "incorrect": gaps and not right, "not_met": gaps}[r["outcome"]], \
-                (folder.name, fnd.result_key(r), right, gaps)
-            assert any(x.get("ok") is False for x in r["rows"]) == bool(gaps), (folder.name, fnd.result_key(r))
-    assert {"met", "partial", "incorrect"} <= seen
+            by = {ok: [x["label"] for x in r["rows"] if x.get("ok") == ok] for ok in (True, False, "unclear")}
+            right, wrong, unclear, gaps, o = by[True], by[False], by["unclear"], r.get("gaps", []), r["outcome"]
+            seen.add(o)
+            o = {"met": "raised", "not_met": "clear"}[o] if r["element"] in FLAGS else o
+            assert {"met": right and not (wrong or gaps), "partial": (right or unclear) and wrong and gaps, "incorrect": wrong and gaps and not right,
+                    "not_met": wrong and gaps, "indeterminate": unclear and not (wrong or gaps), "not_found": not (right or wrong or gaps),
+                    "raised": wrong and gaps, "clear": not (wrong or gaps)}[o], (folder, fnd.result_key(r), r["rows"], gaps)
+    assert {"met", "partial", "incorrect", "indeterminate", "not_found"} <= seen
 
 
 # --- costs --------------------------------------------------------------------
@@ -899,13 +900,9 @@ SENTENCES_LEFT = {
     "acquisition_after_approval": 7,
     "approval_by_ordinance": 1,
     "approval_findings": 17,
-    "approval_regular_meeting": 1,
     "collaboration_approved": 15,
-    "community_meeting": 27,
     "complaint_channel_published": 7,
     "exigent_bypass_clause": 7,
-    "legacy_cease_use": 7,
-    "legacy_process_started": 2,
     "no_complaints_no_channel": 24,
     "open_ended_uses": 3,
     "policy_approved": 4,
@@ -917,13 +914,10 @@ SENTENCES_LEFT = {
     "policy_public_complaints": 7,
     "policy_training": 5,
     "policy_type_description": 2,
-    "posted_only_in_packet": 6,
     "prior_use_finding_unsupported": 16,
-    "proposed_policy_posted_30_days": 20,
     "report_audits_violations": 7,
     "report_complaints": 4,
     "report_each_model": 2,
-    "report_posted": 24,
     "report_use_summary": 27,
     "use_within_approval": 2,
 }

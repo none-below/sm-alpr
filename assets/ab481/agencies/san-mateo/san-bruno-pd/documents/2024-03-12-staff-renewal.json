@@ -15,6 +15,8 @@
     "annual_reports": [
       {
         "id": "report-2023",
+        "community_meeting": "2024-03-12-city-council",
+        "community_meeting_said": [{"page": 325, "quote": "including the community engagement meeting on the report"}],
         "bought": {"n": 0, "page": 324, "quote": "The Police Department did not acquire any new military equipment during the reporting period"},
         "cites": [{"page": 324}]
       }
@@ -31,6 +33,18 @@
     "approval_events": [
       {
         "id": "update-2024",
+        "posted": [
+          {"on": "2024-03-07", "how": "file_made", "source": "2024-03-07-policy-posted", "page": 1},
+          {
+            "on": "2022-01-26",
+            "how": "agency_says",
+            "older_text": true,
+            "without": "the DJI FPV",
+            "source": "2024-03-12-slides",
+            "page": 53,
+            "quote": "This was accomplished via post on January 26, 2022"
+          }
+        ],
         "kind": "amendment",
         "policy_version": "p-2024",
         "instrument": "resolution",

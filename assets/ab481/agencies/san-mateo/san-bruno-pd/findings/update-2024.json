@@ -2,27 +2,6 @@
   "schema": "ab481-findings/1",
   "results": [
     {
-      "element": "approval_regular_meeting",
-      "subject": {"id": "update-2024"},
-      "outcome": "met",
-      "facts": {"meeting_type": "regular", "adoption_on_consent": false},
-      "evidence": [{"source": "2024-03-12-minutes", "page": 3}],
-      "checked": "2026-12-27"
-    },
-    {
-      "element": "proposed_policy_posted_30_days",
-      "subject": {"id": "update-2024"},
-      "outcome": "not_met",
-      "facts": {"proof_kind": "file_metadata", "file_created": "2024-03-07", "agency_stated_posting": "2022-01-26", "hearing_date": "2024-03-12", "days_before_hearing": 5},
-      "evidence": [
-        {"source": "2024-03-07-policy-posted", "page": 1},
-        {"source": "2024-03-12-slides", "page": 53, "quote": "This was accomplished via post on January 26, 2022"},
-        {"source": "2023-12-11-page-530"}
-      ],
-      "checked": "2026-12-27",
-      "notes": "The text that adds the DJI FPV was made on 3/7/2024, five days before the vote. The slides point to the posting of 1/26/2022 and call that policy unchanged, but that one doesn't have the new drones."
-    },
-    {
       "element": "approval_findings",
       "subject": {"id": "update-2024"},
       "outcome": "met",

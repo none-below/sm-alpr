@@ -113,7 +113,7 @@ def main() -> int:
     ap.add_argument("--docs", type=Path, action="append", default=[], help="folder of saved copies, matched by sha256 (repeatable)")
     ap.add_argument("--no-fetch", action="store_true", help="don't download; use the cache and --docs only")
     a = ap.parse_args()
-    records = store.load_agencies()
+    records = store.load_with_findings()
     if unknown := [k for k in a.agencies if k not in records]:
         print(f"no agency folder for {', '.join(unknown)}", file=sys.stderr)
         return 2

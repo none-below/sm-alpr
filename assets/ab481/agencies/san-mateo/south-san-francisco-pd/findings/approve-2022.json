@@ -2,30 +2,6 @@
   "schema": "ab481-findings/1",
   "results": [
     {
-      "element": "approval_regular_meeting",
-      "subject": {"id": "approve-2022"},
-      "outcome": "met",
-      "facts": {"meeting_type": "regular", "introduction": "2022-06-22", "adoption_on_consent": true},
-      "evidence": [
-        {"source": "2022-07-27-minutes", "page": 3},
-        {"source": "2022-06-22-minutes", "page": 7}
-      ],
-      "checked": "2026-12-27"
-    },
-    {
-      "element": "proposed_policy_posted_30_days",
-      "subject": {"id": "approve-2022"},
-      "outcome": "met",
-      "facts": {"proof_kind": "agency_statement", "agency_stated_posting": "2022-04-22", "capture": "2022-05-09", "hearing_date": "2022-06-22", "days_before_hearing": 61},
-      "evidence": [
-        {"source": "2022-07-27-ordinance-1635", "quote": "internet website on April 22, 2022"},
-        {"source": "2022-06-22-staff-policy", "quote": "we posted the proposed Military Equipment Policy"},
-        {"source": "2022-05-09-page"}
-      ],
-      "checked": "2026-12-27",
-      "notes": "The date is the City's own statement, 61 days before the hearing. A copy of the page saved on 5/9/2022, 44 days before, links the draft."
-    },
-    {
       "element": "approval_findings",
       "subject": {"id": "approve-2022"},
       "outcome": "met",

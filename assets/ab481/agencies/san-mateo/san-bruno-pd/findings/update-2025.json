@@ -2,27 +2,6 @@
   "schema": "ab481-findings/1",
   "results": [
     {
-      "element": "approval_regular_meeting",
-      "subject": {"id": "update-2025"},
-      "outcome": "met",
-      "facts": {"meeting_type": "regular", "adoption_on_consent": false},
-      "evidence": [{"source": "2025-12-09-minutes", "page": 5}],
-      "checked": "2026-12-27"
-    },
-    {
-      "element": "proposed_policy_posted_30_days",
-      "subject": {"id": "update-2025"},
-      "outcome": "met",
-      "facts": {"proof_kind": "capture", "agency_stated_posting": "2025-11-07", "file_created": "2025-11-07", "capture": "2025-11-10", "hearing_date": "2025-12-09", "days_before_hearing": 32},
-      "evidence": [
-        {"source": "2025-11-07-policy-proposed-posted", "page": 1},
-        {"source": "2025-12-09-slides", "page": 41, "quote": "This was accomplished via post on 11/7/2025."},
-        {"source": "2025-11-10-page-530"}
-      ],
-      "checked": "2026-12-27",
-      "notes": "Posted 32 days before the vote. The file was made that day, and a copy of the page saved on 11/10/2025 links it."
-    },
-    {
       "element": "approval_findings",
       "subject": {"id": "update-2025"},
       "outcome": "met",

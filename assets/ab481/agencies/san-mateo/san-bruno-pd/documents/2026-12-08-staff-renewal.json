@@ -15,6 +15,8 @@
     "annual_reports": [
       {
         "id": "report-2026",
+        "community_meeting": "2026-12-08-city-council",
+        "community_meeting_said": [{"page": 363, "quote": "including the community engagement meeting on the report"}],
         "released": "2026-11-09",
         "complaints": {"page": 362, "quote": "There were none"},
         "audits_violations": {"page": 362, "quote": "Nothing to report"},
@@ -27,6 +29,16 @@
     "approval_events": [
       {
         "id": "update-2026",
+        "posted": [
+          {
+            "on": "2026-11-09",
+            "how": "agency_says",
+            "source": "2026-12-08-staff-renewal",
+            "page": 363,
+            "quote": "which the Department posted on its website on November 9, 2026"
+          },
+          {"on": "2026-11-08", "how": "file_made", "source": "2026-11-08-report-2026-posted", "page": 1}
+        ],
         "kind": "amendment",
         "policy_version": "p-2026",
         "instrument": "resolution",

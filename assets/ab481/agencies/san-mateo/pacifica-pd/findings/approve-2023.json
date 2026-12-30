@@ -2,27 +2,6 @@
   "schema": "ab481-findings/1",
   "results": [
     {
-      "element": "approval_regular_meeting",
-      "subject": {"id": "approve-2023"},
-      "outcome": "met",
-      "facts": {"meeting_type": "regular", "introduction": "2023-08-28", "adoption_on_consent": true},
-      "evidence": [{"source": "2023-09-11-minutes", "page": 2}],
-      "checked": "2026-12-26"
-    },
-    {
-      "element": "proposed_policy_posted_30_days",
-      "subject": {"id": "approve-2023"},
-      "outcome": "met",
-      "facts": {"proof_kind": "web_capture", "earliest_proven_posting": "2023-07-25", "hearing_date": "2023-08-28", "days_before_hearing": 34},
-      "evidence": [
-        {"source": "2023-07-25-page-transparency"},
-        {"source": "2023-08-28-policy-705", "page": 293},
-        {"source": "2023-08-28-minutes", "page": 24}
-      ],
-      "checked": "2026-12-26",
-      "notes": "A saved copy of the page from 7/25/2023 links the file with the same text, dated 6/1/2023."
-    },
-    {
       "element": "approval_findings",
       "subject": {"id": "approve-2023"},
       "outcome": "met",

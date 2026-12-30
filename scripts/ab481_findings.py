@@ -130,6 +130,15 @@ def plain_cites(items) -> list[dict]:
     return out
 
 
+def quoted_cites(items) -> list[dict]:
+    """One cite per place, in order, with its quote if any of them has one."""
+    out: dict[tuple, dict] = {}
+    for c in items:
+        k = (c["source"], c.get("page"))
+        out[k] = {**out.get(k, {}), **{x: c[x] for x in ("source", "page", "quote") if x in c and x not in out.get(k, {})}}
+    return list(out.values())
+
+
 def adopted_events(rec: dict) -> list[dict]:
     """The approvals that adopted a policy, oldest first. A vote only to buy isn't one (purchase_votes)."""
     return sorted((a for a in rec.get("approval_events", []) if a.get("adopted") and a.get("kind") != "purchase"),
@@ -379,10 +388,10 @@ def calculate(rec: dict, *, rubric: dict, catalog: dict, grades: dict, peers: di
     def name(m):
         return model_name(m, catalog)
 
-    def add(element, subject, outcome, evidence, **more):
+    def add(element, subject, outcome, evidence, quotes=False, **more):
         out.append({"element": element, **({"subject": subject} if subject else {}), "outcome": outcome,
                     "calculated": True, **{k: v for k, v in more.items() if v},
-                    **({"evidence": plain_cites(evidence)} if evidence else {})})
+                    **({"evidence": quoted_cites(evidence) if quotes else plain_cites(evidence)} if evidence else {})})
 
     def searched(element: str, on: str) -> list[str]:
         """Full searches for an approval that cover the period up to `on`."""
@@ -661,6 +670,28 @@ def calculate(rec: dict, *, rubric: dict, catalog: dict, grades: dict, peers: di
             [*(cite_of(ln, r["sources"]) for ln in r["equipment_reported"]), *(cite_of(ln) for ln in gone.values())],
             notes=" ".join(notes))
 
+    # What was on the agency's website, and when.
+    def look(el, subject, found, **more):
+        add(el, subject, found[0], found[2], facts=found[1], quotes=True, **more)
+
+    posted_reports = {r["id"]: found for r in rec.get("annual_reports", []) if (found := posted_report(r, rec))}
+    looks = [s["id"] for s in rec.get("searches", []) if "community_meeting" in s.get("elements", []) and grades[s["id"]]["level"] != "low"]
+    for r in rec.get("annual_reports", []):
+        if r["id"] in posted_reports:
+            look("report_posted", {"id": r["id"]}, posted_reports[r["id"]])
+        if found := held_meeting(r, rec, looks):
+            look("community_meeting", {"id": r["id"]}, found, searches=looks if found[0] == "not_found" else [])
+    for a in rec.get("approval_events", []):
+        if not a.get("hearings"):
+            continue
+        if found := posted_ahead(a, rec):
+            look("proposed_policy_posted_30_days", {"id": a["id"]}, found)
+        look("approval_regular_meeting", {"id": a["id"]}, heard_at(a, rec))
+    for el, found in legacy(rec, any(last_day(s["date"]) < LAW_IN_FORCE for s in sightings(rec))).items():
+        look(el, None, found)
+    if found := only_in_packet(rec, posted_reports):
+        look("posted_only_in_packet", None, found)
+
     for m in approved:
         if found := policy_costs(m, rec, catalog):
             add("policy_fiscal_impact", {"type": m}, found[0], found[2], facts=found[1])
@@ -704,6 +735,224 @@ def calculate(rec: dict, *, rubric: dict, catalog: dict, grades: dict, peers: di
             [*(cite_of(ln, r["sources"]) for ln in lines), *(s["cite"] for x in (gone, ordered, newer) for s in x.values())],
             notes=" ".join(notes))
     return out
+
+
+# --- on the website, and when ---------------------------------------------------
+
+AHEAD = 30  # days a draft has to be up before its hearing (§ 7071(b)), and days to hold the community meeting (§ 7072(b))
+LEGACY_BY, LEGACY_DAYS = "2022-05-01", 180  # § 7071(a)(2)
+
+
+def days(a: str, b: str) -> int:
+    """Days from a to b. Less than zero if b came first."""
+    return (date.fromisoformat(b) - date.fromisoformat(a)).days
+
+
+def page_copies(rec: dict, rid: str) -> list[tuple[dict, bool]]:
+    """Each saved copy of the agency's page that shows whether it links a yearly report, oldest first."""
+    out = []
+    for s in sorted(rec.get("sources", []), key=lambda s: s.get("date") or ""):
+        if "reports_linked" in s:
+            out.append((s, rid in s["reports_linked"]))
+        elif rid in s.get("reports_not_linked", []):
+            out.append((s, False))
+    return out
+
+
+def web_copy(r: dict, rec: dict) -> tuple[dict, str | None] | None:
+    """The report file from the agency's website, and when it was made, if the file says."""
+    src = {s["id"]: s for s in rec.get("sources", [])}
+    return next((({"source": s["id"], "page": 1}, s.get("file_dates", {}).get("created")) for c in r["sources"]
+                 if (s := src[c["source"]])["kind"] == "annual_report" and not s.get("meeting")), None)
+
+
+def made_public(r: dict, rec: dict, m: dict | None = None) -> tuple[dict, dict] | None:
+    """The first day a report was public, as far as the records show: ({on, how}, cite). how:
+    agency_says, saved_copy or posted (dated by its web address or server) for a date on record,
+    else file_made, or commission_copy for the one a commission had at its meeting m."""
+    src = {s["id"]: s for s in rec.get("sources", [])}
+    if on := r.get("released"):
+        by = r["said_by"]["released"]
+        s = src[by["source"]]
+        how = "saved_copy" if s["kind"] == "web_capture" else "posted" if s["kind"] == "annual_report" and s.get("date") == on else "agency_says"
+        return {"on": on, "how": how}, by
+    if m and m["type"] == "committee":
+        for s in map(src.get, m.get("sources", [])):
+            if s["kind"] == "annual_report" and (made := s.get("file_dates", {}).get("created")):
+                return {"on": made, "how": "commission_copy"}, {"source": s["id"], "page": 1}
+    if (found := web_copy(r, rec)) and found[1]:
+        return {"on": found[1], "how": "file_made"}, found[0]
+    return None
+
+
+def posted_report(r: dict, rec: dict) -> tuple[str, dict, list[dict]] | None:
+    """Whether the newest saved copy of the agency's page links a report: (outcome, facts, cites).
+    None if no saved copy settles it. An old link that still opens is partly right."""
+    copies = page_copies(rec, r["id"])
+    if not copies:
+        return None
+    (now, linked), sent, (copy, made) = copies[-1], received(r, rec), web_copy(r, rec) or (None, None)
+    facts, cites = {"linked": linked, "as_of": now["date"]}, [{"source": now["id"]}]
+    old = [(s, x["opens"]) for s in rec["sources"] for x in s.get("old_links", []) if x["to"] == r["id"]]
+    if old and not linked:
+        facts["old_link"] = old[-1][1]
+        cites.append({"source": old[-1][0]["id"]})
+    since = min(d for d in (sent, r.get("released"), made, "9999") if d)  # a copy from before the report says nothing
+    had = [s for s, x in copies if x and s is not now]
+    lacked = [s for s, x in copies if not x and s is not now and s["date"] >= since]
+    if had:
+        facts["seen"] = list(dict.fromkeys([had[0]["date"], had[-1]["date"]]))
+    if lacked:
+        facts["without"] = [s["date"] for s in lacked]
+    if copy:
+        cites.append(copy)
+        facts |= {"file_made": made} if made else {}
+    if r.get("released") and not linked and not had and (r.get("said_by") or {}).get("released"):
+        facts["said"] = r["released"]
+        cites.append(r["said_by"]["released"])
+    if sent:
+        facts["sent"] = sent
+    return "met" if linked else "partial" if facts.get("old_link") else "not_met", facts, [*cites, *({"source": s["id"]} for s in had + lacked)]
+
+
+def council_item(rec: dict, at: dict | None) -> dict | None:
+    """The agenda item something was taken up under: {meeting, item}'s own entry."""
+    m = next((m for m in rec.get("meetings", []) if at and m["id"] == at["meeting"]), None)
+    return next((it for it in (m or {}).get("items", []) if it["item"] == at.get("item")), None)
+
+
+def minutes_of(rec: dict, m: dict, item: str | None = None) -> list[dict]:
+    """A meeting's minutes, or its video when there are none yet, at the page an agenda item is on."""
+    kinds = {s["id"]: s["kind"] for s in rec["sources"]}
+    page = next((it.get("minutes_page") for it in m.get("items", []) if it["item"] == item), None)
+    at = {"page": page} if page is not None else {}
+    return [{"source": s, **at} for k in ("minutes", "meeting_video") for s in m.get("sources", []) if kinds.get(s) == k][:1]
+
+
+def held_meeting(r: dict, rec: dict, looks: list[str]) -> tuple[str, dict, list[dict]] | None:
+    """Whether there was a community meeting within 30 days of a report coming out:
+    (outcome, facts, cites). looks: full searches for one. None if nothing on file speaks to it.
+
+    The time runs from when the report was public and with the governing body. A meeting held before
+    the body had it counts if that came within 30 days too; further apart than that, the law can be read
+    either way. The body's own meeting counts when the report was an item of its own; on the consent
+    calendar, where many items pass in one vote, it can be read either way."""
+    sent, m = received(r, rec), next((m for m in rec.get("meetings", []) if m["id"] == r.get("community_meeting")), None)
+    at = r.get("submitted")
+    item = council_item(rec, at)
+    if not m:
+        if not item:
+            return ("not_found", {"none": True}, []) if looks else None
+        facts = {"council": {"on": sent, "consent": bool(item.get("on_consent"))}}
+        if looks:
+            return "not_found", {"none": True, **facts}, []
+        held = next(x for x in rec["meetings"] if x["id"] == at["meeting"])
+        return ("indeterminate", facts, minutes_of(rec, held, item["item"])) if item.get("on_consent") else None
+    kind = {"community": "own", "committee": "commission"}.get(m["type"], "council")
+    on, public = m["date"], made_public(r, rec, m)
+    facts = {"on": on, "kind": kind, **{k: m[k] for k in ("event", "venue", "announced", "announced_proof", "languages") if k in m}}
+    # A commission took up nothing else; the governing body's item is the report's own.
+    heard = at["item"] if kind == "council" else m["items"][0]["item"] if m.get("items") else None
+    cites = [*r.get("community_meeting_said", []), *m.get("notice", []), *(minutes_of(rec, m, heard) if kind != "own" else [])]
+    if public:
+        facts["public"] = {**public[0], "days": days(public[0]["on"], on)}
+        cites.append(public[1])
+    if kind == "council":
+        facts["consent"] = bool(item and item.get("on_consent"))
+        late = public and facts["public"]["days"] > AHEAD
+        return "not_met" if late else "indeterminate" if facts["consent"] else "met", facts, cites
+    if kind == "commission":
+        facts["body"] = m["body"]
+    if sent:
+        facts["sent"] = {"on": sent, "days": days(on, sent)}
+    if gone := next((s for s, x in page_copies(rec, r["id"]) if not x and s["date"] >= on and not (public and public[0]["on"] <= on)), None):
+        facts["not_by"] = gone["date"]
+        return "not_met", facts, [*cites, {"source": gone["id"]}]
+    if not public or public[0]["on"] > on:
+        return "indeterminate", facts, cites
+    if days(max(public[0]["on"], sent if sent and sent <= on else ""), on) > AHEAD:
+        return "not_met", facts, cites
+    return "indeterminate" if sent and days(on, sent) > AHEAD else "met", facts, cites
+
+
+def first_hearing(a: dict, rec: dict) -> str:
+    return min(meeting_date(rec, h["meeting"]) for h in a["hearings"])
+
+
+def posted_ahead(a: dict, rec: dict) -> tuple[str, dict, list[dict]] | None:
+    """Whether the draft an approval adopted was public 30 days before its first hearing:
+    (outcome, facts, cites). None if nobody has looked. The date a file was made only says the
+    draft wasn't up before then (decision posting_proof)."""
+    on = first_hearing(a, rec)
+    if a["kind"] == "purchase":
+        return "not_met", {"hearing": on, "no_policy": True}, a["sources"]
+    if not a.get("posted"):
+        return None
+    rows = sorted(({**{k: p[k] for k in ("on", "how", "older_text", "without") if k in p}, "days": days(p["on"], on)} for p in a["posted"]),
+                  key=lambda p: (bool(p.get("older_text")), p["how"] == "file_made", p["on"]))
+    dated = [p["days"] for p in rows if not p.get("older_text") and p["how"] != "file_made"]
+    made = [p["days"] for p in rows if not p.get("older_text") and p["how"] == "file_made"]
+    outcome = ("met" if max(dated) >= AHEAD else "not_met") if dated else "not_met" if made and max(made) < AHEAD else "indeterminate"
+    return outcome, {"hearing": on, "posted": rows}, [*a["posted"], *({"source": p["file"], "page": 1} for p in a["posted"] if "file" in p)]
+
+
+def heard_at(a: dict, rec: dict) -> tuple[str, dict, list[dict]]:
+    """Whether each meeting an approval was on was a regular one: (outcome, facts, cites)."""
+    rows, cites = [], []
+    for h in a["hearings"]:
+        m, item = next(m for m in rec["meetings"] if m["id"] == h["meeting"]), council_item(rec, h) or {}
+        rows.append({"on": m["date"], "action": h["action"], "type": m["type"],
+                     **{to: item[k] for k, to in (("on_consent", "consent"), ("public_comment", "speakers")) if item.get(k) is not None}})
+        cites += minutes_of(rec, m, h.get("item"))
+    ok = [x["type"] == "regular" for x in rows]
+    return "met" if all(ok) else "partial" if any(ok) else "not_met", {"hearings": rows}, cites
+
+
+def legacy(rec: dict, had: bool) -> dict[str, tuple[str, dict, list[dict]]]:
+    """The two dates for equipment held when the law took effect: when the governing body first got
+    the draft, and when it approved it. {element: (outcome, facts, cites)}. A draft that was only posted by
+    the first date is partly right (decision legacy_180_days). had: records show some from before."""
+    a = next(iter(adopted_events(rec)), None)
+    if not a or not a.get("hearings") or not (had or a["adopted"][:4] == LEGACY_BY[:4]):
+        return {}
+    sent, by_id = a.get("first_sent"), {m["id"]: m for m in rec["meetings"]}
+    first = by_id[sent["meeting"]]["date"] if sent else first_hearing(a, rec)
+
+    def at(day):
+        h = next(h for h in a["hearings"] if by_id[h["meeting"]]["date"] == day)
+        return minutes_of(rec, by_id[h["meeting"]], h.get("item"))
+    up = next((p for p in a.get("posted", []) if p["how"] != "file_made" and not p.get("older_text") and p["on"] <= LEGACY_BY), None)
+    late = first > LEGACY_BY
+    out = {"legacy_process_started": (
+        "met" if not late else "partial" if up else "not_met",
+        {"sent": first, **({"posted": up["on"]} if up and late else {}), **({"to_set_hearing": first_hearing(a, rec)} if sent else {})},
+        [*([sent] if sent else at(first)), *([up] if up and late else [])])}
+    took = days(first, a["adopted"])
+    if took <= LEGACY_DAYS:  # later than that, the question is whether it was used in between, and that takes reading
+        out["legacy_cease_use"] = ("met", {"sent": first, "approved": a["adopted"], "days": took},
+                                   at(a["adopted"]))
+    return out
+
+
+def only_in_packet(rec: dict, posted: dict[str, tuple]) -> tuple[str, dict, list[dict]] | None:
+    """Reports and policies that are in a meeting packet and not on the agency's website: (outcome, facts,
+    cites). posted: what posted_report() says of each report. None if we have no saved copy of its page."""
+    if not posted:
+        return None
+    docs, cites, policies = [], [], {p["id"]: p for p in rec.get("policy_versions", [])}
+    for r in rec["annual_reports"]:
+        if r["id"] in posted and posted[r["id"]][0] == "not_met":
+            docs.append({"report": r["year"], **({"titled": r["titled"]} if r.get("titled") else {}), "packet": received(r, rec),
+                         "as_of": posted[r["id"]][1]["as_of"]})
+            cites += [report_cite(r), *posted[r["id"]][2][:1]]
+    for pid in next((x["facts"].get("only_in_packet", []) for x in rec.get("results", []) if x["element"] == "policy_posted"), []):
+        a = next(a for a in adopted_events(rec) if a.get("policy_version") == pid)
+        docs.append({"policy": a["adopted"], "packet": a["adopted"], "as_of": max(p[1]["as_of"] for p in posted.values())})
+        cites += policies[pid]["sources"][:1]
+    if docs:
+        return "met", {"documents": docs}, cites
+    unlinked = [r.get("titled") or r["year"] for r in rec["annual_reports"] if r["id"] in posted and posted[r["id"]][0] == "partial"]
+    return "not_met", {"unlinked": unlinked} if unlinked else {"all": len(posted)}, [c for p in posted.values() for c in p[2][:1]]
 
 
 # --- drone counts, compared ----------------------------------------------------
@@ -1281,25 +1530,40 @@ def combine(oks) -> str:
     return "not_met" if False in oks else "indeterminate"
 
 
+def added(r: dict, more: dict) -> dict:
+    """A calculated finding with what a person added to it: facts of their own, extra lines, more
+    evidence. One that overrules it (`overrides`) sets the outcome and, if it gives any, the evidence."""
+    over = more.get("overrides")
+    cites = more.get("evidence") or r.get("evidence", []) if over else quoted_cites([*r.get("evidence", []), *more.get("evidence", [])])
+    return {**{k: v for k, v in r.items() if not (over and k in ("calculated", "searches", "notes"))},
+            **{k: v for k, v in more.items() if k not in ("facts", "evidence")},
+            **({"facts": {**r.get("facts", {}), **more.get("facts", {})}} if "facts" in r or "facts" in more else {}),
+            **({"evidence": cites} if cites else {})}
+
+
 def findings(rec: dict, **kw) -> list[dict]:
-    """The typed findings, plus every calculated one they don't overrule. One that holds facts
-    gets its sentences from them (ab481_wording.py)."""
-    typed = rec.get("results", [])
-    taken = {result_key(r) for r in typed}
+    """The typed findings and the calculated ones, with what a person added to those or overruled.
+    Each gets its rows or sentences from its facts (ab481_wording.py)."""
+    typed = {result_key(r): r for r in rec.get("results", [])}
+    more = {result_key(r): r for r in rec.get("additions", [])}
+    calc = {result_key(r): r for r in calculate(rec, **kw)}
     names = Names({m: model_name(m, kw["catalog"]) for m in kw["catalog"]}, rec["agency"]["governing_body"]["name"])
-    return [worded(r, names) for r in typed + [r for r in calculate(rec, **kw) if result_key(r) not in taken]]
+    out = [added(calc[k], r) if k in calc and r.get("overrides") else r for k, r in typed.items()]
+    out += [added(r, more[k]) if k in more else r for k, r in calc.items() if k not in typed]
+    return [worded(r, names) for r in out]
 
 
 def override_errors(rec: dict, **kw) -> list[str]:
     """A typed finding on a point the documents already settle has to say why it
     overrules them; one that claims to overrule something has to have a target. One that
     rests on a posted policy having no vote is out of date once there is a vote or a newer text."""
-    done = {result_key(r) for r in calculate(rec, **kw)}
-    out = []
+    done = {result_key(r): r["outcome"] for r in calculate(rec, **kw)}
+    out = [f"result {' '.join(str(x) for x in result_key(r) if x is not None)}: adds to a finding, but nothing is calculated for it"
+           for r in rec.get("additions", []) if result_key(r) not in done]
     for r in rec.get("results", []):
         where = f"result {' '.join(str(x) for x in result_key(r) if x is not None)}"
         if result_key(r) in done and not r.get("overrides"):
-            out.append(f"{where}: this is calculated from the documents. Remove it, or say why it's wrong in overrides")
+            out.append(f"{where}: this is calculated from the documents. Remove it, or give it overrides if it's wrong")
         elif result_key(r) not in done and r.get("overrides"):
             out.append(f"{where}: has overrides, but nothing is calculated for it")
         if (pid := r.get("assumes_no_vote_on")) and pid != (newest_without_vote(rec) or {}).get("id"):

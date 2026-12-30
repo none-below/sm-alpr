@@ -46,29 +46,10 @@
       "notes": "The policy gives ways to complain."
     },
     {
-      "element": "report_posted",
-      "subject": {"id": "report-2023"},
-      "outcome": "not_met",
-      "facts": {"linked": false},
-      "evidence": [
-        {"source": "2024-05-12-page-530"},
-        {"source": "2025-11-10-page-530"},
-        {"source": "2026-12-26-page-2349"}
-      ],
-      "checked": "2026-12-27",
-      "notes": "The page doesn't link it today, and didn't in the copies saved on 5/12/2024 and 11/10/2025. Those copies link the policy instead."
-    },
-    {
       "element": "community_meeting",
       "subject": {"id": "report-2023"},
-      "outcome": "met",
-      "facts": {"meeting_date": "2024-03-12", "was_governing_body_hearing": true, "on_consent": false, "days_after_release": 4},
-      "evidence": [
-        {"source": "2024-03-12-staff-renewal", "page": 325, "quote": "including the community engagement meeting on the report"},
-        {"source": "2024-03-12-minutes", "page": 3}
-      ],
-      "checked": "2026-12-27",
-      "notes": "The City used the Council meeting for this. The item had its own presentation, public comment and vote. The only notice we found is the meeting's agenda. It was four days after the City posted the packet with the report in it."
+      "facts": {"public": {"on": "2024-03-08", "how": "packet", "days": 4}},
+      "checked": "2026-12-27"
     }
   ]
 }

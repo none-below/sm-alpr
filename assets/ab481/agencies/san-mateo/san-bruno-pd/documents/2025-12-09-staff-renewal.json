@@ -24,6 +24,8 @@
     "annual_reports": [
       {
         "id": "report-2025",
+        "community_meeting": "2025-12-09-city-council",
+        "community_meeting_said": [{"page": 437, "quote": "including the community engagement meeting on the report"}],
         "bought": {"n": 0, "page": 437, "quote": "The Police Department did not acquire any new military equipment during the reporting period"},
         "complaints": {"page": 437, "quote": "There were none"},
         "audits_violations": {"page": 437, "quote": "Nothing to report"},
@@ -33,6 +35,17 @@
     "approval_events": [
       {
         "id": "update-2025",
+        "posted": [
+          {
+            "on": "2025-11-07",
+            "how": "agency_says",
+            "source": "2025-12-09-slides",
+            "page": 41,
+            "quote": "This was accomplished via post on 11/7/2025."
+          },
+          {"on": "2025-11-07", "how": "file_made", "source": "2025-11-07-policy-proposed-posted", "page": 1},
+          {"on": "2025-11-10", "how": "saved_copy", "source": "2025-11-10-page-530"}
+        ],
         "kind": "amendment",
         "policy_version": "p-2025",
         "instrument": "resolution",

@@ -12,9 +12,10 @@
       "type": "array",
       "minItems": 1,
       "items": {
-        "$ref": "agency.schema.json#/$defs/result",
-        "required": ["checked"],
-        "not": {"required": ["calculated"]}
+        "description": "With an outcome, a finding. Without one, what a person adds to a finding the documents settle.",
+        "if": {"required": ["outcome"]},
+        "then": {"$ref": "agency.schema.json#/$defs/result", "required": ["checked"], "not": {"required": ["calculated"]}},
+        "else": {"$ref": "agency.schema.json#/$defs/addition"}
       }
     }
   }

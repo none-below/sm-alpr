@@ -2,28 +2,6 @@
   "schema": "ab481-findings/1",
   "results": [
     {
-      "element": "approval_regular_meeting",
-      "subject": {"id": "buy-2026"},
-      "outcome": "met",
-      "facts": {"meeting_type": "regular", "adoption_on_consent": true},
-      "evidence": [
-        {"source": "2026-06-23-agenda", "page": 3},
-        {"source": "2026-06-23-video", "page": "2:07:23"}
-      ],
-      "checked": "2026-12-27"
-    },
-    {
-      "element": "proposed_policy_posted_30_days",
-      "subject": {"id": "buy-2026"},
-      "outcome": "not_met",
-      "evidence": [
-        {"source": "2026-06-23-staff-axon", "page": 236},
-        {"source": "2026-06-23-video", "page": "2:07:23"}
-      ],
-      "checked": "2026-12-27",
-      "notes": "The Council voted on a purchase with no new or changed policy before it, so there was none to post."
-    },
-    {
       "element": "approval_findings",
       "subject": {"id": "buy-2026"},
       "outcome": "not_met",

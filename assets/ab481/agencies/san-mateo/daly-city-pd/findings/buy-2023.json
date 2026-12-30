@@ -2,25 +2,6 @@
   "schema": "ab481-findings/1",
   "results": [
     {
-      "element": "approval_regular_meeting",
-      "subject": {"id": "buy-2023"},
-      "outcome": "met",
-      "facts": {"meeting_type": "regular", "adoption_on_consent": false},
-      "evidence": [{"source": "2023-10-23-minutes", "page": 3}],
-      "checked": "2026-12-27"
-    },
-    {
-      "element": "proposed_policy_posted_30_days",
-      "subject": {"id": "buy-2023"},
-      "outcome": "not_met",
-      "evidence": [
-        {"source": "2023-10-23-staff-drones", "page": 18},
-        {"source": "2023-10-23-minutes", "page": 3}
-      ],
-      "checked": "2026-12-27",
-      "notes": "The Council voted on a purchase with no new or changed policy before it, so there was none to post."
-    },
-    {
       "element": "approval_findings",
       "subject": {"id": "buy-2023"},
       "outcome": "indeterminate",

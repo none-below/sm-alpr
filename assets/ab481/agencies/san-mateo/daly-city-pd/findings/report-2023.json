@@ -42,30 +42,11 @@
       "notes": "The military equipment page gives ways to complain."
     },
     {
-      "element": "report_posted",
-      "subject": {"id": "report-2023"},
-      "outcome": "met",
-      "facts": {"linked": true},
-      "evidence": [
-        {"source": "2026-12-26-page-1101"},
-        {"source": "2024-11-11-page-1101"},
-        {"source": "2024-07-31-report-2023-posted", "page": 1}
-      ],
-      "checked": "2026-12-27",
-      "notes": "On the page by 11/11/2024. The file was made on 7/31/2024, 37 days after the Council approved the report."
-    },
-    {
       "element": "community_meeting",
       "subject": {"id": "report-2023"},
-      "outcome": "met",
-      "facts": {"meeting_date": "2024-08-06", "was_governing_body_hearing": false, "days_after_release": 6},
-      "evidence": [
-        {"source": "2024-11-11-page-1101"},
-        {"source": "2024-07-31-report-2023-posted", "page": 1},
-        {"source": "2024-07-25-newsletter"}
-      ],
-      "checked": "2026-12-27",
-      "notes": "At National Night Out, an outdoor event in a shopping center parking lot. It was 6 days after the file on the City's website was made, and 43 days after the Council had the report. The military equipment page announced it. We don't know when that notice went up."
+      "also": [{"about": "Newsletter of 7/25/2024", "text": "announced the event and didn't mention the report"}],
+      "evidence": [{"source": "2024-07-25-newsletter"}],
+      "checked": "2026-12-27"
     }
   ]
 }

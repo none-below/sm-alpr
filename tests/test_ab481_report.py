@@ -510,7 +510,7 @@ def test_a_bad_passage_stops_the_build(old, new, error):
 
 
 def test_every_margin_note_has_something_to_say(built):
-    """A note is the finding's `notes`, else a quote, else that we looked and found nothing."""
+    """A note is the finding's `notes` or `gaps`, else what its table can't settle, else a quote, else that we looked and found nothing."""
     tier = {e["id"]: e["tier"] for e in ELEMENTS}
     for key, a in built[1].items():
         for r in a["results"]:
@@ -518,7 +518,9 @@ def test_every_margin_note_has_something_to_say(built):
                 continue
             if (r["outcome"] == "met") != (tier[r["element"]] == "flag"):
                 continue
-            assert r.get("notes") or r.get("gaps") or any(c.get("quote") for c in r.get("evidence", [])) or r["outcome"] == "not_found", (key, r["element"], r.get("subject"))
+            unclear = [x for x in r.get("rows", []) if x.get("ok") == "unclear"]
+            assert r.get("notes") or r.get("gaps") or unclear or any(c.get("quote") for c in r.get("evidence", [])) \
+                or r["outcome"] == "not_found", (key, r["element"], r.get("subject"))
 
 
 def test_which_models_the_posted_policy_covers(built):
@@ -644,7 +646,7 @@ def test_next_dates_on_the_pages(built, tmp_path):
 def test_every_cited_page_has_a_saved_picture(built):
     """A cite opens our picture of the page. Run scripts/ab481_pages.py after citing a new page."""
     want = set()
-    for key, rec in store.load_agencies().items():
+    for key, rec in store.load_with_findings().items():
         for f, (src, page) in pages.wanted(rec).items():
             assert (ROOT / "docs" / f).is_file(), f"no picture of {src['id']} p. {page}: run scripts/ab481_pages.py"
             want.add(f)

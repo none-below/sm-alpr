@@ -57,39 +57,10 @@
       "notes": "The policy gave ways to complain, and it was on the City's website."
     },
     {
-      "element": "report_posted",
-      "subject": {"id": "report-2023"},
-      "outcome": "not_met",
-      "facts": {"linked": false},
-      "evidence": [{"source": "2026-12-21-page-583"}, {"source": "2024-11-11-page-ab481"}],
-      "checked": "2026-12-25",
-      "notes": "The City's page linked it in a copy saved in November 2024. After the City changed its website, the page no longer does."
-    },
-    {
       "element": "community_meeting",
       "subject": {"id": "report-2023"},
-      "outcome": "indeterminate",
-      "facts": {
-        "meeting_date": "2024-04-15",
-        "was_governing_body_hearing": true,
-        "on_consent": true,
-        "days_after_release": 26
-      },
-      "evidence": [
-        {
-          "source": "2024-04-15-staff-annual-report",
-          "page": 26,
-          "quote": "the Department would present the annual report at the April 15, 2024 City Council Meeting where members of the community would be allowed to discuss and ask questions regarding the annual report"
-        },
-        {
-          "source": "2024-04-15-staff-annual-report",
-          "page": 26,
-          "quote": "on April 15, 2024, the Foster City Police Department did present the annual report, where public comment, and comments from the City Council were made, and the annual report was discussed"
-        },
-        {"source": "2024-04-15-minutes", "page": 2}
-      ],
-      "checked": "2026-12-25",
-      "notes": "The City pointed to the Council meeting, 26 days after it posted the report. The minutes show the item passing in one vote with others (the consent calendar), with no presentation or discussion. The draft resolution in the packet, written before the meeting, said the report had been presented and discussed there. Whether that counts as a community meeting is unsettled."
+      "also": [{"about": "Draft resolution", "text": "written before the meeting, says the report was presented and discussed there"}],
+      "checked": "2026-12-25"
     }
   ]
 }

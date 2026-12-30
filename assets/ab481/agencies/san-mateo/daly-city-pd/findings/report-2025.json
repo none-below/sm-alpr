@@ -49,19 +49,20 @@
     {
       "element": "report_posted",
       "subject": {"id": "report-2025"},
-      "outcome": "not_met",
-      "facts": {"linked": false},
-      "evidence": [{"source": "2026-12-26-page-1101"}],
-      "checked": "2026-12-27",
-      "notes": "The page didn't have it on 12/26/2026, five months after the Council approved it. The staff report said it would be on the website."
+      "also": [{"about": "Staff report", "text": "said it would be on the website"}],
+      "checked": "2026-12-27"
     },
     {
       "element": "community_meeting",
       "subject": {"id": "report-2025"},
-      "outcome": "not_found",
-      "searches": ["2026-12-27-search-community-meeting"],
-      "checked": "2026-12-27",
-      "notes": "The Council approved the report in one vote with other items. The City held National Night Out on 8/4/2026, 22 days later, and its notices say nothing about the report."
+      "also": [
+        {
+          "about": "National Night Out",
+          "text": "8/4/2026, 22 days after the Council had it. The notices say nothing about the report."
+        }
+      ],
+      "evidence": [{"source": "2026-12-27-page-549"}],
+      "checked": "2026-12-27"
     }
   ]
 }

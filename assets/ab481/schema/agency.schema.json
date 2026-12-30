@@ -79,6 +79,11 @@
       "type": "array",
       "items": {"$ref": "#/$defs/result"}
     },
+    "additions": {
+      "description": "What a person added to findings the documents settle: extra lines, and facts of their own. Merged into the finding on every run.",
+      "type": "array",
+      "items": {"$ref": "#/$defs/addition"}
+    },
     "checked": {"$ref": "#/$defs/day", "description": "When someone last looked for new documents."},
     "notes": {"type": "string"}
   },
@@ -215,6 +220,19 @@
         "published_by": {"$ref": "#/$defs/agency_key", "description": "When another agency produced it (kind other_agency_record)."},
         "meeting": {"$ref": "#/$defs/id", "description": "The meeting whose agenda or packet it belongs to."},
         "item": {"type": "string", "description": "Agenda item number in that meeting."},
+        "reports_linked": {"$ref": "#/$defs/refs", "description": "For a saved copy of the agency's page: every yearly report it links. An empty list means it links none."},
+        "reports_not_linked": {"$ref": "#/$defs/refs", "description": "For a saved copy we only checked for some reports: the ones it doesn't link."},
+        "old_links": {
+          "type": "array",
+          "minItems": 1,
+          "description": "Reports the page used to link: whether the old address still opened that day.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["to", "opens"],
+            "properties": {"to": {"$ref": "#/$defs/id"}, "opens": {"type": "boolean"}}
+          }
+        },
         "dataset": {
           "description": "For a source that is a dataset already in this repo: its path, so the data is joined rather than copied.",
           "type": "string"
@@ -273,6 +291,16 @@
         "type": {"enum": ["regular", "special", "adjourned", "study_session", "committee", "community"]},
         "portal_meeting": {"type": "string", "description": "The meeting's id on the body's meeting portal."},
         "venue": {"type": "string"},
+        "event": {"type": "string", "description": "For a community meeting held at an event: its name, as it reads after 'at'."},
+        "announced": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {"enum": ["agency_page", "website", "social_media", "city_calendar"]},
+          "description": "Where a community meeting was announced. agency_page: the military equipment page. An empty list means we looked and found no notice."
+        },
+        "announced_proof": {"const": "agency_says", "description": "We have only the agency's word for the notice, and no copy of it."},
+        "announced_by": {"$ref": "#/$defs/day", "description": "The day of our first copy of the notice."},
+        "languages": {"type": "array", "minItems": 2, "items": {"type": "string"}, "description": "The languages the notice was in, when there was more than one."},
         "time": {"type": "string"},
         "items": {
           "type": "array",
@@ -284,6 +312,7 @@
               "item": {"type": "string"},
               "title": {"type": "string", "description": "As written on the agenda."},
               "on_consent": {"type": "boolean"},
+              "minutes_page": {"type": ["string", "integer"], "description": "Where it is in the minutes, or in the video when there are no minutes yet."},
               "action": {"enum": ["pulled", "postponed", "continued", "tabled", "withdrawn"], "description": "What became of the item when the body didn't act on it. Leave out when it did."},
               "public_comment": {"type": ["integer", "null"], "description": "Speakers or written comments on the item, if counted."},
               "sources": {"$ref": "#/$defs/refs"}
@@ -356,6 +385,31 @@
         "instrument": {"enum": ["ordinance", "urgency_ordinance", "resolution", "motion", "minute_order", "board_action", "unknown"]},
         "number": {"type": "string", "description": "Ordinance or resolution number."},
         "adopted": {"$ref": "#/$defs/day"},
+        "posted": {
+          "type": "array",
+          "minItems": 1,
+          "description": "Every date that says when the draft was on the agency's website before the hearing.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["on", "how"],
+            "properties": {
+              "on": {"$ref": "#/$defs/day"},
+              "how": {"enum": ["agency_says", "saved_copy", "link_date", "file_made"], "description": "saved_copy: a copy of the page saved that day links it. link_date: the date in the file's own web address. file_made: when the file was made, so it wasn't up before then."},
+              "older_text": {"const": true, "description": "What was posted then isn't the text that was approved."},
+              "without": {"type": "string", "description": "What the approved text has that this one didn't."},
+              "file": {"$ref": "#/$defs/id", "description": "The draft itself, when we have the file the saved copy links."},
+              "source": {"$ref": "#/$defs/id"}, "page": {"type": ["string", "integer"]}, "quote": {"type": "string"}
+            }
+          }
+        },
+        "first_sent": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["meeting"],
+          "description": "The meeting where the body first took the draft up, when it was before the first hearing, such as a vote to set the hearing.",
+          "properties": {"meeting": {"$ref": "#/$defs/id"}, "source": {"$ref": "#/$defs/id"}, "page": {"type": ["string", "integer"]}, "quote": {"type": "string"}}
+        },
         "vote": {"type": "string", "description": "As recorded, e.g. '5-0' or '4-1 (Smith no)'."},
         "delegates_amendments_to_resolution": {"type": "boolean"},
         "promises": {
@@ -508,7 +562,8 @@
           }
         },
         "sent": {"$ref": "#/$defs/day", "description": "The day the agency says it gave the report to the governing body, when that was before the meeting."},
-        "community_meeting": {"$ref": "#/$defs/id"},
+        "community_meeting": {"$ref": "#/$defs/id", "description": "The meeting held for it. The governing body's own, when the agency says it used that one."},
+        "community_meeting_said": {"$ref": "#/$defs/cites", "description": "Where the agency says it used the governing body's meeting."},
         "equipment_reported": {"$ref": "#/$defs/listings"},
         "costs": {"type": "array", "items": {"$ref": "#/$defs/cost"}, "description": "Every cost it gives for its drones. An empty list means it was read and gives none. Another document about the same costs adds its own, so the two can be compared."},
         "seeking": {
@@ -732,6 +787,36 @@
         "notes": {"type": "string"}
       }
     },
+    "also": {
+      "description": "Lines for a finding's table that no fact covers. For the odd case: a point that keeps coming up should be a fact.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["about", "text"],
+        "properties": {
+          "about": {"type": "string", "maxLength": 40},
+          "text": {"type": "string", "maxLength": 160},
+          "right": {"enum": [true, false, "unclear"], "description": "Whether this is what the law asks for. Leave out for a point that only helps to read the rest."}
+        }
+      }
+    },
+    "addition": {
+      "description": "What a person adds to a finding the documents settle. It has no outcome of its own.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["element", "checked"],
+      "anyOf": [{"required": ["also"]}, {"required": ["facts"]}],
+      "properties": {
+        "element": {"type": "string"},
+        "subject": {"type": "object"},
+        "facts": {"type": "object"},
+        "also": {"$ref": "#/$defs/also"},
+        "evidence": {"$ref": "#/$defs/cites"},
+        "checked": {"$ref": "#/$defs/day"}
+      }
+    },
     "result": {
       "type": "object",
       "additionalProperties": false,
@@ -755,7 +840,8 @@
         "searches": {"$ref": "#/$defs/refs"},
         "checked": {"$ref": "#/$defs/day"},
         "calculated": {"const": true, "description": "Set by ab481_findings.py on findings worked out from the documents. Never typed."},
-        "overrides": {"type": "string", "description": "On a typed finding for a point the documents settle: why the calculated answer is wrong here."},
+        "overrides": {"type": ["string", "boolean"], "description": "On a typed finding for a point the documents settle: this answer replaces the calculated one. Say why in also."},
+        "also": {"$ref": "#/$defs/also"},
         "assumes_no_vote_on": {"$ref": "#/$defs/id", "description": "On a typed finding that rests on a posted policy version having no vote: that version's id. The check fails once an approval or a newer posted version changes that, so the finding gets read again."},
         "notes": {"type": "string"}
       }

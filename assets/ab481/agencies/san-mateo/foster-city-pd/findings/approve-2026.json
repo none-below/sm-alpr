@@ -2,31 +2,6 @@
   "schema": "ab481-findings/1",
   "results": [
     {
-      "element": "approval_regular_meeting",
-      "subject": {"id": "approve-2026"},
-      "outcome": "met",
-      "facts": {"meeting_type": "regular", "adoption_on_consent": true},
-      "evidence": [{"source": "2026-05-04-minutes", "page": 3}],
-      "checked": "2026-12-25"
-    },
-    {
-      "element": "proposed_policy_posted_30_days",
-      "subject": {"id": "approve-2026"},
-      "outcome": "met",
-      "facts": {
-        "proof_kind": "agency_statement",
-        "agency_stated_posting": "2026-02-23",
-        "hearing_date": "2026-05-04",
-        "days_before_hearing": 70
-      },
-      "evidence": [
-        {"source": "2026-05-04-staff-annual-report", "page": 34, "quote": "on February 23, 2026"},
-        {"source": "2026-05-04-minutes", "page": 3}
-      ],
-      "checked": "2026-12-25",
-      "notes": "The date is the City's own statement, 70 days before the meeting. We found no saved copy from then, and by 12/21/2026 the City's page linked the 2025 text instead."
-    },
-    {
       "element": "approval_findings",
       "subject": {"id": "approve-2026"},
       "outcome": "met",

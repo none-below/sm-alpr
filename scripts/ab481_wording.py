@@ -151,9 +151,20 @@ def cost(c: dict) -> str:
     return ("about " if c.get("about") else "") + money(c["amount"])
 
 
-def _row(label: str, says: str, ok: bool | None = None) -> dict:
-    """One line of a finding's table. ok: whether that is what the law asks for, None for a figure to compare with."""
+def _row(label: str, says: str, ok: bool | str | None = None) -> dict:
+    """One line of a finding's table. ok: whether that is what the law asks for, "unclear" if it can be
+    read either way, None for a figure to compare with."""
     return {"label": label, "says": says, **({} if ok is None else {"ok": ok})}
+
+
+def odd(v) -> bool:
+    """Whether a fact is an odd case, that has words to show in place of its value."""
+    return isinstance(v, dict) and "text" in v
+
+
+def told(label: str, v: dict) -> dict:
+    """The line for an odd case: its own words. right: whether it is what the law asks for."""
+    return _row(label, v["text"], v.get("right"))
 
 
 def _for_drones(c: dict) -> str:
@@ -302,6 +313,147 @@ def report_wants(f: dict, names: Names) -> str:
     return " ".join(x for x in out if x)
 
 
+# --- on the website, and when ------------------------------------------------------
+
+def off(n: int, before="before", after="after") -> str:
+    """How far one day is from another: "6 days after"."""
+    return "the same day" if n == 0 else f"{abs(n)} day{'' if abs(n) == 1 else 's'} {after if n > 0 else before}"
+
+
+def dates(ds) -> str:
+    return series(map(us_date, ds))
+
+
+ON_PAGE, NOT_ON_PAGE = "on the page", "not on the page"
+# Where a community meeting was announced (meeting `announced`).
+CHANNEL = {"agency_page": "the military equipment page", "website": "its website", "social_media": "social media",
+           "city_calendar": "the City's calendar"}
+
+
+def report_posted(f: dict, names: Names) -> tuple[list[dict], list[str]]:
+    rows = [_row(f"Website, {us_date(f['as_of'])}", ON_PAGE if f["linked"] else NOT_ON_PAGE, f["linked"])]
+    if "old_link" in f:
+        rows.append(_row("Its old address", "still opens" if f["old_link"] else "no longer opens", f["old_link"]))
+    if f.get("seen"):
+        first, last = f["seen"][0], f["seen"][-1]
+        rows.append(_row("On it before", f"{us_date(first)}{f' to {us_date(last)}' if last != first else ''}, in saved copies"))
+    if f.get("without"):
+        rows.append(_row("Not on it", f"{dates(f['without'])}, in saved copies"))
+    if f.get("said"):
+        rows.append(_row("The agency says", f"posted {us_date(f['said'])}"))
+    if f.get("file_made"):
+        rows.append(_row("File made", us_date(f["file_made"])))
+    if f.get("sent"):
+        rows.append(_row(f"Went to the {names.body}", us_date(f["sent"])))
+    return rows, [] if f["linked"] else ["no link on the page" if f.get("old_link") else "not on the website"]
+
+
+def community_meeting(f: dict, names: Names) -> tuple[list[dict], list[str]]:
+    rows, gaps, council, public, sent = [], [], f.get("council"), f.get("public"), f.get("sent")
+    if odd(f.get("held")):
+        rows.append(told("Meeting", f["held"]))
+    elif f.get("none"):
+        rows.append(_row("Meeting", "we found no record of one"))
+    if council:
+        rows.append(_row(f"At the {names.body}", f"{us_date(council['on'])}, {IN_ONE_VOTE if council['consent'] else OWN_ITEM}",
+                         None if f.get("none") else "unclear" if council["consent"] else True))
+        if not f.get("none"):
+            rows.append(_row("Report public", "we don't know when", "unclear"))
+    if "on" not in f:
+        return rows, gaps
+    if f["kind"] == "council":
+        rows.append(_row("Meeting", f"the {names.body}'s own, {us_date(f['on'])}, {IN_ONE_VOTE if f['consent'] else OWN_ITEM}",
+                         "unclear" if f["consent"] else True))
+    else:
+        where = f"at {f['event']}" if f.get("event") else ""
+        if f["kind"] == "commission":
+            where = f"at the {f['body']}"
+        elif f.get("venue"):
+            where += f"{', ' if where else 'at '}{f['venue']}"
+        rows.append(_row("Meeting", f"{us_date(f['on'])}, {where}", True))
+    if odd(public):
+        rows.append(told("Report public", public))
+    elif f.get("not_by"):
+        rows.append(_row("Report public", f"not yet on {us_date(f['not_by'])}", False))
+        gaps.append("held before the report was public")
+    elif not public:
+        rows.append(_row("Report public", "we don't know when", None if f["kind"] == "council" and not f["consent"] else "unclear"))
+    elif public["days"] < 0:
+        rows.append(_row("Report public", f"by {us_date(public['on'])}, {off(-public['days'])} the meeting, and we don't know if it was sooner", "unclear"))
+    else:
+        by = {"file_made": "file made ", "commission_copy": "commission's copy made ", "saved_copy": "on the page by ", "packet": "in the packet posted "}.get(public["how"], "")
+        rows.append(_row("Report public", f"{by}{us_date(public['on'])}, {off(-public['days'])} the meeting", public["days"] <= 30))
+        gaps += [f"{public['days']} days after the report came out, not 30"] if public["days"] > 30 else []
+    if sent:
+        rows.append(_row(f"Went to the {names.body}", f"{us_date(sent['on'])}, {off(sent['days'])} the meeting" if sent["days"] else f"{us_date(sent['on'])}, the same day",
+                         "unclear" if sent["days"] > 30 and not gaps and public and public.get("days", 0) >= 0 else None))
+    if "announced" in f:
+        if f["announced"]:
+            on = f"on {series(CHANNEL[x] for x in f['announced'])}{', in ' + series(f['languages']) if f.get('languages') else ''}"
+            rows.append(_row("Announced", f"{on}, the agency says. We have no copy." if f.get("announced_proof") else on))
+        else:
+            rows.append(_row("Announced", "we found no notice"))
+    return rows, gaps
+
+
+IN_ONE_VOTE, OWN_ITEM = "in one vote with other items", "as an item of its own"
+POSTED_HOW = {"agency_says": "The agency says", "saved_copy": "In a saved copy", "link_date": "Date in the file's link", "file_made": "File made"}
+
+
+def posted_30_days(f: dict, names: Names) -> tuple[list[dict], list[str]]:
+    rows = [_row("Hearing", us_date(f["hearing"]))]
+    if f.get("no_policy"):
+        return [_row("Vote", us_date(f["hearing"])), _row("Draft policy", "none, only a purchase", False)], ["no policy to read"]
+    best = next(p for p in f["posted"] if not p.get("older_text"))
+    for p in f["posted"]:
+        text = f"{us_date(p['on'])}, {off(p['days'], 'after', 'ahead')}{', an older text' if p.get('older_text') else ''}{', without ' + p['without'] if p.get('without') else ''}"
+        rows.append(_row(POSTED_HOW[p["how"]], text, p["days"] >= 30 if p is best else None))
+    return rows, [f"{best['days']} days ahead, not 30"] if best["days"] < 30 else []
+
+
+HEARD = {"introduced": "Introduced", "first_reading": "Introduced", "second_reading": "Adopted", "adopted": "Adopted"}
+MEETING_TYPE = {"regular": "a regular meeting", "special": "a special meeting", "adjourned": "an adjourned meeting", "study_session": "a study session"}
+
+
+def regular_meeting(f: dict, names: Names) -> tuple[list[dict], list[str]]:
+    rows = []
+    for h in f["hearings"]:
+        text = f"{us_date(h['on'])}, at {MEETING_TYPE.get(h['type'], h['type'])}"
+        if "consent" in h:
+            text += f", {IN_ONE_VOTE if h['consent'] else OWN_ITEM}"
+        if h.get("speakers") is not None:
+            text += ", no one spoke" if h["speakers"] == 0 else f", {h['speakers']} speaker{'' if h['speakers'] == 1 else 's'}"
+        rows.append(_row(HEARD.get(h["action"], h["action"].capitalize()), text, h["type"] == "regular"))
+    odd_ones = [h for h in f["hearings"] if h["type"] != "regular"]
+    return rows, [f"{HEARD.get(h['action'], h['action']).lower()} at {MEETING_TYPE.get(h['type'], h['type'])}" for h in odd_ones]
+
+
+def process_started(f: dict, names: Names) -> tuple[list[dict], list[str]]:
+    ok, rows = f["sent"] <= "2022-05-01", []
+    rows.append(_row(f"Went to the {names.body}", us_date(f["sent"]) + (f", to set the {us_date(f['to_set_hearing'])} hearing" if f.get("to_set_hearing") else ""), ok))
+    if f.get("posted"):
+        rows.append(_row("Draft posted", us_date(f["posted"]), True))
+    return rows, [] if ok else [f"reached the {names.body} {us_date(f['sent'])}, not by 5/1/2022"]
+
+
+def cease_use(f: dict, names: Names) -> tuple[list[dict], list[str]]:
+    return [_row(f"Went to the {names.body}", us_date(f["sent"])), _row("Approved", f"{us_date(f['approved'])}, {off(f['days'], after='later')}", True)], []
+
+
+def only_in_packet(f: dict, names: Names) -> tuple[list[dict], list[str]]:
+    rows, gaps = [], []
+    for d in f.get("documents", []):
+        what = f"Policy of {us_date(d['policy'])}" if "policy" in d else f"Report {'titled' if d.get('titled') else 'for'} {d.get('titled') or d['report']}"
+        rows.append(_row(what, f"in the {us_date(d['packet'])} packet, {NOT_ON_PAGE} {us_date(d['as_of'])}", False))
+        gaps.append(what[0].lower() + what[1:])
+    if f.get("unlinked"):
+        rows.append(_row(f"Older report{'s' if len(f['unlinked']) > 1 else ''}, {series(map(str, f['unlinked']))}", "still open at their old addresses, no link on the page"
+                         if len(f["unlinked"]) > 1 else "still opens at its old address, no link on the page"))
+    if f.get("all"):
+        rows.append(_row("Yearly reports", "all on the page", True))
+    return rows, gaps
+
+
 # --- yearly votes ----------------------------------------------------------------
 
 def missing(f: dict, what: str) -> str:
@@ -365,7 +517,17 @@ WORDS = {
 TABLES = {
     "policy_fiscal_impact": policy_cost,
     "report_costs": report_cost,
+    "report_posted": report_posted,
+    "community_meeting": community_meeting,
+    "proposed_policy_posted_30_days": posted_30_days,
+    "approval_regular_meeting": regular_meeting,
+    "legacy_process_started": process_started,
+    "legacy_cease_use": cease_use,
+    "posted_only_in_packet": only_in_packet,
 }
+# Outcomes that have gaps to name. For a flag, that is when it is raised.
+SHORT = {"partial", "incorrect", "not_met"}
+FLAGS = {"posted_only_in_packet"}
 
 
 def say(r: dict, names: Names) -> str:
@@ -374,11 +536,13 @@ def say(r: dict, names: Names) -> str:
 
 
 def worded(r: dict, names: Names) -> dict:
-    """The finding with its `rows` and `gaps`, or its `notes`, written from its facts. One with a typed note keeps it."""
+    """The finding with its `rows` and `gaps`, or its `notes`, written from its facts and from the lines a
+    person added (`also`). One with a typed note keeps it."""
+    extra = [told(x["about"], x) for x in r.get("also", [])]
     if r.get("notes") or not r.get("facts"):
-        return r
+        return {**r, "rows": extra} if extra else r
     if r["element"] in TABLES:
         rows, gaps = TABLES[r["element"]](r["facts"], names)
-        return {**r, "rows": rows, **({"gaps": gaps} if gaps else {})}
+        return {**r, "rows": rows + extra, **({"gaps": gaps} if gaps and (r["outcome"] in SHORT) != (r["element"] in FLAGS) else {})}
     text = say(r, names)
-    return {**r, "notes": text} if text else r
+    return {**r, **({"notes": text} if text else {}), **({"rows": extra} if extra else {})}

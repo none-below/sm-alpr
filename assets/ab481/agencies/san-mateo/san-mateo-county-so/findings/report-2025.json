@@ -63,22 +63,14 @@
       "notes": "The report and the policy both gave a way to complain."
     },
     {
-      "element": "report_posted",
-      "subject": {"id": "report-2025"},
-      "outcome": "partial",
-      "facts": {"file_opens": true, "linked": false},
-      "evidence": [
-        {"source": "2026-12-23-policies-page"},
-        {"source": "2025-10-07-report-2025"},
-        {"source": "2025-08-06-policies-page"}
-      ],
-      "checked": "2026-12-25",
-      "notes": "The Sheriff's page linked it in a copy saved on 8/6/2025, and no longer does. The file still opens at its old address."
-    },
-    {
       "element": "community_meeting",
       "subject": {"id": "report-2025"},
       "outcome": "indeterminate",
+      "overrides": true,
+      "facts": {
+        "held": {"text": "a captain told the Board on 10/7/2025 that they held an open house, and gave no date", "right": "unclear"}
+      },
+      "also": [{"about": "It could be", "text": "the open house of 6/8/2023. We found no notice of one in 2025."}],
       "evidence": [
         {
           "source": "2025-10-07-video",
@@ -89,8 +81,7 @@
         {"source": "2025-08-12-minutes", "page": 15}
       ],
       "searches": ["2026-12-25-search-community-meeting"],
-      "checked": "2026-12-25",
-      "notes": "A Sheriff's captain told the Board on 10/7/2025 that they had held an open house, but gave no date. The words are from the video's captions. We found no notice of one in 2025, and this may have been the 2023 event. The report was on the website by 8/6/2025 and on the Board's agenda for 8/12/2025, and the law's 30 days run from submitting and releasing it."
+      "checked": "2026-12-25"
     }
   ]
 }

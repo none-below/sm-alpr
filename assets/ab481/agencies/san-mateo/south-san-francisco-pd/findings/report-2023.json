@@ -45,31 +45,11 @@
       "notes": "The military equipment page gives a way to raise concerns."
     },
     {
-      "element": "report_posted",
-      "subject": {"id": "report-2023"},
-      "outcome": "met",
-      "facts": {"linked": true},
-      "evidence": [
-        {"source": "2026-12-05-page-archives"},
-        {"source": "2024-04-16-report-2023-posted", "page": 1},
-        {"source": "2024-07-17-page"}
-      ],
-      "checked": "2026-12-27",
-      "notes": "The page had it by 7/17/2024. The file was made on 4/16/2024, six days after the Council's vote."
-    },
-    {
       "element": "community_meeting",
       "subject": {"id": "report-2023"},
-      "outcome": "indeterminate",
-      "facts": {"meeting_date": "2024-03-25", "was_governing_body_hearing": false, "days_before_submission": 16},
-      "evidence": [
-        {"source": "2024-04-10-staff-annual-report", "quote": "hosted a community engagement meeting at the police department"},
-        {"source": "2024-07-17-page"},
-        {"source": "2024-04-10-minutes", "page": 5},
-        {"source": "2024-04-16-report-2023-posted", "page": 1}
-      ],
-      "checked": "2026-12-27",
-      "notes": "The department held it on 3/25/2024, 16 days before the Council had the report. We don't know if the report was public by then. The Council's copy was made on 3/21/2024 and the website's on 4/16/2024. A captain told the Council that the meeting was not well attended."
+      "also": [{"about": "A captain told the Council", "text": "the meeting was not well attended"}],
+      "evidence": [{"source": "2024-04-10-minutes", "page": 5}],
+      "checked": "2026-12-27"
     }
   ]
 }

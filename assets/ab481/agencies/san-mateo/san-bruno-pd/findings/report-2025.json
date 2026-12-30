@@ -53,28 +53,21 @@
     {
       "element": "report_posted",
       "subject": {"id": "report-2025"},
-      "outcome": "partial",
-      "facts": {"linked": false},
-      "evidence": [
-        {"source": "2025-11-07-policy-proposed-posted", "page": 1},
-        {"source": "2025-11-10-page-530"},
-        {"source": "2026-12-26-page-2349"}
-      ],
-      "checked": "2026-12-27",
-      "notes": "The page linked it in November 2025 as the proposed policy. It doesn't now, though the file still opens."
+      "also": [{"about": "What that link called it", "text": "the proposed policy, not a yearly report"}],
+      "checked": "2026-12-27"
     },
     {
       "element": "community_meeting",
       "subject": {"id": "report-2025"},
       "outcome": "indeterminate",
-      "facts": {"meeting_date": "2025-12-09", "was_governing_body_hearing": true, "on_consent": false, "days_after_release": 32},
-      "evidence": [
-        {"source": "2025-12-09-staff-renewal", "page": 437, "quote": "including the community engagement meeting on the report"},
-        {"source": "2025-12-09-minutes", "page": 5},
-        {"source": "2025-11-07-policy-proposed-posted", "page": 1}
-      ],
-      "checked": "2026-12-27",
-      "notes": "The City used the Council meeting for this. It was 32 days after the same text went on the City's website as a proposed policy, and 5 days after the City posted the packet that has it as the yearly report. The law counts 30 days from submitting the report and releasing it, so it can be read either way."
+      "overrides": true,
+      "facts": {
+        "public": {
+          "text": "11/7/2025 as a proposed policy, 32 days before the meeting. 12/4/2025 as the yearly report, 5 days before.",
+          "right": "unclear"
+        }
+      },
+      "checked": "2026-12-27"
     }
   ]
 }

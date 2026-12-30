@@ -9,28 +9,14 @@
       "checked": "2026-12-25"
     },
     {
-      "element": "legacy_process_started",
-      "outcome": "met",
-      "facts": {"first_submission": "2022-04-18"},
-      "evidence": [{"source": "2022-04-18-minutes", "page": 4}],
-      "checked": "2026-12-25"
-    },
-    {
-      "element": "legacy_cease_use",
-      "outcome": "met",
-      "facts": {"approval": "2022-05-02"},
-      "evidence": [{"source": "2022-05-02-minutes", "page": 2}],
-      "checked": "2026-12-25",
-      "notes": "Approved 14 days after the first submission."
-    },
-    {
       "element": "policy_posted",
       "outcome": "incorrect",
       "facts": {
         "url": "https://www.fostercity.org/DocumentCenter/View/2618/Military-Equipment-Use-Policy-PDF",
         "found": true,
         "complete": false,
-        "lists": ["list-2026-12-posted"]
+        "lists": ["list-2026-12-posted"],
+        "only_in_packet": ["p709-2026"]
       },
       "evidence": [
         {"source": "2026-12-21-page-583"},
@@ -62,27 +48,6 @@
       ],
       "checked": "2026-12-27",
       "notes": "The policy on the City's website gives an email address for complaints that didn't work on 12/22/2026. A complaint sent there that day came back undelivered. The policy the Council approved on 5/4/2026 gives a different address, but the website still has the older policy. The posted policy also gives a phone number and a mailing address, and we know of no problem with those."
-    },
-    {
-      "element": "posted_only_in_packet",
-      "outcome": "met",
-      "facts": {
-        "documents": [
-          {"document": "report-2022", "where_found": "5/1/2023 Council packet", "agency_site_links": false},
-          {"document": "report-2023", "where_found": "4/15/2024 Council packet", "agency_site_links": false},
-          {"document": "report-2024", "where_found": "4/21/2025 Council packet", "agency_site_links": false},
-          {"document": "p709-2026", "where_found": "5/4/2026 Council packet", "agency_site_links": false}
-        ]
-      },
-      "evidence": [
-        {"source": "2026-12-21-page-583"},
-        {"source": "2023-05-01-report-2022", "page": 237},
-        {"source": "2024-04-15-report-2023", "page": 29},
-        {"source": "2025-04-21-report-2024", "page": 29},
-        {"source": "2026-05-04-policy-709", "page": 50}
-      ],
-      "checked": "2026-12-25",
-      "notes": "The City's AB 481 page doesn't link the yearly reports for 2022, 2023 and 2024 or the policy text approved on 5/4/2026. We found them only in the Council's meeting packets."
     }
   ]
 }

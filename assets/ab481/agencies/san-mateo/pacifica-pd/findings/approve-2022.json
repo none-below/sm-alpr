@@ -2,26 +2,6 @@
   "schema": "ab481-findings/1",
   "results": [
     {
-      "element": "approval_regular_meeting",
-      "subject": {"id": "approve-2022"},
-      "outcome": "met",
-      "facts": {"meeting_type": "special and regular", "introduction": "2022-04-11", "adoption_on_consent": true},
-      "evidence": [{"source": "2022-04-25-minutes", "page": 6}],
-      "checked": "2026-12-26"
-    },
-    {
-      "element": "proposed_policy_posted_30_days",
-      "subject": {"id": "approve-2022"},
-      "outcome": "met",
-      "facts": {"proof_kind": "agency_statement", "agency_stated_posting": "2022-03-04", "hearing_date": "2022-04-11", "days_before_hearing": 38},
-      "evidence": [
-        {"source": "2022-04-11-staff-policy", "page": 215, "quote": "by posting the draft policy being proposed, to its public website, on March 4, 2022"},
-        {"source": "2022-04-11-minutes", "page": 23}
-      ],
-      "checked": "2026-12-26",
-      "notes": "The date is the City's own statement, 38 days before the first meeting. We found no saved copy from then."
-    },
-    {
       "element": "approval_findings",
       "subject": {"id": "approve-2022"},
       "outcome": "met",

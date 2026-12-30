@@ -9,21 +9,6 @@
       "checked": "2026-12-21"
     },
     {
-      "element": "legacy_process_started",
-      "outcome": "met",
-      "facts": {"first_submission": "2022-04-18"},
-      "evidence": [{"source": "2022-04-18-minutes", "page": 6}],
-      "checked": "2026-12-21"
-    },
-    {
-      "element": "legacy_cease_use",
-      "outcome": "met",
-      "facts": {"approval": "2022-05-02"},
-      "evidence": [{"source": "2022-05-02-ordinance-2022-5", "page": 2}],
-      "checked": "2026-12-21",
-      "notes": "Approved 14 days after the first submission."
-    },
-    {
       "element": "policy_posted",
       "outcome": "incorrect",
       "facts": {
@@ -59,24 +44,6 @@
       "assumes_no_vote_on": "p706-2026-posted",
       "checked": "2026-12-25",
       "notes": "The steps are new, and they aren't in the approved policy. A version of the policy posted on 12/23/2026 says how to complain about military equipment, but we found no Council vote on it. The web page now has a section on filing a complaint too, but it describes the Department's general process and doesn't mention military equipment. On 12/21/2026 the page had no such section. It named an officer to contact in the captures of 3/2022, 3/2023 and 2/2026, and no one in those of 11/2023 and 11/2024."
-    },
-    {
-      "element": "posted_only_in_packet",
-      "outcome": "met",
-      "facts": {
-        "documents": [
-          {"document": "report-cy2022", "where_found": "4/17/2023 Council packet", "agency_site_links": "404"},
-          {"document": "report-cy2023", "where_found": "3/4/2024 Council packet", "agency_site_links": "404"},
-          {"document": "report-cy2024", "where_found": "3/17/2025 Council packet", "agency_site_links": false}
-        ]
-      },
-      "evidence": [
-        {"source": "2026-12-21-page-4614"},
-        {"source": "2026-12-21-report-2022-link"},
-        {"source": "2026-12-21-report-2023-link"}
-      ],
-      "checked": "2026-12-21",
-      "notes": "The yearly reports for 2022, 2023 and 2024. On 12/21/2026 the City's page didn't link them, and its old links to the first two no longer worked. We found them in the Council's meeting packets."
     }
   ]
 }

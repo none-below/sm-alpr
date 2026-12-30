@@ -93,9 +93,10 @@ YEAR_GRAINS = {"annual_report", "renewal_event"}
 SAYS = tuple(x for x in SECTIONS if x not in ("sources", "meetings", "searches"))
 # Lists of equipment lines, and single cites, that name the document they come from.
 LINE_LISTS = {"equipment", "equipment_listed", "equipment_reported", "equipment_approved", "types_named", "about"}
-CITE_FIELDS = {"complaints", "audits_violations", "response", "bought", "payments", "determination", "asks"}
+CITE_FIELDS = {"complaints", "audits_violations", "response", "bought", "payments", "determination", "asks",
+               "first_sent"}
 # Facts each document about a thing adds to, so the page can compare what they say.
-ADDED_UP = {"costs", "funds", "seeking", "promises", "vote_records"}
+ADDED_UP = {"costs", "funds", "seeking", "promises", "vote_records", "posted", "community_meeting_said"}
 
 
 def county_dir(county: str) -> str:
@@ -258,17 +259,18 @@ def assemble(info: dict, documents: list[tuple[str, dict]], findings: list[tuple
         else:
             err(f"{s['id']}.json: meeting {m['id']} lists no item {s['item']!r}")
 
-    results = []
+    results, additions = [], []
     for name, f in sorted(findings, key=lambda t: t[0]):
         for r in f["results"]:
             if f"{subject_name(r)}.json" != name:
                 err(f"{name}: a finding about {subject_name(r)} belongs in findings/{subject_name(r)}.json")
-            results.append(r)
+            # One with no outcome only adds to a finding the documents settle.
+            (results if "outcome" in r else additions).append(r)
 
     rec = {"schema": "ab481-agency/1", **{k: v for k, v in info.items() if k != "schema"},
            "sources": sorted(sources, key=lambda s: s["id"]), "meetings": meetings, "searches": searches}
     rec.update({sec: list(asm.entries[sec].values()) for sec in SAYS if sec in asm.entries})
-    rec["results"] = results
+    rec["results"], rec["additions"] = results, additions
     return {k: v for k, v in rec.items() if v != [] or k == "sources"}, asm.errors
 
 
@@ -291,7 +293,8 @@ def with_findings(rec: dict, rubric: dict, catalog: dict, negatives: dict, peers
     """The record with every finding the documents settle worked out and added, and the other
     agencies' documents those findings use. peers: ab481_findings.peer_counts() of every agency."""
     results = fnd.findings(rec, rubric=rubric, catalog=catalog, grades=grade_searches(rec, negatives), peers=peers)
-    return {**rec, "results": results, "sources": rec.get("sources", []) + peer_sources(results, peers or {})}
+    return {**{k: v for k, v in rec.items() if k != "additions"}, "results": results,
+            "sources": rec.get("sources", []) + peer_sources(results, peers or {})}
 
 
 def peer_sources(results: list[dict], peers: dict) -> list[dict]:
@@ -327,6 +330,12 @@ def load_agencies(root: Path = AB481) -> dict[str, dict]:
             raise ValueError(f"agency key {p.name} used twice ({p})")
         out[p.name] = load_agency(p)
     return out
+
+
+def load_with_findings(root: Path = AB481) -> dict[str, dict]:
+    """Agency key -> record, every finding included: what the page shows, and every page it cites."""
+    rubric, catalog, negatives, peers = load_rubric(root), load_equipment(root), load_negatives(root), load_peers(root)
+    return {k: with_findings(rec, rubric, catalog, negatives, peers) for k, rec in load_agencies(root).items()}
 
 
 def registry_ids(path: Path = REGISTRY) -> set[str]:
@@ -456,6 +465,7 @@ def check_agency(
         ref(s.get("meeting"), "meetings", w)
         agency_ref(s.get("published_by"), w)
         agency_ref((s.get("pra") or {}).get("agency"), w)
+        refs([*s.get("reports_linked", []), *s.get("reports_not_linked", []), *(x["to"] for x in s.get("old_links", []))], "annual_reports", w)
         if s.get("dataset") and not (repo_root / s["dataset"]).exists():
             c.err(f"{w}: dataset {s['dataset']!r} does not exist")
 
@@ -486,7 +496,9 @@ def check_agency(
         for h in a["hearings"]:
             ref(h["meeting"], "meetings", w)
         listings(a.get("equipment_approved"), w)
-        cites(a.get("sources"), w)
+        cites([*a.get("sources", []), *a.get("posted", []), *([a["first_sent"]] if "first_sent" in a else [])], w)
+        ref((a.get("first_sent") or {}).get("meeting"), "meetings", w)
+        refs([p["file"] for p in a.get("posted", []) if "file" in p], "sources", w)
 
     for r in rec.get("renewal_events", []):
         w = f"renewal_event {r['id']}"
@@ -507,6 +519,7 @@ def check_agency(
         listings(r.get("equipment_reported"), w)
         costs(r, r.get("equipment_reported"), w)
         cites([x for x in (r.get("complaints"), r.get("audits_violations"), r.get("bought")) if x], w)
+        cites(r.get("community_meeting_said"), w)
 
     for u in rec.get("equipment_units", []):
         w = f"equipment_unit {u['id']}"
@@ -550,6 +563,11 @@ def check_agency(
         listings(k.get("about"), w)
 
     elements = {e["id"]: e for e in rubric["elements"]}
+    for r in rec.get("additions", []):
+        w = f"addition to {r['element']} {json.dumps(r.get('subject', {}), sort_keys=True)}"
+        if r["element"] not in elements:
+            c.err(f"{w}: element is not in the rubric")
+        cites(r.get("evidence"), w)
     kinds = negatives["kinds"] if negatives else {}
     for s in rec.get("searches", []):
         w = f"search {s['id']}"
@@ -639,7 +657,8 @@ def check_agency(
             refs(r.get("facts", {}).get("lists"), "policy_versions", w)
         if r["outcome"] == "not_found" and not r.get("searches"):
             c.err(f"{w}: not_found must cite the searches that found nothing")
-        if r["outcome"] in NEEDS_EVIDENCE and not (r.get("evidence") or r.get("searches")):
+        # One that overrules a calculated finding rests on that one's evidence, unless it gives its own.
+        if r["outcome"] in NEEDS_EVIDENCE and not (r.get("evidence") or r.get("searches") or r.get("overrides")):
             c.err(f"{w}: {r['outcome']} must cite evidence")
         if not negatives:
             continue
