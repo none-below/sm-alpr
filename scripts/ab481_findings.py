@@ -707,14 +707,15 @@ def calculate(rec: dict, *, rubric: dict, catalog: dict, grades: dict, peers: di
     for r in rec.get("annual_reports", []):
         if not r.get("equipment_reported") or not (owed := owed_models(r, rec)):
             continue
-        gone, unclear = left_out(r, owed)
-        again = relisted(r, rec, gone) if gone and not unclear else None
-        whose = list(dict.fromkeys(ln["owner"] for ln in gone.values() if ln.get("owner"))) if not unclear else []
+        gone, unnamed = left_out(r, owed)
+        again = relisted(r, rec, gone) if gone else None
+        whose = list(dict.fromkeys(ln["owner"] for ln in gone.values() if ln.get("owner")))
         add("report_each_model", {"id": r["id"]},
-            "met" if not gone else "indeterminate" if unclear else "not_met" if len(gone) == len(owed) else "partial",
+            "met" if not gone else "not_met" if len(gone) == len(owed) else "partial",
             [*(cite_of(ln, r["sources"]) for ln in r["equipment_reported"]), *(cite_of(ln) for ln in gone.values())],
-            facts={"owed": len(owed), **({"gone": list(gone)} if gone else {}), **({"no_model": [ln["as_written"] for ln in unclear]} if gone and unclear else {}),
-                   **({"relisted": again} if again else {}), **({"whose": whose} if whose else {})})
+            facts={"owed": len(owed), **({"gone": list(gone)} if gone else {}), **({"no_model": [ln["as_written"] for ln in unnamed]} if gone and unnamed else {}),
+                   **({"relisted": again} if again else {}), **({"whose": whose} if whose else {}),
+                   **({"off_list": extra} if gone and (extra := off_list(r, rec)) else {})})
 
     # What was on the agency's website, and when.
     def look(el, subject, found, **more):
@@ -1520,11 +1521,20 @@ def owed_models(r: dict, rec: dict) -> dict[str, dict]:
 
 def left_out(r: dict, owed: dict[str, dict]) -> tuple[dict, list[dict]]:
     """The models owed that no line of a report names or might be, and the lines that name only
-    a kind of equipment, which could be any of them."""
+    a kind of equipment. The law asks for the numbers on each type, so such a line covers none
+    of them."""
     named = {m for ln in r["equipment_reported"] for m in candidates(ln)}
     gone = {m: ln for m, ln in owed.items() if m not in named}
     owners = {ln.get("owner") for ln in gone.values()}
     return gone, [ln for ln in r["equipment_reported"] if not candidates(ln) and ln.get("owner") in owners]
+
+
+def off_list(r: dict, rec: dict) -> list[str]:
+    """The agency's own models a report names that no approved list had by the end of the time it
+    covers. One may be an approved drone under another name, so a reader needs to see it."""
+    listed = {m for a in adopted_events(rec) if a["adopted"] <= covers(r)[1] for ln in approved_lines(a, rec) for m in candidates(ln)}
+    return list(dict.fromkeys(ln["type"] for ln in r["equipment_reported"]
+                              if ln["type"] and ln["type"] not in listed and not ln.get("owner") and not sought_only(ln)))
 
 
 def relisted(r: dict, rec: dict, gone: dict) -> str | None:

@@ -391,9 +391,11 @@ SWAT_ROW = line(None, owner=SWAT)
 @pytest.mark.parametrize("listed,lines,want,says", [
     ([line("a"), line("b")], [line("a"), line("b")], "met", ["Approved models it names: all 2"]),
     ([line("a"), line("b")], [line("a")], "partial", ["Approved models it names: 1 of 2", "Leaves out: the Acme B", "we found no record that it was retired"]),
-    ([line("a"), line("b")], [line("c")], "not_met", ["Leaves out: the Acme A and Acme B", "that they were retired"]),
+    ([line("a"), line("b")], [line("c")], "not_met", ["Leaves out: the Acme A and Acme B", "that they were retired", "Named, but not on the approved list: the Acme C"]),
     ([line("a"), line("b")], [line("a"), line(None, could_be=["b", "c"])], "met", []),   # the vague name is scored on the count
-    ([line("a"), line("b")], [line("a"), line(None)], "indeterminate", ["That may or may not cover: the Acme B"]),
+    # A line with no model covers none: the law asks for the numbers on each type.
+    ([line("a"), line("b")], [line("a"), line(None)], "partial", ["Listed with no model: “Model ?”", "Approved models with no numbers of their own: the Acme B"]),
+    ([line("a"), line("b")], [line(None)], "not_met", ["Approved models with no numbers of their own: the Acme A and Acme B", "that they were retired"]),
     ([line("a"), line("b")], [line("a"), SWAT_ROW], "partial", ["Leaves out: the Acme B"]),  # their row can't be our drone
     ([line("a", owner=SWAT)], [line("c")], "not_met", [f"Listed as belonging to: {SWAT}"]),
     ([line(None)], [line("a")], None, []),                                               # a list with no models has none to look for
@@ -1072,7 +1074,7 @@ def test_whether_a_vote_decided_on_each_model(says, named, want):
 
 # Words a person typed on a finding: odd cases ({"text": ...}) and extra lines (`also`). They can't
 # follow a new document, so a fact the map knows is better. Raise this only for a real oddity.
-MOST_TYPED = {"odd": 9, "also": 60}
+MOST_TYPED = {"odd": 8, "also": 60}
 
 
 def test_findings_are_facts_not_sentences():

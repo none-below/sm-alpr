@@ -357,15 +357,17 @@ def each_model(f: dict, names: Names) -> tuple[list[dict], list[str]]:
     named = f["owed"] - len(gone)
     if named or not gone:
         rows.append(_row(label, f"all {f['owed']}" if not gone and f["owed"] > 1 else f"{named} of {f['owed']}", True))
-    if f.get("no_model"):
-        return [*rows, _row("It also lists", f"{series(f'“{x}”' for x in f['no_model'])}, with no model", "unclear"), _row("That may or may not cover", f"the {all_of(gone, names)}")], []
+    if vague := f.get("no_model"):
+        rows.append(_row("Listed with no model", series(f"“{x}”" for x in vague), False))
     if gone:
-        rows.append(_row("Leaves out", f"the {all_of(gone, names)}", False))
+        rows.append(_row("Approved models with no numbers of their own" if vague else "Leaves out", f"the {all_of(gone, names)}", False))
         rows.append(_row("Still on the approved list", f"yes, on the one approved {us_date(f['relisted'])}" if f.get("relisted") else "yes, and we found no record that " + (
             "it was" if len(gone) == 1 else "they were") + " retired"))
         if f.get("whose"):
             rows.append(_row("Listed as belonging to", series(f["whose"])))
-    return rows, [f"leaves out the {names.model(m)}" for m in gone]
+        if f.get("off_list"):
+            rows.append(_row("Named, but not on the approved list", f"the {all_of(f['off_list'], names)}"))
+    return rows, [f"{'no numbers for' if vague else 'leaves out'} the {names.model(m)}" for m in gone]
 
 
 def quantities(f: dict, names: Names) -> tuple[list[dict], list[str]]:
