@@ -23,6 +23,7 @@ gets no entry. The entries for the agency's other dates mention it.
 from datetime import date, timedelta
 
 import ab481_findings as fnd
+from ab481_wording import us_date  # noqa: E402
 
 SITE = "https://none-below.github.io/sm-alpr/"
 MEETING_DAYS = 30  # § 7072(b)
@@ -103,7 +104,7 @@ def _what(duty: str, name: str, body: str) -> str:
 
 
 def _why(d: dict, body: str) -> str:
-    last, due = fnd.us_date(d["last"]), fnd.us_date(d["due"])
+    last, due = us_date(d["last"]), us_date(d["due"])
     if d["duty"] == "report":
         count = (f"The {body} approved the equipment on {last}, so the first report is due by {due}." if d["since"] == "approval"
                  else f"The last one reached the {body} on {last}. We count “every year” as once each calendar year, so the next is due by {due}.")
@@ -131,13 +132,13 @@ def details(d: dict, rec: dict, others: list[dict]) -> str:
     parts += ["To see if it's scheduled, or has already happened:", *look]
     if d["duty"] != "meeting":
         late = {"report": f"The {name}'s yearly report to the {body}", "vote": f"The {body}'s yearly vote on whether to keep the equipment"}
-        parts += [f"The {body} also has to vote every year on whether to keep the equipment. On {fnd.us_date(o['partly']['date'])} it approved "
+        parts += [f"The {body} also has to vote every year on whether to keep the equipment. On {us_date(o['partly']['date'])} it approved "
                   "the yearly report, but didn't vote on renewing the approval itself. See if the same meeting takes that up." if o.get("partly") else
-                  f"{late[o['duty']]} has been due since {fnd.us_date(o['due'])}, and we found none through {fnd.us_date(checked)}. "
+                  f"{late[o['duty']]} has been due since {us_date(o['due'])}, and we found none through {us_date(checked)}. "
                   "See if the same meeting takes it up." for o in others if o["overdue"]]
     parts.append(f"If the date passes and nothing is scheduled, you can send the agency a concern: {SITE}ab481_concern.html")
     if checked:
-        parts.append(f"This date comes from records checked through {fnd.us_date(checked)}. A newer report or vote would move it.")
+        parts.append(f"This date comes from records checked through {us_date(checked)}. A newer report or vote would move it.")
     return "\n\n".join(parts)
 
 
@@ -152,7 +153,7 @@ def with_entries(rec: dict) -> list[dict]:
         look = date.fromisoformat(d.get("likely", d["due"])) - timedelta(AHEAD[d["duty"]])
         d["details"] = details(d, rec, [o for o in dates if o is not d])
         d["entries"] = [
-            {"date": look.isoformat(), "days_before": AHEAD[d["duty"]], "title": f"Is it scheduled yet? {what} is due by {fnd.us_date(d['due'])}"},
+            {"date": look.isoformat(), "days_before": AHEAD[d["duty"]], "title": f"Is it scheduled yet? {what} is due by {us_date(d['due'])}"},
             {"date": d["due"], "days_before": 0, "title": f"Due by today: {what}"},
         ]
     return dates

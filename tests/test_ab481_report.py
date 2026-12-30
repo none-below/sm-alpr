@@ -510,7 +510,7 @@ def test_a_bad_passage_stops_the_build(old, new, error):
 
 
 def test_every_margin_note_has_something_to_say(built):
-    """A note is the finding's `notes` or `gaps`, else what its table can't settle, else a quote, else that we looked and found nothing."""
+    """A note is the finding's `gaps`, else what its table can't settle, else a quote, else that we looked and found nothing."""
     tier = {e["id"]: e["tier"] for e in ELEMENTS}
     for key, a in built[1].items():
         for r in a["results"]:
@@ -519,7 +519,7 @@ def test_every_margin_note_has_something_to_say(built):
             if (r["outcome"] == "met") != (tier[r["element"]] == "flag"):
                 continue
             unclear = [x for x in r.get("rows", []) if x.get("ok") == "unclear"]
-            assert r.get("notes") or r.get("gaps") or unclear or any(c.get("quote") for c in r.get("evidence", [])) \
+            assert r.get("gaps") or unclear or any(c.get("quote") for c in r.get("evidence", [])) \
                 or r["outcome"] == "not_found", (key, r["element"], r.get("subject"))
 
 

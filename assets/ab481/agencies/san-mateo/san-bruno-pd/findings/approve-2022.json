@@ -5,15 +5,20 @@
       "element": "approval_by_ordinance",
       "subject": {"id": "approve-2022"},
       "outcome": "incorrect",
-      "facts": {"instrument": "motion for the policy, ordinance for the rules"},
+      "facts": {"instrument": {"text": "by a motion on the policy itself", "right": false, "gap": "a motion, not an ordinance"}},
+      "also": [
+        {
+          "about": "The ordinance",
+          "text": "was adopted 56 days later. It sets the rules for approving a policy, and doesn't name or attach this one."
+        }
+      ],
       "evidence": [
         {"source": "2022-03-01-minutes", "page": 1, "quote": "to approve the Military Equipment Use Policy"},
         {"source": "2022-04-26-ordinance-1909", "page": 334, "quote": "by a resolution adopting a Military Equipment Use Policy (MEUP) at a regular meeting of the City Council"},
         {"source": "2022-04-26-minutes", "page": 2}
       ],
-      "overrides": "The ordinance is real, but the policy was approved by a separate motion.",
-      "checked": "2026-12-27",
-      "notes": "The Council approved the policy itself by motion. The ordinance it adopted 56 days later sets the rules for approving a policy, and doesn't name or attach this one."
+      "overrides": true,
+      "checked": "2026-12-27"
     },
     {
       "element": "approval_regular_meeting",

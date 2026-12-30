@@ -24,7 +24,13 @@
         "supersedes": "p705-2022-adopted",
         "lexipol_release": "2024/07/09",
         "cites": [{"page": 528, "quote": "705.9 ENFORCEMENT"}],
-        "differs": "Adds a section on enforcement (705.9): who investigates violations of the policy and complaints, and who makes sure it is followed. The rest is the same, and it still attaches the 2022 equipment list."
+        "differs": [
+          {
+            "about": "Added",
+            "text": "a section on enforcement (705.9): who investigates violations of the policy and complaints, and who makes sure it is followed"
+          },
+          {"about": "The rest", "text": "the same, with the 2022 equipment list"}
+        ]
       }
     ]
   }

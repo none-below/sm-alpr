@@ -53,14 +53,20 @@
       "element": "approval_by_ordinance",
       "subject": {"id": "approve-2026"},
       "outcome": "not_applicable",
-      "facts": {"instrument": "resolution", "number": "2026-038"},
+      "facts": {"instrument": {"text": "by resolution 2026-038. A yearly renewal doesn't need a new ordinance."}},
+      "also": [
+        {
+          "about": "What it changed",
+          "text": "only the policy's wording. The drone list and uses are the same as in 2025, so it was a yearly renewal."
+        }
+      ],
       "evidence": [
         {"source": "2026-05-04-minutes", "page": 3},
         {"source": "2026-05-04-policy-709", "page": 59},
         {"source": "2025-04-21-policy-709", "page": 44}
       ],
-      "checked": "2026-12-25",
-      "overrides": "This vote changed only the policy's wording. The drone list and uses are the same as in 2025, so it was a yearly renewal, which doesn't take a new ordinance (decisions approval_instrument, renewal_form)."
+      "overrides": true,
+      "checked": "2026-12-25"
     }
   ]
 }

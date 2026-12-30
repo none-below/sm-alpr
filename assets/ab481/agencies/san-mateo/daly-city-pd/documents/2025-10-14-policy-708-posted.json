@@ -37,7 +37,18 @@
           {"page": 3, "quote": "See attachment: 2024-2025 Annual Report - Military Equipment Use.pdf"},
           {"page": 7}
         ],
-        "differs": "The policy text is the same as in 2022. Its equipment list isn't. In place of the 2022 list, with 2 drones of one model, it uses the 2024-25 yearly report, with 7 drones of three models. The Council had approved that report by resolution on 6/23/2025. The list leaves out the Skydio X10 and the Loki, which the Council voted to buy the same night."
+        "differs": [
+          {"about": "Policy text", "text": "the same as in 2022"},
+          {
+            "about": "Equipment list",
+            "text": "the 2024-25 yearly report, with 7 drones of three models. The 2022 list had 2 drones of one model."
+          },
+          {"about": "Vote on that report", "text": "6/23/2025, by resolution"},
+          {
+            "about": "Left out of the list",
+            "text": "the Skydio X10 and the Loki, which the Council voted to buy the same night"
+          }
+        ]
       }
     ]
   }

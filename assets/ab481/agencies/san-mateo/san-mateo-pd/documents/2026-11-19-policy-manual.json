@@ -45,7 +45,11 @@
             "page": 915
           }
         ],
-        "differs": "Renumbered from 709 to 706. It rewords two definitions: who the governing body is, and which sound and shock devices count. The drone list is the same as in 2022."
+        "differs": [
+          {"about": "Number", "text": "706, not 709"},
+          {"about": "Reworded", "text": "two definitions: who the governing body is, and which sound and shock devices count"},
+          {"about": "Drone list", "text": "the same as in 2022"}
+        ]
       }
     ]
   }

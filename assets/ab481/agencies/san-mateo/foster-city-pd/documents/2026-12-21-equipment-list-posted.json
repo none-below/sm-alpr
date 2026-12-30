@@ -96,7 +96,15 @@
             "page": 6
           }
         ],
-        "differs": "It adds a section for three drones of the department's own, marked “3 Sought”: two Skydio X10 and one Skydio R10. The same change was on the 11/16/2026 Council agenda, and staff took it off before a vote. The file isn't marked as a draft. The 24 NCR SWAT drones are still listed.",
+        "differs": [
+          {
+            "about": "Added",
+            "text": "three drones of the department's own, marked “3 Sought”: two Skydio X10 and one Skydio R10"
+          },
+          {"about": "That change at the Council", "text": "on the 11/16/2026 agenda. Staff took it off before a vote."},
+          {"about": "Marked as a draft", "text": "no"},
+          {"about": "The 24 NCR SWAT drones", "text": "still listed"}
+        ],
         "cites": [
           {
             "page": 1,

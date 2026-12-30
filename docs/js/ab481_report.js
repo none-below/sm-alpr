@@ -480,7 +480,7 @@
       // Lines that share one number (quantity_together) count it once.
       const lines = p.equipment_listed || [], shared = new Map(lines.filter((l) => l.quantity_together).map((l) => [`${l.owner}|${l.quantity_together}`, l.quantity_together]));
       const drones = lines.reduce((t, l) => t + (Number.isInteger(l.quantity) ? l.quantity : 0), 0) + [...shared.values()].reduce((a, b) => a + b, 0);
-      return `<tr><td class="date">${fmt(p.date || p.effective)}</td><td>${esc(p.title)}${tag(p)}${[p.differs, p.notes].filter(Boolean).map((s) => `<div class="sub">${note(s)}</div>`).join("")}</td>
+      return `<tr><td class="date">${fmt(p.date || p.effective)}</td><td>${esc(p.title)}${tag(p)}${(p.differs || []).map((x) => `<div class="sub">${esc(x.about)}: ${esc(x.text)}</div>`).join("")}${p.notes ? `<div class="sub">${note(p.notes)}</div>` : ""}</td>
         <td class="num">${p.equipment_total || drones || ""}</td><td>${p.sources.map((s) => cite(s)).join("<br>")}</td></tr>`;
     }).join("");
     return `<h2 id="policy">The approved rules</h2>${approvals}${changed}
@@ -579,7 +579,7 @@
   }
 
   // A report's numbers for other agencies' drones beside the approved list's and each owner's
-  // own, from the finding's facts. One owner fits in the finding's sentence.
+  // own, from the finding's facts. One owner fits in the finding's own table.
   const place = (o) => cap(o.replace(/^the /, "").replace(/ Police Department$/, ""));
   function ownersTable(r, caption) {
     const rows = ((r || {}).facts || {}).owners || [];
@@ -599,8 +599,10 @@
     return `<table class="nums asked">${caption ? `<caption>${esc(caption)}</caption>` : ""}<tbody>${r.rows.map((x) =>
       `<tr><td>${x.ok == null ? "" : dot(x.ok === "unclear" ? ["grey", "?"] : x.ok ? ["green", "✓"] : ["red", "✕"])}</td><td>${esc(x.label)}</td><td>${esc(x.says)}</td></tr>`).join("")}</tbody></table>`;
   }
+  // Not on an approved list, but there was a vote that may have covered it: partly, on one reading.
+  const twoWays = (r) => ["policy_approved", "acquisition_after_approval"].includes(r.element) && r.outcome === "partial" && !(r.rows || []).some((x) => x.ok === true);
   // "Partly" says how many gaps there are, when they can be counted.
-  const counted = (o, r) => (r.outcome === "partial" && r.gaps ? [o[0], o[1], `${o[2]}, ${plural(r.gaps.length, "gap")}`] : o);
+  const counted = (o, r) => (r.outcome === "partial" && r.gaps && !twoWays(r) ? [o[0], o[1], `${o[2]}, ${plural(r.gaps.length, "gap")}`] : o);
 
   function finding(el, rs) {
     const r = rs[0], o = counted(outcomeOf(el, r.outcome), r);
@@ -621,7 +623,7 @@
       return `<div class="sub">See the search <a href="#s-${esc(id)}">${esc(s.looking_for)}</a>.${cav}</div>`;
     }).join("");
     const read = r.calculated ? "" : ' <span class="tag">our reading</span>';
-    return `<div class="finding">${res(o)}${who ? ` <span class="who">${esc(who)}</span>` : ""}${read}${typeof r.overrides === "string" ? `<p>${note(r.overrides)}</p>` : ""}${r.notes ? `<p>${note(r.notes)}</p>` : ""}${rowsTable(r)}${rs.map((x) => ownersTable(x, rs.length > 1 ? subjectName(x) : "")).join("")}${ev ? `<ul>${ev}</ul>` : ""}${looked}</div>`;
+    return `<div class="finding">${res(o)}${who ? ` <span class="who">${esc(who)}</span>` : ""}${read}${rowsTable(r)}${rs.map((x) => ownersTable(x, rs.length > 1 ? subjectName(x) : "")).join("")}${ev ? `<ul>${ev}</ul>` : ""}${looked}</div>`;
   }
 
   function elementBlock(el, rs) {
@@ -630,7 +632,7 @@
     const order = ["not_met", "not_found", "incorrect", "partial", "indeterminate", "met", "not_applicable"];
     const groups = new Map();
     rs.slice().sort((a, b) => order.indexOf(a.outcome) - order.indexOf(b.outcome)).forEach((r) => {
-      const k = JSON.stringify([r.outcome, r.calculated, r.overrides, r.notes, r.rows, r.searches, r.notes || r.rows ? 0 : r.evidence]);
+      const k = JSON.stringify([r.outcome, r.calculated, r.rows, r.searches, r.rows ? 0 : r.evidence]);
       groups.set(k, [...(groups.get(k) || []), r]);
     });
     // One the question doesn't apply to doesn't mix the answer.
@@ -805,7 +807,8 @@
   };
   const LAW_FLAG = { met: ["yellow", "!", "Warning sign"], not_met: ["green", "✓", "No warning sign"], not_applicable: LAW_WORD.not_applicable };
   // On whether a model was approved, "partial" means a vote that can be read either way.
-  const lawWord = (el, o) => (el.tier === "flag" ? LAW_FLAG[o] : el.id === "policy_approved" && o === "partial" ? ["grey", "?", "Can be read two ways"] : LAW_WORD[o]) || OUTCOME.not_assessed;
+  const TWO_WAYS = ["grey", "?", "Can be read two ways"];
+  const lawWord = (el, o) => (el.tier === "flag" ? LAW_FLAG[o] : el.id === "policy_approved" && o === "partial" ? TWO_WAYS : LAW_WORD[o]) || OUTCOME.not_assessed;
   const raised = (el, o) => (el.tier === "flag" ? o === "met" : ["not_met", "not_found", "incorrect", "partial", "indeterminate"].includes(o));
 
   const viewUrl = (view) => `?agency=${encodeURIComponent(A.agency.key)}${view ? `&view=${view}` : ""}`;
@@ -819,8 +822,7 @@
     const event = (r) => A.equipment_events.find((e) => e.id === (r.subject || {}).id) || {};
     const rs = A.results.filter((r) => r.element === id && (!kinds || kinds.includes(event(r).kind)));
     if (id === "policy_type_description" || !id.startsWith("policy_")) return rs;
-    const unlisted = new Map(A.results.filter((r) => r.element === "policy_type_description" && r.outcome === "not_met").map((r) => [r.subject.type, r.notes]));
-    return rs.filter((r) => !(r.outcome === "not_met" && r.notes && r.subject && unlisted.get(r.subject.type) === r.notes));
+    return rs.filter((r) => !(r.facts || {}).unlisted);
   }
 
   // "Report for 2022" and "Report for 2023" read as "Reports for 2022 and 2023".
@@ -872,9 +874,9 @@
     bad.slice().sort((a, b) => order.indexOf(a.outcome) - order.indexOf(b.outcome)).forEach((r) => {
       const said = (r.evidence || []).find((c) => c.quote);
       const open = (r.rows || []).filter((x) => x.ok === "unclear").map((x) => `${x.label}: ${x.says}.`).join(" ");
-      const text = r.notes ? note(r.notes) : r.outcome === "indeterminate" && open ? esc(open) : r.gaps ? `${esc(cap(r.gaps.join(", ")))}.` : said ? `It says <q>${esc(said.quote.replace(/[.,;]$/, ""))}</q>.` : r.outcome === "not_found" ? "We looked and found no record of it." : "";
+      const text = r.outcome === "indeterminate" && open ? esc(open) : r.gaps ? `${esc(cap(r.gaps.join(", ")))}.` : said ? `It says <q>${esc(said.quote.replace(/[.,;]$/, ""))}</q>.` : r.outcome === "not_found" ? "We looked and found no record of it." : "";
       const k = JSON.stringify([r.outcome, text]);
-      groups.set(k, { o: r.outcome, chip: counted(lawWord(el, r.outcome), r), text, rs: [...((groups.get(k) || {}).rs || []), r] });
+      groups.set(k, { o: r.outcome, chip: twoWays(r) ? TWO_WAYS : counted(lawWord(el, r.outcome), r), text, rs: [...((groups.get(k) || {}).rs || []), r] });
     });
     let last = "";
     const tabled = bad.filter((r) => r.facts && r.facts.owners).pop();
@@ -887,7 +889,7 @@
     const lines = shown.map((g) => {
       const seen = new Set(), cites = g.rs.flatMap((r) => r.evidence || []).map((c) => cite(c)).filter((h) => h && !seen.has(h) && seen.add(h)).slice(0, 2);
       if (!cites.length) cites.push(...[...new Set(g.rs.flatMap((r) => r.searches || []))].map((s) => `<a href="${esc(viewUrl())}#s-${esc(s)}">where we looked</a>`));
-      const name = subjects(g.rs), text = g.rs.length > 1 ? g.text.replace("doesn&#39;t list this model.", "doesn&#39;t list these models.") : g.text;
+      const name = subjects(g.rs), text = g.text;
       const label = g.chip[2] === last ? "" : `${chip(g.chip)} `;
       last = g.chip[2];
       const newest = g.rs.find((r) => r === tabled);
@@ -901,7 +903,7 @@
     if (!bad.length) {
       const met = rs.find((r) => r.outcome === "met" || (el.tier === "flag" && r.outcome === "not_met")) || rs[0];
       lines.push(`<p>${chip(partial ? ["yellow", "!", "Doesn't cover every model"] : !unlisted ? lawWord(el, met && met.outcome)
-        : rs.length ? ["yellow", "~", "Only for the models it lists"] : LAW_WORD.not_met)}${unlisted && !rs.length ? " The policy doesn't list any of the models." : ""}${met && met.outcome === "not_applicable" && typeof met.overrides === "string" ? ` ${note(met.overrides)}` : ""}</p>`);
+        : rs.length ? ["yellow", "~", "Only for the models it lists"] : LAW_WORD.not_met)}${unlisted && !rs.length ? " The policy doesn't list any of the models." : ""}</p>${met && met.outcome === "not_applicable" ? rowsTable(met) : ""}`);
     }
     const extra = bad.length || partial ? lawExtra(id) : "";
     const tally = (A.checks[id] || NONE).tally;

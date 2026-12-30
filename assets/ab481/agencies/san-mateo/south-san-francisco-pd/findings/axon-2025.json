@@ -4,17 +4,18 @@
     {
       "element": "acquisition_after_approval",
       "subject": {"id": "axon-2025"},
-      "outcome": "not_met",
+      "also": [
+        {
+          "about": "The Council's vote to buy them",
+          "text": "4-0. Nothing in the staff report, the minutes or the recording says this law covers the purchase."
+        }
+      ],
       "evidence": [
         {"source": "2025-07-09-staff-axon"},
         {"source": "2025-07-09-minutes", "page": 7},
-        {"source": "2025-07-09-video", "page": "1:52:54"},
-        {"source": "2022-07-27-policy-709", "page": 12}
+        {"source": "2025-07-09-video", "page": "1:52:54"}
       ],
-      "searches": ["2026-12-27-search-approvals"],
-      "overrides": "The 6/10/2026 vote that can be read either way came after this, so it changes nothing here.",
-      "checked": "2026-12-27",
-      "notes": "No approval listed the Skydio X10 or its dock. The Council voted 4-0 to buy them, and nothing in the staff report, the minutes or the recording says this law covers the purchase."
+      "checked": "2026-12-27"
     }
   ]
 }

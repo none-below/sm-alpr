@@ -41,6 +41,12 @@
         "id": "report-cy2023"
       },
       "outcome": "indeterminate",
+      "facts": {
+        "gone": {
+          "text": "maybe the DJI Matrice 210. It lists a “Matrice M300”, which may be the drone the approved list calls Matrice 210.",
+          "right": "unclear"
+        }
+      },
       "evidence": [
         {
           "source": "2024-03-04-report-2023",
@@ -52,9 +58,8 @@
           "quote": "i. Matrice 210, cost $15,000, quantity 1"
         }
       ],
-      "checked": "2026-12-30",
-      "overrides": "The report lists a “Matrice M300” that may be the drone the approved list calls Matrice 210.",
-      "notes": "It doesn't name the DJI Matrice 210."
+      "overrides": true,
+      "checked": "2026-12-30"
     }
   ]
 }

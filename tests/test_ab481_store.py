@@ -310,7 +310,7 @@ def missed(root):
 def test_a_missed_year_comes_from_its_search(tree):
     got = missed(tree)
     assert {k: r["outcome"] for k, r in got.items()} == {("report_on_time", 2023): "not_met", ("renewal_vote", 2023): "not_met"}
-    assert got["renewal_vote", 2023]["notes"] == "We found none in 2024, as of 12/1/2026."
+    assert {x["label"]: x["says"] for x in got["renewal_vote", 2023]["rows"]}["In 2024"] == "none that we found, as of 12/1/2026"
 
 
 @pytest.mark.parametrize("sid,element,place,fn", [

@@ -5,14 +5,21 @@
       "element": "policy_approved",
       "subject": {"type": "dji-mini-2"},
       "outcome": "partial",
+      "also": [
+        {
+          "about": "Told to the Council",
+          "text": "nothing pointed out that these six were new to the list. The resolution and the staff report mention only two new drones.",
+          "right": false,
+          "gap": "the Council wasn't told they were new"
+        }
+      ],
       "evidence": [
         {"source": "2025-11-07-policy-proposed-posted", "page": 6, "quote": "Quantity Owned/Sought: 6 owned"},
         {"source": "2025-12-09-staff-renewal", "page": 439, "quote": "the military equipment use policy is updated to include two (2) additional Unmanned Aircraft Systems (UAS)"},
         {"source": "2025-12-09-staff-renewal", "page": 437, "quote": "This equipment will consist of two (2) new Unmanned Aircraft Systems"}
       ],
-      "overrides": "The list has them, but the resolution adds only two drones and nothing told the Council these six were new to the list.",
-      "checked": "2026-12-27",
-      "notes": "The text the Council had on 12/9/2025 lists six, already owned. No earlier list has them. The resolution and the staff report mention only the two drones the department wanted, and don't point out the six."
+      "overrides": true,
+      "checked": "2026-12-27"
     },
     {
       "element": "policy_type_description",

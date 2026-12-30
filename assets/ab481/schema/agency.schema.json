@@ -338,10 +338,7 @@
           "enum": ["proposed", "adopted", "posted"],
           "description": "What the document is. adopted: the text attached to an approval. posted: text the agency published as its policy, with different wording. Whether a posted version was ever voted on is worked out from the approvals, never from this."
         },
-        "differs": {
-          "type": "string",
-          "description": "For a posted version: what it changes from the approved one, in plain sentences for the page."
-        },
+        "differs": {"$ref": "#/$defs/also", "description": "For a posted version: what it changes from the approved one, a line for each point."},
         "title": {"type": "string"},
         "number": {"type": "string", "description": "The agency's policy number, e.g. 'Policy 709'."},
         "date": {"$ref": "#/$defs/date", "description": "Date on the document."},
@@ -354,7 +351,16 @@
         "equipment_listed": {"$ref": "#/$defs/listings", "description": "Every equipment line, as written."},
         "equipment_total": {"type": "integer", "minimum": 1, "description": "The policy's own total, when it gives one number for several models together. The lines then have no quantity."},
         "costs": {"type": "array", "items": {"$ref": "#/$defs/cost"}, "description": "Every cost it gives for its drones, besides a price on an equipment line. An empty list means it was read and gives none."},
-        "class_wide_text": {"type": "string", "description": "One sentence for the page, when parts of the policy are written for a whole class rather than per model: which parts, and what the agency may say they cover. Shown with every finding that a model is missing from the policy."},
+        "class_wide": {
+          "description": "When parts of the policy are written for all the drones at once rather than per model. Shown with the finding that a model is missing from that part.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["written_for", "parts"],
+          "properties": {
+            "written_for": {"type": "string", "description": "The policy's own word for them, as in 'UAS/Drones'."},
+            "parts": {"type": "array", "minItems": 1, "items": {"enum": ["uses", "costs", "rules", "training", "lifespan"]}}
+          }
+        },
         "authorized_uses": {
           "description": "What the policy says equipment may be used for (§ 7070(d)(2)), one entry per passage. Every phrase is the policy's own words, and must be in text.",
           "type": "array",
@@ -841,10 +847,9 @@
         "searches": {"$ref": "#/$defs/refs"},
         "checked": {"$ref": "#/$defs/day"},
         "calculated": {"const": true, "description": "Set by ab481_findings.py on findings worked out from the documents. Never typed."},
-        "overrides": {"type": ["string", "boolean"], "description": "On a typed finding for a point the documents settle: this answer replaces the calculated one. Say why in also."},
+        "overrides": {"const": true, "description": "On a typed finding for a point the documents settle: this answer replaces the calculated one. Its facts go on top of the calculated ones. Say why there or in also."},
         "also": {"$ref": "#/$defs/also"},
-        "assumes_no_vote_on": {"$ref": "#/$defs/id", "description": "On a typed finding that rests on a posted policy version having no vote: that version's id. The check fails once an approval or a newer posted version changes that, so the finding gets read again."},
-        "notes": {"type": "string"}
+        "assumes_no_vote_on": {"$ref": "#/$defs/id", "description": "On a typed finding that rests on a posted policy version having no vote: that version's id. The check fails once an approval or a newer posted version changes that, so the finding gets read again."}
       }
     }
   }

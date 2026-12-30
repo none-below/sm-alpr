@@ -5,6 +5,16 @@
       "element": "acquisition_after_approval",
       "subject": {"id": "quote-2026-10"},
       "outcome": "not_met",
+      "facts": {
+        "models": {
+          "skydio-x10": {
+            "text": "on the approved list only as the regional SWAT team's (NCR SWAT), which doesn't let the department buy its own",
+            "right": false,
+            "gap": "no approval for a Skydio X10 of its own"
+          }
+        }
+      },
+      "also": [{"about": "What came of it", "text": "nothing has been bought. Staff took it off the Council's agenda before a vote."}],
       "evidence": [
         {"source": "2026-10-28-quote-q862177", "page": 463},
         {
@@ -16,9 +26,8 @@
         {"source": "2026-11-16-video", "page": "1:42:30"}
       ],
       "searches": ["2026-12-25-search-approvals"],
-      "checked": "2026-12-27",
-      "overrides": "We don't count the regional team's X10s as a partial approval, because the list doesn't let the department buy its own.",
-      "notes": "The department had no approval to buy drones of its own when it got this price. The approved list has the Skydio X10 only as the regional SWAT team's (NCR SWAT), and it doesn't have the Skydio R10. The law asks for approval before an agency asks for proposals to buy this equipment. Nothing has been bought. Staff took the purchase off the Council's agenda before a vote."
+      "overrides": true,
+      "checked": "2026-12-27"
     }
   ]
 }

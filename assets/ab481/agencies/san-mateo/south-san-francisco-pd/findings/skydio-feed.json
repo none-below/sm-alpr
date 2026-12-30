@@ -4,16 +4,9 @@
     {
       "element": "use_within_approval",
       "subject": {"id": "skydio-feed"},
-      "outcome": "not_met",
-      "evidence": [
-        {"source": "2026-12-25-skydio-flights"},
-        {"source": "2022-07-27-policy-709", "page": 12},
-        {"source": "2026-06-10-resolution-76"},
-        {"source": "2026-12-18-page-drones"}
-      ],
-      "searches": ["2026-12-27-search-approvals"],
-      "checked": "2026-12-27",
-      "notes": "The approved list has no drone of the department's own. These flights began on 10/6/2025. The first vote that could be read as covering the Skydio drones was on 6/10/2026. The department's drone page gives five kinds of missions, and says there can be others."
+      "also": [{"about": "The department's drone page", "text": "gives five kinds of missions, and says there can be others"}],
+      "evidence": [{"source": "2026-12-18-page-drones"}],
+      "checked": "2026-12-27"
     }
   ]
 }
