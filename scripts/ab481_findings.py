@@ -1188,7 +1188,8 @@ def report_wants(r: dict, rec: dict, catalog: dict) -> tuple[str, dict, list[dic
             cites += plain_cites(e["sources"][:1])
 
     got = max(sum(a["n"] for a in after if a["kind"] in ORDERING), facts.get("next_bought", 0))
-    if facts.get("given") == "vague" or (not known and got > facts.get("n", 0)):
+    # The law asks for the number of each type, so one with no model doesn't answer it (decision type_is_model).
+    if facts.get("given") == "vague" or (not known and (facts.get("n") or got)):
         outcome = "not_met"
     elif not known and not facts.get("n"):
         outcome = "indeterminate" if "open" in facts else "met"

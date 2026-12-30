@@ -775,7 +775,7 @@
     },
     {
       "id": "policy_quantity_sought",
-      "label": "Does it say how many the agency wants?",
+      "label": "Does it say how many of each model the agency wants?",
       "explain": "The policy has to give a number for each model.",
       "group": "policy",
       "tier": "requirement",
@@ -1306,7 +1306,7 @@
     },
     {
       "id": "report_quantity_sought",
-      "label": "Does it say how many more it plans to get?",
+      "label": "Does it say how many more of each model it plans to get?",
       "explain": "If the agency plans to buy more in the next year, the report must say how many.",
       "group": "report",
       "tier": "requirement",
@@ -1322,7 +1322,7 @@
         "contract",
         "council_item"
       ],
-      "test": "A number for each model, or that it wants none. A number with no model is partial. So is a report that names some models and leaves out one the agency ordered in the year after. No number, or fewer than it then ordered with no model named, is not_met; the order is the evidence. A price quote or a plan is shown and doesn't change the result.",
+      "test": "§ 7072(a) asks for the quantity sought for each type, so a number for each model, or a statement that it wants none. A number with no model is not_met (decision type_is_model), and so is no number. So is a report that says none when the agency ordered some in the year after; the order is the evidence. Naming some models and leaving out one it then ordered is partial. A price quote or a plan is shown and doesn't change the result.",
       "automation": "assisted",
       "decisions": [
         "type_is_model"

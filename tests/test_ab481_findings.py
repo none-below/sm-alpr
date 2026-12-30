@@ -780,7 +780,8 @@ BUY_C = event("2025-06-01", line("c", 2, source="invoice"))
     ([], [{"n": 0}], [BUY_C], "not_met"),                                  # said none, then bought
     ([], [{"n": 0}], [event("2027-06-01", line("c", 2))], "met"),          # more than a year later
     ([], [{"n": 0}], [event("2025-06-01", line("c", 2, owner=THEIRS))], "met"),  # someone else's
-    ([], [{"n": 2}], [], "partial"),                                       # no model
+    ([], [{"n": 2}], [], "not_met"),                                       # no model, and the law asks for each type
+    ([], [{"n": 3, "owner": THEIRS}], [], "not_met"),
     ([], [{"n": 1}], [BUY_C], "not_met"),
     ([], [{"given": "vague"}], [], "not_met"),
     ([SOUGHT], [], [], "met"),
