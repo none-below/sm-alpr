@@ -231,3 +231,26 @@ def test_leaking_attachment_held_back(tmp_path, monkeypatch):
     assert not (folder / "echo.csv").exists()
     assert (hold / "muckrock-1__echo.csv").exists()
     assert (hold / "muckrock-1__PRAR_Pat_Requestarson_P01.csv").exists()
+
+
+def test_oversize_attachment_held_back_and_not_fetched_twice(tmp_path, monkeypatch):
+    fetched = []
+
+    def fake_curl(cmd, check):
+        dest = Path(cmd[cmd.index("-o") + 1])
+        fetched.append(dest.name)
+        dest.write_bytes(b"x" * (20 if dest.suffix == ".zip" else 5))
+
+    monkeypatch.setattr(ms.subprocess, "run", fake_curl)
+    monkeypatch.setattr(ms, "MAX_REPO_BYTES", 10)
+    req = {"communications": [{"from": "Some Police Department", "attachments": [
+        {"title": t, "url": f"https://cdn.muckrock.com/{t}"} for t in ("logs.zip", "small.csv")]}]}
+    folder = tmp_path / "repo" / "muckrock-1"
+    folder.mkdir(parents=True)
+    saved = ms.download_attachments(req, folder, "Pat Requesterson", [], tmp_path / "held" / "run-1")
+    assert [p.name for p in saved] == ["small.csv"]
+    assert [p.name for p in folder.iterdir()] == ["small.csv"]
+    assert (tmp_path / "held/run-1/muckrock-1__logs.zip").exists()
+    # A later run has its own hold folder, and finds the zip in the earlier one.
+    ms.download_attachments(req, folder, "Pat Requesterson", [], tmp_path / "held" / "run-2")
+    assert fetched == ["logs.zip", "small.csv"]

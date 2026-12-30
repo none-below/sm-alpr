@@ -5,15 +5,15 @@
   "title": "Flock ALPR audit logs (time-sensitive: Flock deletes pre-2025 logs on January 1, 2027) (Mill Valley Police Department)",
   "agency": "Mill Valley Police Department",
   "agency_tracking_number": null,
-  "status": "Awaiting Acknowledgement",
+  "status": "Awaiting Response",
   "dates": {
     "submitted": "2026-12-21",
     "due": "2026-12-31"
   },
   "overdue": [],
-  "captured_at_utc": "2026-12-25T07:52:23Z",
-  "api_sha256": "194ca7e14f099cfa7e1d7ca3b174947f38e96224f2e3f00a8a48158e84e29761",
-  "thread_sha256": "7ce4e2814002c6115d5a845bf399ad19826766420818801a8509e28c51ca33b2",
+  "captured_at_utc": "2026-12-30T19:10:03Z",
+  "api_sha256": "039c8f8ed73797c7175a03b7824841342e3ad2772104ac3df1940207fed7ff4a",
+  "thread_sha256": "d5c9d75539c9bdaf94173f21f9cb1438fe3063b7da385b26a4db94cbe48f596b",
   "redactions": [
     "requester surname (first sender's full name reduced to first name)",
     "MuckRock upload links",
@@ -25,6 +25,14 @@
       "from": "Brian",
       "datetime": "2026-12-21T04:24:36.114394-05:00",
       "subject": "California Public Records Act Request: Flock ALPR audit logs (time-sensitive: Flock deletes pre-2025 logs on January 1, 2027) (Mill Valley Police Department)",
+      "channel": null,
+      "attachments": []
+    },
+    {
+      "id": "comm-2507013",
+      "from": "Mill Valley Police Department",
+      "datetime": "2026-12-30T12:49:06.975741-05:00",
+      "subject": "",
       "channel": null,
       "attachments": []
     }

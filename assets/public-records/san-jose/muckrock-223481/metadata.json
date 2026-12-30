@@ -5,16 +5,18 @@
   "title": "SJPD Flock ALPR misuse matter (disclosed Sept. 11, 2026): investigation, audit-trail, and access-suspension records",
   "agency": "San Jose Police Department",
   "agency_tracking_number": "P010209-100826",
-  "status": "Processing",
+  "status": "Awaiting Response",
   "dates": {
     "submitted": "2026-10-09",
     "due": "2026-10-19",
     "completed": "2026-11-12"
   },
-  "overdue": [],
-  "captured_at_utc": "2026-12-28T21:41:23Z",
-  "api_sha256": "46442ed046c8ee5e4211b7617b884e1c87fc29a180b2a6901478efe9b61b933c",
-  "thread_sha256": "8e3c86fa722cc410c16bbfb6c263e18b14c03a38e0c621976df91232f4203172",
+  "overdue": [
+    "due"
+  ],
+  "captured_at_utc": "2026-12-30T19:08:20Z",
+  "api_sha256": "a52b8eb32e10037f1b092141e7b9c05ca6944b0d03e56bb5826faf090b90c3ca",
+  "thread_sha256": "c08be1b1ce9e9733bdc225d88e7e88cd268965cbae0c99fd7ea55b18acdb2d3b",
   "redactions": [
     "requester surname (first sender's full name reduced to first name)",
     "MuckRock upload links",
@@ -48,7 +50,7 @@
     {
       "id": "comm-2452428",
       "from": "Brian",
-      "datetime": "2026-11-05T18:43:01.107553-05:00",
+      "datetime": "2026-11-05T18:43:01-05:00",
       "subject": "RE: California Public Records Act Request #P010209-100826",
       "channel": null,
       "attachments": []
@@ -73,6 +75,23 @@
       "subject": "RE: California Public Records Act Request #P010209-100826",
       "channel": null,
       "attachments": []
+    },
+    {
+      "id": "comm-2504308",
+      "from": "San Jose Police Department",
+      "datetime": "2026-11-24T00:04:44-05:00",
+      "subject": "[Records Center] Public Records Request - San Jose Police Department :: P010209-100826",
+      "channel": null,
+      "attachments": [
+        {
+          "title": "Audit_event_FlockEntry_Log_Redacted",
+          "url": "https://cdn.muckrock.com/foia_files/2026/12/29/Audit_event_FlockEntry_Log_Redacted.csv"
+        },
+        {
+          "title": "26-1217_PRAR_Brian_[surname redacted]_P010209_response_update_11.24.26",
+          "url": "https://cdn.muckrock.com/foia_files/2026/12/29/26-1217_PRAR_Brian_[surname redacted]_P010209_response_update_11.24.26.pdf"
+        }
+      ]
     }
   ]
 }

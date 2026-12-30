@@ -8,12 +8,13 @@
   "status": "Awaiting Response",
   "dates": {
     "submitted": "2026-12-21",
-    "due": "2026-12-31"
+    "due": "2026-12-31",
+    "completed": "2026-12-30"
   },
   "overdue": [],
-  "captured_at_utc": "2026-12-25T07:55:28Z",
-  "api_sha256": "aa9ce68cfb84c56c39ccaf8a5d53d2a86a14764eab7371dabcf9cf6a67b035e9",
-  "thread_sha256": "c0ef5c6525f780e8bc67d2ad03f083a122867414039839e89b2c8f42eeafdaa0",
+  "captured_at_utc": "2026-12-30T19:25:47Z",
+  "api_sha256": "479dd3c0c733ece6ee3cd2367129d9ecb78745386705f95da77dba1e62a93bda",
+  "thread_sha256": "7bceca6591b34f832ef83822dc4409431b3ce6ee6d19571a95b5ee07ce658c6b",
   "redactions": [
     "requester surname (first sender's full name reduced to first name)",
     "MuckRock upload links",
@@ -40,6 +41,31 @@
           "url": "https://cdn.muckrock.com/foia_files/2026/12/23/image_sQrrGZT.png"
         }
       ]
+    },
+    {
+      "id": "comm-2506751",
+      "from": "Central Marin Police Authority",
+      "datetime": "2026-12-30T11:14:09.057662-05:00",
+      "subject": "Re: Confirmation Receipt of California Public Records Request",
+      "channel": null,
+      "attachments": [
+        {
+          "title": "image",
+          "url": "https://cdn.muckrock.com/foia_files/2026/12/30/image_0p7wonI.png"
+        },
+        {
+          "title": "image",
+          "url": "https://cdn.muckrock.com/foia_files/2026/12/30/image_m5fZ1mF.png"
+        }
+      ]
+    },
+    {
+      "id": "comm-2507239",
+      "from": "Brian",
+      "datetime": "2026-12-30T14:23:44.563262-05:00",
+      "subject": "RE: California Public Records Act Request: Flock ALPR audit logs (time-sensitive: Flock deletes pre-2025 logs on January 1, 2027) (Central Marin Police Authority)",
+      "channel": null,
+      "attachments": []
     }
   ]
 }
