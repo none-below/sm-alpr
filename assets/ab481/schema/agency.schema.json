@@ -210,6 +210,7 @@
         "title": {"type": "string"},
         "date": {"$ref": "#/$defs/date", "description": "The date on the document itself."},
         "url": {"$ref": "#/$defs/url", "description": "Where the document itself is served."},
+        "from_agency": {"type": "string", "description": "For another agency's document, kept for what it says about this one: whose it is, as the page names it (\"South San Francisco\")."},
         "found_at": {"$ref": "#/$defs/url", "description": "The page or portal it was found through, when that differs (agency page, packet, PRA portal)."},
         "published_by": {"$ref": "#/$defs/agency_key", "description": "When another agency produced it (kind other_agency_record)."},
         "meeting": {"$ref": "#/$defs/id", "description": "The meeting whose agenda or packet it belongs to."},

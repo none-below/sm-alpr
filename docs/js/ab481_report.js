@@ -123,7 +123,7 @@
     const s = c && A.sources[c.source];
     if (!s) return text ? esc(text) : "";
     const where = Number.isInteger(c.page) && !bare ? `, p. ${c.page}` : at(s, c.page) && !bare ? `, at ${c.page}` : "";
-    const word = text || SRC_WORD[s.kind] || "source";
+    const word = text || `${s.from_agency ? `${s.from_agency}'s ` : ""}${SRC_WORD[s.kind] || "source"}`;
     const date = s.date && !text ? ` ${fmt(s.date)}` : "";
     return link(sourceUrl(s, c.page), `${word}${date}${where}`, s.title, saved(c.source, c.page));
   }
@@ -379,24 +379,24 @@
       vote: `${esc(body())} vote on whether to keep the equipment`,
       meeting: "Public meeting about the yearly report",
     };
-    const since = { report: "one year after the last report", renewal: "one year after the last vote", approval: "one year after the approval", release: "30 days after the report came out" };
+    const since = { report: "last report", renewal: "last vote", approval: "approved", release: "report came out" };
     const places = [A.agency.governing_body.agendas && link(A.agency.governing_body.agendas, `${body()} agendas`), A.agency.website && link(A.agency.website, `${who().replace(/^the /, "")} page`)].filter(Boolean);
     const look = places.length ? ` Look for one: ${places.join(", ")}.` : "";
     let ahead = 0;
     const rows = A.next.map((d) => {
-      const from = `<div class="sub">${since[d.since]}, ${cite(d.cite, fmt(d.last), true)}</div>`;
+      const from = `<div class="sub">${since[d.since]} ${cite(d.cite, fmt(d.last), true)}</div>`;
       const gone = d.due < today;
       let act;
+      const posted = d.posted ? ` ${cap(who())} released a newer report on ${cite(d.posted.cite, fmt(d.posted.date), true)}, but we found no record that it went to the ${esc(body())}.` : "";
       if (d.overdue) {
-        const posted = d.posted ? ` ${cap(who())} released a newer report on ${cite(d.posted.cite, fmt(d.posted.date), true)}, but we found no record that it went to the ${esc(body())}.` : "";
         const partly = d.partly ? ` The ${esc(body())} approved the yearly report on ${cite(d.partly.cite, fmt(d.partly.date), true)}, but didn't vote on renewing the approval itself. If that counts as the yearly vote, the next is due by ${fmt(d.partly.due)}.` : "";
         act = `${posted || partly || ` We found none through ${fmt(A.checked)}.`}${look}`;
       } else if (gone) {
-        act = `We last checked on ${fmt(A.checked)}, so it may have happened since.${look}`;
+        act = `We last checked on ${fmt(A.checked)}, so it may have happened since.${posted}${look}`;
       } else {
         ahead += 1;
-        act = `Google Calendar: ${d.entries.filter((e) => e.date >= today).map((e) =>
-          link(googleUrl(e, d.details), e.days_before ? `${e.days_before} days before` : "due date", `${fmt(e.date)}: ${e.title}`)).join(" or ")}`;
+        act = `${posted ? `${posted} ` : ""}Google Calendar: ${d.entries.filter((e) => e.date >= today).map((e) =>
+          link(googleUrl(e, d.details), e.days_before ? `early reminder, ${fmt(e.date)}` : "due date", `${fmt(e.date)}: ${e.title}`)).join(" or ")}`;
       }
       const mark = d.overdue ? `<div>${res(d.partly ? ["yellow", "~", "May be overdue"] : ["red", "✕", "Overdue"])}</div>` : gone ? `<div>${res(["grey", "?", "Not checked since"])}</div>` : "";
       return `<tr><td>${what[d.duty]}</td><td>${mark}<span class="nowrap">${d.overdue ? "since " : ""}${fmt(d.due)}</span>${from}</td><td>${act}</td></tr>`;
@@ -405,7 +405,7 @@
     const feed = new URL(file, location.href);
     const all = ahead ? `<p class="small">For Apple Calendar or Outlook, <a href="${esc(file)}" download="${esc(A.agency.key)}-ab481.ics">download ${ahead > 1 ? "these dates" : "this date"} as a calendar file</a>, or <a href="${esc(`webcal://${feed.host}${feed.pathname}`)}">subscribe</a> so your calendar changes when we update this page.</p>` : "";
     return `<h3 id="next">What's due next</h3>
-      <p>The next report and the next vote are each due within a year of the last one.${ahead ? " A reminder 30 days before leaves time to go to the meeting. Each one has links for checking whether it's been scheduled." : ""}</p>
+      <p>The law asks for a report and a vote every year. The first report is due within a year of the approval. After that the law gives no number of days, so we count one each calendar year.${ahead ? " They often come up about a year after the last one, so the early reminder is 30 days before that, to leave time to go to the meeting. Each reminder has links for checking whether it's been scheduled." : ""}</p>
       <table><thead><tr><th>What</th><th>Due by</th><th>${ahead ? "Add a reminder" : "Status"}</th></tr></thead><tbody>${rows}</tbody></table>${all}`;
   }
 
@@ -421,7 +421,7 @@
         if (c !== "renewal_vote" || !vote) return res(OUTCOME[y.checks[c]]);
         const o = OUTCOME[y.checks[c]];
         const how = [cite(vote.cite, fmt(vote.date), true), esc(`${vote.instrument.replace(/_/g, " ")} ${vote.number || ""}`.trim())].join(", ");
-        return `${res(vote.late ? [o[0], o[1], "Late"] : o)}<div class="sub">${how}${vote.late ? `, ${plural(vote.late, "day")} late` : ""}</div>`;
+        return `${res(vote.late ? [o[0], o[1], "Late"] : o)}<div class="sub">${how}</div>`;
       };
       const name = y.titled ? `${y.titled}<div class="sub">${y.period ? `${fmt(y.period.from)} to ${fmt(y.period.to)}` : "doesn't give its dates"}</div>` : y.year;
       return `<tr><td>${name}</td><td>${sent}</td>${cols.map((c) => `<td>${cell(c)}</td>`).join("")}</tr>`;
@@ -688,6 +688,7 @@
     el.scrollIntoView({ block: "start" });
   }
 
+  // Returns the function that wires up anything drawn later.
   function wireTips() {
     const tip = document.createElement("div");
     tip.className = "tip";
@@ -702,7 +703,7 @@
       tip.style.top = `${(r.top > tip.offsetHeight + 12 ? r.top - tip.offsetHeight - 6 : r.bottom + 6) + scrollY}px`;
     };
     const hide = () => { tip.hidden = true; };
-    root.querySelectorAll("[data-tip]").forEach((g) => {
+    const wire = (within) => within.querySelectorAll("[data-tip]").forEach((g) => {
       g.addEventListener("pointerenter", () => show(g));
       // A cite inside a row with its own tip: going back to the row brings that one back.
       g.addEventListener("pointerleave", (e) => {
@@ -713,6 +714,8 @@
       g.addEventListener("focusout", hide);
     });
     addEventListener("keydown", (e) => { if (e.key === "Escape") hide(); });
+    wire(root);
+    return (within) => { hide(); wire(within); };
   }
 
   // --- a cited page, shown in place ----------------------------------------
@@ -903,12 +906,26 @@
     });
   }
 
-  // One line of the law beside its notes. gap: the law goes on, but the next lines aren't shown.
-  function lawRow(ln, { all, seen, gap, head }) {
+  // A "…" that opens what the short view leaves out, in place.
+  const cutButton = (label, what, words) => `<button type="button" aria-expanded="false" data-label="${esc(label)}" data-what="${esc(what)}" title="Show ${esc(what)}" aria-label="Show ${esc(what)}">${esc(label)}</button><span class="shut"> </span><span class="words" hidden>${words}</span>`;
+  const lawCut = (words, ln, seen) => `<span class="cut"> ${cutButton("…", "the words cut here", lawText(words, ln.at, seen))}</span>`;
+  // Whole lines left out, on a line of their own that names them: "(2) to (4) …".
+  function lawGap(lines, seen) {
+    const runs = [];
+    lines.forEach((x, n) => (n && lines[n - 1].depth === x.depth ? runs[runs.length - 1].push(x.name) : runs.push([x.name])));
+    const names = runs.map((r) => (r.length < 3 ? r.join(" and ") : `${r[0]} to ${r[r.length - 1]}`)).join(", ");
+    const more = lines.map((x) => `<span class="line d${x.depth}">${esc(x.name)} ${lawText(plainText(x), x.at, seen)}</span>`).join("");
+    return `<span class="cut gap d${lines[0].depth}">${cutButton(`${names} …`, names, more)}</span>`;
+  }
+  const plainText = (ln) => ln.parts.map((p) => (typeof p === "string" ? p : p[0])).join("");
+
+  // One line of the law beside its notes. skipped: the lines of the law after it that aren't shown.
+  function lawRow(ln, { all, seen, skipped = [], head }) {
     let hit = 0;
     const bubs = [];
     const text = ln.parts.map((p) => {
       if (typeof p === "string") return lawText(p, ln.at, seen);
+      if (p.cut) return lawCut(p.cut, ln, new Set(seen));
       const [words, els] = p, mine = els.map((id) => lawBubble(id, hit, words, all)).filter(Boolean);
       if (!mine.length) return lawText(words, ln.at, seen);
       bubs.push(...mine);
@@ -917,12 +934,12 @@
     }).join("");
     const sec = /^§/.test(head) ? link(`${LAW}${ln.at.slice(0, 4)}.`, head) : esc(head);
     const wide = all && ln.at.startsWith("7070");
-    return `<div class="lr${bubs.length ? "" : ` bare${wide ? " wide" : ""}`}"><div class="lt d${ln.depth || 0}">${sec ? `<span class="sec">${sec}</span> ` : ""}${text}${gap ? " …" : ""}</div><div class="mn">${bubs.join("")}</div></div>`;
+    return `<div class="lr${bubs.length ? "" : ` bare${wide ? " wide" : ""}`}"><div class="lt d${ln.depth || 0}">${sec ? `<span class="sec">${sec}</span> ` : ""}${text}${skipped.length ? lawGap(skipped, new Set(seen)) : ""}</div><div class="mn">${bubs.join("")}</div></div>`;
   }
 
   function lawShort() {
     const shows = (ids) => ids.some((id) => lawBubble(id, 0, "", false));
-    const marked = (ln) => ln.parts.flatMap((p) => (typeof p === "string" ? [] : p[1]));
+    const marked = (ln) => ln.parts.flatMap((p) => (Array.isArray(p) ? p[1] : []));
     return IDX.law_view.groups.map((g) => {
       const passages = g.passages.map((lines) => {
         if (!lines.some((ln) => shows(marked(ln)))) return "";
@@ -931,9 +948,8 @@
           return ln.lead || !ids.length || shows(ids);
         });
         const seen = new Set();
-        const ends = (ln) => { const p = ln.parts[ln.parts.length - 1]; return (typeof p === "string" ? p : p[0]).endsWith("…"); };
         return `<div class="passage">${mine.map((ln, n) =>
-          lawRow(ln, { all: false, seen, head: n ? ln.name : `§ ${ln.at}`, gap: mine[n + 1] && mine[n + 1].i > ln.i + 1 && !ends(ln) })).join("")}</div>`;
+          lawRow(ln, { all: false, seen, head: n ? ln.name : `§ ${ln.at}`, skipped: IDX.law_view.full.slice(ln.i + 1, mine[n + 1] ? mine[n + 1].i : lines[lines.length - 1].i + 1) })).join("")}</div>`;
       }).join("");
       return passages ? `<h3>${esc(g.label)}</h3>${passages}` : "";
     }).join("");
@@ -977,20 +993,44 @@
 
   function renderLaw(all) {
     document.title = `${A.agency.name}: the law, annotated (AB 481)`;
-    const rows = all ? lawFull() : lawShort();
-    const toggle = all ? `This is the whole law for local agencies. A part with no note is one this page doesn't check. <a href="${esc(viewUrl("law"))}">Show only what wasn't followed</a>`
-      : `This shows only the parts that weren't followed, or that the records don't show were followed. <a href="${esc(viewUrl("law"))}&amp;show=all">Show the whole law</a>`;
     const words = IDX.law_view.terms.map((t) => `<dt>${esc(cap(t.term))}</dt><dd>${esc(t.words)} <span class="nowrap">(§ ${esc(t.at)})</span> ${esc(here(t.term))}</dd>`).join("");
     root.innerHTML = `<h1>${esc(A.agency.name)}</h1>
       <p class="subtitle">${esc(A.agency.county)} County. ${A.checked ? `Public records checked through ${fmt(A.checked)}.` : "Not checked yet."} This page covers drones only, not the other equipment the law covers.</p>
       ${viewNav(true)}<h2 id="law">The law. Annotated.</h2>
-      <p>This is ${link(`${LAW}7070.`, "AB 481")}, Gov. Code §§ 7070 to 7072, word for word. … marks a cut. The highlighting and the notes in boxes are ours. A “warning sign” doesn't break the law by itself. It's a place where the paperwork and the other records don't line up.</p>
-      <p class="small">${toggle}</p>
-      <div class="law-view">${rows || "<p>We found nothing in the records we checked that wasn't followed.</p>"}</div>
+      <p>This is ${link(`${LAW}7070.`, "AB 481")}, Gov. Code §§ 7070 to 7072, word for word. Select a … to read the words cut there. The highlighting and the notes in boxes are ours. A “warning sign” doesn't break the law by itself. It's a place where the paperwork and the other records don't line up.</p>
+      <div class="which"><button type="button" role="switch" aria-checked="false" id="whole"><span class="track"></span>Show the whole law</button> <span class="small" id="shows"></span></div>
+      <div class="law-view"></div>
       <div class="defs"><h3>Words the law defines</h3><dl>${words}</dl></div>${footer(false)}`;
-    wireTips();
+    const wire = wireTips(), view = root.querySelector(".law-view"), whole = document.getElementById("whole");
     wireViewer();
-    drawArrows();
+    const draw = (on) => {
+      all = on;
+      view.innerHTML = (on ? lawFull() : lawShort()) || "<p>We found nothing in the records we checked that wasn't followed.</p>";
+      whole.setAttribute("aria-checked", on);
+      document.getElementById("shows").textContent = on ? "This is the whole law for local agencies. A part with no note is one this page doesn't check."
+        : "This shows only the parts that weren't followed, or that the records don't show were followed.";
+      wire(view);
+      drawArrows();
+    };
+    draw(all);
+    // The switch keeps the address in step, so either version can be shared.
+    whole.addEventListener("click", () => {
+      draw(!all);
+      history.pushState(null, "", `${viewUrl("law")}${all ? "&show=all" : ""}`);
+    });
+    addEventListener("popstate", () => draw(new URLSearchParams(location.search).get("show") === "all"));
+    view.addEventListener("click", (e) => {
+      const b = e.target.closest(".cut > button");
+      if (!b) return;
+      const open = b.getAttribute("aria-expanded") !== "true", say = `${open ? "Hide" : "Show"} ${b.dataset.what}`;
+      b.setAttribute("aria-expanded", open);
+      b.title = say;
+      b.setAttribute("aria-label", say);
+      b.textContent = open ? "×" : b.dataset.label;
+      b.parentElement.querySelector(".shut").hidden = open;
+      b.parentElement.querySelector(".words").hidden = !open;
+      drawArrows();
+    });
     new ResizeObserver(drawArrows).observe(root);
     // The arrows are drawn to measure, so measure at the printed width.
     addEventListener("beforeprint", () => { root.classList.add("printing"); drawArrows(); });

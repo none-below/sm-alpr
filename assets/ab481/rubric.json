@@ -191,13 +191,24 @@
     {
       "id": "annual_timing",
       "question": "How strictly is 'annually' read for reports and renewals?",
-      "decision": "The first report is due within one year of approval, then within one year of the previous report. Renewal votes are due within one year of the previous approval or renewal. Results record the number of days late. Any lateness is not_met with the days shown, so readers can weigh a week against a year.",
+      "decision": "As once each calendar year. § 7072(a) sets a day count only for the first report ('within one year of approval'). After that it says 'annually thereafter', and § 7071(e)(1) says 'at least annually', with no number of days. So the first report is not_met when it came more than a year after the approval. A later report, or a renewal vote, is not_met only when a whole calendar year passed without one. Results record the days since the last one, and the note gives them when it was more than a year. Until 2026-12-30 we counted a year from the last report or vote, which marked some late by a few days.",
       "basis": [
         "gov-7071",
         "gov-7072"
       ],
       "status": "decided",
-      "decided": "2026-12-17"
+      "decided": "2026-12-30"
+    },
+    {
+      "id": "report_each_approved_model",
+      "question": "Which models does a yearly report have to cover?",
+      "decision": "Every model on the approved list. § 7072(a) asks for a yearly report 'for each type of military equipment approved by the governing body' for as long as it is available for use, and a type is a model (decision type_is_model). A model is left out when it was on the approved list by the end of the time the report covers, was still on the list when the report reached the governing body, and no line of the report names it or might be it. One with a disposal on record isn't. If no newer list confirms the model, the note says we found no record that it was retired. Another agency's equipment counts when the approved list has it. Leaving out some models is partial, and all of them not_met. A report line that names only a kind of equipment, such as 'drones', makes it indeterminate.",
+      "basis": [
+        "gov-7070",
+        "gov-7072"
+      ],
+      "status": "decided",
+      "decided": "2026-12-30"
     },
     {
       "id": "use_includes_all_flights",
@@ -907,7 +918,7 @@
       "evidence": [
         "policy"
       ],
-      "test": "Both figures per type. One of the two is partial. Record the figures so they can be compared with contracts and reports.",
+      "test": "Both figures per type. One of the two is partial. Put the figures in the note, and beside them what a contract, price quote or later report on file says, if it differs. Say what each figure covers. Don't call one false.",
       "automation": "assisted",
       "decisions": [
         "type_is_model"
@@ -945,7 +956,7 @@
     {
       "id": "policy_training",
       "label": "Does it say what training is required?",
-      "explain": "The policy has to say what training someone needs before using each model.",
+      "explain": "The policy must say what training someone needs before using each model.",
       "group": "policy",
       "tier": "requirement",
       "cite": "§ 7070(d)(5), (f)",
@@ -992,7 +1003,7 @@
     {
       "id": "policy_public_complaints",
       "label": "Does it explain how to complain?",
-      "explain": "The policy has to say how the public can complain or ask questions, and how the agency makes sure everyone gets a timely answer.",
+      "explain": "The policy must say how the public can complain or ask questions, and how the agency makes sure everyone gets a timely answer.",
       "group": "policy",
       "tier": "requirement",
       "cite": "§ 7070(d)(7)",
@@ -1076,7 +1087,7 @@
     {
       "id": "report_on_time",
       "label": "Did the yearly report come on time?",
-      "explain": "The first report is due within a year of the approval, then one every year.",
+      "explain": "The first report is due within a year of the approval, then one every calendar year.",
       "statute": "A law enforcement agency … shall submit to the governing body an annual military equipment report … within one year of approval, and annually thereafter",
       "group": "report",
       "tier": "requirement",
@@ -1100,7 +1111,32 @@
         "report_year",
         "submitted_date",
         "due_date",
-        "days_late"
+        "days since the approval or the last report"
+      ]
+    },
+    {
+      "id": "report_each_model",
+      "label": "Does it cover every approved model?",
+      "explain": "The law asks for a yearly report on each model the {body} approved, for as long as it can be used.",
+      "statute": "shall submit to the governing body an annual military equipment report for each type of military equipment approved by the governing body",
+      "group": "report",
+      "tier": "requirement",
+      "cite": "§ 7072(a); § 7070(f)",
+      "owner": "agency",
+      "grain": "annual_report",
+      "requirement": "Each annual report covers every type on the approved list that is still available for use.",
+      "evidence": [
+        "annual_report",
+        "policy"
+      ],
+      "test": "Compare the models the report names with the approved list for the time it covers. Apply decision report_each_approved_model.",
+      "automation": "auto",
+      "decisions": [
+        "report_each_approved_model",
+        "type_is_model"
+      ],
+      "records": [
+        "models left out"
       ]
     },
     {
@@ -1131,7 +1167,7 @@
     {
       "id": "report_use_summary",
       "label": "Does it say how each model was used?",
-      "explain": "The report has to say how each one was used that year, and why.",
+      "explain": "The report must say how each one was used that year, and why.",
       "group": "report",
       "tier": "requirement",
       "cite": "§ 7072(a)(1); § 7070(f)",
@@ -1236,7 +1272,7 @@
       "evidence": [
         "annual_report"
       ],
-      "test": "A per-type total and the funding source. A total that leaves out personnel, or gives no funding source, is partial. Record the figures for comparison with contracts.",
+      "test": "A per-type total and the funding source. A total that leaves out personnel, or gives no funding source, is partial. A license fee alone doesn't count as personnel. Put the figures in the note, and beside them what a contract or price quote on file says, if it differs.",
       "automation": "assisted",
       "decisions": [
         "type_is_model"
@@ -1271,7 +1307,7 @@
     {
       "id": "report_quantity_sought",
       "label": "Does it say how many more it plans to get?",
-      "explain": "If the agency plans to buy more in the next year, the report has to say how many.",
+      "explain": "If the agency plans to buy more in the next year, the report must say how many.",
       "group": "report",
       "tier": "requirement",
       "cite": "§ 7072(a)(6); § 7070(f)",
@@ -1329,7 +1365,7 @@
     {
       "id": "renewal_vote",
       "label": "Is there a yearly vote on whether to keep them?",
-      "explain": "At least once a year, the {body} has to review its approval and vote on whether to renew it.",
+      "explain": "At least once each calendar year, the {body} has to review its approval and vote on whether to renew it.",
       "statute": "The governing body shall review any ordinance that it has adopted … at least annually and … vote on whether to renew the ordinance at a regular meeting",
       "group": "renewal",
       "tier": "requirement",
@@ -1357,7 +1393,7 @@
         "on_consent (yes/no)",
         "result: renewed | not_renewed | modified",
         "due_date",
-        "days_late"
+        "days since the approval or the last renewal"
       ]
     },
     {

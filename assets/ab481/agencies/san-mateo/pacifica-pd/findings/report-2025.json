@@ -50,13 +50,15 @@
     {
       "element": "report_costs",
       "subject": {"id": "report-2025"},
-      "outcome": "met",
+      "outcome": "partial",
       "facts": {"per_type": true, "initial_cost": 74934.72, "annual": "no maintenance; $100-200 for licenses"},
       "evidence": [
-        {"source": "2026-10-12-report-2025", "page": 143, "quote": "funded through the Supplemental Law Enforcement Services Fund"},
-        {"source": "2026-10-12-report-2025", "page": 151}
+        {"source": "2026-10-12-report-2025", "page": 151, "quote": "Personnel Cost: $100-200 for FAA licensing fees."},
+        {"source": "2026-10-12-report-2025", "page": 151, "quote": "each operator should attend monthly ongoing training"},
+        {"source": "2026-10-12-report-2025", "page": 143, "quote": "funded through the Supplemental Law Enforcement Services Fund"}
       ],
-      "checked": "2026-12-26"
+      "checked": "2026-12-30",
+      "notes": "It gives one price for both X10s and five years of software. For staff it gives only “$100-200 for FAA licensing fees”, though it says each operator should train every month."
     },
     {
       "element": "report_quantity_sought",
@@ -102,6 +104,34 @@
       ],
       "checked": "2026-12-26",
       "notes": "The report counts 38 drones of other agencies that may fly here: 3 of San Bruno's, 14 of South San Francisco's and 21 of Daly City's. The policy renewed with it has 10: 3 of San Bruno's and 7 of Daly City's. Both have the department's own 2."
+    },
+    {
+      "element": "report_each_model",
+      "subject": {
+        "id": "report-2025"
+      },
+      "outcome": "partial",
+      "evidence": [
+        {
+          "source": "2026-10-12-report-2025",
+          "page": 152
+        },
+        {
+          "source": "2026-10-12-report-2025",
+          "page": 154
+        },
+        {
+          "source": "2025-10-27-policy-705",
+          "page": 127
+        },
+        {
+          "source": "2025-10-27-policy-705",
+          "page": 126
+        }
+      ],
+      "checked": "2026-12-30",
+      "overrides": "San Bruno's Matrice 210 isn't simply left out. The report has it as a “DJI Matrice 300”, with text that still describes the 210.",
+      "notes": "It leaves out Daly City's DJI Matrice 30, which is still on the approved list. We found no record that it was retired."
     }
   ]
 }

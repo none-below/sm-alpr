@@ -232,14 +232,15 @@ def test_a_plan_says_what_became_of_its_agenda_item():
 
 
 def test_sheriff_page(built):
-    """The County renewed late twice and hasn't renewed since 10/7/2025."""
+    """The first report was late. The County hasn't renewed since 10/7/2025."""
     a = built[1]["san-mateo-county-so"]
     points = {p["id"]: p for p in a["fleet"]["points"]}
     assert a["fleet"]["approved"]["total"] == 11
     assert [points[f"report-{y}"]["total"] for y in range(2023, 2027)] == [11, 17, 17, 20]
     assert points["report-2026-sought"]["total"] == 65
     assert points["plan-2026-12"]["action"] == "tabled"
-    assert [(y["titled"], (y.get("vote") or {}).get("late")) for y in a["years"]] == [(2023, 41), (2024, 0), (2025, 118), (2026, None)]
+    assert [(y["titled"], (y.get("vote") or {}).get("late")) for y in a["years"]] == [(2023, 0), (2024, 0), (2025, 0), (2026, None)]
+    assert [y["checks"]["report_on_time"] for y in a["years"]] == ["not_met", "met", "met", "not_found"]
     state = {m["id"]: m["state"] for m in a["models"]}
     assert (state["dji-matrice-300-rtk"], state["dji-avata"], state["skydio-f10"]) == ("approved", "unclear", "not_approved")
     assert [m["id"] for m in a["models"] if m.get("had_before_vote")] == ["dji-avata"]
@@ -447,12 +448,13 @@ VIEW = json.loads((ROOT / "assets" / "ab481" / "law_view.json").read_text())
 ELEMENTS = json.loads((ROOT / "assets" / "ab481" / "rubric.json").read_text())["elements"]
 
 
-def _plain(parts):
-    return "".join(p if isinstance(p, str) else p[0] for p in parts)
+def _plain(parts, cut=None):
+    """A line's words. cut: what to show for words left out, instead of the words."""
+    return "".join(p if isinstance(p, str) else p[0] if isinstance(p, list) else cut or p["cut"] for p in parts)
 
 
 def _marks(parts):
-    return [(spec, p[0]) for p in parts if not isinstance(p, str) for spec in p[1]]
+    return [(spec, p[0]) for p in parts if isinstance(p, list) for spec in p[1]]
 
 
 def test_law_view_is_word_for_word(built):
@@ -466,8 +468,11 @@ def test_law_view_is_word_for_word(built):
         for ln in (ln for p in g["passages"] for ln in p):
             whole, at = view["full"][ln["i"]], 0
             assert whole["at"] == ln["at"]
-            for words in filter(None, (x.strip() for x in _plain(ln["parts"]).split("…"))):
+            for words in filter(None, (x.strip() for x in _plain(ln["parts"], "…").split("…"))):
                 at = _plain(whole["parts"]).index(words, at) + len(words)
+            # Opening every … gives the paragraph back.
+            assert _plain(ln["parts"]) == _plain(whole["parts"])
+            assert all(p["cut"].strip() for p in ln["parts"] if isinstance(p, dict))
             assert set(_marks(ln["parts"])) <= set(_marks(whole["parts"]))
 
 
@@ -538,32 +543,33 @@ def _due(checked="2024-06-01", **more):
     return {d["duty"]: d for d in cal.next_due(rec)}, rec
 
 
-def test_next_dates_are_a_year_after_the_last():
+def test_next_dates_are_in_the_next_calendar_year():
     due, _ = _due(checked="2023-04-20")
     assert [(k, d["due"], d["since"], d["overdue"]) for k, d in due.items()] == [
-        ("report", "2024-04-17", "report", False), ("vote", "2023-05-02", "approval", False)][::-1]
+        ("report", "2024-12-31", "report", False), ("vote", "2023-12-31", "approval", False)][::-1]
+    assert (due["report"]["likely"], due["vote"]["likely"]) == ("2024-04-17", "2023-05-02")  # when a year is up
     assert due["vote"]["cite"] == {"source": "vote", "page": 1}  # the day of the vote, not the introduction
     assert due["report"]["item"] == "Yearly report; drones, etc."
     # No report yet: a year from the approval. A leap day has no anniversary, so the day before.
     assert _due(annual_reports=[])[0]["report"]["due"] == "2023-05-02"
     leap = {"id": "ok", "adopted": "2024-02-29", "sources": [{"source": "vote"}]}
-    assert _due(approval_events=[leap], annual_reports=[])[0]["vote"]["due"] == "2025-02-28"
+    assert _due(approval_events=[leap], annual_reports=[])[0]["report"]["due"] == "2025-02-28"
     # Nothing is due from an agency with no approval, and a vote only to buy isn't one.
     assert _due(approval_events=[])[0] == {} == _due(approval_events=[{**leap, "kind": "purchase"}])[0]
 
 
 def test_a_renewal_moves_the_vote_and_only_a_renewal_does():
     vote = {"id": "v", "meeting": "m23", "item": "9", "sources": [{"source": "minutes", "page": 2}]}
-    assert _due(renewal_events=[{**vote, "result": "renewed"}])[0]["vote"]["due"] == "2024-04-17"
-    assert _due(renewal_events=[vote])[0]["vote"]["due"] == "2023-05-02"  # the report was received, not voted on
+    assert _due(renewal_events=[{**vote, "result": "renewed"}])[0]["vote"]["due"] == "2024-12-31"
+    assert _due(renewal_events=[vote])[0]["vote"]["due"] == "2023-12-31"  # the report was received, not voted on
 
 
 def test_a_vote_that_partly_counts_may_be_overdue():
     vote = {"id": "v", "meeting": "m23", "item": "9", "sources": [{"source": "minutes", "page": 2}]}
     scored = {"element": "renewal_vote", "subject": {"id": "v"}, "outcome": "partial"}
     due, rec = _due(renewal_events=[vote], results=[scored])
-    assert (due["vote"]["due"], due["vote"]["overdue"]) == ("2023-05-02", True)  # counted from the last clear vote
-    assert due["vote"]["partly"] == {"date": "2023-04-17", "due": "2024-04-17", "cite": {"source": "minutes", "page": 2}}
+    assert (due["vote"]["due"], due["vote"]["overdue"]) == ("2023-12-31", True)  # counted from the last clear vote
+    assert due["vote"]["partly"] == {"date": "2023-04-17", "due": "2024-12-31", "cite": {"source": "minutes", "page": 2}}
     assert "partly" not in _due(renewal_events=[vote], results=[{**scored, "outcome": "not_met"}])[0]["vote"]
     assert "partly" not in _due(renewal_events=[{**vote, "result": "renewed"}], results=[scored])[0]["vote"]
     # The report's entry says what the vote was, not that there was none.
@@ -573,14 +579,14 @@ def test_a_vote_that_partly_counts_may_be_overdue():
 
 
 def test_a_date_already_missed_is_overdue_and_gets_no_entry():
-    due, rec = _due(checked="2024-04-17")
+    due, rec = _due(checked="2024-12-31")
     assert not due["report"]["overdue"] and due["vote"]["overdue"]  # the due date itself isn't late
     rows = {d["duty"]: d for d in cal.with_entries(rec)}
     assert "entries" not in rows["vote"]
-    assert [e["date"] for e in rows["report"]["entries"]] == ["2024-03-18", "2024-04-17"]
+    assert [e["date"] for e in rows["report"]["entries"]] == ["2024-03-18", "2024-12-31"]  # before a year is up, and the due date
     # The report's entry brings up the missed vote, and says where to look.
     text = rows["report"]["details"]
-    assert "yearly vote on whether to keep the equipment has been due since 5/2/2023, and we found none through 4/17/2024" in text
+    assert "yearly vote on whether to keep the equipment has been due since 12/31/2023, and we found none through 12/31/2024" in text
     assert "https://x.example/agendas" in text and "https://x.example/ab481" in text and "?agency=x-pd#years" in text
 
 
@@ -588,7 +594,7 @@ def test_a_report_that_never_reached_the_body_does_not_restart_the_year():
     r23 = {"id": "r23", "year": 2023, "released": "2024-05-20", "sources": [{"source": "r23"}]}
     old = _due()[1]["annual_reports"]
     due = _due(annual_reports=[*old, r23])[0]
-    assert (due["report"]["due"], due["report"]["posted"]["date"]) == ("2024-04-17", "2024-05-20")
+    assert (due["report"]["due"], due["report"]["posted"]["date"]) == ("2024-12-31", "2024-05-20")
     # Its public meeting is due 30 days after it came out, until one is on file or that time is up.
     assert (due["meeting"]["due"], due["meeting"]["overdue"]) == ("2024-06-19", False)
     assert "meeting" not in _due(annual_reports=[*old, r23 | {"community_meeting": "held"}])[0]
@@ -604,22 +610,23 @@ def test_calendar_file():
     assert all(len(x.encode()) <= 75 for x in text.split("\r\n"))
     lines = text.replace("\r\n ", "").split("\r\n")  # unfolded
     assert len({x for x in lines if x.startswith("UID:")}) == 4
-    assert ("DTSTART;VALUE=DATE:20240417", "DTEND;VALUE=DATE:20240418") in zip(lines, lines[1:])
+    assert ("DTSTART;VALUE=DATE:20241231", "DTEND;VALUE=DATE:20250101") in zip(lines, lines[1:])
     said = next(x for x in lines if x.startswith("DESCRIPTION:AB 481") and "etc." in x)
     back = said[len("DESCRIPTION:"):].replace("\\n", "\n").replace("\\,", ",").replace("\\;", ";")
     assert back == next(d["details"] for d in rows if d["duty"] == "report")
 
 
 def test_next_dates_on_the_pages(built, tmp_path):
-    """Worked out by hand from the minutes: each is a year after the last report or vote."""
+    """Worked out by hand from the minutes: the calendar year after the last report or vote."""
     due = {k: {d["duty"]: (d["due"], d["overdue"]) for d in a["next"]} for k, a in built[1].items()}
-    assert due["foster-city-pd"] == {"report": ("2027-05-04", False), "vote": ("2027-05-04", False)}
-    assert due["pacifica-pd"] == {"report": ("2027-09-04", False), "vote": ("2027-10-12", False)}
-    assert due["san-mateo-pd"] == {"report": ("2027-03-16", False), "vote": ("2023-05-02", True)}
-    assert due["san-mateo-county-so"] == {"report": ("2026-08-12", True), "vote": ("2026-10-07", True)}
-    assert due["san-bruno-pd"] == {"report": ("2027-12-08", False), "vote": ("2027-12-08", False)}
-    assert due["south-san-francisco-pd"] == {"report": ("2027-06-10", False), "vote": ("2023-07-27", True)}
-    assert {k: d["partly"]["due"] for k, a in built[1].items() for d in a["next"] if "partly" in d} == {"south-san-francisco-pd": "2027-06-10"}
+    assert due["foster-city-pd"] == {"report": ("2027-12-31", False), "vote": ("2027-12-31", False)}
+    assert due["pacifica-pd"] == {"report": ("2027-12-31", False), "vote": ("2027-12-31", False)}
+    assert due["san-mateo-pd"] == {"report": ("2027-12-31", False), "vote": ("2023-12-31", True)}
+    assert due["san-mateo-county-so"] == {"report": ("2026-12-31", False), "vote": ("2026-12-31", False)}  # the year wasn't over when last checked
+    assert due["san-bruno-pd"] == {"report": ("2027-12-31", False), "vote": ("2027-12-31", False)}
+    assert due["south-san-francisco-pd"] == {"report": ("2027-12-31", False), "vote": ("2023-12-31", True)}
+    assert {k: d["partly"]["due"] for k, a in built[1].items() for d in a["next"] if "partly" in d} == {"south-san-francisco-pd": "2027-12-31"}
+    assert {d["duty"]: d["likely"] for d in built[1]["foster-city-pd"]["next"]} == {"report": "2027-05-04", "vote": "2027-05-04"}
     assert not [k for k, a in built[1].items() if not a["agency"]["governing_body"].get("agendas")]  # the reminders link to it
     rep.build(out=tmp_path)
     for k, a in built[1].items():

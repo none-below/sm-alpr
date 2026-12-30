@@ -13,7 +13,8 @@ uncut text, so the short view and the whole law can't drift apart:
   full    §§ 7070-7072, every paragraph, uncut
   terms   the words § 7070 defines
 
-A line's text is a list of parts: a string, or [words, [elements]] for marked words. An
+A line's text is a list of parts: a string, [words, [elements]] for marked words, or
+{"cut": words} where the short view leaves words out, so the page can open them in place. An
 element can come with kinds of purchase record, as in "acquisition_after_approval@quote+rfp":
 the law has a paragraph for each way of getting equipment, and one check covers them all.
 scripts/build_ab481_report.py puts the result in docs/data/ab481/index.json.
@@ -84,6 +85,28 @@ def locate(plain: str, whole: str, where: str) -> list[tuple[int, int, int]]:
     return out
 
 
+def with_cuts(row: list, spans: list[tuple[int, int, int]], whole: str) -> list:
+    """parts(), with each … replaced by the statute's words it stands for. Put back together,
+    the parts are the whole paragraph."""
+    ends = [0] + [found + end - start for start, end, found in spans]
+    starts = [found for _, _, found in spans] + [len(whole)]
+    out, n = [], 0 if isinstance(row[0], str) and row[0].startswith("…") else 1
+    for p in row:
+        if not isinstance(p, str):
+            out.append(p)
+            continue
+        for i, words in enumerate(p.split("…")):
+            if i:
+                out.append({"cut": whole[ends[n]:starts[n]]})
+                n += 1
+            # The spaces beside a cut are in the words it stands for.
+            words = words[1:] if i and words.startswith(" ") else words
+            words = words[:-1] if i < p.count("…") and words.endswith(" ") else words
+            if words:
+                out.append(words)
+    return out
+
+
 def parts(plain: str, marks: list[tuple[int, int, list[str]]]) -> list:
     out, at = [], 0
     for start, end, elements in sorted(marks):
@@ -135,7 +158,7 @@ def build(view: dict, statute: str, elements: list[dict]) -> dict:
                 placed[e] = row["at"]
             off = span[2] - span[0]
             found.setdefault(i, []).append((start + off, end + off, els))
-        out = {"at": row["at"], "name": name(row["at"], before), "i": i, "parts": parts(plain, marks)}
+        out = {"at": row["at"], "name": name(row["at"], before), "i": i, "parts": with_cuts(parts(plain, marks), spans, paras[i]["text"])}
         return out | {k: row[k] for k in ("lead", "with") if k in row}
 
     groups = []

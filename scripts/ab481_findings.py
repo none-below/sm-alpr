@@ -18,9 +18,10 @@ nothing here is ever stored:
   use_within_approval         flights by models nobody had approved
   approval_by_ordinance       the instrument each approval used
   posted_policy_not_approved  policy text the agency posts that no approval names
-  report_on_time              days from the approval or the last report
-  renewal_vote                days from the approval or the last renewal, for a vote
-                              that renewed (`result`)
+  report_on_time              the first report within a year of the approval, then one
+                              each calendar year
+  report_each_model           whether a report covers every model on the approved list
+  renewal_vote                one each calendar year, for a vote that renewed (`result`)
   report_quantity_possessed   whether each line of a report names one model
                               and a number, and whether it leaves out equipment
                               other records name
@@ -84,6 +85,12 @@ def year_after(d: str) -> date:
 
 def model_name(m: str, catalog: dict) -> str:
     return f"{catalog[m]['manufacturer']} {catalog[m]['model']}"
+
+
+def yearly_due(last: str) -> date:
+    """When something the law asks for "annually" is next due: by the end of the next
+    calendar year (decision annual_timing)."""
+    return date(int(last[:4]) + 1, 12, 31)
 
 
 def series(names, joiner="and") -> str:
@@ -312,8 +319,9 @@ def sightings(rec: dict) -> list[dict]:
 
 
 def report_gaps(rec: dict) -> list[dict]:
-    """Each report that reached the governing body, with the days since the approval or
-    the report before it (decision annual_timing)."""
+    """Each report that reached the governing body, with the days since the approval or the
+    report before it, and when it was due: the first within a year of the approval, then
+    one each calendar year (decision annual_timing)."""
     prev = next((a["adopted"] for a in adopted_events(rec)), None)
     since, out = "approval", []
     for r in sorted(rec.get("annual_reports", []), key=lambda r: r["year"]):
@@ -321,21 +329,23 @@ def report_gaps(rec: dict) -> list[dict]:
         if not on:
             continue
         if prev:
-            out.append({"report": r, "date": on, "since": since, "due": year_after(prev).isoformat(),
+            due = year_after(prev) if since == "approval" else yearly_due(prev)
+            out.append({"report": r, "date": on, "since": since, "due": due.isoformat(), "last": prev,
                         "days": (date.fromisoformat(on) - date.fromisoformat(prev)).days})
         prev, since = on, "report"
     return out
 
 
 def renewal_gaps(rec: dict) -> list[dict]:
-    """Each renewal vote, with the days since the approval or renewal before it."""
+    """Each renewal vote, with the days since the approval or renewal before it. One is due
+    each calendar year (decision annual_timing)."""
     marks = sorted([(a["adopted"], "approval") for a in adopted_events(rec)] + [(v["date"], "renewal") for v in renewals(rec)])
     out = []
     for v in renewals(rec):
         if before := [x for x in marks if x[0] < v["date"]]:
             prev, since = before[-1]
-            due = year_after(prev).isoformat()
-            out.append({"renewal": v, "date": v["date"], "since": since, "due": due,
+            due = yearly_due(prev).isoformat()
+            out.append({"renewal": v, "date": v["date"], "since": since, "due": due, "last": prev,
                         "days": (date.fromisoformat(v["date"]) - date.fromisoformat(prev)).days,
                         "late": max(0, (date.fromisoformat(v["date"]) - date.fromisoformat(due)).days)})
     return out
@@ -559,18 +569,50 @@ def calculate(rec: dict, *, rubric: dict, catalog: dict, grades: dict) -> list[d
             held = next(m for m in rec["meetings"] if m["id"] == r["submitted"]["meeting"])
             kinds = {s["id"]: s["kind"] for s in rec["sources"]}
             proof = [{"source": s} for s in held.get("sources", []) if kinds.get(s) == "minutes"]
+        took = f"Reached the {body} {g['days']} days after the {'previous report' if g['since'] == 'report' else 'approval'}"
+        if g["since"] == "approval":
+            note = f"{took}. The law gives one year." if late else ""
+        elif late:
+            note = f"{took}, with none in {skipped(g)} (decision annual_timing)."
+        else:
+            note = (f"{took}. After the first report the law says “annually”, which we count as once each calendar year "
+                    "(decision annual_timing).") if g["date"] > year_after(g["last"]).isoformat() else ""
         add("report_on_time", {"id": r["id"]}, "not_met" if late else "met", proof or r["sources"],
-            facts={k: g[k] for k in ("days", "since", "due")},
-            notes=f"Reached the {body} {g['days']} days after the "
-                  f"{'previous report' if g['since'] == 'report' else 'approval'} (decision annual_timing)." if late else "")
+            facts={k: g[k] for k in ("days", "since", "due")}, notes=note)
 
     for g in renewal_gaps(rec):
         v = g["renewal"]
+        took = (f"The {body} voted to renew on {us_date(g['date'])}, {g['days']} days after the "
+                f"{'last renewal' if g['since'] == 'renewal' else 'approval'}")
+        if g["late"]:
+            note = f"{took}, with no vote in {skipped(g)} (decision annual_timing)."
+        else:
+            note = (f"{took}. The law says “at least annually”, which we count as once each calendar year "
+                    "(decision annual_timing).") if g["date"] > year_after(g["last"]).isoformat() else ""
         add("renewal_vote", {"id": v["id"]}, "not_met" if g["late"] else "met", v["sources"],
-            facts={"instrument": v["instrument"], **{k: g[k] for k in ("days", "since", "due")}},
-            notes=f"The {body} voted to renew on {us_date(g['date'])}, {g['days']} days after the "
-                  f"{'last renewal' if g['since'] == 'renewal' else 'approval'}. That is {g['late']} days late "
-                  f"(decision annual_timing)." if g["late"] else "")
+            facts={"instrument": v["instrument"], **{k: g[k] for k in ("days", "since", "due")}}, notes=note)
+
+    for r in rec.get("annual_reports", []):
+        if not r.get("equipment_reported") or not (owed := owed_models(r, rec)):
+            continue
+        gone, unclear = left_out(r, owed)
+        notes = []
+        if gone and not unclear:
+            many = len(gone) > 1
+            it, was, still = ("They", "were", "are") if many else ("It", "was", "is")
+            again = relisted(r, rec, gone)
+            notes.append(f"It leaves out the {series(name(m) for m in gone)}. {it} {was} on the approved list during the time the "
+                         + (f"report covers, and on the one the {body} approved on {us_date(again)}." if again else
+                            f"report covers, and still {still}. We found no record that {it.lower()} {was} retired."))
+            if whose := list(dict.fromkeys(ln["owner"] for ln in gone.values() if ln.get("owner"))):
+                notes.append(f"The list says {'they belong' if many else 'it belongs'} to {series(whose)}.")
+        elif gone:
+            notes.append(f"It lists {series(map(quoted, unclear))} without saying which models, so we can't tell whether that covers "
+                         f"the {series(name(m) for m in gone)}.")
+        add("report_each_model", {"id": r["id"]},
+            "met" if not gone else "indeterminate" if unclear else "not_met" if len(gone) == len(owed) else "partial",
+            [*(cite_of(ln, r["sources"]) for ln in r["equipment_reported"]), *(cite_of(ln) for ln in gone.values())],
+            notes=" ".join(notes))
 
     for r in rec.get("annual_reports", []):
         lines = [ln for ln in r.get("equipment_reported", []) if not sought_only(ln)]
@@ -607,6 +649,40 @@ def covers(r: dict) -> tuple[str, str]:
     """The first and last day a report covers: its own dates, else its calendar year."""
     p = r.get("period") or {"from": f"{r['year']}-01-01", "to": f"{r['year']}-12-31"}
     return p["from"], p["to"]
+
+
+def skipped(g: dict) -> str:
+    """The calendar years between a report or vote and the one before it."""
+    return series(str(y) for y in range(int(g["last"][:4]) + 1, int(g["date"][:4])))
+
+
+def owed_models(r: dict, rec: dict) -> dict[str, dict]:
+    """Model -> its line on the approved list, for the models a report has to cover (decision
+    report_each_approved_model): approved by the end of the time it covers, still on the list
+    when it reached the governing body, and not gotten rid of by then."""
+    end = covers(r)[1]
+    on = max(end, received(r, rec) or r.get("released") or end)
+    now = {m for m, _ in policy_list(rec, on)}
+    gone = {m for e in rec.get("equipment_events", []) if e["kind"] in ("disposal", "transfer_out") and last_day(e["date"]) <= on
+            for ln in e.get("equipment", []) for m in candidates(ln)}
+    return {m: ln for (m, _), ln in policy_list(rec, end).items() if ln["type"] and m in now and m not in gone}
+
+
+def left_out(r: dict, owed: dict[str, dict]) -> tuple[dict, list[dict]]:
+    """The models owed that no line of a report names or might be, and the lines that name only
+    a kind of equipment, which could be any of them."""
+    named = {m for ln in r["equipment_reported"] for m in candidates(ln)}
+    gone = {m: ln for m, ln in owed.items() if m not in named}
+    owners = {ln.get("owner") for ln in gone.values()}
+    return gone, [ln for ln in r["equipment_reported"] if not candidates(ln) and ln.get("owner") in owners]
+
+
+def relisted(r: dict, rec: dict, gone: dict) -> str | None:
+    """The day a list adopted after the time a report covers, and by the day it reached the
+    governing body, still had every model it leaves out."""
+    end, on = covers(r)[1], received(r, rec) or ""
+    return next((a["adopted"] for a in reversed(adopted_events(rec)) if end < a["adopted"] <= on
+                 and set(gone) <= {ln["type"] for ln in approved_lines(a, rec)}), None)
 
 
 def unreported(r: dict, rec: dict, seen: list[dict]) -> tuple[dict, dict, dict]:

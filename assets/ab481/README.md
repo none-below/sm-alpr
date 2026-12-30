@@ -249,8 +249,10 @@ used or sought is a sighting. The approved lists say what is allowed. Comparing 
 - flights by a model nobody had approved;
 - whether each approval was by ordinance, and whether the agency has since posted a
   version of the policy that no approval names (a flag, decision `posted_policy_edits`);
-- the days between reports;
-- the days between votes to renew. Type a `renewal_vote` only for a vote that didn't renew, such
+- whether the first report came within a year of the approval, and whether each calendar year after had one
+  (decision `annual_timing`);
+- whether each report covers every model on the approved list (decision `report_each_approved_model`);
+- whether each calendar year had a vote to renew. Type a `renewal_vote` only for a vote that didn't renew, such
   as one that only received the report, or for a year with no vote;
 - whether each line of an annual report names one model and a number, and whether the report
   leaves out equipment other records name.
@@ -283,6 +285,9 @@ A typed finding can rest on something the documents may change later. One that r
 posted policy having no vote names that version in `assumes_no_vote_on`. The checker rejects
 it once an approval or a newer posted version is added, so someone reads it again.
 
+Another agency's document can go in an agency's folder for what it says about that agency. Give it
+`from_agency` with the other agency's name, so its links say whose it is, and leave out `meeting`.
+
 The typed `policy_posted` finding names, in `facts.lists`, the policy versions whose equipment
 lists the text on the agency's website carries. The build compares those lists with the agency's
 newer records, so the page can say which models the posted policy names and which it leaves out.
@@ -298,7 +303,7 @@ newer records, so the page can say which models the posted policy names and whic
   take a year.
 - `facts` holds only what the file doesn't already record elsewhere: quotes, and
   readings like "the policy assigns the complaint procedure but doesn't state it".
-  Dates and counts stay where they are recorded, and days late are worked out at
+  Dates and counts stay where they are recorded, and the days between reports are worked out at
   build time, so a corrected date fixes every result that uses it.
 - A flag element states a condition ("the policy lets the agency acquire without
   approval"). For a flag, `met` means the condition holds and the flag is raised,
@@ -311,8 +316,8 @@ newer records, so the page can say which models the posted policy names and whic
 ### What's due next
 
 The page lists the next yearly report and vote, with reminders people can add to a calendar.
-`scripts/ab481_calendar.py` works the dates out: each is a year after the last one (decision
-`annual_timing`), so adding a report or a vote moves them. A report the agency posted but never
+`scripts/ab481_calendar.py` works the dates out: the first report is due a year after the approval, and a later
+report or vote by the end of the calendar year after the last one (decision `annual_timing`), so adding a report or a vote moves them. A report the agency posted but never
 sent to its governing body doesn't restart the year. A date already past on the day in `checked`
 shows as overdue and gets no reminder. If a later vote is scored `partial` on `renewal_vote`, the page
 says "may be overdue", what the vote was, and when the next is due if it counts.
@@ -329,7 +334,9 @@ findings as margin notes. `law_view.json` holds the passages: which lines to sho
 cut (…), and which words each rubric element is about (`[[element|words]]`).
 `scripts/ab481_law_view.py` checks every line against `law/gov_7070-7075_*.txt` and stops the
 build if a word differs, if a requirement or flag isn't marked, or if one is marked twice. It finds
-the same words in the uncut text for the whole-law version (`&show=all`). The law has a paragraph
+the same words in the uncut text for the whole-law version (`&show=all`). It also works out what
+each … leaves out, so a reader can open the missing words in place. The page puts whole lines it
+skips on a line of their own, with their numbers (“(2) to (4) …”). The law has a paragraph
 for each way of getting equipment, so `acquisition_after_approval` is split by the kind of
 `equipment_events` record: a quote's note points at (F), a donation's at (B).
 

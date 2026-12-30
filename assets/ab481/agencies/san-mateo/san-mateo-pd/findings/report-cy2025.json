@@ -46,9 +46,12 @@
         "funding": "operating budget",
         "includes_personnel": false
       },
-      "evidence": [{"source": "2026-03-16-report-2025", "page": 27}],
-      "checked": "2026-12-21",
-      "notes": "No yearly total for any model and no personnel or training cost."
+      "evidence": [
+        {"source": "2026-03-16-report-2025", "page": 27},
+        {"source": "2024-12-09-staff-axon-dfr", "page": 149, "quote": "an additional cost of $200,000 annually for essential software (Fusus) and drone equipment"}
+      ],
+      "checked": "2026-12-30",
+      "notes": "For the yearly cost it says “Varies. Ranges from $1000-$2500”, once for all the drones, with no staff or training cost. In December 2024 the Council approved a new contract. Its staff report says drone equipment and other software together add $200,000 a year."
     },
     {
       "element": "report_quantity_sought",

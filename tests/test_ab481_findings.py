@@ -249,7 +249,9 @@ def test_flights_by_an_unapproved_model():
 @pytest.mark.parametrize("dates,want", [
     (["2023-05-02"], [(365, "met")]),
     (["2023-05-03"], [(366, "not_met")]),
-    (["2023-05-01", "2024-05-01", "2025-05-02"], [(364, "met"), (366, "met"), (366, "not_met")]),  # a leap year
+    # After the first, one each calendar year, however many days apart.
+    (["2023-05-01", "2024-05-01", "2025-12-09"], [(364, "met"), (366, "met"), (587, "met")]),
+    (["2023-05-01", "2025-01-02"], [(364, "met"), (612, "not_met")]),
 ])
 def test_report_on_time(dates, want):
     rec = record(
@@ -259,6 +261,45 @@ def test_report_on_time(dates, want):
     c = calc(rec)
     got = [c["report_on_time", f"r{i}"] for i in range(len(dates))]
     assert [(r["facts"]["days"], r["outcome"]) for r in got] == want
+    if want[-1] == (612, "not_met"):
+        assert "612 days after the previous report, with none in 2024" in got[-1]["notes"]
+
+
+SWAT_ROW = line(None, owner=SWAT)
+
+
+@pytest.mark.parametrize("listed,lines,want,says", [
+    ([line("a"), line("b")], [line("a"), line("b")], "met", ""),
+    ([line("a"), line("b")], [line("a")], "partial", "leaves out the Acme B. It was on the approved list during the time the report covers, "
+                                                     "and still is. We found no record that it was retired."),
+    ([line("a"), line("b")], [line("c")], "not_met", "leaves out the Acme A and Acme B. They were"),
+    ([line("a"), line("b")], [line("a"), line(None, could_be=["b", "c"])], "met", ""),   # the vague name is scored on the count
+    ([line("a"), line("b")], [line("a"), line(None)], "indeterminate", "can't tell whether that covers the Acme B"),
+    ([line("a"), line("b")], [line("a"), SWAT_ROW], "partial", "leaves out the Acme B"),  # their row can't be our drone
+    ([line("a", owner=SWAT)], [line("c")], "not_met", f"The list says it belongs to {SWAT}."),
+    ([line(None)], [line("a")], None, ""),                                               # a list with no models has none to look for
+])
+def test_a_report_covers_each_approved_model(listed, lines, want, says):
+    r = calc({**lists(listed), **_handed_in(*lines)}).get(("report_each_model", "r"))
+    assert (r and r["outcome"]) == want
+    assert says in (r or {}).get("notes", "") if says else not (r or {}).get("notes")
+
+
+def _handed_in(*lines, year=2022, on="2023-06-01"):
+    return {"meetings": [{"id": "m", "date": on, "sources": ["invoice"]}],
+            "annual_reports": [{"id": "r", "year": year, "submitted": {"meeting": "m"}, "equipment_reported": list(lines),
+                                "sources": [{"source": "invoice"}]}]}
+
+
+def test_a_report_owes_nothing_on_a_model_that_is_gone():
+    """Taken off the list by the time the report went in, or gotten rid of."""
+    dropped = {**lists([line("a"), line("b")], [line("a")]), **_handed_in(line("a"))}
+    assert outcome(dropped, "report_each_model", "r") == "met"
+    sold = {**lists([line("a"), line("b")]), **_handed_in(line("a")), "equipment_events": [event("2022-08-01", line("b"), kind="disposal")]}
+    assert outcome(sold, "report_each_model", "r") == "met"
+    # Still on the list the body approved that night: no need to wonder if it was retired.
+    again = {**lists([line("a"), line("b")], [line("a"), line("b")]), **_handed_in(line("a"))}
+    assert "and on the one the City Council approved on 5/2/2023." in calc(again)["report_each_model", "r"]["notes"]
 
 
 def test_report_sent_before_the_meeting():
@@ -346,11 +387,12 @@ def wants(model, n=2):
 
 
 def test_renewal_vote_is_timed_from_the_vote_before_it():
-    c = calc(renewed("2023-05-02", "2024-05-12"))
-    assert c["renewal_vote", "v2023-05-02"]["outcome"] == "met"
-    late = c["renewal_vote", "v2024-05-12"]
-    assert (late["outcome"], late["facts"]["days"], late["facts"]["since"]) == ("not_met", 376, "renewal")
-    assert "10 days late" in late["notes"]
+    c = calc(renewed("2023-05-02", "2024-05-12", "2026-01-10"))
+    assert "notes" not in c["renewal_vote", "v2023-05-02"]
+    second, late = c["renewal_vote", "v2024-05-12"], c["renewal_vote", "v2026-01-10"]
+    assert (second["outcome"], second["facts"]["days"], second["facts"]["since"]) == ("met", 376, "renewal")
+    assert "376 days after the last renewal. The law says “at least annually”, which we count as once each calendar year" in second["notes"]
+    assert late["outcome"] == "not_met" and "with no vote in 2025" in late["notes"]
 
 
 def test_a_vote_that_did_not_renew_is_not_timed():
