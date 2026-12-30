@@ -798,7 +798,8 @@
         "properties": {
           "about": {"type": "string", "maxLength": 40},
           "text": {"type": "string", "maxLength": 160},
-          "right": {"enum": [true, false, "unclear"], "description": "Whether this is what the law asks for. Leave out for a point that only helps to read the rest."}
+          "right": {"enum": [true, false, "unclear"], "description": "Whether this is what the law asks for. Leave out for a point that only helps to read the rest."},
+          "gap": {"type": "string", "maxLength": 60, "description": "With right: false, a few words that name what's missing."}
         }
       }
     },
@@ -835,7 +836,7 @@
           }
         },
         "outcome": {"type": "string", "description": "A key of rubric.json outcomes other than not_assessed."},
-        "facts": {"type": "object", "description": "The element's records that are not already elsewhere in the file (quotes, judgments). Dates and counts stay where they are recorded; days late are computed at build."},
+        "facts": {"type": "object", "description": "What was found, as facts: the keys and values wording.json sets out for the element. Dates and counts stay where they are recorded; days late are computed at build."},
         "evidence": {"$ref": "#/$defs/cites"},
         "searches": {"$ref": "#/$defs/refs"},
         "checked": {"$ref": "#/$defs/day"},

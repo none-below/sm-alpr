@@ -5,14 +5,17 @@
       "element": "report_use_summary",
       "subject": {"id": "report-2025"},
       "outcome": "partial",
-      "facts": {"total": 0},
+      "facts": {"training_counted": "not_said", "reasons": "allowed_only", "staff_report": "none_used"},
+      "also": [
+        {"about": "Where that was", "text": "it may mean only in Foster City, as the report for 2022 did", "right": "unclear"},
+        {"about": "South San Francisco's report", "text": "says this SWAT team used a drone there 3 times in 2025"}
+      ],
       "evidence": [
         {"source": "2026-05-04-staff-annual-report", "page": 39, "quote": "Although the Department did not deploy any such equipment, nor did NCR SWAT"},
         {"source": "2026-06-10-ssf-report-2025", "page": 10, "quote": "was used 3 times in South San Francisco in 2025."},
         {"source": "2026-05-04-report-2025", "page": 44}
       ],
-      "checked": "2026-12-25",
-      "notes": "The report's drone rows say what drones may be used for. The staff report with it says neither the department nor NCR SWAT deployed any military equipment, and doesn't say whether that includes training. It may mean only in Foster City, as the report for 2022 did. South San Francisco's report says this SWAT team used a drone there 3 times in 2025."
+      "checked": "2026-12-25"
     },
     {
       "element": "report_complaints",
@@ -45,6 +48,7 @@
       "element": "no_complaints_no_channel",
       "subject": {"id": "report-2025"},
       "outcome": "not_met",
+      "facts": {"way": "policy_online"},
       "evidence": [
         {
           "source": "2026-05-04-staff-annual-report",
@@ -53,8 +57,7 @@
         },
         {"source": "2026-12-21-policy-709-posted"}
       ],
-      "checked": "2026-12-25",
-      "notes": "The policy gave ways to complain, and it was on the City's website."
+      "checked": "2026-12-25"
     }
   ]
 }

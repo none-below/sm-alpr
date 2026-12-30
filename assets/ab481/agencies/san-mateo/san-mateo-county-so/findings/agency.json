@@ -11,20 +11,26 @@
     {
       "element": "policy_posted",
       "outcome": "met",
-      "facts": {"url": "https://www.smcsheriff.com/policies-and-procedures", "found": true, "complete": true, "lists": ["p705-2022-adopted"]},
+      "facts": {
+        "url": "https://www.smcsheriff.com/policies-and-procedures",
+        "found": true,
+        "complete": true,
+        "lists": ["p705-2022-adopted"],
+        "approved": "on_page"
+      },
+      "also": [{"about": "Added to it since", "text": "a section on enforcement (705.9), with no Board vote that we found"}],
       "evidence": [
         {"source": "2026-12-23-policies-page"},
         {"source": "2026-01-07-policy-705-posted", "page": 10, "quote": "Quantity Owned/Sought: 11 owned"},
         {"source": "2022-04-02-policy-705-posted"}
       ],
       "assumes_no_vote_on": "p705-2024-posted",
-      "checked": "2026-12-25",
-      "notes": "The Sheriff's page links the whole policy with its 2022 equipment list. The file has everything the Board approved, plus a section on enforcement (705.9) that we found no Board vote on."
+      "checked": "2026-12-25"
     },
     {
       "element": "complaint_channel_published",
       "outcome": "met",
-      "facts": {"route": "email", "other_routes": ["phone", "mail"], "scope": "military_equipment"},
+      "facts": {"where": ["policy", "yearly_report"], "ways": ["email", "phone", "mail"]},
       "evidence": [
         {
           "source": "2026-01-07-policy-705-posted",
@@ -35,8 +41,7 @@
         {"source": "2026-12-23-policies-page"},
         {"source": "2022-04-02-policy-705-posted", "page": 7}
       ],
-      "checked": "2026-12-25",
-      "notes": "The approved policy and each yearly report give an email address, a phone number and a mailing address for complaints about military equipment. This is about whether a route is published; we don't test whether it works."
+      "checked": "2026-12-25"
     }
   ]
 }

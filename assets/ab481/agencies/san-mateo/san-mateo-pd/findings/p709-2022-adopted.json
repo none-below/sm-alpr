@@ -5,11 +5,7 @@
       "element": "policy_compliance_mechanisms",
       "subject": {"id": "p709-2022-adopted"},
       "outcome": "partial",
-      "facts": {
-        "overseer": "a Department member (coordinator); the Council receives the annual report",
-        "independent": false,
-        "sanctions_stated": false
-      },
+      "facts": {"outside": "gets_report", "inside": "coordinator", "penalty": "none"},
       "evidence": [
         {
           "source": "2022-05-02-ordinance-2022-5",
@@ -17,14 +13,13 @@
           "quote": "The Chief of Police shall designate a member of this Department to act as the military equipment coordinator."
         }
       ],
-      "checked": "2026-12-21",
-      "notes": "It names a coordinator inside the department, and the Council gets the yearly report. It states no penalty for breaking the policy."
+      "checked": "2026-12-21"
     },
     {
       "element": "policy_public_complaints",
       "subject": {"id": "p709-2022-adopted"},
       "outcome": "not_met",
-      "facts": {"submission": "assigned", "response_commitment": "assigned"},
+      "facts": {"submission": "assigned", "response": "assigned", "elsewhere": "unvoted_policy"},
       "evidence": [
         {
           "source": "2022-05-02-ordinance-2022-5",
@@ -33,13 +28,13 @@
         }
       ],
       "assumes_no_vote_on": "p706-2026-posted",
-      "checked": "2026-12-25",
-      "notes": "The approved policy gives someone the job of setting up a way to complain, but doesn't say what it is. The version posted on 12/23/2026 does (706.10), but we found no Council vote on it."
+      "checked": "2026-12-25"
     },
     {
       "element": "exigent_bypass_clause",
       "subject": {"id": "p709-2022-adopted"},
       "outcome": "met",
+      "facts": {"clause": "yes"},
       "evidence": [
         {
           "source": "2022-05-02-ordinance-2022-5",

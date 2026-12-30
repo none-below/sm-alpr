@@ -27,9 +27,9 @@
       "element": "policy_manufacturer_description",
       "subject": {"type": "dji-matrice-300-rtk"},
       "outcome": "incorrect",
+      "facts": {"one_for": ["dji-matrice-300-rtk", "dji-matrice-30"], "copied_from": "dji-matrice-210", "still_names": "dji-matrice-210"},
       "evidence": [{"source": "2024-04-15-policy-709", "page": 44}, {"source": "2022-04-18-staff-policy", "page": 202}],
-      "checked": "2026-12-25",
-      "notes": "One description covers both the Matrice 300 and the M30. It's the text the 2022 list used for the Matrice 210, and it still names the M210."
+      "checked": "2026-12-25"
     },
     {
       "element": "policy_authorized_uses",
@@ -49,7 +49,7 @@
       "element": "policy_training",
       "subject": {"type": "dji-matrice-300-rtk"},
       "outcome": "met",
-      "facts": {"part_107": true},
+      "facts": {"own": "faa_license"},
       "evidence": [{"source": "2024-04-15-policy-709", "page": 45}],
       "checked": "2026-12-25"
     }

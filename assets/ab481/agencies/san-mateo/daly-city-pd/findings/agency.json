@@ -11,26 +11,36 @@
     {
       "element": "policy_posted",
       "outcome": "met",
-      "facts": {"url": "https://public.powerdms.com/DalyCityPD/documents/3613990", "found": true, "complete": true, "lists": ["p708-2022", "p708-2025-posted"]},
+      "facts": {
+        "url": "https://public.powerdms.com/DalyCityPD/documents/3613990",
+        "found": true,
+        "complete": true,
+        "lists": ["p708-2022", "p708-2025-posted"],
+        "approved": "in_manual"
+      },
+      "also": [
+        {
+          "about": "The military equipment page",
+          "text": "links a version of the policy that uses the 2024-25 yearly report as its list"
+        }
+      ],
       "evidence": [
         {"source": "2026-12-26-page-1101"},
         {"source": "2025-12-23-policy-manual", "page": 526},
         {"source": "2025-12-23-policy-manual", "page": 707, "quote": "Quantity Owned/Sought: 2 owned"},
         {"source": "2025-10-14-policy-708-posted", "page": 3}
       ],
-      "checked": "2026-12-27",
-      "notes": "The policy manual online has the approved text and the equipment list from 2022. The military equipment page doesn't have that list. It links a version of the policy that uses the 2024-25 yearly report as its list."
+      "checked": "2026-12-27"
     },
     {
       "element": "complaint_channel_published",
       "outcome": "met",
-      "facts": {"route": "email, phone or mail", "scope": "military equipment"},
+      "facts": {"where": "page", "ways": ["email", "phone", "mail"], "approved_policy": "missing_too"},
       "evidence": [
         {"source": "2026-12-26-page-1101"},
         {"source": "2022-05-15-page-1101"}
       ],
-      "checked": "2026-12-27",
-      "notes": "The military equipment page gives an email address, a phone number and a mailing address for complaints about military equipment. The policy itself doesn't. This is about whether a route is published; we don't test whether it works."
+      "checked": "2026-12-27"
     }
   ]
 }

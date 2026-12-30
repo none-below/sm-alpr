@@ -5,13 +5,14 @@
       "element": "collaboration_approved",
       "subject": {"id": "san-bruno-2024"},
       "outcome": "partial",
+      "facts": {"listed": "yes", "listed_since": "2024-10-28", "after": 1, "before": 3},
+      "also": [{"about": "The policy before that vote", "text": "had no equipment list of its own"}],
       "evidence": [
         {"source": "2023-08-28-policy-705", "page": 295},
         {"source": "2024-10-28-policy-705", "page": 216, "quote": "Pacifica Police collaborates with the San Bruno Police Department in the use of their UAV's (drones) within the City limits"},
         {"source": "2025-10-27-staff-annual-report", "page": 77}
       ],
-      "checked": "2026-12-26",
-      "notes": "The policy approved 10/28/2024 names San Bruno's drones. The use on 11/22/2024 came after that vote. The other three came before it, under a policy with no equipment list of its own."
+      "checked": "2026-12-26"
     }
   ]
 }

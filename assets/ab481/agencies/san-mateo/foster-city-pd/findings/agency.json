@@ -16,7 +16,10 @@
         "found": true,
         "complete": false,
         "lists": ["list-2026-12-posted"],
-        "only_in_packet": ["p709-2026"]
+        "only_in_packet": ["p709-2026"],
+        "approved": "not_on_page",
+        "linked": "older",
+        "list": "unvoted"
       },
       "evidence": [
         {"source": "2026-12-21-page-583"},
@@ -25,13 +28,18 @@
         {"source": "2026-05-04-policy-709", "page": 53}
       ],
       "assumes_no_vote_on": "list-2026-12-posted",
-      "checked": "2026-12-25",
-      "notes": "The page links a policy and an equipment list, but not the ones the Council approved on 5/4/2026. The policy is the text approved in 2025. The equipment list has a section for three drones of the department's own that we found no vote on."
+      "checked": "2026-12-25"
     },
     {
       "element": "complaint_channel_published",
       "outcome": "partial",
-      "facts": {"route": "email", "other_routes": ["phone", "mail"], "failed_routes": ["email"], "scope": "military_equipment"},
+      "facts": {"where": "policy", "ways": ["phone", "mail"], "email_failed": "2026-12-22"},
+      "also": [
+        {
+          "about": "Policy approved 5/4/2026",
+          "text": "gives a different email address, but the website still has the older policy"
+        }
+      ],
       "evidence": [
         {
           "source": "2026-12-21-policy-709-posted",
@@ -46,8 +54,7 @@
         {"source": "2026-05-04-policy-709", "page": 52, "quote": "Via email to: Police@fostercity.org"},
         {"source": "2026-12-21-page-583"}
       ],
-      "checked": "2026-12-27",
-      "notes": "The policy on the City's website gives an email address for complaints that didn't work on 12/22/2026. A complaint sent there that day came back undelivered. The policy the Council approved on 5/4/2026 gives a different address, but the website still has the older policy. The posted policy also gives a phone number and a mailing address, and we know of no problem with those."
+      "checked": "2026-12-27"
     }
   ]
 }

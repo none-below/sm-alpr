@@ -5,25 +5,24 @@
       "element": "approval_findings",
       "subject": {"id": "update-2026"},
       "outcome": "met",
-      "facts": {"A": "made", "B": "made", "C": "made", "D": "made"},
+      "facts": {"A": "made", "B": "made", "C": "made", "D": "made", "found_in": "unsigned_resolution"},
       "evidence": [
         {"source": "2026-12-08-staff-renewal", "page": 407, "quote": "NOW, THEREFORE, BE IT RESOLVED that the City Council hereby determines"},
         {"source": "2026-12-08-video", "page": "1:47:51"}
       ],
-      "checked": "2026-12-27",
-      "notes": "From the unsigned resolution in the packet."
+      "checked": "2026-12-27"
     },
     {
       "element": "prior_use_finding_unsupported",
       "subject": {"id": "update-2026"},
       "outcome": "met",
+      "facts": {"decision": "followed", "support": "one_sentence", "report": "nothing"},
       "evidence": [
         {"source": "2026-12-08-staff-renewal", "page": 362, "quote": "All uses were in compliance with this ordinance"},
         {"source": "2026-12-08-staff-renewal", "page": 407},
         {"source": "2026-12-08-report-2026", "page": 368}
       ],
-      "checked": "2026-12-27",
-      "notes": "The Council found that earlier use followed the policy. The staff report says so in one sentence. The report before it says nothing about how drones were used that year."
+      "checked": "2026-12-27"
     }
   ]
 }

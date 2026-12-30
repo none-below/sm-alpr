@@ -5,24 +5,23 @@
       "element": "approval_findings",
       "subject": {"id": "approve-2022"},
       "outcome": "met",
-      "facts": {"A": "made", "B": "made", "C": "made", "D": "made"},
+      "facts": {"A": "made", "B": "made", "C": "made", "D": "made", "found_in": "ordinance", "section": "2"},
       "evidence": [
         {"source": "2022-07-27-ordinance-1635", "quote": "is necessary because there are no reasonable alternatives"},
         {"source": "2022-07-27-ordinance-1635", "quote": "corrective action has been taken to remedy non-conforming uses"}
       ],
-      "checked": "2026-12-27",
-      "notes": "In section 2 of the ordinance."
+      "checked": "2026-12-27"
     },
     {
       "element": "prior_use_finding_unsupported",
       "subject": {"id": "approve-2022"},
       "outcome": "met",
+      "facts": {"decision": "followed_or_fixed", "support": "nothing"},
       "evidence": [
         {"source": "2022-07-27-ordinance-1635", "quote": "complied with the military equipment use policy although it was not yet in effect at the time, or if prior uses did not comply"},
         {"source": "2022-06-22-staff-policy"}
       ],
-      "checked": "2026-12-27",
-      "notes": "The Council found that earlier use followed the policy, or that if it didn't, it was corrected. It doesn't say which. The staff report says nothing about how the equipment had been used."
+      "checked": "2026-12-27"
     }
   ]
 }

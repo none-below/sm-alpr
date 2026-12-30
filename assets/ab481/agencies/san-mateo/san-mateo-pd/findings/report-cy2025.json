@@ -5,6 +5,7 @@
       "element": "report_use_summary",
       "subject": {"id": "report-cy2025"},
       "outcome": "incorrect",
+      "facts": {"counted": "no", "reasons": "every_year"},
       "evidence": [
         {
           "source": "2026-03-16-report-2025",
@@ -12,16 +13,15 @@
           "quote": "UAS/Drones and robots were utilized to enhance the Department's mission of protecting lives and property when other means and resources are not available or less effective."
         }
       ],
-      "checked": "2026-12-21",
-      "notes": "One paragraph for all drones and robots, listing purposes with no counts and no model; the same words every year."
+      "checked": "2026-12-21"
     },
     {
       "element": "report_complaints",
       "subject": {"id": "report-cy2025"},
       "outcome": "met",
+      "facts": {"report": "none", "counts": "formal_only"},
       "evidence": [{"source": "2026-03-16-staff-annual-report", "page": 25}],
-      "checked": "2026-12-21",
-      "notes": "Counts only 'formal' complaints."
+      "checked": "2026-12-21"
     },
     {
       "element": "report_audits_violations",

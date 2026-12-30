@@ -5,7 +5,7 @@
       "element": "report_use_summary",
       "subject": {"id": "report-2024"},
       "outcome": "incorrect",
-      "facts": {"total": 49, "per_type": false},
+      "facts": {"uses": 49, "by_model": "no", "reasons": "together"},
       "evidence": [
         {
           "source": "2024-06-11-report-2024",
@@ -13,13 +13,13 @@
           "quote": "Unmanned Aerial Systems were deployed (49) times in the past year"
         }
       ],
-      "checked": "2026-12-25",
-      "notes": "One total for all the drones and a list of purposes, with no count for each purpose or model."
+      "checked": "2026-12-25"
     },
     {
       "element": "report_complaints",
       "subject": {"id": "report-2024"},
       "outcome": "partial",
+      "facts": {"report": "not_mentioned", "slides": "none"},
       "evidence": [
         {
           "source": "2024-06-11-slides",
@@ -28,16 +28,15 @@
         },
         {"source": "2024-06-11-report-2024", "page": 5}
       ],
-      "checked": "2026-12-25",
-      "notes": "The report's drone pages don't mention complaints. The slides shown to the Board the same day say there were none about any military equipment."
+      "checked": "2026-12-25"
     },
     {
       "element": "report_audits_violations",
       "subject": {"id": "report-2024"},
       "outcome": "not_met",
+      "facts": {"report": "not_mentioned", "slides": {"text": "only uses of pepperballs"}},
       "evidence": [{"source": "2024-06-11-report-2024", "page": 5}, {"source": "2024-06-11-slides", "page": 6}],
-      "checked": "2026-12-25",
-      "notes": "The report's drone pages say nothing about audits or violations. The slides cover only pepperball uses."
+      "checked": "2026-12-25"
     },
     {
       "element": "community_meeting",

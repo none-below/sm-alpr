@@ -5,12 +5,20 @@
       "element": "collaboration_approved",
       "subject": {"id": "swat-2022"},
       "outcome": "indeterminate",
+      "facts": {"listed": "yes", "listed_since": "2022-07-27"},
+      "also": [
+        {"about": "Day of the use", "text": "6/24/2022, before the first policy was approved", "right": "unclear"},
+        {"about": "Draft with the same list", "text": "with the Council since 6/22/2022"},
+        {
+          "about": "The law",
+          "text": "let agencies keep using equipment they had until the first vote. It isn't clear that covers another agency's."
+        }
+      ],
       "evidence": [
         {"source": "2023-08-23-slides", "page": 6},
         {"source": "2022-07-27-policy-709", "page": 12}
       ],
-      "checked": "2026-12-27",
-      "notes": "It was on 6/24/2022, a month before the Council approved the policy that lists the team's drones. The draft with the same list went to the Council two days earlier. The law let departments keep using equipment they already had while their first policy was pending. It isn't clear that this covers another agency's."
+      "checked": "2026-12-27"
     }
   ]
 }

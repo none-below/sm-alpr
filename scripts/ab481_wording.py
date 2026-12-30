@@ -10,11 +10,19 @@ build. So a new document changes the numbers and the sentence follows, and wordi
 changed here for every agency at once. Nothing written here is stored. TABLES does the same
 for findings that need no sentences: rows, and the gaps counted from them.
 
+The facts a person types have their words in assets/ab481/wording.json: which facts a finding
+can hold, what each can be, and how the page says it. typed_lines() reads that map.
+
 A function gets the finding's facts and a Names, and returns plain sentences. It may only
 use what the facts hold. If a sentence needs something more, add it to the facts.
 """
 
+import json
 from dataclasses import dataclass, field
+from pathlib import Path
+
+# Element id -> fact -> how it reads.
+TYPED = json.loads((Path(__file__).resolve().parent.parent / "assets/ab481/wording.json").read_text())["elements"]
 
 # What a document of each kind is called in a sentence (rubric evidence_kinds).
 A_DOCUMENT = {
@@ -503,6 +511,81 @@ def each_type(f: dict, names: Names) -> str:
     return ""
 
 
+# --- facts a person typed ------------------------------------------------------------
+
+def _as_words(spec: dict, v, names: Names) -> str:
+    """A fact that is a number, a day, a model or a few words, as the map says it."""
+    says = spec.get("says")
+    if "count" in spec:
+        return spec["count"][min(v, 2)].format(n=v)
+    if "each" in spec:
+        return series(spec["each"].format(n=n, name=k) for k, n in v.items())
+    if "day" in spec:
+        return (says or "{day}").format(day=us_date(v))
+    if "models" in spec:
+        return series(f"the {names.model(m)}" for m in v)
+    if "model" in spec:
+        return (says or "the {model}").format(model=names.model(v))
+    return (says or "{words}").format(words=v)
+
+
+def typed_lines(element: str, f: dict, names: Names) -> tuple[list[dict], list[str]]:
+    """The table for facts a person typed: a line for each, and the gaps."""
+    lines, unsettled = {}, set()  # fact -> (line, gaps)
+    for key, spec in TYPED[element].items():
+        if key not in f or spec.get("hidden"):
+            continue
+        v, label = f[key], spec["label"].format(body=names.body)
+        if odd(v):
+            lines[key] = told(label, v), [v["gap"]] if "gap" in v else []
+            continue
+        if "values" not in spec:
+            none = "count" in spec and not v  # nothing to fault
+            lines[key] = (_row(label, _as_words(spec, v, names), None if none else spec.get("ok")),
+                          [spec["gap"].format(n=v)] if "gap" in spec and not none else [])
+            continue
+        picked = [spec["values"][x] for x in (v if isinstance(v, list) else [v])]
+        ok = next((p["ok"] for p in picked if "ok" in p), spec.get("ok"))
+        lines[key] = _row(label, series(p["says"] for p in picked).format(body=names.body), ok), [p["gap"] for p in picked if "gap" in p]
+        unsettled.update(k for p in picked for k in p.get("unsettles", []))
+    for key in unsettled & set(lines):
+        lines[key] = {**lines[key][0], "ok": "unclear"}, []
+    return [ln for ln, _ in lines.values()], list(dict.fromkeys(g for _, gaps in lines.values() for g in gaps))
+
+
+def fact_errors(element: str, facts: dict) -> list[str]:
+    """Facts the map has no words for."""
+    out, specs = [], TYPED.get(element)
+    if element in WORDS or element in TABLES:  # typed in the form calculate() gives them
+        return []
+    if specs is None:
+        return [f"no facts are set out for {element} in wording.json"]
+    for key, v in facts.items():
+        spec = specs.get(key)
+        if spec is None:
+            out.append(f"{key} isn't one of its facts in wording.json")
+        elif spec.get("hidden") or odd(v):
+            continue
+        elif "values" in spec:
+            out += [f"{key}: {x!r} isn't one of its values in wording.json" for x in (v if isinstance(v, list) else [v]) if x not in spec["values"]]
+        elif not isinstance(v, int if "count" in spec else dict if "each" in spec else list if "models" in spec else str) or isinstance(v, bool):
+            out.append(f"{key}: {v!r} is the wrong kind of value")
+    return out
+
+
+def disagrees(r: dict) -> str:
+    """Why a finding's status doesn't fit its table, or "". Yes has no gap, partly has some of each, no and
+    incorrectly have only gaps, and unclear has something unsettled. A flag that is raised has the gap."""
+    has = {ok: any(x.get("ok") == ok and "ok" in x for x in r.get("rows", [])) for ok in (True, False, "unclear")}
+    right, wrong, unclear, gaps = has[True], has[False], has["unclear"], bool(r.get("gaps"))
+    o = {"met": "raised", "not_met": "clear"}.get(r["outcome"], r["outcome"]) if r["element"] in FLAGS else r["outcome"]
+    fits = {
+        "met": right and not (wrong or gaps), "partial": (right or unclear) and wrong and gaps, "incorrect": wrong and gaps and not right,
+        "not_met": wrong and gaps, "indeterminate": unclear and not (wrong or gaps), "raised": wrong and gaps, "clear": not (wrong or gaps),
+    }.get(o, not (right or wrong or gaps))
+    return "" if fits else f"is {r['outcome']}, but its table has {', '.join(w for w, x in (('right lines', right), ('wrong lines', wrong), ('unclear lines', unclear), ('gaps', gaps)) if x) or 'nothing to show it'}"
+
+
 WORDS = {
     "policy_quantity_sought": policy_wants,
     "report_quantity_sought": report_wants,
@@ -527,7 +610,8 @@ TABLES = {
 }
 # Outcomes that have gaps to name. For a flag, that is when it is raised.
 SHORT = {"partial", "incorrect", "not_met"}
-FLAGS = {"posted_only_in_packet"}
+FLAGS = {"exigent_bypass_clause", "no_complaints_no_channel", "open_ended_uses", "posted_only_in_packet",
+         "posted_policy_not_approved", "prior_use_finding_unsupported", "report_count_mismatch"}
 
 
 def say(r: dict, names: Names) -> str:
@@ -539,10 +623,12 @@ def worded(r: dict, names: Names) -> dict:
     """The finding with its `rows` and `gaps`, or its `notes`, written from its facts and from the lines a
     person added (`also`). One with a typed note keeps it."""
     extra = [told(x["about"], x) for x in r.get("also", [])]
+    found = [x["gap"] for x in r.get("also", []) if "gap" in x]
     if r.get("notes") or not r.get("facts"):
         return {**r, "rows": extra} if extra else r
-    if r["element"] in TABLES:
-        rows, gaps = TABLES[r["element"]](r["facts"], names)
+    if r["element"] in TABLES or r["element"] in TYPED:
+        rows, gaps = TABLES[r["element"]](r["facts"], names) if r["element"] in TABLES else typed_lines(r["element"], r["facts"], names)
+        gaps = gaps + found
         return {**r, "rows": rows + extra, **({"gaps": gaps} if gaps and (r["outcome"] in SHORT) != (r["element"] in FLAGS) else {})}
     text = say(r, names)
     return {**r, **({"notes": text} if text else {}), **({"rows": extra} if extra else {})}

@@ -5,6 +5,7 @@
       "element": "report_use_summary",
       "subject": {"id": "report-2023"},
       "outcome": "incorrect",
+      "facts": {"counted": "no", "reasons": "as_last_report"},
       "evidence": [
         {
           "source": "2024-03-12-report-2023",
@@ -13,8 +14,7 @@
         },
         {"source": "2023-05-23-report-2022", "page": 331}
       ],
-      "checked": "2026-12-27",
-      "notes": "It lists nine reasons for using drones, with no number of uses. The sentence is word for word the one in the report before it."
+      "checked": "2026-12-27"
     },
     {
       "element": "report_complaints",
@@ -38,12 +38,12 @@
       "element": "no_complaints_no_channel",
       "subject": {"id": "report-2023"},
       "outcome": "not_met",
+      "facts": {"way": "policy"},
       "evidence": [
         {"source": "2024-03-12-report-2023", "page": 328, "quote": "Summary of Complaints/Concerns: None received"},
         {"source": "2024-03-12-policy", "page": 348}
       ],
-      "checked": "2026-12-27",
-      "notes": "The policy gives ways to complain."
+      "checked": "2026-12-27"
     },
     {
       "element": "community_meeting",

@@ -5,6 +5,11 @@
       "element": "collaboration_approved",
       "subject": {"id": "san-bruno-2022"},
       "outcome": "partial",
+      "facts": {
+        "listed": "no",
+        "mutual_aid": "general",
+        "dates": {"text": "not given, so some may have come before the first policy, approved 4/25/2022", "right": "unclear"}
+      },
       "evidence": [
         {
           "source": "2022-04-25-ordinance-877",
@@ -13,8 +18,7 @@
         },
         {"source": "2023-08-28-report-2022", "page": 276}
       ],
-      "checked": "2026-12-26",
-      "notes": "The policy in effect had a general sentence on mutual aid. It didn't list San Bruno's drones or mention drones flown with another agency. The report gives no dates, so some of the five may have come before the first policy, approved 4/25/2022."
+      "checked": "2026-12-26"
     }
   ]
 }

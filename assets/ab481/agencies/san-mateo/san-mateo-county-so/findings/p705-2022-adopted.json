@@ -5,11 +5,7 @@
       "element": "policy_compliance_mechanisms",
       "subject": {"id": "p705-2022-adopted"},
       "outcome": "partial",
-      "facts": {
-        "overseer": "an Office member (coordinator); the Board receives the annual report",
-        "independent": false,
-        "sanctions_stated": false
-      },
+      "facts": {"outside": "gets_report", "inside": "coordinator", "penalty": "none"},
       "evidence": [
         {
           "source": "2022-05-03-policy-705",
@@ -22,14 +18,13 @@
           "quote": "Conducting an inventory of all military equipment at least annually."
         }
       ],
-      "checked": "2026-12-25",
-      "notes": "It names a coordinator inside the Sheriff's Office, and the Board gets the yearly report. It states no penalty for breaking the policy."
+      "checked": "2026-12-25"
     },
     {
       "element": "policy_public_complaints",
       "subject": {"id": "p705-2022-adopted"},
       "outcome": "partial",
-      "facts": {"submission": "stated", "response_commitment": "assigned"},
+      "facts": {"submission": "stated", "response": "assigned"},
       "evidence": [
         {
           "source": "2022-05-03-policy-705",
@@ -38,13 +33,13 @@
         },
         {"source": "2022-05-03-policy-705", "page": 2, "quote": "how the Office will respond in a timely manner"}
       ],
-      "checked": "2026-12-25",
-      "notes": "The policy says where to send a complaint. It gives a coordinator the job of deciding how the Office will respond in time, but doesn't say how."
+      "checked": "2026-12-25"
     },
     {
       "element": "exigent_bypass_clause",
       "subject": {"id": "p705-2022-adopted"},
       "outcome": "not_met",
+      "facts": {"clause": "no"},
       "evidence": [{"source": "2022-05-03-policy-705", "page": 3}],
       "checked": "2026-12-25"
     },

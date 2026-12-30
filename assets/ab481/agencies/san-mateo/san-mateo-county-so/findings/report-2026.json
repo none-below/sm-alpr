@@ -5,7 +5,13 @@
       "element": "report_use_summary",
       "subject": {"id": "report-2026"},
       "outcome": "incorrect",
-      "facts": {"total": 66, "per_type": false},
+      "facts": {"uses": 66, "report_before": "same_number", "by_model": "no", "reasons": "together"},
+      "also": [
+        {
+          "about": "Its count for bomb squad robots",
+          "text": "60, the same in the 2024, 2025 and 2026 reports. That could be a coincidence."
+        }
+      ],
       "evidence": [
         {
           "source": "2026-09-14-report-2026",
@@ -33,8 +39,7 @@
           "quote": "Any or all of these assets were deployed during (60) different Bomb Squad"
         }
       ],
-      "checked": "2026-12-25",
-      "notes": "One total for all the drones and a list of purposes, with no count for each purpose or model. The number and the wording are the same as the year before. The report's count for bomb squad robots, 60, is the same in the 2024, 2025 and 2026 reports. Matching counts could be a coincidence."
+      "checked": "2026-12-25"
     },
     {
       "element": "report_complaints",
@@ -60,12 +65,12 @@
       "element": "no_complaints_no_channel",
       "subject": {"id": "report-2026"},
       "outcome": "not_met",
+      "facts": {"way": ["report", "policy"]},
       "evidence": [
         {"source": "2026-09-14-report-2026", "page": 8, "quote": "Complaints/Concerns raised: None."},
         {"source": "2026-09-14-report-2026", "page": 1}
       ],
-      "checked": "2026-12-25",
-      "notes": "The report and the policy both gave a way to complain."
+      "checked": "2026-12-25"
     }
   ]
 }

@@ -5,7 +5,7 @@
       "element": "report_use_summary",
       "subject": {"id": "report-2022"},
       "outcome": "met",
-      "facts": {"total": 0},
+      "facts": {"used": "not_here"},
       "evidence": [
         {
           "source": "2023-05-01-report-2022",
@@ -18,8 +18,7 @@
           "quote": "NCR SWAT did not use this equipment in the preceding year in Foster City."
         }
       ],
-      "checked": "2026-12-25",
-      "notes": "It says none of these drones were used in Foster City that year."
+      "checked": "2026-12-25"
     },
     {
       "element": "report_complaints",
@@ -52,6 +51,7 @@
       "element": "no_complaints_no_channel",
       "subject": {"id": "report-2022"},
       "outcome": "not_met",
+      "facts": {"way": "policy_online"},
       "evidence": [
         {
           "source": "2023-05-01-staff-annual-report",
@@ -60,8 +60,7 @@
         },
         {"source": "2023-05-14-page-ab481"}
       ],
-      "checked": "2026-12-25",
-      "notes": "The policy gave ways to complain, and it was on the City's website."
+      "checked": "2026-12-25"
     }
   ]
 }

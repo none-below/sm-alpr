@@ -26,25 +26,32 @@
       "element": "approval_findings",
       "subject": {"id": "approve-2022"},
       "outcome": "not_met",
-      "facts": {"A": "not made", "B": "not made", "C": "not applicable (no purchase)", "D": "not made"},
+      "facts": {
+        "A": "not_made",
+        "B": "not_made",
+        "C": "not_needed",
+        "D": "not_made",
+        "looked_in": ["motion", "ordinance"],
+        "ordinance_requires": "yes"
+      },
+      "also": [{"about": "Staff report", "text": "says the equipment was necessary"}],
       "evidence": [
         {"source": "2022-03-01-minutes", "page": 1},
         {"source": "2022-04-26-ordinance-1909", "page": 335},
         {"source": "2022-03-01-staff-policy", "page": 114}
       ],
-      "checked": "2026-12-27",
-      "notes": "The ordinance lists what the Council must decide before it approves a policy. Neither the motion nor the ordinance shows the Council deciding any of it for this one. The staff report said the equipment was necessary."
+      "checked": "2026-12-27"
     },
     {
       "element": "prior_use_finding_unsupported",
       "subject": {"id": "approve-2022"},
       "outcome": "not_met",
+      "facts": {"decision": "none"},
       "evidence": [
         {"source": "2022-03-01-minutes", "page": 1},
         {"source": "2022-04-26-ordinance-1909", "page": 332}
       ],
-      "checked": "2026-12-27",
-      "notes": "The Council made no finding about earlier use."
+      "checked": "2026-12-27"
     }
   ]
 }

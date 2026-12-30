@@ -5,21 +5,26 @@
       "element": "approval_findings",
       "subject": {"id": "buy-2026"},
       "outcome": "not_met",
-      "facts": {"A": "not made", "B": "not made", "C": "not made", "D": "not made"},
+      "facts": {"A": "not_made", "B": "not_made", "C": "not_made", "D": "not_made", "looked_in": "unsigned_resolution"},
+      "also": [
+        {
+          "about": "That resolution",
+          "text": "says the drones fall under this law and must be bought and used under the approved policy"
+        }
+      ],
       "evidence": [
         {"source": "2026-06-23-staff-axon", "page": 238},
         {"source": "2026-06-23-staff-axon", "page": 239}
       ],
-      "checked": "2026-12-27",
-      "notes": "The unsigned resolution in the packet makes none of the four decisions. It says the drones fall under this law and must be bought and used under the approved policy."
+      "checked": "2026-12-27"
     },
     {
       "element": "prior_use_finding_unsupported",
       "subject": {"id": "buy-2026"},
       "outcome": "not_met",
+      "facts": {"decision": "none"},
       "evidence": [{"source": "2026-06-23-staff-axon", "page": 238}],
-      "checked": "2026-12-27",
-      "notes": "The resolution makes no finding about earlier use."
+      "checked": "2026-12-27"
     }
   ]
 }

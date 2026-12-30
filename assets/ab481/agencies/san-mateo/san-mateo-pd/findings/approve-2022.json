@@ -5,7 +5,8 @@
       "element": "approval_findings",
       "subject": {"id": "approve-2022"},
       "outcome": "partial",
-      "facts": {"A": "made", "B": "made", "C": "not_applicable (no purchase)", "D": "not made"},
+      "facts": {"A": "made", "B": "made", "C": "not_needed", "D": "not_made", "found_in": "ordinance", "section": "3"},
+      "also": [{"about": "The department's drones", "text": "had flown since 2020, so there was past use to decide on"}],
       "evidence": [
         {
           "source": "2022-05-02-ordinance-2022-5",
@@ -18,8 +19,7 @@
           "quote": "The Police Department is not requesting to purchase any new equipment."
         }
       ],
-      "checked": "2026-12-21",
-      "notes": "Section 3 makes findings (a) and (b) only. The Department had flown drones since 2020, so (D), that prior use complied, applied; no such finding was made."
+      "checked": "2026-12-21"
     }
   ]
 }

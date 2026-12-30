@@ -5,13 +5,12 @@
       "element": "report_use_summary",
       "subject": {"id": "report-2023"},
       "outcome": "incorrect",
-      "facts": {"total": 4},
+      "facts": {"others": {"San Bruno": 3, "Daly City": 1}, "by_model": "no", "reasons": "together", "staff_report": "each_flight"},
       "evidence": [
         {"source": "2024-10-14-report-2023", "page": 180, "quote": "on three separate occasions, and Daly City PD’s (DCPD) UAS/Drone on one occasion in 2023"},
         {"source": "2024-10-14-staff-ordinance", "page": 162}
       ],
-      "checked": "2026-12-26",
-      "notes": "One total for each department whose drones flew, with the reasons listed together. The staff report describes each flight, but doesn't name the models."
+      "checked": "2026-12-26"
     },
     {
       "element": "report_complaints",
@@ -36,6 +35,7 @@
       "element": "no_complaints_no_channel",
       "subject": {"id": "report-2023"},
       "outcome": "not_met",
+      "facts": {"way": "report"},
       "evidence": [
         {"source": "2024-10-14-report-2023", "page": 175, "quote": "The City did not receive any complaints, audits, or policy violations regarding the use or acquisition of the equipment."},
         {
@@ -44,8 +44,7 @@
           "quote": "members of the public may register complaints or concerns or submit questions about the use of each specific type of Military Equipment in this policy by any of the following means"
         }
       ],
-      "checked": "2026-12-26",
-      "notes": "The report itself gives ways to complain."
+      "checked": "2026-12-26"
     }
   ]
 }

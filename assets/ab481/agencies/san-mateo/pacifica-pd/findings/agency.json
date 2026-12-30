@@ -11,7 +11,16 @@
     {
       "element": "policy_posted",
       "outcome": "incorrect",
-      "facts": {"url": "https://www.cityofpacifica.org/home/showpublisheddocument/24058", "found": true, "complete": false, "lists": ["p705-2026-posted"]},
+      "facts": {
+        "url": "https://www.cityofpacifica.org/home/showpublisheddocument/24058",
+        "found": true,
+        "complete": false,
+        "lists": ["p705-2026-posted"],
+        "approved": "not_on_page",
+        "linked": "unvoted",
+        "list": "unvoted"
+      },
+      "also": [{"about": "The one posted", "text": "is dated 10/27/2026, after the 10/12/2026 vote"}],
       "evidence": [
         {"source": "2026-12-25-page-transparency"},
         {"source": "2026-10-27-policy-705-posted", "page": 16},
@@ -20,13 +29,12 @@
         {"source": "2026-10-12-minutes", "page": 20}
       ],
       "assumes_no_vote_on": "p705-2026-posted",
-      "checked": "2026-12-26",
-      "notes": "The page has a policy, but not the text the Council renewed on 10/12/2026. The one posted is dated 10/27/2026 and lists other agencies' drones that the approved text doesn't. We found no vote on it."
+      "checked": "2026-12-26"
     },
     {
       "element": "complaint_channel_published",
       "outcome": "met",
-      "facts": {"route": "email, phone or mail, in the posted yearly report", "other_routes": "the drone questions and answers page", "scope": "military equipment"},
+      "facts": {"where": "yearly_report", "ways": ["email", "phone", "mail"], "approved_policy": "missing_too"},
       "evidence": [
         {
           "source": "2026-09-02-report-2025-posted",
@@ -36,8 +44,7 @@
         {"source": "2024-08-26-drone-faq", "page": 2},
         {"source": "2026-12-25-page-transparency"}
       ],
-      "checked": "2026-12-26",
-      "notes": "The yearly report on the department's page gives an email address, a phone number and a mailing address for complaints about military equipment. The policy itself doesn't. This is about whether a route is published; we don't test whether it works."
+      "checked": "2026-12-26"
     }
   ]
 }

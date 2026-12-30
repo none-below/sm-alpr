@@ -5,7 +5,18 @@
       "element": "collaboration_approved",
       "subject": {"id": "uas-2024"},
       "outcome": "not_met",
-      "facts": {"uses_by_others": 15},
+      "facts": {"listed": "swat_only", "requires": "approved_here"},
+      "also": [
+        {"about": "Uses this is about", "text": "about 15 of the 20, with other agencies' drones"},
+        {
+          "about": "The department's first drones",
+          "text": "came in about 11/2024. The slides date 14 of the uses to 11/8/2024 or earlier."
+        },
+        {
+          "about": "Said at the 1/8/2025 meeting",
+          "text": "a Council member: the department was always borrowing San Bruno's drone"
+        }
+      ],
       "evidence": [
         {"source": "2025-04-09-slides", "page": 6},
         {"source": "2025-01-08-video", "page": "0:50:07"},
@@ -14,8 +25,7 @@
         {"source": "2022-07-27-policy-709", "page": 3, "quote": "enforcement agency or member in this jurisdiction unless the military equipment is approved for use in accordance with this policy."},
         {"source": "2022-07-27-policy-709", "page": 12}
       ],
-      "checked": "2026-12-27",
-      "notes": "This is about the uses with other agencies' drones, about 15 of the 20. The department got its own first drones in about November 2024, and the slides date 14 of the uses to 11/8/2024 or earlier. In January 2025 a Council member said the department was always borrowing San Bruno's drone. The policy's list has the regional SWAT team's drones and no other agency's."
+      "checked": "2026-12-27"
     }
   ]
 }

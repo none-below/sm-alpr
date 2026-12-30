@@ -5,26 +5,32 @@
       "element": "approval_findings",
       "subject": {"id": "approve-2022"},
       "outcome": "not_met",
-      "facts": {"A": "not made", "B": "not made", "C": "not applicable (no purchase)", "D": "not made"},
+      "facts": {
+        "A": "not_made",
+        "B": "not_made",
+        "C": "not_needed",
+        "D": "not_made",
+        "looked_in": ["ordinance", "staff_report", "minutes"],
+        "ordinance_requires": "yes"
+      },
       "evidence": [
         {"source": "2022-05-23-ordinance-1458", "page": 147},
         {"source": "2022-05-23-ordinance-1458", "page": 150, "quote": "The City Council shall only approve a Military Equipment Use Policy pursuant to this chapter if it determines all the following"},
         {"source": "2022-05-09-staff-policy", "page": 158},
         {"source": "2022-05-23-minutes", "page": 5}
       ],
-      "checked": "2026-12-27",
-      "notes": "The ordinance lists what the Council must decide before it approves a policy. Neither the ordinance, the staff report nor the minutes show the Council deciding any of it for this one."
+      "checked": "2026-12-27"
     },
     {
       "element": "prior_use_finding_unsupported",
       "subject": {"id": "approve-2022"},
       "outcome": "not_met",
+      "facts": {"decision": "none"},
       "evidence": [
         {"source": "2022-05-23-ordinance-1458", "page": 147},
         {"source": "2022-05-23-minutes", "page": 5}
       ],
-      "checked": "2026-12-27",
-      "notes": "The Council made no finding about earlier use."
+      "checked": "2026-12-27"
     }
   ]
 }

@@ -5,13 +5,13 @@
       "element": "report_use_summary",
       "subject": {"id": "report-2025"},
       "outcome": "incorrect",
-      "facts": {"total": 551},
+      "facts": {"uses": 551, "by_model": "no", "reasons": "none"},
+      "also": [{"about": "The slides", "text": "293 flights by patrol officers and 258 from docks"}],
       "evidence": [
         {"source": "2026-06-10-report-2025", "page": 1, "quote": "Unmanned aircraft systems were used 551 times in 2025."},
         {"source": "2026-06-10-slides", "page": 6}
       ],
-      "checked": "2026-12-27",
-      "notes": "It gives one total for all the drones, with no reasons and no split by model. The slides split it into 293 flights by patrol officers and 258 from docks."
+      "checked": "2026-12-27"
     },
     {
       "element": "report_complaints",
@@ -26,23 +26,23 @@
       "element": "report_audits_violations",
       "subject": {"id": "report-2025"},
       "outcome": "met",
+      "facts": {"report": "followed", "policy_list": "none_own"},
       "evidence": [
         {"source": "2026-06-10-report-2025", "page": 1, "quote": "The drone use complied with approved South San Francisco Police Department Military Equipment Policy."},
         {"source": "2022-07-27-policy-709", "page": 12}
       ],
-      "checked": "2026-12-27",
-      "notes": "It says drone use followed the approved military equipment policy. The list in that policy has no drone of the department's own."
+      "checked": "2026-12-27"
     },
     {
       "element": "no_complaints_no_channel",
       "subject": {"id": "report-2025"},
       "outcome": "not_met",
+      "facts": {"way": "page"},
       "evidence": [
         {"source": "2026-06-10-report-2025", "page": 1, "quote": "Summary of Complaints Received: None"},
         {"source": "2026-07-11-page"}
       ],
-      "checked": "2026-12-27",
-      "notes": "The military equipment page gives a way to raise concerns."
+      "checked": "2026-12-27"
     }
   ]
 }

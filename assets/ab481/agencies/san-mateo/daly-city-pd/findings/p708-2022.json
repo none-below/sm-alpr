@@ -5,18 +5,17 @@
       "element": "policy_compliance_mechanisms",
       "subject": {"id": "p708-2022"},
       "outcome": "partial",
-      "facts": {"overseer": "a department member (coordinator); the Council receives the annual report", "independent": false, "sanctions_stated": "none"},
+      "facts": {"outside": "gets_report", "inside": "coordinator", "penalty": "none"},
       "evidence": [
         {"source": "2022-05-09-staff-policy", "page": 176, "quote": "The Chief of Police should designate a member of this [department/office] to act as the military equipment coordinator."}
       ],
-      "checked": "2026-12-27",
-      "notes": "It names a coordinator inside the department, and no one outside it who checks."
+      "checked": "2026-12-27"
     },
     {
       "element": "policy_public_complaints",
       "subject": {"id": "p708-2022"},
       "outcome": "not_met",
-      "facts": {"submission": "assigned", "response_commitment": "assigned"},
+      "facts": {"submission": "assigned", "response": "assigned", "elsewhere": "page"},
       "evidence": [
         {
           "source": "2022-05-09-staff-policy",
@@ -24,13 +23,13 @@
           "quote": "Establishing the procedure for a person to register a complaint or concern, or how that person may submit a question about the use of a type of military equipment, and how the [Department/Office] will respond in a timely manner."
         }
       ],
-      "checked": "2026-12-27",
-      "notes": "It gives the coordinator the job of setting up a way to complain, but doesn't say what it is. The military equipment page does."
+      "checked": "2026-12-27"
     },
     {
       "element": "exigent_bypass_clause",
       "subject": {"id": "p708-2022"},
       "outcome": "met",
+      "facts": {"clause": "yes", "ordinance": "§ 9.56.040", "tell_within": 30},
       "evidence": [
         {
           "source": "2022-05-09-staff-policy",
@@ -39,8 +38,7 @@
         },
         {"source": "2022-05-23-ordinance-1458", "page": 150}
       ],
-      "checked": "2026-12-27",
-      "notes": "The ordinance has a clause like it, § 9.56.040. Both say the department must then tell the Council within 30 days."
+      "checked": "2026-12-27"
     },
     {
       "element": "open_ended_uses",

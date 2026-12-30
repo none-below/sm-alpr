@@ -27,9 +27,9 @@
       "element": "policy_manufacturer_description",
       "subject": {"type": "dji-avata"},
       "outcome": "incorrect",
+      "facts": {"describes": "dji-avata-2"},
       "evidence": [{"source": "2026-05-04-policy-709", "page": 59}],
-      "checked": "2026-12-25",
-      "notes": "The entry is for the Avata, but the description under it is for the Avata 2, a different model."
+      "checked": "2026-12-25"
     },
     {
       "element": "policy_authorized_uses",
@@ -49,7 +49,7 @@
       "element": "policy_training",
       "subject": {"type": "dji-avata"},
       "outcome": "met",
-      "facts": {"part_107": true},
+      "facts": {"own": "faa_license"},
       "evidence": [{"source": "2026-05-04-policy-709", "page": 60}],
       "checked": "2026-12-25"
     }

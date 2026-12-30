@@ -5,13 +5,12 @@
       "element": "report_use_summary",
       "subject": {"id": "report-2022"},
       "outcome": "met",
-      "facts": {"total": 14},
+      "facts": {"uses": 14, "outside": 13, "swat": 1, "whose": "not_said", "reasons": "given"},
       "evidence": [
         {"source": "2023-08-23-report-2022", "page": 1, "quote": "agencies were used 13 times to locate individuals associated with violent/armed crimes."},
         {"source": "2023-08-23-report-2022", "page": 8}
       ],
-      "checked": "2026-12-27",
-      "notes": "It gives a number and a reason. It doesn't say which agencies flew the 13, or what drones they used."
+      "checked": "2026-12-27"
     },
     {
       "element": "report_complaints",
@@ -26,23 +25,23 @@
       "element": "report_audits_violations",
       "subject": {"id": "report-2022"},
       "outcome": "met",
+      "facts": {"report": "followed", "policy_list": "swat_only"},
       "evidence": [
         {"source": "2023-08-23-report-2022", "page": 1, "quote": "Use of drones complied with South San Francisco Police Department Military Equipment Policy."},
         {"source": "2022-07-27-policy-709", "page": 12}
       ],
-      "checked": "2026-12-27",
-      "notes": "It says drone use followed the military equipment policy. The list in that policy has the regional SWAT team's drones and no other agency's."
+      "checked": "2026-12-27"
     },
     {
       "element": "no_complaints_no_channel",
       "subject": {"id": "report-2022"},
       "outcome": "not_met",
+      "facts": {"way": "page"},
       "evidence": [
         {"source": "2023-08-23-report-2022", "page": 1, "quote": "Summary of Complaints Received: None"},
         {"source": "2023-05-24-page"}
       ],
-      "checked": "2026-12-27",
-      "notes": "The military equipment page gives a way to raise concerns."
+      "checked": "2026-12-27"
     }
   ]
 }

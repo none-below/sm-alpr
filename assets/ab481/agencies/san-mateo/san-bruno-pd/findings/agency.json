@@ -11,26 +11,31 @@
     {
       "element": "policy_posted",
       "outcome": "met",
-      "facts": {"url": "https://www.sanbruno.ca.gov/2349/Use-of-Military-Equipment", "found": true, "complete": true, "lists": ["p-2026"]},
+      "facts": {
+        "url": "https://www.sanbruno.ca.gov/2349/Use-of-Military-Equipment",
+        "found": true,
+        "complete": true,
+        "lists": ["p-2026"],
+        "approved": "as_report"
+      },
+      "also": [{"about": "The file linked as the policy", "text": "is a different one, Policy 706, with no models or numbers"}],
       "evidence": [
         {"source": "2026-12-26-page-2349"},
         {"source": "2026-11-08-report-2026-posted", "page": 4},
         {"source": "2026-11-08-policy-706-posted", "page": 2},
         {"source": "2025-11-10-page-530"}
       ],
-      "checked": "2026-12-27",
-      "notes": "The page links the text the Council had on 12/8/2026, as “2026 Report”. The file it links as the policy is a different one, Policy 706, which has no models or numbers."
+      "checked": "2026-12-27"
     },
     {
       "element": "complaint_channel_published",
       "outcome": "met",
-      "facts": {"route": "email, phone or mail", "scope": "military equipment"},
+      "facts": {"where": "yearly_report", "ways": ["email", "phone", "mail"], "page": "missing"},
       "evidence": [
         {"source": "2026-11-08-report-2026-posted", "page": 2},
         {"source": "2026-12-26-page-2349"}
       ],
-      "checked": "2026-12-27",
-      "notes": "The 2026 report, linked from the page, gives an email address, a phone number and a mailing address for complaints about military equipment. The page itself doesn't. This is about whether a route is published; we don't test whether it works."
+      "checked": "2026-12-27"
     }
   ]
 }

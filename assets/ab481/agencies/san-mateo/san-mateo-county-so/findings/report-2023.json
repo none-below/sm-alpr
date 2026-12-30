@@ -5,7 +5,7 @@
       "element": "report_use_summary",
       "subject": {"id": "report-2023"},
       "outcome": "incorrect",
-      "facts": {"total": 46, "per_type": false},
+      "facts": {"uses": 46, "by_model": "no", "reasons": "together"},
       "evidence": [
         {
           "source": "2023-06-13-report-2023",
@@ -13,8 +13,7 @@
           "quote": "Unmanned Aerial Systems were deployed (46) times in the past year"
         }
       ],
-      "checked": "2026-12-25",
-      "notes": "One total for all the drones and a list of purposes, with no count for each purpose or model."
+      "checked": "2026-12-25"
     },
     {
       "element": "report_complaints",
@@ -40,12 +39,12 @@
       "element": "no_complaints_no_channel",
       "subject": {"id": "report-2023"},
       "outcome": "not_met",
+      "facts": {"way": ["report", "policy"]},
       "evidence": [
         {"source": "2023-06-13-report-2023", "page": 6, "quote": "Complaints/Concerns raised: None."},
         {"source": "2023-06-13-report-2023", "page": 1}
       ],
-      "checked": "2026-12-25",
-      "notes": "The report and the policy both gave a way to complain."
+      "checked": "2026-12-25"
     }
   ]
 }

@@ -5,16 +5,15 @@
       "element": "policy_compliance_mechanisms",
       "subject": {"id": "p-2025"},
       "outcome": "met",
-      "facts": {"overseer": "the City Council, through the yearly report", "independent": true, "sanctions_stated": "none"},
+      "facts": {"outside": "body", "penalty": "none"},
       "evidence": [{"source": "2025-11-07-policy-proposed-posted", "page": 2}],
-      "checked": "2026-12-27",
-      "notes": "It names the City Council, through the yearly report. It states no penalty for breaking the policy."
+      "checked": "2026-12-27"
     },
     {
       "element": "policy_public_complaints",
       "subject": {"id": "p-2025"},
       "outcome": "met",
-      "facts": {"submission": "email, phone or mail", "response_commitment": "“in a timely manner”"},
+      "facts": {"submission": "stated", "ways": ["email", "phone", "mail"], "response": "stated"},
       "evidence": [
         {"source": "2025-11-07-policy-proposed-posted", "page": 2, "quote": "militaryequipment@sanbruno.ca.gov"}
       ],
@@ -36,12 +35,12 @@
       "element": "exigent_bypass_clause",
       "subject": {"id": "p-2025"},
       "outcome": "not_met",
+      "facts": {"clause": "no", "ordinance": "§ 2.52.040", "tell_within": 30},
       "evidence": [
         {"source": "2025-11-07-policy-proposed-posted", "page": 2},
         {"source": "2022-04-26-ordinance-1909", "page": 335}
       ],
-      "checked": "2026-12-27",
-      "notes": "The policy itself has no such clause. The ordinance does, § 2.52.040."
+      "checked": "2026-12-27"
     }
   ]
 }

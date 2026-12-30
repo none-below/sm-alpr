@@ -5,7 +5,13 @@
       "element": "report_use_summary",
       "subject": {"id": "report-2025"},
       "outcome": "incorrect",
-      "facts": {"total": 66, "per_type": false},
+      "facts": {"uses": 66, "by_model": "no", "reasons": "together"},
+      "also": [
+        {
+          "about": "Its count for flash-bangs",
+          "text": "7 devices in two operations, the same in the 2023, 2024 and 2025 reports. That could be a coincidence."
+        }
+      ],
       "evidence": [
         {
           "source": "2025-08-12-report-2025",
@@ -28,8 +34,7 @@
           "quote": "(7) Devices were deployed during two different high-risk search warrant operations"
         }
       ],
-      "checked": "2026-12-25",
-      "notes": "One total for all the drones and a list of purposes, with no count for each purpose or model. The report's count for flash-bangs, 7 devices in two operations, is the same in the 2023, 2024 and 2025 reports. Matching counts could be a coincidence."
+      "checked": "2026-12-25"
     },
     {
       "element": "report_complaints",
@@ -55,12 +60,12 @@
       "element": "no_complaints_no_channel",
       "subject": {"id": "report-2025"},
       "outcome": "not_met",
+      "facts": {"way": ["report", "policy"]},
       "evidence": [
         {"source": "2025-08-12-report-2025", "page": 5, "quote": "Complaints/Concerns raised: None."},
         {"source": "2025-08-12-report-2025", "page": 1}
       ],
-      "checked": "2026-12-25",
-      "notes": "The report and the policy both gave a way to complain."
+      "checked": "2026-12-25"
     },
     {
       "element": "community_meeting",

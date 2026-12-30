@@ -55,6 +55,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 import ab481_findings as fnd  # noqa: E402
+import ab481_wording as wording  # noqa: E402
 
 AB481 = ROOT / "assets" / "ab481"
 REGISTRY = ROOT / "assets" / "agency_registry.json"
@@ -650,6 +651,13 @@ def check_agency(
                 c.err(f"{w}: element is not per_type; drop subject.type")
         if subj.get("type") and subj["type"] not in catalog:
             c.err(f"{w}: type {subj['type']!r} is not in the equipment catalog")
+
+        # What a person typed is facts the page has words for, and its table fits its status.
+        if not r.get("calculated") and "rows" not in r and not r.get("overrides"):
+            for problem in wording.fact_errors(r["element"], r["facts"]) if r.get("facts") else []:
+                c.err(f"{w}: {problem}")
+        if r.get("facts") and r.get("rows") and (problem := wording.disagrees(r)):
+            c.err(f"{w}: {problem}")
 
         cites(r.get("evidence"), w)
         refs(r.get("searches"), "searches", w)

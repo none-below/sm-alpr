@@ -5,14 +5,19 @@
       "element": "report_use_summary",
       "subject": {"id": "report-2025"},
       "outcome": "partial",
-      "facts": {"own": 0, "other_agencies": 16},
+      "facts": {
+        "own": "not_used",
+        "others": {"South San Francisco": 12, "San Bruno": 2, "Daly City": 2},
+        "training_counted": "left_out",
+        "by_model": "no",
+        "reasons": "together"
+      },
       "evidence": [
         {"source": "2026-10-12-report-2025", "page": 143, "quote": "The Pacifica PD UAS/Drones were not utilized in the field in 2025."},
         {"source": "2026-10-12-report-2025", "page": 143, "quote": "These incidents consisted of search and rescue efforts, suspect apprehension, crime documentation and tactical operations."},
         {"source": "2026-10-12-staff-annual-report", "page": 127}
       ],
-      "checked": "2026-12-26",
-      "notes": "It says the department's own two X10s weren't used in the field, and that it leaves training flights out. For other agencies' drones it gives one total per department, with the reasons listed together."
+      "checked": "2026-12-26"
     },
     {
       "element": "report_complaints",
@@ -36,6 +41,7 @@
       "element": "no_complaints_no_channel",
       "subject": {"id": "report-2025"},
       "outcome": "not_met",
+      "facts": {"way": "report"},
       "evidence": [
         {"source": "2026-10-12-report-2025", "page": 138, "quote": "The City did not receive any complaints regarding the use or acquisition of the equipment"},
         {
@@ -44,8 +50,7 @@
           "quote": "members of the public may register complaints or concerns or submit questions about the use of each specific type of Military Equipment in this policy by any of the following means"
         }
       ],
-      "checked": "2026-12-26",
-      "notes": "The report itself gives ways to complain."
+      "checked": "2026-12-26"
     },
     {
       "element": "report_each_model",

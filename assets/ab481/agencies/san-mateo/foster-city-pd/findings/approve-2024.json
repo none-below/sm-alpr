@@ -5,7 +5,7 @@
       "element": "approval_findings",
       "subject": {"id": "approve-2024"},
       "outcome": "met",
-      "facts": {"A": "made", "B": "made", "C": "not applicable (no purchase)", "D": "made"},
+      "facts": {"A": "made", "B": "made", "C": "not_needed", "D": "made"},
       "evidence": [
         {
           "source": "2024-04-15-staff-annual-report",
@@ -28,13 +28,13 @@
           "quote": "complied with applicable policies in effect at the time of the use"
         }
       ],
-      "checked": "2026-12-25",
-      "notes": "The Council also found that the department wasn't proposing to buy any equipment, so the one about cost didn't apply."
+      "checked": "2026-12-25"
     },
     {
       "element": "prior_use_finding_unsupported",
       "subject": {"id": "approve-2024"},
       "outcome": "not_met",
+      "facts": {"decision": "followed", "support": "no_use"},
       "evidence": [
         {
           "source": "2024-04-15-staff-annual-report",
@@ -47,8 +47,7 @@
           "quote": "Although the Department did not deploy any such equipment, nor did NCR SWAT"
         }
       ],
-      "checked": "2026-12-25",
-      "notes": "The staff report says neither the department nor NCR SWAT deployed any that year, so by its account there was no use to review."
+      "checked": "2026-12-25"
     }
   ]
 }

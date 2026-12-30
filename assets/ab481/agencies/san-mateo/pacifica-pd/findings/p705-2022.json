@@ -5,19 +5,18 @@
       "element": "policy_compliance_mechanisms",
       "subject": {"id": "p705-2022"},
       "outcome": "partial",
-      "facts": {"overseer": "a department member (coordinator); the Council receives the annual report", "independent": false, "sanctions_stated": "discipline under Policy 1010"},
+      "facts": {"outside": "gets_report", "inside": "coordinator", "penalty": "discipline"},
       "evidence": [
         {"source": "2022-04-25-ordinance-877", "page": 10, "quote": "policy are subject to investigation and discipline in accordance with Policy 1010"},
         {"source": "2022-04-25-ordinance-877", "page": 4}
       ],
-      "checked": "2026-12-26",
-      "notes": "It says violations can lead to discipline and names a coordinator inside the department. It names no one outside the department who checks."
+      "checked": "2026-12-26"
     },
     {
       "element": "policy_public_complaints",
       "subject": {"id": "p705-2022"},
       "outcome": "met",
-      "facts": {"submission": "stated", "response_commitment": "stated"},
+      "facts": {"submission": "stated", "response": "stated"},
       "evidence": [
         {
           "source": "2022-04-25-ordinance-877",
@@ -32,6 +31,7 @@
       "element": "exigent_bypass_clause",
       "subject": {"id": "p705-2022"},
       "outcome": "not_met",
+      "facts": {"clause": "no"},
       "evidence": [{"source": "2022-04-25-ordinance-877", "page": 9}],
       "checked": "2026-12-26"
     },
@@ -39,9 +39,9 @@
       "element": "open_ended_uses",
       "subject": {"id": "p705-2022"},
       "outcome": "not_applicable",
+      "facts": {"uses": "no_drones"},
       "evidence": [{"source": "2022-04-25-ordinance-877", "page": 4}],
-      "checked": "2026-12-26",
-      "notes": "It lists no drones, so it states no uses for them."
+      "checked": "2026-12-26"
     }
   ]
 }

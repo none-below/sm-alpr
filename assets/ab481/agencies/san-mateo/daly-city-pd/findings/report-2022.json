@@ -5,7 +5,7 @@
       "element": "report_use_summary",
       "subject": {"id": "report-2022"},
       "outcome": "met",
-      "facts": {"total": 1},
+      "facts": {"uses": 1, "reasons": "given"},
       "evidence": [
         {"source": "2023-05-22-report-2022", "page": 90, "quote": "The UAS/Drones were used one time to assist in the documentation and reconstruction of a traffic collision."}
       ],
@@ -33,12 +33,12 @@
       "element": "no_complaints_no_channel",
       "subject": {"id": "report-2022"},
       "outcome": "not_met",
+      "facts": {"way": "page"},
       "evidence": [
         {"source": "2023-05-22-report-2022", "page": 90, "quote": "The DCPD did not receive any complaints or concerns regarding this military equipment."},
         {"source": "2023-11-11-page-1101"}
       ],
-      "checked": "2026-12-27",
-      "notes": "The military equipment page gives ways to complain."
+      "checked": "2026-12-27"
     }
   ]
 }

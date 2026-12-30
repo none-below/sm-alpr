@@ -16,7 +16,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import ab481_findings as fnd  # noqa: E402
 import ab481_store as store  # noqa: E402
 import build_ab481_report as rep  # noqa: E402
-from ab481_wording import FLAGS, TABLES, WORDS, Names, say, worded  # noqa: E402
+from ab481_wording import FLAGS, TABLES, TYPED, WORDS, Names, disagrees, fact_errors, say, typed_lines, worded  # noqa: E402
 
 FIXTURE = ROOT / "tests" / "fixtures" / "ab481"
 CATALOG = {k: {"manufacturer": "Acme", "model": k.upper(), "kind": "aircraft"} for k in "abc"}
@@ -668,21 +668,64 @@ def test_every_finding_with_facts_to_word_gets_its_sentences():
 
 
 def test_a_status_says_what_its_rows_say():
-    """Yes has no gap, partly has some of each, no and incorrectly have only gaps, and unclear has
-    something unsettled. A flag that is raised is the one with a gap."""
+    """The store check holds every table to its status (ab481_wording.disagrees)."""
     seen = set()
     for folder, rec in store.load_with_findings().items():
         for r in rec["results"]:
-            if r["element"] not in TABLES or not r.get("facts"):
-                continue
-            by = {ok: [x["label"] for x in r["rows"] if x.get("ok") == ok] for ok in (True, False, "unclear")}
-            right, wrong, unclear, gaps, o = by[True], by[False], by["unclear"], r.get("gaps", []), r["outcome"]
-            seen.add(o)
-            o = {"met": "raised", "not_met": "clear"}[o] if r["element"] in FLAGS else o
-            assert {"met": right and not (wrong or gaps), "partial": (right or unclear) and wrong and gaps, "incorrect": wrong and gaps and not right,
-                    "not_met": wrong and gaps, "indeterminate": unclear and not (wrong or gaps), "not_found": not (right or wrong or gaps),
-                    "raised": wrong and gaps, "clear": not (wrong or gaps)}[o], (folder, fnd.result_key(r), r["rows"], gaps)
+            if r.get("facts") and r.get("rows"):
+                assert not disagrees(r), (folder, fnd.result_key(r), r["rows"], r.get("gaps"))
+                seen.add(r["outcome"])
     assert {"met", "partial", "incorrect", "indeterminate", "not_found"} <= seen
+
+
+@pytest.mark.parametrize("outcome,facts,fits", [
+    ("met", {"A": "made", "B": "made"}, True),
+    ("met", {"A": "made", "B": "not_made"}, False),
+    ("partial", {"A": "made", "B": "not_made"}, True),
+    ("partial", {"A": "not_made", "B": "not_made"}, False),
+    ("not_met", {"A": "not_made"}, True),
+    ("indeterminate", {"A": "unknown"}, True),
+    ("indeterminate", {"A": "made"}, False),
+])
+def test_a_status_its_table_does_not_fit(outcome, facts, fits):
+    r = worded({"element": "approval_findings", "outcome": outcome, "facts": facts}, Names({}, "City Council"))
+    assert bool(disagrees(r)) != fits
+
+
+def test_typed_facts_read_from_the_map():
+    names = Names({"a": "Acme A"}, "City Council")
+    rows, gaps = typed_lines("approval_findings", {"looked_in": ["ordinance", "minutes"], "ordinance_requires": "yes", "A": "not_made",
+                                                   "C": {"text": "decided out loud", "right": True}}, names)
+    assert [(x["label"], x["says"], x.get("ok")) for x in rows] == [
+        ("No reasonable alternative", "not decided", False), ("Cost effective", "decided out loud", True),
+        ("Where we looked", "the ordinance and the minutes", None), ("The ordinance itself", "says the City Council must decide these first", None)]
+    assert gaps == ["no decision on alternatives"]
+    # A use with no date leaves open whether it had to be on the list.
+    rows, gaps = typed_lines("collaboration_approved", {"listed": "own_only", "dates": "not_given"}, names)
+    assert ([x["ok"] for x in rows], gaps) == (["unclear", "unclear"], [])
+    assert typed_lines("collaboration_approved", {"before": 3}, names)[1] == ["3 before the vote"]
+    assert typed_lines("policy_manufacturer_description", {"describes": "a"}, names)[0][0]["says"] == "the Acme A"
+
+
+def test_a_typed_fact_needs_words_for_it():
+    assert not fact_errors("approval_findings", {"A": "made", "C": {"text": "x"}, "looked_in": ["minutes"], "section": "2"})
+    assert len(fact_errors("approval_findings", {"A": "maybe", "looked_in": ["attic"], "section": 2, "Z": "made"})) == 4
+    assert fact_errors("policy_approved", {"A": "made"})
+
+
+def test_the_map_of_facts():
+    """Every element in it is in the rubric, each fact has one way to be said, and what the law asks for
+    has a gap to name when it is missing."""
+    rubric = {e["id"]: e for e in store.load_rubric()["elements"]}
+    assert set(TYPED) <= set(rubric) and not set(TYPED) & {*WORDS, *TABLES}
+    assert {e for e, x in rubric.items() if x["tier"] == "flag"} == FLAGS
+    kinds = ("values", "count", "each", "day", "model", "models", "words", "hidden")
+    for el, facts in TYPED.items():
+        for key, spec in facts.items():
+            assert sum(k in spec for k in kinds) == 1 and ("label" in spec) != ("hidden" in spec), (el, key)
+            for x in [spec, *spec.get("values", {}).values()]:
+                assert x.get("ok") is False or "gap" not in x, (el, key)
+                assert set(x.get("unsettles", [])) <= set(facts), (el, key)
 
 
 # --- costs --------------------------------------------------------------------
@@ -899,26 +942,8 @@ def test_whether_a_vote_decided_on_each_model(says, named, want):
 SENTENCES_LEFT = {
     "acquisition_after_approval": 7,
     "approval_by_ordinance": 1,
-    "approval_findings": 17,
-    "collaboration_approved": 15,
-    "complaint_channel_published": 7,
-    "exigent_bypass_clause": 7,
-    "no_complaints_no_channel": 24,
-    "open_ended_uses": 3,
     "policy_approved": 4,
-    "policy_capabilities": 1,
-    "policy_compliance_mechanisms": 16,
-    "policy_legal_rules": 3,
-    "policy_manufacturer_description": 4,
-    "policy_posted": 7,
-    "policy_public_complaints": 7,
-    "policy_training": 5,
-    "policy_type_description": 2,
-    "prior_use_finding_unsupported": 16,
-    "report_audits_violations": 7,
-    "report_complaints": 4,
     "report_each_model": 2,
-    "report_use_summary": 27,
     "use_within_approval": 2,
 }
 

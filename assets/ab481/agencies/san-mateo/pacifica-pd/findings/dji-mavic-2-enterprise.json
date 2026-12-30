@@ -55,12 +55,11 @@
       "element": "policy_training",
       "subject": {"type": "dji-mavic-2-enterprise"},
       "outcome": "partial",
-      "facts": {"part_107": false},
+      "facts": {"own": "none_theirs", "their_pilots": "not_said"},
       "evidence": [
         {"source": "2025-10-27-policy-705", "page": 127, "quote": "None. Equipment owned, maintained, and operated by San Bruno PD."}
       ],
-      "checked": "2026-12-26",
-      "notes": "It says training isn't needed because another agency runs these drones. It doesn't say what training that agency's pilots have."
+      "checked": "2026-12-26"
     }
   ]
 }

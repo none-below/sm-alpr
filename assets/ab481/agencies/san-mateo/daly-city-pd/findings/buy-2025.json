@@ -5,13 +5,12 @@
       "element": "approval_findings",
       "subject": {"id": "buy-2025"},
       "outcome": "indeterminate",
-      "facts": {"A": "unknown", "B": "unknown", "C": "unknown", "D": "unknown"},
+      "facts": {"A": "unknown", "B": "unknown", "C": "unknown", "D": "unknown", "found_in": "title_only", "asked": "no"},
       "evidence": [
         {"source": "2025-06-23-minutes", "page": 4},
         {"source": "2025-06-23-staff-axon", "page": 185}
       ],
-      "checked": "2026-12-27",
-      "notes": "The staff report doesn't ask the Council to decide these points. We have only the resolution's title, from the minutes, and not its text."
+      "checked": "2026-12-27"
     }
   ]
 }

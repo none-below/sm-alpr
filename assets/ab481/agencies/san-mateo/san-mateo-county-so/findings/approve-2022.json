@@ -5,7 +5,14 @@
       "element": "approval_findings",
       "subject": {"id": "approve-2022"},
       "outcome": "met",
-      "facts": {"A": "made", "B": "made", "C": "made, though nothing was being bought", "D": "made"},
+      "facts": {
+        "A": "made",
+        "B": "made",
+        "C": {"text": "decided, though it says nothing was being bought", "right": true},
+        "D": "made",
+        "found_in": "ordinance",
+        "section": "2"
+      },
       "evidence": [
         {
           "source": "2022-05-03-ordinance-4865",
@@ -28,13 +35,13 @@
           "quote": "the prior “military equipment” use complied with the policies that were in effect at the time as evidenced by the memorandum accompanying this ordinance"
         }
       ],
-      "checked": "2026-12-25",
-      "notes": "Section 2 of the ordinance adopts these recitals as the Board's findings."
+      "checked": "2026-12-25"
     },
     {
       "element": "prior_use_finding_unsupported",
       "subject": {"id": "approve-2022"},
       "outcome": "met",
+      "facts": {"decision": "followed", "support": "what_would_happen", "count": "none"},
       "evidence": [
         {
           "source": "2022-04-19-staff-policy",
@@ -46,8 +53,7 @@
           "quote": "as evidenced by the memorandum accompanying this ordinance"
         }
       ],
-      "checked": "2026-12-25",
-      "notes": "The ordinance rests this finding on the staff memo. The memo says what would have happened if a use had broken policy. It gives no count of uses and names no audit or review."
+      "checked": "2026-12-25"
     }
   ]
 }

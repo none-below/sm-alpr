@@ -5,7 +5,7 @@
       "element": "approval_findings",
       "subject": {"id": "approve-2022"},
       "outcome": "met",
-      "facts": {"A": "made", "B": "made", "C": "made", "D": "not applicable (first approval; it says there was no earlier policy)"},
+      "facts": {"A": "made", "B": "made", "C": "made", "D": "not_needed"},
       "evidence": [
         {"source": "2022-04-25-ordinance-877", "page": 1, "quote": "necessary, because there are no reasonable alternatives that can achieve the same objectives of officer and civilian safety"},
         {"source": "2022-04-25-ordinance-877", "page": 1, "quote": "will safeguard the public’s welfare, safety, civil rights, and civil liberties"},
@@ -18,11 +18,11 @@
       "element": "prior_use_finding_unsupported",
       "subject": {"id": "approve-2022"},
       "outcome": "not_met",
+      "facts": {"decision": "no_policy"},
       "evidence": [
         {"source": "2022-04-25-ordinance-877", "page": 1, "quote": "no prior military use policy has existed in the City of Pacifica"}
       ],
-      "checked": "2026-12-26",
-      "notes": "The Council made no finding about earlier use. It said there had been no policy."
+      "checked": "2026-12-26"
     }
   ]
 }

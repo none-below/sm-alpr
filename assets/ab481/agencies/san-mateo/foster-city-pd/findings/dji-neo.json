@@ -5,17 +5,17 @@
       "element": "policy_type_description",
       "subject": {"type": "dji-neo"},
       "outcome": "partial",
+      "facts": {"on_page": "cut_off", "hidden_text": "name_number_price"},
       "evidence": [{"source": "2026-05-04-policy-709", "page": 59}],
-      "checked": "2026-12-25",
-      "notes": "The page stops before this model. Its name, number and price are only in the file's hidden text."
+      "checked": "2026-12-25"
     },
     {
       "element": "policy_capabilities",
       "subject": {"type": "dji-neo"},
       "outcome": "partial",
+      "facts": {"on_page": "cut_off", "general": "yes"},
       "evidence": [{"source": "2026-05-04-policy-709", "page": 59}],
-      "checked": "2026-12-25",
-      "notes": "Only the general text for all drones. The page stops before this model."
+      "checked": "2026-12-25"
     },
     {
       "element": "policy_lifespan",
@@ -29,9 +29,9 @@
       "element": "policy_manufacturer_description",
       "subject": {"type": "dji-neo"},
       "outcome": "not_met",
+      "facts": {"on_page": "cut_off", "hidden_text": "none"},
       "evidence": [{"source": "2026-05-04-policy-709", "page": 59}],
-      "checked": "2026-12-25",
-      "notes": "The page stops before this model, and the file's hidden text has no description of it."
+      "checked": "2026-12-25"
     },
     {
       "element": "policy_authorized_uses",
@@ -51,7 +51,7 @@
       "element": "policy_training",
       "subject": {"type": "dji-neo"},
       "outcome": "met",
-      "facts": {"part_107": true},
+      "facts": {"own": "faa_license"},
       "evidence": [{"source": "2026-05-04-policy-709", "page": 60}],
       "checked": "2026-12-25"
     }

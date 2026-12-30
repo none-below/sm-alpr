@@ -5,6 +5,7 @@
       "element": "report_use_summary",
       "subject": {"id": "report-2022"},
       "outcome": "incorrect",
+      "facts": {"counted": "no", "reasons": "as_policy"},
       "evidence": [
         {
           "source": "2023-05-23-report-2022",
@@ -17,8 +18,7 @@
           "quote": "Uses may include but are not limited to: search and rescue; suspect apprehension; crime scene documentation; tactical operations; scene security; hazard monitoring, identification and mitigation; response to emergency calls; crisis communications; legally authorized surveillance."
         }
       ],
-      "checked": "2026-12-27",
-      "notes": "It lists nine reasons for using drones, with no number of uses. The nine are the same, in the same order, as the uses the policy allows."
+      "checked": "2026-12-27"
     },
     {
       "element": "report_complaints",
@@ -42,12 +42,12 @@
       "element": "no_complaints_no_channel",
       "subject": {"id": "report-2022"},
       "outcome": "not_met",
+      "facts": {"way": "policy"},
       "evidence": [
         {"source": "2023-05-23-report-2022", "page": 331, "quote": "Summary of Complaints/Concerns: None received"},
         {"source": "2022-03-01-staff-policy", "page": 146}
       ],
-      "checked": "2026-12-27",
-      "notes": "The policy gives ways to complain."
+      "checked": "2026-12-27"
     }
   ]
 }

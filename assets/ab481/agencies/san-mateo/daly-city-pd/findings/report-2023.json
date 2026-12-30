@@ -5,12 +5,11 @@
       "element": "report_use_summary",
       "subject": {"id": "report-2023"},
       "outcome": "incorrect",
-      "facts": {"training": 385, "operational": 88},
+      "facts": {"uses": 88, "training": 385, "by_model": "no", "reasons": "together"},
       "evidence": [
         {"source": "2024-06-24-report-2023", "page": 106, "quote": "In total there were 385 training or pre-shift inspection flights, and there were 88 operational flight missions."}
       ],
-      "checked": "2026-12-27",
-      "notes": "It gives one total for operational flights by all three models, and lists the reasons together with no count for each."
+      "checked": "2026-12-27"
     },
     {
       "element": "report_complaints",
@@ -34,12 +33,12 @@
       "element": "no_complaints_no_channel",
       "subject": {"id": "report-2023"},
       "outcome": "not_met",
+      "facts": {"way": "page"},
       "evidence": [
         {"source": "2024-06-24-report-2023", "page": 106, "quote": "Daly City PD did not receive any complaints or concerns regarding this item."},
         {"source": "2024-05-13-page-1101"}
       ],
-      "checked": "2026-12-27",
-      "notes": "The military equipment page gives ways to complain."
+      "checked": "2026-12-27"
     },
     {
       "element": "community_meeting",
