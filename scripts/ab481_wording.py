@@ -7,7 +7,8 @@ The one place that turns AB 481 facts into sentences for the page.
 A finding holds facts: numbers, dates, model ids. WORDS maps a rubric element to the
 function that says them, and say() writes a finding's `notes` from its `facts` on every
 build. So a new document changes the numbers and the sentence follows, and wording can be
-changed here for every agency at once. Nothing written here is stored.
+changed here for every agency at once. Nothing written here is stored. TABLES does the same
+for findings that need no sentences: rows, and the gaps counted from them.
 
 A function gets the finding's facts and a Names, and returns plain sentences. It may only
 use what the facts hold. If a sentence needs something more, add it to the facts.
@@ -150,101 +151,98 @@ def cost(c: dict) -> str:
     return ("about " if c.get("about") else "") + money(c["amount"])
 
 
-def _new_drones(c: dict) -> str:
-    many = c.get("count")
-    return f"{many or ''} new drone{'' if many == 1 else 's'}".strip() + (f", on a {c['years']}-year contract" if c.get("years") else "")
+def _row(label: str, says: str, ok: bool | None = None) -> dict:
+    """One line of a finding's table. ok: whether that is what the law asks for, None for a figure to compare with."""
+    return {"label": label, "says": says, **({} if ok is None else {"ok": ok})}
 
 
-def _contract(c: dict) -> str:
-    each = f"{money(c['each_year'])} a year"
-    paid = f"{money(c['first'])} the first year and {money(c['each_year'])} each year after" if c.get("first") else each
-    if c.get("also"):
-        return f"The contract of {us_date(c['date'])} costs {paid} for drones and {c['also']}."
-    return f"The drone contract of {us_date(c['date'])} costs {paid}."
+def _for_drones(c: dict) -> str:
+    """" for 2 drones, on a 5-year contract"."""
+    return (f" for {drones(c['count'])}" if c.get("count") else "") + (f", on a {c['years']}-year contract" if c.get("years") else "")
 
 
-def policy_cost(f: dict, names: Names) -> str:
-    price, yearly = f.get("price"), f.get("yearly")
-    theirs = ", because another agency owns it" if f.get("theirs") else ""
-    if price and yearly and price["how"] == yearly["how"] == "none":
-        return f"It says there is no cost{theirs}."
-    out = []
-    if price and yearly and price["how"] == yearly["how"] == "together" and not price.get("types"):
-        out.append(f"It gives {cost(price)} to start and {cost(yearly)} a year for all the drones together, and nothing for each model.")
-        price = yearly = None
-    elif not price:
-        out.append("It gives no price.")
-    elif price["how"] == "hidden":
-        out.append("Its price is only in the file's hidden text, not on the page.")
-    elif price["how"] == "together":
-        out.append(f"It gives one price, {cost(price)}, for the {series(map(names.model, price['types']))} together.")
-    elif price.get("each"):
-        out.append("It gives a price for each model.")
-    elif price["how"] == "alone":
-        out.append(f"It gives {cost(price)} for {_new_drones(price)}." if price["for"] in ("buy", "plan") and price.get("count")
-                   else f"It gives {cost(price)} to start." if price.get("about") else f"It gives a price of {cost(price)}.")
-    together = f"one figure for {'several' if (yearly or {}).get('types') else 'all the'} drones together, "
-    if yearly and yearly["how"] in ("alone", "together"):
-        out.append(f"For the yearly cost it gives {together if yearly['how'] == 'together' else ''}"
-                   f"{cost(yearly)}{', for ' + yearly['covers'] if yearly.get('covers') else ''}.")
-    elif yearly:
-        out.append(f"It says there is no yearly cost{theirs}." if yearly["how"] == "none" else "It says the yearly cost is still to be worked out.")
-    elif not out[0].endswith("each model."):
-        out.append("It gives no yearly cost.")
-    if later := f.get("later"):
-        out.append(f"The report {'titled' if later.get('titled') else 'for'} {later.get('titled') or later['year']} puts the year's cost at "
-                   f"{cost(later)}{', for ' + drones(later['drones']) if later.get('drones') else ''}.")
-    if f.get("contract"):
-        out.append(_contract(f["contract"]))
-    return " ".join(out)
+def _contract(c: dict) -> dict:
+    paid = f"{money(c['first'])} the first year, then {money(c['each_year'])} a year" if c.get("first") else f"{money(c['each_year'])} a year"
+    return _row(f"Contract of {us_date(c['date'])}", paid + (f", for drones and {c['also']}" if c.get("also") else ""))
 
 
-def report_cost(f: dict, names: Names) -> str:
-    if f.get("theirs"):
-        return "It gives no cost, because another agency owns and runs these drones."
-    out, y = [], f.get("yearly")
-    if y and "amount" in y:
-        text = f"It gives one total for the year, {cost(y)}" if y["for"] == "total" else \
-            f"It gives {cost(y)} a year to run {'all the drones together' if y['how'] == 'together' else 'its drones'}"
-        if y["for"] == "total":
-            text += f", for {y['covers']}" if y.get("covers") else ", and doesn't say what that covers"
-        out.append(text + ".")
-        if same := f.get("same_as"):
-            when = f", when it counted {drones(same['then'])} and not {same['now']}" if same.get("then") else ""
-            out.append(f"That is the same as in the {same['policy']} policy." if "policy" in same
-                       else f"That is the same as in the report before it{when}.")
+NOT_GIVEN, TO_COME, OTHERS_OWN = "not given", "still to be worked out", "none, another agency owns it"
+
+
+def policy_cost(f: dict, names: Names) -> tuple[list[dict], list[str]]:
+    price, yearly, rows, gaps = f.get("price"), f.get("yearly"), [], []
+    how = price["how"] if price else None
+    if how == "none":
+        rows.append(_row("Price", OTHERS_OWN if f.get("theirs") else "none", True))
+    elif how == "alone":
+        rows.append(_row("Price", "one for each model" if price.get("each") else cost(price) + _for_drones(price), True))
     else:
-        out.append("It gives no yearly cost." if not y else "It says there is no yearly cost." if y["given"] == "none"
-                   else "It says the yearly cost is still to be worked out.")
-    buy, plan, training, staff = (f.get(k, {}) for k in ("buy", "plan", "training", "staff"))
-    paid = [f"{cost(buy)} for {_new_drones(buy)}"] if buy.get("amount") else []
-    paid += [f"{cost(training)} for training"] if "amount" in training else []
-    if paid:
-        out.append(f"It gives {series(paid)}.")
-    if "amount" in plan:
-        out.append(f"It expects to spend {cost(plan)} on {_new_drones(plan)}.")
-    elif plan:
-        out.append("It says the price of new drones is still to come.")
-    whose = {}
-    for o in f.get("others", []):
-        whose.setdefault("the copy on the agency's website" if o["kind"] == "annual_report" else "the staff report with it", []).append(o)
-    for who, rows in whose.items():
-        if said := [f"{cost(o)} for {'the drones' if o['for'] in ('buy', 'plan') else o['for']}" for o in rows if o["for"] != "funds"]:
-            out.append(f"{who[0].upper()}{who[1:]} says {series(said)}.")
-        if other := [o["from"] for o in rows if o["for"] == "funds"]:
-            out.append(f"It says the money comes from {series(f['funds'])}, and {who} says {series(other)}.")
-    if staff.get("only"):
-        out.append(f"For staff it gives only {cost(staff)}, for {staff['only']}.")
-    if training.get("given") == "unpriced":
-        out.append("It calls for training and gives no cost for it.")
-    said = {k for k, c in (("staff", staff), ("training", training)) if c}
-    if left := [k for k in f["missing"] if k != "funds" and k not in said]:
-        out.append(f"It gives no {series(left, 'or')} cost.")
-    if "funds" in f["missing"]:
-        out.append("It doesn't say where the money for next year will come from.")
+        whose = f"the {series(map(names.model, price['types']))}" if price and price.get("types") else "all the drones"
+        rows.append(_row("Price", NOT_GIVEN if not price else "only in the file's hidden text" if how == "hidden" else f"{cost(price)} for {whose} together", False))
+        gaps.append("no price" if not price else "price not on the page" if how == "hidden" else "no price for each model")
+    how = yearly["how"] if yearly else None
+    if how == "none":
+        rows.append(_row("Each year", OTHERS_OWN if f.get("theirs") else "none", True))
+    elif how in ("alone", "together"):
+        whose = "" if how == "alone" else f" for {'several' if yearly.get('types') else 'all the'} drones together"
+        rows.append(_row("Each year", cost(yearly) + whose + (f", for {yearly['covers']}" if yearly.get("covers") and not whose
+                                                              else f" ({yearly['covers']})" if yearly.get("covers") else ""), how == "alone"))
+        gaps += [] if how == "alone" else ["no yearly cost for each model"]
+    else:
+        rows.append(_row("Each year", TO_COME if how == "tbd" else NOT_GIVEN, False))
+        gaps.append("no yearly cost")
+    if later := f.get("later"):
+        rows.append(_row(f"Report {'titled' if later.get('titled') else 'for'} {later.get('titled') or later['year']}",
+                         f"{cost(later)} for the year{', for ' + drones(later['drones']) if later.get('drones') else ''}"))
     if f.get("contract"):
-        out.append(_contract(f["contract"]))
-    return " ".join(out)
+        rows.append(_contract(f["contract"]))
+    return rows, gaps
+
+
+def report_cost(f: dict, names: Names) -> tuple[list[dict], list[str]]:
+    if f.get("theirs"):
+        return [_row("Cost for the year", OTHERS_OWN, True)], []
+    rows, gaps, y = [], [], f.get("yearly")
+    # What a second copy, or the staff report with it, says instead.
+    also = {}
+    for o in f.get("others", []):
+        who = "the copy on the agency's website" if o["kind"] == "annual_report" else "the staff report with it"
+        also.setdefault(o["for"], []).append(f"{who} says {o['from'] if o['for'] == 'funds' else cost(o)}")
+
+    def said(k, text):
+        return "; ".join([text, *also.get(k, [])])
+    whole = bool(y and y["for"] == "total" and not y.get("covers"))  # one total, and no word on what's in it
+    if y and "amount" in y:
+        together = y["how"] == "together"
+        text = cost(y) + (" for all the drones together" if together else "") + (f" ({y['covers']})" if y.get("covers") else "")
+        if same := f.get("same_as"):
+            text += f", the same as in the {same['policy']} policy" if "policy" in same else ", the same as the year before" + \
+                (f", when it had {same['then']} and not {same['now']}" if same.get("then") else "")
+        rows.append(_row("Cost for the year" if y["for"] == "total" else "To run them", text, not together))
+        gaps += ["no cost for each model"] if together else []
+        gaps += ["no word on what the total covers"] if whole else []
+    else:
+        none = bool(y and y["given"] == "none")
+        rows.append(_row("To run them", "none" if none else TO_COME if y else NOT_GIVEN, None if none else False))
+        gaps += [] if none else ["no yearly cost"]
+    for k in ("staff", "training"):
+        c, lacks = f.get(k, {}), k in f["missing"]
+        if whole and not c:
+            continue
+        text = "required, no cost given" if c.get("given") == "unpriced" else NOT_GIVEN if "amount" not in c else \
+            cost(c) + (f", for {c['only']} only" if c.get("only") else "")
+        rows.append(_row(k.capitalize(), said(k, text), not lacks))
+        gaps += [f"no {k} cost"] if lacks else []
+    if buy := f.get("buy"):
+        rows.append(_row("New drones", said("buy", cost(buy) + _for_drones(buy))))
+    if plan := f.get("plan"):
+        rows.append(_row("New drones planned", said("plan", cost(plan) + _for_drones(plan) if "amount" in plan else "price still to come")))
+    funds = "funds" not in f["missing"]
+    rows.append(_row("Next year's money", said("funds", "from " + series(f["funds"]) if funds else "source not given"), funds))
+    gaps += [] if funds else ["no source for next year's money"]
+    if f.get("contract"):
+        rows.append(_contract(f["contract"]))
+    return rows, gaps
 
 
 # --- how many more -------------------------------------------------------------
@@ -359,9 +357,14 @@ WORDS = {
     "report_on_time": on_time,
     "renewal_vote": renewal,
     "renewal_per_type_determination": each_type,
+    "report_count_mismatch": count_mismatch,
+}
+
+# Findings the page shows as a table: what the law asks for, and what the document gives. The
+# function returns the rows and a short name for each gap, so "partly" can say how many there are.
+TABLES = {
     "policy_fiscal_impact": policy_cost,
     "report_costs": report_cost,
-    "report_count_mismatch": count_mismatch,
 }
 
 
@@ -371,6 +374,11 @@ def say(r: dict, names: Names) -> str:
 
 
 def worded(r: dict, names: Names) -> dict:
-    """The finding with `notes` written from its facts. One with a typed note keeps it."""
-    text = "" if r.get("notes") else say(r, names)
+    """The finding with its `rows` and `gaps`, or its `notes`, written from its facts. One with a typed note keeps it."""
+    if r.get("notes") or not r.get("facts"):
+        return r
+    if r["element"] in TABLES:
+        rows, gaps = TABLES[r["element"]](r["facts"], names)
+        return {**r, "rows": rows, **({"gaps": gaps} if gaps else {})}
+    text = say(r, names)
     return {**r, "notes": text} if text else r

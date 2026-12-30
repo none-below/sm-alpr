@@ -593,8 +593,17 @@
         has("theirs") ? (o.theirs ? cell(o, "theirs", o.theirs.n, cite(o.theirs.cite, fmt(o.theirs.date))) : "<td></td>") : ""}</tr>`).join("")}</tbody></table>`;
   }
 
+  // What the law asks for beside what the document gives, one row each (ab481_wording.py TABLES).
+  function rowsTable(r, caption) {
+    if (!r || !r.rows) return "";
+    return `<table class="nums asked">${caption ? `<caption>${esc(caption)}</caption>` : ""}<tbody>${r.rows.map((x) =>
+      `<tr><td>${x.ok == null ? "" : dot(x.ok ? ["green", "✓"] : ["red", "✕"])}</td><td>${esc(x.label)}</td><td>${esc(x.says)}</td></tr>`).join("")}</tbody></table>`;
+  }
+  // "Partly" says how many gaps there are, when they can be counted.
+  const counted = (o, r) => (r.outcome === "partial" && r.gaps ? [o[0], o[1], `${o[2]}, ${plural(r.gaps.length, "gap")}`] : o);
+
   function finding(el, rs) {
-    const r = rs[0], o = outcomeOf(el, r.outcome);
+    const r = rs[0], o = counted(outcomeOf(el, r.outcome), r);
     const who = rs.map(subjectName).filter(Boolean).join("; ");
     // Evidence every subject shares is listed once; the rest names its subject.
     const cites = new Map();
@@ -612,7 +621,7 @@
       return `<div class="sub">See the search <a href="#s-${esc(id)}">${esc(s.looking_for)}</a>.${cav}</div>`;
     }).join("");
     const read = r.calculated ? "" : ' <span class="tag">our reading</span>';
-    return `<div class="finding">${res(o)}${who ? ` <span class="who">${esc(who)}</span>` : ""}${read}${r.overrides ? `<p>${note(r.overrides)}</p>` : ""}${r.notes ? `<p>${note(r.notes)}</p>` : ""}${rs.map((x) => ownersTable(x, rs.length > 1 ? subjectName(x) : "")).join("")}${ev ? `<ul>${ev}</ul>` : ""}${looked}</div>`;
+    return `<div class="finding">${res(o)}${who ? ` <span class="who">${esc(who)}</span>` : ""}${read}${r.overrides ? `<p>${note(r.overrides)}</p>` : ""}${r.notes ? `<p>${note(r.notes)}</p>` : ""}${rowsTable(r)}${rs.map((x) => ownersTable(x, rs.length > 1 ? subjectName(x) : "")).join("")}${ev ? `<ul>${ev}</ul>` : ""}${looked}</div>`;
   }
 
   function elementBlock(el, rs) {
@@ -621,7 +630,7 @@
     const order = ["not_met", "not_found", "incorrect", "partial", "indeterminate", "met", "not_applicable"];
     const groups = new Map();
     rs.slice().sort((a, b) => order.indexOf(a.outcome) - order.indexOf(b.outcome)).forEach((r) => {
-      const k = JSON.stringify([r.outcome, r.calculated, r.overrides, r.notes, r.searches, r.notes ? 0 : r.evidence]);
+      const k = JSON.stringify([r.outcome, r.calculated, r.overrides, r.notes, r.rows, r.searches, r.notes || r.rows ? 0 : r.evidence]);
       groups.set(k, [...(groups.get(k) || []), r]);
     });
     // One the question doesn't apply to doesn't mix the answer.
@@ -862,27 +871,31 @@
     const groups = new Map();
     bad.slice().sort((a, b) => order.indexOf(a.outcome) - order.indexOf(b.outcome)).forEach((r) => {
       const said = (r.evidence || []).find((c) => c.quote);
-      const text = r.notes ? note(r.notes) : said ? `It says <q>${esc(said.quote.replace(/[.,;]$/, ""))}</q>.` : r.outcome === "not_found" ? "We looked and found no record of it." : "";
+      const text = r.notes ? note(r.notes) : r.gaps ? `${esc(cap(r.gaps.join(", ")))}.` : said ? `It says <q>${esc(said.quote.replace(/[.,;]$/, ""))}</q>.` : r.outcome === "not_found" ? "We looked and found no record of it." : "";
       const k = JSON.stringify([r.outcome, text]);
-      groups.set(k, { o: r.outcome, text, rs: [...((groups.get(k) || {}).rs || []), r] });
+      groups.set(k, { o: r.outcome, chip: counted(lawWord(el, r.outcome), r), text, rs: [...((groups.get(k) || {}).rs || []), r] });
     });
     let last = "";
     const tabled = bad.filter((r) => r.facts && r.facts.owners).pop();
+    // The figures: once if every finding here has the same ones, else the newest report's.
+    const tables = bad.filter((r) => r.rows), latest = tables[tables.length - 1];
+    const same = tables.every((r) => JSON.stringify(r.rows) === JSON.stringify(latest.rows));
+    const figures = (of) => (!of.includes(latest) ? "" : same ? rowsTable(latest) : latest.subject.id ? rowsTable(latest, of.length > 1 ? subjectName(latest) : "") : "");
     // Three notes at most. The rest are named, with the evidence one click away.
     const shown = [...groups.values()], rest = shown.length > 4 ? shown.splice(3) : [];
     const lines = shown.map((g) => {
       const seen = new Set(), cites = g.rs.flatMap((r) => r.evidence || []).map((c) => cite(c)).filter((h) => h && !seen.has(h) && seen.add(h)).slice(0, 2);
       if (!cites.length) cites.push(...[...new Set(g.rs.flatMap((r) => r.searches || []))].map((s) => `<a href="${esc(viewUrl())}#s-${esc(s)}">where we looked</a>`));
       const name = subjects(g.rs), text = g.rs.length > 1 ? g.text.replace("doesn&#39;t list this model.", "doesn&#39;t list these models.") : g.text;
-      const label = g.o === last ? "" : `${chip(lawWord(el, g.o))} `;
-      last = g.o;
+      const label = g.chip[2] === last ? "" : `${chip(g.chip)} `;
+      last = g.chip[2];
       const newest = g.rs.find((r) => r === tabled);
-      return `<p>${label}${name ? `<strong>${esc(name)}.</strong> ` : ""}${text}${cites.length ? ` <span class="src">(${cites.join("; ")})</span>` : ""}</p>${ownersTable(newest, g.rs.length > 1 && newest ? subjectName(newest) : "")}`;
+      return `<p>${label}${name ? `<strong>${esc(name)}.</strong> ` : ""}${text}${cites.length ? ` <span class="src">(${cites.join("; ")})</span>` : ""}</p>${ownersTable(newest, g.rs.length > 1 && newest ? subjectName(newest) : "")}${figures(g.rs)}`;
     });
     for (const o of new Set(rest.map((g) => g.o))) {
       const more = subjects(rest.filter((g) => g.o === o).flatMap((g) => g.rs));
-      lines.push(`<p>${o === last ? "" : `${chip(lawWord(el, o))} `}<strong>${esc(more)}.</strong> The reasons are in <a href="${esc(viewUrl())}#el-${esc(id)}">the full report</a>.</p>`);
-      last = o;
+      lines.push(`<p>${lawWord(el, o)[2] === last ? "" : `${chip(lawWord(el, o))} `}<strong>${esc(more)}.</strong> The reasons are in <a href="${esc(viewUrl())}#el-${esc(id)}">the full report</a>.</p>`);
+      last = lawWord(el, o)[2];
     }
     if (!bad.length) {
       const met = rs.find((r) => r.outcome === "met" || (el.tier === "flag" && r.outcome === "not_met")) || rs[0];

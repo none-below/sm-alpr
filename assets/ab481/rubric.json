@@ -1283,7 +1283,7 @@
       "evidence": [
         "annual_report"
       ],
-      "test": "A per-type total and the funding source. A total that leaves out personnel, or gives no funding source, is partial. Figures for all the drones together, with no funding source either, are incorrect. A license fee alone doesn't count as personnel. Calculated from the report's `costs` and `funds`. The page shows the figures, and beside them what a contract on file costs that year.",
+      "test": "A per-type total and the funding source. A total that leaves out personnel, or gives no funding source, is partial. One figure for all the drones together is incorrect if the report gives no funding source, training cost or staff cost either. A license fee alone doesn't count as personnel. Calculated from the report's `costs` and `funds`. The page shows the figures, and beside them what a contract on file costs that year.",
       "automation": "assisted",
       "decisions": [
         "type_is_model"

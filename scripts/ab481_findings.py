@@ -1065,8 +1065,8 @@ def yearly_costs(r: dict, rec: dict, catalog: dict) -> tuple[str, dict, list[dic
     # A price it paid once, or hopes to pay, isn't a cost for the year.
     given = bool(y and y.get("given") != "tbd") or any(first[k] and "amount" in first[k] for k in ("buy", "training", "staff"))
     full = not facts["missing"] and not whole and facts.get("yearly", {}).get("how") == "alone"
-    # One figure for everything, and no funding source either: no part is what the law asks for.
-    lumped = facts.get("yearly", {}).get("how") == "together" and not funds
+    # One figure for everything and nothing else the law asks for: no part of it is right.
+    lumped = facts.get("yearly", {}).get("how") == "together" and not (funds or priced("training") or priced("staff"))
     return "met" if full else "incorrect" if lumped else "partial" if given else "not_met", facts, plain_cites(cites)
 
 

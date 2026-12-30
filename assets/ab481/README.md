@@ -300,8 +300,10 @@ when the law took effect, are left out.
 the page shows is written from them on every build by `scripts/ab481_wording.py`, whose `WORDS` map
 has one function per rubric element. So a new document changes the numbers and the sentence follows,
 and one edit there rewords every agency. A function may only say what the facts hold: if a sentence
-needs more, record it in the document it comes from and add it to the facts. Don't type `notes` in a
-new finding. Some older ones still have them, and `SENTENCES_LEFT` in `tests/test_ab481_findings.py`
+needs more, record it in the document it comes from and add it to the facts. Where a
+finding is a set of parts the law asks for, use `TABLES` in the same file instead of a sentence: it
+returns one row per part and a short name for each gap, and "partly" says how many gaps there are.
+Don't type `notes` in a new finding. Some older ones still have them, and `SENTENCES_LEFT` in `tests/test_ab481_findings.py`
 caps how many for each element. When you convert some, lower the cap. It never goes up.
 
 **One agency's record can answer another's.** A report that lists a neighbor's drones is compared with

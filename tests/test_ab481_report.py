@@ -518,7 +518,7 @@ def test_every_margin_note_has_something_to_say(built):
                 continue
             if (r["outcome"] == "met") != (tier[r["element"]] == "flag"):
                 continue
-            assert r.get("notes") or any(c.get("quote") for c in r.get("evidence", [])) or r["outcome"] == "not_found", (key, r["element"], r.get("subject"))
+            assert r.get("notes") or r.get("gaps") or any(c.get("quote") for c in r.get("evidence", [])) or r["outcome"] == "not_found", (key, r["element"], r.get("subject"))
 
 
 def test_which_models_the_posted_policy_covers(built):

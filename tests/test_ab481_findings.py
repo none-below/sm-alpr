@@ -16,7 +16,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import ab481_findings as fnd  # noqa: E402
 import ab481_store as store  # noqa: E402
 import build_ab481_report as rep  # noqa: E402
-from ab481_wording import WORDS, Names, say  # noqa: E402
+from ab481_wording import TABLES, WORDS, Names, say, worded  # noqa: E402
 
 FIXTURE = ROOT / "tests" / "fixtures" / "ab481"
 CATALOG = {k: {"manufacturer": "Acme", "model": k.upper(), "kind": "aircraft"} for k in "abc"}
@@ -667,6 +667,23 @@ def test_every_finding_with_facts_to_word_gets_its_sentences():
                 assert r.get("notes"), (folder.name, fnd.result_key(r))
 
 
+def test_a_status_says_what_its_rows_say():
+    """Met has no gap, partly has some of each, and incorrectly has no part right."""
+    names, peers, seen = Names(), store.load_peers(), set()
+    for folder in store.agency_paths():
+        rec = store.with_findings(store.load_agency(folder), RUBRIC, store.load_equipment(), NEGATIVES, peers)
+        for r in rec["results"]:
+            if r["element"] not in TABLES or not r.get("facts"):
+                continue
+            r = worded({k: v for k, v in r.items() if k not in ("rows", "gaps")}, names)
+            right, gaps = [x["label"] for x in r["rows"] if x.get("ok")], r.get("gaps", [])
+            seen.add(r["outcome"])
+            assert {"met": right and not gaps, "partial": right and gaps, "incorrect": gaps and not right, "not_met": gaps}[r["outcome"]], \
+                (folder.name, fnd.result_key(r), right, gaps)
+            assert any(x.get("ok") is False for x in r["rows"]) == bool(gaps), (folder.name, fnd.result_key(r))
+    assert {"met", "partial", "incorrect"} <= seen
+
+
 # --- costs --------------------------------------------------------------------
 
 def upkeep(amount, src="ordinance", **more):
@@ -686,6 +703,12 @@ def costed(policy_costs=None, report_costs=None, funds=(), events=(), report_lin
 def said(rec, *key):
     r = calc(rec).get(key)
     return r and (r["outcome"], say(r, Names({m: f"Acme {m.upper()}" for m in CATALOG}, "City Council")))
+
+
+def table(rec, *key):
+    """A finding shown as a table: (outcome, {label: what it says}, gaps)."""
+    r = worded(calc(rec)[key], Names({m: f"Acme {m.upper()}" for m in CATALOG}, "City Council"))
+    return r["outcome"], {x["label"]: x["says"] for x in r["rows"]}, r.get("gaps", [])
 
 
 @pytest.mark.parametrize("costs,price,want", [
@@ -714,19 +737,18 @@ def test_one_figure_for_several_models_is_partial():
     lines[0]["cost"] = 5000
     assert said(rec, "policy_fiscal_impact", "a")[0] == "met"  # the only model on the list
     lines.append(line("b", source="ordinance", cost=700))
-    outcome_, text = said(rec, "policy_fiscal_impact", "a")
-    assert outcome_ == "partial"
-    assert text == ("It gives a price for each model. For the yearly cost it gives one figure for all the drones together, "
-                    "$1,000 to $2,500, for replacement parts.")
+    assert table(rec, "policy_fiscal_impact", "a") == (
+        "partial", {"Price": "one for each model", "Each year": "$1,000 to $2,500 for all the drones together (replacement parts)"},
+        ["no yearly cost for each model"])
 
 
 def test_a_contract_signed_later_shows_beside_the_policys_figure():
     """The policy said $300 a year. Adding the contract's file is all it takes."""
     rec = costed([upkeep(300)])
-    assert "contract" not in said(rec, "policy_fiscal_impact", "a")[1]
+    assert set(table(rec, "policy_fiscal_impact", "a")[1]) == {"Price", "Each year"}
     rec["equipment_events"] = [{**event("2024-12-09", line("a", 2), kind="contract"),
                                 "payments": {"each_year": 200000, "years": 10, "also": "other software", "source": "invoice", "page": 4}}]
-    assert said(rec, "policy_fiscal_impact", "a")[1].endswith("The contract of 12/9/2024 costs $200,000 a year for drones and other software.")
+    assert table(rec, "policy_fiscal_impact", "a")[1]["Contract of 12/9/2024"] == "$200,000 a year, for drones and other software"
 
 
 R24 = "report-2024"
@@ -738,6 +760,7 @@ R24 = "report-2024"
     ([{"for": "upkeep", "given": "tbd"}], [{"from": "a grant"}], "not_met"),
     ([upkeep(15000, R24)], [], "incorrect"),                                    # one figure for every drone, and no source
     ([upkeep(15000, R24)], [{"from": "a grant"}], "partial"),                   # the source is right
+    ([upkeep(15000, R24), {"for": "training", "amount": 50}], [], "partial"),   # the training cost is right
     ([{"for": "total", "amount": 6900}], [{"from": "a grant"}], "partial"),   # doesn't say what it covers
     ([upkeep(300, R24, types=["a"]), {"for": "training", "amount": 50}, {"for": "staff", "amount": 900}], [{"from": "a grant"}], "met"),
     ([upkeep(300, R24, types=["a"]), {"for": "training", "amount": 50}, {"for": "staff", "amount": 100, "only": "a license"}],
@@ -749,19 +772,21 @@ def test_what_a_reports_costs_have_to_cover(costs, funds, want):
 
 
 def test_two_copies_of_a_report_that_differ():
-    """A second copy adds its own figures, and the note says both."""
+    """A second copy adds its own figures, and the table has both."""
     rec = costed(report_costs=[{"for": "plan", "amount": 61000, "count": 2, "source": R24}, {"for": "training", "amount": 15000, "source": R24}],
                  funds=[{"from": "a state fund", "source": R24}])
     rec["annual_reports"][0]["submitted"] = {"meeting": "m"}
     rec["meetings"] = [{"id": "m", "date": "2025-03-01"}]
     next(s for s in rec["sources"] if s["id"] == R24)["meeting"] = "m"
-    assert "copy" not in said(rec, "report_costs", "r2024")[1]
+    assert "copy" not in str(table(rec, "report_costs", "r2024"))
     rec["annual_reports"][0]["costs"] += [{"for": "plan", "amount": 81000, "count": 2, "source": "posted"},
                                           {"for": "training", "amount": 8000, "source": "posted"}]
     rec["annual_reports"][0]["funds"].append({"from": "a federal grant", "source": "staff"})
-    text = said(rec, "report_costs", "r2024")[1]
-    assert "The copy on the agency's website says $81,000 for the drones and $8,000 for training." in text
-    assert "It says the money comes from a state fund, and the staff report with it says a federal grant." in text
+    outcome_, rows, gaps = table(rec, "report_costs", "r2024")
+    assert rows["New drones planned"] == "$61,000 for 2 drones; the copy on the agency's website says $81,000"
+    assert rows["Training"] == "$15,000; the copy on the agency's website says $8,000"
+    assert rows["Next year's money"] == "from a state fund; the staff report with it says a federal grant"
+    assert (outcome_, gaps) == ("partial", ["no yearly cost", "no staff cost"])
 
 
 # --- how many more -------------------------------------------------------------
@@ -910,4 +935,4 @@ def test_no_new_sentences_in_the_findings():
     assert not more, f"store these as facts, and word them in scripts/ab481_wording.py: {more}"
     fewer = {e: have[e] for e, n in SENTENCES_LEFT.items() if have[e] < n}
     assert not fewer, f"fewer sentences than SENTENCES_LEFT says. Lower it to: {fewer}"
-    assert not set(have) & set(WORDS), "these elements get their words from facts, so a typed note would hide them"
+    assert not set(have) & {*WORDS, *TABLES}, "these elements get their words from facts, so a typed note would hide them"
