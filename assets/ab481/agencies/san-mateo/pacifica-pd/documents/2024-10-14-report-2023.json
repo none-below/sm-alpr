@@ -15,6 +15,14 @@
     "annual_reports": [
       {
         "id": "report-2023",
+        "costs": [
+          {"for": "plan", "amount": 61000, "count": 2, "years": 5, "about": true, "page": 198, "quote": "cost approximately $61,000"},
+          {"for": "upkeep", "given": "tbd", "page": 198, "quote": "Annual Maintenance: TBD"},
+          {"for": "training", "amount": 15000, "about": true, "page": 199, "quote": "The initial training cost for the designated drone operators is expected to be approximately $15,000."}
+        ],
+        "funds": [
+          {"from": "a state law enforcement fund (S.L.E.S.)", "page": 198, "quote": "will come from the Police Departments S.L.E.S (fund 7) account"}
+        ],
         "year": 2023,
         "submitted": {"meeting": "2024-10-14-city-council", "item": "14"},
         "equipment_reported": [

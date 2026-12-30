@@ -15,6 +15,11 @@
     "policy_versions": [
       {
         "id": "p-2022",
+        "costs": [
+          {"for": "start", "amount": 40000, "types": ["dji-matrice-210"], "about": true, "page": 147, "quote": "approximately $40,000"},
+          {"for": "start", "amount": 30000, "types": ["dji-mavic-2-enterprise"], "about": true, "page": 148, "quote": "approximately $30,000"},
+          {"for": "upkeep", "amount": 15000, "about": true, "types": ["dji-matrice-210", "dji-mavic-2-enterprise"], "page": 147, "quote": "approximately $15,000 per year total, for this and the other two UAS/Drones combined"}
+        ],
         "stage": "adopted",
         "title": "Military Equipment Use Policy, 2022",
         "date": "2022-03-01",

@@ -9,5 +9,17 @@
     "found_at": "https://www.cityofpacifica.org/departments/police/transparency",
     "archive": {"sha256": "060bbe45b41e1c4e22c007d5fa23beb1372b4d4b7d344e863223a22aa6369847", "fetched": "2026-12-25"},
     "notes": "File 18610. The date is the one in the City's link. Its text matches the Council's copy except for prices: it says the two drones will cost about $81,000 (p. 30), where the Council's copy says $61,000, and that training will cost about $8,000, where the Council's copy says $15,000."
+  },
+  "says": {
+    "annual_reports": [
+      {
+        "id": "report-2023",
+        "costs": [
+          {"for": "plan", "amount": 81000, "count": 2, "years": 5, "about": true, "page": 30, "quote": "cost approximately $81,000"},
+          {"for": "training", "amount": 8000, "about": true, "page": 30, "quote": "The initial training cost for the designated drone operators is expected to be approximately $8,000."}
+        ],
+        "cites": [{"page": 30}]
+      }
+    ]
   }
 }

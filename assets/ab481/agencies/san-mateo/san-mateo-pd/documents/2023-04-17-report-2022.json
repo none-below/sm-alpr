@@ -14,6 +14,12 @@
     "annual_reports": [
       {
         "id": "report-cy2022",
+        "costs": [
+          {"for": "upkeep", "amount": [1000, 2500], "page": 82}
+        ],
+        "funds": [
+          {"from": "the operating budget", "page": 82}
+        ],
         "year": 2022,
         "submitted": {"meeting": "2023-04-17-city-council", "item": "14"},
         "equipment_reported": [

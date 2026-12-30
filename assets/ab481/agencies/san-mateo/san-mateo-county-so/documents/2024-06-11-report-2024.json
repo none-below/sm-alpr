@@ -21,6 +21,12 @@
     "annual_reports": [
       {
         "id": "report-2024",
+        "costs": [
+          {"for": "start", "amount": 70000, "about": true, "page": 5},
+          {"for": "upkeep", "amount": 15000, "about": true, "page": 5, "quote": "$15,000 per year"},
+          {"for": "plan", "amount": 80000, "about": true, "page": 5, "quote": "New aircraft purchases for 2024 are expected to be approximately $80,000"}
+        ],
+        "funds": [],
         "year": 2023,
         "titled": 2024,
         "period": {"from": "2023-04-30", "to": "2024-05-01"},

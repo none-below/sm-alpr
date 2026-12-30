@@ -14,6 +14,15 @@
     "annual_reports": [
       {
         "id": "report-2025",
+        "costs": [
+          {"for": "buy", "amount": 74934.72, "count": 2, "years": 5, "about": true, "page": 151, "quote": "will cost approximately $74,934.72"},
+          {"for": "upkeep", "given": "none", "page": 151, "quote": "Annual Maintenance: None"},
+          {"for": "staff", "amount": [100, 200], "only": "FAA licensing fees", "page": 151, "quote": "Personnel Cost: $100-200 for FAA licensing fees."},
+          {"for": "training", "given": "unpriced", "page": 151, "quote": "operator should attend monthly ongoing training"}
+        ],
+        "funds": [
+          {"from": "a state law enforcement fund (S.L.E.S.)", "page": 143, "quote": "funded through the Supplemental Law Enforcement Services Fund"}
+        ],
         "year": 2025,
         "submitted": {"meeting": "2026-10-12-city-council", "item": "8"},
         "equipment_reported": [

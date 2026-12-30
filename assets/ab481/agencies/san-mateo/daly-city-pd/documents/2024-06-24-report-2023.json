@@ -14,6 +14,12 @@
     "annual_reports": [
       {
         "id": "report-2023",
+        "costs": [
+          {"for": "buy", "amount": 55401.57, "count": 5, "page": 106, "quote": "Acquisition: $55,401.57"},
+          {"for": "training", "amount": 11742, "page": 106, "quote": "Training: $11,742"},
+          {"for": "upkeep", "amount": 7816, "about": true, "page": 105, "quote": "approximately $7,816 per year"}
+        ],
+        "funds": [],
         "year": 2023,
         "period": {"from": "2023-05-01", "to": "2024-06-30"},
         "submitted": {"meeting": "2024-06-24-city-council", "item": "15"},

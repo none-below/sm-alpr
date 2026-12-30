@@ -16,6 +16,13 @@
     "annual_reports": [
       {
         "id": "report-2024",
+        "costs": [
+          {"for": "buy", "amount": 136048.11, "page": 1, "quote": "$136,048.11"},
+          {"for": "upkeep", "given": "none", "page": 1, "quote": "Annual Costs: None"}
+        ],
+        "funds": [
+          {"from": "asset forfeiture money", "page": 1, "quote": "Asset Forfeiture Funds"}
+        ],
         "year": 2024,
         "period": {"from": "2024-01-01", "to": "2024-12-31"},
         "submitted": {"meeting": "2025-04-09-city-council", "item": "9"},

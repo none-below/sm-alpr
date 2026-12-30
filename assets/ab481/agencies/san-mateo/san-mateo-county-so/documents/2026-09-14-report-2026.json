@@ -19,6 +19,12 @@
     "annual_reports": [
       {
         "id": "report-2026",
+        "costs": [
+          {"for": "start", "amount": 70000, "about": true, "page": 8},
+          {"for": "upkeep", "amount": 15000, "about": true, "page": 8, "quote": "$15,000 per year"},
+          {"for": "plan", "amount": 274809, "about": true, "page": 8, "quote": "approximately $274,809"}
+        ],
+        "funds": [],
         "year": 2025,
         "titled": 2026,
         "released": "2026-11-16",

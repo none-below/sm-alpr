@@ -21,6 +21,12 @@
     "annual_reports": [
       {
         "id": "report-2025",
+        "costs": [
+          {"for": "start", "amount": 70000, "about": true, "page": 5},
+          {"for": "upkeep", "amount": 15000, "about": true, "page": 5, "quote": "$15,000 per year"},
+          {"for": "plan", "amount": 75000, "about": true, "page": 5, "quote": "New aircraft purchases for 2025 are expected to be approximately $75,000"}
+        ],
+        "funds": [],
         "year": 2024,
         "titled": 2025,
         "submitted": {"meeting": "2025-08-12-board-of-supervisors", "item": "53"},

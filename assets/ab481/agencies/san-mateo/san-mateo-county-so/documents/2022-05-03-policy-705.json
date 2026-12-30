@@ -22,6 +22,10 @@
     "policy_versions": [
       {
         "id": "p705-2022-adopted",
+        "costs": [
+          {"for": "start", "amount": 70000, "about": true, "page": 10},
+          {"for": "upkeep", "amount": 15000, "about": true, "page": 10, "quote": "$15,000 per year"}
+        ],
         "stage": "adopted",
         "title": "Policy 705, Military Equipment, with the 2022 Annual Military Equipment Report",
         "number": "Policy 705",

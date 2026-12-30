@@ -918,7 +918,7 @@
       "evidence": [
         "policy"
       ],
-      "test": "Both figures per type. One of the two is partial. Put the figures in the note, and beside them what a contract, price quote or later report on file says, if it differs. Say what each figure covers. Don't call one false.",
+      "test": "Both figures per type. One of the two is partial. Calculated from the policy's `costs`. The page shows the figures, what each covers, and beside them what a contract on file costs. Don't call one false.",
       "automation": "assisted",
       "decisions": [
         "type_is_model"
@@ -1272,7 +1272,7 @@
       "evidence": [
         "annual_report"
       ],
-      "test": "A per-type total and the funding source. A total that leaves out personnel, or gives no funding source, is partial. A license fee alone doesn't count as personnel. Put the figures in the note, and beside them what a contract or price quote on file says, if it differs.",
+      "test": "A per-type total and the funding source. A total that leaves out personnel, or gives no funding source, is partial. A license fee alone doesn't count as personnel. Calculated from the report's `costs` and `funds`. The page shows the figures, and beside them what a contract on file costs that year.",
       "automation": "assisted",
       "decisions": [
         "type_is_model"

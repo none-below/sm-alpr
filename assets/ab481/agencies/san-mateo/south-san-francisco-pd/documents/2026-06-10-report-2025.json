@@ -16,6 +16,15 @@
     "annual_reports": [
       {
         "id": "report-2025",
+        "costs": [
+          {"for": "buy", "amount": 936048.11, "page": 1, "quote": "$936,048.11"},
+          {"for": "upkeep", "given": "none", "page": 1, "quote": "Annual Costs: None"}
+        ],
+        "funds": [
+          {"from": "the operating budget", "page": 1},
+          {"from": "public safety impact fees", "page": 1, "quote": "Public Safety Impact Fees"},
+          {"from": "asset forfeiture money", "page": 1, "quote": "Asset Forfeiture Funds"}
+        ],
         "year": 2025,
         "period": {"from": "2025-01-01", "to": "2025-12-31"},
         "submitted": {"meeting": "2026-06-10-city-council", "item": "15"},

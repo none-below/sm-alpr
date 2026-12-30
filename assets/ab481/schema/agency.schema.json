@@ -324,6 +324,7 @@
         "said_by": {"$ref": "#/$defs/said_by"},
         "equipment_listed": {"$ref": "#/$defs/listings", "description": "Every equipment line, as written."},
         "equipment_total": {"type": "integer", "minimum": 1, "description": "The policy's own total, when it gives one number for several models together. The lines then have no quantity."},
+        "costs": {"type": "array", "items": {"$ref": "#/$defs/cost"}, "description": "Every cost it gives for its drones, besides a price on an equipment line. An empty list means it was read and gives none."},
         "class_wide_text": {"type": "string", "description": "One sentence for the page, when parts of the policy are written for a whole class rather than per model: which parts, and what the agency may say they cover. Shown with every finding that a model is missing from the policy."},
         "authorized_uses": {
           "description": "What the policy says equipment may be used for (§ 7070(d)(2)), one entry per passage. Every phrase is the policy's own words, and must be in text.",
@@ -396,6 +397,50 @@
         "notes": {"type": "string"}
       }
     },
+    "cost": {
+      "description": "One cost figure a policy or a yearly report gives for its drones, as a fact. The page's sentences are written from these (scripts/ab481_wording.py). Give amount or given, not both.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["for"],
+      "oneOf": [{"required": ["amount"]}, {"required": ["given"]}],
+      "properties": {
+        "for": {
+          "enum": ["start", "buy", "plan", "upkeep", "training", "staff", "total"],
+          "description": "start: what it first cost to get going, however long ago. buy: a purchase, in the year a report covers. plan: a purchase still to come. upkeep: what it costs to run each year. training, staff: for the year. total: everything for the year."
+        },
+        "amount": {
+          "oneOf": [
+            {"type": "number", "minimum": 0},
+            {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2}
+          ],
+          "description": "Dollars, or the two ends of a range."
+        },
+        "given": {"enum": ["none", "tbd", "unpriced"], "description": "none: it says there is no cost. tbd: it says the figure is still to come. unpriced: it says this happens (training every month) and gives no cost."},
+        "about": {"const": true, "description": "The document says approximately."},
+        "types": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/type_id"}, "description": "The models it is for. Leave out when it is one figure for all the drones."},
+        "count": {"type": "integer", "minimum": 1, "description": "How many drones it is for, when the document says."},
+        "years": {"type": "integer", "minimum": 1, "description": "How many years it pays for, when the document says."},
+        "owner": {"type": "string", "description": "Whose drones it is about, when they aren't the agency's: the same words as on the equipment line."},
+        "covers": {"type": "string", "description": "What it pays for, when the document says, as it reads after 'for'."},
+        "only": {"type": "string", "description": "For staff or training: the one small thing the figure pays for ('FAA licensing fees'), so it doesn't count as the cost of staff or training."},
+        "hidden": {"const": true, "description": "Only in the file's hidden text, not on the page."},
+        "source": {"$ref": "#/$defs/id"},
+        "page": {"type": ["string", "integer"]},
+        "quote": {"type": "string"}
+      }
+    },
+    "fund": {
+      "description": "Where a document says the money comes from.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["from"],
+      "properties": {
+        "from": {"type": "string", "description": "As it reads after 'the money comes from'."},
+        "source": {"$ref": "#/$defs/id"},
+        "page": {"type": ["string", "integer"]},
+        "quote": {"type": "string"}
+      }
+    },
     "annual_report": {
       "type": "object",
       "additionalProperties": false,
@@ -419,6 +464,8 @@
         "sent": {"$ref": "#/$defs/day", "description": "The day the agency says it gave the report to the governing body, when that was before the meeting."},
         "community_meeting": {"$ref": "#/$defs/id"},
         "equipment_reported": {"$ref": "#/$defs/listings"},
+        "costs": {"type": "array", "items": {"$ref": "#/$defs/cost"}, "description": "Every cost it gives for its drones. An empty list means it was read and gives none. Another document about the same costs adds its own, so the two can be compared."},
+        "funds": {"type": "array", "items": {"$ref": "#/$defs/fund"}, "description": "Where it says the money for the next year comes from. An empty list means it was read and doesn't say."},
         "bought": {
           "description": "How many drones the report, or the staff report with it, says were bought since the last report. 0 when it says none were. Leave out when it doesn't say.",
           "type": "object",
@@ -486,6 +533,21 @@
         "equipment": {"$ref": "#/$defs/listings"},
         "vendor": {"type": "string"},
         "amount": {"type": ["number", "null"]},
+        "payments": {
+          "description": "What a contract costs each year, for the drones. For one that also buys other things, only the part for drones if the document gives it, with `also`.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["each_year"],
+          "properties": {
+            "first": {"type": "number", "description": "The first year, when it differs."},
+            "each_year": {"type": "number"},
+            "years": {"type": "integer"},
+            "also": {"type": "string", "description": "What else the yearly figure pays for: 'other software'."},
+            "source": {"$ref": "#/$defs/id"},
+            "page": {"type": ["string", "integer"]},
+            "quote": {"type": "string"}
+          }
+        },
         "funding": {"type": "string"},
         "counterparty": {"type": "string", "description": "Donor, grantor, buyer or lender."},
         "canceled": {"type": "boolean", "description": "True for an order called off before anything arrived, so later reports aren't expected to list it."},

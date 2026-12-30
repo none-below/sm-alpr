@@ -15,6 +15,12 @@
     "policy_versions": [
       {
         "id": "p-2024",
+        "costs": [
+          {"for": "start", "amount": 40000, "types": ["dji-matrice-210"], "about": true, "page": 350, "quote": "approximately $40,000"},
+          {"for": "start", "amount": 30000, "types": ["dji-mavic-2-enterprise"], "about": true, "page": 351, "quote": "approximately $30,000"},
+          {"for": "start", "amount": 12000, "types": ["dji-fpv"], "about": true, "page": 352, "quote": "approximately $12,000"},
+          {"for": "upkeep", "amount": 15000, "about": true, "types": ["dji-matrice-210", "dji-mavic-2-enterprise"], "page": 350, "quote": "approximately $15,000 per year total, for this and the other two UAS/Drones combined"}
+        ],
         "stage": "adopted",
         "title": "Military Equipment Use Policy, 2024 (titled “2024 San Bruno Police Department Military Equipment Use Report”)",
         "date": "2024-03-07",

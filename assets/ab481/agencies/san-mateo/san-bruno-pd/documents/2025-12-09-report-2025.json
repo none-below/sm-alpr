@@ -15,6 +15,16 @@
     "annual_reports": [
       {
         "id": "report-2025",
+        "costs": [
+          {"for": "start", "amount": 40000, "types": ["dji-matrice-210"], "about": true, "page": 444, "quote": "approximately $40,000"},
+          {"for": "start", "amount": 30000, "types": ["dji-mavic-2-enterprise"], "about": true, "page": 445, "quote": "approximately $30,000"},
+          {"for": "start", "amount": 4000, "types": ["dji-mini-2"], "about": true, "page": 446, "quote": "approximately $4,000.00"},
+          {"for": "upkeep", "amount": 15000, "about": true, "page": 446, "quote": "approximately $15,000 per year total, for this and the other UAS/Drones combined"},
+          {"for": "plan", "amount": 150000, "types": ["skydio-x10"], "about": true, "page": 447, "quote": "total approximately $150,000"}
+        ],
+        "funds": [
+          {"from": "grant money it already has, for part of the new drones", "page": 447, "quote": "reallocate already received grant funding to partially fund this expenditure"}
+        ],
         "year": 2025,
         "period": {"from": "2024-03-12", "to": "2025-12-09"},
         "submitted": {"meeting": "2025-12-09-city-council", "item": "9c"},

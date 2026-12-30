@@ -15,6 +15,12 @@
     "policy_versions": [
       {
         "id": "p705-2025",
+        "costs": [
+          {"for": "buy", "amount": 74934.72, "types": ["skydio-x10"], "count": 2, "years": 5, "about": true, "page": 123, "quote": "cost approximately $74,934.72"},
+          {"for": "upkeep", "given": "tbd", "types": ["skydio-x10"], "page": 123, "quote": "Annual Maintenance: TBD"},
+          {"for": "total", "given": "none", "owner": "the San Bruno Police Department", "page": 126, "quote": "None. Equipment owned, maintained, and operated by another agency"},
+          {"for": "total", "given": "none", "owner": "the Daly City Police Department", "page": 128, "quote": "None. Equipment owned, maintained, and operated by another agency"}
+        ],
         "stage": "adopted",
         "title": "Policy 705, Military Equipment, with its 2025 equipment lists",
         "number": "Policy 705",

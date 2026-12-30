@@ -15,6 +15,12 @@
     "policy_versions": [
       {
         "id": "p-2026",
+        "costs": [
+          {"for": "start", "amount": 40000, "types": ["dji-matrice-210"], "about": true, "page": 4, "quote": "approximately $40,000"},
+          {"for": "start", "amount": 30000, "types": ["dji-mavic-2-enterprise"], "about": true, "page": 5, "quote": "approximately $30,000"},
+          {"for": "start", "amount": 4000, "types": ["dji-mini-2"], "about": true, "page": 6, "quote": "approximately $4,000.00"},
+          {"for": "plan", "amount": 150000, "types": ["skydio-x10"], "about": true, "page": 7, "quote": "total approximately $150,000"}
+        ],
         "stage": "adopted",
         "title": "Military Equipment Use Policy, 2026 (titled “2026 San Bruno Police Department Military Equipment Use Report”)",
         "date": "2026-11-08",

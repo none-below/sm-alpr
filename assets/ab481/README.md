@@ -190,6 +190,16 @@ other document that names a model. The findings compare the two.
   the agency only wants has a `quantity_sought` and no `quantity`. It counts as wanted, not held.
   If the agency says it gave the report to its governing body before the meeting, put that day in
   `sent`: the yearly deadline is counted from it.
+- `costs`, on a policy version or an annual report: each figure it gives. `for` is what it pays for
+  (`start` or `buy` for the purchase, `upkeep`, `training`, `staff`, `total`, or `plan` for something not
+  bought yet). `amount` is a number, or `[low, high]`. When there is no figure, `given` says so: `none` (it says
+  there is no cost), `tbd`, or `unpriced` (it names the cost and gives no number). `types` or `about` says which drones,
+  `covers` what the figure includes. A figure for all the drones together has no `types`. An empty list means
+  the document was read and gives no costs. Leave the field out if nobody has read it for costs, and nothing is scored.
+- `funds`, on an annual report: where it says next year's money comes from. Empty means it doesn't say.
+- `bought`, on an annual report: how many drones it says were bought since the last report, 0 included.
+- `payments`, on an equipment event: what a contract costs each year (`first`, `each_year`, `years`), and
+  in `also` what else that price pays for.
 - `equipment_counts`: how many the agency said it had or planned at a date, from records
   other than its annual reports, with whether the count covers everything.
 - `equipment_units`: single pieces of equipment, with room for serial numbers, FAA
@@ -255,7 +265,11 @@ used or sought is a sighting. The approved lists say what is allowed. Comparing 
 - whether each calendar year had a vote to renew. Type a `renewal_vote` only for a vote that didn't renew, such
   as one that only received the report, or for a year with no vote;
 - whether each line of an annual report names one model and a number, and whether the report
-  leaves out equipment other records name.
+  leaves out equipment other records name;
+- whether a report's drone counts agree with the approved list, the report before it, what was bought
+  in between, and what other agencies' own reports say about the drones they lend (`report_count_mismatch`);
+- whether a policy gives a purchase price and a yearly cost for each model, and whether a report gives
+  the year's costs, staff time and funding source (`policy_fiscal_impact`, `report_costs`).
 
 A report that leaves out a model the agency held that year is `partial`. A model bought the
 year before but missing from the report is only noted, since a contract doesn't prove delivery.
@@ -272,6 +286,19 @@ approved policy lists it (proposed decision `purchase_vote`).
 records up to that date (see "Proving a negative"). Without one the finding is `indeterminate`.
 A line that could be either of two models is evidence of neither. Records from before 2022,
 when the law took effect, are left out.
+
+**Store facts, not sentences.** A finding holds numbers, dates, model ids and quotes. The sentence
+the page shows is written from them on every build by `scripts/ab481_wording.py`, whose `WORDS` map
+has one function per rubric element. So a new document changes the numbers and the sentence follows,
+and one edit there rewords every agency. A function may only say what the facts hold: if a sentence
+needs more, record it in the document it comes from and add it to the facts. Don't type `notes` in a
+new finding. Some older ones still have them, and `SENTENCES_LEFT` in `tests/test_ab481_findings.py`
+caps how many for each element. When you convert some, lower the cap. It never goes up.
+
+**One agency's record can answer another's.** A report that lists a neighbor's drones is compared with
+that neighbor's own newest report from before it. The match is the `owner` on the line ("the Daly City
+Police Department") against the names in `agency.json`, so write the owner's full name. Adding a city
+checks every report that names it. `--show` and the build load all agencies first for this.
 
 **Findings that take reading are typed**, in `findings/`, one file per subject and named for it:
 a policy version, approval, report or renewal by id, a model, `agency`, or `missing-<year>`.
@@ -340,8 +367,9 @@ skips on a line of their own, with their numbers (“(2) to (4) …”). The law
 for each way of getting equipment, so `acquisition_after_approval` is split by the kind of
 `equipment_events` record: a quote's note points at (F), a donation's at (B).
 
-A margin note is the finding's `notes`, or the quote in its evidence if it has none. So `notes` on
-anything but a `met` should say what's missing, in a sentence that makes sense beside the law.
+A margin note is the finding's sentence, or the quote in its evidence if it has none. For anything but
+a `met`, the wording function should say what's missing, so it makes sense beside the law. When a report's
+counts for other agencies' drones don't match, the note shows a table of the numbers instead.
 
 ### Proving a negative
 

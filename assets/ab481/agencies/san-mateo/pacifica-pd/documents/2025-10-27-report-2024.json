@@ -15,6 +15,15 @@
     "annual_reports": [
       {
         "id": "report-2024",
+        "costs": [
+          {"for": "plan", "amount": 74934.72, "count": 2, "years": 5, "about": true, "page": 100, "quote": "will cost approximately $74,934.72"},
+          {"for": "upkeep", "given": "tbd", "page": 100, "quote": "Annual Maintenance: TBD"},
+          {"for": "staff", "amount": [100, 200], "only": "FAA licensing fees", "page": 100, "quote": "Personnel Cost: $100-200 for FAA licensing fees."},
+          {"for": "training", "given": "unpriced", "page": 100, "quote": "operator should attend monthly ongoing training"}
+        ],
+        "funds": [
+          {"from": "a state law enforcement fund (S.L.E.S.)", "page": 100, "quote": "will come from the Police Departments S.L.E.S (fund 7) account"}
+        ],
         "year": 2024,
         "submitted": {"meeting": "2025-10-27-city-council", "item": "7"},
         "equipment_reported": [

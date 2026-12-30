@@ -14,6 +14,12 @@
     "annual_reports": [
       {
         "id": "report-2024",
+        "costs": [
+          {"for": "training", "amount": 12425.69, "page": 164, "quote": "Training: $12,425.69"},
+          {"for": "upkeep", "amount": 8000, "about": true, "page": 163, "quote": "approximately $8,000 per year"},
+          {"for": "plan", "given": "tbd", "page": 164, "quote": "Acquisition: $TBD"}
+        ],
+        "funds": [],
         "year": 2024,
         "period": {"from": "2024-07-01", "to": "2025-06-30"},
         "submitted": {"meeting": "2025-06-23-city-council", "item": "15"},

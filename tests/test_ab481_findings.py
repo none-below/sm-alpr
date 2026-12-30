@@ -6,6 +6,7 @@
 import json
 import shutil
 import sys
+from collections import Counter
 from pathlib import Path
 
 import pytest
@@ -663,3 +664,152 @@ def test_every_finding_with_facts_to_word_gets_its_sentences():
         for r in rec["results"]:
             if r["element"] in WORDS:
                 assert r.get("notes"), (folder.name, fnd.result_key(r))
+
+
+# --- costs --------------------------------------------------------------------
+
+def upkeep(amount, src="ordinance", **more):
+    return {"for": "upkeep", "amount": amount, "source": src, "page": 9, **more}
+
+
+def costed(policy_costs=None, report_costs=None, funds=(), events=(), report_lines=None, **more):
+    rec = record(events, annual_reports=[count_report(2024, *(report_lines or [line("a", 1), line("b", 2)]), costs=report_costs, funds=list(funds))]
+                 if report_costs is not None else [], **more)
+    rec["sources"] += [{"id": "report-2024", "kind": "annual_report"}, {"id": "posted", "kind": "annual_report"},
+                       {"id": "staff", "kind": "staff_report"}]
+    if policy_costs is not None:
+        rec["policy_versions"][0]["costs"] = policy_costs
+    return rec
+
+
+def said(rec, *key):
+    r = calc(rec).get(key)
+    return r and (r["outcome"], say(r, Names({m: f"Acme {m.upper()}" for m in CATALOG}, "City Council")))
+
+
+@pytest.mark.parametrize("costs,price,want", [
+    ([], None, "not_met"),                                          # read, and gives none
+    ([upkeep(300)], 5000, "met"),
+    ([upkeep(300)], None, "partial"),
+    ([], 5000, "partial"),
+    ([{**upkeep(0), "given": "tbd"}], None, "not_met"),
+    ([upkeep(300, hidden=True)], 5000, "partial"),
+])
+def test_a_policy_has_to_give_a_price_and_a_yearly_cost(costs, price, want):
+    costs = [{k: v for k, v in c.items() if not (k == "amount" and "given" in c)} for c in costs]
+    rec = costed(costs)
+    if price:
+        rec["policy_versions"][0]["equipment_listed"][0]["cost"] = price
+    assert said(rec, "policy_fiscal_impact", "a")[0] == want
+
+
+def test_a_policy_nobody_read_for_costs_has_no_finding():
+    assert said(costed(), "policy_fiscal_impact", "a") is None
+
+
+def test_one_figure_for_several_models_is_partial():
+    rec = costed([upkeep([1000, 2500], covers="replacement parts")])
+    lines = rec["policy_versions"][0]["equipment_listed"]
+    lines[0]["cost"] = 5000
+    assert said(rec, "policy_fiscal_impact", "a")[0] == "met"  # the only model on the list
+    lines.append(line("b", source="ordinance", cost=700))
+    outcome_, text = said(rec, "policy_fiscal_impact", "a")
+    assert outcome_ == "partial"
+    assert text == ("It gives a price for each model. For the yearly cost it gives one figure for all the drones together, "
+                    "$1,000 to $2,500, for replacement parts.")
+
+
+def test_a_contract_signed_later_shows_beside_the_policys_figure():
+    """The policy said $300 a year. Adding the contract's file is all it takes."""
+    rec = costed([upkeep(300)])
+    assert "contract" not in said(rec, "policy_fiscal_impact", "a")[1]
+    rec["equipment_events"] = [{**event("2024-12-09", line("a", 2), kind="contract"),
+                                "payments": {"each_year": 200000, "years": 10, "also": "other software", "source": "invoice", "page": 4}}]
+    assert said(rec, "policy_fiscal_impact", "a")[1].endswith("The contract of 12/9/2024 costs $200,000 a year for drones and other software.")
+
+
+R24 = "report-2024"
+
+
+@pytest.mark.parametrize("costs,funds,want", [
+    ([], [], "not_met"),
+    ([{"for": "start", "amount": 40000}, {"for": "plan", "amount": 150000}], [], "not_met"),  # old and hoped-for prices only
+    ([{"for": "upkeep", "given": "tbd"}], [{"from": "a grant"}], "not_met"),
+    ([upkeep(15000, R24)], [], "partial"),
+    ([{"for": "total", "amount": 6900}], [{"from": "a grant"}], "partial"),   # doesn't say what it covers
+    ([upkeep(300, R24, types=["a"]), {"for": "training", "amount": 50}, {"for": "staff", "amount": 900}], [{"from": "a grant"}], "met"),
+    ([upkeep(300, R24, types=["a"]), {"for": "training", "amount": 50}, {"for": "staff", "amount": 100, "only": "a license"}],
+     [{"from": "a grant"}], "partial"),
+])
+def test_what_a_reports_costs_have_to_cover(costs, funds, want):
+    rec = costed(report_costs=[{"source": R24, "page": 5, **c} for c in costs], funds=[{"source": R24, **f} for f in funds])
+    assert said(rec, "report_costs", "r2024")[0] == want
+
+
+def test_two_copies_of_a_report_that_differ():
+    """A second copy adds its own figures, and the note says both."""
+    rec = costed(report_costs=[{"for": "plan", "amount": 61000, "count": 2, "source": R24}, {"for": "training", "amount": 15000, "source": R24}],
+                 funds=[{"from": "a state fund", "source": R24}])
+    rec["annual_reports"][0]["submitted"] = {"meeting": "m"}
+    rec["meetings"] = [{"id": "m", "date": "2025-03-01"}]
+    next(s for s in rec["sources"] if s["id"] == R24)["meeting"] = "m"
+    assert "copy" not in said(rec, "report_costs", "r2024")[1]
+    rec["annual_reports"][0]["costs"] += [{"for": "plan", "amount": 81000, "count": 2, "source": "posted"},
+                                          {"for": "training", "amount": 8000, "source": "posted"}]
+    rec["annual_reports"][0]["funds"].append({"from": "a federal grant", "source": "staff"})
+    text = said(rec, "report_costs", "r2024")[1]
+    assert "The copy on the agency's website says $81,000 for the drones and $8,000 for training." in text
+    assert "It says the money comes from a state fund, and the staff report with it says a federal grant." in text
+
+
+# --- facts, not sentences -----------------------------------------------------
+
+# Typed findings that still carry a sentence of their own, by element. A sentence can't follow
+# a new document, so these are being turned into facts with wording in ab481_wording.py. When
+# one goes, lower its number here. None may go up, and no element may be added.
+SENTENCES_LEFT = {
+    "acquisition_after_approval": 7,
+    "approval_by_ordinance": 1,
+    "approval_findings": 17,
+    "approval_regular_meeting": 1,
+    "collaboration_approved": 15,
+    "community_meeting": 27,
+    "complaint_channel_published": 7,
+    "exigent_bypass_clause": 7,
+    "legacy_cease_use": 7,
+    "legacy_process_started": 2,
+    "no_complaints_no_channel": 24,
+    "open_ended_uses": 3,
+    "policy_approved": 4,
+    "policy_capabilities": 1,
+    "policy_compliance_mechanisms": 16,
+    "policy_legal_rules": 3,
+    "policy_manufacturer_description": 4,
+    "policy_posted": 7,
+    "policy_public_complaints": 7,
+    "policy_quantity_sought": 25,
+    "policy_training": 5,
+    "policy_type_description": 2,
+    "posted_only_in_packet": 6,
+    "prior_use_finding_unsupported": 16,
+    "proposed_policy_posted_30_days": 20,
+    "renewal_per_type_determination": 27,
+    "renewal_vote": 13,
+    "report_audits_violations": 7,
+    "report_complaints": 4,
+    "report_each_model": 2,
+    "report_on_time": 1,
+    "report_posted": 24,
+    "report_quantity_sought": 20,
+    "report_use_summary": 27,
+    "use_within_approval": 2,
+}
+
+
+def test_no_new_sentences_in_the_findings():
+    have = Counter(r["element"] for folder in store.agency_paths() for r in store.load_agency(folder)["results"] if r.get("notes"))
+    more = {e: n for e, n in have.items() if n > SENTENCES_LEFT.get(e, 0)}
+    assert not more, f"store these as facts, and word them in scripts/ab481_wording.py: {more}"
+    fewer = {e: have[e] for e, n in SENTENCES_LEFT.items() if have[e] < n}
+    assert not fewer, f"fewer sentences than SENTENCES_LEFT says. Lower it to: {fewer}"
+    assert not set(have) & set(WORDS), "these elements get their words from facts, so a typed note would hide them"

@@ -20,6 +20,14 @@
     "annual_reports": [
       {
         "id": "report-2023",
+        "costs": [
+          {"for": "start", "amount": 70000, "about": true, "page": 5},
+          {"for": "upkeep", "amount": 15000, "about": true, "page": 5, "quote": "$15,000 per year"},
+          {"for": "plan", "amount": 53000, "page": 5, "quote": "New aircraft purchases for 2023 are expected to be $53,000"}
+        ],
+        "funds": [
+          {"from": "the Sheriff's Office budget", "page": 5, "quote": "These funds will come from the Sheriff’s Office budget"}
+        ],
         "year": 2022,
         "titled": 2023,
         "period": {"from": "2022-05-01", "to": "2023-04-30"},

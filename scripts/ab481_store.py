@@ -93,7 +93,9 @@ YEAR_GRAINS = {"annual_report", "renewal_event"}
 SAYS = tuple(x for x in SECTIONS if x not in ("sources", "meetings", "searches"))
 # Lists of equipment lines, and single cites, that name the document they come from.
 LINE_LISTS = {"equipment", "equipment_listed", "equipment_reported", "equipment_approved", "types_named", "about"}
-CITE_FIELDS = {"complaints", "audits_violations", "response", "bought"}
+CITE_FIELDS = {"complaints", "audits_violations", "response", "bought", "payments"}
+# Facts each document about a thing adds to, so the page can compare what they say.
+ADDED_UP = {"costs", "funds"}
 
 
 def county_dir(county: str) -> str:
@@ -161,6 +163,11 @@ class _Assembly:
                 for passage in value:
                     for c in passage["text"]:
                         c.setdefault("source", src)
+            elif field in ADDED_UP:
+                for x in value:
+                    x.setdefault("source", src)
+                entry.setdefault(field, []).extend(value)
+                continue
             elif field == "hearings":
                 entry.setdefault(field, []).extend(value)
                 continue
@@ -421,6 +428,16 @@ def check_agency(
             if ln.get("quantity_together") and ln.get("quantity") is not None:
                 c.err(f"{what}: {ln['as_written']!r} has both quantity and quantity_together")
 
+    def costs(x, lines, what):
+        cites([*x.get("costs", []), *x.get("funds", [])], what)
+        owners = {ln.get("owner") for ln in lines or []}
+        for k in x.get("costs", []):
+            if k.get("owner") and k["owner"] not in owners:
+                c.err(f"{what}: a cost names owner {k['owner']!r}, and no line of its equipment does")
+            for t in k.get("types", []):
+                if t not in catalog:
+                    c.err(f"{what}: cost type {t!r} is not in the equipment catalog")
+
     def agency_ref(value, what):
         if value is not None and value not in agency_keys:
             c.err(f"{what}: agency {value!r} has no agency folder")
@@ -455,6 +472,7 @@ def check_agency(
         ref(p.get("approved_by"), "approval_events", w)
         ref(p.get("supersedes"), "policy_versions", w)
         listings(p.get("equipment_listed"), w)
+        costs(p, p.get("equipment_listed"), w)
         for u in p.get("authorized_uses", []):
             cites(u["text"], w)
             text = " ".join(" ".join(x["quote"] for x in u["text"]).split())
@@ -487,6 +505,7 @@ def check_agency(
         ref((r.get("submitted") or {}).get("meeting"), "meetings", w)
         ref(r.get("community_meeting"), "meetings", w)
         listings(r.get("equipment_reported"), w)
+        costs(r, r.get("equipment_reported"), w)
         cites([x for x in (r.get("complaints"), r.get("audits_violations"), r.get("bought")) if x], w)
 
     for u in rec.get("equipment_units", []):
@@ -509,6 +528,7 @@ def check_agency(
     for e in rec.get("equipment_events", []):
         w = f"equipment_event {e['id']}"
         listings(e.get("equipment"), w)
+        cites([e["payments"]] if e.get("payments") else [], w)
         ref(e.get("meeting"), "meetings", w)
         cites(e["sources"], w)
 

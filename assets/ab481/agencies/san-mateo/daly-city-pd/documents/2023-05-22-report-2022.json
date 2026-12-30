@@ -14,6 +14,13 @@
     "annual_reports": [
       {
         "id": "report-2022",
+        "costs": [
+          {"for": "start", "amount": 17830, "about": true, "page": 89, "quote": "The initial costs of equipment, licensing, software, and training was approximately $17,830."},
+          {"for": "upkeep", "amount": 300, "about": true, "page": 89, "quote": "approximately $300 per year"},
+          {"for": "buy", "amount": 0, "page": 90, "quote": "Acquisition: $0 (no new drones were acquired)"},
+          {"for": "training", "amount": 0, "page": 90, "quote": "Training: $0"}
+        ],
+        "funds": [],
         "year": 2022,
         "period": {"from": "2022-05-01", "to": "2023-05-31"},
         "submitted": {"meeting": "2023-05-22-city-council", "item": "11"},

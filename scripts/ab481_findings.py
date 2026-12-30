@@ -24,6 +24,9 @@ nothing here is ever stored:
   report_count_mismatch       a report's drone counts beside the approved list, other
                               records, the report before it plus what was bought since,
                               and the own reports of agencies whose drones it lists
+  report_costs                which of the costs the law asks for a report gives, and
+  policy_fiscal_impact        whether a policy gives each model's price and yearly cost,
+                              each beside what contracts, later reports and other copies say
   renewal_vote                one each calendar year, for a vote that renewed (`result`)
   report_quantity_possessed   whether each line of a report names one model
                               and a number, and whether it leaves out equipment
@@ -612,7 +615,12 @@ def calculate(rec: dict, *, rubric: dict, catalog: dict, grades: dict, peers: di
             [*(cite_of(ln, r["sources"]) for ln in r["equipment_reported"]), *(cite_of(ln) for ln in gone.values())],
             notes=" ".join(notes))
 
+    for m in approved:
+        if found := policy_costs(m, rec, catalog):
+            add("policy_fiscal_impact", {"type": m}, found[0], found[2], facts=found[1])
     for r in rec.get("annual_reports", []):
+        if found := yearly_costs(r, rec, catalog):
+            add("report_costs", {"id": r["id"]}, found[0], found[2], facts=found[1])
         if found := count_checks(r, rec, catalog, peers or {}):
             facts, proof = found
             add("report_count_mismatch", {"id": r["id"]}, "met" if mismatched(facts) else "not_met", proof, facts=facts)
@@ -850,12 +858,161 @@ def count_checks(r: dict, rec: dict, catalog: dict, peers: dict) -> tuple[dict, 
         if same := next((x for x in reversed(before[:-1]) if lines(x) == lines(r)), None):
             facts["repeats"] = same["year"]
             proof.append((False, report_cite(same)))
-    here = [c for t in mine.values() for c in t["cites"][:1]] or [plain(r["sources"][0])]
-    return facts, [*here, *(c for _, c in sorted(proof, key=lambda x: x[0]))]
+    # What differs comes first, starting with the report's own line for it.
+    off = {None} if any(c["differs"] for c in counts) else {o["owner"] for o in owners if any(o["differs"].values())}
+    here = [(who not in off, t["cites"][0]) for who, t in mine.items()] or [(False, plain(r["sources"][0]))]
+    wrong = [c for c in counts if c["differs"]]
+    if wrong and all(c["against"] == "order" for c in wrong):
+        first = [cite_of(next(ln for ln in r["equipment_reported"] if ln["type"] in want and sought_only(ln)), r["sources"])]
+    else:
+        first = ([c for later, c in here if not later] or [here[0][1]])[:1]
+    return facts, [*first, *(c for _, c in sorted([*proof, *here], key=lambda x: x[0]))]
 
 
 def mismatched(facts: dict) -> bool:
     return any(c["differs"] for c in facts.get("counts", [])) or any(any(o["differs"].values()) for o in facts.get("owners", []))
+
+
+# --- costs --------------------------------------------------------------------
+
+YEARLY = ("total", "upkeep")
+FIRST = ("start", "buy", "plan")
+
+
+def figure(c: dict, how: str | None = None) -> dict:
+    """What a cost says, without where it says it."""
+    return {**({"how": how} if how else {}), **{k: v for k, v in c.items() if k not in ("source", "page", "quote", "owner", "hidden")}}
+
+
+def newest_contract(rec: dict, start: str, end: str, m: str | None = None) -> tuple[dict, dict] | None:
+    """The newest contract with yearly payments that ran at any time from start to end (for model
+    m, if given): (its payments with its date and kind, where that is said)."""
+    for e in sorted(rec.get("equipment_events", []), key=lambda e: e["date"], reverse=True):
+        pay = e.get("payments")
+        if not pay or e.get("canceled") or first_day(e["date"]) > end or (m and m not in {ln["type"] for ln in e.get("equipment", [])}):
+            continue
+        if pay.get("years") and f"{int(e['date'][:4]) + pay['years']}{first_day(e['date'])[4:]}" < start:
+            continue
+        return {"date": e["date"], "kind": e["kind"], **{k: pay[k] for k in ("first", "each_year", "years", "also") if k in pay}}, plain(pay)
+    return None
+
+
+def policy_costs(m: str, rec: dict, catalog: dict) -> tuple[str, dict, list[dict]] | None:
+    """Whether the newest approved policy that lists a model gives its price and its yearly
+    cost: (outcome, facts, cites). None if nobody has read that policy for costs.
+    how: alone, together (one figure for several models), none (it says there is no cost), tbd,
+    or hidden (only in the file's hidden text)."""
+    policies = {p["id"]: p for p in rec.get("policy_versions", [])}
+    a, ln = next((a, ln) for a in reversed(adopted_events(rec)) for ln in approved_lines(a, rec) if ln["type"] == m)
+    p, who = policies.get(a.get("policy_version"), {}), ln.get("owner")
+    if "costs" not in p:
+        return None
+    listed = {x["type"] or x["as_written"] for x in p.get("equipment_listed", []) if x.get("owner") == who
+              and {catalog[c]["kind"] for c in candidates(x)} <= {"aircraft"}}
+    mine = [c for c in p["costs"] if c.get("owner") == who and (not c.get("types") or m in c["types"])]
+    if isinstance(ln.get("cost"), (int, float)):
+        mine.append({"for": "start", "amount": ln["cost"], "types": [m], **(cite_of(ln) or {})})
+    nothing = next((c for c in mine if c["for"] == "total" and c.get("given") == "none"), None)
+
+    def pick(kinds):
+        def how(c):
+            return "hidden" if c.get("hidden") else c["given"] if c.get("given") in ("none", "tbd") else \
+                "alone" if c.get("types") == [m] or (not c.get("types") and len(listed) == 1) else "together"
+        rows = [(how(c), c) for c in mine if c["for"] in kinds and c is not nothing]
+        order = ["hidden", "alone", "together", "none", "tbd"]
+        return min(rows, key=lambda x: order.index(x[0])) if rows else ("none", nothing) if nothing else (None, None)
+
+    (hp, price), (hy, yearly) = pick(FIRST), pick(YEARLY)
+    facts = {**({"price": figure(price, hp)} if price else {}), **({"yearly": figure(yearly, hy)} if yearly else {}),
+             **({"theirs": True} if who else {})}
+    if hp == "alone" and all(isinstance(x.get("cost"), (int, float)) for x in p["equipment_listed"] if x.get("owner") == who) \
+            and not any(c.get("hidden") for c in p["costs"]):
+        facts["price"]["each"] = True  # every model on the list has a price of its own
+    cites = [plain(c) for c in (yearly, price) if c] or [plain(c) for c in p["sources"][:1]]
+    if not who:
+        if (found := newest_contract(rec, a["adopted"], date.max.isoformat(), None if hy == "together" else m)):
+            facts["contract"], cites = found[0], [cites[0], found[1], *cites[1:]]
+        for r in sorted(rec.get("annual_reports", []), key=lambda r: r["year"], reverse=True):
+            now = next((c for c in own_costs(r, rec)[0] if c["for"] in YEARLY and "amount" in c), None)
+            if now and yearly and "amount" in yearly and report_date(r, rec) > a["adopted"]:
+                if now["amount"] != yearly["amount"]:
+                    n = reported(r, catalog).get(None, {})
+                    facts["later"] = {**{k: r[k] for k in ("year", "titled") if k in r}, **figure(now), "drones": n.get("n")}
+                    cites.insert(1, plain(now))
+                break
+    ok = [h in ("alone", "none") for h in (hp, hy)]
+    return "met" if all(ok) else "partial" if hp or hy not in (None, "tbd") else "not_met", facts, cites
+
+
+def own_costs(r: dict, rec: dict) -> tuple[list[dict], list[dict], list[dict]]:
+    """A report's costs: (what the copy its governing body got says about the agency's own drones,
+    the same about another agency's, what every other document says)."""
+    src, meeting = {s["id"]: s for s in rec.get("sources", [])}, (r.get("submitted") or {}).get("meeting")
+    reports = {c["source"] for c in [*r.get("costs", []), *r.get("funds", [])] if src.get(c["source"], {}).get("kind") == "annual_report"}
+    main = {s for s in reports if meeting and src[s].get("meeting") == meeting} or reports
+    said = [c for c in r.get("costs", []) if c["source"] in main]
+    return ([c for c in said if not c.get("owner")], [c for c in said if c.get("owner")],
+            [c for c in [*r.get("costs", []), *r.get("funds", [])] if c["source"] not in main])
+
+
+def yearly_costs(r: dict, rec: dict, catalog: dict) -> tuple[str, dict, list[dict]] | None:
+    """Which of the costs the law asks for a yearly report gives: (outcome, facts, cites).
+    None if nobody has read it for costs."""
+    if "costs" not in r:
+        return None
+    own, theirs, others = own_costs(r, rec)
+    if theirs and not own and all(c.get("given") == "none" for c in theirs):
+        return "met", {"theirs": True}, plain_cites(theirs)
+    kinds = {s["id"]: s["kind"] for s in rec.get("sources", [])}
+    cites = [c for c in own if c["for"] != "start"] or own[:1]
+    held = reported(r, catalog).get(None, {"n": 0, "vague": 0, "models": {}})
+    first = {k: next((c for c in own if c["for"] in ks), None) for k, ks in
+             (("yearly", YEARLY), ("buy", ("buy",)), ("plan", ("plan",)), ("training", ("training",)), ("staff", ("staff",)))}
+    y = first["yearly"]
+    facts = {k: figure(c) for k, c in first.items() if c}
+    if y and "amount" in y:
+        facts["yearly"]["how"] = "alone" if y.get("types") or list(held["models"]) == [m for m in held["models"] if m in catalog][:1] else "together"
+        # The same figure as an older document's.
+        for a in adopted_events(rec):
+            p = next((p for p in rec.get("policy_versions", []) if p["id"] == a.get("policy_version")), {})
+            if int(a["adopted"][:4]) < r["year"] and any(c["for"] in YEARLY and c.get("amount") == y["amount"] and not c.get("owner")
+                                                         for c in p.get("costs", [])):
+                facts["same_as"] = {"policy": int(a["adopted"][:4])}
+                break
+        else:
+            last = next((x for x in sorted(rec["annual_reports"], key=lambda x: -x["year"]) if x["year"] < r["year"]), None)
+            if last and any(c["for"] == y["for"] and c.get("amount") == y["amount"] for c in own_costs(last, rec)[0]):
+                then = reported(last, catalog).get(None, {}).get("n")
+                facts["same_as"] = {"report": last["year"], **({"then": then, "now": held["n"]} if then != held["n"] else {})}
+    funds = [f for f in r.get("funds", []) if kinds.get(f["source"]) == "annual_report" and f not in others]
+    if funds:
+        facts["funds"] = list(dict.fromkeys(f["from"] for f in funds))
+        cites = [*cites, *funds]
+    # What the law asks for and this doesn't give. One small fee isn't the cost of staff.
+    def priced(k):
+        c = first[k]
+        return bool(c and "amount" in c and not c.get("only"))
+    whole = bool(y and y["for"] == "total" and not y.get("covers"))
+    facts["missing"] = [k for k in ("training", "staff") if not priced(k) and not whole] + ([] if funds else ["funds"])
+    differ = []
+    for c in others:
+        mine = first.get(c.get("for"))
+        if "from" in c:
+            if funds and c["from"] not in facts["funds"]:
+                differ.append({"for": "funds", "from": c["from"], "kind": kinds[c["source"]]})
+            cites.append(c)
+        elif mine and "amount" in c and "amount" in mine and c["amount"] != mine["amount"]:
+            differ.append({**figure(c), "kind": kinds[c["source"]]})
+            cites.append(c)
+    if differ:
+        facts["others"] = differ
+    if found := newest_contract(rec, *covers(r)):
+        facts["contract"] = found[0]
+        cites = [*cites, found[1]]
+    # A price it paid once, or hopes to pay, isn't a cost for the year.
+    given = bool(y and y.get("given") != "tbd") or any(first[k] and "amount" in first[k] for k in ("buy", "training", "staff"))
+    full = not facts["missing"] and not whole and facts.get("yearly", {}).get("how") == "alone"
+    return "met" if full else "partial" if given else "not_met", facts, plain_cites(cites)
 
 
 # --- what a report covers and leaves out ---------------------------------------
