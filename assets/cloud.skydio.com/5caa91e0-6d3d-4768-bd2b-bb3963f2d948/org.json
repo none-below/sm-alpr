@@ -1,0 +1,56 @@
+{
+  "agency_id": null,
+  "agency_name": "Beaverton Police Department (OR)",
+  "dashboards": [
+    {
+      "access": "public",
+      "created": "2026-12-30T16:07:10Z",
+      "id": "0cace72f0bd6408588302f1d2b641c0f",
+      "title": "Beaverton Police Department - Drone Flights",
+      "url": "https://www.arcgis.com/apps/dashboards/0cace72f0bd6408588302f1d2b641c0f"
+    }
+  ],
+  "description": "Feature service for Beaverton Police Department (OR)",
+  "events": [
+    {
+      "date": "2026-12-30",
+      "event": "listed"
+    },
+    {
+      "dashboard": "0cace72f0bd6408588302f1d2b641c0f",
+      "date": "2026-12-30",
+      "event": "dashboard_published",
+      "title": "Beaverton Police Department - Drone Flights"
+    }
+  ],
+  "first_seen": "2026-12-30",
+  "flights": {
+    "count": 7,
+    "duplicates": 0,
+    "first_takeoff": "2026-12-18T02:22:42Z",
+    "last_takeoff": "2026-12-23T21:02:51Z",
+    "unhashed": 0
+  },
+  "layer": {
+    "fields": [
+      "ObjectId",
+      "flight_id",
+      "vehicle_serial",
+      "dock_serial",
+      "user_email",
+      "takeoff",
+      "landing",
+      "external_id",
+      "description",
+      "flight_purpose",
+      "operation_id",
+      "organization_id",
+      "Shape__Length"
+    ]
+  },
+  "listed": true,
+  "match": null,
+  "org_id": "5caa91e0-6d3d-4768-bd2b-bb3963f2d948",
+  "ori": [],
+  "service_url": "https://services7.arcgis.com/mnhQTdIYDA7UoY2l/arcgis/rest/services/5caa91e0-6d3d-4768-bd2b-bb3963f2d948-production/FeatureServer"
+}

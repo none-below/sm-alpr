@@ -1,0 +1,56 @@
+{
+  "agency_id": null,
+  "agency_name": "North MYRTLE Beach Police Department",
+  "dashboards": [
+    {
+      "access": "public",
+      "created": "2026-12-15T16:47:05Z",
+      "id": "d53ee1b2b48943f591a7e6b3ae210cbe",
+      "title": "North Myrtrle Beach Police Department Drone Unit",
+      "url": "https://www.arcgis.com/apps/dashboards/d53ee1b2b48943f591a7e6b3ae210cbe"
+    }
+  ],
+  "description": "Feature service for North MYRTLE Beach Police Department",
+  "events": [
+    {
+      "date": "2026-12-30",
+      "event": "listed"
+    },
+    {
+      "dashboard": "d53ee1b2b48943f591a7e6b3ae210cbe",
+      "date": "2026-12-30",
+      "event": "dashboard_published",
+      "title": "North Myrtrle Beach Police Department Drone Unit"
+    }
+  ],
+  "first_seen": "2026-12-30",
+  "flights": {
+    "count": 0,
+    "duplicates": 0,
+    "first_takeoff": null,
+    "last_takeoff": null,
+    "unhashed": 0
+  },
+  "layer": {
+    "fields": [
+      "ObjectId",
+      "flight_id",
+      "vehicle_serial",
+      "dock_serial",
+      "user_email",
+      "takeoff",
+      "landing",
+      "external_id",
+      "description",
+      "flight_purpose",
+      "operation_id",
+      "organization_id",
+      "Shape__Length"
+    ]
+  },
+  "listed": true,
+  "match": null,
+  "org_id": "d96a918a-10bf-495e-bbb0-0beb026e04ff",
+  "ori": [],
+  "service_url": "https://services7.arcgis.com/mnhQTdIYDA7UoY2l/arcgis/rest/services/d96a918a-10bf-495e-bbb0-0beb026e04ff-production/FeatureServer"
+}
