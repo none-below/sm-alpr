@@ -4,22 +4,19 @@
     {
       "element": "policy_approved",
       "subject": {"type": "dji-matrice-300-rtk"},
-      "outcome": "indeterminate",
-      "facts": {"listed": {"text": "maybe, if it is the drone the list calls Matrice 210", "right": "unclear"}},
       "also": [
-        {"about": "What the reports call it", "text": "“Matrice 300 RTK” in 2020 and “Matrice M300” in 2023"},
         {
-          "about": "The count in the 2023 report",
-          "text": "seven, which adds up only if the M300 is the drone the policy calls Matrice 210"
+          "about": "The department's own records",
+          "text": "name one Matrice 300 RTK in 2020, one Matrice 210 for 2022 and one “Matrice M300” for 2023"
         }
       ],
       "evidence": [
         {"source": "2022-05-02-ordinance-2022-5", "page": 8, "quote": "i. Matrice 210, cost $15,000, quantity 1"},
-        {"source": "2020-06-01-staff-drone-program", "page": 107},
+        {"source": "2020-06-01-staff-drone-program", "page": 107, "quote": "Essential aircraft includes purchasing a DJI Matrice 300 RTK quadcopter"},
+        {"source": "2023-04-17-report-2022", "page": 82, "quote": "Matrice 210"},
         {"source": "2024-03-04-report-2023", "page": 22, "quote": "Matrice M300"}
       ],
-      "overrides": "not_met",
-      "checked": "2026-12-21"
+      "checked": "2026-12-30"
     }
   ]
 }

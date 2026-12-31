@@ -349,9 +349,11 @@ that version in `assumes_no_vote_on`, and ends the same way once there is a vote
 ```
 
 **`findings/` is for a person's answer on a point the documents settle**, one file per subject. With an `outcome` and
-`overrides`, which names the calculated outcome it replaces, it goes in that one's place, and the findings that build on it follow. San Mateo's
-Matrice 300 RTK is an example: no approved list names it, but it may be the drone the list calls a Matrice 210. It applies only while
-the documents still give the outcome it replaced. Without an `outcome` it adds facts or lines to the calculated finding.
+`overrides`, which names the calculated outcome it replaces, it goes in that one's place, and the findings that build on it follow. San Bruno's
+DJI Mini 2 is an example: the approved list names it, but nothing told the Council it was new to the list. It applies only while
+the documents still give the outcome it replaced. Without an `outcome` it adds facts or lines to the calculated finding. San Mateo's
+Matrice 300 RTK is one of those: it isn't on the list, and the line it adds says the department's records also call a drone a Matrice 210,
+which is. A model listed under another number isn't listed (decision type_is_model).
 
 Another agency's document can go in an agency's folder for what it says about that agency. Give it
 `from_agency` with the other agency's name, so its links say whose it is, and leave out `meeting`.

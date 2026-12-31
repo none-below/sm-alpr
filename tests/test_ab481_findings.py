@@ -1074,7 +1074,7 @@ def test_whether_a_vote_decided_on_each_model(says, named, want):
 
 # Words a person typed on a finding: odd cases ({"text": ...}) and extra lines (`also`). They can't
 # follow a new document, so a fact the map knows is better. Raise this only for a real oddity.
-MOST_TYPED = {"odd": 8, "also": 60}
+MOST_TYPED = {"odd": 7, "also": 59}
 
 
 def test_findings_are_facts_not_sentences():

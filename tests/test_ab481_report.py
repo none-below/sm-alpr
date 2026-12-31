@@ -124,7 +124,8 @@ def test_san_mateo_counts(built):
     assert points["count-2023-03"]["tally"] == {"unstated": 4}
     sixteen = next(p for p in a["fleet"]["points"] if p["total"] == 16)
     assert sixteen["tally"] == {"unstated": 4, "over": 12}  # no models named, but only 4 drones were approved
-    assert a["checks"]["policy_approved"]["tally"] == {"met": 3, "not_met": 8, "indeterminate": 1}
+    # The Matrice 300 isn't on the list. The Matrice 210 is, but it's another model number (decision type_is_model).
+    assert a["checks"]["policy_approved"]["tally"] == {"met": 3, "not_met": 9}
     assert [(u["names"], u["n"]) for u in a["fleet"]["later"]] == [(["Skydio R10"], 5)]
     assert [y.get("days") for y in a["years"]] == [350, 322, 378, 364]
     x10 = next(m for m in a["models"] if m["id"] == "skydio-x10")

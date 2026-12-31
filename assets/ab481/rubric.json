@@ -179,7 +179,7 @@
     {
       "id": "type_is_model",
       "question": "At what level of detail must policies and annual reports describe equipment?",
-      "decision": "Per manufacturer model number (§ 7070(f)). Elements marked per_type are scored for each model. A policy or report that lists only a category ('UAS', 'drones') with no models scores not_met for each type it hides. A model family without a number that spans several models (for example a product line with several generations) scores partial. The inventory we build is keyed by manufacturer and model number; serials and other details hang off it.",
+      "decision": "Per manufacturer model number (§ 7070(f)). Elements marked per_type are scored for each model. A policy or report that lists only a category ('UAS', 'drones') with no models scores not_met for each type it hides. A model family without a number that spans several models (for example a product line with several generations) scores partial. A listing under another model number doesn't cover a model, even if it may be the same item under a wrong name: the policy has to name the manufacturer and the model. The inventory we build is keyed by manufacturer and model number; serials and other details hang off it.",
       "basis": [
         "gov-7070",
         "cadoj-2024-dle-13"
