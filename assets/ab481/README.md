@@ -35,7 +35,8 @@ The first county is San Mateo; the layout is statewide so other counties can be 
   agency's governing body ("City Council"). `statute` is the law's own words for the rule,
   shown with it; a test checks them against the copy in `law/`, with … for anything cut.
   Outcomes keep "not looked yet" (`not_assessed`) apart from "looked, found nothing"
-  (`not_found`) and from "the record shows it wasn't done" (`not_met`). Readings of
+  (`not_found`), from "the record shows it wasn't done" (`not_met`) and from "it wasn't due
+  yet" (`not_due`). Readings of
   unsettled points (resolution vs ordinance, mutual aid, the 180-day clock, what counts
   as a type, how posting dates are proven) are listed under `decisions` with their sources
   in `library.json`, and each element names the decisions it depends on.
@@ -337,7 +338,7 @@ Police Department") against the names in `agency.json`, so write the owner's ful
 checks every report that names it. `--show` and the build load all agencies first for this.
 
 **What takes reading goes in the document it was read in**, under `readings`: the rubric element, the subject (a
-policy version, approval, report or renewal by id, or a model), the outcome, the facts, and the day it was `checked`. Its evidence is
+policy version, approval, report or renewal by id, or a model), the outcome, the facts, and the day it was `checked`, which can't be before the day a document it cites was saved. Its evidence is
 that document unless it names another. The page marks these "our reading".
 
 A reading has its document's date, and **the latest document wins** (`latest` in `scripts/ab481_findings.py`). An older document that
@@ -365,7 +366,7 @@ Another agency's document can go in an agency's folder for what it says about th
 
 The typed `policy_posted` finding names, in `facts.lists`, the policy versions whose equipment
 lists the text on the agency's website carries. The build compares those lists with the agency's
-newer records, so the page can say which models the posted policy names and which it leaves out.
+newer records, so the page can say which models the posted policy names, and which of those no vote covers.
 
 - No result means `not_assessed`. It is never stored.
 - `not_found` must cite a search that found nothing and reached the sweep (see
@@ -378,8 +379,10 @@ newer records, so the page can say which models the posted policy names and whic
 - `met`, `partial`, `incorrect`, `not_met` and `indeterminate` must cite evidence. A `not_met` may
   instead rest on a search that closed the record set (below).
 - A missing annual report or renewal vote has no record to point to, so its result, typed or calculated,
-  names the year instead: `"subject": {"year": 2023}`. Only `not_found` and `not_met`
-  take a year.
+  names the year instead: `"subject": {"year": 2023}`. Only `not_found`, `not_met` and
+  `not_due` take a year.
+- `not_due` is calculated: a search found no report or vote for the year, but on the day it was run
+  the due date hadn't passed. It never counts as missing. Run the search again after the due date to settle it.
 - `facts` holds only what the file doesn't already record elsewhere: quotes, and
   readings like "the policy assigns the complaint procedure but doesn't state it".
   Dates and counts stay where they are recorded, and the days between reports are worked out at
@@ -415,7 +418,8 @@ cut (…), and which words each rubric element is about (`[[element|words]]`).
 build if a word differs, if a requirement or flag isn't marked, or if one is marked twice. It finds
 the same words in the uncut text for the whole-law version (`&show=all`). It also works out what
 each … leaves out, so a reader can open the missing words in place. The page puts whole lines it
-skips on a line of their own, with their numbers (“(2) to (4) …”). The law has a paragraph
+skips on a line of their own, with their numbers (“(2) to (4) …”), and that includes the rest of a
+list after the last line shown. The whole-law version has every section but § 7073, on state agencies. The law has a paragraph
 for each way of getting equipment, so `acquisition_after_approval` is split by the kind of
 `equipment_events` record: a quote's note points at (F), a donation's at (B).
 

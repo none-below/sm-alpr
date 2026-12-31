@@ -133,10 +133,10 @@ PART = {"policy_authorized_uses": "uses", "policy_legal_rules": "rules", "policy
 
 def not_in_policy(element: str, f: dict, names: Names) -> tuple[list[dict], list[str]]:
     """Any question about what the policy says of a model it doesn't list."""
-    rows = [_row("The approved policy", "doesn't list this model", False)]
+    rows = [_row("Listed in the approved policy", "no", False)]
     wide = f.get("class_wide")
     if wide and PART.get(element) in wide["parts"]:
-        rows.append(_row(f"Its text for all “{wide['written_for']}”", "covers this point, and the agency may say that includes this model"))
+        rows.append(_row(f"Its text for all “{wide['written_for']}”", "covers this point, and the agency may say that's enough"))
     return rows, ["not in the approved policy"]
 
 
@@ -157,19 +157,19 @@ def approved_model(f: dict, names: Names) -> tuple[list[dict], list[str]]:
         rows.append(_row("Not on the newer list of", link("policy", f["dropped"])))
     if v := f.get("vote"):
         if v["to"] == "buy":
-            rows.append(_row(link("vote", v["on"], f"Vote to buy it, {us_date(v['on'])}", "buy"), f"by {v['instrument'].replace('_', ' ')}. The staff report said this law covers the "
+            rows.append(_row(link("vote", v["on"], f"Vote to buy, {us_date(v['on'])}", "buy"), f"by {v['instrument'].replace('_', ' ')}. The staff report said this law covers the "
                              "purchase. The vote didn't change the policy.", "unclear"))
         elif v["to"] == "keep_using":
-            rows.append(_row(link("vote", v["on"], f"Vote on the yearly report, {us_date(v['on'])}", "report"), "that report names it, and the vote let the agency keep using its equipment", "unclear"))
+            rows.append(_row(link("vote", v["on"], f"Vote on the yearly report, {us_date(v['on'])}", "report"), "that report lists this equipment, and the vote let the agency keep using its equipment", "unclear"))
         else:
-            rows.append(_row(link("vote", v["on"], f"Vote to renew, {us_date(v['on'])}", "renewal"), "the yearly report before it names this model. We found no vote to add it.", "unclear"))
+            rows.append(_row(link("vote", v["on"], f"Vote to renew, {us_date(v['on'])}", "renewal"), "the yearly report before it lists this equipment. We found no vote to add it.", "unclear"))
         if "had" in v:
-            rows.append(_row("That report says", f"{v.get('owner', 'the agency')} {'already had it' if v['had'] else 'wanted to buy it'}"))
+            rows.append(_row("Listed there as", f"equipment {v.get('owner', 'the agency')} {'already had' if v['had'] else 'wanted to buy'}"))
     if "list" in f:
         rows.append(_row("The approved lists have" if f.get("lists_changed") else "The approved list has", all_of(f["list"], names) if f["list"] else
                          f"no model named, only {series(f['unnamed'])}" if f.get("unnamed") else "no equipment that we found"))
     if f.get("only_wanted"):
-        rows.append(_row("Our records", "only say the agency wants to buy it"))
+        rows.append(_row("Our records", "only show plans to buy"))
     if f.get("as_written"):
         rows.append(_row("Named only as", f"“{f['as_written']}”, with no model number"))
     return rows, gaps
@@ -177,7 +177,7 @@ def approved_model(f: dict, names: Names) -> tuple[list[dict], list[str]]:
 
 # Why a record that isn't a purchase still needs approval first.
 COUNTS_AS = {
-    "quote": "asking for proposals to buy, as well as buying", "rfp": "asking for proposals to buy, as well as buying",
+    "quote": "asking for or answering a “proposal” to buy, as well as buying. It doesn't use the word “quote”. We read a price quote as a proposal.", "rfp": "asking for proposals to buy, as well as buying",
     "grant": "asking for money for it, as well as buying", "donation": "taking a donation for it, as well as buying",
     "trial": "a trial too, as we read it", "demo": "a demonstration too, as we read it",
 }
@@ -233,6 +233,8 @@ def bought_after(f: dict, names: Names) -> tuple[list[dict], list[str]]:
         gaps.append("not on the approved list by then")
     if "policy" in f:
         rows.insert(0, policy_then(f["policy"], names))
+    if "priced" in f:
+        rows.insert(0, _row("What the quote was for", series(f"{f'{n} ' if n else ''}{names.model(m)}" for m, n in f["priced"].items())))
     if any(x.get("ok") is not True for x in rows) and f["kind"] in COUNTS_AS:
         rows.append(_row("The rule covers", COUNTS_AS[f["kind"]]))
     if f.get("basis"):
@@ -386,25 +388,32 @@ def _their_count(o: dict, names: Names) -> list[dict]:
 
 # --- what a report covers --------------------------------------------------------
 
+NOT_NAMED = "doesn't name"
+
+
 def each_model(f: dict, names: Names) -> tuple[list[dict], list[str]]:
     gone, rows = f.get("gone", []), []
     label = "Approved models it names"
     if odd(gone):
         return [_row(label, "all the others", True), told("Leaves out", gone)], []
-    named = f["owed"] - len(gone)
+    named, other = f["owed"] - len(gone), f.get("other_name", {})
     if named or not gone:
         rows.append(_row(label, f"all {f['owed']}" if not gone and f["owed"] > 1 else f"{named} of {f['owed']}", True))
     if vague := f.get("no_model"):
         rows.append(_row("Listed with no model", series(f"“{x}”" for x in vague), False))
     if gone:
-        rows.append(_row("Approved models with no numbers of their own" if vague else "Leaves out", f"the {all_of(gone, names)}", False))
+        rows.append(_row("Approved models with no numbers of their own" if vague else "Doesn't name" if set(gone) <= set(other) else "Leaves out", f"the {all_of(gone, names)}", False))
+        for m, x in other.items():
+            rows.append(_row("A possible mix-up", f"the report's “{x['as_written']}” may be the {names.model(m)}. The report and {link('policy', x['list'], 'the list approved ' + us_date(x['list']), m)} both have {x['n']}.", "unclear"))
+            if p := x.get("peer"):
+                rows.append(_row(link_to(p, f"The {p['name']}'s report for that year"), f"has {x['n']} “{p['as_written']}”, both names on one line"))
         rows.append(_row("Still on the approved list", f"yes, on {link('policy', f['relisted'], 'the one approved ' + us_date(f['relisted']), gone[0])}" if f.get("relisted") else "yes, and we found no record that " + (
             "it was" if len(gone) == 1 else "they were") + " retired"))
         if f.get("whose"):
             rows.append(_row("Listed as belonging to", series(f["whose"])))
         if f.get("off_list"):
             rows.append(_row("Named, but not on the approved list", f"the {all_of(f['off_list'], names)}"))
-    return rows, [f"{'no numbers for' if vague else 'leaves out'} the {names.model(m)}" for m in gone]
+    return rows, [f"{'no numbers for' if vague else NOT_NAMED if m in other else 'leaves out'} the {names.model(m)}" for m in gone]
 
 
 def quantities(f: dict, names: Names) -> tuple[list[dict], list[str]]:
@@ -748,11 +757,20 @@ def only_in_packet(f: dict, names: Names) -> tuple[list[dict], list[str]]:
 # --- once a year ------------------------------------------------------------------
 
 EACH_YEAR = "once each calendar year"
+LONG_GAP = 548  # a year and a half (decision annual_timing)
+
+
+def due_by(f: dict) -> dict:
+    """When something not due yet is due. first: the first report, which has a year from the approval."""
+    return _row("Due by", f"{us_date(f['due'])}, {'within a year of the approval' if f.get('first') else EACH_YEAR}")
+
 
 
 def nothing_that_year(f: dict, what: str) -> tuple[list[dict], list[str]]:
     """A year with no report or vote on file. absent: the search shows there was none."""
     rows = [_row(f"The last {what}", link("vote", f["last"], of="report" if what == "report" else "renewal"))] if f.get("last") else []
+    if "due" in f:
+        return [*rows, _row(f"In {f['none_in']}", f"none yet, as of {us_date(f['as_of'])}"), due_by(f)], []
     ok = False if f.get("absent") else None
     return [*rows, _row(f"In {f['none_in']}", f"none that we found, as of {us_date(f['as_of'])}", ok)], [f"no {what} in {f['none_in']}"] if f.get("absent") else []
 
@@ -763,12 +781,17 @@ def _in_time(f: dict, label: str, says: str, rule: str) -> tuple[list[dict], lis
     before = {"approval": "Policy approved", "report": "The report before it", "renewal": "The vote before it"}[f["since"]]
     last = {"approval": link("policy", f["last"]), "report": link("report", f["last"]), "renewal": link("vote", f["last"], of="renewal")}[f["since"]]
     rows = [_row(before, last), _row("Due by", f"{us_date(f['due'])}, {rule}"), _row(label, says, on_time)]
+    if on_time and f["days"] > LONG_GAP:
+        rows.append(_row("A long gap", f"{f['days']} days is about {round(f['days'] / 30.44)} months. We count it as on time because each calendar year had one. "
+                         "If “annually” means every 12 months, it was late.", "unclear"))
     if f.get("skipped"):
         rows.append(_row("None in", series(f["skipped"])))
     return rows, [] if on_time else [f"none in {series(f['skipped'])}" if f.get("skipped") else f"{f['late']} day{'' if f['late'] == 1 else 's'} late"]
 
 
 def on_time(f: dict, names: Names) -> tuple[list[dict], list[str]]:
+    if f.get("not_sent") and "due" in f:
+        return [_row("On the agency's website", "yes"), _row(f"Went to the {names.body}", f"not yet, as of {us_date(f['as_of'])}"), due_by(f)], []
     if f.get("not_sent"):
         ok = False if f.get("absent") else None
         return [_row("On the agency's website", "yes"), _row(f"Went to the {names.body}", "we found no record of it", ok)], [f"didn't go to the {names.body}"] if f.get("absent") else []

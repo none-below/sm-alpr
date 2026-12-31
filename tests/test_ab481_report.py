@@ -246,7 +246,10 @@ def test_sheriff_page(built):
     assert points["report-2026-sought"]["total"] == 65
     assert points["plan-2026-12"]["action"] == "tabled"
     assert [(y["titled"], (y.get("vote") or {}).get("late")) for y in a["years"]] == [(2023, 0), (2024, 0), (2025, 0), (2026, None)]
-    assert [y["checks"]["report_on_time"] for y in a["years"]] == ["not_met", "met", "met", "not_found"]
+    assert [y["checks"]["report_on_time"] for y in a["years"]] == ["not_met", "met", "met", "not_due"]
+    # Not due until 12/31/2026, so it is neither missing nor a pass.
+    assert a["checks"]["report_on_time"] == {"tally": {"not_met": 1, "met": 2, "not_due": 1}, "color": "yellow"}
+    assert a["checks"]["renewal_vote"] == {"tally": {"met": 3, "not_due": 1}, "color": "green"}
     state = {m["id"]: m["state"] for m in a["models"]}
     assert (state["dji-matrice-300-rtk"], state["dji-avata"], state["skydio-f10"]) == ("approved", "unclear", "not_approved")
     assert [m["id"] for m in a["models"] if m.get("had_before_vote")] == ["dji-avata"]
@@ -467,8 +470,9 @@ def _marks(parts):
 
 def test_law_view_is_word_for_word(built):
     view = built[0]["law_view"]
-    # The whole law, uncut: every line of our copy, in order.
-    body = STATUTE.replace("\xa0", " ").split("§ 7070\n")[1].split("\n§ 7073")[0]
+    # The whole law, uncut: every line of our copy, in order, but § 7073, on state agencies.
+    body = STATUTE.replace("\xa0", " ").split("§ 7070\n")[1]
+    body = body.split("\n§ 7073\n")[0] + "\n§ 7074\n" + body.split("\n§ 7074\n")[1]
     lines = [x for x in body.splitlines() if x and not re.match(r"§ \d+$|\[", x)]
     assert [re.sub(r"^(\(\w+\) )*", "", x) for x in lines] == [_plain(p["parts"]) for p in view["full"]]
     # The short view: each stretch between cuts is in its paragraph, and marks the same words.
@@ -482,6 +486,19 @@ def test_law_view_is_word_for_word(built):
             assert _plain(ln["parts"]) == _plain(whole["parts"])
             assert all(p["cut"].strip() for p in ln["parts"] if isinstance(p, dict))
             assert set(_marks(ln["parts"])) <= set(_marks(whole["parts"]))
+
+
+def test_a_list_cut_short_says_what_comes_after(built):
+    """The short view can open every line of a list it shows part of: (G), after (F), is one."""
+    view = built[0]["law_view"]
+    full, seen = view["full"], {}
+    for lines in (p for g in view["groups"] for p in g["passages"]):
+        last = lines[-1]
+        seen[lines[0]["at"]] = [p["name"] for p in full[last["i"] + 1:last["end"]]]
+        if lines[0].get("lead"):
+            under = [i for i, p in enumerate(full) if p["at"].startswith(lines[0]["at"]) and p["at"] != lines[0]["at"]]
+            assert last["end"] > max(under), lines[0]["at"]
+    assert seen["7071(a)(1)"] == ["(G)"] and seen["7071(d)(1)"] == [] and seen["7071(b)"] == []
 
 
 def test_every_check_has_its_words_in_the_law(built):
@@ -517,7 +534,7 @@ def test_every_margin_note_has_something_to_say(built):
     tier = {e["id"]: e["tier"] for e in ELEMENTS}
     for key, a in built[1].items():
         for r in a["results"]:
-            if tier[r["element"]] not in ("requirement", "flag") or r["outcome"] == "not_applicable":
+            if tier[r["element"]] not in ("requirement", "flag") or r["outcome"] in ("not_applicable", "not_due"):
                 continue
             if (r["outcome"] == "met") != (tier[r["element"]] == "flag"):
                 continue
@@ -531,12 +548,12 @@ def test_which_models_the_posted_policy_covers(built):
     assert all(posted.values())
     sm = posted["san-mateo-pd"]
     assert sm["names"] == ["DJI Matrice 210", "DJI Mavic 2 Enterprise", "Sky-Hero Loki Mk2"]
-    assert {"Skydio X10", "Skydio R10", "DJI Mavic Mini"} <= set(sm["leaves_out"]) and sm["leaves_out"] == sm["never_voted_on"]
+    assert sm["never_voted_on"] == []  # what it leaves out is for the check on each model
     # Foster City posts a list with the two models it wants. The Council has voted on the X10
-    # only as the SWAT team's, and never on the R10. The posted list leaves out the team's Neo.
+    # only as the SWAT team's, and never on the R10.
     fc = posted["foster-city-pd"]
     assert {"Skydio X10", "Skydio R10"} <= set(fc["names"]) and "DJI Neo" not in fc["names"]
-    assert (fc["leaves_out"], fc["never_voted_on"]) == ([], ["Skydio R10"])
+    assert fc["never_voted_on"] == ["Skydio R10"]
     assert posted["south-san-francisco-pd"]["names"] == []  # "2 drones, 4 robots"
 
 

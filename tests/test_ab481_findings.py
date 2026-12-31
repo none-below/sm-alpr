@@ -49,7 +49,7 @@ def record(events=(), searched_to="2026-11", approved="2022-05-02", instrument="
 
 
 def calc(rec, level="medium"):
-    out = fnd.calculate(rec, rubric=RUBRIC, catalog=CATALOG, grades={"look": {"level": level}})
+    out = fnd.calculate(rec, rubric=RUBRIC, catalog=CATALOG, grades={s["id"]: {"level": level, "proves_absence": False} for s in rec["searches"]})
     assert len({fnd.result_key(r) for r in out}) == len(out)
     return {(r["element"], *(r.get("subject") or {}).values()): worded(r, NAMES) for r in out}
 
@@ -161,9 +161,9 @@ def test_class_wide_policy_text_is_shown_with_a_missing_model():
     rec = record([event("2023-02-01", line("b"))])
     rec["policy_versions"][0]["class_wide"] = {"written_for": "UAS", "parts": ["training"]}
     c = calc(rec)
-    wide = "Its text for all “UAS”: covers this point, and the agency may say that includes this model"
+    wide = "Its text for all “UAS”: covers this point, and the agency may say that's enough"
     assert {el for el in PER_MODEL if wide in shown(c[el, "b"])} == {"policy_training"}
-    assert all(shown(c[el, "b"]).startswith("The approved policy: doesn't list this model") for el in PER_MODEL)
+    assert all(shown(c[el, "b"]).startswith("Listed in the approved policy: no") for el in PER_MODEL)
 
 
 # --- dates -------------------------------------------------------------------
@@ -381,8 +381,91 @@ def test_report_on_time(dates, want):
     c = calc(rec)
     got = [c["report_on_time", f"r{i}"] for i in range(len(dates))]
     assert [(r["facts"]["days"], r["outcome"]) for r in got] == want
+    # One a year and a half after the last counts, and says how long it was.
+    assert [("A long gap" in shown(r)) for r in got] == [r["outcome"] == "met" and r["facts"]["days"] > 548 for r in got]
     if want[-1] == (612, "not_met"):
         assert "The report before it: 5/1/2023" in shown(got[-1]) and "1/2/2025, 612 days after" in shown(got[-1]) and got[-1]["gaps"] == ["none in 2024"]
+
+
+@pytest.mark.parametrize("kind,year,on,want,says", [
+    ("renewal", 2024, "2025-12-25", "not_due", ["The last vote: 5/2/2024", "In 2025: none yet, as of 12/25/2025", "Due by: 12/31/2025, once each calendar year"]),
+    ("renewal", 2024, "2025-12-31", "not_due", []),
+    ("renewal", 2024, "2026-01-01", "not_found", ["In 2025: none that we found, as of 1/1/2026"]),
+    ("annual_report", 2024, "2025-12-25", "not_due", ["The last report: 5/2/2024"]),
+    # A year with none before it has gone by, so the next one doesn't settle this one.
+    ("annual_report", 2023, "2025-12-25", "not_found", []),
+])
+def test_nothing_is_missing_before_it_is_due(kind, year, on, want, says):
+    rec = renewed("2023-05-02", "2024-05-02")
+    if year == 2023:
+        for k in ("annual_reports", "renewal_events"):
+            rec[k].pop()
+    el = "renewal_vote" if kind == "renewal" else "report_on_time"
+    rec["searches"].append({"id": "yearly", "kind": kind, "year": year, "date": on, "elements": [el]})
+    r = calc(rec)[el, year]
+    assert (r["outcome"], r.get("gaps")) == (want, None) and all(x in shown(r) for x in says)
+
+
+def test_a_first_report_has_a_year_from_the_approval():
+    def first(on):
+        rec = record()
+        rec["searches"].append({"id": "yearly", "kind": "annual_report", "year": 2022, "date": on, "elements": ["report_on_time"]})
+        return calc(rec)["report_on_time", 2022]
+    assert first("2023-05-02")["outcome"] == "not_due" and "Due by: 5/2/2023, within a year of the approval" in shown(first("2023-05-02"))
+    assert first("2023-05-03")["outcome"] == "not_found"
+
+
+def test_a_report_on_the_website_that_is_not_due_at_a_meeting_yet():
+    rec = renewed("2023-05-02", "2024-05-02")
+    rec["annual_reports"].append({"id": "new", "year": 2024, "sources": [{"source": "report"}]})
+    look = {"id": "yearly", "kind": "annual_report", "year": 2024, "elements": ["report_on_time"]}
+    for on, want, says in (("2025-12-25", "not_due", "Went to the City Council: not yet, as of 12/25/2025"), ("2026-01-02", "not_found", "we found no record of it")):
+        r = calc({**rec, "searches": [*rec["searches"], {**look, "date": on}]})["report_on_time", "new"]
+        assert r["outcome"] == want and says in shown(r)
+
+
+LINES = {"m2": ("Acme", "Mavic 2"), "m3": ("Acme", "Mavic 3"), "x": ("Acme", "Matrice 30"), "other": ("Bolt", "Mavic 9")}
+
+
+@pytest.mark.parametrize("n,lines,maybe", [
+    (6, [("m3", 6)], "m3"),
+    (6, [("m3", 5)], None),               # another number
+    (1, [("m3", 1)], None),               # one drone matches any other one
+    (6, [("x", 6)], None),                # another line of drones
+    (6, [("other", 6)], None),            # another maker
+])
+def test_a_report_that_may_have_a_models_name_wrong(n, lines, maybe):
+    """It still doesn't name the approved model, so it is a gap, but the note says what it may be."""
+    catalog = {k: {"manufacturer": a, "model": b, "kind": "aircraft"} for k, (a, b) in LINES.items()}
+    rec = record(meetings=[{"id": "m", "date": "2023-04-03"}],
+                 annual_reports=[{"id": "r", "year": 2022, "submitted": {"meeting": "m"}, "sources": [{"source": "invoice"}],
+                                  "equipment_reported": [line("a"), *(line(m, k) for m, k in lines)]}])
+    rec["policy_versions"][0]["equipment_listed"] = [line("a", source="ordinance", page=8), line("m2", n, source="ordinance", page=9)]
+    def report(**kw):
+        out = fnd.calculate(rec, rubric=RUBRIC, catalog={**CATALOG, **catalog}, grades={"look": {"level": "medium"}}, **kw)
+        return worded(next(r for r in out if r["element"] == "report_each_model"), Names({m: " ".join(x) for m, x in LINES.items()} | {"a": "Acme A"}, "City Council"))
+    r = report()
+    assert r["outcome"] == "partial" and not disagrees(r)
+    if not maybe:
+        assert "other_name" not in r["facts"] and r["gaps"] == ["leaves out the Acme Mavic 2"]
+        return
+    assert r["gaps"] == ["doesn't name the Acme Mavic 2"]
+    assert "A possible mix-up: the report's “Model M3” may be the Acme Mavic 2. The report and the list approved 5/2/2022 both have 6." in shown(r)
+    # Another agency's report on the same drones, with both names on one line.
+    both = {"year": 2022, "types": ["m2", "m3"], "n": 6, "as_written": "Mavic 2/3", "cite": {"source": "rep", "page": 3}}
+    r = report(peers={"the Bay PD": {"key": "bay-pd", "name": "Bay PD", "sources": {}, "reports": [], "either": [both]}})
+    assert "The Bay PD's report for that year: has 6 “Mavic 2/3”, both names on one line" in shown(r)
+    assert {"source": "bay-pd/rep", "page": 3} in r["evidence"]
+
+
+def test_a_quote_says_what_it_was_for_and_that_calling_it_a_proposal_is_our_reading():
+    r = calc(record([event("2023-02-01", line("b", 2), line("c"), kind="quote")]))["acquisition_after_approval", "buy"]
+    assert r["outcome"] == "not_met"
+    assert shown(r).startswith("What the quote was for: 2 Acme B and 1 Acme C\n") and "We read a price quote as a proposal." in shown(r)
+    assert "quote" not in shown(calc(record([event("2023-02-01", line("b", 2))]))["acquisition_after_approval", "buy"]).replace("price quote", "")
+    # The law's own words, so the note stays true if they change.
+    law = max((ROOT / "assets/ab481/law").glob("gov_7070-7075_*.txt")).read_text()
+    assert "quot" not in law and "Soliciting or responding to a proposal" in law
 
 
 SWAT_ROW = line(None, owner=SWAT)
@@ -525,12 +608,12 @@ def test_a_vote_that_did_not_renew_is_not_timed():
 
 
 @pytest.mark.parametrize("row,says", [
-    (line("b"), "the agency already had it"),
-    (wants("b"), "the agency wanted to buy it"),
+    (line("b"), "equipment the agency already had"),
+    (wants("b"), "equipment the agency wanted to buy"),
 ])
 def test_a_model_only_a_renewal_names_is_partly_approved(row, says):
     r = calc(renewed("2023-05-02", lines=[line("a"), row]))["policy_approved", "b"]
-    assert r["outcome"] == "partial" and f"That report says: {says}" in shown(r)
+    assert r["outcome"] == "partial" and f"Listed there as: {says}" in shown(r)
     assert {"source": "minutes", "page": 2} in r["evidence"]
 
 
@@ -569,7 +652,7 @@ def test_buying_a_model_only_a_renewal_names(on, want):
 def test_a_model_the_agency_only_wants_says_so():
     count = {"id": "plan", "date": "2023-02-01", "says": "plans", "covers": "part", "equipment": [line("b")],
              "sources": [{"source": "invoice"}]}
-    says = "Our records: only say the agency wants to buy it"
+    says = "Our records: only show plans to buy"
     assert says in shown(calc(record(equipment_counts=[count]))["policy_approved", "b"])
     both = record([event("2023-03-01", line("b"))], equipment_counts=[count])
     assert says not in shown(calc(both)["policy_approved", "b"])
@@ -595,7 +678,7 @@ def bought(on="2023-05-02", **more):
 def test_a_model_only_a_vote_to_buy_names_is_partly_approved():
     c = calc(bought(events=[event("2023-06-01", line("b"))]))
     b = c["policy_approved", "b"]
-    assert b["outcome"] == "partial" and "Vote to buy it, 5/2/2023: by resolution." in shown(b)
+    assert b["outcome"] == "partial" and "Vote to buy, 5/2/2023: by resolution." in shown(b)
     assert {"source": "contract", "page": 3} in b["evidence"]
     # The vote isn't a policy, so it isn't on the approved list and isn't scored as one.
     assert list(fnd.approvals(bought())) == ["a"]

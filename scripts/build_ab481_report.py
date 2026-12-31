@@ -384,7 +384,7 @@ def checks(rec: dict) -> dict[str, dict]:
 def color(tally: Counter) -> str:
     """One dot for a set of outcomes. Green: all met. Yellow: some met. With none met, grey if at
     least half are unsettled, a ring if at least half were done incorrectly, and red otherwise."""
-    n = sum(v for k, v in tally.items() if k != "not_applicable")
+    n = sum(v for k, v in tally.items() if k not in ("not_applicable", "not_due"))
     unsettled = tally.get("indeterminate", 0)
     some = tally.get("met", 0) + tally.get("partial", 0)
     if not some:
@@ -614,7 +614,7 @@ def build_agency(folder: Path, *, rubric: dict, negatives: dict, catalog: dict, 
         "waiver_terms": waiver_terms(held),
         "model_names": {m: fnd.model_name(m, catalog) for m in sorted(used | set(model_states(rec)))},
         "annual_reports": rec.get("annual_reports", []),
-        "renewal_events": rec.get("renewal_events", []),
+        "renewal_events": [{**v, "date": fnd.meeting_date(rec, v["meeting"])} for v in rec.get("renewal_events", [])],
         "equipment_events": rec.get("equipment_events", []),
         "compare": {i: x["text"] for i, x in against.items() if "text" in x},
         **views,

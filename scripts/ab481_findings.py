@@ -401,6 +401,23 @@ def renewal_gaps(rec: dict) -> list[dict]:
     return out
 
 
+def yearly_dates(rec: dict, s: dict) -> list[str]:
+    """The days the yearly reports or votes a search was for reached the governing body, up to the year it was about."""
+    dates = [meeting_date(rec, v["meeting"]) for v in rec.get("renewal_events", [])] if s["kind"] == "renewal" else \
+        [received(r, rec) for r in rec.get("annual_reports", [])]
+    return [d for d in dates if d and int(d[:4]) <= s["year"]]
+
+
+def looked_for(rec: dict, s: dict, grade: dict) -> tuple[str, dict]:
+    """What a search for a yearly report or vote that found none shows: (outcome, facts). One that wasn't due
+    by the day of the search isn't missing (decision annual_timing)."""
+    dates, first = yearly_dates(rec, s), next((a["adopted"] for a in adopted_events(rec)), None)
+    due = yearly_due(max(dates)) if dates else (yearly_due if s["kind"] == "renewal" else year_after)(first) if first else None
+    if due and s["date"] <= due.isoformat():
+        return "not_due", {"due": due.isoformat(), "as_of": s["date"], **({"first": True} if s["kind"] != "renewal" and not dates else {})}
+    return ("not_met", {"absent": True}) if grade["proves_absence"] else ("not_found", {})
+
+
 # --- findings ----------------------------------------------------------------
 
 def full_searches(rec: dict, grades: dict, element: str, on: str) -> list[str]:
@@ -569,6 +586,8 @@ def calculate(rec: dict, *, rubric: dict, catalog: dict, grades: dict, peers: di
     for e in rec.get("equipment_events", []):
         if e["kind"] not in SEEKING or last_day(e["date"]) < LAW_IN_FORCE:
             continue
+        # A quote is only a proposal (decision quote_is_proposal), so a reader needs to see what it was for.
+        priced = {ln["type"]: ln.get("quantity") for ln in e.get("equipment", []) if ln.get("type")} if e["kind"] == "quote" else {}
         mine = {c[0]: ln.get("owner") for ln in e.get("equipment", []) if len(c := candidates(ln)) == 1}
         looks = searched("acquisition_after_approval", e["date"])
         if not mine:
@@ -600,7 +619,8 @@ def calculate(rec: dict, *, rubric: dict, catalog: dict, grades: dict, peers: di
         add("acquisition_after_approval", {"id": e["id"]}, combine(ok.values()),
             [*e["sources"], *[approved[m]["cite"] for m in mine if m in approved], *(lists if never else []),
              *[unsettled[m]["vote"] for m in mine if ok[m] == UNSETTLED]],
-            searches=looks if never or THEIRS in ok.values() else [], facts={"kind": e["kind"], **resting([e]), "policy": policy_on(rec, e["date"]), "models": {m: approval(m) for m in mine}})
+            searches=looks if never or THEIRS in ok.values() else [], facts={"kind": e["kind"], **resting([e]), "policy": policy_on(rec, e["date"]), "models": {m: approval(m) for m in mine},
+                                                                                        **({"priced": priced} if priced else {})})
 
     # Flights by a model nobody had approved. Whether an approved model's flights kept
     # to the approved uses takes reading, so those get no finding here.
@@ -671,17 +691,15 @@ def calculate(rec: dict, *, rubric: dict, catalog: dict, grades: dict, peers: di
             # The agency made the report. The search was for whether its governing body got it.
             r = next((r for r in rec.get("annual_reports", []) if r["year"] == s["year"]), None)
             if s["kind"] == "annual_report" and r and not received(r, rec) and "report_on_time" in s.get("elements", []):
-                add("report_on_time", {"id": r["id"]}, "not_met" if g["proves_absence"] else "not_found", r["sources"][:1],
-                    searches=[s["id"]], facts={"not_sent": True, **({"absent": True} if g["proves_absence"] else {})})
+                how, more = looked_for(rec, s, g)
+                add("report_on_time", {"id": r["id"]}, how, r["sources"][:1], searches=[s["id"]], facts={"not_sent": True, **more})
             continue
-        dates = [d for v in rec.get("renewal_events", []) if (d := meeting_date(rec, v["meeting"]))] if s["kind"] == "renewal" else \
-            [d for r in rec.get("annual_reports", []) if (d := received(r, rec))]
-        dates = [d for d in dates if int(d[:4]) <= s["year"]]
+        dates = yearly_dates(rec, s)
+        how, more = looked_for(rec, s, g)
         for el in s.get("elements", []):
             if el in YEARLY_DUTY:
-                add(el, {"year": s["year"]}, "not_met" if g["proves_absence"] else "not_found", [], searches=[s["id"]],
-                    facts={"none_in": s["year"] + 1, "as_of": s["date"], **({"last": max(dates)} if dates else {}),
-                           **({"absent": True} if g["proves_absence"] else {})})
+                add(el, {"year": s["year"]}, how, [], searches=[s["id"]],
+                    facts={"none_in": s["year"] + 1, "as_of": s["date"], **({"last": max(dates)} if dates else {}), **more})
 
     # What the ordinance itself says the body will do each year.
     promised = {p["what"]: p for a in rec.get("approval_events", []) for p in a.get("promises", [])}
@@ -710,11 +728,13 @@ def calculate(rec: dict, *, rubric: dict, catalog: dict, grades: dict, peers: di
             continue
         gone, unnamed = left_out(r, owed)
         again = relisted(r, rec, gone) if gone else None
+        other = other_name(r, rec, gone, catalog, peers or {})
         whose = list(dict.fromkeys(ln["owner"] for ln in gone.values() if ln.get("owner")))
         add("report_each_model", {"id": r["id"]},
             "met" if not gone else "not_met" if len(gone) == len(owed) else "partial",
-            [*(cite_of(ln, r["sources"]) for ln in r["equipment_reported"]), *(cite_of(ln) for ln in gone.values())],
-            facts={"owed": len(owed), **({"gone": list(gone)} if gone else {}), **({"no_model": [ln["as_written"] for ln in unnamed]} if gone and unnamed else {}),
+            [*(cite_of(ln, r["sources"]) for ln in r["equipment_reported"]), *(cite_of(ln) for ln in gone.values()),
+             *(c for x in other.values() for c in x["cites"])],
+            facts={"owed": len(owed), **({"other_name": {m: {k: v for k, v in x.items() if k != "cites"} for m, x in other.items()}} if other else {}), **({"gone": list(gone)} if gone else {}), **({"no_model": [ln["as_written"] for ln in unnamed]} if gone and unnamed else {}),
                    **({"relisted": again} if again else {}), **({"whose": whose} if whose else {}),
                    **({"off_list": extra} if gone and (extra := off_list(r, rec)) else {})})
 
@@ -1036,8 +1056,11 @@ def peer_counts(recs: dict[str, dict], catalog: dict) -> dict[str, dict]:
             if t and on and not t["vague"]:
                 rows.append({"date": on, "n": t["n"], "cite": plain(t["cites"][0] or r["sources"][0])})
         sources = {s["id"]: s for s in rec.get("sources", [])}
+        # Lines with two models' names, to tell one name from another in a report on the same drones (other_name).
+        either = [{"year": r["year"], "types": ln["could_be"], "n": ln.get("quantity"), "as_written": ln["as_written"], "cite": cite_of(ln, r["sources"])}
+                  for r in rec.get("annual_reports", []) for ln in r.get("equipment_reported", []) if len(ln.get("could_be") or []) > 1]
         out[f"the {rec['agency']['name']}"] = {"key": key, "name": rec["agency"]["name"], "sources": sources,
-                                               "reports": sorted(rows, key=lambda x: x["date"])}
+                                               "reports": sorted(rows, key=lambda x: x["date"]), "either": either}
     return out
 
 
@@ -1528,6 +1551,29 @@ def left_out(r: dict, owed: dict[str, dict]) -> tuple[dict, list[dict]]:
     gone = {m: ln for m, ln in owed.items() if m not in named}
     owners = {ln.get("owner") for ln in gone.values()}
     return gone, [ln for ln in r["equipment_reported"] if not candidates(ln) and ln.get("owner") in owners]
+
+
+def other_name(r: dict, rec: dict, gone: dict, catalog: dict, peers: dict) -> dict[str, dict]:
+    """The models a report leaves out that it may list under a wrong name: a model of the same line (a DJI
+    Mavic for a DJI Mavic) that isn't approved, in the same number as the approved list has of the one left
+    out. Two or more, since one drone matches any other one. {model: {as_written, n, list, peer, cites}};
+    peer: another agency's report for the year that puts both names on one line, in that number."""
+    on, line_of, out = received(r, rec) or covers(r)[1], lambda m: (catalog[m]["manufacturer"], catalog[m]["model"].split()[0]), {}
+    listed = policy_list(rec, on)
+    day = max((a["adopted"] for a in adopted_events(rec) if a["adopted"] <= on), default=None)
+    for m, gap in gone.items():
+        want = listed.get((m, gap.get("owner")), gap)
+        n = want.get("quantity")
+        same = [ln for ln in r["equipment_reported"] if ln["type"] and ln.get("owner") == gap.get("owner") and ln.get("quantity") == n
+                and (ln["type"], ln.get("owner")) not in listed and line_of(ln["type"]) == line_of(m)]
+        if not isinstance(n, int) or n < 2 or len(same) != 1:
+            continue
+        ln = same[0]
+        both = next(({"name": p["name"], "as_written": x["as_written"], **x["cite"], "source": peer_source(p, x["cite"]["source"])}
+                     for p in peers.values() for x in p.get("either", []) if x["year"] == r["year"] and x["n"] == n and {m, ln["type"]} <= set(x["types"])), None)
+        out[m] = {"as_written": ln["as_written"], "n": n, "list": day, **({"peer": both} if both else {}),
+                  "cites": [cite_of(want), *([{k: both[k] for k in ("source", "page") if k in both}] if both else [])]}
+    return out
 
 
 def off_list(r: dict, rec: dict) -> list[str]:

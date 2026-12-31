@@ -10,7 +10,7 @@ checks every line against our copy of the statute, and finds the same marked wor
 uncut text, so the short view and the whole law can't drift apart:
 
   groups  the short view's headings, passages and lines
-  full    §§ 7070-7072, every paragraph, uncut
+  full    every paragraph that applies to a local agency, uncut
   terms   the words § 7070 defines
 
 A line's text is a list of parts: a string, [words, [elements]] for marked words, or
@@ -28,7 +28,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import ab481_findings as fnd  # noqa: E402
 
-SECTIONS = ("7070", "7071", "7072")  # § 7073 is about state agencies
+SECTIONS = ("7070", "7071", "7072", "7074", "7075")  # § 7073 is about state agencies
 MARKED = re.compile(r"\[\[([a-z0-9_,@+]+)\|([^\]]+)\]\]")
 
 
@@ -56,6 +56,10 @@ def paragraphs(text: str) -> list[dict]:
                 path = [*path[:level(mark)], mark]
             out.append({"at": path[0] + "".join(f"({p})" for p in path[1:]), "marks": marks, "text": m[2]})
     return out
+
+
+def depth(p: dict) -> int:
+    return level(p["marks"][0]) if p["marks"] else 0
 
 
 def parse(text: str) -> tuple[str, list[tuple[int, int, list[str]]]]:
@@ -165,7 +169,13 @@ def build(view: dict, statute: str, elements: list[dict]) -> dict:
     for g in view["groups"]:
         passages = []
         for rows in g["passages"]:
-            passages.append([line(r, rows[n - 1]["at"] if n else None) for n, r in enumerate(rows)])
+            lines = [line(r, rows[n - 1]["at"] if n else None) for n, r in enumerate(rows)]
+            # A list goes on after its last line here: the page says what it leaves out there too.
+            end = lines[-1]["i"] + 1
+            while lines[0].get("lead") and end < len(paras) and depth(paras[end]) >= max(depth(paras[lines[-1]["i"]]), 1):
+                end += 1
+            lines[-1]["end"] = end
+            passages.append(lines)
         groups.append({"label": g["label"], "passages": passages})
 
     known = {e["id"]: e["tier"] for e in elements}
@@ -177,7 +187,7 @@ def build(view: dict, statute: str, elements: list[dict]) -> dict:
         if some != fnd.SEEKING:
             raise LawViewError(f"{e}: no marks for {sorted(fnd.SEEKING - some)}, or unknown kinds {sorted(some - fnd.SEEKING)}")
 
-    full = [{"at": p["at"], "name": "".join(f"({m})" for m in p["marks"]), "depth": level(p["marks"][0]) if p["marks"] else 0,
+    full = [{"at": p["at"], "name": "".join(f"({m})" for m in p["marks"]), "depth": depth(p),
              "parts": parts(p["text"], found.get(i, []))} for i, p in enumerate(paras)]
 
     terms = []
@@ -197,21 +207,16 @@ def load(root: Path, elements: list[dict]) -> dict:
 
 
 def posted_models(rec: dict, models: list[dict], named: dict) -> dict | None:
-    """Which models the policy on the agency's website names, and which of the agency's own it
-    leaves out. The policy_posted finding says whose equipment lists the posted text carries
-    (facts.lists). models: the page's rows, one per model (build_ab481_report.models).
-
-    Left out: a model of the agency's own that has a policy_approved finding and is still in
-    its records as of the newest yearly report. never_voted_on: the ones, posted or not, that
-    no approval covers under any reading."""
+    """Which models the policy on the agency's website names, and which of those no approval covers
+    under any reading (never_voted_on). The policy_posted finding says whose equipment lists the
+    posted text carries (facts.lists). models: the page's rows, one per model
+    (build_ab481_report.models). Models the policy should list and doesn't are another check
+    (policy_type_description)."""
     r = next((r for r in rec.get("results", []) if r["element"] == "policy_posted" and "lists" in r.get("facts", {})), None)
     if not r:
         return None
     versions = {p["id"]: p for p in rec.get("policy_versions", [])}
     lines = [ln for v in r["facts"]["lists"] for ln in versions[v].get("equipment_listed", [])]
     names = list(dict.fromkeys(ln["type"] for ln in lines if ln["type"]))
-    newest = max((m["last"]["date"] for m in models if m["last"]["what"] == "report"), default="")
-    own = [m for m in models if m["assessed"] and not m["last"].get("owner") and m["last"]["date"] >= newest]
     return {"lists": r["facts"]["lists"], "names": [named[m] for m in names],
-            "leaves_out": [m["name"] for m in own if m["id"] not in names],
-            "never_voted_on": [m["name"] for m in own if m["state"] == "not_approved"]}
+            "never_voted_on": [m["name"] for m in models if m["assessed"] and m["id"] in names and m["state"] == "not_approved"]}

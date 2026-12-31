@@ -444,6 +444,7 @@ def check_agency(
                 c.err(f"id {item['id']!r} used twice ({section_of[item['id']]}, {sec})")
             section_of[item["id"]] = sec
     sources = {s["id"]: s for s in rec.get("sources", [])}
+    fetched = {i: s.get("archive", {}).get("fetched") or "" for i, s in sources.items()}
 
     def ref(value, want: str, what: str):
         if value is None:
@@ -675,8 +676,8 @@ def check_agency(
                 c.err(f"{w}: subject.year is only for grains {', '.join(sorted(YEAR_GRAINS))}")
             elif subj.get("id"):
                 c.err(f"{w}: give subject.id or subject.year, not both")
-            elif r["outcome"] not in ("not_found", "not_met"):
-                c.err(f"{w}: subject.year stands for a missing record; only not_found or not_met")
+            elif r["outcome"] not in ("not_found", "not_met", "not_due"):
+                c.err(f"{w}: subject.year stands for a missing record; only not_found, not_met or not_due")
             elif grain == "annual_report" and year in report_years:
                 c.err(f"{w}: a report for {year} is on file; use its id")
         if grain == "agency":
@@ -710,8 +711,12 @@ def check_agency(
         refs(r.get("searches"), "searches", w)
         if r["element"] == "policy_posted":
             refs(r.get("facts", {}).get("lists"), "policy_versions", w)
-        if r["outcome"] == "not_found" and not r.get("searches"):
-            c.err(f"{w}: not_found must cite the searches that found nothing")
+        if r["outcome"] in ("not_found", "not_due") and not r.get("searches"):
+            c.err(f"{w}: {r['outcome']} must cite the searches that found nothing")
+        # What a person typed can't have been checked before the documents it cites were saved.
+        newer = {fetched[c["source"]] for c in r.get("evidence", []) if fetched.get(c.get("source"), "") > r["checked"]} if r.get("checked") else None
+        if newer:
+            c.err(f"{w}: checked {r['checked']}, but it cites a document saved {max(newer)}")
         # One that overrules a calculated finding rests on that one's evidence, unless it gives its own.
         if r["outcome"] in NEEDS_EVIDENCE and not (r.get("evidence") or r.get("searches") or r.get("overrides")):
             c.err(f"{w}: {r['outcome']} must cite evidence")

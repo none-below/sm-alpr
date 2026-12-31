@@ -41,6 +41,7 @@
     not_met: ["red", "✕", "No"],
     not_found: ["red", "–", "Not found"],
     indeterminate: ["grey", "?", "Unclear"],
+    not_due: ["grey", "·", "Not due yet"],
     not_applicable: ["grey", "·", "Doesn't apply"],
     not_assessed: ["grey", "·", "Not checked"],
   };
@@ -50,6 +51,8 @@
     not_met: ["green", "✓", "Not found"],
   };
   const NONE = { tally: {}, color: "grey" };
+  // Neither passed nor failed: the question doesn't apply, or the thing isn't due yet.
+  const ASIDE = ["not_applicable", "not_due"];
   const MARK = { green: "✓", yellow: "~", ring: "≠", red: "✕", grey: "?" };
   const NOUN = {
     equipment_type: "models", acquisition_event: "purchases", approval_event: "approvals", policy_version: "versions",
@@ -337,14 +340,13 @@
   function tallyText(el, tally) {
     const all = Object.values(tally).reduce((a, b) => a + b, 0);
     if (!all) return OUTCOME.not_assessed[2];
-    // One the question doesn't apply to is not one of the ones that could have passed.
-    const total = all - (tally.not_applicable || 0) || all;
+    const total = all - ASIDE.reduce((n, k) => n + (tally[k] || 0), 0) || all;
     if (total === 1) {
       // Say which vote, since the policy may have been edited after it.
       const votes = A && el.grain === "approval_event" ? A.approval_events.filter((a) => a.adopted) : [];
-      return outcomeOf(el, Object.keys(tally).find((k) => k !== "not_applicable") || "not_applicable")[2] + (votes.length === 1 ? ` (${fmt(votes[0].adopted)} vote)` : "");
+      return outcomeOf(el, Object.keys(tally).find((k) => !ASIDE.includes(k)) || Object.keys(tally)[0])[2] + (votes.length === 1 ? ` (${fmt(votes[0].adopted)} vote)` : "");
     }
-    const extra = [["partial", "partly"], ["incorrect", "done incorrectly"], ["indeterminate", "unclear"], ["not_found", "not found"]]
+    const extra = [["partial", "partly"], ["incorrect", "done incorrectly"], ["indeterminate", "unclear"], ["not_found", "not found"], ["not_due", "not due yet"]]
       .filter(([k]) => tally[k]).map(([k, w]) => `${tally[k]} ${w}`);
     const word = el.tier === "flag" ? "found in " : "";
     const trial = el.grain === "acquisition_event" && A && A.equipment_events.some((e) => e.kind === "trial");
@@ -561,7 +563,7 @@
     const s = r.subject || {}, by = (sec) => (A[sec] || []).find((x) => x.id === s.id);
     const parts = [];
     let x;
-    if (s.year) parts.push(r.element.startsWith("renewal_") ? `${s.year + 1} review` : String(s.year));
+    if (s.year) parts.push(r.element.startsWith("renewal_") ? `Vote in ${s.year + 1}` : String(s.year));
     if (s.id) {
       if ((x = by("annual_reports"))) parts.push(`Report ${reportFor(x)}`);
       else if ((x = by("approval_events"))) parts.push(`${`${x.instrument} ${x.number || ""}`.trim()}, ${fmt(x.adopted)}`);
@@ -569,10 +571,8 @@
       else if ((x = by("equipment_events"))) parts.push(`${fmt(x.date)} ${x.canceled ? "order, canceled" : x.kind}`);
       else if (A.flight_feed && A.flight_feed.deployments.includes(s.id)) parts.push(`Flight log, ${fmt(A.flight_feed.from)} to ${fmt(A.flight_feed.to)}`);
       else if ((x = by("deployments"))) parts.push(`${outside(x) ? `${whose(outside(x))} drones, ` : ""}${x.from === x.to ? fmt(x.from) : x.from.slice(0, 4) === x.to.slice(0, 4) ? x.from.slice(0, 4) : `${fmt(x.from)} to ${fmt(x.to)}`}`);
-      else if ((x = by("renewal_events"))) {
-        const y = A.annual_reports.find((a) => a.id === x.annual_report);
-        parts.push(y ? `${y.year + 1} review` : s.id);
-      } else parts.push(s.id);
+      else if ((x = by("renewal_events"))) parts.push(`Vote of ${fmt(x.date)}`);
+      else parts.push(s.id);
     }
     if (s.type) parts.push(A.model_names[s.type] || s.type);
     const t = parts.join(", ");
@@ -612,6 +612,16 @@
     return `<table class="nums asked">${caption ? `<caption>${esc(caption)}${from}</caption>` : ""}<tbody>${r.rows.map((x) =>
       `<tr><td>${x.ok == null ? "" : dot(x.ok === "unclear" ? ["grey", "?"] : x.ok ? ["green", "✓"] : ["red", "✕"])}</td><td>${linked(x, "label")}</td><td>${linked(x, "says")}${restsOn(x.basis)}${wordsOf(x.cites)}</td></tr>`).join("")}</tbody></table>`;
   }
+  // Findings on yearly reports whose tables differ in one line that gives its year: one table, with
+  // that line for each of them. null if they differ in any other way.
+  function asOne(rs) {
+    const of = rs.map((r) => r.rows || []), first = of[0], key = (x) => JSON.stringify([x.says, x.links, x.cites]);
+    const years = rs.map((r) => (A.annual_reports.find((a) => a.id === (r.subject || {}).id) || {}).year);
+    if (rs.length < 2 || !years.every(Boolean) || of.some((t) => t.length !== first.length || t.some((x, i) => x.label !== first[i].label || x.ok !== first[i].ok))) return null;
+    const own = first.map((x, i) => i).filter((i) => of.some((t) => key(t[i]) !== key(first[i])));
+    if (own.length !== 1 || !of.every((t, n) => t[own[0]].says.includes(years[n]))) return null;
+    return { ...rs[0], rows: first.flatMap((x, i) => (i === own[0] ? of.map((t) => t[i]) : [x])) };
+  }
   // The document's own words for a line, each with its link, then the links that have none.
   function wordsOf(cites = []) {
     const src = (cs) => ` <span class="src">(${cs.map((c) => cite(c)).join("; ")})</span>`;
@@ -638,7 +648,7 @@
 
   function finding(el, rs) {
     const r = rs[0], o = counted(outcomeOf(el, r.outcome), r);
-    const who = rs.map(subjectName).filter(Boolean).join("; ");
+    const who = el.grain === "policy_version" ? rs.map(subjectName).filter(Boolean).join("; ") : subjects(rs);
     // Evidence every subject shares is listed once; the rest names its subject.
     const cites = new Map();
     rs.forEach((x) => general(x).forEach((c) => {
@@ -655,30 +665,36 @@
       return `<div class="sub">See the search <a href="#s-${esc(id)}">${esc(s.looking_for)}</a>.${cav}</div>`;
     }).join("");
     const read = r.calculated ? "" : ' <span class="tag">our reading</span>';
-    return `<div class="finding">${res(o)}${who ? ` <span class="who">${esc(who)}</span>` : ""}${read}${rowsTable(r)}${rs.map((x) => ownersTable(x, rs.length > 1 ? subjectName(x) : "")).join("")}${rs.map((x) => beside((x.subject || {}).id)).join("")}${ev ? `<ul>${ev}</ul>` : ""}${looked}</div>`;
+    return `<div class="finding">${res(o)}${who ? ` <span class="who">${esc(who)}</span>` : ""}${read}${rowsTable(asOne(rs) || r)}${rs.map((x) => ownersTable(x, rs.length > 1 ? subjectName(x) : "")).join("")}${rs.map((x) => beside((x.subject || {}).id)).join("")}${ev ? `<ul>${ev}</ul>` : ""}${looked}</div>`;
   }
 
   function elementBlock(el, rs) {
     const { tally, color } = A.checks[el.id];
     // Subjects with the same outcome and reasoning read as one finding.
-    const order = ["not_met", "not_found", "incorrect", "partial", "indeterminate", "met", "not_applicable"];
+    const order = ["not_met", "not_found", "incorrect", "partial", "indeterminate", "met", ...ASIDE];
     const groups = new Map();
     rs.slice().sort((a, b) => order.indexOf(a.outcome) - order.indexOf(b.outcome)).forEach((r) => {
       const k = JSON.stringify([r.outcome, r.calculated, r.rows, r.searches, r.rows ? 0 : r.evidence]);
       groups.set(k, [...(groups.get(k) || []), r]);
     });
-    // One the question doesn't apply to doesn't mix the answer.
-    const asked = Object.keys(tally).filter((k) => k !== "not_applicable");
+    const found = [];
+    groups.forEach((g) => {
+      const like = found.find((f) => f[0].outcome === g[0].outcome && f[0].calculated === g[0].calculated && !f[0].searches && !g[0].searches && asOne([...f, ...g]));
+      if (like) like.push(...g);
+      else found.push(g);
+    });
+    const asked = Object.keys(tally).filter((k) => !ASIDE.includes(k));
     const outs = asked.length ? asked : Object.keys(tally);
     const mark = outs.length === 1 ? outcomeOf(el, outs[0]) : [color, MARK[color]];
     return `<details class="el" id="el-${esc(el.id)}"><summary><span class="lbl">${esc(el.label)}</span><span class="sum">${esc(tallyText(el, tally))}</span>${dot(mark)}</summary>
-      <div class="in"><p>${esc(explain(el))} <span class="small">${lawLink(el.cite)}</span></p>${el.statute ? `<p class="statute">${esc(quoteLaw(el))}</p>` : ""}${[...groups.values()].map((g) => finding(el, g)).join("")}</div></details>`;
+      <div class="in"><p>${esc(explain(el))} <span class="small">${lawLink(el.cite)}</span></p>${el.statute ? `<p class="statute">${esc(quoteLaw(el))}</p>` : ""}${found.map((g) => finding(el, g)).join("")}</div></details>`;
   }
 
+  const WARNING = "They're worth a closer look: records that don't match, a rule looser than state law, or a claim with nothing shown to back it up.";
   function allChecks() {
     const by = {};
     A.results.forEach((r) => (by[r.element] = by[r.element] || []).push(r));
-    const NOTE = { flags: "These don't break the law by themselves. They're places where the paperwork and the other records don't line up." };
+    const NOTE = { flags: `These don't break the law by themselves. ${WARNING}` };
     const groups = IDX.groups.map((g) => {
       const els = IDX.elements.filter((e) => e.group === g.id && by[e.id]);
       return els.length ? `<h3>${esc(g.label)}</h3>${NOTE[g.id] ? `<p class="small muted">${NOTE[g.id]}</p>` : ""}${els.map((e) => elementBlock(e, by[e.id])).join("")}` : "";
@@ -835,7 +851,7 @@
   // (scripts/ab481_law_view.py). The margin notes are the report's own findings.
   const LAW_WORD = {
     met: ["green", "✓", "Followed"], partial: ["yellow", "~", "Partly followed"], incorrect: ["ring", "≠", "Incorrectly followed"], not_met: ["red", "✕", "Not followed"],
-    not_found: ["red", "–", "No record found"], indeterminate: ["grey", "?", "Can't tell"], not_applicable: ["grey", "·", "Doesn't apply"],
+    not_found: ["red", "–", "No record found"], indeterminate: ["grey", "?", "Can't tell"], not_due: OUTCOME.not_due, not_applicable: OUTCOME.not_applicable,
   };
   const LAW_FLAG = { met: ["yellow", "!", "Warning sign"], not_met: ["green", "✓", "No warning sign"], not_applicable: LAW_WORD.not_applicable };
   // On whether a model was approved, "partial" means a vote that can be read either way.
@@ -862,42 +878,43 @@
     // A policy with no number goes by its date; the titles are long and much alike.
     const unnumbered = (r) => A.policy_versions.find((p) => p.id === (r.subject || {}).id && !p.number);
     const names = rs.map((r) => (unnumbered(r) ? `Policy, ${fmt(unnumbered(r).date)}` : subjectName(r))).filter(Boolean);
-    for (const [re, many] of [[/^Report for (\d{4})$/, (y) => `Reports for ${y}`], [/^Report titled (\d{4})$/, (y) => `Reports titled ${y}`], [/^(\d{4}) review$/, (y) => `${y} reviews`]]) {
+    for (const [re, many] of [[/^Report for (\d{4})$/, (y) => `Reports for ${y}`], [/^Report titled (\d{4})$/, (y) => `Reports titled ${y}`], [/^Vote of (\S+)$/, (d) => `Votes of ${d}`]]) {
       const m = names.map((n) => re.exec(n));
       if (names.length > 1 && m.every(Boolean)) return many(list(m.map((x) => x[1])));
     }
     // "Policy 709, 5/2/2022" and "Policy 709, 4/15/2024" are one policy on two dates.
     const split = names.map((n) => n.split(", "));
     if (names.length > 1 && split.every((x) => x.length === 2 && x[0] === split[0][0])) return `${split[0][0].replace(/^Resolution$/, "$&s")} of ${list(split.map((x) => x[1]))}`;
-    return names.some((n) => n.includes(",")) ? names.join("; ") : list(names);
+    return names.some((n) => /,| to /.test(n)) ? names.join("; ") : list(names);
   }
 
-  // Which models the posted policy names and leaves out: having a policy online isn't
-  // enough if it's not one that covers the drones (A.posted, from the builder).
+  // Which models the posted policy names, and which of those no vote covers (A.posted, from the builder).
   function postedLine() {
     const p = A.posted, the = (a) => `the ${list(a)}`;
     if (!p) return "";
     const doc = A.policy_versions.find((v) => v.id === p.lists[p.lists.length - 1]);
     const what = !doc.number ? "policy" : /^Policy/.test(doc.number) ? doc.number : doc.number.toLowerCase();
     const says = p.names.length ? `The posted ${what} names ${the(p.names)}.` : `The posted ${what} names no model.`;
-    const out = p.leaves_out.length ? ` It leaves out ${the(p.leaves_out)}, which newer ${who().replace(/^the /, "")} records name.` : "";
-    const unvoted = p.never_voted_on.filter((m) => !p.leaves_out.includes(m));
-    return `${out ? "Having a policy online isn't enough. It has to cover each model. " : ""}${says}${out}${unvoted.length ? ` No version the ${body()} has voted on names ${the(unvoted)}.` : ""}`;
+    return `${says}${p.never_voted_on.length ? ` No version the ${body()} has voted on names ${the(p.never_voted_on)}.` : ""}`;
   }
   function lawExtra(id) {
     if (id === "policy_posted") return postedLine();
     if (id === "policy_type_description" && lawResults(id).some((r) => r.outcome === "not_met")) return "Models the policy doesn't list count as missing from the rest of (1) through (5) for the same reason.";
-    if (id === "proposed_policy_posted_30_days" && A.posted && A.posted.never_voted_on.length)
-      return `The 30 days are for the policy that's up for a vote. No version the ${body()} has voted on names the ${list(A.posted.never_voted_on)}.`;
     return "";
   }
 
   // One check's note, or "" if it has nothing to report (all: show the ones that were met too).
   // spec: a rubric element, or "element@quote+rfp" for its results about those kinds only.
   // What's missing, as one sentence. "Leaves out the A, leaves out the B" says it once.
-  function gapsText(gaps) {
+  // el, n: what the gaps are about, and how many. "Reports for 2023 and 2024" don't say; one report doesn't.
+  const VERB = /^(doesn't|hasn't|leaves|gives|names|shows|skips|describes)(?= )/;
+  const MANY = { "doesn't": "don't", "hasn't": "haven't", leaves: "leave", gives: "give", names: "name", shows: "show", skips: "skip", describes: "describe" };
+  function gapsText(gaps, el, n) {
+    if (el.grain === "equipment_type") {
+      if (VERB.test(gaps[0])) return `The policy ${gapsText(gaps, {}, 1).replace(/^./, (c) => c.toLowerCase())}`;
+    } else if (n > 1) return gapsText(gaps.map((g) => g.replace(VERB, (w) => MANY[w])), {}, 1);
     const heads = gaps.map((g) => (g.match(/^.*? the (?=[A-Z])/) || [""])[0]);
-    const once = gaps.length > 1 && heads[0] && heads.every((h) => h === heads[0]), not = "doesn't say ";
+    const once = gaps.length > 1 && heads[0] && heads.every((h) => h === heads[0]), not = (gaps[0].match(/^do(esn|n)'t say /) || ["doesn't say "])[0];
     if (gaps.length === 2 && gaps.every((g) => g.startsWith(not))) return `${cap(gaps[0])} or ${gaps[1].slice(not.length)}.`;
     return `${cap(once ? heads[0] + list(gaps.map((g) => g.slice(heads[0].length))) : list(gaps))}.`;
   }
@@ -910,29 +927,29 @@
     const [id, only] = spec.split("@"), kinds = only && only.split("+");
     const el = EL[id], rs = lawResults(id, kinds), bad = rs.filter((r) => raised(el, r.outcome));
     const unlisted = !kinds && rs.length < A.results.filter((r) => r.element === id).length;
-    const partial = id === "policy_posted" && A.posted && (A.posted.leaves_out.length || !A.posted.names.length);
-    if (!bad.length && !partial && (!all || (kinds && !rs.length))) return "";
+    if (!bad.length && (!all || (kinds && !rs.length))) return "";
     const chip = (o) => `<span class="chip">${dot(o)}${esc(o[2])}</span>`;
     const order = ["not_met", "not_found", "met", "incorrect", "partial", "indeterminate"];
     // Purchases and flights are each checked against the policy of their day, so each gets its own table.
     const each = ["acquisition_after_approval", "use_within_approval"].includes(id);
     const groups = new Map();
+    // The figures: once if every finding here has the same ones, else the newest report's.
+    const tables = bad.filter((r) => r.rows && !(r.facts || {}).unlisted), latest = tables[tables.length - 1];
     bad.slice().sort((a, b) => order.indexOf(a.outcome) - order.indexOf(b.outcome)).forEach((r) => {
       const said = (r.evidence || []).find((c) => c.quote);
       const open = (r.rows || []).filter((x) => x.ok === "unclear" && x.says !== "we can't tell").map((x) => `${x.label}: ${x.says.replace(/\.$/, "")}.`).join(" ");
-      // One that can be read two ways needs the other way too.
-      const text = r.outcome === "indeterminate" && open ? esc(open) : r.gaps ? esc(gapsText(r.gaps) + (twoWays(r) && !each && open ? ` But ${open.replace(/^Vote /, "there was a vote ")}` : "")) : said ? `It says <q>${esc(said.quote.replace(/[.,;]$/, ""))}</q>.` : r.outcome === "not_found" ? "We looked and found no record of it." : "";
-      const k = JSON.stringify([r.outcome, each ? "" : text]);
-      groups.set(k, { o: r.outcome, chip: twoWays(r) || lawWord(el, r.outcome) === TWO_WAYS ? TWO_WAYS : counted(lawWord(el, r.outcome), r), text, rs: [...((groups.get(k) || {}).rs || []), r] });
+      // One that can be read two ways needs the other way too, and one that may be a mix-up needs to say so.
+      const also = !open || each ? "" : twoWays(r) ? ` But ${open.replace(/^Vote /, "there was a vote ")}` : (r.facts || {}).other_name && r !== latest ? ` ${open}` : "";
+      const say = (n) => r.outcome === "indeterminate" && open ? esc(open) : r.gaps ? esc(gapsText(r.gaps, el, n) + also) : said ? `It says <q>${esc(said.quote.replace(/[.,;]$/, ""))}</q>.` : r.outcome === "not_found" ? "We looked and found no record of it." : "";
+      const k = JSON.stringify([r.outcome, each ? "" : say(1)]);
+      groups.set(k, { o: r.outcome, chip: twoWays(r) || lawWord(el, r.outcome) === TWO_WAYS ? TWO_WAYS : counted(lawWord(el, r.outcome), r), say, rs: [...((groups.get(k) || {}).rs || []), r] });
     });
     let last = "";
     const tabled = bad.filter((r) => r.facts && r.facts.owners).pop();
-    // The figures: once if every finding here has the same ones, else the newest report's.
-    const tables = bad.filter((r) => r.rows && !(r.facts || {}).unlisted), latest = tables[tables.length - 1];
     const same = latest && tables.every((r) => JSON.stringify(r.rows) === JSON.stringify(latest.rows));
     // Votes and policies are few, and each says its own thing. Yearly reports repeat, so the newest will do.
     const own = ["approval_event", "policy_version"].includes(el.grain);
-    const figures = (of) => (own ? of.filter((r, n) => r.rows && of.findIndex((x) => JSON.stringify(x.rows) === JSON.stringify(r.rows)) === n).map((r, n, all) => rowsTable(r, all.length > 1 ? subjectName(r) : "") + (id === "posted_policy_not_approved" ? beside(r.subject.id) : "")).join("") : !latest || !of.includes(latest) ? "" : same ? rowsTable(latest) : (latest.subject || {}).id ? rowsTable(latest, of.length > 1 ? subjectName(latest) : "") : "");
+    const figures = (of) => (own ? of.filter((r, n) => r.rows && of.findIndex((x) => JSON.stringify(x.rows) === JSON.stringify(r.rows)) === n).map((r, n, all) => rowsTable(r, all.length > 1 ? subjectName(r) : "") + (id === "posted_policy_not_approved" ? beside(r.subject.id) : "")).join("") : !latest || !of.includes(latest) ? "" : same ? rowsTable(latest) : asOne(of) ? rowsTable(asOne(of)) : (latest.subject || {}).id ? rowsTable(latest, of.length > 1 ? subjectName(latest) : "") : "");
     // Three notes at most. The rest are named, with the evidence one click away.
     const shown = [...groups.values()], rest = shown.length > 4 ? shown.splice(3) : [];
     // Models the policy leaves out have nothing here either. Without them it would look like the rest are covered.
@@ -948,7 +965,7 @@
       }
       const nums = figures(g.rs), cites = sources(g.rs, nums), inLines = nums && g.rs.some((r) => (r.evidence || []).some((c) => c.line));
       if (!cites.length && !inLines) cites.push(...[...new Set(g.rs.flatMap((r) => r.searches || []))].map((s) => `<a href="${esc(viewUrl())}#s-${esc(s)}">where we looked</a>`));
-      const name = subjects(g.rs), text = g.text;
+      const name = subjects(g.rs), text = g.say(g.rs.length);
       const label = g.chip[2] === last ? "" : `${chip(g.chip)} `;
       last = g.chip[2];
       const newest = g.rs.find((r) => r === tabled);
@@ -961,10 +978,10 @@
     }
     if (!bad.length && (rs.length || !unlisted)) {
       const met = rs.find((r) => r.outcome === "met" || (el.tier === "flag" && r.outcome === "not_met")) || rs[0];
-      lines.push(`<p>${chip(partial ? ["yellow", "!", "Doesn't cover every model"] : unlisted ? ["yellow", "~", "Only for the models it lists"] : lawWord(el, met && met.outcome))}</p>${met && met.outcome === "not_applicable" ? rowsTable(met) : ""}`);
+      lines.push(`<p>${chip(unlisted ? ["yellow", "~", "Only for the models it lists"] : lawWord(el, met && met.outcome))}</p>${met && met.outcome === "not_applicable" ? rowsTable(met) : ""}`);
     }
     if (out.length) lines.push(`<p>${last === lawWord(el, "not_met")[2] ? "" : `${chip(lawWord(el, "not_met"))} `}<strong>${esc(list(out))}.</strong> Not in the approved policy at all.</p>`);
-    const extra = bad.length || partial ? lawExtra(id) : "";
+    const extra = bad.length ? lawExtra(id) : "";
     const tally = (A.checks[id] || NONE).tally;
     const answer = tallyText(el, tally), law = bad.some((r) => (r.rows || []).some((x) => SAYS_LAW.includes(x.label)));
     return `<div class="bub" data-hit="${hit}"><div class="on">On “${esc(words)}”</div>
@@ -1046,14 +1063,14 @@
         });
         const seen = new Set();
         return `<div class="passage">${mine.map((ln, n) =>
-          lawRow(ln, { all: false, seen, head: n ? ln.name : `§ ${ln.at}`, skipped: IDX.law_view.full.slice(ln.i + 1, mine[n + 1] ? mine[n + 1].i : lines[lines.length - 1].i + 1) })).join("")}</div>`;
+          lawRow(ln, { all: false, seen, head: n ? ln.name : `§ ${ln.at}`, skipped: IDX.law_view.full.slice(ln.i + 1, mine[n + 1] ? mine[n + 1].i : lines[lines.length - 1].end) })).join("")}</div>`;
       }).join("");
       return passages ? `<h3>${esc(g.label)}</h3>${passages}` : "";
     }).join("");
   }
 
   function lawFull() {
-    const NAMES = { 7070: "What the words mean", 7071: "Approval", 7072: "The yearly report" };
+    const NAMES = { 7070: "What the words mean", 7071: "Approval", 7072: "The yearly report", 7074: "It covers every city", 7075: "Local rules can add to it" };
     let sec = "", seen = new Set();
     return IDX.law_view.full.map((ln) => {
       const now = ln.at.slice(0, 4), title = now === sec ? "" : `${sec ? "</div>" : ""}<h3>${link(`${LAW}${now}.`, `§ ${now}`)} ${NAMES[now]}</h3><div class="passage">`;
@@ -1094,7 +1111,7 @@
     root.innerHTML = `<h1>${esc(A.agency.name)}</h1>
       <p class="subtitle">${esc(A.agency.county)} County. ${A.checked ? `Public records checked through ${fmt(A.checked)}.` : "Not checked yet."} This page covers drones only, not the other equipment the law covers.</p>
       ${viewNav(true)}<h2 id="law">The law. Annotated.</h2>
-      <p>This is ${link(`${LAW}7070.`, "AB 481")}, Gov. Code §§ 7070 to 7072, word for word. Select a … to read the words cut there. The highlighting and the notes in boxes are ours. A “warning sign” doesn't break the law by itself. It's a place where the paperwork and the other records don't line up.</p>
+      <p>This is ${link(`${LAW}7070.`, "AB 481")}, Gov. Code §§ 7070 to 7075, word for word. Select a … to read the words cut there. The highlighting and the notes in boxes are ours. “Warning signs” don't break the law by themselves. ${WARNING}</p>
       <div class="which"><button type="button" role="switch" aria-checked="false" id="whole"><span class="track"></span>Show the whole law</button> <span class="small" id="shows"></span></div>
       <div class="law-view"></div>
       <div class="defs"><h3>Words the law defines</h3><dl>${words}</dl></div>${footer(false)}`;
@@ -1102,10 +1119,10 @@
     wireViewer();
     const draw = (on) => {
       all = on;
-      view.innerHTML = (on ? lawFull() : lawShort()) || "<p>We found nothing in the records we checked that wasn't followed.</p>";
+      view.innerHTML = (on ? lawFull() : lawShort()) || "<p>We found no part that wasn't followed, and no warning signs, in the records we checked.</p>";
       whole.setAttribute("aria-checked", on);
-      document.getElementById("shows").textContent = on ? "This is the whole law for local agencies. A part with no note is one this page doesn't check."
-        : "This shows only the parts that weren't followed, or that the records don't show were followed.";
+      document.getElementById("shows").textContent = on ? "This is the whole law, except § 7073, which is about state agencies. A part with no note is covered by a note on another part, or is one this page doesn't check."
+        : "This shows only the parts that weren't followed, that the records don't show were followed, or that have a warning sign.";
       wire(view);
       drawArrows();
     };

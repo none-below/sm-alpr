@@ -18,6 +18,7 @@
     "not_met": "The records show the requirement was not met. For an act that must happen at a governing-body meeting, a complete search of that body's agendas and minutes that finds no item is such a record (decisions absence_closed_set, annual_report_absence).",
     "not_found": "We looked for the record that would show the requirement was met and did not find it. The search must reach the sweep defined in negatives.json (decision not_found_minimum); its grade, computed from what it covered, is shown with the result. Kept distinct from not_met: absence of a record is not proof the act never happened.",
     "indeterminate": "Records were found but cannot settle it (for example, a hearing date is known but no record fixes when the policy went online).",
+    "not_due": "It had not been done, and its due date had not come, on the day of the search. Never counted as missing.",
     "not_applicable": "The element does not apply (for example, a purchase-only finding when nothing was purchased)."
   },
   "grains": {
@@ -212,7 +213,7 @@
     {
       "id": "annual_timing",
       "question": "How strictly is 'annually' read for reports and renewals?",
-      "decision": "As once each calendar year. § 7072(a) sets a day count only for the first report ('within one year of approval'). After that it says 'annually thereafter', and § 7071(e)(1) says 'at least annually', with no number of days. So the first report is not_met when it came more than a year after the approval. A later report, or a renewal vote, is not_met only when a whole calendar year passed without one. Results record the days since the last one, and the note gives them when it was more than a year. Until 2026-12-30 we counted a year from the last report or vote, which marked some late by a few days.",
+      "decision": "As once each calendar year. § 7072(a) sets a day count only for the first report ('within one year of approval'). After that it says 'annually thereafter', and § 7071(e)(1) says 'at least annually', with no number of days. So the first report is not_met when it came more than a year after the approval. A later report, or a renewal vote, is not_met only when a whole calendar year passed without one. One that was not due by the day of the search is not_due, not missing. Results record the days since the last one. A gap of more than a year and a half still counts, and the table says how long it was and that it would be late if 'annually' means every 12 months. Until 2026-12-30 we counted a year from the last report or vote, which marked some late by a few days.",
       "basis": [
         "gov-7071",
         "gov-7072"
@@ -223,7 +224,7 @@
     {
       "id": "report_each_approved_model",
       "question": "Which models does a yearly report have to cover?",
-      "decision": "Every model on the approved list. § 7072(a) asks for a yearly report 'for each type of military equipment approved by the governing body' for as long as it is available for use, and a type is a model (decision type_is_model). A model is left out when it was on the approved list by the end of the time the report covers, was still on the list when the report reached the governing body, and no line of the report names it or might be it. One with a disposal on record isn't. If no newer list confirms the model, the note says we found no record that it was retired. Another agency's equipment counts when the approved list has it. Leaving out some models is partial, and all of them not_met. A report line that names only a kind of equipment, such as 'drones', covers no model: the law asks for the numbers on each type, and the line doesn't say which types it counts.",
+      "decision": "Every model on the approved list. § 7072(a) asks for a yearly report 'for each type of military equipment approved by the governing body' for as long as it is available for use, and a type is a model (decision type_is_model). A model is left out when it was on the approved list by the end of the time the report covers, was still on the list when the report reached the governing body, and no line of the report names it or might be it. One with a disposal on record isn't. If no newer list confirms the model, the note says we found no record that it was retired. Another agency's equipment counts when the approved list has it. Leaving out some models is partial, and all of them not_met. A report that lists another model of the same line, in the same number as the approved list has of the one it leaves out, may have the name wrong. It still doesn't name the approved model (decision type_is_model), and the note says it may be a mix-up. A report line that names only a kind of equipment, such as 'drones', covers no model: the law asks for the numbers on each type, and the line doesn't say which types it counts.",
       "basis": [
         "gov-7070",
         "gov-7072"
@@ -259,7 +260,7 @@
     {
       "id": "quote_is_proposal",
       "question": "Does getting a price quote from a vendor need prior approval?",
-      "decision": "Yes. § 7071(a)(1)(F) requires approval before 'Soliciting or responding to a proposal for ... any other person or entity to ... acquire' military equipment. A vendor's written quote for named models at a price is a proposal to sell them, so a quote is an acquisition_event dated the day it was issued, and it is not_met when no approval then covered those models for the agency itself. The law doesn't use the word 'quote', so the notes say what the quote was for and, when nothing was bought, that nothing was.",
+      "decision": "Yes. § 7071(a)(1)(F) requires approval before 'Soliciting or responding to a proposal for ... any other person or entity to ... acquire' military equipment. A vendor's written quote for named models at a price is a proposal to sell them, so a quote is an acquisition_event dated the day it was issued, and it is not_met when no approval then covered those models for the agency itself. The law doesn't use the word 'quote', so the notes say that this is our reading, what the quote was for and, when nothing was bought, that nothing was.",
       "basis": [
         "gov-7071"
       ],
@@ -623,8 +624,8 @@
     },
     {
       "id": "acquisition_after_approval",
-      "label": "Was equipment approved before it was bought?",
-      "explain": "Approval has to come before the agency seeks funding or a donation, asks for bids, signs a contract, or takes the equipment on trial or loan.",
+      "label": "Was equipment approved before any step to get it?",
+      "explain": "Approval has to come before the agency seeks funding or a donation, asks for or answers a proposal, signs a contract, or takes the equipment on trial or loan.",
       "statute": "A law enforcement agency shall obtain approval of the governing body … prior to engaging in any of the following: … Acquiring military equipment",
       "group": "approval",
       "tier": "requirement",
