@@ -649,7 +649,7 @@ def test_every_cited_page_has_a_saved_picture(built):
     """A cite opens our picture of the page. Run scripts/ab481_pages.py after citing a new page."""
     want = set()
     for key, rec in store.load_with_findings().items():
-        for f, (src, page) in pages.wanted(rec).items():
+        for f, (src, page) in pages.wanted(rec, key).items():
             assert (ROOT / "docs" / f).is_file(), f"no picture of {src['id']} p. {page}: run scripts/ab481_pages.py"
             want.add(f)
             if src["id"] in built[1][key]["sources"]:

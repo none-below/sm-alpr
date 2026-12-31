@@ -30,6 +30,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import ab481_policy_text as policy_text  # noqa: E402
 import ab481_store as store  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -65,10 +66,12 @@ def cited_pages(rec: dict) -> set[tuple[str, int]]:
     return out
 
 
-def wanted(rec: dict) -> dict[str, tuple[dict, int]]:
-    """Picture path -> (source, page), for every cited page that can have one."""
+def wanted(rec: dict, key: str | None = None) -> dict[str, tuple[dict, int]]:
+    """Picture path -> (source, page), for every cited page that can have one. key: the agency's, to
+    count the pages its policy comparisons point to."""
     sources = {s["id"]: s for s in rec.get("sources", [])}
-    return {f: (sources[i], p) for i, p in sorted(cited_pages(rec)) if i in sources and (f := page_image(sources[i], p))}
+    compared = policy_text.comparisons(key, rec) if key else {}
+    return {f: (sources[i], p) for i, p in sorted(cited_pages(rec) | cited_pages(compared)) if i in sources and (f := page_image(sources[i], p))}
 
 
 def read(png: Path, psm: str) -> str:
@@ -117,7 +120,7 @@ def main() -> int:
     if unknown := [k for k in a.agencies if k not in records]:
         print(f"no agency folder for {', '.join(unknown)}", file=sys.stderr)
         return 2
-    want = {f: v for k in a.agencies or records for f, v in wanted(records[k]).items()}
+    want = {f: v for k in a.agencies or records for f, v in wanted(records[k], k).items()}
     todo = {f: v for f, v in want.items() if a.force or not (DOCS / f).is_file()}
     if a.check:
         print("\n".join(f"missing {f}: {s['id']} p. {p}" for f, (s, p) in todo.items()) or f"all {len(want)} pages have a picture")

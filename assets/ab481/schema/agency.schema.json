@@ -357,6 +357,17 @@
         "approved_by": {"$ref": "#/$defs/id", "description": "approval_events id, for an adopted version."},
         "supersedes": {"$ref": "#/$defs/id"},
         "lexipol_release": {"type": "string", "description": "Lexipol release stamp, if the manual carries one."},
+        "text": {
+          "type": "object", "additionalProperties": false, "required": ["source", "pages"],
+          "description": "Where its words are, so scripts/ab481_policy_text.py can save them and a posted version can be compared with the approved one.",
+          "properties": {
+            "source": {"$ref": "#/$defs/id"},
+            "pages": {"type": "array", "minItems": 1, "items": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "integer", "minimum": 1}},
+                      "description": "First and last page of the policy, then of each equipment list attached to it. Leave out cover sheets."},
+            "only": {"enum": ["policy", "equipment_list"], "description": "The document has just this part, or the other part is a scan with no text."},
+            "layout": {"const": true, "description": "The PDF stores its words out of order, so read them by where they sit on the page."}
+          }
+        },
         "sources": {"$ref": "#/$defs/cites"},
         "said_by": {"$ref": "#/$defs/said_by"},
         "equipment_listed": {"$ref": "#/$defs/listings", "description": "Every equipment line, as written."},

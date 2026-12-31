@@ -7,9 +7,10 @@
 //   no agency  the list of agencies on file
 //   view=law   the statute word for word, with the findings as margin notes: only the parts
 //              with something to report, or with show=all the whole law
+//   compare=<policy version>  a posted policy beside the approved one, with what changed marked
 //
-// Loads docs/data/ab481/index.json and docs/data/ab481/<key>.json, both from
-// scripts/build_ab481_report.py. Every count comes from those files; none is
+// Loads docs/data/ab481/index.json, docs/data/ab481/<key>.json and, to compare two policies,
+// docs/data/ab481/compare/<key>.<policy version>.json, all from scripts/build_ab481_report.py. Every count comes from those files; none is
 // typed here.
 
 (function () {
@@ -475,7 +476,7 @@
     };
     const lastVote = policyVotes().map((a) => a.adopted).sort().pop() || "";
     const now = A.policy_versions.filter((p) => p.stage === "posted" && p.date > lastVote).sort((a, b) => (a.date < b.date ? 1 : -1))[0];
-    const changed = lastVote && now && unvoted.has(now.id) ? `<p>What ${esc(who())} posts now is a different version. We found no vote by the ${esc(body())} on it, so the approved rules are still the ones from ${fmt(lastVote)}. <span class="small"><a href="#el-posted_policy_not_approved">See the evidence</a></span></p>` : "";
+    const changed = lastVote && now && unvoted.has(now.id) ? `<p>What ${esc(who())} posts now is a different version. We found no vote by the ${esc(body())} on it, so the approved rules are still the ones from ${fmt(lastVote)}. <span class="small"><a href="#el-posted_policy_not_approved">See the evidence</a></span></p>${beside(now.id)}` : "";
     const rows = A.policy_versions.map((p) => {
       // Lines that share one number (quantity_together) count it once.
       const lines = p.equipment_listed || [], shared = new Map(lines.filter((l) => l.quantity_together).map((l) => [`${l.owner}|${l.quantity_together}`, l.quantity_together]));
@@ -615,6 +616,17 @@
   // "Partly" says how many gaps there are, when they can be counted.
   const counted = (o, r) => (r.outcome === "partial" && r.gaps && !twoWays(r) ? [o[0], o[1], `${o[2]}, ${plural(r.gaps.length, "gap")}`] : o);
 
+  // A posted policy that no vote covers: a link to it, one to the approved policy, and one to what differs.
+  const compareUrl = (id) => `?agency=${encodeURIComponent(A.agency.key)}&compare=${encodeURIComponent(id)}`;
+  const noun = (g) => (g.only === "equipment_list" ? "equipment list" : "policy");
+  const besides = (id) => (A.policy_versions.find((p) => p.id === id) || {}).against;
+  function beside(id) {
+    const g = besides(id);
+    if (!g) return "";
+    return `<p class="beside">${cite(g.approved, `Approved ${noun(g)}, ${fmt(g.adopted)}`, true)} ${cite(g.posted, `Posted ${noun(g)}, ${fmt(A.sources[g.posted.source].date)}`, true)}${
+      g.changes ? ` <a class="go" href="${esc(compareUrl(id))}">See what changed (${plural(g.changes, "place")})</a>` : ""}</p>`;
+  }
+
   function finding(el, rs) {
     const r = rs[0], o = counted(outcomeOf(el, r.outcome), r);
     const who = rs.map(subjectName).filter(Boolean).join("; ");
@@ -634,7 +646,7 @@
       return `<div class="sub">See the search <a href="#s-${esc(id)}">${esc(s.looking_for)}</a>.${cav}</div>`;
     }).join("");
     const read = r.calculated ? "" : ' <span class="tag">our reading</span>';
-    return `<div class="finding">${res(o)}${who ? ` <span class="who">${esc(who)}</span>` : ""}${read}${rowsTable(r)}${rs.map((x) => ownersTable(x, rs.length > 1 ? subjectName(x) : "")).join("")}${ev ? `<ul>${ev}</ul>` : ""}${looked}</div>`;
+    return `<div class="finding">${res(o)}${who ? ` <span class="who">${esc(who)}</span>` : ""}${read}${rowsTable(r)}${rs.map((x) => ownersTable(x, rs.length > 1 ? subjectName(x) : "")).join("")}${rs.map((x) => beside((x.subject || {}).id)).join("")}${ev ? `<ul>${ev}</ul>` : ""}${looked}</div>`;
   }
 
   function elementBlock(el, rs) {
@@ -911,7 +923,7 @@
     const same = latest && tables.every((r) => JSON.stringify(r.rows) === JSON.stringify(latest.rows));
     // Votes and policies are few, and each says its own thing. Yearly reports repeat, so the newest will do.
     const own = ["approval_event", "policy_version"].includes(el.grain);
-    const figures = (of) => (own ? of.filter((r, n) => r.rows && of.findIndex((x) => JSON.stringify(x.rows) === JSON.stringify(r.rows)) === n).map((r, n, all) => rowsTable(r, all.length > 1 ? subjectName(r) : "")).join("") : !latest || !of.includes(latest) ? "" : same ? rowsTable(latest) : (latest.subject || {}).id ? rowsTable(latest, of.length > 1 ? subjectName(latest) : "") : "");
+    const figures = (of) => (own ? of.filter((r, n) => r.rows && of.findIndex((x) => JSON.stringify(x.rows) === JSON.stringify(r.rows)) === n).map((r, n, all) => rowsTable(r, all.length > 1 ? subjectName(r) : "") + (id === "posted_policy_not_approved" ? beside(r.subject.id) : "")).join("") : !latest || !of.includes(latest) ? "" : same ? rowsTable(latest) : (latest.subject || {}).id ? rowsTable(latest, of.length > 1 ? subjectName(latest) : "") : "");
     // Three notes at most. The rest are named, with the evidence one click away.
     const shown = [...groups.values()], rest = shown.length > 4 ? shown.splice(3) : [];
     // Models the policy leaves out have nothing here either. Without them it would look like the rest are covered.
@@ -1113,6 +1125,46 @@
     addEventListener("afterprint", () => { root.classList.remove("printing"); drawArrows(); });
   }
 
+  // --- an approved policy and a posted one, side by side ---------------------
+  // Words both have, cut down to the ones around a change. at: where in the paragraph they are.
+  function around(text, at) {
+    const [head, tail] = { first: [8, 25], middle: [20, 20], last: [25, 0], only: [1e9, 0] }[at];
+    const ws = text.split(" ");
+    return ws.length < head + tail + 10 ? esc(text) : `${esc(ws.slice(0, head).join(" "))} …${tail ? ` ${esc(ws.slice(-tail).join(" "))}` : ""}`;
+  }
+  // Words only one of them has. A long stretch opens on request, after a whole sentence or line.
+  function marked(text, tag) {
+    const ws = text.trim().split(/(?<=\s)/), mark = (a) => `<${tag}>${esc(a.join("").trim())}</${tag}>`;
+    const end = ws.findIndex((w, n) => n >= 50 && /[.?!] $|\n$/.test(w)) + 1;
+    return ws.length < 120 || !end || ws.length - end < 40 ? mark(ws) : `${mark(ws.slice(0, end))}<details class="rest"><summary>Show the other ${(ws.length - end).toLocaleString("en-US")} words</summary>${mark(ws.slice(end))}</details>`;
+  }
+  const one = (ops, sign) => ops.map(([t, text], n) => (t === "=" ? around(text, ops.length === 1 ? "only" : n === 0 ? "first" : n === ops.length - 1 ? "last" : "middle")
+    : t === sign ? marked(text, sign === "-" ? "del" : "ins") : "")).filter(Boolean).join(" ").trim();
+
+  function renderCompare(id, d) {
+    const g = besides(id), v = A.policy_versions.find((p) => p.id === id), old = A.policy_versions.find((p) => p.id === g.policy_version);
+    const el = EL.posted_policy_not_approved, r = A.results.find((x) => x.element === el.id && x.subject.id === id);
+    const word = noun(g), seen = fmt(A.sources[g.posted.source].date);
+    const renumbered = word === "policy" && v.number && old.number && v.number !== old.number;
+    document.title = `${A.agency.name}: approved ${word} and posted ${word} (AB 481)`;
+    const hidden = '<p class="sub">This is in the file\'s text, but the page itself is cut off before it.</p>';
+    const cell = (side, name, c, html, none) => `<div class="cell ${side}"><div class="side"><span class="which-one">${name}</span>${c ? cite(c, `p. ${c.page}`, true) : ""}</div>${html ? `<div class="words">${html}</div>` : `<p class="muted">${none}</p>`}</div>`;
+    const parts = d.parts.map((p) => (p.same
+      ? `<details class="same"><summary>${p.same.length === 1 ? "1 paragraph is" : `${p.same.length} paragraphs are`} the same</summary>${p.same.map((t) => `<p>${esc(t)}</p>`).join("")}</details>`
+      : `<section class="change">${p.head ? `<h3>${esc(p.head)}</h3>` : ""}<div class="pair">${cell("was", "Approved", p.approved, one(p.ops, "-") + (p.hidden ? hidden : ""), `Not in the approved ${word}.`)}${cell("now", "Posted", p.posted, one(p.ops, "+"), `Not in the posted ${word}.`)}</div></section>`)).join("");
+    const others = A.policy_versions.filter((p) => p.id !== id && p.against && p.against.changes).map((p) => `<a href="${esc(compareUrl(p.id))}">${fmt(A.sources[p.against.posted.source].date)}</a>`);
+    root.innerHTML = `<h1>${esc(A.agency.name)}</h1>
+      <p class="subtitle">${esc(A.agency.county)} County. The approved ${word} and the posted one, side by side.</p>
+      ${viewNav(null)}<h2>What changed</h2>
+      <p>The ${esc(body())} approved ${old.number && word === "policy" ? esc(old.number) : `the ${word}`} on ${fmt(g.adopted)}. The copy ${esc(who())} had online on ${seen} ${renumbered ? `is numbered ${esc(v.number)} and ` : ""}differs in ${plural(d.changes, "place")}.${r ? " In short:" : ""}</p>${rowsTable(r)}
+      <p class="beside">${cite(g.approved, `Approved ${word}, ${fmt(g.adopted)}`, true)} ${cite(g.posted, `Posted ${word}, ${seen}`, true)} <a href="${esc(viewUrl())}#el-${esc(el.id)}">Why this matters</a></p>
+      <p class="small muted">Marked under Approved: <del>words the posted ${word} doesn't have</del>. Marked under Posted: <ins>words the approved ${word} doesn't have</ins>. A … stands for words that are the same in both. We don't count spacing, capitals, punctuation or the policy's own number.${
+        g.only ? ` This compares only the ${word}${g.only === "policy" ? "'s own text, not its equipment list" : ", not the rest of the policy"}.` : ""}</p>
+      <div class="diff">${parts}</div>${others.length ? `<p>Other posted versions: ${others.join(", ")}.</p>` : ""}${footer(false)}`;
+    wireViewer();
+    addEventListener("beforeprint", () => root.querySelectorAll("details.rest").forEach((x) => { x.open = true; }));
+  }
+
   // --- list of agencies ----------------------------------------------------
   function renderIndex() {
     const heads = IDX.headline.map((id) => `<th>${esc(EL[id].label)}</th>`).join("");
@@ -1139,7 +1191,7 @@
   get("index").then(async (idx) => {
     IDX = idx;
     EL = Object.fromEntries(idx.elements.map((e) => [e.id, e]));
-    const asked = new URLSearchParams(location.search), key = asked.get("agency"), law = asked.get("view") === "law";
+    const asked = new URLSearchParams(location.search), key = asked.get("agency"), law = asked.get("view") === "law", compare = asked.get("compare");
     const picker = document.getElementById("picker");
     if (idx.agencies.length > 1) {
       picker.innerHTML = `<option value="">All agencies</option>${idx.agencies.map((a) => `<option value="${esc(a.key)}">${esc(a.name)}</option>`).join("")}`;
@@ -1151,6 +1203,10 @@
     // Only fetch a key the index lists.
     if (!idx.agencies.some((a) => a.key === key)) throw new Error(`No report for “${key}” yet`);
     A = await get(key);
+    if (compare) {
+      if (!(besides(compare) || {}).changes) throw new Error("There's no side-by-side comparison of that policy");
+      return renderCompare(compare, await get(`compare/${key}.${compare}`));
+    }
     if (law) renderLaw(asked.get("show") === "all"); else renderAgency();
   }).catch((err) => {
     root.innerHTML = `<div class="error-box"><h1 style="margin-top:0">Couldn't load the report</h1><p>${esc(err.message || String(err))}</p><p><a href="ab481_report.html">All AB 481 reports</a></p></div>`;

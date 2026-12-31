@@ -70,6 +70,9 @@ The first county is San Mateo; the layout is statewide so other counties can be 
   waiver lets one pilot fly four drones; its 2025 waiver doesn't), so a waiver is added only
   after it has been read, and a term found in only some of an agency's waivers says which.
 
+- `policy_text/<key>/<version>.txt`: the words of a policy, so a posted one can be set beside the
+  approved one. See "Comparing a posted policy with the approved one".
+
 The FAA's list of Part 91 drone waivers is archived one file per waiver under
 `assets/faa.gov/part91_waivers/` by `scripts/faa_waivers.py`, which works around the
 list's unstable paging and links each holder to an agency in the registry.
@@ -186,7 +189,8 @@ other document that names a model. The findings compare the two.
   grains, so a result can point at exactly one of them. A policy version's `stage` is
   `proposed`, `adopted` (the text attached to an approval) or `posted` (text the agency
   published as its policy, with different wording). A posted version says what it changes
-  in `differs`, one line for each change (`about`, `text`). Whether anyone voted on it is worked out from the approvals, so it adds to
+  in `differs`, one line for each change (`about`, `text`), and `text` says where its words are, so
+  they can be compared with the approved ones. Whether anyone voted on it is worked out from the approvals, so it adds to
   the approved list only once an approval names it. A policy that gives one count for several
   models puts it in `equipment_total` and leaves the lines without a quantity. A version that
   replaces one approved before, and has an equipment list, names it in `supersedes`: the approved
@@ -592,6 +596,28 @@ A test fails if one is missing. **Look at each new picture before committing
 it**, since a page may show more than the line it was cited for, such as a person's contact details.
 It may also show words the file's text leaves out: text boxes, stamps, or a flyer in a slide.
 List a page like that in the document's `archive.no_picture`, and its cite links to the original only.
+
+#### Comparing a posted policy with the approved one
+
+When an agency posts a policy no vote covers, the page links the approved one and the posted one, and
+shows every difference side by side (`?agency=<key>&compare=<version>`). Nobody types the differences:
+
+1. Both versions get `text: {"source", "pages"}` in their document files: the first and last page of the
+   policy, then of each equipment list attached to it. `only` says the document has just one of the two,
+   or that the other is a scan. `layout` is for a PDF that stores its words out of order.
+2. `uv run python scripts/ab481_policy_text.py` saves the words from the PDF's own text layer, from the
+   copy that matches `archive.sha256`. **Read the "left out" line it prints for each file.** It should name
+   only page headers and footers. A line of the policy in it would show up as a change nobody made.
+3. The build pairs the posted version with the policy in force when we last saw it, and writes what
+   differs to `docs/data/ab481/compare/`. Spacing, capitals, punctuation, list marks and the policy's own
+   number don't count, and neither does a paragraph that only moved.
+4. `uv run python scripts/ab481_pages.py` draws the pages the comparison points to.
+
+**Look at the pages behind each difference before publishing it.** A PDF can hold words its page doesn't
+show: Foster City's approved list has a line cut off at a page break. Mark a cost like that `hidden`, and
+the comparison says so. The store check fails if a saved text is missing or was made from other pages. A
+version with no `text` still gets the two links: San Bruno's posted Policy 706 is a different document
+altogether, so there is nothing to line up.
 
 `equipment_counts` records those other counts: staff reports, slides and department
 publications that say how many drones the agency had or planned. Docks are listed but not

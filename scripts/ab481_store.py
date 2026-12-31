@@ -844,6 +844,7 @@ def _schema_errors(validator, rec, path) -> list[str]:
 
 def check_all(root: Path = AB481, registry_path: Path = REGISTRY, repo_root: Path = ROOT) -> list[str]:
     """Every error in the store: each file's shape, then the assembled record's, then cross-references."""
+    import ab481_policy_text as policy_text  # it reads the store too
     rubric = load_rubric(root)
     negatives = load_negatives(root)
     errors = []
@@ -889,7 +890,7 @@ def check_all(root: Path = AB481, registry_path: Path = REGISTRY, repo_root: Pat
     for p, rec in loaded:
         kw = dict(rubric=rubric, catalog=catalog, agency_keys=keys, registry=registry, repo_root=repo_root,
                   negatives=negatives)
-        errs = check_agency(rec, p, **kw)
+        errs = check_agency(rec, p, **kw) + policy_text.problems(p.name, rec, root)
         if not errs and negatives:
             # The calculated findings answer to the same rules as the typed ones.
             calc = dict(rubric=rubric, catalog=catalog, grades=grade_searches(rec, negatives), peers=peers)

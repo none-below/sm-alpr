@@ -129,6 +129,28 @@
   .finding ul { margin: 4px 0; padding-left: 18px; font-size: 10pt; }
   .finding q { color: #374151; }
 
+  .beside { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
+  .beside a { border: 1px solid #a9c6e6; border-radius: 6px; background: white; padding: 3px 9px; font-size: 9pt; text-decoration: none; }
+  .beside a:hover { background: #cfe2f6; }
+  .beside a.go { background: #0a4a8f; border-color: #0a4a8f; color: white; font-weight: 600; }
+  .beside a.go:hover { background: #083a70; }
+
+  /* An approved policy and a posted one, side by side. */
+  .change { margin: 14px 0; border: 1px solid var(--border); border-radius: 6px; }
+  .change h3 { margin: 0; padding: 6px 12px; font-size: 10pt; background: #f3f4f6; border-bottom: 1px solid var(--border); border-radius: 6px 6px 0 0; overflow-wrap: anywhere; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; }
+  .cell { padding: 8px 12px 10px; font-size: 10pt; line-height: 1.5; min-width: 0; overflow-wrap: anywhere; }
+  .cell + .cell { border-left: 1px solid var(--border); }
+  .cell .side { display: flex; justify-content: space-between; font-size: 9pt; margin-bottom: 4px; }
+  .cell .which-one { font-weight: 700; }
+  .cell .words { white-space: pre-line; }
+  del, ins { text-decoration: none; padding: 1px 2px; border-radius: 2px; box-decoration-break: clone; -webkit-box-decoration-break: clone; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  del { background: #fee2e2; border-bottom: 1.5px dashed #dc2626; }
+  ins { background: #d6f5e6; border-bottom: 1.5px solid #059669; }
+  .rest summary, .same summary { cursor: pointer; color: var(--accent); font-size: 9.5pt; }
+  .same { margin: 10px 0; padding: 0 12px; font-size: 10pt; color: #374151; }
+  .same summary { color: var(--muted); }
+
   .views { display: flex; gap: 4px; border-bottom: 1px solid var(--border); margin: 0 0 14px; }
   .views a { padding: 7px 14px; font-size: 10.5pt; text-decoration: none; color: #374151; border: 1px solid transparent; border-bottom: none; border-radius: 6px 6px 0 0; }
   .views a:hover { background: #eff6ff; }
@@ -216,6 +238,8 @@
   @media screen and (max-width: 720px) {
     .lr { grid-template-columns: 1fr; gap: 6px; }
     .lr.bare .mn { display: none; }
+    .pair { grid-template-columns: 1fr; }
+    .cell + .cell { border-left: none; border-top: 1px solid var(--border-light); }
     .bub { margin-left: 14px; }
     .bub .on { position: static; width: auto; height: auto; clip-path: none; color: var(--muted); font-size: 8.5pt; }
   }

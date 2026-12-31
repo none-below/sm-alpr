@@ -49,6 +49,7 @@ import ab481_calendar as cal  # noqa: E402
 import ab481_findings as fnd  # noqa: E402
 import ab481_law_view as law_view  # noqa: E402
 import ab481_pages as pages  # noqa: E402
+import ab481_policy_text as policy_text  # noqa: E402
 import ab481_store as store  # noqa: E402
 
 OUT = ROOT / "docs" / "data" / "ab481"
@@ -553,7 +554,11 @@ def build_agency(folder: Path, *, rubric: dict, negatives: dict, catalog: dict, 
     held = [{**w, "source": joined(w["dataset"], id=f"{w['issued']}-faa-{w['waiver_number'].lower()}", kind="faa_waiver",
                                    date=w["issued"], url=w["pdf_url"],
                                    title=f"FAA Certificate of Waiver {w['waiver_number']}")} for w in held]
-    with_pictures(sources, rec)
+    # Each posted policy no vote covers, beside the one that was approved. Their words go in a file of their own.
+    against = policy_text.comparisons(folder.name, rec, folder.parents[2])
+    rec["policy_versions"] = [{**{k: x for k, x in v.items() if k != "text"}, **({"against": {k: x for k, x in against[v["id"]].items() if k != "text"}} if v["id"] in against else {})}
+                              for v in rec.get("policy_versions", [])]
+    with_pictures(sources, {**rec, "compare": against})
     searches = [{**s, "grade": g, "file": f"{base}/{files[s['id']]}"} for s, g in
                 zip(rec.get("searches", []), store.grade_searches(rec, negatives).values(), strict=True)]
     used = {ln["type"] for ln in (r for s in rec.values() if isinstance(s, list) for r in _lines(s)) if ln["type"]}
@@ -611,6 +616,7 @@ def build_agency(folder: Path, *, rubric: dict, negatives: dict, catalog: dict, 
         "annual_reports": rec.get("annual_reports", []),
         "renewal_events": rec.get("renewal_events", []),
         "equipment_events": rec.get("equipment_events", []),
+        "compare": {i: x["text"] for i, x in against.items() if "text" in x},
         **views,
     }
 
@@ -643,11 +649,14 @@ def build(root: Path = store.AB481, out: Path = OUT) -> dict:
     rubric, negatives, catalog = store.load_rubric(root), store.load_negatives(root), store.load_equipment(root)
     waivers, law, peers = load_waivers(), load_law(), store.load_peers(root, catalog)
     out.mkdir(parents=True, exist_ok=True)
-    for old in [*out.glob("*.json"), *out.glob("*.ics")]:
+    (out / "compare").mkdir(exist_ok=True)
+    for old in [*out.glob("*.json"), *out.glob("*.ics"), *out.glob("compare/*.json")]:
         old.unlink()
     agencies = []
     for folder in store.agency_paths(root):
         a = build_agency(folder, rubric=rubric, negatives=negatives, catalog=catalog, waivers=waivers, peers=peers)
+        for i, text in a.pop("compare").items():
+            _write(out / "compare" / f"{folder.name}.{i}.json", text)
         _write(out / f"{folder.name}.json", a)
         (out / f"{folder.name}.ics").write_text(cal.ics(a, a["next"]), newline="")
         reported = next((p for p in a["fleet"]["points"] if p.get("id") == a["fleet"]["latest"]), None)
