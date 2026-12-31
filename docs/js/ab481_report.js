@@ -481,11 +481,11 @@
       // Lines that share one number (quantity_together) count it once.
       const lines = p.equipment_listed || [], shared = new Map(lines.filter((l) => l.quantity_together).map((l) => [`${l.owner}|${l.quantity_together}`, l.quantity_together]));
       const drones = lines.reduce((t, l) => t + (Number.isInteger(l.quantity) ? l.quantity : 0), 0) + [...shared.values()].reduce((a, b) => a + b, 0);
-      return `<tr><td class="date">${fmt(p.date || p.effective)}</td><td>${esc(p.title)}${tag(p)}${(p.differs || []).map((x) => `<div class="sub">${esc(x.about)}: ${esc(x.text)}</div>`).join("")}${p.notes ? `<div class="sub">${note(p.notes)}</div>` : ""}</td>
-        <td class="num">${p.equipment_total || drones || ""}</td><td>${p.sources.map((s) => cite(s)).join("<br>")}</td></tr>`;
+      return `<tr><td class="date">${fmt(p.date || p.effective)}</td><td>${esc(p.title)}${tag(p)}${(p.differs || []).map((x) => `<div class="sub">${cite(x, x.about, true)}: ${esc(x.text)}</div>`).join("")}${p.notes ? `<div class="sub">${note(p.notes)}</div>` : ""}</td>
+        <td class="num">${p.equipment_total || drones || ""}</td><td>${[...new Set(p.sources.map((s) => cite(s)))].join("<br>")}</td></tr>`;
     }).join("");
     return `<h2 id="policy">The approved rules</h2>${approvals}${changed}
-      <table><thead><tr><th>Date</th><th>Version</th><th class="num">Drones listed</th><th>Document</th></tr></thead><tbody>${rows}</tbody></table>${sourcesFor("policy")}`;
+      <div class="scroll"><table><thead><tr><th>Date</th><th>Version</th><th class="num">Drones listed</th><th>Document</th></tr></thead><tbody>${rows}</tbody></table></div>${sourcesFor("policy")}`;
   }
 
   function timelineSection() {
@@ -507,7 +507,7 @@
     }).join("");
     return `<h2 id="meetings">${esc(A.agency.governing_body.name)} meetings</h2>
       <p>The votes and reports on police drones that we know of. An “unmanned aerial system” or UAS is a drone. Items on the “consent calendar” pass together in one vote, with no discussion unless someone asks for it.</p>
-      <table><thead><tr><th>Date</th><th>Item</th><th>Documents</th></tr></thead><tbody>${rows}</tbody></table>${sourcesFor("meetings")}`;
+      <div class="scroll"><table><thead><tr><th>Date</th><th>Item</th><th>Documents</th></tr></thead><tbody>${rows}</tbody></table></div>${sourcesFor("meetings")}`;
   }
 
   // The other agency that flew here, if the flights weren't this agency's own.
@@ -598,10 +598,19 @@
   const restsOn = (b) => (b ? ` <span class="tag">${b === "record" ? "paperwork" : "agency says"}</span>` : "");
   // What the law asks for beside what the document gives, one row each (ab481_wording.py TABLES).
   // from: links that go with the caption, as HTML.
+  // A line's label or words, with whatever names a document (its links) opening that document.
+  function linked(x, part) {
+    let out = "", at = 0;
+    for (const l of (x.links || []).filter((n) => n.in === part)) {
+      out += esc(x[part].slice(at, l.at)) + cite(l, l.text, true);
+      at = l.at + l.text.length;
+    }
+    return out + esc(x[part].slice(at));
+  }
   function rowsTable(r, caption, from = "") {
     if (!r || !r.rows) return "";
     return `<table class="nums asked">${caption ? `<caption>${esc(caption)}${from}</caption>` : ""}<tbody>${r.rows.map((x) =>
-      `<tr><td>${x.ok == null ? "" : dot(x.ok === "unclear" ? ["grey", "?"] : x.ok ? ["green", "✓"] : ["red", "✕"])}</td><td>${esc(x.label)}</td><td>${esc(x.says)}${restsOn(x.basis)}${wordsOf(x.cites)}</td></tr>`).join("")}</tbody></table>`;
+      `<tr><td>${x.ok == null ? "" : dot(x.ok === "unclear" ? ["grey", "?"] : x.ok ? ["green", "✓"] : ["red", "✕"])}</td><td>${linked(x, "label")}</td><td>${linked(x, "says")}${restsOn(x.basis)}${wordsOf(x.cites)}</td></tr>`).join("")}</tbody></table>`;
   }
   // The document's own words for a line, each with its link, then the links that have none.
   function wordsOf(cites = []) {

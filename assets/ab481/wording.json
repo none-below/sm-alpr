@@ -1,6 +1,6 @@
 {
   "schema": "ab481-wording/1",
-  "about": "The facts a person types on a finding, and the words the page shows for each. A finding's facts may use only these keys and values; scripts/ab481_store.py checks that. Each key is one line of the finding's table, in this order. values: what the fact can be, with the words for it (says), whether that is what the law asks for (ok: true, false, or \"unclear\" when it can be read either way; left out for a line that only helps to read the rest) and, for what's missing, a few words that name it (gap). A list of values is joined. unsettles: the lines this value leaves open, so they are neither right nor wrong. Instead of values: count (a number, with the words for none, one and more), each (a number for each name), day, model, models, or words (the document's own, or a section number). hidden: not a line of its own (days: a list of dates). {body} is the governing body, and {another fact} is that fact of the same finding. A fact that fits none of its values is {\"text\": \"the words to show\", \"right\": true, false or \"unclear\", \"gap\": \"...\"}, for the odd case only.",
+  "about": "The facts a person types on a finding, and the words the page shows for each. A finding's facts may use only these keys and values; scripts/ab481_store.py checks that. Each key is one line of the finding's table, in this order. values: what the fact can be, with the words for it (says), whether that is what the law asks for (ok: true, false, or \"unclear\" when it can be read either way; left out for a line that only helps to read the rest) and, for what's missing, a few words that name it (gap). A list of values is joined. unsettles: the lines this value leaves open, so they are neither right nor wrong. Instead of values: count (a number, with the words for none, one and more), each (a number for each name), day, model, models, or words (the document's own, or a section number). hidden: not a line of its own (days: a list of dates). names: what kind of thing a day is the day of, so the page links it (the kinds are in finder() in scripts/ab481_findings.py). {body} is the governing body, and {another fact} is that fact of the same finding. A fact that fits none of its values is {\"text\": \"the words to show\", \"right\": true, false or \"unclear\", \"gap\": \"...\"}, for the odd case only.",
   "elements": {
     "agency_covered": {
       "kind": {"label": "It is", "values": {
@@ -37,7 +37,7 @@
         "unsigned_resolution": {"says": "the resolution, which we have only as the unsigned copy in the packet"},
         "title_only": {"says": "we have only the resolution's title, from the minutes"}
       }},
-      "bought": {"days": true, "hidden": true},
+      "bought": {"days": true, "names": "order", "hidden": true},
       "looked_in": {"label": "Where we looked", "values": {
         "ordinance": {"says": "the ordinance"},
         "staff_report": {"says": "the staff report"},
@@ -58,7 +58,7 @@
         "swat_only": {"says": "has the regional SWAT team's drones and no other agency's", "ok": false, "gap": "the policy doesn't list them"},
         "no_list": {"says": "there wasn't one", "ok": false, "gap": "the policy has no equipment list"}
       }},
-      "listed_since": {"label": "On the list since", "day": true},
+      "listed_since": {"label": "On the list since", "day": true, "names": "policy"},
       "after_policy": {"label": "Uses after the policy was approved", "count": ["none", "1", "{n}"]},
       "after": {"label": "Uses after that vote", "count": ["none", "1", "{n}"]},
       "before": {"label": "Uses before it", "count": ["none", "1", "{n}"], "ok": false, "gap": "{n} of the uses came before the vote"},
@@ -203,7 +203,7 @@
         "unvoted": {"says": "has drones we found no vote on", "ok": false, "gap": "the posted list has drones we found no vote on"},
         "cut_off": {"says": "stops partway through", "ok": false, "gap": "the posted equipment list is cut off partway"}
       }},
-      "as_of": {"label": "Newest saved copy", "day": true},
+      "as_of": {"label": "Newest saved copy", "day": true, "names": "copy"},
       "url": {"hidden": true},
       "found": {"hidden": true},
       "complete": {"hidden": true},

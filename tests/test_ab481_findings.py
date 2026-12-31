@@ -1090,3 +1090,50 @@ def test_findings_are_facts_not_sentences():
                 odd_ones += [(where, a) for a, b in inner if isinstance(b, dict) and "text" in b]
     have = {"odd": len(odd_ones), "also": len(also)}
     assert have == MOST_TYPED, "more: store it as a fact with words in assets/ab481/wording.json. Fewer: lower MOST_TYPED"
+
+
+# --- what a table names, linked to its document -----------------------------------------
+
+def linked(rec, *key):
+    """{the words that are links: (document, page)} in one finding's table."""
+    r = next(r for r in fnd.findings(rec, rubric=RUBRIC, catalog=CATALOG, grades={"look": {"level": "medium"}})
+             if (r["element"], *(r.get("subject") or {}).values()) == key)
+    for x in r["rows"]:
+        for ln in x.get("links", []):
+            assert x[ln["in"]][ln["at"]:ln["at"] + len(ln["text"])] == ln["text"]
+    return {ln["text"]: (ln["source"], ln.get("page")) for x in r["rows"] for ln in x.get("links", [])}
+
+
+def test_the_policy_in_force_opens_that_policy():
+    rec = record([event("2023-03-01", line("a"))])
+    assert linked(rec, "acquisition_after_approval", "buy") == {"the one approved 5/2/2022": ("ordinance", None), "5/2/2022": ("ordinance", 8)}, \
+        "the policy at its start, and the day the model was listed at the page that lists it"
+    rec["policy_versions"][0]["number"] = "Policy 9"
+    assert "Policy 9, approved 5/2/2022" in linked(rec, "acquisition_after_approval", "buy")
+
+
+def test_an_approved_policy_opens_the_councils_copy_not_a_later_one_from_the_website():
+    v = {"sources": [{"source": "web", "page": 1}, {"source": "council", "page": 9}, {"source": "council", "page": 7}]}
+    rec = {"sources": [{"id": "web", "date": "2024-01-01"}, {"id": "council", "date": "2022-05-02", "meeting": "m"}]}
+    assert fnd.policy_page(v, rec) == {"source": "council", "page": 7}
+
+
+def test_a_vote_opens_the_minutes_at_its_own_item():
+    rec = record(meetings=[{"id": "m", "date": "2023-05-01", "body": "City Council", "type": "regular", "sources": ["agenda", "minutes"],
+                            "items": [{"item": "3", "minutes_page": 2, "sources": ["quote"]}, {"item": "7", "minutes_page": 5}]}],
+                 renewal_events=[{"id": "v", "meeting": "m", "item": "7", "result": "renewed", "instrument": "resolution", "sources": [{"source": "minutes"}]}])
+    rec["equipment_events"] = [{**event("2023-05-01", line("b")), "meeting": "m", "sources": [{"source": "quote", "page": 4}]}]
+    rec["sources"] += [{"id": "agenda", "kind": "agenda"}, {"id": "minutes", "kind": "minutes"}, {"id": "quote", "kind": "purchase_record"}]
+    find = fnd.finder(rec)
+    assert find("vote", "2023-05-01", "renewal") == {"source": "minutes", "page": 5}
+    assert find("vote", "2023-05-01", "buy") == {"source": "minutes", "page": 2}
+    assert find("order", "2023-05-01", "b") == {"source": "quote", "page": 4}
+    assert find("vote", "2023-05-02", "renewal") is None, "nothing on file for that day, so no link"
+    assert find("report", "2023-05-01", "") is None
+
+
+def test_a_typed_line_can_name_its_document():
+    r = worded({"element": "policy_posted", "outcome": "met", "also": [{"about": "The staff report", "text": "says so", "source": "s", "page": 4}, {"about": "Not shown", "text": "x"}]},
+               Names({}, "City Council", fnd.finder(record())))
+    assert r["rows"] == [{"label": "The staff report", "says": "says so", "links": [{"in": "label", "at": 0, "text": "The staff report", "source": "s", "page": 4}]},
+                         {"label": "Not shown", "says": "x"}]

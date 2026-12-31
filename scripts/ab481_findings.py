@@ -52,6 +52,7 @@ Each finding is facts. ab481_wording.py turns them into the table the page shows
 """
 
 import sys
+from collections.abc import Callable
 from datetime import date, timedelta
 from pathlib import Path
 
@@ -1625,13 +1626,108 @@ def added(r: dict, more: dict) -> dict:
             **({"evidence": cites} if cites else {})}
 
 
+# --- the document behind each thing a table names ---------------------------------------
+
+def policy_page(v: dict, rec: dict, part: str | None = None) -> dict:
+    """The page to open for a policy version: where its compared text starts (of its list, if only
+    that part is compared), else the first page on file of the council's copy, or of the newest one."""
+    if where := v.get("text"):
+        return {"source": where["source"], "page": where["pages"][-1 if part == "equipment_list" else 0][0]}
+    rank = {s["id"]: ("meeting" in s, last_day(s.get("date") or "0000")) for s in rec["sources"]}
+    best = max(rank[c["source"]] for c in v["sources"])
+    return min((c for c in v["sources"] if rank[c["source"]] == best), key=lambda c: c.get("page") or 0)
+
+
+def finder(rec: dict) -> Callable[[str, str, str], dict | None]:
+    """Where to read each thing a finding's table names, given its kind, its day and what it is of:
+    {source, page}, or None if nothing on file shows it. The kinds, which wording.link() uses:
+
+    policy  the one approved that day: where it lists the model (its list, if it leaves that out),
+            or its first page
+    vote    the governing body's meeting, at the item for that policy, purchase, renewal or report.
+            For a report sent to it outside a meeting, what says so
+    report  the yearly report that reached the body that day
+    order   a contract, order, price quote or donation, at the model, or at what it costs a year
+            (of: cost). plan, count: a record of what it wants or has. ordinance: its text
+    copy    a saved copy of the agency's page
+    draft   what shows a draft policy was public by then (of: how we know). public: the same for a report
+    file    a report on the agency's website, by the day the file was made
+    held    a community meeting
+    cite    a document and page the facts give"""
+    src, meetings = {s["id"]: s for s in rec.get("sources", [])}, rec.get("meetings", [])
+    body, reports = rec["agency"]["governing_body"]["name"], rec.get("annual_reports", [])
+    line = lambda lines, model, else_: next((cite_of(ln, else_) for ln in lines if model and model in candidates(ln)), None)
+
+    def policy(on, model):
+        a = next((a for a in adopted_events(rec) if a["adopted"] == on), None)
+        v = a and next((v for v in rec.get("policy_versions", []) if v["id"] == a.get("policy_version")), None)
+        lines = approved_lines(a, rec) if a and model else []
+        return a and (line(lines, model, a["sources"]) or (cite_of(lines[0], a["sources"]) if lines else policy_page(v, rec) if v else a["sources"][0]))
+
+    def vote(on, of):
+        m = next((m for m in meetings if m["date"] == on and m["body"] == body), None)
+        if not m:
+            return next((r["said_by"]["sent"] for r in reports if r.get("sent") == on), None) if of == "report" else None
+        taken_up = {"policy": [h for a in adopted_events(rec) for h in a.get("hearings", [])], "renewal": rec.get("renewal_events", []),
+                    "buy": [h for a in purchase_votes(rec) for h in a.get("hearings", [])], "report": [r["submitted"] for r in reports if r.get("submitted")]}
+        bought = {c["source"] for e in rec.get("equipment_events", []) if e.get("meeting") == m["id"] for c in e["sources"]} if of == "buy" else set()
+        items = m.get("items", [])
+        item = next((it for it in items if any(x["meeting"] == m["id"] and x.get("item") == it["item"] for x in taken_up.get(of, []))
+                     or bought & set(it.get("sources", []))), items[0] if len(items) == 1 else {})
+        papers = [*m.get("sources", []), *item.get("sources", [])]
+        return next(iter(minutes_of(rec, m, item.get("item"))), {"source": papers[0]} if papers else None)
+
+    def report(on, _):
+        r = next((r for r in reports if on in (received(r, rec), report_date(r, rec))), None)
+        own = [c for c in (r or {}).get("sources", []) if src[c["source"]]["kind"] == "annual_report"]
+        return min(own, key=lambda c: (not src[c["source"]].get("meeting"), c.get("page") or 0), default=None)
+
+    def record(rows):
+        def on_day(on, of):
+            e = next((e for e in rows if e["date"] == on), None)
+            pay = (e or {}).get("payments") or {}
+            return e and (pay if of == "cost" and "source" in pay else line(e.get("equipment", []), of, e["sources"]) or e["sources"][0])
+        return on_day
+
+    def ordinance(on, _):
+        return next(({"source": s["id"]} for s in src.values() if s["kind"] == "ordinance" and s.get("date") == on), None) or vote(on, "policy")
+
+    def copy(on, _):
+        that_day = [s for s in src.values() if s.get("date") == on and s["kind"] == "web_capture"]
+        return next(({"source": s["id"]} for s in sorted(that_day, key=lambda s: not {"reports_linked", "reports_not_linked"} & set(s))), None)
+
+    def draft(on, how):
+        return next((p for a in rec.get("approval_events", []) for p in a.get("posted", []) if p["on"] == on and how in ("", p["how"])), None)
+
+    def public(on, _):
+        found = [f for r in reports for m in (None, *meetings) if (f := made_public(r, rec, m))]
+        return next((c for f, c in found if f["on"] == on), None)
+
+    def file(on, _):
+        return next((c for r in reports if (found := web_copy(r, rec)) and found[1] == on for c in found[:1]), None)
+
+    def cite(source, page):
+        return {"source": source, **({"page": int(page) if page.isdigit() else page} if page else {})}
+
+    def held(on, _):
+        m = next((m for m in meetings if m["date"] == on and m["body"] != body), {})
+        return next((c for c in (*minutes_of(rec, m), *m.get("notice", []))), None)
+
+    said = rec.get("equipment_counts", [])
+    find = {"policy": policy, "vote": vote, "report": report, "copy": copy, "draft": draft, "public": public, "file": file, "held": held,
+            "cite": cite, "ordinance": ordinance,
+            "order": record(rec.get("equipment_events", [])), "plan": record([q for q in said if q["says"] == "plans"]),
+            "count": record([q for q in said if q["says"] != "plans"])}
+    return lambda kind, on, of: (c := find[kind](on, of)) and plain(c)
+
+
 def findings(rec: dict, **kw) -> list[dict]:
     """The typed findings and the calculated ones, with what a person added to those or overruled.
     Each gets its table from its facts (ab481_wording.py)."""
     typed = {result_key(r): r for r in rec.get("results", [])}
     more = {result_key(r): r for r in rec.get("additions", [])}
     calc = {result_key(r): r for r in calculate(rec, **kw)}
-    names = Names({m: model_name(m, kw["catalog"]) for m in kw["catalog"]}, rec["agency"]["governing_body"]["name"])
+    names = Names({m: model_name(m, kw["catalog"]) for m in kw["catalog"]}, rec["agency"]["governing_body"]["name"], finder(rec))
     # A person's answer in place of a calculated one holds as long as the documents still give the
     # answer it replaced. Once a new document changes that, the calculated one is back.
     typed = {k: r for k, r in typed.items() if not r.get("overrides") or (k in calc and calc[k]["outcome"] == r["overrides"])}

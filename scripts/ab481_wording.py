@@ -19,6 +19,8 @@ can hold, what each can be, and how the page says it. typed_lines() reads that m
 """
 
 import json
+import re
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -36,9 +38,11 @@ A_DOCUMENT = {
 
 @dataclass
 class Names:
-    """What facts leave as ids: model names, and what the governing body is called."""
+    """What facts leave as ids: model names, what the governing body is called, and where to read
+    a thing a line names (find, given the kind, day and `of` of a link)."""
     models: dict = field(default_factory=dict)
     body: str = "governing body"
+    find: Callable[[str, str, str], dict | None] = lambda kind, on, of: None
 
     def model(self, m: str) -> str:
         return self.models.get(m, m)
@@ -52,6 +56,38 @@ def series(names, joiner="and") -> str:
 def us_date(d: str) -> str:
     y, *rest = d.split("-")
     return "/".join([str(int(x)) for x in rest] + [y])
+
+
+# A thing a line names that has a document of its own (a policy, a vote, a contract) carries its kind
+# and day between these marks. worded() takes them off and has the page link the words to the document.
+MARKED = re.compile("\ue000([^\ue001]*)\ue001([^\ue002]*)\ue002")
+
+
+def link(kind: str, on: str, words: str | None = None, of: str = "") -> str:
+    """Words that name something on record (kinds: ab481_findings.finder), its day if none are given.
+    of: what a vote was on, or the model a line is about if it isn't the finding's own."""
+    return f"\ue000{kind}|{on}|{of}\ue001{words or us_date(on)}\ue002"
+
+
+def link_to(c: dict, words: str) -> str:
+    """Words that open the document the facts themselves point to: {source, page}, if they do."""
+    return link("cite", c["source"], words, str(c.get("page", ""))) if "source" in c else words
+
+
+def unmarked(s: str) -> str:
+    return MARKED.sub(lambda m: m[2], s)
+
+
+def linked(row: dict, find: Callable[[str, str, str], dict | None], model: str = "") -> dict:
+    """A line with its marks taken off, and `links`: the words in it that open a document.
+    model: the one the finding is about."""
+    links = []
+    for part in ("label", "says"):
+        for m in MARKED.finditer(row[part]):
+            kind, on, of = m[1].split("|")
+            if doc := find(kind, on, of or (model if kind == "policy" else "")):
+                links.append({"in": part, "at": len(unmarked(row[part][:m.start()])), "text": m[2], **doc})
+    return {**row, "label": unmarked(row["label"]), "says": unmarked(row["says"]), **({"links": links} if links else {})}
 
 
 def drones(n: int) -> str:
@@ -71,8 +107,9 @@ def odd(v) -> bool:
 
 
 def told(label: str, v: dict) -> dict:
-    """The line for an odd case: its own words. right: whether it is what the law asks for."""
-    return _row(label, v["text"], v.get("right"))
+    """The line for an odd case: its own words. right: whether it is what the law asks for.
+    source, page: the document it is about, which its label opens."""
+    return _row(link_to(v, label), v["text"], v.get("right"))
 
 
 def cap(s: str) -> str:
@@ -113,19 +150,19 @@ def approved_model(f: dict, names: Names) -> tuple[list[dict], list[str]]:
         rows.append(_row(label, "no", False))
         gaps.append("not on an approved list")
     else:
-        rows.append(_row(label, f"since {us_date(f['on'])}", True))
+        rows.append(_row(label, f"since {link('policy', f['on'])}", True))
     if f.get("owner"):
         rows.append(_row("Listed as belonging to", f["owner"]))
     if f.get("dropped"):
-        rows.append(_row("Not on the newer list of", us_date(f["dropped"])))
+        rows.append(_row("Not on the newer list of", link("policy", f["dropped"])))
     if v := f.get("vote"):
         if v["to"] == "buy":
-            rows.append(_row(f"Vote to buy it, {us_date(v['on'])}", f"by {v['instrument'].replace('_', ' ')}. The staff report said this law covers the "
+            rows.append(_row(link("vote", v["on"], f"Vote to buy it, {us_date(v['on'])}", "buy"), f"by {v['instrument'].replace('_', ' ')}. The staff report said this law covers the "
                              "purchase. The vote didn't change the policy.", "unclear"))
         elif v["to"] == "keep_using":
-            rows.append(_row(f"Vote on the yearly report, {us_date(v['on'])}", "that report names it, and the vote let the agency keep using its equipment", "unclear"))
+            rows.append(_row(link("vote", v["on"], f"Vote on the yearly report, {us_date(v['on'])}", "report"), "that report names it, and the vote let the agency keep using its equipment", "unclear"))
         else:
-            rows.append(_row(f"Vote to renew, {us_date(v['on'])}", "the yearly report before it names this model. We found no vote to add it.", "unclear"))
+            rows.append(_row(link("vote", v["on"], f"Vote to renew, {us_date(v['on'])}", "renewal"), "the yearly report before it names this model. We found no vote to add it.", "unclear"))
         if "had" in v:
             rows.append(_row("That report says", f"{v.get('owner', 'the agency')} {'already had it' if v['had'] else 'wanted to buy it'}"))
     if "list" in f:
@@ -150,8 +187,8 @@ def policy_then(p: dict, names: Names) -> dict:
     """Which approved policy was in force on the day. There can be several over the years, and
     what counts is the one approved by then, not today's."""
     if not p["approved"]:
-        return _row("Policy in force", "none approved yet" + (f". The first was approved {us_date(p['first'])}" if p.get("first") else ""))
-    return _row("Policy in force", series([f"{x['name']}, approved {us_date(x['on'])}" if x.get("name") else f"the one approved {us_date(x['on'])}" for x in p["approved"]], "or"))
+        return _row("Policy in force", "none approved yet" + (f". The first was {link('policy', p['first'], 'approved ' + us_date(p['first']))}" if p.get("first") else ""))
+    return _row("Policy in force", series((link("policy", x["on"], f"{x.get('name', 'the one')}{',' if 'name' in x else ''} approved {us_date(x['on'])}") for x in p["approved"]), "or"))
 
 
 def bought_after(f: dict, names: Names) -> tuple[list[dict], list[str]]:
@@ -164,11 +201,11 @@ def bought_after(f: dict, names: Names) -> tuple[list[dict], list[str]]:
             continue
         states.append(how)
         if how == "approved":
-            rows.append(_row(label, f"listed since {us_date(a['on'])}", True))
+            rows.append(_row(label, f"listed since {link('policy', a['on'], of=m)}", True))
         elif how == "later":
             whose = f", as {a['owner']}'s" if a.get("owner") else ""
             late = f", {a['days']} day{'' if a['days'] == 1 else 's'} later" if "days" in a else ""
-            rows.append(_row(label, f"not listed until {us_date(a['on'])}{late}{whose}", False))
+            rows.append(_row(label, f"not listed until {link('policy', a['on'], of=m)}{late}{whose}", False))
             gaps.append(f"no approval yet for the {label}")
         elif how == "none":
             rows.append(_row(label, "not listed, then or since", False))
@@ -176,11 +213,11 @@ def bought_after(f: dict, names: Names) -> tuple[list[dict], list[str]]:
         elif how == "theirs":
             rows.append(_row(label, f"listed only as {a['owner']}'s", "unclear"))
         elif how == "buy":
-            rows.append(_row(label, f"not listed. The {names.body} voted to buy it on {us_date(a['on'])}, without changing the policy.", "unclear"))
+            rows.append(_row(label, f"not listed. The {names.body} {link('vote', a['on'], 'voted to buy it on ' + us_date(a['on']), 'buy')}, without changing the policy.", "unclear"))
         elif how in ("renew", "keep_using"):
-            rows.append(_row(label, f"not listed, but in the yearly report the {names.body} voted on {us_date(a['on'])}", "unclear"))
+            rows.append(_row(label, f"not listed, but in the yearly report the {names.body} {link('vote', a['on'], 'voted on ' + us_date(a['on']), 'report')}", "unclear"))
         else:
-            rows.append(_row(label, f"approved {us_date(a['on'])}, and we can't tell which came first" if a.get("on") else
+            rows.append(_row(label, f"approved {link('policy', a['on'], of=m)}, and we can't tell which came first" if a.get("on") else
                              f"no approval on file, and the {names.body}'s records haven't been fully searched", "unclear"))
     if "models" not in f:
         if f.get("none_own"):
@@ -216,7 +253,7 @@ def flown(f: dict, names: Names) -> tuple[list[dict], list[str]]:
     if f.get("began"):
         rows.append(_row("These flights began", us_date(f["began"])))
     if f.get("first_vote"):
-        rows.append(_row("First vote that may cover its drones", us_date(f["first_vote"])))
+        rows.append(_row("First vote that may cover its drones", link("vote", f["first_vote"], of="report")))
     return rows, gaps
 
 
@@ -237,7 +274,7 @@ def instrument(f: dict, names: Names) -> tuple[list[dict], list[str]]:
         rows, gaps = [_row(label, f"by {how.replace('_', ' ')}{' ' + f['number'] if f.get('number') else ''}", False)], [f"a {how.replace('_', ' ')}, not an ordinance"]
     if rules:
         # An ordinance that says how a policy gets approved isn't one that approves a policy.
-        rows.append({**_row(f"Ordinance {rules['number']}, {us_date(rules['on'])}", "sets the rules for approving a policy. It doesn't approve, name or attach one"
+        rows.append({**_row(link("ordinance", rules["on"], f"Ordinance {rules['number']}, {us_date(rules['on'])}"), "sets the rules for approving a policy. It doesn't approve, name or attach one"
                             + (", so it isn't a late approval." if how not in ORDINANCES else ".")
                             + (" The staff report said it would adopt the policy." if rules.get("staff_says_adopts") else ""),
                             None if how in ORDINANCES else False), "key": "rules_ordinance"})
@@ -275,7 +312,7 @@ def still_describes(f: dict, names: Names) -> tuple[list[dict], list[str]]:
 def no_vote_on_it(f: dict, names: Names) -> tuple[list[dict], list[str]]:
     label, looked = f"{names.body} vote on this version", f["vote"] == "none_found"
     rows = [_row(label, "none that we found", False) if looked else _row(label, "none on file, and the records haven't been fully searched", "unclear")]
-    return rows + [_row(x["about"], x["text"]) for x in f.get("differs", [])], [f"we found no {names.body} vote to adopt it"] if looked else []
+    return rows + [_row(link_to(x, x["about"]), x["text"]) for x in f.get("differs", [])], [f"we found no {names.body} vote to adopt it"] if looked else []
 
 
 # --- report_count_mismatch -----------------------------------------------------
@@ -317,13 +354,13 @@ def _beside(c: dict, names: Names) -> list[dict]:
         return [_row("The approved list", str(n) if ok else f"{n}, and no record shows one lost or retired", ok, "claim")]
     if c["against"] == "order":
         return [_row("It says it wants", by_model(c["report"], names), None, "claim"),
-                _row(f"{cap(c['kind'].replace('_', ' '))} of {us_date(c['date'])}", by_model(n, names), ok, c.get("basis"))]
+                _row(link("order", c["date"], f"{cap(c['kind'].replace('_', ' '))} of {us_date(c['date'])}"), by_model(n, names), ok, c.get("basis"))]
     if c["against"] == "record":
         kind = cap(A_DOCUMENT.get(c["kind"], "another record").removeprefix("a "))
-        rows = [_row(f"{kind}, {us_date(c['date'])}", str(n) + (", and it doesn't say if that's all of them" if c.get("covers") == "unstated" and not ok else ""),
+        rows = [_row(link_to(c, f"{kind}, {us_date(c['date'])}") if "source" in c else link("count", c["date"], f"{kind}, {us_date(c['date'])}"), str(n) + (", and it doesn't say if that's all of them" if c.get("covers") == "unstated" and not ok else ""),
                      ok if ok and not c.get("bought") else None if ok else False, c.get("basis"))]
         if c.get("ordered"):
-            rows.append(_row(f"Purchase of {us_date(c['ordered']['date'])}", f"{c['report']}, the report's number", None, c["ordered"].get("basis")))
+            rows.append(_row(link("order", c["ordered"]["date"], f"Purchase of {us_date(c['ordered']['date'])}"), f"{c['report']}, the report's number", None, c["ordered"].get("basis")))
         return rows + ([_row("Bought since then", str(c["bought"]), None, c.get("bought_basis")), _row("Together", str(n + c["bought"]), True)] if c.get("bought") else [])
     more = c.get("bought", 0)
     rows = [_row("The report before it", str(n), None if more else ok, "claim")]
@@ -361,7 +398,7 @@ def each_model(f: dict, names: Names) -> tuple[list[dict], list[str]]:
         rows.append(_row("Listed with no model", series(f"“{x}”" for x in vague), False))
     if gone:
         rows.append(_row("Approved models with no numbers of their own" if vague else "Leaves out", f"the {all_of(gone, names)}", False))
-        rows.append(_row("Still on the approved list", f"yes, on the one approved {us_date(f['relisted'])}" if f.get("relisted") else "yes, and we found no record that " + (
+        rows.append(_row("Still on the approved list", f"yes, on {link('policy', f['relisted'], 'the one approved ' + us_date(f['relisted']), gone[0])}" if f.get("relisted") else "yes, and we found no record that " + (
             "it was" if len(gone) == 1 else "they were") + " retired"))
         if f.get("whose"):
             rows.append(_row("Listed as belonging to", series(f["whose"])))
@@ -384,7 +421,7 @@ def quantities(f: dict, names: Names) -> tuple[list[dict], list[str]]:
         rows.append(_row("Not in it, though other records show the agency had it that year", all_of(f["gone"], names), False))
         gaps.append("leaves out drones it had")
     for m, o in f.get("ordered", {}).items():
-        rows.append(_row(f"{cap(o['what'].replace('_', ' '))} of {us_date(o['date'])}", f"the {names.model(m)}, which isn't in the report", None, o.get("basis")))
+        rows.append(_row(link("order", o["date"], f"{cap(o['what'].replace('_', ' '))} of {us_date(o['date'])}", m), f"the {names.model(m)}, which isn't in the report", None, o.get("basis")))
     if f.get("newer"):
         rows.append(_row("Since then, for the next report", series(f"{str(n) + ' ' if n else ''}{names.model(m)}" for m, n in f["newer"].items())))
     return rows, gaps
@@ -409,7 +446,7 @@ def _for_drones(c: dict) -> str:
 
 def _contract(c: dict) -> dict:
     paid = f"{money(c['first'])} the first year, then {money(c['each_year'])} a year" if c.get("first") else f"{money(c['each_year'])} a year"
-    return _row(f"Contract of {us_date(c['date'])}", paid + (f", for drones and {c['also']}" if c.get("also") else ""), None, c.get("basis"))
+    return _row(link("order", c["date"], f"Contract of {us_date(c['date'])}", "cost"), paid + (f", for drones and {c['also']}" if c.get("also") else ""), None, c.get("basis"))
 
 
 NOT_GIVEN, TO_COME, OTHERS_OWN = "not given", "still to be worked out", "none, another agency owns it"
@@ -529,9 +566,9 @@ def report_wants(f: dict, names: Names) -> tuple[list[dict], list[str]]:
     if f.get("policy_names"):
         rows.append(_row("The policy approved that day names", f"the {all_of(f['policy_names'], names)}"))
     if b := f.get("before"):
-        rows.append(_row(f"{cap(b['kind'])} of {us_date(b['date'])}, before this report", by_model(b["models"], names), None, b.get("basis")))
+        rows.append(_row(f"{link('order', b['date'], cap(b['kind']) + ' of ' + us_date(b['date']))}, before this report", by_model(b["models"], names), None, b.get("basis")))
     if f.get("told"):
-        rows.append(_row(f"What it told the {names.body} on {us_date(f['told'])}", "it was looking at more", None, "claim"))
+        rows.append(_row(link("plan", f["told"], f"What it told the {names.body} on {us_date(f['told'])}"), "it was looking at more", None, "claim"))
     if f.get("next_bought", 0) > sum(a["n"] for a in f.get("after", [])):
         rows.append(_row("Bought by the next report, it says", str(f["next_bought"]), None, "claim"))
     else:
@@ -543,7 +580,7 @@ def report_wants(f: dict, names: Names) -> tuple[list[dict], list[str]]:
         rows.append(_row("New in the next report", f"{by_model(f['next_has'], names)}, not in this one", False))
         gaps.append(f"leaves out the {all_of(f['next_has'], names)}")
     if o := f.get("open"):
-        rows.append(_row(f"{cap(o['kind'])} of {us_date(o['date'])}", f"{money(o['amount']) + ' ' if o.get('amount') else ''}for more drones. It isn't in the report, "
+        rows.append(_row(link("order", o["date"], f"{cap(o['kind'])} of {us_date(o['date'])}"), f"{money(o['amount']) + ' ' if o.get('amount') else ''}for more drones. It isn't in the report, "
                          "and we don't know what was bought.", "unclear", o.get("basis")))
     return rows, gaps
 
@@ -559,7 +596,8 @@ def _order(a: dict, names: Names, named: bool) -> tuple[dict, dict]:
     if a.get("action"):
         text += f"{'' if new else '.'} The item was {a['action']}, with no vote."
     kind = "Price quote" if a["kind"] == "quote" else cap(a["kind"])
-    return _row(f"{kind} of {us_date(a['date'])}{', the same day' if a.get('same_day') else ''}", text, False if new else None, a.get("basis")), new
+    what = link("plan" if a["kind"] == "plan" else "order", a["date"], f"{kind} of {us_date(a['date'])}")
+    return _row(f"{what}{', the same day' if a.get('same_day') else ''}", text, False if new else None, a.get("basis")), new
 
 
 # --- on the website, and when ------------------------------------------------------
@@ -569,8 +607,8 @@ def off(n: int, before="before", after="after") -> str:
     return "the same day" if n == 0 else f"{abs(n)} day{'' if abs(n) == 1 else 's'} {after if n > 0 else before}"
 
 
-def dates(ds) -> str:
-    return series(map(us_date, ds))
+def copies(ds) -> str:
+    return series(link("copy", d) for d in ds)
 
 
 ON_PAGE, NOT_ON_PAGE = "on the page", "not on the page"
@@ -580,20 +618,20 @@ CHANNEL = {"agency_page": "the military equipment page", "website": "its website
 
 
 def report_posted(f: dict, names: Names) -> tuple[list[dict], list[str]]:
-    rows = [_row(f"Website, {us_date(f['as_of'])}", ON_PAGE if f["linked"] else NOT_ON_PAGE, f["linked"])]
+    rows = [_row(link("copy", f["as_of"], f"Website, {us_date(f['as_of'])}"), ON_PAGE if f["linked"] else NOT_ON_PAGE, f["linked"])]
     if "old_link" in f:
         rows.append(_row("Its old address", "still opens" if f["old_link"] else "no longer opens", f["old_link"]))
     if f.get("seen"):
         first, last = f["seen"][0], f["seen"][-1]
-        rows.append(_row("On it before", f"{us_date(first)}{f' to {us_date(last)}' if last != first else ''}, in saved copies"))
+        rows.append(_row("On it before", f"{link('copy', first)}{f' to {link('copy', last)}' if last != first else ''}, in saved copies"))
     if f.get("without"):
-        rows.append(_row("Not on it", f"{dates(f['without'])}, in saved copies"))
+        rows.append(_row("Not on it", f"{copies(f['without'])}, in saved copies"))
     if f.get("said"):
-        rows.append(_row("The agency says", f"posted {us_date(f['said'])}"))
+        rows.append(_row("The agency says", f"posted {link('public', f['said'])}"))
     if f.get("file_made"):
-        rows.append(_row("File made", us_date(f["file_made"])))
+        rows.append(_row("File made", link("file", f["file_made"])))
     if f.get("sent"):
-        rows.append(_row(f"Went to the {names.body}", us_date(f["sent"])))
+        rows.append(_row(f"Went to the {names.body}", link("vote", f["sent"], of="report")))
     return rows, [] if f["linked"] else ["no link on the page" if f.get("old_link") else "not on the website"]
 
 
@@ -604,14 +642,14 @@ def community_meeting(f: dict, names: Names) -> tuple[list[dict], list[str]]:
     elif f.get("none"):
         rows.append(_row("Meeting", "we found no record of one"))
     if council:
-        rows.append(_row(f"At the {names.body}", f"{us_date(council['on'])}, {IN_ONE_VOTE if council['consent'] else OWN_ITEM}",
+        rows.append(_row(f"At the {names.body}", f"{link('vote', council['on'], of='report')}, {IN_ONE_VOTE if council['consent'] else OWN_ITEM}",
                          None if f.get("none") else "unclear" if council["consent"] else True))
         if not f.get("none"):
             rows.append(_row("Report public", "we don't know when", "unclear"))
     if "on" not in f:
         return rows, gaps
     if f["kind"] == "council":
-        rows.append(_row("Meeting", f"the {names.body}'s own, {us_date(f['on'])}, {IN_ONE_VOTE if f['consent'] else OWN_ITEM}",
+        rows.append(_row("Meeting", f"the {names.body}'s own, {link('vote', f['on'], of='report')}, {IN_ONE_VOTE if f['consent'] else OWN_ITEM}",
                          "unclear" if f["consent"] else True))
     else:
         where = f"at {f['event']}" if f.get("event") else ""
@@ -619,22 +657,22 @@ def community_meeting(f: dict, names: Names) -> tuple[list[dict], list[str]]:
             where = f"at the {f['body']}"
         elif f.get("venue"):
             where += f"{', ' if where else 'at '}{f['venue']}"
-        rows.append(_row("Meeting", f"{us_date(f['on'])}, {where}", True))
+        rows.append(_row("Meeting", f"{link('held', f['on'])}, {where}", True))
     if odd(public):
         rows.append(told("Report public", public))
     elif f.get("not_by"):
-        rows.append(_row("Report public", f"not yet on {us_date(f['not_by'])}", False))
+        rows.append(_row("Report public", f"not yet on {link('copy', f['not_by'])}", False))
         gaps.append("held before the public could read the report")
     elif not public:
         rows.append(_row("Report public", "we don't know when", None if f["kind"] == "council" and not f["consent"] else "unclear"))
     elif public["days"] < 0:
-        rows.append(_row("Report public", f"by {us_date(public['on'])}, {off(-public['days'])} the meeting, and we don't know if it was sooner", "unclear"))
+        rows.append(_row("Report public", f"by {link('public', public['on'])}, {off(-public['days'])} the meeting, and we don't know if it was sooner", "unclear"))
     else:
         by = {"file_made": "file made ", "commission_copy": "commission's copy made ", "saved_copy": "on the page by ", "packet": "in the packet posted "}.get(public["how"], "")
-        rows.append(_row("Report public", f"{by}{us_date(public['on'])}, {off(-public['days'])} the meeting", public["days"] <= 30))
+        rows.append(_row("Report public", f"{by}{link('public', public['on'])}, {off(-public['days'])} the meeting", public["days"] <= 30))
         gaps += [f"held {public['days']} days after the report came out, not within 30"] if public["days"] > 30 else []
     if sent:
-        rows.append(_row(f"Went to the {names.body}", f"{us_date(sent['on'])}, {off(sent['days'])} the meeting" if sent["days"] else f"{us_date(sent['on'])}, the same day",
+        rows.append(_row(f"Went to the {names.body}", f"{link('vote', sent['on'], of='report')}, {off(sent['days']) + ' the meeting' if sent['days'] else 'the same day'}",
                          "unclear" if sent["days"] > 30 and not gaps and public and public.get("days", 0) >= 0 else None))
     if "announced" in f:
         if f["announced"]:
@@ -650,12 +688,12 @@ POSTED_HOW = {"agency_says": "The agency says", "saved_copy": "In a saved copy",
 
 
 def posted_30_days(f: dict, names: Names) -> tuple[list[dict], list[str]]:
-    rows = [_row("Hearing", us_date(f["hearing"]))]
+    rows = [_row("Hearing", link("vote", f["hearing"], of="policy"))]
     if f.get("no_policy"):
-        return [_row("Vote", us_date(f["hearing"])), _row("Draft policy", "none, only a purchase", False)], ["there was no draft policy to read"]
+        return [_row("Vote", link("vote", f["hearing"], of="buy")), _row("Draft policy", "none, only a purchase", False)], ["there was no draft policy to read"]
     best = next(p for p in f["posted"] if not p.get("older_text"))
     for p in f["posted"]:
-        text = f"{us_date(p['on'])}, {off(p['days'], 'after', 'ahead')}{', an older text' if p.get('older_text') else ''}{', without ' + p['without'] if p.get('without') else ''}"
+        text = f"{link('draft', p['on'], of=p['how'])}, {off(p['days'], 'after', 'ahead')}{', an older text' if p.get('older_text') else ''}{', without ' + p['without'] if p.get('without') else ''}"
         rows.append(_row(POSTED_HOW[p["how"]], text, p["days"] >= 30 if p is best else None))
     return rows, [f"posted {best['days']} days before the hearing, not 30"] if best["days"] < 30 else []
 
@@ -667,7 +705,7 @@ MEETING_TYPE = {"regular": "a regular meeting", "special": "a special meeting", 
 def regular_meeting(f: dict, names: Names) -> tuple[list[dict], list[str]]:
     rows = []
     for h in f["hearings"]:
-        text = f"{us_date(h['on'])}, at {MEETING_TYPE.get(h['type'], h['type'])}"
+        text = f"{link('vote', h['on'], of='policy')}, at {MEETING_TYPE.get(h['type'], h['type'])}"
         if "consent" in h:
             text += f", {IN_ONE_VOTE if h['consent'] else OWN_ITEM}"
         if h.get("speakers") is not None:
@@ -679,21 +717,23 @@ def regular_meeting(f: dict, names: Names) -> tuple[list[dict], list[str]]:
 
 def process_started(f: dict, names: Names) -> tuple[list[dict], list[str]]:
     ok, rows = f["sent"] <= "2022-05-01", []
-    rows.append(_row(f"Went to the {names.body}", us_date(f["sent"]) + (f", to set the {us_date(f['to_set_hearing'])} hearing" if f.get("to_set_hearing") else ""), ok))
+    rows.append(_row(f"Went to the {names.body}", link("vote", f["sent"]) + (f", to set the {link('vote', f['to_set_hearing'], us_date(f['to_set_hearing']) + ' hearing', 'policy')}" if f.get("to_set_hearing") else ""), ok))
     if f.get("posted"):
-        rows.append(_row("Draft posted", us_date(f["posted"]), True))
+        rows.append(_row("Draft posted", link("draft", f["posted"]), True))
     return rows, [] if ok else [f"reached the {names.body} {us_date(f['sent'])}, not by 5/1/2022"]
 
 
 def cease_use(f: dict, names: Names) -> tuple[list[dict], list[str]]:
-    return [_row(f"Went to the {names.body}", us_date(f["sent"])), _row("Approved", f"{us_date(f['approved'])}, {off(f['days'], after='later')}", True)], []
+    return [_row(f"Went to the {names.body}", link("vote", f["sent"])), _row("Approved", f"{link('vote', f['approved'], of='policy')}, {off(f['days'], after='later')}", True)], []
 
 
 def only_in_packet(f: dict, names: Names) -> tuple[list[dict], list[str]]:
     rows, missing = [], []
     for d in f.get("documents", []):
         what = f"Policy of {us_date(d['policy'])}" if "policy" in d else f"Report {'titled' if d.get('titled') else 'for'} {d.get('titled') or d['report']}"
-        rows.append(_row(what, f"in the papers for the {us_date(d['packet'])} meeting, not on the website as of {us_date(d['as_of'])}", False))
+        paper = link("policy", d["policy"], what) if "policy" in d else link("report", d["packet"], what)
+        rows.append(_row(paper, f"in the papers for the {link('vote', d['packet'], us_date(d['packet']) + ' meeting', 'policy' if 'policy' in d else 'report')}, "
+                         f"not on the website as of {link('copy', d['as_of'])}", False))
         missing.append(what[0].lower() + what[1:])
     if f.get("unlinked"):
         rows.append(_row(f"Older report{'s' if len(f['unlinked']) > 1 else ''}, {series(map(str, f['unlinked']))}", "still open at their old addresses, no link on the page"
@@ -712,7 +752,7 @@ EACH_YEAR = "once each calendar year"
 
 def nothing_that_year(f: dict, what: str) -> tuple[list[dict], list[str]]:
     """A year with no report or vote on file. absent: the search shows there was none."""
-    rows = [_row(f"The last {what}", us_date(f["last"]))] if f.get("last") else []
+    rows = [_row(f"The last {what}", link("vote", f["last"], of="report" if what == "report" else "renewal"))] if f.get("last") else []
     ok = False if f.get("absent") else None
     return [*rows, _row(f"In {f['none_in']}", f"none that we found, as of {us_date(f['as_of'])}", ok)], [f"no {what} in {f['none_in']}"] if f.get("absent") else []
 
@@ -721,7 +761,8 @@ def _in_time(f: dict, label: str, says: str, rule: str) -> tuple[list[dict], lis
     """Something due by a day, and when it came."""
     on_time = f["on"] <= f["due"]
     before = {"approval": "Policy approved", "report": "The report before it", "renewal": "The vote before it"}[f["since"]]
-    rows = [_row(before, us_date(f["last"])), _row("Due by", f"{us_date(f['due'])}, {rule}"), _row(label, says, on_time)]
+    last = {"approval": link("policy", f["last"]), "report": link("report", f["last"]), "renewal": link("vote", f["last"], of="renewal")}[f["since"]]
+    rows = [_row(before, last), _row("Due by", f"{us_date(f['due'])}, {rule}"), _row(label, says, on_time)]
     if f.get("skipped"):
         rows.append(_row("None in", series(f["skipped"])))
     return rows, [] if on_time else [f"none in {series(f['skipped'])}" if f.get("skipped") else f"{f['late']} day{'' if f['late'] == 1 else 's'} late"]
@@ -733,7 +774,7 @@ def on_time(f: dict, names: Names) -> tuple[list[dict], list[str]]:
         return [_row("On the agency's website", "yes"), _row(f"Went to the {names.body}", "we found no record of it", ok)], [f"didn't go to the {names.body}"] if f.get("absent") else []
     if "none_in" in f:
         return nothing_that_year(f, "report")
-    return _in_time(f, f"Went to the {names.body}", f"{us_date(f['on'])}, {f['days']} days after",
+    return _in_time(f, f"Went to the {names.body}", f"{link('vote', f['on'], of='report')}, {f['days']} days after",
                     "within a year of the approval" if f["since"] == "approval" else EACH_YEAR)
 
 
@@ -741,7 +782,7 @@ def renewal(f: dict, names: Names) -> tuple[list[dict], list[str]]:
     if "none_in" in f:
         return nothing_that_year(f, "vote")
     if f.get("instead") != "report":
-        return _in_time(f, "Voted to renew", f"{us_date(f['on'])}, {f['days']} days after, by {f['instrument'].replace('_', ' ')}", EACH_YEAR)
+        return _in_time(f, "Voted to renew", f"{link('vote', f['on'], of='renewal')}, {f['days']} days after, by {f['instrument'].replace('_', ' ')}", EACH_YEAR)
     rows = [_row("What was voted on", "the yearly report"), _row(f"Vote to renew the {f['law']}", "none", False)]
     if f.get("asks") == "continued_use":
         rows.append(_row("The staff report", "asks for the vote “for continued use” of the equipment"))
@@ -783,7 +824,7 @@ def _as_words(spec: dict, v, names: Names) -> str:
     if "each" in spec:
         return series(spec["each"].format(n=n, name=k) for k, n in v.items())
     if "day" in spec:
-        return (says or "{day}").format(day=us_date(v))
+        return (says or "{day}").format(day=link(spec["names"], v, of=spec.get("of", "")) if "names" in spec else us_date(v))
     if "models" in spec:
         return series(f"the {names.model(m)}" for m in v)
     if "model" in spec:
@@ -793,7 +834,8 @@ def _as_words(spec: dict, v, names: Names) -> str:
 
 def _fill(element: str, f: dict, names: Names) -> dict:
     """What a line's words can use besides its own fact: {body}, and any other fact of the finding."""
-    return {**{k: series(map(us_date, v)) if TYPED[element].get(k, {}).get("days") else v for k, v in f.items()}, "body": names.body}
+    day = lambda k: (lambda d: link(TYPED[element][k]["names"], d)) if "names" in TYPED[element][k] else us_date
+    return {**{k: series(map(day(k), v)) if TYPED[element].get(k, {}).get("days") else v for k, v in f.items()}, "body": names.body}
 
 
 def typed_lines(element: str, f: dict, names: Names, cites: list[dict] = ()) -> tuple[list[dict], list[str]]:
@@ -909,5 +951,6 @@ def worded(r: dict, names: Names) -> dict:
     said = lambda key: [{k: v for k, v in c.items() if k != "line"} for c in r.get("evidence", []) if c.get("line") == key]
     rows = [{**{k: v for k, v in x.items() if k != "key"}, **({"cites": c} if (c := said(x["key"])) else {})} if "key" in x else x for x in rows]
     rows = rows + [told(x["about"], x) for x in also]
-    gaps = gaps + [x["gap"] for x in also if "gap" in x]
+    rows = [linked(x, names.find, (r.get("subject") or {}).get("type") or "") for x in rows]
+    gaps = [unmarked(g) for g in gaps] + [x["gap"] for x in also if "gap" in x]
     return {**r, **({"rows": rows} if rows else {}), **({"gaps": gaps} if gaps and (r["outcome"] in SHORT) != (el in FLAGS) else {})}

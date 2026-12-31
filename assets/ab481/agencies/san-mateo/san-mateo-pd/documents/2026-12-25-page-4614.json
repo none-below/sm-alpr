@@ -29,9 +29,9 @@
         "list": "cut_off"
       },
       "also": [
-        {"about": "The page says", "text": "the policy was adopted on 5/2/2022"},
-        {"about": "The file it linked before", "text": "stops at the same place"},
-        {"about": "The full approved text", "text": "is in the City's law library, which the page doesn't link"}
+        {"about": "The page says", "text": "the policy was adopted on 5/2/2022", "source": "2026-12-25-page-4614"},
+        {"about": "The file it linked before", "text": "stops at the same place", "source": "2023-03-09-policy-file-87368", "page": 15},
+        {"about": "The full approved text", "text": "is in the City's law library, which the page doesn't link", "source": "2022-05-02-ordinance-2022-5", "page": 3}
       ],
       "evidence": [
         {"quote": "which was adopted by the City Council on May 2, 2022"},
@@ -46,7 +46,7 @@
       "outcome": "partial",
       "facts": {"where": "unvoted_policy", "approved_policy": "missing", "page": "general"},
       "also": [
-        {"about": "The page on 12/21/2026", "text": "no section on complaints"},
+        {"about": "The page on 12/21/2026", "text": "no section on complaints", "source": "2026-12-21-page-4614"},
         {
           "about": "Older saved copies",
           "text": "an officer to contact in 3/2022, 3/2023 and 2/2026, no one in 11/2023 and 11/2024"

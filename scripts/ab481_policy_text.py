@@ -343,13 +343,6 @@ def comparisons(key: str, rec: dict, root: Path = store.AB481) -> dict[str, dict
     sources, versions = {s["id"]: s for s in rec["sources"]}, {v["id"]: v for v in rec.get("policy_versions", [])}
     dated = lambda c: fnd.last_day(sources[c["source"]].get("date") or "0000")
 
-    def document(v: dict, part: str | None) -> dict:
-        """The page to open: where the compared text starts, else the newest copy's first page on file."""
-        if where := v.get("text"):
-            return {"source": where["source"], "page": where["pages"][-1 if part == "equipment_list" else 0][0]}
-        newest = max(map(dated, v["sources"]))
-        return min((c for c in v["sources"] if dated(c) == newest), key=lambda c: c.get("page") or 0)
-
     out = {}
     for v in fnd.without_vote(rec):
         seen = max([v["date"], *map(dated, v["sources"])])
@@ -358,7 +351,7 @@ def comparisons(key: str, rec: dict, root: Path = store.AB481) -> dict[str, dict
             continue
         old = versions[voted[-1]["policy_version"]]
         part = next((x["text"]["only"] for x in (old, v) if x.get("text", {}).get("only")), None)
-        a, b = document(old, part), document(v, part)
+        a, b = fnd.policy_page(old, rec, part), fnd.policy_page(v, rec, part)
         out[v["id"]] = {"policy_version": old["id"], "adopted": voted[-1]["adopted"],
                         "approved": {k: a[k] for k in ("source", "page") if k in a}, "posted": {k: b[k] for k in ("source", "page") if k in b}}
         if old.get("text") and v.get("text"):

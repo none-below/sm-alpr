@@ -324,6 +324,11 @@ follows, and one edit rewords every agency. Nothing in the store has a sentence 
 - **An oddity is still a fact.** When no value fits, the fact's value is the text: `{"text": "six. The contract doesn't say which models.",
   "right": "unclear"}`. `right` is `true`, `false` or `"unclear"`, and `gap` names what is missing. A line that is about nothing on the list goes in
   `also`. Text can't follow a new document, so `MOST_TYPED` in `tests/test_ab481_findings.py` counts these.
+- **What a line names is a link.** A policy, vote, report, contract or saved web page in a line opens its document. In
+  `ab481_wording.py`, `link(kind, day, words)` marks the words with what they name, and `finder()` in `ab481_findings.py` looks it
+  up in the record on every build: the policy at the page that lists the model, the minutes at the item (`minutes_page` on the
+  meeting's item, so fill that in). With nothing on file for that day, the words stay plain. In `wording.json`, `names` does the same for a
+  day. A line in `also` or `differs` gives its document itself: `{"about": "Newsletter of 7/25/2024", "text": "...", "source": "...", "page": 1}`.
 - The checker compares each status with its table: a `met` with a wrong row, or a `partial` with nothing right, is an error.
 
 **One agency's record can answer another's.** A report that lists a neighbor's drones is compared with

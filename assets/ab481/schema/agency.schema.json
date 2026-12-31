@@ -831,7 +831,9 @@
           "about": {"type": "string", "maxLength": 40},
           "text": {"type": "string", "maxLength": 160},
           "right": {"enum": [true, false, "unclear"], "description": "Whether this is what the law asks for. Leave out for a point that only helps to read the rest."},
-          "gap": {"type": "string", "maxLength": 60, "description": "With right: false, a few words that name what's missing."}
+          "gap": {"type": "string", "maxLength": 60, "description": "With right: false, a few words that name what's missing."},
+          "source": {"$ref": "#/$defs/id", "description": "The document the line is about. Its label opens it."},
+          "page": {"type": ["string", "integer"]}
         }
       }
     },

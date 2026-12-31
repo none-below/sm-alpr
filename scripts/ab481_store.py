@@ -705,6 +705,8 @@ def check_agency(
             c.err(f"{w}: {problem}")
 
         cites(r.get("evidence"), w)
+        for ln in r.get("rows", []):
+            cites(ln.get("links"), f"{w}: {ln['label']}")
         refs(r.get("searches"), "searches", w)
         if r["element"] == "policy_posted":
             refs(r.get("facts", {}).get("lists"), "policy_versions", w)
