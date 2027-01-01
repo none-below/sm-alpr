@@ -1,0 +1,152 @@
+{
+  "url": "https://www.kxan.com/news/local/austin/flock-will-no-longer-keep-records-indefinitely-heres-whats-changing/",
+  "source_domain": "kxan.com",
+  "tier": 2,
+  "stance": "unknown",
+  "title": "Flock will no longer keep records indefinitely. Here\u2019s what\u2019s changing",
+  "byline": "Victoria Quevedo",
+  "published_at": "2026-12-30T17:39:49+00:00",
+  "fetched_at": "2026-12-31T18:42:19Z",
+  "discovered_by": "rss:kxan.com",
+  "scanner_verdict": "REVIEW REQUIRED \u2014 214 pts, HIGH/CRITICAL findings",
+  "scanner_score": 214,
+  "content_hash": "3d0423f946bd42ce4feb223e6ce1f51150d936e2f3c45946baf7596be2bbbff1",
+  "paths": {
+    "html": "assets/articles/kxan.com/news-local-austin-flock-will-no-longer-keep-records-indefinitely-heres-whats-cha_7f6959ae.html",
+    "meta": "assets/articles/kxan.com/news-local-austin-flock-will-no-longer-keep-records-indefinitely-heres-whats-cha_7f6959ae.meta.json",
+    "txt": "assets/articles/kxan.com/news-local-austin-flock-will-no-longer-keep-records-indefinitely-heres-whats-cha_7f6959ae.txt"
+  },
+  "wayback_url": null,
+  "wayback_timestamp": null,
+  "wayback_source": "submit-failed",
+  "pdf_status": "skipped-curl-fallback",
+  "tags": [
+    "genre:explainer",
+    "policy:audit",
+    "policy:retention",
+    "vendor:flock"
+  ],
+  "agencies": [
+    "d4637ecc-7773-5a1c-b251-5d4e3dc2ff58",
+    "e8c47b49-e42f-5119-b523-fbbfc7584532",
+    "f77f3cb5-93ee-52fb-9f54-223682704d1d",
+    "8020a5ed-a254-5ff7-b195-d0f086713829",
+    "6a4187fd-6b1a-5bc9-acfb-ca201fc7204d",
+    "7b319204-ffb0-599e-a761-81ff620a64da",
+    "aa2e2377-6673-5ec7-87c8-4382878c8b1f",
+    "b1ecb767-0326-5d4c-9937-1a3981a4883e",
+    "2fdfae2f-3c24-53dc-b974-ef8abc0b4e35",
+    "83a0fd53-3083-5278-baed-f1f4d76a8003"
+  ],
+  "agency_candidates": [
+    {
+      "agency_id": "d4637ecc-7773-5a1c-b251-5d4e3dc2ff58",
+      "display_name": "Austin Police Department",
+      "state": "TX",
+      "score": 47.7,
+      "matched_forms": [
+        "Austin"
+      ]
+    },
+    {
+      "agency_id": "e8c47b49-e42f-5119-b523-fbbfc7584532",
+      "display_name": "St. Edward's University (TX)",
+      "state": "TX",
+      "score": 47.7,
+      "matched_forms": [
+        "Austin"
+      ]
+    },
+    {
+      "agency_id": "f77f3cb5-93ee-52fb-9f54-223682704d1d",
+      "display_name": "TX Alcoholic Beverage Commission (TABC)",
+      "state": "TX",
+      "score": 47.7,
+      "matched_forms": [
+        "Austin"
+      ]
+    },
+    {
+      "agency_id": "8020a5ed-a254-5ff7-b195-d0f086713829",
+      "display_name": "Texas Department of Transportation",
+      "state": "TX",
+      "score": 47.7,
+      "matched_forms": [
+        "Austin"
+      ]
+    },
+    {
+      "agency_id": "6a4187fd-6b1a-5bc9-acfb-ca201fc7204d",
+      "display_name": "Texas Parks & Wildlife Department",
+      "state": "TX",
+      "score": 47.7,
+      "matched_forms": [
+        "Austin"
+      ]
+    },
+    {
+      "agency_id": "7b319204-ffb0-599e-a761-81ff620a64da",
+      "display_name": "Georgetown TX PD",
+      "state": "TX",
+      "score": 6.633,
+      "matched_forms": [
+        "Georgetown Police"
+      ]
+    },
+    {
+      "agency_id": "aa2e2377-6673-5ec7-87c8-4382878c8b1f",
+      "display_name": "Georgetown DE PD",
+      "state": "DE",
+      "score": 5.133,
+      "matched_forms": [
+        "Georgetown Police"
+      ]
+    },
+    {
+      "agency_id": "b1ecb767-0326-5d4c-9937-1a3981a4883e",
+      "display_name": "Georgetown IL PD",
+      "state": "IL",
+      "score": 5.133,
+      "matched_forms": [
+        "Georgetown Police"
+      ]
+    },
+    {
+      "agency_id": "2fdfae2f-3c24-53dc-b974-ef8abc0b4e35",
+      "display_name": "Georgetown IN PD",
+      "state": "IN",
+      "score": 5.133,
+      "matched_forms": [
+        "Georgetown Police"
+      ]
+    },
+    {
+      "agency_id": "83a0fd53-3083-5278-baed-f1f4d76a8003",
+      "display_name": "Georgetown KY PD",
+      "state": "KY",
+      "score": 5.133,
+      "matched_forms": [
+        "Georgetown Police"
+      ]
+    }
+  ],
+  "primary_subject_agency_ids": [],
+  "summary": "Flock announced it will no longer retain LPR search and video audit logs indefinitely, implementing a two-year retention period starting Feb. 1, 2027, with logs predating Feb. 1, 2025 to be purged. Flock said the change responds to evolving state legal requirements such as Virginia's two-year retention cap, while agencies can export older logs via a Bulk Audit Export tool.",
+  "key_quotes": [
+    {
+      "quote": "Audit logs predating February 1, 2025, will be permanently purged on February 1, 2027, and on a rolling basis thereafter.",
+      "paragraph_idx": 1
+    },
+    {
+      "quote": "This update is in response to evolving legal requirements governing audit log retention across multiple states. Virginia, for example, requires all LPR vendors serving law enforcement agencies to adhere to a strict two-year retention limit, with limited statutory exceptions.",
+      "paragraph_idx": 5
+    },
+    {
+      "quote": "When it comes to Flock, it is a fingerprint of your entire life. They can see over time where you go to church, where you live, the doctor you go to, who you hang out with",
+      "paragraph_idx": 7
+    }
+  ],
+  "curation_status": "enriched",
+  "curated_at": "2026-12-31T18:46:51Z",
+  "article_id": "art_7f6959ae4132"
+}
