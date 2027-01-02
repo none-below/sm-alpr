@@ -433,9 +433,10 @@ jobs:
 
       - name: Commit OCR sidecars
         if: needs.validate.outputs.have-new-sidecars == 'true'
-        # A GITHUB_TOKEN push starts no CI run, so the required `validate`
-        # check would be missing on the new HEAD and the PR would stay
-        # BLOCKED. Re-dispatching CI does not help: GitHub ignores
+        # CI does not run by itself after a GITHUB_TOKEN push (GitHub queues
+        # the run but holds it for approval), so the required `validate` check
+        # would be missing on the new HEAD and the PR would stay BLOCKED. The
+        # held run is optional. Re-dispatching CI does not help: GitHub ignores
         # workflow_dispatch checks for required status checks. Instead this
         # step reports `validate` on the new commit itself. That is accurate
         # because validate generates the sidecars before it builds and tests,
