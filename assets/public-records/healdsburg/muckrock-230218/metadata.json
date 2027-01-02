@@ -10,10 +10,12 @@
     "submitted": "2026-12-21",
     "due": "2026-12-31"
   },
-  "overdue": [],
-  "captured_at_utc": "2026-12-25T07:53:07Z",
-  "api_sha256": "0417df38b7147442174ab504d7744fede7a4976fa8eaa4c8c32c786b1488fc41",
-  "thread_sha256": "ac925705703e0147ccd04a393bb7cb6f9c87f9286a72b2da767fea85e8b81b39",
+  "overdue": [
+    "due"
+  ],
+  "captured_at_utc": "2027-01-02T05:45:55Z",
+  "api_sha256": "02a367a568b78264e4bfccb890477b900bb15e51f953c13c0e9d88670ef606fb",
+  "thread_sha256": "14e5bcb56efc18cb7ff5c8e926083d59ae3f7290c52e6a0568c057786ae019f6",
   "redactions": [
     "requester surname (first sender's full name reduced to first name)",
     "MuckRock upload links",
@@ -25,6 +27,14 @@
       "from": "Brian",
       "datetime": "2026-12-21T04:24:37.387525-05:00",
       "subject": "California Public Records Act Request: Flock ALPR audit logs (time-sensitive: Flock deletes pre-2025 logs on January 1, 2027) (Healdsburg Police Department)",
+      "channel": null,
+      "attachments": []
+    },
+    {
+      "id": "comm-2508000",
+      "from": "Muckrock Staff",
+      "datetime": "2026-12-31T01:35:32.754640-05:00",
+      "subject": "RE: California Public Records Act Request: Flock ALPR audit logs (time-sensitive: Flock deletes pre-2025 logs on January 1, 2027) (Healdsburg Police Department)",
       "channel": null,
       "attachments": []
     }

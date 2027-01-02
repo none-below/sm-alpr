@@ -1,0 +1,322 @@
+--- page 1 ---
+Flock ALPR audit logs (time-sensitive: Flock deletes pre-2025 logs on
+January 1, 2027) (Palo Alto Police Department)
+MuckRock request #230160 · Palo Alto Police Department · Agency tracking # R002747-122326
+Status: Processing · Submitted: 2026-12-21 · Due: 2026-12-31 · Completed: 2026-12-30
+Source: https://www.muckrock.com/foi/palo-alto-170/flock-alpr-audit-logs-time-sensitive-flock-
+deletes-pre-2025-logs-on-january-1-2027-palo-alto-police-department-230160/
+Captured 2027-01-02T05:44:46Z from MuckRock's api_v2 (raw response sha256
+835fd3f2f0ba55a6adb35c85f6362bd9804ea05b10a02c28fcc88d1f86393c74). Communication text is
+extracted verbatim. Redacted: requester surname (first sender's full name reduced to first
+name); MuckRock upload links; MuckRock request routing addresses.
+From: Brian — 2026-12-21T04:24:33.347975-05:00
+Subject: California Public Records Act Request: Flock ALPR audit logs (time-sensitive: Flock
+deletes pre-2025 logs on January 1, 2027) (Palo Alto Police Department)
+To Whom It May Concern:
+Pursuant to the California Public Records Act, I hereby request the following records:
+1. The Flock Network Audit for the agency's Flock organization: the log of searches, by
+users of any agency, that included the agency's Flock cameras, from January 1, 2017 (or
+the date the agency's Flock account began, if later) to the date of your search.
+2. The Flock Audit for the agency's Flock organization: the log of searches run by the
+agency's own users, for the same period.
+3. The Flock event log for the agency's Flock organization: the log of changes to the
+account (for example, users added or removed, roles changed, and network sharing added or
+removed), for the same period.
+4. The Flock video audit log for the agency's Flock organization: the log of access to
+video from the agency's Flock cameras (for example, live views, recorded footage viewed or
+downloaded, and video searches), by users of any agency, for the same period. If the
+agency has no Flock video cameras or video products, please say so.
+This request includes every Flock organization the agency administers, including any it
+operates for a contract city. An agency with no Flock cameras of its own can still have
+Flock accounts whose users search other agencies' cameras, so items 2 and 3 apply even if
+item 1 has no entries. Each log is an export the agency can make through its own Flock
+Safety account; no request to Flock's staff is needed.
+Please produce each in the electronic format the export produces (CSV or XLSX), with every
+column it contains. For the search logs these include, for example, ID, Name, Org Name,
+Total Networks Searched, Total Devices Searched, Time Frame, License Plate, Reason, Case
+#, Filters, Search Time, Search Type, Text Prompt and Moderation; for the event log,
+Timestamp, User, Event Type, Entity Type, Entity Details and Event Id. One file per month
+is fine. If the agency withholds a column or value, please identify the legal authority
+for each and produce the rest. Months the agency has already released in this format under
+an earlier request need not be produced again; please say which months those are.
+This request is time-sensitive. On December 16, 2026, Flock Safety announced that starting
+January 1, 2027 it will keep LPR search and video audit logs for two years instead of
+indefinitely, and that "Audit logs dated before January 1, 2025, will be permanently
+deleted from Flock's platform on January 1, 2027." After that, logs are deleted as they
+pass two years old. Flock says it "has made bulk audit export tools available within the
+platform" so agencies can keep older logs. (https://www.flocksafety.com/blog/updating-lpr-
+and-video-audit-log-retention)
+So that the records this request covers still exist when they are produced, I ask that the
+agency export all four logs for its full history and keep the files in its own records
+
+--- page 2 ---
+before January 1, 2027, whatever the production schedule. Flock's announcement does not
+say whether the event log is affected, so please export it too. Civil Code § 1798.90.52(a)
+provides that an ALPR operator that "accesses or provides access to ALPR information"
+shall "Maintain a record of that access," including the date and time, the plate or other
+data used to query, the username and the person's organization, and the purpose. Once
+Flock deletes its copy, the agency's own export may be the only such record left.
+Notes on the export, based on Flock's announcement and on exports other California
+agencies have released (menu names in your account may differ):
+- Flock keeps separate logs per organization: the Audit (your users' searches), the
+Network Audit (searches by any agency that included your cameras), the event log (account
+changes) and, if the agency has Flock video, the video audit log. Released search-log
+files are usually named "<Organization>-Audit" and "<Organization>-Network-Audit". Please
+export all of them. Flock's announcement does not say whether its bulk tool includes the
+Network Audit or the event log.
+- Export the native CSV or XLSX file. A printout or PDF loses data.
+- Start with the oldest months (before January 1, 2025), which are deleted first. Many
+agencies export one month per file; a month of Network Audit can run to hundreds of
+thousands of rows.
+- If the export tool does not reach the oldest months, the Network Audit, the event log or
+the video audit log, the agency's Flock account representative can say how to get them
+before January 1.
+If the agency extends the time to respond or produces on a rolling basis, please provide
+the estimated date and time when the records will be made available, as Government Code §
+7922.535(a) provides.
+The requested documents will be made available to the general public, and this request is
+not being made for commercial purposes.
+In the event that there are fees, I would be grateful if you would inform me of the total
+charges in advance of fulfilling my request. I would prefer the request filled
+electronically, by e-mail attachment if available or CD-ROM if not.
+Thank you in advance for your anticipated cooperation in this matter. I look forward to
+receiving your response to this request within 10 calendar days, as the statute requires.
+Sincerely,
+Brian
+From: Palo Alto Police Department — 2026-12-23T21:41:35.615767-05:00
+Subject: Public Records Request :: R002747-122326
+"Dear Brian:
+Thank you for your interest in Public Records retained by the Palo Alto Police Department.
+Your request has been received and is being processed in accordance with California
+Government Code Sections 6260, et al., the California Public Records Act. Your request was
+received in this office on 12/23/2026 and given the reference number R002747-122326 for
+tracking purposes.
+Records Requested: To Whom It May Concern:
+Pursuant to the California Public Records Act, I hereby request the following records:
+1. The Flock Network Audit for the agency's Flock organization: the log of searches, by
+users of any agency, that included the agency's Flock cameras, from January 1, 2017 (or
+the date the agency's Flock account began, if later) to the date of your search.
+2. The Flock Audit for the agency's Flock organization: the log of searches run by the
+
+--- page 3 ---
+agency's own users, for the same period.
+3. The Flock event log for the agency's Flock organization: the log of changes to the
+account (for example, users added or removed, roles changed, and network sharing added or
+removed), for the same period.
+4. The Flock video audit log for the agency's Flock organization: the log of access to
+video from the agency's Flock cameras (for example, live views, recorded footage viewed or
+downloaded, and video searches), by users of any agency, for the same period. If the
+agency has no Flock video cameras or video products, please say so.
+This request includes every Flock organization the agency administers, including any it
+operates for a contract city. An agency with no Flock cameras of its own can still have
+Flock accounts whose users search other agencies' cameras, so items 2 and 3 apply even if
+item 1 has no entries. Each log is an export the agency can make through its own Flock
+Safety account; no request to Flock's staff is needed.
+Please produce each in the electronic format the export produces (CSV or XLSX), with every
+column it contains. For the search logs these include, for example, ID, Name, Org Name,
+Total Networks Searched, Total Devices Searched, Time Frame, License Plate, Reason, Case
+#, Filters, Search Time, Search Type, Text Prompt and Moderation; for the event log,
+Timestamp, User, Event Type, Entity Type, Entity Details and Event Id. One file per month
+is fine. If the agency withholds a column or value, please identify the legal authority
+for each and produce the rest. Months the agency has already released in this format under
+an earlier request need not be produced again; please say which months those are.
+This request is time-sensitive. On December 16, 2026, Flock Safety announced that starting
+January 1, 2027 it will keep LPR search and video audit logs for two years instead of
+indefinitely, and that "Audit logs dated before January 1, 2025, will be permanently
+deleted from Flock's platform on January 1, 2027." After that, logs are deleted as they
+pass two years old. Flock says it "has made bulk audit export tools available within the
+platform" so agencies can keep older logs. (https://www.flocksafety.com/blog/updating-lpr-
+and-video-audit-log-retention)
+So that the records this request covers still exist when they are produced, I ask that the
+agency export all four logs for its full history and keep the files in its own records
+before January 1, 2027, whatever the production schedule. Flock's announcement does not
+say whether the event log is affected, so please export it too. Civil Code § 1798.90.52(a)
+provides that an ALPR operator that "accesses or provides access to ALPR information"
+shall "Maintain a record of that access," including the date and time, the plate or other
+data used to query, the username and the person's organization, and the purpose. Once
+Flock deletes its copy, the agency's own export may be the only such record left.
+Notes on the export, based on Flock's announcement and on exports other California
+agencies have released (menu names in your account may differ):
+- Flock keeps separate logs per organization: the Audit (your users' searches), the
+Network Audit (searches by any agency that included your cameras), the event log (account
+changes) and, if the agency has Flock video, the video audit log. Released search-log
+files are usually named "-Audit" and "-Network-Audit". Please export all of them. Flock's
+announcement does not say whether its bulk tool includes the Network Audit or the event
+log.
+- Export the native CSV or XLSX file. A printout or PDF loses data.
+- Start with the oldest months (before January 1, 2025), which are deleted first. Many
+agencies export one month per file; a month of Network Audit can run to hundreds of
+thousands of rows.
+- If the export tool does not reach the oldest months, the Network Audit, the event log or
+the video audit log, the agency's Flock account representative can say how to get them
+before January 1.
+If the agency extends the time to respond or produces on a rolling basis, please provide
+the estimated date and time when the records will be made available, as Government Code §
+
+--- page 4 ---
+7922.535(a) provides.
+The requested documents will be made available to the general public, and this request is
+not being made for commercial purposes.
+In the event that there are fees, I would be grateful if you would inform me of the total
+charges in advance of fulfilling my request. I would prefer the request filled
+electronically, by e-mail attachment if available or CD-ROM if not.
+Thank you in advance for your anticipated cooperation in this matter. I look forward to
+receiving your response to this request within 10 calendar days, as the statute requires.
+Sincerely,
+Brian
+Upload documents directly: [MuckRock upload link removed]
+Your request will be forwarded to the relevant department(s) to locate the information you
+seek and to determine the volume and any costs associated with satisfying your request.
+You will be contacted about the availability and/or provided with copies of the records in
+question.
+PLEASE NOTE: The California Public Records Act, CPRA does not require a governmental body
+to create new information, to do legal research, or to answer questions.
+You can monitor the progress of your request at the link below and you'll receive an email
+when your request has been completed.
+Again, thank you for using the Public Records Center.
+Palo Alto Police Department"
+From: Palo Alto Police Department — 2026-12-30T18:12:25.328172-05:00
+Subject: [Palo Alto Police Department Records Center] Public Records Request :: R002747-122326
+--- Please respond above this line ---
+RE: PUBLIC RECORDS REQUEST of December 23, 2026., Reference # R002747-122326.
+Dear Brian,
+The Palo Alto Police Department received a public information request from you on December
+23, 2026. Your request mentioned: "To Whom It May Concern:
+Pursuant to the California Public Records Act, I hereby request the following records:
+1. The Flock Network Audit for the agency's Flock organization: the log of searches, by
+users of any agency, that included the agency's Flock cameras, from January 1, 2017 (or
+the date the agency's Flock account began, if later) to the date of your search.
+2. The Flock Audit for the agency's Flock organization: the log of searches run by the
+agency's own users, for the same period.
+3. The Flock event log for the agency's Flock organization: the log of changes to the
+account (for example, users added or removed, roles changed, and network sharing added or
+removed), for the same period.
+4. The Flock video audit log for the agency's Flock organization: the log of access to
+video from the agency's Flock cameras (for example, live views, recorded footage viewed or
+downloaded, and video searches), by users of any agency, for the same period. If the
+agency has no Flock video cameras or video products, please say so.
+This request includes every Flock organization the agency administers, including any it
+operates for a contract city. An agency with no Flock cameras of its own can still have
+Flock accounts whose users search other agencies' cameras, so items 2 and 3 apply even if
+item 1 has no entries. Each log is an export the agency can make through its own Flock
+
+--- page 5 ---
+Safety account; no request to Flock's staff is needed.
+Please produce each in the electronic format the export produces (CSV or XLSX), with every
+column it contains. For the search logs these include, for example, ID, Name, Org Name,
+Total Networks Searched, Total Devices Searched, Time Frame, License Plate, Reason, Case
+#, Filters, Search Time, Search Type, Text Prompt and Moderation; for the event log,
+Timestamp, User, Event Type, Entity Type, Entity Details and Event Id. One file per month
+is fine. If the agency withholds a column or value, please identify the legal authority
+for each and produce the rest. Months the agency has already released in this format under
+an earlier request need not be produced again; please say which months those are.
+This request is time-sensitive. On December 16, 2026, Flock Safety announced that starting
+January 1, 2027 it will keep LPR search and video audit logs for two years instead of
+indefinitely, and that "Audit logs dated before January 1, 2025, will be permanently
+deleted from Flock's platform on January 1, 2027." After that, logs are deleted as they
+pass two years old. Flock says it "has made bulk audit export tools available within the
+platform" so agencies can keep older logs. (https://www.flocksafety.com/blog/updating-lpr-
+and-video-audit-log-retention)
+So that the records this request covers still exist when they are produced, I ask that the
+agency export all four logs for its full history and keep the files in its own records
+before January 1, 2027, whatever the production schedule. Flock's announcement does not
+say whether the event log is affected, so please export it too. Civil Code § 1798.90.52(a)
+provides that an ALPR operator that "accesses or provides access to ALPR information"
+shall "Maintain a record of that access," including the date and time, the plate or other
+data used to query, the username and the person's organization, and the purpose. Once
+Flock deletes its copy, the agency's own export may be the only such record left.
+Notes on the export, based on Flock's announcement and on exports other California
+agencies have released (menu names in your account may differ):
+- Flock keeps separate logs per organization: the Audit (your users' searches), the
+Network Audit (searches by any agency that included your cameras), the event log (account
+changes) and, if the agency has Flock video, the video audit log. Released search-log
+files are usually named " -Audit" and " -Network-Audit". Please export all of them.
+Flock's announcement does not say whether its bulk tool includes the Network Audit or the
+event log.
+- Export the native CSV or XLSX file. A printout or PDF loses data.
+- Start with the oldest months (before January 1, 2025), which are deleted first. Many
+agencies export one month per file; a month of Network Audit can run to hundreds of
+thousands of rows.
+- If the export tool does not reach the oldest months, the Network Audit, the event log or
+the video audit log, the agency's Flock account representative can say how to get them
+before January 1.
+If the agency extends the time to respond or produces on a rolling basis, please provide
+the estimated date and time when the records will be made available, as Government Code §
+7922.535(a) provides.
+The requested documents will be made available to the general public, and this request is
+not being made for commercial purposes.
+In the event that there are fees, I would be grateful if you would inform me of the total
+charges in advance of fulfilling my request. I would prefer the request filled
+electronically, by e-mail attachment if available or CD-ROM if not.
+Thank you in advance for your anticipated cooperation in this matter. I look forward to
+receiving your response to this request within 10 calendar days, as the statute requires.
+Sincerely,
+Brian
+
+--- page 6 ---
+Upload documents directly: [MuckRock upload link removed]
+The Palo Alto Police Department has reviewed your request and has determined that the
+records requested are exempt from disclosure under CPRA for the following reasons:
+The Department’s publicly available Flock audit logs can be accessed through the Automated
+License Plate Recognition (ALPR) webpage Per HERE. City of Gilroy v. Superior Ct. (2026)
+19 Cal. 5th 38, 63, the California Public Records Act does not impose a retention
+obligation.
+If you have any questions, please contact us in the Records Center. Thank you for your
+attention.
+Thank you,
+Nicole Calderon
+Palo Alto Police Department
+Records
+From: Brian — 2027-01-02T00:42:25.404842-05:00
+Subject: RE: California Public Records Act Request #R002747-122326
+Dear Nicole Calderon,
+Thank you for the December 30 response on R002747-122326. It points me to the audit logs
+on the City's ALPR page and says the records I asked for are exempt. The posted logs don't
+answer the request, and some of the records will be gone on February 1 unless the
+Department saves them.
+What is still missing
+My request has four items. The posted logs relate to the first two, the Network Audit and
+the Department's own Audit. The response doesn't mention the event log (item 3) or the
+video audit log (item 4).
+The posted logs are also incomplete. The Chief's April 2026 statement calls them
+"partially redacted," and they leave out columns that Flock's export includes. The count
+on the Department's Flock portal is not the full log either. On July 31, 2026 it showed
+499 searches in the last 30 days. The Network Audit released by Santa Rosa PD lists 1,676
+searches by Palo Alto users in the same 30 days.
+If the Department considers the posted logs a complete copy of its Audit, then releasing
+the full export should take very little work, because everything in it is already public.
+If they are not a complete copy, please tell me what was left out and why.
+The response doesn't name an exemption. Government Code § 7922.000 says an agency "shall
+justify withholding any record by demonstrating that the record in question is exempt
+under express provisions of this division," or that the public interest in withholding it
+clearly outweighs the public interest in disclosure.
+1. Please send the event log.
+2. Please send the video audit log, or tell me the Department has no Flock video products.
+3. Please send the full Audit and Network Audit in the CSV or XLSX format Flock exports,
+with every column.
+4. For anything withheld, including each missing column, please name the exemption.
+Keeping the logs
+Flock now says audit logs from before February 1, 2025 will be permanently purged on
+February 1, 2027: https://www.flocksafety.com/blog/updating-lpr-and-video-audit-log-
+retention
+The response cites City of Gilroy v. Superior Court for the point that the Public Records
+Act does not impose a retention obligation. My request relied on a different law. Civil
+Code § 1798.90.52(a) says an ALPR operator that accesses or provides access to ALPR
+
+--- page 7 ---
+information shall "Maintain a record of that access." Gilroy does not discuss that
+statute. It does say that "statutes other than the CPRA already create preservation
+duties," and it lists Government Code § 34090 among the "other retention statutes." Under
+§ 34090, a city needs a council resolution and the city attorney's written consent to
+destroy records, and the section "does not authorize the destruction of" any "Records
+required to be kept by statute."
+The Department's own Flock portal says "All system access requires a valid reason and is
+stored indefinitely."
+5. Before February 1, 2027, please export all four logs from the Department's Flock
+account, back to the start of the account, and save the files. Please start with the
+oldest months.
+6. Please confirm by January 15 whether the Department will do this. If it already has its
+own copies, please tell me which logs and months they cover.
+7. If any of these logs will not be kept, please send the council resolution and the city
+attorney's written consent that allow them to be destroyed.
+Thank you.

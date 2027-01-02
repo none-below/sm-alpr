@@ -10,10 +10,12 @@
     "submitted": "2026-12-21",
     "due": "2026-12-31"
   },
-  "overdue": [],
-  "captured_at_utc": "2026-12-25T07:53:29Z",
-  "api_sha256": "65441127b1308e809b4f61682174de3dd17903b1498766c45c5dd7dada1bbcdd",
-  "thread_sha256": "a92fdbf0d223ffc6b2e54e857a03d12c79a76d43380bdf4c91733d184d330bf7",
+  "overdue": [
+    "due"
+  ],
+  "captured_at_utc": "2027-01-02T05:46:06Z",
+  "api_sha256": "a5a5f41931a9e205ee7745ffb47c4dc06e721b74d4a79513215b193dc787b117",
+  "thread_sha256": "acca40f1c4395ef2f37bdac3f4426525919d4ed08ea1d39dc6297c099e6a7618",
   "redactions": [
     "requester surname (first sender's full name reduced to first name)",
     "MuckRock upload links",
@@ -25,6 +27,14 @@
       "from": "Brian",
       "datetime": "2026-12-21T04:24:37.947893-05:00",
       "subject": "California Public Records Act Request: Flock ALPR audit logs (time-sensitive: Flock deletes pre-2025 logs on January 1, 2027) (Calistoga Police Department)",
+      "channel": null,
+      "attachments": []
+    },
+    {
+      "id": "comm-2507994",
+      "from": "Muckrock Staff",
+      "datetime": "2026-12-31T01:34:21.766126-05:00",
+      "subject": "RE: California Public Records Act Request: Flock ALPR audit logs (time-sensitive: Flock deletes pre-2025 logs on January 1, 2027) (Calistoga Police Department)",
       "channel": null,
       "attachments": []
     }

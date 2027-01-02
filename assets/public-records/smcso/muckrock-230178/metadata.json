@@ -10,10 +10,12 @@
     "submitted": "2026-12-21",
     "due": "2026-12-31"
   },
-  "overdue": [],
-  "captured_at_utc": "2026-12-25T07:51:50Z",
-  "api_sha256": "69cf0feb1bb300d7cb9ffddc221ec080141aaf4f007cd69d1ce4f2c2fc37e8cc",
-  "thread_sha256": "8758f4d005385d4620c8361abd595aa77f550576334c3a983259667d663219ed",
+  "overdue": [
+    "due"
+  ],
+  "captured_at_utc": "2027-01-02T05:45:08Z",
+  "api_sha256": "16286cb236d14ede55d5f18019c810108cb0adc7030073f7d38ab4cf4a99cf86",
+  "thread_sha256": "636ff11b138eaa8bb284797e4dea1a8447bcd94375bf1102d50995244636028a",
   "redactions": [
     "requester surname (first sender's full name reduced to first name)",
     "MuckRock upload links",
@@ -25,6 +27,14 @@
       "from": "Brian",
       "datetime": "2026-12-21T04:24:34.404907-05:00",
       "subject": "California Public Records Act Request: Flock ALPR audit logs (time-sensitive: Flock deletes pre-2025 logs on January 1, 2027) (San Mateo County Sheriff’s Office)",
+      "channel": null,
+      "attachments": []
+    },
+    {
+      "id": "comm-2508010",
+      "from": "Muckrock Staff",
+      "datetime": "2026-12-31T01:37:31.789510-05:00",
+      "subject": "RE: California Public Records Act Request: Flock ALPR audit logs (time-sensitive: Flock deletes pre-2025 logs on January 1, 2027) (San Mateo County Sheriff’s Office)",
       "channel": null,
       "attachments": []
     }

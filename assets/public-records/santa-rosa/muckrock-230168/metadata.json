@@ -5,15 +5,17 @@
   "title": "Flock ALPR audit logs (time-sensitive: Flock deletes pre-2025 logs on January 1, 2027) (Santa Rosa Police Department)",
   "agency": "Santa Rosa Police Department",
   "agency_tracking_number": "26-2510",
-  "status": "Processing",
+  "status": "Awaiting Response",
   "dates": {
     "submitted": "2026-12-21",
     "due": "2026-12-31"
   },
-  "overdue": [],
-  "captured_at_utc": "2026-12-30T19:17:48Z",
-  "api_sha256": "aea2a4809c00ed5bd7e33bd30481624fec56c21749752a5c6f0fb3b18f83b99f",
-  "thread_sha256": "771cf703b1f3ce59a41aad261d59028ce2b6d9483998b1595139ba51d5827c9a",
+  "overdue": [
+    "due"
+  ],
+  "captured_at_utc": "2027-01-02T05:44:55Z",
+  "api_sha256": "aff9602718efe4b741fba9ed8e5e4c05343b9eae46d4169ede269ae119755a75",
+  "thread_sha256": "a0a6b98c461945dfdd782fe757782b1d3b4cabe5807c02aec11d90affb0e59a7",
   "redactions": [
     "requester surname (first sender's full name reduced to first name)",
     "MuckRock upload links",
@@ -54,6 +56,22 @@
       "from": "Brian",
       "datetime": "2026-12-30T14:16:24.143044-05:00",
       "subject": "RE: California Public Records Act Request #26-2510",
+      "channel": null,
+      "attachments": []
+    },
+    {
+      "id": "comm-2508506",
+      "from": "Santa Rosa Police Department",
+      "datetime": "2026-12-31T09:09:17.955748-05:00",
+      "subject": "[External Message Added] City of Santa Rosa, California public records request #26-2510",
+      "channel": null,
+      "attachments": []
+    },
+    {
+      "id": "comm-2508521",
+      "from": "Santa Rosa Police Department",
+      "datetime": "2026-12-31T09:46:57.136433-05:00",
+      "subject": "[External Message Added] City of Santa Rosa, California public records request #26-2510",
       "channel": null,
       "attachments": []
     }

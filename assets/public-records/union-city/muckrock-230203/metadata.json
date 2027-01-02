@@ -5,16 +5,18 @@
   "title": "Flock ALPR audit logs (time-sensitive: Flock deletes pre-2025 logs on January 1, 2027) (Union City Police Department)",
   "agency": "Union City Police Department",
   "agency_tracking_number": "26-744",
-  "status": "Processing",
+  "status": "Awaiting Response",
   "dates": {
     "submitted": "2026-12-21",
     "due": "2026-12-31",
     "completed": "2026-12-28"
   },
-  "overdue": [],
-  "captured_at_utc": "2026-12-30T19:17:50Z",
-  "api_sha256": "b0ccf8698f656058b6ee58027de1b8fb5bd211b003497765713fe5daa0d012fd",
-  "thread_sha256": "06ffa4bfffa71d2fe157a5f37c111b7ff8a7321997bacc23f154a3406cf5fc58",
+  "overdue": [
+    "due"
+  ],
+  "captured_at_utc": "2027-01-02T05:45:34Z",
+  "api_sha256": "46d56f5002c5ed211e18f69217cc768bffc63d2d772210e34481a49d53d55f7e",
+  "thread_sha256": "3195dc33d3ff789cfe671b3aacfe0faf7696e96380b3e0841243db587bd1a53e",
   "redactions": [
     "requester surname (first sender's full name reduced to first name)",
     "MuckRock upload links",

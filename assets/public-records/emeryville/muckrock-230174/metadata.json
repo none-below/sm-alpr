@@ -5,15 +5,17 @@
   "title": "Flock ALPR audit logs (time-sensitive: Flock deletes pre-2025 logs on January 1, 2027) (Emeryville Police Department)",
   "agency": "Emeryville Police Department",
   "agency_tracking_number": null,
-  "status": "Awaiting Acknowledgement",
+  "status": "Awaiting Response",
   "dates": {
     "submitted": "2026-12-21",
     "due": "2026-12-31"
   },
-  "overdue": [],
-  "captured_at_utc": "2026-12-25T07:51:42Z",
-  "api_sha256": "aea213cf7685c2de2cf5b195145825a389b4d06e09bbc6558b198a0b4f09f99d",
-  "thread_sha256": "2bc458e4e8ae760409eed311cd05813925fce4d52133c2b79b5175196af14aba",
+  "overdue": [
+    "due"
+  ],
+  "captured_at_utc": "2027-01-02T05:45:04Z",
+  "api_sha256": "2011d4e4023ce66509dbfaaa0f37d082ec5804ccd600f590a929f5876ec2129c",
+  "thread_sha256": "37f842ed67b8450f236b1d565bee7d54fb8cf9f66e4fd8747654cd2866c0dc55",
   "redactions": [
     "requester surname (first sender's full name reduced to first name)",
     "MuckRock upload links",
@@ -27,6 +29,44 @@
       "subject": "California Public Records Act Request: Flock ALPR audit logs (time-sensitive: Flock deletes pre-2025 logs on January 1, 2027) (Emeryville Police Department)",
       "channel": null,
       "attachments": []
+    },
+    {
+      "id": "comm-2507998",
+      "from": "Muckrock Staff",
+      "datetime": "2026-12-31T01:35:08.740607-05:00",
+      "subject": "RE: California Public Records Act Request: Flock ALPR audit logs (time-sensitive: Flock deletes pre-2025 logs on January 1, 2027) (Emeryville Police Department)",
+      "channel": null,
+      "attachments": []
+    },
+    {
+      "id": "comm-2508027",
+      "from": "Emeryville Police Department",
+      "datetime": "2026-12-31T01:40:42.087816-05:00",
+      "subject": "Re: California Public Records Act Request: Flock ALPR audit logs (time-sensitive: Flock deletes pre-2025 logs on January 1, 2027) (Emeryville Police Department)",
+      "channel": null,
+      "attachments": [
+        {
+          "title": "Outlook-2x10eezd",
+          "url": "https://cdn.muckrock.com/foia_files/2026/12/31/Outlook-2x10eezd.png"
+        }
+      ]
+    },
+    {
+      "id": "comm-2509013",
+      "from": "Emeryville Police Department",
+      "datetime": "2026-12-31T19:52:36.655981-05:00",
+      "subject": "Re: California Public Records Act Request: Flock ALPR audit logs (time-sensitive: Flock deletes pre-2025 logs on January 1, 2027) (Emeryville Police Department)",
+      "channel": null,
+      "attachments": [
+        {
+          "title": "Outlook-2x10eezd",
+          "url": "https://cdn.muckrock.com/foia_files/2026/12/31/Outlook-2x10eezd_Z8SmJhw.png"
+        },
+        {
+          "title": "Outlook-fiftz0e1",
+          "url": "https://cdn.muckrock.com/foia_files/2026/12/31/Outlook-fiftz0e1.png"
+        }
+      ]
     }
   ]
 }
