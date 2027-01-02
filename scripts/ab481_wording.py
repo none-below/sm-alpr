@@ -165,18 +165,18 @@ def approved_model(f: dict, names: Names) -> tuple[list[dict], list[str]]:
     if v := f.get("vote"):
         if v["to"] == "buy":
             rows.append(_row(link("vote", v["on"], f"Vote to buy, {us_date(v['on'])}", "buy"), f"by {v['instrument'].replace('_', ' ')}. The staff report said this law covers the "
-                             "purchase. The vote didn't change the policy.", "unclear"))
+                             "purchase, but the vote didn't add this model to the policy.", False))
         elif v["to"] == "keep_using":
-            rows.append(_row(link("vote", v["on"], f"Vote on the yearly report, {us_date(v['on'])}", "report"), f"the {names.body} had a yearly report that lists this equipment, and voted to let the agency keep using its equipment", "unclear"))
+            rows.append(_row(link("vote", v["on"], f"Vote on the yearly report, {us_date(v['on'])}", "report"), f"the {names.body} had a yearly report that lists this model, and voted to let the agency keep using its equipment. That didn't add this model to the policy."))
         else:
-            rows.append(_row(link("vote", v["on"], f"Vote to renew, {us_date(v['on'])}", "renewal"), f"the {names.body} had a yearly report that lists this equipment when it voted. We found no vote to add it.", "unclear"))
+            rows.append(_row(link("vote", v["on"], f"Vote to renew, {us_date(v['on'])}", "renewal"), f"the {names.body} had a yearly report that lists this model when it voted. We found no vote to add it to the policy."))
         if "had" in v:
             rows.append(_row("Listed there as", f"equipment {v.get('owner', 'the agency')} {'already had' if v['had'] else 'wanted to buy'}"))
     if "list" in f:
         rows.append(_row("The approved lists have" if f.get("lists_changed") else "The approved list has", all_of(f["list"], names) if f["list"] else
                          f"no model named, only {series(f['unnamed'])}" if f.get("unnamed") else "no equipment that we found"))
     if f.get("only_wanted"):
-        rows.append(_row("Our records", "only show that the agency wants it, not that it has it or ordered it. Approval has to come first."))
+        rows.append(_row("Our records", ("show an order that was canceled, and not that it has any" if f["only_wanted"] == "canceled" else "only show that the agency wants it, not that it has it or ordered it") + ". Approval has to come first."))
     if f.get("as_written"):
         rows.append(_row("Named only as", f"“{f['as_written']}”, with no model number"))
     return rows, gaps
@@ -198,11 +198,8 @@ def policy_then(p: dict, names: Names) -> dict:
     return _row("Policy in force", ("none yet, or " if p.get("none_yet") else "") + series((link("policy", x["on"], f"{x.get('name', 'the one')}{',' if 'name' in x else ''} approved {us_date(x['on'])}") for x in p["approved"]), "or"))
 
 
-def may_cover(of: str, on: str, names: Names) -> str:
-    """The vote that may have approved a model no policy lists: one to buy it, or the yearly vote with a report that names it."""
-    if of == "buy":
-        return f"not listed. The {names.body} {link('vote', on, 'voted to buy it on ' + us_date(on), 'buy')}, without changing the policy."
-    return f"not listed, but in the yearly report behind the {names.body} {link('vote', on, 'vote of ' + us_date(on), 'report')}."
+def voted_to_buy(on: str, names: Names) -> str:
+    return f"not listed. The {names.body} {link('vote', on, 'voted to buy it on ' + us_date(on), 'buy')}, without adding it to the policy."
 
 
 def bought_after(f: dict, names: Names) -> tuple[list[dict], list[str]]:
@@ -222,7 +219,7 @@ def bought_after(f: dict, names: Names) -> tuple[list[dict], list[str]]:
             rows.append(_row(label, f"not listed until {link('policy', a['on'], of=m)}{late}{whose}", False))
             gaps.append(f"no approval yet for the {label}")
         elif how == "none":
-            rows.append(_row(label, "not listed, then or since", False))
+            rows.append(_row(label, "not listed, then or since" + (f". It was in the yearly report the {names.body} had for its {link('vote', a['report'], 'vote of ' + us_date(a['report']), 'report')}, which didn't add it to the policy." if a.get("report") else ""), False))
             gaps.append(f"no approval for the {label}")
         elif how == "before_law":
             listed = f"listed only as {a['owner']}'s" if a.get("owner") else f"not listed until {link('policy', a['on'], of=m)}" if a.get("on") else "not listed, then or since"
@@ -231,10 +228,8 @@ def bought_after(f: dict, names: Names) -> tuple[list[dict], list[str]]:
             rows.append(_row(label, f"listed only as {a['owner']}'s", "unclear"))
         elif how == "theirs_so_far":
             rows.append(_row(label, f"listed only as {a['owner']}'s, and the {names.body}'s records haven't been fully searched", "unclear"))
-        elif how in ("buy", "renew", "keep_using"):
-            rows.append(_row(label, may_cover(how, a["on"], names), "unclear"))
-        elif "vote" in a:
-            rows.append(_row(label, f"{may_cover(a['of'], a['vote'], names)} We can't tell if that vote came first.", "unclear"))
+        elif how == "buy":
+            rows.append(_row(label, voted_to_buy(a["on"], names) + (" We can't tell if that vote came first." if a.get("open") else ""), False))
         else:
             rows.append(_row(label, f"approved {link('policy', a['on'], of=m)}, and we can't tell which came first" if a.get("on") else
                              f"no approval on file, and the {names.body}'s records haven't been fully searched", "unclear"))
@@ -246,18 +241,19 @@ def bought_after(f: dict, names: Names) -> tuple[list[dict], list[str]]:
             rows.append(told("Which drones", f["which"]))
         else:
             rows.append(_row("Which drones", "the record doesn't say", "unclear"))
-    elif not gaps and set(states) & {"theirs", "buy", "renew", "keep_using"}:
+    elif not gaps and set(states) & {"theirs", "buy"}:
         ok = states.count("approved")
         rows.insert(0, _row("On the approved list by then", f"{ok} of {len(states)} models" if ok else "no", False))
         gaps.append("not on the approved list by then")
     if "policy" in f:
         rows.insert(0, policy_then(f["policy"], names))
     if q := f.get("quoted"):
-        said = {x: [m for m, s in q["models"].items() if s == x] for x in ("none", "unsure")}
+        said = {x: [m for m, s in q["models"].items() if s == x] for x in ("none", "voted", "unsure")}
         which = "" if len(said["none"]) == len(q["models"]) > 1 else f" for the {all_of(said['none'], names, 'or the')}"
         rows.append({**_row(f"Its price quote, {us_date(q['on'])}", f"no approval then{which or ' for any model in it'}" if said["none"] else
+                            f"the {names.body} had voted to buy the {all_of(said['voted'], names, 'and the')}, without adding {'it' if len(said['voted']) == 1 else 'them'} to the policy" if said["voted"] else
                             f"we can't tell if the {all_of(said['unsure'], names, 'or the')} had been approved" if said["unsure"] else "came after the approval",
-                            False if said["none"] else "unclear" if said["unsure"] else True), "cites": [q["cite"]], "step": "quote"})
+                            False if said["none"] or said["voted"] else "unclear" if said["unsure"] else True), "cites": [q["cite"]], "step": "quote"})
         if said["none"]:
             rows.append({**_row("The rule covers", COUNTS_AS["quote"]), "step": "why"})
             gaps += [] if any(g.startswith("no approval") for g in gaps) else [f"no approval of the {all_of(said['none'], names, 'or the')} yet when it got a price quote"]
@@ -279,13 +275,14 @@ def flown(f: dict, names: Names) -> tuple[list[dict], list[str]]:
         rows.append(_row("The approved list", "had no drone of the agency's own", False))
         gaps.append("no approval for any drone of its own")
     for m, ok in f.get("models", {}).items():
-        rows.append(_row(names.model(m), "approved by then" if ok is True else "on no approved list when it flew" if ok is False else "we can't tell if it was approved by then",
-                         "unclear" if ok is None else ok))
-        gaps += [f"no approval for the {names.model(m)}"] if ok is False else []
+        rows.append(_row(names.model(m), "approved by then" if ok is True else "on no approved list when it flew" if ok is False else
+                         f"on no approved list when it flew. The {names.body} had voted to buy it, without adding it to the policy." if ok == "voted" else "we can't tell if it was approved by then",
+                         ok if isinstance(ok, bool) else False if ok == "voted" else "unclear"))
+        gaps += [f"no approval for the {names.model(m)}"] if ok is False or ok == "voted" else []
     if f.get("began"):
         rows.append(_row("These flights began", us_date(f["began"])))
     if f.get("first_vote"):
-        rows.append(_row("First vote that may cover its drones", link("vote", f["first_vote"], of="report")))
+        rows.append(_row("First vote to buy drones", link("vote", f["first_vote"], of="report")))
     return rows, gaps
 
 
@@ -325,8 +322,8 @@ HOW_GOT = {"contract": "bought", "purchase": "bought", "donation": "was given", 
 
 def still_describes(f: dict, names: Names) -> tuple[list[dict], list[str]]:
     """An approved policy beside each model the agency got while it was in force."""
-    rows = [_row("The law's definition", "a policy describes each type of equipment, and each model is its own type"),
-            _row("As we read it, for a new drone", "a policy approved earlier isn't a policy for it. It takes one that describes the new model, approved before the agency gets it."),
+    rows = [_row("State law", "the policy has to describe each model"),
+            _row("For a new model, as we read it", f"the {names.body} has to approve an updated policy that describes it, before the agency gets it"),
             _row("This policy describes", all_of(f["listed"], names) if f["listed"] else "no model by name")]
     gaps = []
     if f.get("had"):
@@ -345,10 +342,15 @@ def still_describes(f: dict, names: Names) -> tuple[list[dict], list[str]]:
     return rows, gaps
 
 
+# What a posted version did to the approved one. The page's list of versions uses these words too.
+CHANGED = {"Added": "Added on the website", "Left out": "Left out on the website", "Reworded": "Reworded on the website"}
+
+
 def no_vote_on_it(f: dict, names: Names) -> tuple[list[dict], list[str]]:
-    label, looked = f"{names.body} vote on this version", f["vote"] == "none_found"
-    rows = [_row(label, "none that we found", False) if looked else _row(label, "none on file, and the records haven't been fully searched", "unclear")]
-    return rows + [_row(link_to(x, x["about"]), x["text"]) for x in f.get("differs", [])], [f"we found no {names.body} vote to adopt it"] if looked else []
+    label, looked = f"{names.body} vote on the website version", f["vote"] == "none_found"
+    rows = [_row("What we compared", f"the version on the website, with the one {link('policy', f['approved'], 'approved ' + us_date(f['approved']))}")] if f.get("approved") else []
+    rows.append(_row(label, "none that we found", False) if looked else _row(label, "none on file, and the records haven't been fully searched", "unclear"))
+    return rows + [_row(link_to(x, CHANGED.get(x["about"], x["about"])), x["text"]) for x in f.get("differs", [])], [f"we found no {names.body} vote to adopt it"] if looked else []
 
 
 # --- report_count_mismatch -----------------------------------------------------

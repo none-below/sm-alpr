@@ -132,8 +132,8 @@ def test_san_mateo_counts(built):
     assert (x10["last"]["what"], x10["last"]["n"]) == ("report", 5)
 
 
-def test_renewal_only_models_are_marked_unclear():
-    assert rep.line_state({"type": "c"}, "2023-01-01", {}, APPROVED, unsettled={"c"}) == "unclear"
+def test_a_model_on_no_approved_list_is_marked_not_approved():
+    assert rep.line_state({"type": "c"}, "2023-01-01", {"c": rep.STATE["incorrect"]}, APPROVED) == "not_approved"
     assert rep.line_state({"type": "c"}, "2023-01-01", {}, APPROVED) == "not_approved"
 
 
@@ -259,8 +259,7 @@ def test_sheriff_page(built):
     assert a["checks"]["report_on_time"] == {"tally": {"not_met": 1, "met": 2, "not_due": 1}, "color": "yellow", "due": "2026-12-31"}
     assert a["checks"]["renewal_vote"] == {"tally": {"met": 3, "not_due": 1}, "color": "green", "due": "2026-12-31"}
     state = {m["id"]: m["state"] for m in a["models"]}
-    assert (state["dji-matrice-300-rtk"], state["dji-avata"], state["skydio-f10"]) == ("approved", "unclear", "not_approved")
-    assert [m["id"] for m in a["models"] if m.get("had_before_vote")] == ["dji-avata"]
+    assert (state["dji-matrice-300-rtk"], state["dji-avata"], state["skydio-f10"]) == ("approved", "not_approved", "not_approved")
 
 
 def test_foster_city_page(built):
@@ -275,9 +274,9 @@ def test_foster_city_page(built):
     plan = next(p for p in f["points"] if p.get("action"))
     assert (plan["total"], plan["action"], plan["tally"]) == (3, "pulled", {"theirs": 2, "not_approved": 1})
     assert {m["id"] for m in page["models"] if m["state"] == "dropped"} == {"dji-matrice-210", "dji-matrice-300-rtk"}
-    # The SWAT team had this one before the vote on a report naming it, not the department.
+    # A report with it was behind a vote to renew, and it isn't in the policy.
     thermal = next(m for m in page["models"] if m["id"] == "dji-mavic-3-thermal")
-    assert thermal["state"] == "unclear" and "had_before_vote" not in thermal
+    assert thermal["state"] == "not_approved"
 
 
 def test_daly_city_page(built):
@@ -285,7 +284,8 @@ def test_daly_city_page(built):
     page = built[1]["daly-city-pd"]
     assert page["fleet"]["approved"]["total"] == 2
     assert {m["id"] for m in page["models"] if m["state"] == "approved"} == {"dji-phantom-4-pro-v2"}
-    assert not [m["id"] for m in page["models"] if m["state"] == "not_approved"]
+    assert {m["id"] for m in page["models"] if m["state"] == "not_approved"} == {t for r in page["results"] if r["element"] == "policy_approved" and r["outcome"] == "incorrect" for t in [r["subject"]["type"]]}
+    assert page["checks"]["policy_approved"]["tally"] == {"met": 1, "incorrect": 6}
     assert [a["adopted"] for a in page["approval_events"] if a.get("kind") == "purchase"] == ["2023-10-23", "2025-06-23", "2026-07-13"]
     # On the timeline those votes are purchases, not approvals of the rules.
     assert {t["date"] for t in page["timeline"] if t["kind"] == "approval"}.isdisjoint({"2023-10-23", "2025-06-23", "2026-07-13"})

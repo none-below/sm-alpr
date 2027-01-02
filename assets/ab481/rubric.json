@@ -104,12 +104,13 @@
     {
       "id": "renewal_on_report",
       "question": "Does a vote to renew, taken on an annual report that names a model no approved policy lists, approve that model?",
-      "decision": "Unsettled, so such a model is partial on policy_approved. For approval: § 7071(e)(2) has the governing body review 'each type of military equipment identified in that report' when it votes to renew, so a body that renewed on a report naming the model had it in front of it, and it may have made the four § 7071(d) findings about that report's equipment. Against: § 7071(e)(1) is a vote on whether to 'renew the ordinance', a renewal carries forward what the ordinance already covers, § 7071(e)(2) speaks of 'a renewal of the authorization for that type', which assumes there already is one, § 7071(a)(1) requires an ordinance adopting a policy that covers the model before it is acquired, and § 7070(d) lists what that policy must say about each type. The page shows the model as 'can't tell if it's approved'. An acquisition before the vote is not_met either way. A renewal that says it adds the model is an approval_event (decision renewal_form).",
+      "decision": "No. The policy has to list the model. § 7071(a)(1) asks for an ordinance adopting a military equipment use policy, § 7070(d) says that the policy has to describe each type of equipment, and § 7070(f) makes each manufacturer model number a type. A vote to renew carries forward what the policy already covers: § 7071(e)(1) is a vote on whether to 'renew the ordinance', and § 7071(e)(2) speaks of 'a renewal of the authorization for that type', which assumes there already is one. So the model is not_met on policy_approved, or only_planned if the records only show that the agency wants it, and buying it after that vote is buying it without approval. An agency could answer that the body had the report in front of it, since § 7071(e)(2) has it review 'each type of military equipment identified in that report'. The page shows the vote and what the report said. A renewal that says it adds the model to the policy is an approval_event (decision renewal_form).",
       "basis": [
         "gov-7071",
         "gov-7070"
       ],
-      "status": "proposed"
+      "status": "decided",
+      "decided": "2027-01-02"
     },
     {
       "id": "incorrectly_followed",
@@ -135,12 +136,13 @@
     {
       "id": "purchase_vote",
       "question": "Does a vote to buy a named model, in an item that told the governing body AB 481 covers the purchase, approve that model when no approved policy lists it?",
-      "decision": "Unsettled, so such a model is partial on policy_approved. For approval: the staff report named the model and told the body that this law covers the purchase, and the body voted yes at a public meeting before the purchase. Some staff reports say outright that the law requires that vote. Others say the vote replaces no separate requirement under the policy. The approval’s notes say which. Against: § 7071(a)(1) requires approval 'by an ordinance adopting a military equipment use policy', and § 7070(d) lists what that policy must say about each type, so a vote that leaves the policy unchanged approves a purchase and no rules for using it. The page shows the model as 'can't tell if it's approved'. The vote is recorded as an approval_event of kind 'purchase', scored on approval_by_ordinance like any other (decision approval_instrument), and the policy items for the model are not_met because no approved policy covers it. It doesn't restart the clock for the yearly report or the renewal vote. A vote to buy in an item that never mentions this law is only an acquisition event, and the model stays not_met.",
+      "decision": "Not the way the law asks, so such a model is incorrect on policy_approved (decision incorrectly_followed), and so is a purchase made after that vote. The staff report named the model and told the body that this law covers the purchase, and the body voted yes at a public meeting, so it was a step toward approval. But § 7071(a)(1) requires approval 'by an ordinance adopting a military equipment use policy', and § 7070(d) lists what that policy must say about each type. A vote that leaves the policy unchanged approves a purchase and no rules for using it. The vote is recorded as an approval_event of kind 'purchase', scored on approval_by_ordinance like any other (decision approval_instrument), and the policy items for the model are not_met because no approved policy covers it. It doesn't restart the clock for the yearly report or the renewal vote. A vote to buy in an item that never mentions this law is only an acquisition event, and the model stays not_met.",
       "basis": [
         "gov-7071",
         "gov-7070"
       ],
-      "status": "proposed"
+      "status": "decided",
+      "decided": "2027-01-02"
     },
     {
       "id": "new_model_new_policy",
@@ -510,7 +512,7 @@
     {
       "id": "policy_approved",
       "label": "Was each model approved?",
-      "explain": "The {body} has to approve a written policy that covers each model.",
+      "explain": "The {body} has to approve a written policy that lists each model, by maker and model. As we read the law, a vote on a yearly report or on a purchase doesn't do that.",
       "statute": "A law enforcement agency shall obtain approval of the governing body, by an ordinance adopting a military equipment use policy at a regular meeting",
       "group": "approval",
       "tier": "requirement",
@@ -804,7 +806,7 @@
     {
       "id": "policy_covers_new_models",
       "label": "Did the approved policy keep up with new equipment?",
-      "explain": "The policy has to describe each model the agency has. As we read the law, a policy approved earlier doesn't count for a model it doesn't describe, so a new model needs a policy that describes it, approved before the agency gets it.",
+      "explain": "The policy has to describe each model the agency has. So before the agency gets a new model, the {body} has to approve an updated policy that describes it. That's how we read the law.",
       "group": "policy",
       "tier": "requirement",
       "cite": "§ 7071(a)(1); § 7070(d)(1), (f)",

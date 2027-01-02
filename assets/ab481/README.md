@@ -322,13 +322,12 @@ A report that leaves out a model the agency held that year is `partial`. A model
 year before but missing from the report is only noted, since a contract doesn't prove delivery.
 So is a model first named after the latest report, which the next report should count.
 
-Some models are named only in an annual report the governing body then renewed on. That vote may
-have approved them or may not (proposed decision `renewal_on_report`), so they come out
-`partial`, and the page shows them as unsettled. A model named only in a report with no renewal
-vote is not approved. If the records only say the agency wants a model, the answer is `only_planned` (decision `only_planned`):
+A model has to be in the policy the governing body approved. Some are named only in an annual report the body
+then renewed on. That vote didn't put them in the policy, so they are not approved (decision `renewal_on_report`),
+and the page shows the vote. If the records only say the agency wants a model, the answer is `only_planned` (decision `only_planned`):
 the page says that it isn't on the approved list, leaves it out of the count, and doesn't score the policy on it.
-A model the body voted to buy, in an item that said this law covers it, comes out `partial` too when no
-approved policy lists it (proposed decision `purchase_vote`).
+A model the body voted to buy, in an item that said this law covers it, comes out `incorrect` when no
+approved policy lists it (decision `purchase_vote`).
 
 "Not approved" says something is missing, so it takes a full search of the governing body's
 records up to that date (see "Proving a negative"). Without one the finding is `indeterminate`.

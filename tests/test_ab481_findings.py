@@ -408,7 +408,7 @@ def test_an_old_policy_is_not_a_policy_for_a_new_drone():
     assert fits(late) == ("not_met", [("2023-03-20", ["b", "c"])], [])
     r = calc(record(late))["policy_covers_new_models", "ok"]
     assert r["gaps"] == ["hasn't described every model the agency got or ordered since 3/20/2023"]
-    assert "3/20/2023: bought the Acme B and Acme C. Not described." in shown(r) and "a policy approved earlier isn't a policy for it" in shown(r)
+    assert "3/20/2023: bought the Acme B and Acme C. Not described." in shown(r) and "the City Council has to approve an updated policy that describes it, before the agency gets it" in shown(r)
     # A quote or a canceled order isn't getting it, and another agency's drone isn't its own.
     for e in (event("2023-01-01", line("b"), kind="quote"), {**event("2023-01-01", line("b")), "canceled": "2023-02-01"}, event("2023-01-01", line("b", owner="Bay PD"))):
         assert fits([e, event("2023-01-02", line("a"), eid="own")]) == ("met", [], []), e
@@ -811,26 +811,30 @@ def test_a_vote_that_did_not_renew_is_not_timed():
     assert ("renewal_vote", "v2023-05-02") not in calc(rec)
 
 
-@pytest.mark.parametrize("row,says", [
-    (line("b"), "equipment the agency already had"),
-    (wants("b"), "equipment the agency wanted to buy"),
+@pytest.mark.parametrize("row,says,want", [
+    (line("b"), "equipment the agency already had", "not_met"),
+    (wants("b"), "equipment the agency wanted to buy", "only_planned"),
 ])
-def test_a_model_only_a_renewal_names_is_partly_approved(row, says):
-    r = calc(renewed("2023-05-02", lines=[line("a"), row]))["policy_approved", "b"]
-    assert r["outcome"] == "partial" and f"Listed there as: {says}" in shown(r)
-    assert {"source": "minutes", "page": 2} in r["evidence"]
+def test_a_model_only_a_renewal_names_is_not_approved(row, says, want):
+    """A model has to be in the policy. A vote to renew with a report that names it doesn't put it there, and the page shows the vote."""
+    c = calc(renewed("2023-05-02", lines=[line("a"), row]))
+    r = c["policy_approved", "b"]
+    assert r["outcome"] == want and f"Listed there as: {says}" in shown(r)
+    assert "Vote to renew, 5/2/2023: the City Council had a yearly report that lists this model when it voted. We found no vote to add it to the policy." in shown(r)
+    assert {"source": "minutes", "page": 2} in r["evidence"] and not disagrees(r)
+    assert all(((el, "b") in c) == (want == "not_met") for el in PER_MODEL)
 
 
-@pytest.mark.parametrize("asks,want", [({"for": "continued_use", "source": "staff"}, "partial"), (None, "not_met")])
-def test_a_vote_on_the_report_so_the_drones_could_stay_in_use(asks, want):
-    """It may have approved the models in that report, or may not. A vote that only took the report didn't."""
+@pytest.mark.parametrize("asks", [{"for": "continued_use", "source": "staff"}, None])
+def test_a_vote_on_the_report_so_the_drones_could_stay_in_use(asks):
+    """It put no model in the policy either. The page shows that vote, and not one that only took the report."""
     rec = renewed("2023-05-02", lines=[line("a"), line("b")])
     vote = rec["renewal_events"][0]
     del vote["result"]
     vote.update({"asks": asks} if asks else {})
     r = calc(rec)["policy_approved", "b"]
-    assert r["outcome"] == want
-    assert ("Vote on the yearly report, 5/2/2023" in shown(r)) == (want == "partial")
+    assert r["outcome"] == "not_met"
+    assert ("Vote on the yearly report, 5/2/2023" in shown(r)) == bool(asks)
 
 
 def test_a_line_that_could_be_two_models_does_not_say_the_agency_had_either():
@@ -844,13 +848,16 @@ def test_a_renewal_settles_nothing_without_a_vote_on_that_report():
     assert outcome(rec, "policy_approved", "b") == "not_met"
 
 
-@pytest.mark.parametrize("on,want", [
-    ("2023-04-01", "not_met"),   # bought before the renewal that names it
-    ("2023-06-01", "partial"),   # and after
-])
-def test_buying_a_model_only_a_renewal_names(on, want):
-    rec = renewed("2023-05-02", lines=[line("b")], events=[event(on, line("b"))])
-    assert outcome(rec, "acquisition_after_approval", "buy") == want
+@pytest.mark.parametrize("on,after", [("2023-04-01", False), ("2023-06-01", True)])
+def test_buying_or_flying_a_model_only_a_renewal_names(on, after):
+    """It has no approval before that vote or after it. After it, the page says that the body had the report."""
+    quote = {"date": on, "source": "invoice", "page": 9}
+    flight = {"id": "f", "from": on, "to": on, "equipment": [line("b")], "sources": [{"source": "invoice"}]}
+    c = calc(renewed("2023-05-02", lines=[line("b")], events=[{**event(on, line("b")), "quoted": quote}], deployments=[flight]))
+    r = c["acquisition_after_approval", "buy"]
+    assert r["outcome"] == c["use_within_approval", "f"]["outcome"] == "not_met"
+    assert "no approval then for the Acme B" in shown(r) and "can't tell" not in shown(r)
+    assert ("It was in the yearly report the City Council had for its vote of 5/2/2023, which didn't add it to the policy." in shown(r)) == after
 
 
 def test_a_model_the_agency_only_wants_says_so():
@@ -865,6 +872,9 @@ def test_a_model_the_agency_only_wants_says_so():
     # A price quote is a step that needs approval, and still not a drone in hand.
     c = calc(record([event("2023-03-01", line("b"), kind="quote")]))
     assert (c["policy_approved", "b"]["outcome"], c["acquisition_after_approval", "buy"]["outcome"]) == ("only_planned", "not_met")
+    # It did order one, and called the order off.
+    off = calc(record([{**event("2023-03-01", line("b")), "canceled": True}]))["policy_approved", "b"]
+    assert off["outcome"] == "only_planned" and "Our records: show an order that was canceled, and not that it has any." in shown(off) and says not in shown(off)
     c = calc(record([event("2023-03-01", line("b"))], equipment_counts=[count]))
     assert c["policy_approved", "b"]["outcome"] == "not_met" and says not in shown(c["policy_approved", "b"])
     assert all(c[el, "b"]["outcome"] == "not_met" for el in PER_MODEL)
@@ -898,10 +908,11 @@ def bought(on="2023-05-02", **more):
     return rec
 
 
-def test_a_model_only_a_vote_to_buy_names_is_partly_approved():
+def test_a_model_only_a_vote_to_buy_names_is_approved_the_wrong_way():
     c = calc(bought(events=[event("2023-06-01", line("b"))]))
     b = c["policy_approved", "b"]
-    assert b["outcome"] == "partial" and "Vote to buy, 5/2/2023: by resolution." in shown(b)
+    assert b["outcome"] == "incorrect" and "Vote to buy, 5/2/2023: by resolution." in shown(b) and "didn't add this model to the policy" in shown(b)
+    assert all(c[el, "b"]["outcome"] == "not_met" for el in PER_MODEL) and not disagrees(b)
     assert {"source": "contract", "page": 3} in b["evidence"]
     # The vote isn't a policy, so it isn't on the approved list and isn't scored as one.
     assert list(fnd.approvals(bought())) == ["a"]
@@ -911,38 +922,54 @@ def test_a_model_only_a_vote_to_buy_names_is_partly_approved():
 
 @pytest.mark.parametrize("on,want", [
     ("2023-04-01", "not_met"),   # bought before the vote
-    ("2023-05-02", "partial"),   # that day
-    ("2023-06-01", "partial"),   # and after
-    ("2023-05", "indeterminate"),  # some time that month
+    ("2023-05-02", "incorrect"),   # that day
+    ("2023-06-01", "incorrect"),   # and after
+    ("2023-05", "incorrect"),  # some time that month
 ])
 def test_buying_a_model_only_a_vote_to_buy_names(on, want):
     r = calc(bought(events=[event(on, line("b"))]))["acquisition_after_approval", "buy"]
     assert r["outcome"] == want
-    assert ("not listed. The City Council voted to buy it on 5/2/2023, without changing the policy." in shown(r)) == (want != "not_met")
-    assert ("We can't tell if that vote came first." in shown(r)) == (want == "indeterminate")
+    assert ("not listed. The City Council voted to buy it on 5/2/2023, without adding it to the policy." in shown(r)) == (want != "not_met")
+    assert ("We can't tell if that vote came first." in shown(r)) == (on == "2023-05") and not disagrees(r)
 
 
-@pytest.mark.parametrize("more,want", [
-    ({"date": "2023-04-01"}, "not_met"),
-    ({"date": "2023-06-01"}, "partial"),
-    ({"date": "2023-09-01", "date_basis": "by", "not_before": "2023-03-01"}, "indeterminate"),
+def test_a_vote_to_buy_beside_other_models():
+    """Approved the wrong way is never a "No", and never a "Yes". Beside an approved model, the answer is "Partly"."""
+    buys = lambda *ms, **kw: calc(bought(events=[{**event("2023-06-01", *map(line, ms)), **kw}]))["acquisition_after_approval", "buy"]
+    assert [buys(*ms)["outcome"] for ms in ("b", "bc", "ab", "abc")] == ["incorrect", "incorrect", "partial", "partial"]
+    # A price quote from before the vote, and one from after it.
+    early, late = (buys("b", quoted={"date": on, "source": "invoice", "page": 9}) for on in ("2023-04-01", "2023-05-20"))
+    assert early["outcome"] == late["outcome"] == "incorrect" and "no approval then for the Acme B" in shown(early)
+    assert "Its price quote, 5/20/2023: the City Council had voted to buy the Acme B, without adding it to the policy" in shown(late)
+    flight = {"id": "f", "from": "2023-06-01", "to": "2023-06-01", "equipment": [line("b")], "sources": [{"source": "invoice"}]}
+    flew = calc(bought(deployments=[flight]))["use_within_approval", "f"]
+    assert flew["outcome"] == "incorrect" and "The City Council had voted to buy it, without adding it to the policy." in shown(flew)
+
+
+@pytest.mark.parametrize("more", [
+    {"date": "2023-04-01"},
+    {"date": "2023-06-01"},
+    {"date": "2023-09-01", "date_basis": "by", "not_before": "2023-03-01"},
 ])
-def test_an_order_of_a_model_only_the_yearly_report_names(more, want):
+def test_an_order_of_a_model_only_the_yearly_report_names(more):
     """That vote was on the report or the renewal. Nobody voted on the drone itself, and the page doesn't say so."""
     rec = renewed("2023-05-02", lines=[wants("b")], events=[{**event("2023-06-01", line("b")), **more}])
     r = calc(rec)["acquisition_after_approval", "buy"]
-    assert r["outcome"] == want
-    assert ("B: not listed, but in the yearly report behind the City Council vote of 5/2/2023." in shown(r)) == (want != "not_met")
-    assert ("We can't tell if that vote came first." in shown(r)) == (want == "indeterminate")
+    assert r["outcome"] == "not_met"
+    assert ("It was in the yearly report the City Council had for its vote of 5/2/2023" in shown(r)) == (more == {"date": "2023-06-01"})
     assert "voted to buy" not in shown(r) and "voted on it" not in shown(r)
 
 
-def test_the_first_vote_that_may_cover_a_model_counts():
+def test_a_vote_to_buy_counts_before_a_renewal():
+    """It is a step toward approving the model. A renewal on a report that names it isn't, whichever came first."""
     rec = renewed("2024-05-02", lines=[line("b")])
     rec["approval_events"] += bought("2023-05-02")["approval_events"][1:]
-    assert fnd.unsettled_votes(rec)["b"]["date"] == "2023-05-02"
+    assert fnd.votes_without_policy(rec)["b"]["date"] == "2023-05-02"
     rec["approval_events"][-1]["adopted"] = "2025-05-02"
-    assert "purchase" not in fnd.unsettled_votes(rec)["b"]
+    assert fnd.votes_without_policy(rec)["b"]["purchase"] == "resolution"
+    # Of two votes to buy it, the first.
+    rec["approval_events"].append({**rec["approval_events"][-1], "id": "again", "adopted": "2024-01-02"})
+    assert fnd.votes_without_policy(rec)["b"]["date"] == "2024-01-02"
 
 
 def test_a_vote_to_buy_starts_no_yearly_clock():
@@ -967,7 +994,7 @@ def posted(on, **kw):
 def test_posted_policy_that_was_never_voted_on():
     out = calc(posted("2026-10-01", events=[event("2025-01-01", line("b"))]))
     flag = out["posted_policy_not_approved", "web"]
-    assert flag["outcome"] == "met" and shown(flag) == "City Council vote on this version: none that we found\nAdded: a section\nwe found no City Council vote to adopt it"
+    assert flag["outcome"] == "met" and shown(flag) == "What we compared: the version on the website, with the one approved 5/2/2022\nCity Council vote on the website version: none that we found\nAdded on the website: a section\nwe found no City Council vote to adopt it"
     # The vote on the version before it still counts, and says which version that was.
     vote = out["approval_by_ordinance", "ok"]
     assert vote["outcome"] == "met" and shown(vote).endswith("On the website now: a different version, with no vote that we found")
@@ -1021,8 +1048,8 @@ def test_a_typed_finding_overrules_a_calculated_one():
     assert final["acquisition_after_approval", "buy", None, None]["outcome"] == "indeterminate"
     # Once a new document changes the answer it replaced, the calculated one is back.
     rec["approval_events"] += bought("2022-06-01")["approval_events"][1:]
-    assert next(r for r in fnd.findings(rec, **kw) if fnd.result_key(r) == ("policy_approved", None, None, "b"))["outcome"] == "partial"
-    assert fnd.lapsed(rec, **kw) == ["policy_approved b: indeterminate was put in place of not_met, and the documents now say partial"]
+    assert next(r for r in fnd.findings(rec, **kw) if fnd.result_key(r) == ("policy_approved", None, None, "b"))["outcome"] == "incorrect"
+    assert fnd.lapsed(rec, **kw) == ["policy_approved b: indeterminate was put in place of not_met, and the documents now say incorrect"]
     rec["approval_events"].pop()
     assert fnd.lapsed(rec, **kw) == []
     # Saying what the documents say isn't overruling them.
