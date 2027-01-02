@@ -627,6 +627,8 @@ def report_wants(f: dict, names: Names) -> tuple[list[dict], list[str]]:
         if t.get("given") == "vague":
             parts.append("more, with no number or model")
         rows.append(_row(f"Plans it mentions for {t['owner']}", series(parts) or _no_plan(t)))
+    if t := f.get("told_none"):
+        rows.append({**_row(_told_on(t["date"], names), "it wasn't proposing to buy any equipment"), "cites": [t["cite"]]})
     but = f"gives the number {n} and no model, but " if n else "doesn't say it wants any, but " if silent else "names none, but "
     for how, then in (("next", "the next report says the agency bought"), ("got", "the agency then got or ordered"), ("asked", f"the agency then told the {names.body} it wanted"), ("ordered", "the agency then ordered")):
         if how in beyond:
@@ -674,6 +676,11 @@ def _no_plan(f: dict, silent: str = "it doesn't say") -> str:
     return "none" if "n" in f else "“N/A”" if f.get("given") == "na" else f"{silent}. It lists drones already bought." if f.get("bought") else silent
 
 
+def _told_on(day: str, names: Names | None) -> str:
+    """The label for what an agency said on a day. names: if it said it to its governing body."""
+    return f"What it {'told the ' + names.body if names else 'said'} {'on' if len(day) == 10 else 'in'} {us_date(day)}"
+
+
 def _amount(a: dict, names: Names) -> str:
     """How many drones a paper is for, and which."""
     models, least = a["models"], "at least " if a.get("least") else ""
@@ -701,7 +708,7 @@ def _step(a: dict, names: Names, new: dict | None = None, before: bool = False, 
         text.append(f"We found no sign that it went to the {names.body}")
     if a.get("maybe"):
         text.append(f"{'It may have been ordered' if a['kind'] == 'delivery' else 'That may have been'} {MAY_BE[a['maybe']]}")
-    told = f"What it {'told the ' + names.body if a.get('told') else 'said'} {'on' if len(a['date']) == 10 else 'in'} {us_date(a['date'])}"
+    told = _told_on(a["date"], names if a.get("told") else None)
     label = link_to(a, told if talk else f"{STEP.get(a['kind'], cap(a['kind']))} {of_day(a)}") + (", canceled" if a.get("canceled") else "")
     if not talk:
         label += ", before this report" if before else ", the same day" if a.get("same_day") else ""

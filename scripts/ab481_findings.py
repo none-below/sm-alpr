@@ -1620,6 +1620,16 @@ def within(s: dict, base: dict) -> bool:
     return bool(s["models"]) and all((k or 1) <= base.get(m, 0) for m, k in s["models"].items()) and s["n"] <= sum(base[m] for m in s["models"])
 
 
+def proposed_none(r: dict, rec: dict) -> dict | None:
+    """What the papers for the meeting a report went to say, if it's that the agency isn't proposing to buy any equipment:
+    the day, and the words. A vote on a policy can skip the decision on cost then (bought_since), so that is where it's read."""
+    on = meeting_date(rec, (r.get("submitted") or {}).get("meeting"))
+    votes = {a["id"] for a in adopted_events(rec) if on and a["adopted"] == on}
+    said = (c for x in rec.get("results", []) if x["element"] == "approval_findings" and (x.get("subject") or {}).get("id") in votes
+            and (x.get("facts") or {}).get("C") == "not_needed" for c in x.get("evidence", []) if c.get("line") == "C" and c.get("quote"))
+    return next(({"date": on, "cite": {k: c[k] for k in ("source", "page", "quote") if k in c}} for c in said), None)
+
+
 def report_wants(r: dict, rec: dict, catalog: dict) -> tuple[str, dict, list[dict]] | None:
     """What a yearly report says about getting more drones, beside what the agency then ordered, or told its governing body
     it wanted: (outcome, facts, cites). None if nobody has read it for that.
@@ -1638,6 +1648,8 @@ def report_wants(r: dict, rec: dict, catalog: dict) -> tuple[str, dict, list[dic
     next_has: models in it that this one doesn't name. next_more: only more drones (of) than this one lists (from).
     beyond: what shows that it wanted more, when the report names no model and that is more than it says: how many it then
       got, or the next report says it bought (next), or it told the body it wanted (asked), or it ordered.
+    told_none: the papers for the vote of that same meeting say that it isn't proposing to buy any equipment. It doesn't
+      change the answer, which is about the report.
     unsure: something here leaves the answer open."""
     had_on = lambda x: received(x, rec) or x.get("released")  # the day the body had it, which can be before the meeting
     lines, on = [ln for ln in r.get("equipment_reported", []) if ln.get("quantity_sought") is not None], had_on(r)
@@ -1649,6 +1661,8 @@ def report_wants(r: dict, rec: dict, catalog: dict) -> tuple[str, dict, list[dic
     told = [(says_it_wants(x, catalog), x) for d, x in newer if d == until]  # what it says about plans by then
     facts, steps = says_it_wants(r, catalog), [] if late else steps_to_get(rec, catalog)
     facts |= {"on": on, **({} if (r.get("submitted") or {}).get("meeting") else {"released": True}), **({"newer": True} if late else {"next_on": until} if told else {})}
+    if none_asked := proposed_none(r, rec):
+        facts["told_none"] = none_asked
     # Where to read it: the report itself, then what the answer can rest on (with what that shows), then the rest.
     cites, proof, aside = [cite_of(ln, r["sources"]) for ln in lines] + plain_cites(r.get("seeking", [])) or r["sources"][:1], [], []
     shown = lambda s: {k: v for k, v in s.items() if k not in ("start", "end")}
@@ -1770,7 +1784,7 @@ def report_wants(r: dict, rec: dict, catalog: dict) -> tuple[str, dict, list[dic
     doubt = any(a.get("open") for a in after) or (none and {"blank", "next_has", "next_more", "next_when"} & set(facts))
     if outcome in ("met", "not_applicable") and (doubt or ("silent" in facts and {"after", "earlier"} & set(facts))):
         outcome, facts["unsure"] = "indeterminate", True
-    return outcome, facts, plain_cites([*cites, *(c for _, c in proof), *aside])
+    return outcome, facts, plain_cites([*cites, *(c for _, c in proof), *([none_asked["cite"]] if none_asked else []), *aside])
 
 
 # --- what a report covers and leaves out ---------------------------------------
