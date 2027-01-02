@@ -2,93 +2,11 @@
   "schema": "ab481-findings/1",
   "results": [
     {
-      "element": "report_use_summary",
-      "subject": {"id": "report-2023"},
-      "outcome": "partial",
-      "facts": {"training": 385, "operational": 88},
-      "evidence": [
-        {"source": "2024-06-24-report-2023", "page": 106, "quote": "In total there were 385 training or pre-shift inspection flights, and there were 88 operational flight missions."}
-      ],
-      "checked": "2026-12-27",
-      "notes": "It gives one total for operational flights by all three models, and lists the reasons together with no count for each."
-    },
-    {
-      "element": "report_complaints",
-      "subject": {"id": "report-2023"},
-      "outcome": "met",
-      "evidence": [
-        {"source": "2024-06-24-report-2023", "page": 106, "quote": "Daly City PD did not receive any complaints or concerns regarding this item."}
-      ],
-      "checked": "2026-12-27"
-    },
-    {
-      "element": "report_audits_violations",
-      "subject": {"id": "report-2023"},
-      "outcome": "met",
-      "evidence": [
-        {"source": "2024-06-24-report-2023", "page": 106, "quote": "Daly City PD conducted an audit of the equipment and accounted for all equipment."}
-      ],
-      "checked": "2026-12-27"
-    },
-    {
-      "element": "no_complaints_no_channel",
-      "subject": {"id": "report-2023"},
-      "outcome": "not_met",
-      "evidence": [
-        {"source": "2024-06-24-report-2023", "page": 106, "quote": "Daly City PD did not receive any complaints or concerns regarding this item."},
-        {"source": "2024-05-13-page-1101"}
-      ],
-      "checked": "2026-12-27",
-      "notes": "The military equipment page gives ways to complain."
-    },
-    {
-      "element": "report_costs",
-      "subject": {"id": "report-2023"},
-      "outcome": "partial",
-      "facts": {"per_type": false, "acquisition": 55401.57, "training": 11742, "annual": 7816, "funding": null},
-      "evidence": [
-        {"source": "2024-06-24-report-2023", "page": 106, "quote": "Training: $11,742"},
-        {"source": "2024-06-24-report-2023", "page": 105, "quote": "approximately $7,816 per year"}
-      ],
-      "checked": "2026-12-27",
-      "notes": "It gives one price for all five new drones. It doesn't say where the money for the next year will come from."
-    },
-    {
-      "element": "report_quantity_sought",
-      "subject": {"id": "report-2023"},
-      "outcome": "not_met",
-      "evidence": [
-        {"source": "2024-06-24-report-2023", "page": 106, "quote": "we are evaluating options to expand our UAS technology and subsequently expand the quantity and type of UAS equipment we have."},
-        {"source": "2025-06-23-staff-axon", "page": 185}
-      ],
-      "checked": "2026-12-27",
-      "notes": "It says the department was looking at getting more drones, with no number or model. A year later the Council voted to buy 22."
-    },
-    {
-      "element": "report_posted",
-      "subject": {"id": "report-2023"},
-      "outcome": "met",
-      "facts": {"linked": true},
-      "evidence": [
-        {"source": "2026-12-26-page-1101"},
-        {"source": "2024-11-11-page-1101"},
-        {"source": "2024-07-31-report-2023-posted", "page": 1}
-      ],
-      "checked": "2026-12-27",
-      "notes": "On the page by 11/11/2024. The file was made on 7/31/2024, 37 days after the Council approved the report."
-    },
-    {
       "element": "community_meeting",
       "subject": {"id": "report-2023"},
-      "outcome": "met",
-      "facts": {"meeting_date": "2024-08-06", "was_governing_body_hearing": false, "days_after_release": 6},
-      "evidence": [
-        {"source": "2024-11-11-page-1101"},
-        {"source": "2024-07-31-report-2023-posted", "page": 1},
-        {"source": "2024-07-25-newsletter"}
-      ],
-      "checked": "2026-12-27",
-      "notes": "At National Night Out, an outdoor event in a shopping center parking lot. It was 6 days after the file on the City's website was made, and 43 days after the Council had the report. The military equipment page announced it. We don't know when that notice went up."
+      "also": [{"about": "Newsletter of 7/25/2024", "text": "announced the event and didn't mention the report", "source": "2024-07-25-newsletter"}],
+      "evidence": [{"source": "2024-07-25-newsletter"}],
+      "checked": "2026-12-27"
     }
   ]
 }

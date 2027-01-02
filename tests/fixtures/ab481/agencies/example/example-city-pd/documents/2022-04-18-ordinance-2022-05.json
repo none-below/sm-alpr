@@ -46,5 +46,21 @@
         "equipment_approved": [{"as_written": "Acme Hawk II unmanned aircraft", "type": "acme-hawk-2"}]
       }
     ]
-  }
+  },
+  "readings": [
+    {
+      "element": "agency_covered",
+      "outcome": "met",
+      "facts": {"kind": "city_pd"},
+      "checked": "2026-12-01"
+    },
+    {
+      "element": "policy_public_complaints",
+      "subject": {"id": "p706-2022-adopted"},
+      "outcome": "not_met",
+      "facts": {"submission": "assigned", "response": "assigned"},
+      "evidence": [{"page": 7, "quote": "Establishing the procedure for a person to register a complaint or concern"}],
+      "checked": "2026-12-01"
+    }
+  ]
 }

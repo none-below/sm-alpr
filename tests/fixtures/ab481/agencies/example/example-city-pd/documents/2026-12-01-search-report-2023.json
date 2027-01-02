@@ -42,5 +42,14 @@
     ],
     "found": ["2025-04-01-report-2024"],
     "notes": "Every council meeting from January 2023 through November 2026, agendas and minutes. The CY2024 report turned up; no CY2023 report, and the custodian's answer says none exists."
-  }
+  },
+  "readings": [
+    {
+      "element": "report_posted",
+      "subject": {"year": 2023},
+      "outcome": "not_found",
+      "searches": ["2026-12-01-search-report-2023"],
+      "checked": "2026-12-01"
+    }
+  ]
 }

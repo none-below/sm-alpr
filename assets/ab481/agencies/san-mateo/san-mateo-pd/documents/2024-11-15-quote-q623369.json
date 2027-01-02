@@ -8,7 +8,7 @@
     "url": "https://sanmateo.primegov.com/Public/CompiledDocument?meetingTemplateId=8060&compileOutputType=1",
     "meeting": "2024-12-09-city-council",
     "item": "13",
-    "archive": {"sha256": "8c7d7ea138399395df0ec70ba67bca18c0b3cffd91ae05f3502cf85650bd4517", "fetched": "2026-12-13"},
+    "archive": {"sha256": "8c7d7ea138399395df0ec70ba67bca18c0b3cffd91ae05f3502cf85650bd4517", "fetched": "2026-12-13", "no_picture": [186]},
     "notes": "Printed sideways as outlines with no text layer; read from the image."
   },
   "says": {
@@ -16,6 +16,7 @@
       {
         "id": "dfr-2024-12",
         "vendor": "Axon Enterprise, Inc.",
+        "quoted": {"date": "2024-11-15", "page": 186},
         "equipment": [
           {
             "as_written": "AXON AIR - SKYDIO X10 STARTER KIT 2.4/5GHZ CELL IR",
@@ -30,6 +31,13 @@
             "quantity": 2,
             "page": 188,
             "notes": "Read from the quote image."
+          },
+          {
+            "as_written": "AXON AIR - SKYDIO X10 DOCK BUN 2.4/5 GHZ CELL IR",
+            "type": "skydio-x10",
+            "quantity": 2,
+            "page": 188,
+            "notes": "The drones in the two bundles. The quote has four of each part for an X10, such as the spotlight and, on p. 189, the warranty."
           }
         ],
         "cites": [{"page": 188}]

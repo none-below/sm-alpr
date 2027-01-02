@@ -30,5 +30,13 @@
         "types_named": [{"as_written": "Hawk II", "type": "acme-hawk-2"}]
       }
     ]
-  }
+  },
+  "readings": [
+    {
+      "element": "renewal_per_type_determination",
+      "subject": {"id": "renew-2025"},
+      "outcome": "partial",
+      "checked": "2026-12-01"
+    }
+  ]
 }

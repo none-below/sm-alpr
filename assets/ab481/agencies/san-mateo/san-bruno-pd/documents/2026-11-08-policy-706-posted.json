@@ -21,5 +21,16 @@
         ]
       }
     ]
-  }
+  },
+  "readings": [
+    {
+      "element": "exigent_bypass_clause",
+      "subject": {"id": "p706"},
+      "outcome": "met",
+      "facts": {"clause": "every_rule", "section": "706.7", "tell_within": 30},
+      "evidence": [{"page": 4, "line": "clause", "quote": "may acquire, borrow and/or use military equipment in exigent circumstance without following the requirements of the San Bruno Municipal Code or other sections of this policy."},
+        {"page": 4, "line": "section"}],
+      "checked": "2026-12-27"
+    }
+  ]
 }

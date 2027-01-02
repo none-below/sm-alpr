@@ -7,7 +7,7 @@
     "type": "regular",
     "portal_meeting": "2877",
     "items": [
-      {"item": "3", "title": "Presentation on new Police Department Drone Program", "on_consent": false}
+      {"item": "3", "title": "Presentation on new Police Department Drone Program", "on_consent": false, "minutes_page": 3}
     ],
     "notes": "A presentation with no vote."
   },
@@ -31,13 +31,24 @@
     }
   ],
   "says": {
+    "equipment_counts": [
+      {
+        "id": "plan-2025-01",
+        "source": "2025-01-08-video",
+        "date": "2025-01-08",
+        "says": "plans",
+        "covers": "unstated",
+        "cites": [{"page": "0:53:09"}],
+        "notes": "The department told the Council it was looking into drones that fly to calls ahead of officers. It gave no number."
+      }
+    ],
     "equipment_events": [
       {
         "id": "delivery-2024",
         "source": "2025-01-08-video",
         "kind": "delivery",
         "date": "2024-11",
-        "date_basis": "estimated",
+        "date_basis": "about",
         "vendor": "Axon Enterprise",
         "equipment": [{"as_written": "these drones", "type": null, "category": "c1", "page": "0:50:43"}],
         "cites": [{"page": "0:50:46"}],

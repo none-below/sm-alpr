@@ -17,6 +17,7 @@
     "policy_versions": [
       {
         "id": "p706-2026-posted",
+        "text": {"source": "2026-12-23-policy-706-posted", "pages": [[1, 4], [7, 15]]},
         "stage": "posted",
         "title": "Policy 706, Military Equipment, on the City's website",
         "number": "Policy 706",
@@ -55,7 +56,13 @@
             "page": 7
           }
         ],
-        "differs": "Adds a section on how to make a complaint (706.10), on top of the new number and reworded definitions in the 11/19/2026 manual. The drone list is the same as in 2022. The posted file ends partway through its equipment list."
+        "differs": [
+          {"about": "Added", "text": "a section on how to make a complaint (706.10)"},
+          {"about": "Policy number", "text": "706. The approved policy is number 709."},
+          {"about": "Reworded", "text": "two definitions: who the governing body is, and which sound and shock devices count"},
+          {"about": "Drone list", "text": "the same as in 2022"},
+          {"about": "The posted file", "text": "ends partway through its equipment list"}
+        ]
       }
     ]
   }

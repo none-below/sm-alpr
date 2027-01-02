@@ -7,7 +7,7 @@
     "type": "regular",
     "portal_meeting": "2515",
     "items": [
-      {"item": "11", "title": "Resolution approving the annual Military Equipment Report", "on_consent": false}
+      {"item": "11", "title": "Resolution approving the annual Military Equipment Report", "on_consent": false, "minutes_page": 4}
     ]
   },
   "documents": [
@@ -24,5 +24,14 @@
         "no_picture": [4]
       }
     }
-  ]
+  ],
+  "says": {
+    "renewal_events": [
+      {
+        "id": "review-2023",
+        "source": "2023-08-23-minutes",
+        "cites": [{"page": 4}]
+      }
+    ]
+  }
 }

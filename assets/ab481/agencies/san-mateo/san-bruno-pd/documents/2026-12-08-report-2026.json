@@ -15,6 +15,15 @@
     "annual_reports": [
       {
         "id": "report-2026",
+        "costs": [
+          {"for": "start", "amount": 40000, "types": ["dji-matrice-210"], "about": true, "page": 368, "quote": "approximately $40,000"},
+          {"for": "start", "amount": 30000, "types": ["dji-mavic-2-enterprise"], "about": true, "page": 369, "quote": "approximately $30,000"},
+          {"for": "start", "amount": 4000, "types": ["dji-mini-2"], "about": true, "page": 370, "quote": "approximately $4,000.00"},
+          {"for": "plan", "amount": 150000, "types": ["skydio-x10"], "about": true, "page": 371, "quote": "total approximately $150,000"}
+        ],
+        "funds": [
+          {"from": "grant money it already has, for part of the new drones", "page": 371, "quote": "reallocate already received grant funding to partially fund this expenditure"}
+        ],
         "year": 2026,
         "period": {"from": "2025-12-10", "to": "2026-12-08"},
         "submitted": {"meeting": "2026-12-08-city-council", "item": "7a"},
@@ -54,5 +63,26 @@
         "notes": "The period is from the department's slides. The report itself gives no dates."
       }
     ]
-  }
+  },
+  "readings": [
+    {
+      "element": "report_use_summary",
+      "subject": {"id": "report-2026"},
+      "outcome": "not_met",
+      "facts": {"counted": "no", "reasons": "allowed_only", "staff_report": "only_followed"},
+      "also": [{"about": "Staff report of 6/23/2026", "text": "lists seven kinds of work the drones had done", "source": "2026-06-23-staff-axon", "page": 233}],
+      "evidence": [
+        {"page": 368},
+        {"page": 369},
+        {"page": 370},
+        {"source": "2026-12-08-staff-renewal", "page": 362, "quote": "All uses were in compliance with this ordinance"},
+        {
+          "source": "2026-06-23-staff-axon",
+          "page": 233,
+          "quote": "crime scene documentation, and situational awareness during evolving incidents"
+        }
+      ],
+      "checked": "2026-12-27"
+    }
+  ]
 }

@@ -12,6 +12,12 @@
     "meeting": {"$ref": "agency.schema.json#/$defs/meeting", "description": "Leave sources out: they are the documents below, and any document file that names this meeting."},
     "documents": {"type": "array", "items": {"$ref": "agency.schema.json#/$defs/source"}, "description": "With meeting: its own agenda, minutes and video."},
     "search": {"$ref": "agency.schema.json#/$defs/search"},
+    "readings": {
+      "description": "What a person read in this document that no field above has: each is an answer to one of rubric.json's questions, with its facts. It dates from the document's own date, and a later document's reading of the same question replaces it (ab481_findings.latest). Evidence is this document unless it names another.",
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/reading"}
+    },
     "says": {
       "description": "What the document says, by section of the record. An entry names what it is about by id; several documents can add to one id. Give only what this document itself says.",
       "type": "object",
@@ -32,6 +38,38 @@
   "oneOf": [{"required": ["document"]}, {"required": ["meeting"]}, {"required": ["search"]}],
   "dependentRequired": {"documents": ["meeting"]},
   "$defs": {
+    "reading": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["element", "outcome", "checked"],
+      "properties": {
+        "element": {"$ref": "agency.schema.json#/$defs/result/properties/element"},
+        "subject": {"$ref": "agency.schema.json#/$defs/result/properties/subject"},
+        "source": {"$ref": "agency.schema.json#/$defs/id", "description": "Needed in a meeting file with several documents: which one was read."},
+        "outcome": {"$ref": "agency.schema.json#/$defs/result/properties/outcome"},
+        "facts": {"$ref": "agency.schema.json#/$defs/result/properties/facts"},
+        "also": {"$ref": "agency.schema.json#/$defs/also"},
+        "evidence": {"$ref": "#/$defs/places"},
+        "searches": {"$ref": "agency.schema.json#/$defs/refs"},
+        "assumes_no_vote_on": {"$ref": "agency.schema.json#/$defs/result/properties/assumes_no_vote_on"},
+        "checked": {"$ref": "agency.schema.json#/$defs/day"}
+      }
+    },
+    "places": {
+      "description": "Where in the document, and its words.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "source": {"$ref": "agency.schema.json#/$defs/id"},
+          "page": {"$ref": "agency.schema.json#/$defs/cite/properties/page"},
+          "quote": {"$ref": "agency.schema.json#/$defs/cite/properties/quote"},
+          "line": {"$ref": "agency.schema.json#/$defs/cite/properties/line"}
+        }
+      }
+    },
     "entries": {
       "type": "array",
       "minItems": 1,
@@ -43,20 +81,7 @@
         "properties": {
           "id": {"$ref": "agency.schema.json#/$defs/id"},
           "source": {"$ref": "agency.schema.json#/$defs/id", "description": "Needed in a meeting file with several documents: which one says this."},
-          "cites": {
-            "description": "Where in the document, and its words.",
-            "type": "array",
-            "minItems": 1,
-            "items": {
-              "type": "object",
-              "additionalProperties": false,
-              "properties": {
-                "source": {"$ref": "agency.schema.json#/$defs/id"},
-                "page": {"$ref": "agency.schema.json#/$defs/cite/properties/page"},
-                "quote": {"$ref": "agency.schema.json#/$defs/cite/properties/quote"}
-              }
-            }
-          }
+          "cites": {"$ref": "#/$defs/places"}
         }
       }
     }

@@ -15,6 +15,13 @@
     "annual_reports": [
       {
         "id": "report-2022",
+        "seeking": [
+          {"n": 3, "owner": "the San Mateo Police Department", "page": 237, "quote": "SMPD Intends to acquire three (3) additional UAS devices during the next year"}
+        ],
+        "costs": [
+          {"for": "total", "given": "none", "owner": "the North Central Regional SWAT team (NCR SWAT)", "page": 237, "quote": "N/A-Maintained and operated by another agency"}
+        ],
+        "funds": [],
         "year": 2022,
         "submitted": {"meeting": "2023-05-01-city-council", "item": "10.1"},
         "equipment_reported": [
@@ -46,5 +53,36 @@
         "cites": [{"page": 237}]
       }
     ]
-  }
+  },
+  "readings": [
+    {
+      "element": "report_use_summary",
+      "subject": {"id": "report-2022"},
+      "outcome": "met",
+      "facts": {"used": "not_here"},
+      "evidence": [
+        {"page": 237, "quote": "NCR SWAT did not deploy this equipment in Foster City during the reporting period"},
+        {
+          "source": "2023-05-01-staff-annual-report",
+          "page": 229,
+          "quote": "NCR SWAT did not use this equipment in the preceding year in Foster City."
+        }
+      ],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "report_complaints",
+      "subject": {"id": "report-2022"},
+      "outcome": "met",
+      "evidence": [
+        {"page": 237},
+        {
+          "source": "2023-05-01-staff-annual-report",
+          "page": 229,
+          "quote": "The Department did not receive any complaints or have any reports of any internal audits regarding this equipment."
+        }
+      ],
+      "checked": "2026-12-25"
+    }
+  ]
 }

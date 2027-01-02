@@ -21,6 +21,12 @@
     "annual_reports": [
       {
         "id": "report-2024",
+        "costs": [
+          {"for": "start", "amount": 70000, "about": true, "page": 5},
+          {"for": "upkeep", "amount": 15000, "about": true, "page": 5, "quote": "$15,000 per year"},
+          {"for": "plan", "amount": 80000, "about": true, "page": 5, "quote": "New aircraft purchases for 2024 are expected to be approximately $80,000"}
+        ],
+        "funds": [],
         "year": 2023,
         "titled": 2024,
         "period": {"from": "2023-04-30", "to": "2024-05-01"},
@@ -95,5 +101,49 @@
         "notes": "The slides shown to the Board that day say 46, the number from the year before."
       }
     ]
-  }
+  },
+  "readings": [
+    {
+      "element": "report_use_summary",
+      "subject": {"id": "report-2024"},
+      "outcome": "incorrect",
+      "facts": {"uses": 49, "by_model": "no", "reasons": "together"},
+      "evidence": [{"page": 5, "quote": "Unmanned Aerial Systems were deployed (49) times in the past year"}],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "report_complaints",
+      "subject": {"id": "report-2024"},
+      "outcome": "partial",
+      "facts": {"report": "not_mentioned", "slides": "none"},
+      "evidence": [
+        {"source": "2024-06-11-slides", "page": 6, "quote": "No complaints received related to any Military Equipment."},
+        {"page": 5}
+      ],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "report_audits_violations",
+      "subject": {"id": "report-2024"},
+      "outcome": "not_met",
+      "facts": {"report": "not_mentioned", "slides": {"text": "only uses of pepperballs"}},
+      "evidence": [{"page": 5}, {"source": "2024-06-11-slides", "page": 6}],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "report_count_mismatch",
+      "subject": {"id": "report-2024"},
+      "outcome": "met",
+      "facts": {
+        "counts": [
+          {"of": "drones", "against": "record", "report": 49, "other": 46, "differs": true, "kind": "staff_report", "date": "2024-06-11", "source": "2024-06-11-slides", "page": 5}
+        ]
+      },
+      "evidence": [
+        {"page": 5, "quote": "Unmanned Aerial Systems were deployed (49) times in the past year"},
+        {"source": "2024-06-11-slides", "page": 5, "quote": "UAS/Drones-46 Deployments"}
+      ],
+      "checked": "2026-12-25"
+    }
+  ]
 }

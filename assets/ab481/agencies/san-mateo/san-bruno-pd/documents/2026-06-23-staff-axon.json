@@ -8,7 +8,8 @@
     "url": "https://www.sanbruno.ca.gov/AgendaCenter/ViewFile/Agenda/_06232026-2598",
     "meeting": "2026-06-23-city-council",
     "item": "6r",
-    "archive": {"sha256": "0233eca8b1cfbb5a71ef49d9b84d30f4216491daf2df2e65a788090b4a1154e5", "fetched": "2026-12-27"}
+    "archive": {"sha256": "0233eca8b1cfbb5a71ef49d9b84d30f4216491daf2df2e65a788090b4a1154e5", "fetched": "2026-12-27", "no_picture": [240]},
+    "notes": "It says “the City’s current UAS fleet is over five years old” (p. 238), so the nine drones date from before mid-2021."
   },
   "says": {
     "deployments": [
@@ -40,9 +41,12 @@
     "equipment_events": [
       {
         "id": "axon-2026",
+        "basis": "record",
+        "payments": {"each_year": 56455.28, "years": 5, "page": 236, "quote": "The ongoing yearly cost of this contract is $56,455.28"},
         "kind": "contract",
         "date": "2026-06-23",
         "vendor": "Axon Enterprise",
+        "quoted": {"date": "2026-06-15", "page": 240, "quote": "Issued: 06/15/2026"},
         "amount": 313608.95,
         "funding": "The police department's operating budget",
         "meeting": "2026-06-23-city-council",
@@ -57,5 +61,31 @@
         ]
       }
     ]
-  }
+  },
+  "readings": [
+    {
+      "element": "approval_findings",
+      "subject": {"id": "buy-2026"},
+      "outcome": "not_met",
+      "facts": {"A": "not_made", "B": "not_made", "C": "not_made", "D": "not_made", "looked_in": "unsigned_resolution"},
+      "also": [
+        {
+          "about": "That resolution",
+          "text": "says the drones fall under this law and must be bought and used under the approved policy",
+          "source": "2026-06-23-staff-axon",
+          "page": 238
+        }
+      ],
+      "evidence": [{"page": 238}, {"page": 239}],
+      "checked": "2026-12-27"
+    },
+    {
+      "element": "prior_use_finding_unsupported",
+      "subject": {"id": "buy-2026"},
+      "outcome": "not_met",
+      "facts": {"decision": "none"},
+      "evidence": [{"page": 238}],
+      "checked": "2026-12-27"
+    }
+  ]
 }

@@ -16,6 +16,18 @@
     "annual_reports": [
       {
         "id": "report-2025",
+        "seeking": [
+          {"given": "bought", "page": 1, "quote": "4 Skydio X10 drones"}
+        ],
+        "costs": [
+          {"for": "buy", "amount": 936048.11, "page": 1, "quote": "$936,048.11"},
+          {"for": "upkeep", "given": "none", "page": 1, "quote": "Annual Costs: None"}
+        ],
+        "funds": [
+          {"from": "the operating budget", "page": 1},
+          {"from": "public safety impact fees", "page": 1, "quote": "Public Safety Impact Fees"},
+          {"from": "asset forfeiture money", "page": 1, "quote": "Asset Forfeiture Funds"}
+        ],
         "year": 2025,
         "period": {"from": "2025-01-01", "to": "2025-12-31"},
         "submitted": {"meeting": "2026-06-10-city-council", "item": "15"},
@@ -62,5 +74,48 @@
         "cites": [{"page": 10, "quote": "was used 3 times in South San Francisco in 2025."}]
       }
     ]
-  }
+  },
+  "readings": [
+    {
+      "element": "report_use_summary",
+      "subject": {"id": "report-2025"},
+      "outcome": "incorrect",
+      "facts": {"uses": 551, "by_model": "no", "reasons": "none"},
+      "also": [{"about": "The slides", "text": "293 flights by patrol officers and 258 from docks", "source": "2026-06-10-slides", "page": 6}],
+      "evidence": [
+        {"page": 1, "quote": "Unmanned aircraft systems were used 551 times in 2025."},
+        {"source": "2026-06-10-slides", "page": 6}
+      ],
+      "checked": "2026-12-27"
+    },
+    {
+      "element": "report_complaints",
+      "subject": {"id": "report-2025"},
+      "outcome": "met",
+      "evidence": [{"page": 1, "quote": "Summary of Complaints Received: None"}],
+      "checked": "2026-12-27"
+    },
+    {
+      "element": "report_audits_violations",
+      "subject": {"id": "report-2025"},
+      "outcome": "met",
+      "facts": {"report": "followed", "policy_list": "none_own"},
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "The drone use complied with approved South San Francisco Police Department Military Equipment Policy."
+        },
+        {"source": "2022-07-27-policy-709", "page": 12}
+      ],
+      "checked": "2026-12-27"
+    },
+    {
+      "element": "no_complaints_no_channel",
+      "subject": {"id": "report-2025"},
+      "outcome": "not_met",
+      "facts": {"way": "page"},
+      "evidence": [{"page": 1, "quote": "Summary of Complaints Received: None"}, {"source": "2026-07-11-page"}],
+      "checked": "2026-12-27"
+    }
+  ]
 }

@@ -15,6 +15,10 @@
     "annual_reports": [
       {
         "id": "report-2022",
+        "costs": [
+          {"for": "total", "given": "none", "owner": "the San Bruno Police Department", "page": 283, "quote": "None. Equipment owned, maintained, and operated by another agency"}
+        ],
+        "funds": [],
         "year": 2022,
         "submitted": {"meeting": "2023-08-28-city-council", "item": "6"},
         "equipment_reported": [
@@ -44,5 +48,81 @@
         "notes": "San Bruno's drones, flown here for Pacifica. The report gives no dates."
       }
     ]
-  }
+  },
+  "readings": [
+    {
+      "element": "report_use_summary",
+      "subject": {"id": "report-2022"},
+      "outcome": "met",
+      "facts": {"others": {"San Bruno": 5}, "reasons": "given"},
+      "evidence": [
+        {
+          "page": 276,
+          "quote": "These incidents consisted of search and rescue efforts, suspect apprehension, crime documentation and tactical operations."
+        }
+      ],
+      "checked": "2026-12-26"
+    },
+    {
+      "element": "report_complaints",
+      "subject": {"id": "report-2022"},
+      "outcome": "met",
+      "evidence": [
+        {
+          "page": 272,
+          "quote": "The City has not received any complaints, audits, or policy violations regarding the use or acquisition of the equipment."
+        }
+      ],
+      "checked": "2026-12-26"
+    },
+    {
+      "element": "report_audits_violations",
+      "subject": {"id": "report-2022"},
+      "outcome": "met",
+      "evidence": [
+        {
+          "page": 272,
+          "quote": "The City has not received any complaints, audits, or policy violations regarding the use or acquisition of the equipment."
+        },
+        {"page": 291, "quote": "were accounted for during this period"}
+      ],
+      "checked": "2026-12-26"
+    },
+    {
+      "element": "no_complaints_no_channel",
+      "subject": {"id": "report-2022"},
+      "outcome": "not_met",
+      "facts": {"way": "report"},
+      "evidence": [
+        {
+          "page": 272,
+          "quote": "The City has not received any complaints, audits, or policy violations regarding the use or acquisition of the equipment."
+        },
+        {
+          "page": 292,
+          "quote": "members of the public may register complaints or concerns or submit questions about the use of each specific type of Military Equipment in this policy by any of the following means"
+        }
+      ],
+      "checked": "2026-12-26"
+    },
+    {
+      "element": "collaboration_approved",
+      "subject": {"id": "san-bruno-2022"},
+      "outcome": "partial",
+      "facts": {
+        "listed": "no",
+        "mutual_aid": "general",
+        "dates": {"text": "not given, so some may have come before the first policy, approved 4/25/2022", "right": "unclear"}
+      },
+      "evidence": [
+        {
+          "source": "2022-04-25-ordinance-877",
+          "page": 9,
+          "quote": "Law enforcement agencies responding to a call for mutual aid within this jurisdiction shall adhere to their own policies on the use of military equipment."
+        },
+        {"page": 276}
+      ],
+      "checked": "2026-12-26"
+    }
+  ]
 }

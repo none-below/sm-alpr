@@ -15,6 +15,18 @@
     "annual_reports": [
       {
         "id": "report-2024",
+        "seeking": [
+          {"n": 2, "type": "skydio-x10", "page": 87, "quote": "With the acquisition of two Skydio X10 drones, the police department intends to"}
+        ],
+        "costs": [
+          {"for": "plan", "amount": 74934.72, "count": 2, "years": 5, "about": true, "page": 100, "quote": "will cost approximately $74,934.72"},
+          {"for": "upkeep", "given": "tbd", "page": 100, "quote": "Annual Maintenance: TBD"},
+          {"for": "staff", "amount": [100, 200], "only": "FAA licensing fees", "page": 100, "quote": "Personnel Cost: $100-200 for FAA licensing fees."},
+          {"for": "training", "given": "unpriced", "page": 100, "quote": "operator should attend monthly ongoing training"}
+        ],
+        "funds": [
+          {"from": "a state law enforcement fund (S.L.E.S.)", "page": 100, "quote": "will come from the Police Departments S.L.E.S (fund 7) account"}
+        ],
         "year": 2024,
         "submitted": {"meeting": "2025-10-27-city-council", "item": "7"},
         "equipment_reported": [
@@ -43,5 +55,64 @@
         ]
       }
     ]
-  }
+  },
+  "readings": [
+    {
+      "element": "report_use_summary",
+      "subject": {"id": "report-2024"},
+      "outcome": "incorrect",
+      "facts": {"others": {"San Bruno": 4}, "by_model": "no", "reasons": "together", "staff_report": "each_flight"},
+      "evidence": [
+        {"page": 92, "quote": "on four separate occasions, and did not utilize the Daly City PD’s (DCPD) UAS/Drone in 2024"},
+        {"source": "2025-10-27-staff-annual-report", "page": 77}
+      ],
+      "checked": "2026-12-26"
+    },
+    {
+      "element": "report_complaints",
+      "subject": {"id": "report-2024"},
+      "outcome": "met",
+      "evidence": [
+        {
+          "page": 87,
+          "quote": "The City did not receive any complaints, audits, or policy violations regarding the use or acquisition of the equipment."
+        }
+      ],
+      "checked": "2026-12-26"
+    },
+    {
+      "element": "report_audits_violations",
+      "subject": {"id": "report-2024"},
+      "outcome": "met",
+      "evidence": [
+        {
+          "page": 87,
+          "quote": "The City did not receive any complaints, audits, or policy violations regarding the use or acquisition of the equipment."
+        },
+        {
+          "source": "2025-10-27-staff-annual-report",
+          "page": 76,
+          "quote": "No internal audit findings, policy violations, or corrective actions were reported."
+        }
+      ],
+      "checked": "2026-12-26"
+    },
+    {
+      "element": "no_complaints_no_channel",
+      "subject": {"id": "report-2024"},
+      "outcome": "not_met",
+      "facts": {"way": "report"},
+      "evidence": [
+        {
+          "page": 87,
+          "quote": "The City did not receive any complaints, audits, or policy violations regarding the use or acquisition of the equipment."
+        },
+        {
+          "page": 112,
+          "quote": "members of the public may register complaints or concerns or submit questions about the use of each specific type of Military Equipment in this policy by any of the following means"
+        }
+      ],
+      "checked": "2026-12-26"
+    }
+  ]
 }

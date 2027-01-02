@@ -13,6 +13,9 @@
     "approval_events": [
       {
         "id": "approve-2024",
+        "posted": [
+          {"on": "2024-05-11", "how": "saved_copy", "file": "2023-09-13-policy-705", "source": "2024-05-11-page-transparency"}
+        ],
         "kind": "amendment",
         "policy_version": "p705-2024",
         "instrument": "ordinance",
@@ -33,6 +36,7 @@
     "renewal_events": [
       {
         "id": "renew-2024",
+        "determination": {"says": "each_type", "page": 2, "quote": "has determined that use of each type of military equipment identified in that report has complied with the military equipment use policy that was in effect at the time"},
         "meeting": "2024-10-28-city-council",
         "item": "3",
         "instrument": "ordinance",
@@ -48,5 +52,41 @@
         "notes": "Passed in one vote with other items (the consent calendar)."
       }
     ]
-  }
+  },
+  "readings": [
+    {
+      "element": "approval_findings",
+      "subject": {"id": "approve-2024"},
+      "outcome": "met",
+      "facts": {"A": "made", "B": "made", "C": "made", "D": "made"},
+      "evidence": [
+        {
+          "source": "2024-10-28-staff-ordinance",
+          "page": 179,
+          "line": "A",
+          "quote": "necessary, because there are no reasonable alternatives that can achieve the same objectives of officer and civilian safety"
+        },
+        {
+          "source": "2024-10-28-staff-ordinance",
+          "page": 179,
+          "line": "B",
+          "quote": "will safeguard the public’s welfare, safety, civil rights, and civil liberties"
+        },
+        {
+          "source": "2024-10-28-staff-ordinance",
+          "page": 179,
+          "line": "C",
+          "quote": "reasonably cost effective compared to available alternatives that can achieve the same objective of officer and civilian safety"
+        },
+        {
+          "source": "2024-10-28-staff-ordinance",
+          "page": 180,
+          "line": "D",
+          "quote": "has determined that use of each type of military equipment identified in that report has complied with the military equipment use policy that was in effect at the time"
+        },
+        {"page": 2}
+      ],
+      "checked": "2026-12-26"
+    }
+  ]
 }

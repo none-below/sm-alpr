@@ -16,6 +16,13 @@
     "annual_reports": [
       {
         "id": "report-2023",
+        "seeking": [
+          {"given": "vague", "page": 1, "quote": "The department recognizes the benefits of a drone program and will seek approval to acquire equipment to meet the needs of South San Francisco."}
+        ],
+        "costs": [
+          {"for": "total", "given": "none", "owner": "the North Central Regional SWAT team", "page": 8, "quote": "not owned by SSFPD"}
+        ],
+        "funds": [],
         "year": 2023,
         "period": {"from": "2023-01-01", "to": "2023-12-31"},
         "submitted": {"meeting": "2024-04-10-city-council", "item": "9"},
@@ -58,5 +65,69 @@
         ]
       }
     ]
-  }
+  },
+  "readings": [
+    {
+      "element": "collaboration_approved",
+      "subject": {"id": "outside-2023"},
+      "outcome": "not_met",
+      "facts": {"listed": "swat_only", "requires": "approved_except_emergency"},
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "agencies were used 27 times to locate individuals associated with violent/armed crimes and search large areas."
+        },
+        {
+          "source": "2022-07-27-policy-709",
+          "page": 3,
+          "quote": "Absent exigent circumstances, military equipment should not be used by any other law enforcement agency or member in this jurisdiction unless the military equipment is approved for use in accordance with this policy."
+        },
+        {"source": "2022-07-27-policy-709", "page": 12}
+      ],
+      "checked": "2026-12-27"
+    },
+    {
+      "element": "report_use_summary",
+      "subject": {"id": "report-2023"},
+      "outcome": "met",
+      "facts": {"uses": 27, "outside": 27, "swat": 2, "whose": "not_said", "reasons": "given"},
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "agencies were used 27 times to locate individuals associated with violent/armed crimes and search large areas."
+        },
+        {"page": 8}
+      ],
+      "checked": "2026-12-27"
+    },
+    {
+      "element": "report_complaints",
+      "subject": {"id": "report-2023"},
+      "outcome": "met",
+      "evidence": [{"page": 1, "quote": "Summary of Complaints Received: None"}],
+      "checked": "2026-12-27"
+    },
+    {
+      "element": "report_audits_violations",
+      "subject": {"id": "report-2023"},
+      "outcome": "met",
+      "facts": {"report": "followed", "policy_list": "swat_only"},
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "The drone use complied with approved South San Francisco Police Department Military Equipment Policy."
+        },
+        {"source": "2022-07-27-policy-709", "page": 12}
+      ],
+      "checked": "2026-12-27"
+    },
+    {
+      "element": "no_complaints_no_channel",
+      "subject": {"id": "report-2023"},
+      "outcome": "not_met",
+      "facts": {"way": "page"},
+      "evidence": [{"page": 1, "quote": "Summary of Complaints Received: None"}, {"source": "2024-07-17-page"}],
+      "checked": "2026-12-27"
+    }
+  ]
 }

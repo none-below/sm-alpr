@@ -14,13 +14,20 @@
     "policy_versions": [
       {
         "id": "p705-2023-02-posted",
+        "text": {"source": "2023-02-28-policy-705-posted", "pages": [[1, 3]]},
         "stage": "posted",
         "title": "Policy 705, as posted in February 2023",
         "number": "Policy 705",
         "date": "2023-02-28",
         "lexipol_release": "2023-02-27",
         "cites": [{"page": 2, "quote": "[Insert attachment here]"}],
-        "differs": "Where the approved policy has its equipment list, this one says “[Insert attachment here]”. It also leaves out the sections on discipline and on how the department answers complaints, and the line about mutual aid."
+        "differs": [
+          {"about": "Equipment list", "text": "“[Insert attachment here]”"},
+          {
+            "about": "Left out",
+            "text": "the sections on discipline and on how the department answers complaints, and the line about mutual aid"
+          }
+        ]
       }
     ]
   }

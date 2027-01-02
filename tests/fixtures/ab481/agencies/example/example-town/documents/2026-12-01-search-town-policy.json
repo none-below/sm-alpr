@@ -19,5 +19,13 @@
       {"where": "meeting_portal", "query": "military equipment", "result": "nothing"},
       {"where": "wayback", "url": "https://web.archive.org/web/*/town.example.gov/*", "result": "nothing"}
     ]
-  }
+  },
+  "readings": [
+    {
+      "element": "contract_city_policy",
+      "outcome": "not_found",
+      "searches": ["2026-12-01-search-town-policy"],
+      "checked": "2026-12-01"
+    }
+  ]
 }

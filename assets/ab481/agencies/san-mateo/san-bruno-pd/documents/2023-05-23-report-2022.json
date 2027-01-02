@@ -14,6 +14,15 @@
     "annual_reports": [
       {
         "id": "report-2022",
+        "seeking": [
+          {"n": 0, "page": 331, "quote": "Quantity Owned: 2 Quantity Sought: 0"}
+        ],
+        "costs": [
+          {"for": "total", "amount": 6900, "about": true, "page": 331, "quote": "Total Annual Cost: Approximately $6,900 (Equitable Sharing)"}
+        ],
+        "funds": [
+          {"from": "the federal Equitable Sharing program", "page": 331, "quote": "Total Annual Cost: Approximately $6,900 (Equitable Sharing)"}
+        ],
         "year": 2022,
         "period": {"from": "2022-04-26", "to": "2023-04-25"},
         "submitted": {"meeting": "2023-05-23-city-council", "item": "6b"},
@@ -23,7 +32,6 @@
             "type": null,
             "category": "c1",
             "quantity": 2,
-            "could_be": ["dji-matrice-210", "dji-mavic-2-enterprise"],
             "page": 331,
             "notes": "The report names no model. The policy approved in 2022 lists three drones."
           },
@@ -54,5 +62,50 @@
         "notes": "It gives no number of uses. The list of reasons is the same as the list of allowed uses in the policy."
       }
     ]
-  }
+  },
+  "readings": [
+    {
+      "element": "report_use_summary",
+      "subject": {"id": "report-2022"},
+      "outcome": "incorrect",
+      "facts": {"counted": "no", "reasons": "as_policy"},
+      "evidence": [
+        {
+          "page": 331,
+          "quote": "Uses this reporting period included: search and rescue; suspect apprehension; crime scene documentation; tactical operations; scene security; hazard monitoring, identification and mitigation; response to emergency calls; crisis communications; and legally authorized surveillance."
+        },
+        {
+          "source": "2022-03-01-staff-policy",
+          "page": 147,
+          "quote": "Uses may include but are not limited to: search and rescue; suspect apprehension; crime scene documentation; tactical operations; scene security; hazard monitoring, identification and mitigation; response to emergency calls; crisis communications; legally authorized surveillance."
+        }
+      ],
+      "checked": "2026-12-27"
+    },
+    {
+      "element": "report_complaints",
+      "subject": {"id": "report-2022"},
+      "outcome": "met",
+      "evidence": [{"page": 331, "quote": "Summary of Complaints/Concerns: None received"}],
+      "checked": "2026-12-27"
+    },
+    {
+      "element": "report_audits_violations",
+      "subject": {"id": "report-2022"},
+      "outcome": "met",
+      "evidence": [{"page": 331, "quote": "Audits/Violations of Policy/Actions Taken: None"}],
+      "checked": "2026-12-27"
+    },
+    {
+      "element": "no_complaints_no_channel",
+      "subject": {"id": "report-2022"},
+      "outcome": "not_met",
+      "facts": {"way": "policy"},
+      "evidence": [
+        {"page": 331, "quote": "Summary of Complaints/Concerns: None received"},
+        {"source": "2022-03-01-staff-policy", "page": 146}
+      ],
+      "checked": "2026-12-27"
+    }
+  ]
 }

@@ -15,6 +15,20 @@
     "approval_events": [
       {
         "id": "approve-2022",
+        "first_sent": {"meeting": "2022-04-11-city-council", "source": "2022-04-11-minutes", "page": 2},
+        "posted": [
+          {
+            "on": "2022-04-08",
+            "how": "agency_says",
+            "source": "2022-05-09-staff-policy",
+            "page": 158,
+            "quote": "On April 8, 2022, the draft Military Use Policy, Draft Ordinance and related documents were posted on the City’s website"
+          },
+          {"on": "2022-04-08", "how": "file_made", "source": "2022-04-08-list-posted", "page": 1}
+        ],
+        "promises": [
+          {"what": "yearly_vote", "where": "§ 9.56.030(F)", "page": 150, "quote": "The City Council shall review this ordinance at least annually and vote on whether to renew it at a regular meeting"}
+        ],
         "kind": "initial",
         "policy_version": "p708-2022",
         "instrument": "ordinance",
@@ -32,5 +46,59 @@
         "notes": "The ordinance sets rules for approving a policy, but doesn't name Policy 708 or its equipment list. Both were before the Council on 5/9/2022, and every yearly report since says the Council approved the policy on this date. We count both as approved."
       }
     ]
-  }
+  },
+  "readings": [
+    {
+      "element": "agency_covered",
+      "outcome": "met",
+      "facts": {"kind": "city_pd"},
+      "evidence": [{"page": 147}],
+      "checked": "2026-12-27"
+    },
+    {
+      "element": "ordinance_exigent_bypass",
+      "outcome": "met",
+      "facts": {"clause": "yes", "where": "§ 9.56.040 (Ordinance 1458)", "tell_within": 30},
+      "evidence": [
+        {
+          "page": 150,
+          "line": "clause",
+          "quote": "Notwithstanding the provisions of this Chapter, the Police Department may acquire, borrow and/or use Military Equipment in Exigent Circumstances without following the requirements of this code."
+        },
+        {"page": 150, "line": "where"}
+      ],
+      "checked": "2026-12-30"
+    },
+    {
+      "element": "approval_findings",
+      "subject": {"id": "approve-2022"},
+      "outcome": "not_met",
+      "facts": {
+        "A": "not_made",
+        "B": "not_made",
+        "C": "not_needed",
+        "D": "not_made",
+        "looked_in": ["ordinance", "staff_report", "minutes"],
+        "ordinance_requires": "yes"
+      },
+      "evidence": [
+        {"page": 147},
+        {
+          "page": 150,
+          "quote": "The City Council shall only approve a Military Equipment Use Policy pursuant to this chapter if it determines all the following"
+        },
+        {"source": "2022-05-09-staff-policy", "page": 158},
+        {"source": "2022-05-23-minutes", "page": 5}
+      ],
+      "checked": "2026-12-27"
+    },
+    {
+      "element": "prior_use_finding_unsupported",
+      "subject": {"id": "approve-2022"},
+      "outcome": "not_met",
+      "facts": {"decision": "none"},
+      "evidence": [{"page": 147}, {"source": "2022-05-23-minutes", "page": 5}],
+      "checked": "2026-12-27"
+    }
+  ]
 }

@@ -13,5 +13,14 @@
       "fetched": "2026-12-27"
     },
     "notes": "Sends readers to the Archives page for the policy and “the Annual Military Equipment Reports from 2022 to 2024”. It has a notice for a presentation on 4/20/2026. It gives an email address, militaryequipment@ssf.net, for questions, comments or concerns."
-  }
+  },
+  "readings": [
+    {
+      "element": "complaint_channel_published",
+      "outcome": "met",
+      "facts": {"where": "page", "ways": ["email", "phone", "visit"], "approved_policy": "missing_too"},
+      "evidence": [{}, {"source": "2023-05-24-page"}],
+      "checked": "2026-12-27"
+    }
+  ]
 }

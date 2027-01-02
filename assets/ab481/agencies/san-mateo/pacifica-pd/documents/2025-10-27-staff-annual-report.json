@@ -12,9 +12,22 @@
     "notes": "It says the 2024 report was on the department's website from 9/8/2025 and went to the Council on 9/15/2025. The resolution, pp. 80-81, is unsigned and has no number."
   },
   "says": {
+    "renewal_events": [
+      {
+        "id": "renew-2025",
+        "determination": {"says": "each_type", "page": 81, "quote": "has determined that use of each type of military equipment identified in that report has complied with the military equipment use policy that was in effect at the time"},
+        "cites": [{"page": 81}]
+      }
+    ],
     "annual_reports": [
       {
         "id": "report-2024",
+        "costs": [
+          {"for": "plan", "amount": 71000, "count": 2, "years": 5, "about": true, "page": 78, "quote": "training, and required licenses is approximately $71,000"}
+        ],
+        "funds": [
+          {"from": "a federal COPS grant", "page": 78, "quote": "Department of Justice COPS Technology and Equipment Grant"}
+        ],
         "sent": "2025-09-15",
         "community_meeting": "2025-09-10-community-meeting",
         "cites": [
@@ -26,8 +39,9 @@
       {
         "id": "dji-order-2024",
         "kind": "purchase",
-        "date": "2024-11",
-        "date_basis": "estimated",
+        "date": "2025-08-29",
+        "date_basis": "by",
+        "not_before": "2024-10-09",
         "canceled": true,
         "vendor": "Axon Enterprise",
         "equipment": [
@@ -36,6 +50,7 @@
             "type": null,
             "could_be": ["dji-matrice-30t"],
             "category": "c1",
+            "quantity_together": 2,
             "page": 78,
             "notes": "The report from October 2024 names the two models."
           },
@@ -44,18 +59,20 @@
             "type": null,
             "could_be": ["dji-mavic-3-thermal"],
             "category": "c1",
+            "quantity_together": 2,
             "page": 78,
             "notes": "The report from October 2024 names the two models."
           }
         ],
         "cites": [{"page": 78, "quote": "the prior order for the DJI drones was canceled"}],
-        "notes": "We don't have the order or its date. The City says it followed the Council's October 2024 vote, so it is dated to the month after. U.S. Customs held up the drones and the City canceled."
+        "notes": "We don't have the order or its date. The staff report for the meeting of 10/14/2024 says that the department “intends to procure” the two drones and that the City Manager “will be executing” the contract (p. 165). Its packet was made on 10/9/2024, so the order came after that day. The staff report for 10/28/2024 repeats the paragraph word for word. By 8/29/2025 a draft policy lists the two drones that replaced them. U.S. Customs held up the DJI drones and the City canceled the order."
       },
       {
         "id": "x10-purchase-2025",
         "kind": "purchase",
-        "date": "2025-09",
-        "date_basis": "estimated",
+        "date": "2025-08-29",
+        "date_basis": "by",
+        "not_before": "2024-10-28",
         "vendor": "Axon Enterprise",
         "amount": 74934.72,
         "funding": "The policy and the reports say S.L.E.S. (fund 7), a state law enforcement fund. The staff report says a federal COPS grant, and about $71,000.",
@@ -73,7 +90,7 @@
         "cites": [
           {"page": 78, "quote": "The Department subsequently purchased two (2) replacement drones from Skydio"}
         ],
-        "notes": "We don't have the contract. The date is the latest it could be: the City's file with the 2024 report, dated 9/5/2025, says the purchase had been made. The policy says “2 purchased in 2024”, and the report says it came after months of delay to an order placed after October 2024."
+        "notes": "We don't have the contract. The date is the latest it could be: the draft policy of 8/29/2025 already lists the two drones. The policy says “2 purchased in 2024”. The report says that they were bought “After several months of delay” to the DJI order, so after the vote of 10/28/2024."
       }
     ],
     "deployments": [
@@ -92,5 +109,32 @@
         "notes": "San Bruno's drones, flown here for Pacifica on 2/1, 2/25, 7/8 and 11/22/2024."
       }
     ]
-  }
+  },
+  "readings": [
+    {
+      "element": "prior_use_finding_unsupported",
+      "subject": {"id": "approve-2025"},
+      "outcome": "not_met",
+      "facts": {"decision": "followed", "support": "each_flight"},
+      "evidence": [{"page": 76, "quote": "All uses of military equipment complied with the Military Equipment Use Policy."}, {"page": 77}],
+      "checked": "2026-12-26"
+    },
+    {
+      "element": "collaboration_approved",
+      "subject": {"id": "san-bruno-2024"},
+      "outcome": "partial",
+      "facts": {"listed": "yes", "listed_since": "2024-10-28", "after": 1, "before": 3},
+      "also": [{"about": "The policy before that vote", "text": "had no equipment list of its own", "source": "2024-10-28-policy-705", "page": 216}],
+      "evidence": [
+        {"source": "2023-08-28-policy-705", "page": 295},
+        {
+          "source": "2024-10-28-policy-705",
+          "page": 216,
+          "quote": "Pacifica Police collaborates with the San Bruno Police Department in the use of their UAV's (drones) within the City limits"
+        },
+        {"page": 77}
+      ],
+      "checked": "2026-12-26"
+    }
+  ]
 }

@@ -7,7 +7,7 @@
     "type": "regular",
     "portal_meeting": "1574",
     "items": [
-      {"item": "11", "title": "Accept Annual Report – Military Equipment Use for the Police Department", "on_consent": true}
+      {"item": "11", "title": "Accept Annual Report – Military Equipment Use for the Police Department", "on_consent": true, "minutes_page": 3}
     ]
   },
   "documents": [
@@ -28,6 +28,7 @@
     "renewal_events": [
       {
         "id": "review-2023",
+        "determination": {"says": "title_only", "page": 3},
         "meeting": "2023-05-22-city-council",
         "item": "11",
         "instrument": "resolution",

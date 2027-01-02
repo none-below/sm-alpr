@@ -2,93 +2,17 @@
   "schema": "ab481-findings/1",
   "results": [
     {
-      "element": "report_use_summary",
-      "subject": {"id": "report-2024"},
-      "outcome": "partial",
-      "facts": {"training": 404, "operational": 523, "incidents": 235},
-      "evidence": [
-        {
-          "source": "2025-06-23-report-2024",
-          "page": 164,
-          "quote": "In total there were 404 training or pre-shift inspection flights, and there were 523 operational flight missions. The 523 operational flights were related to 235 separate incidents."
-        }
-      ],
-      "checked": "2026-12-27",
-      "notes": "It gives one total for operational flights by all three models, and lists the reasons together with no count for each."
-    },
-    {
-      "element": "report_complaints",
-      "subject": {"id": "report-2024"},
-      "outcome": "met",
-      "evidence": [
-        {"source": "2025-06-23-report-2024", "page": 164, "quote": "Daly City PD did not receive any complaints or concerns regarding this item."}
-      ],
-      "checked": "2026-12-27"
-    },
-    {
-      "element": "report_audits_violations",
-      "subject": {"id": "report-2024"},
-      "outcome": "met",
-      "evidence": [
-        {"source": "2025-06-23-report-2024", "page": 164, "quote": "Daly City PD conducted an audit of the equipment and accounted for all equipment."}
-      ],
-      "checked": "2026-12-27"
-    },
-    {
-      "element": "no_complaints_no_channel",
-      "subject": {"id": "report-2024"},
-      "outcome": "not_met",
-      "evidence": [
-        {"source": "2025-06-23-report-2024", "page": 164, "quote": "Daly City PD did not receive any complaints or concerns regarding this item."},
-        {"source": "2026-12-26-page-1101"}
-      ],
-      "checked": "2026-12-27",
-      "notes": "The military equipment page gives ways to complain."
-    },
-    {
-      "element": "report_costs",
-      "subject": {"id": "report-2024"},
-      "outcome": "partial",
-      "facts": {"per_type": false, "acquisition": "TBD", "training": 12425.69, "annual": 8000, "funding": null},
-      "evidence": [
-        {"source": "2025-06-23-report-2024", "page": 164, "quote": "Training: $12,425.69"},
-        {"source": "2025-06-23-report-2024", "page": 164, "quote": "Acquisition: $TBD"},
-        {"source": "2025-06-23-report-2024", "page": 163, "quote": "approximately $8,000 per year"}
-      ],
-      "checked": "2026-12-27",
-      "notes": "For purchases it says “$TBD”. It doesn't say where the money for the next year will come from."
-    },
-    {
-      "element": "report_quantity_sought",
-      "subject": {"id": "report-2024"},
-      "outcome": "not_met",
-      "evidence": [
-        {"source": "2025-06-23-report-2024", "page": 164, "quote": "we are evaluating options to expand our UAS technology and subsequently expand the quantity and type of UAS equipment we have."},
-        {"source": "2025-06-23-staff-axon", "page": 185},
-        {"source": "2025-06-23-staff-axon", "page": 186}
-      ],
-      "checked": "2026-12-27",
-      "notes": "It says the department was looking at getting more drones, with no number or model. The next item on the same agenda was to buy 22."
-    },
-    {
-      "element": "report_posted",
-      "subject": {"id": "report-2024"},
-      "outcome": "met",
-      "facts": {"linked": true},
-      "evidence": [
-        {"source": "2026-12-26-page-1101"},
-        {"source": "2025-06-16-report-2024-posted", "page": 1}
-      ],
-      "checked": "2026-12-27"
-    },
-    {
       "element": "community_meeting",
       "subject": {"id": "report-2024"},
-      "outcome": "not_found",
+      "also": [
+        {
+          "about": "National Night Out",
+          "text": "8/5/2025, 43 days after the Council had it. The notice says nothing about the report.",
+          "source": "2025-07-31-newsletter"
+        }
+      ],
       "evidence": [{"source": "2025-07-31-newsletter"}],
-      "searches": ["2026-12-27-search-community-meeting"],
-      "checked": "2026-12-27",
-      "notes": "The Council approved the report in one vote with other items. The City held National Night Out on 8/5/2025, 43 days later, and its notice says nothing about the report."
+      "checked": "2026-12-27"
     }
   ]
 }

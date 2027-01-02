@@ -7,7 +7,7 @@
     "type": "regular",
     "portal_meeting": "3190",
     "items": [
-      {"item": "15", "title": "Resolution approving the 2025 Annual Military Equipment Report", "on_consent": true}
+      {"item": "15", "title": "Resolution approving the 2025 Annual Military Equipment Report", "on_consent": true, "minutes_page": 5}
     ]
   },
   "documents": [
@@ -20,5 +20,14 @@
       "found_at": "https://ci-ssf-ca.legistar.com/MeetingDetail.aspx?LEGID=3190&GID=642&G=AB0DBA14-2178-44F9-8717-0A485E05DB8B",
       "archive": {"sha256": "0dc4e566901682743176ea406db737a03a76316a5c8f55d3ae0c2b53347370a1", "fetched": "2026-12-27"}
     }
-  ]
+  ],
+  "says": {
+    "renewal_events": [
+      {
+        "id": "review-2026",
+        "source": "2026-06-10-minutes",
+        "cites": [{"page": 5}]
+      }
+    ]
+  }
 }

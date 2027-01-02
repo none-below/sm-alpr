@@ -7,11 +7,12 @@
     "type": "regular",
     "portal_meeting": "2125",
     "items": [
-      {"item": "15", "title": "Annual Report – Military Equipment Use for the Police Department", "on_consent": true},
+      {"item": "15", "title": "Annual Report – Military Equipment Use for the Police Department", "on_consent": true, "minutes_page": 4},
       {
         "item": "16",
         "title": "Authorize the Execution of an Axon Renewal Agreement, Approve and Appropriate Funds for the Expansion of the Unmanned Aerial Systems Program for the Police Department",
-        "on_consent": true
+        "on_consent": true,
+        "minutes_page": 4
       }
     ]
   },
@@ -33,6 +34,7 @@
     "renewal_events": [
       {
         "id": "review-2025",
+        "determination": {"says": "title_only", "page": 4},
         "meeting": "2025-06-23-city-council",
         "item": "15",
         "instrument": "resolution",

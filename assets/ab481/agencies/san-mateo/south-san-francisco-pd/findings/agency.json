@@ -2,70 +2,9 @@
   "schema": "ab481-findings/1",
   "results": [
     {
-      "element": "agency_covered",
-      "outcome": "met",
-      "facts": {"kind": "city_pd"},
-      "evidence": [{"source": "2022-07-27-ordinance-1635"}],
-      "checked": "2026-12-27"
-    },
-    {
-      "element": "legacy_process_started",
-      "outcome": "partial",
-      "facts": {"first_submission": "2022-06-22"},
-      "evidence": [
-        {"source": "2022-07-27-ordinance-1635", "quote": "was published on the South San Francisco Police Department"},
-        {"source": "2022-05-09-page"},
-        {"source": "2022-06-22-minutes", "page": 6}
-      ],
-      "checked": "2026-12-27",
-      "notes": "The City says the draft was posted on 4/22/2022, before the deadline of 5/1/2022. The first saved copy of the page that gives a Council date is from 5/9/2022, and the draft went to the Council on 6/22/2022."
-    },
-    {
-      "element": "legacy_cease_use",
-      "outcome": "met",
-      "facts": {"approval": "2022-07-27"},
-      "evidence": [{"source": "2022-07-27-minutes", "page": 3}],
-      "checked": "2026-12-27",
-      "notes": "Approved 35 days after the draft first went to the Council."
-    },
-    {
-      "element": "policy_posted",
-      "outcome": "met",
-      "facts": {"url": "https://www.ssfca.gov/Departments/Police-Department/Archives", "found": true, "complete": true},
-      "evidence": [
-        {"source": "2026-12-05-page-archives"},
-        {"source": "2022-12-05-policy-709-posted", "page": 12},
-        {"source": "2026-08-18-policy-610", "page": 1}
-      ],
-      "checked": "2026-12-27",
-      "notes": "The newest saved copy of the page, from 12/5/2026, links the text the Council adopted. The department's drone rules, Policy 610, are on another site. They give no models, numbers or costs, and we found no Council vote on them."
-    },
-    {
-      "element": "complaint_channel_published",
-      "outcome": "met",
-      "facts": {"route": "email, phone or in person", "scope": "military equipment"},
-      "evidence": [
-        {"source": "2026-07-11-page"},
-        {"source": "2023-05-24-page"}
-      ],
-      "checked": "2026-12-27",
-      "notes": "The military equipment page gives an email address for “questions, comments, or concerns”, and says to call or visit the department. The policy itself gives none. This is about whether a route is published; we don't test whether it works."
-    },
-    {
       "element": "posted_only_in_packet",
-      "outcome": "met",
-      "facts": {
-        "documents": [
-          {"document": "report-2025", "where_found": "6/10/2026 Council agenda", "agency_site_links": false}
-        ]
-      },
-      "evidence": [
-        {"source": "2026-06-10-report-2025", "page": 1},
-        {"source": "2026-12-05-page-archives"},
-        {"source": "2026-07-11-page"}
-      ],
-      "checked": "2026-12-27",
-      "notes": "The 2025 report. The page had the first three yearly reports and not this one in the newest saved copy, from 12/5/2026. The City's website refuses scripts, so we couldn't check it later than that."
+      "also": [{"about": "Why no newer copy", "text": "the City's website refuses scripts, so we couldn't check after 12/5/2026"}],
+      "checked": "2026-12-27"
     }
   ]
 }

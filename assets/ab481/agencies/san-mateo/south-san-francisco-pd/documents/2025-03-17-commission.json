@@ -5,11 +5,13 @@
     "body": "Commission on Equity and Public Safety",
     "date": "2025-03-17",
     "type": "committee",
+    "announced": ["agency_page"],
+    "languages": ["English", "Spanish"],
     "portal_meeting": "3028",
     "venue": "City Hall, City Manager's Conference Room, 400 Grand Avenue",
     "time": "18:00",
     "items": [
-      {"item": "1", "title": "Presentation on City of South San Francisco Police Department's Annual Military Equipment Report", "on_consent": false}
+      {"item": "1", "title": "Presentation on City of South San Francisco Police Department's Annual Military Equipment Report", "on_consent": false, "minutes_page": 1}
     ],
     "notice": [{"source": "2025-06-13-page"}],
     "notes": "A regular meeting of a City commission, open to the public. The department used it for the report's community meeting."
@@ -30,7 +32,7 @@
       "date": "2025-03-17",
       "url": "https://ci-ssf-ca.legistar1.com/ci-ssf-ca/attachments/8f35d492-9ca2-49ca-a2e5-04de8872cce6.pdf",
       "archive": {"sha256": "ee3aaf01b43ef62bf9dadcc7de720c26151fe8215c6b7dac360f955e44022b99", "fetched": "2026-12-27"},
-      "notes": "The file was made on 3/13/2025, four days before the meeting."
+      "file_dates": {"created": "2025-03-13"}
     }
   ]
 }

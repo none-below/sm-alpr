@@ -15,6 +15,13 @@
     "policy_versions": [
       {
         "id": "p705-2025",
+        "text": {"source": "2025-10-27-policy-705", "pages": [[113, 116], [119, 136]], "layout": true},
+        "costs": [
+          {"for": "buy", "amount": 74934.72, "types": ["skydio-x10"], "count": 2, "years": 5, "about": true, "page": 123, "quote": "cost approximately $74,934.72"},
+          {"for": "upkeep", "given": "tbd", "types": ["skydio-x10"], "page": 123, "quote": "Annual Maintenance: TBD"},
+          {"for": "total", "given": "none", "owner": "the San Bruno Police Department", "page": 126, "quote": "None. Equipment owned, maintained, and operated by another agency"},
+          {"for": "total", "given": "none", "owner": "the Daly City Police Department", "page": 128, "quote": "None. Equipment owned, maintained, and operated by another agency"}
+        ],
         "stage": "adopted",
         "title": "Policy 705, Military Equipment, with its 2025 equipment lists",
         "number": "Policy 705",
@@ -85,5 +92,373 @@
         "notes": "The first approved list with drones of Pacifica's own, and with Daly City's. The entry for Daly City's drones has its own, shorter list of uses. The Council renewed the same text on 10/12/2026."
       }
     ]
-  }
+  },
+  "readings": [
+    {
+      "element": "policy_type_description",
+      "subject": {"type": "dji-matrice-210"},
+      "outcome": "met",
+      "evidence": [{"page": 126}],
+      "checked": "2026-12-26"
+    },
+    {
+      "element": "policy_capabilities",
+      "subject": {"type": "dji-matrice-210"},
+      "outcome": "met",
+      "evidence": [{"page": 126}],
+      "checked": "2026-12-26"
+    },
+    {
+      "element": "policy_lifespan",
+      "subject": {"type": "dji-matrice-210"},
+      "outcome": "met",
+      "facts": {"text": "Approximately 5 years", "per_type": true},
+      "evidence": [{"page": 126, "quote": "Lifespan: Approximately 5 years"}],
+      "checked": "2026-12-26"
+    },
+    {
+      "element": "policy_manufacturer_description",
+      "subject": {"type": "dji-matrice-210"},
+      "outcome": "met",
+      "evidence": [{"page": 126}],
+      "checked": "2026-12-26"
+    },
+    {
+      "element": "policy_authorized_uses",
+      "subject": {"type": "dji-matrice-210"},
+      "outcome": "met",
+      "evidence": [{"page": 126, "quote": "Uses may include but are not limited to"}],
+      "checked": "2026-12-26"
+    },
+    {
+      "element": "policy_legal_rules",
+      "subject": {"type": "dji-matrice-210"},
+      "outcome": "met",
+      "evidence": [{"page": 126}, {"page": 127}],
+      "checked": "2026-12-26"
+    },
+    {
+      "element": "policy_training",
+      "subject": {"type": "dji-matrice-210"},
+      "outcome": "partial",
+      "facts": {"own": "none_theirs", "their_pilots": "not_said"},
+      "evidence": [{"page": 127, "quote": "None. Equipment owned, maintained, and operated by San Bruno PD."}],
+      "checked": "2026-12-26"
+    },
+    {
+      "element": "policy_type_description",
+      "subject": {"type": "dji-matrice-30"},
+      "outcome": "partial",
+      "facts": {"listed_as": "DJI Matrice 30 Series", "names": "series"},
+      "evidence": [{"page": 127}],
+      "checked": "2026-12-26"
+    },
+    {
+      "element": "policy_capabilities",
+      "subject": {"type": "dji-matrice-30"},
+      "outcome": "met",
+      "evidence": [{"page": 127}],
+      "checked": "2026-12-26"
+    },
+    {
+      "element": "policy_lifespan",
+      "subject": {"type": "dji-matrice-30"},
+      "outcome": "met",
+      "facts": {"text": "Approximately 5 years", "per_type": true},
+      "evidence": [{"page": 127, "quote": "Lifespan: Approximately 5 years"}],
+      "checked": "2026-12-26"
+    },
+    {
+      "element": "policy_manufacturer_description",
+      "subject": {"type": "dji-matrice-30"},
+      "outcome": "met",
+      "evidence": [{"page": 127}],
+      "checked": "2026-12-26"
+    },
+    {
+      "element": "policy_authorized_uses",
+      "subject": {"type": "dji-matrice-30"},
+      "outcome": "met",
+      "evidence": [{"page": 127, "quote": "Current uses for the UAS include traffic collision investigations"}, {"page": 128}],
+      "checked": "2026-12-26"
+    },
+    {
+      "element": "policy_legal_rules",
+      "subject": {"type": "dji-matrice-30"},
+      "outcome": "incorrect",
+      "facts": {"written_for": "ground_vehicles", "covers": "privacy", "faa_rules": "missing"},
+      "evidence": [
+        {
+          "page": 128,
+          "quote": "The use of unmanned, remotely piloted, powered ground vehicles potentially involves privacy considerations."
+        }
+      ],
+      "checked": "2026-12-26"
+    },
+    {
+      "element": "policy_training",
+      "subject": {"type": "dji-matrice-30"},
+      "outcome": "partial",
+      "facts": {"own": "none_theirs", "their_pilots": "not_said"},
+      "evidence": [{"page": 128, "quote": "None. Equipment owned, maintained, and operated by DCPD SWAT."}],
+      "checked": "2026-12-26"
+    },
+    {
+      "element": "policy_type_description",
+      "subject": {"type": "dji-mavic-2-enterprise"},
+      "outcome": "met",
+      "evidence": [{"page": 126}],
+      "checked": "2026-12-26"
+    },
+    {
+      "element": "policy_capabilities",
+      "subject": {"type": "dji-mavic-2-enterprise"},
+      "outcome": "met",
+      "evidence": [{"page": 126}],
+      "checked": "2026-12-26"
+    },
+    {
+      "element": "policy_lifespan",
+      "subject": {"type": "dji-mavic-2-enterprise"},
+      "outcome": "met",
+      "facts": {"text": "Approximately 5 years", "per_type": true},
+      "evidence": [{"page": 126, "quote": "Lifespan: Approximately 5 years"}],
+      "checked": "2026-12-26"
+    },
+    {
+      "element": "policy_manufacturer_description",
+      "subject": {"type": "dji-mavic-2-enterprise"},
+      "outcome": "met",
+      "evidence": [{"page": 126}],
+      "checked": "2026-12-26"
+    },
+    {
+      "element": "policy_authorized_uses",
+      "subject": {"type": "dji-mavic-2-enterprise"},
+      "outcome": "met",
+      "evidence": [{"page": 126, "quote": "Uses may include but are not limited to"}],
+      "checked": "2026-12-26"
+    },
+    {
+      "element": "policy_legal_rules",
+      "subject": {"type": "dji-mavic-2-enterprise"},
+      "outcome": "met",
+      "evidence": [{"page": 126}, {"page": 127}],
+      "checked": "2026-12-26"
+    },
+    {
+      "element": "policy_training",
+      "subject": {"type": "dji-mavic-2-enterprise"},
+      "outcome": "partial",
+      "facts": {"own": "none_theirs", "their_pilots": "not_said"},
+      "evidence": [{"page": 127, "quote": "None. Equipment owned, maintained, and operated by San Bruno PD."}],
+      "checked": "2026-12-26"
+    },
+    {
+      "element": "policy_type_description",
+      "subject": {"type": "dji-mavic-3-thermal"},
+      "outcome": "met",
+      "evidence": [{"page": 127}],
+      "checked": "2026-12-26"
+    },
+    {
+      "element": "policy_capabilities",
+      "subject": {"type": "dji-mavic-3-thermal"},
+      "outcome": "met",
+      "evidence": [{"page": 127}],
+      "checked": "2026-12-26"
+    },
+    {
+      "element": "policy_lifespan",
+      "subject": {"type": "dji-mavic-3-thermal"},
+      "outcome": "met",
+      "facts": {"text": "Approximately 5 years", "per_type": true},
+      "evidence": [{"page": 127, "quote": "Lifespan: Approximately 5 years"}],
+      "checked": "2026-12-26"
+    },
+    {
+      "element": "policy_manufacturer_description",
+      "subject": {"type": "dji-mavic-3-thermal"},
+      "outcome": "met",
+      "evidence": [{"page": 127}],
+      "checked": "2026-12-26"
+    },
+    {
+      "element": "policy_authorized_uses",
+      "subject": {"type": "dji-mavic-3-thermal"},
+      "outcome": "met",
+      "evidence": [{"page": 127, "quote": "Current uses for the UAS include traffic collision investigations"}, {"page": 128}],
+      "checked": "2026-12-26"
+    },
+    {
+      "element": "policy_legal_rules",
+      "subject": {"type": "dji-mavic-3-thermal"},
+      "outcome": "incorrect",
+      "facts": {"written_for": "ground_vehicles", "covers": "privacy", "faa_rules": "missing"},
+      "evidence": [
+        {
+          "page": 128,
+          "quote": "The use of unmanned, remotely piloted, powered ground vehicles potentially involves privacy considerations."
+        }
+      ],
+      "checked": "2026-12-26"
+    },
+    {
+      "element": "policy_training",
+      "subject": {"type": "dji-mavic-3-thermal"},
+      "outcome": "partial",
+      "facts": {"own": "none_theirs", "their_pilots": "not_said"},
+      "evidence": [{"page": 128, "quote": "None. Equipment owned, maintained, and operated by DCPD SWAT."}],
+      "checked": "2026-12-26"
+    },
+    {
+      "element": "policy_type_description",
+      "subject": {"type": "dji-phantom-4-pro-v2"},
+      "outcome": "met",
+      "evidence": [{"page": 127}],
+      "checked": "2026-12-26"
+    },
+    {
+      "element": "policy_capabilities",
+      "subject": {"type": "dji-phantom-4-pro-v2"},
+      "outcome": "met",
+      "evidence": [{"page": 127}],
+      "checked": "2026-12-26"
+    },
+    {
+      "element": "policy_lifespan",
+      "subject": {"type": "dji-phantom-4-pro-v2"},
+      "outcome": "met",
+      "facts": {"text": "Approximately 5 years", "per_type": true},
+      "evidence": [{"page": 127, "quote": "Lifespan: Approximately 5 years"}],
+      "checked": "2026-12-26"
+    },
+    {
+      "element": "policy_manufacturer_description",
+      "subject": {"type": "dji-phantom-4-pro-v2"},
+      "outcome": "met",
+      "evidence": [{"page": 127}],
+      "checked": "2026-12-26"
+    },
+    {
+      "element": "policy_authorized_uses",
+      "subject": {"type": "dji-phantom-4-pro-v2"},
+      "outcome": "met",
+      "evidence": [{"page": 127, "quote": "Current uses for the UAS include traffic collision investigations"}, {"page": 128}],
+      "checked": "2026-12-26"
+    },
+    {
+      "element": "policy_legal_rules",
+      "subject": {"type": "dji-phantom-4-pro-v2"},
+      "outcome": "incorrect",
+      "facts": {"written_for": "ground_vehicles", "covers": "privacy", "faa_rules": "missing"},
+      "evidence": [
+        {
+          "page": 128,
+          "quote": "The use of unmanned, remotely piloted, powered ground vehicles potentially involves privacy considerations."
+        }
+      ],
+      "checked": "2026-12-26"
+    },
+    {
+      "element": "policy_training",
+      "subject": {"type": "dji-phantom-4-pro-v2"},
+      "outcome": "partial",
+      "facts": {"own": "none_theirs", "their_pilots": "not_said"},
+      "evidence": [{"page": 128, "quote": "None. Equipment owned, maintained, and operated by DCPD SWAT."}],
+      "checked": "2026-12-26"
+    },
+    {
+      "element": "policy_compliance_mechanisms",
+      "subject": {"id": "p705-2025"},
+      "outcome": "partial",
+      "facts": {"outside": "gets_report", "inside": "coordinator", "penalty": "none", "earlier": "had_discipline"},
+      "evidence": [
+        {
+          "page": 114,
+          "quote": "The Chief of Police should designate a member of this department to act as the military equipment coordinator."
+        }
+      ],
+      "checked": "2026-12-26"
+    },
+    {
+      "element": "policy_public_complaints",
+      "subject": {"id": "p705-2025"},
+      "outcome": "not_met",
+      "facts": {"submission": "assigned", "response": "assigned", "elsewhere": ["first_policy", "yearly_reports"]},
+      "evidence": [
+        {
+          "page": 114,
+          "quote": "Establishing the procedure for a person to register a complaint or concern, or how that person may submit a question about the use of a type of military equipment, and how the Department will respond in a timely manner."
+        }
+      ],
+      "checked": "2026-12-26"
+    },
+    {
+      "element": "exigent_bypass_clause",
+      "subject": {"id": "p705-2025"},
+      "outcome": "not_met",
+      "facts": {"clause": "no"},
+      "evidence": [{"page": 115}],
+      "checked": "2026-12-26"
+    },
+    {
+      "element": "open_ended_uses",
+      "subject": {"id": "p705-2025"},
+      "outcome": "met",
+      "evidence": [{"page": 123, "quote": "Uses may include but are not limited to"}],
+      "checked": "2026-12-26"
+    },
+    {
+      "element": "policy_type_description",
+      "subject": {"type": "skydio-x10"},
+      "outcome": "met",
+      "evidence": [{"page": 123}],
+      "checked": "2026-12-26"
+    },
+    {
+      "element": "policy_capabilities",
+      "subject": {"type": "skydio-x10"},
+      "outcome": "met",
+      "evidence": [{"page": 123}],
+      "checked": "2026-12-26"
+    },
+    {
+      "element": "policy_lifespan",
+      "subject": {"type": "skydio-x10"},
+      "outcome": "met",
+      "facts": {"text": "Approximately 5 years", "per_type": true},
+      "evidence": [{"page": 123, "quote": "Lifespan: Approximately 5 years"}],
+      "checked": "2026-12-26"
+    },
+    {
+      "element": "policy_manufacturer_description",
+      "subject": {"type": "skydio-x10"},
+      "outcome": "met",
+      "evidence": [{"page": 123}],
+      "checked": "2026-12-26"
+    },
+    {
+      "element": "policy_authorized_uses",
+      "subject": {"type": "skydio-x10"},
+      "outcome": "met",
+      "evidence": [{"page": 123, "quote": "Uses may include but are not limited to"}],
+      "checked": "2026-12-26"
+    },
+    {
+      "element": "policy_legal_rules",
+      "subject": {"type": "skydio-x10"},
+      "outcome": "met",
+      "evidence": [{"page": 124}],
+      "checked": "2026-12-26"
+    },
+    {
+      "element": "policy_training",
+      "subject": {"type": "skydio-x10"},
+      "outcome": "met",
+      "facts": {"own": "faa_license"},
+      "evidence": [{"page": 124, "quote": "All department UAS drone operators will be licensed by FAA."}],
+      "checked": "2026-12-26"
+    }
+  ]
 }

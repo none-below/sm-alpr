@@ -1,0 +1,44 @@
+{
+  "schema": "ab481-document/1",
+  "document": {
+    "id": "2026-12-22-email-returned",
+    "kind": "delivery_failure",
+    "title": "Notice from the City's mail system that an email to the complaint address in the posted policy couldn't be delivered",
+    "date": "2026-12-22",
+    "dataset": "assets/ab481/held/foster-city-pd/2026-12-22-email-returned.pdf",
+    "archive": {
+      "sha256": "1cf59dfbc9371386e9d67e3781851ccb7a682a0b9c1d91b2327c8fd96a75511b",
+      "fetched": "2026-12-22"
+    },
+    "notes": "It isn't posted anywhere else, so our copy is printed from the saved email. The sender's address is blacked out, and the copy of the complaint under the notice is left out. The same email went to Police@fostercity.org, the address in the policy approved on 5/4/2026, and no notice came back about that one."
+  },
+  "readings": [
+    {
+      "element": "complaint_channel_published",
+      "outcome": "partial",
+      "facts": {"where": "policy", "ways": ["phone", "mail"], "email_failed": "2026-12-22"},
+      "also": [
+        {
+          "about": "Policy approved 5/4/2026",
+          "text": "gives a different email address, but the website still has the older policy",
+          "source": "2026-05-04-policy-709",
+          "page": 52
+        }
+      ],
+      "evidence": [
+        {
+          "source": "2026-12-21-policy-709-posted",
+          "page": 3,
+          "quote": "members of the public may register complaints or concerns or submit questions about the use of each specific type of Military Equipment in this policy by any of the following means"
+        },
+        {
+          "page": 1,
+          "quote": "Your message couldn't be delivered. The Domain Name System (DNS) reported that the recipient's domain does not exist."
+        },
+        {"source": "2026-05-04-policy-709", "page": 52, "quote": "Via email to: Police@fostercity.org"},
+        {"source": "2026-12-21-page-583"}
+      ],
+      "checked": "2026-12-27"
+    }
+  ]
+}

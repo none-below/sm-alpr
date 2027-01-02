@@ -15,6 +15,11 @@
     "policy_versions": [
       {
         "id": "p-2022",
+        "costs": [
+          {"for": "start", "amount": 40000, "types": ["dji-matrice-210"], "about": true, "page": 147, "quote": "approximately $40,000"},
+          {"for": "start", "amount": 30000, "types": ["dji-mavic-2-enterprise"], "about": true, "page": 148, "quote": "approximately $30,000"},
+          {"for": "upkeep", "amount": 15000, "about": true, "types": ["dji-matrice-210", "dji-mavic-2-enterprise"], "page": 147, "quote": "approximately $15,000 per year total, for this and the other two UAS/Drones combined"}
+        ],
         "stage": "adopted",
         "title": "Military Equipment Use Policy, 2022",
         "date": "2022-03-01",
@@ -62,5 +67,143 @@
         "notes": "The policy is on pp. 144-161. The Council approved it by motion at a special meeting. The 4/26/2022 packet has the same text as the approved policy, pp. 85-102."
       }
     ]
-  }
+  },
+  "readings": [
+    {
+      "element": "policy_type_description",
+      "subject": {"type": "dji-matrice-210"},
+      "outcome": "met",
+      "evidence": [{"page": 147}],
+      "checked": "2026-12-27"
+    },
+    {
+      "element": "policy_capabilities",
+      "subject": {"type": "dji-matrice-210"},
+      "outcome": "met",
+      "evidence": [{"page": 147}],
+      "checked": "2026-12-27"
+    },
+    {
+      "element": "policy_lifespan",
+      "subject": {"type": "dji-matrice-210"},
+      "outcome": "met",
+      "facts": {"text": "Approximately 5 years", "per_type": true},
+      "evidence": [{"page": 147, "quote": "Approximately 5 years"}],
+      "checked": "2026-12-27"
+    },
+    {
+      "element": "policy_manufacturer_description",
+      "subject": {"type": "dji-matrice-210"},
+      "outcome": "met",
+      "evidence": [{"page": 147}],
+      "checked": "2026-12-27"
+    },
+    {
+      "element": "policy_authorized_uses",
+      "subject": {"type": "dji-matrice-210"},
+      "outcome": "met",
+      "evidence": [{"page": 147, "quote": "Uses may include but are not limited to"}],
+      "checked": "2026-12-27"
+    },
+    {
+      "element": "policy_legal_rules",
+      "subject": {"type": "dji-matrice-210"},
+      "outcome": "met",
+      "evidence": [{"page": 147}],
+      "checked": "2026-12-27"
+    },
+    {
+      "element": "policy_training",
+      "subject": {"type": "dji-matrice-210"},
+      "outcome": "met",
+      "facts": {"own": "faa_license"},
+      "evidence": [{"page": 147, "quote": "secure an FAA Remote Pilot"}],
+      "checked": "2026-12-27"
+    },
+    {
+      "element": "policy_type_description",
+      "subject": {"type": "dji-mavic-2-enterprise"},
+      "outcome": "met",
+      "evidence": [{"page": 148}],
+      "checked": "2026-12-27"
+    },
+    {
+      "element": "policy_capabilities",
+      "subject": {"type": "dji-mavic-2-enterprise"},
+      "outcome": "met",
+      "evidence": [{"page": 148}],
+      "checked": "2026-12-27"
+    },
+    {
+      "element": "policy_lifespan",
+      "subject": {"type": "dji-mavic-2-enterprise"},
+      "outcome": "met",
+      "facts": {"text": "Approximately 5 years", "per_type": true},
+      "evidence": [{"page": 148, "quote": "Approximately 5 years"}],
+      "checked": "2026-12-27"
+    },
+    {
+      "element": "policy_manufacturer_description",
+      "subject": {"type": "dji-mavic-2-enterprise"},
+      "outcome": "met",
+      "evidence": [{"page": 148}],
+      "checked": "2026-12-27"
+    },
+    {
+      "element": "policy_authorized_uses",
+      "subject": {"type": "dji-mavic-2-enterprise"},
+      "outcome": "met",
+      "evidence": [{"page": 148, "quote": "Uses may include but are not limited to"}],
+      "checked": "2026-12-27"
+    },
+    {
+      "element": "policy_legal_rules",
+      "subject": {"type": "dji-mavic-2-enterprise"},
+      "outcome": "met",
+      "evidence": [{"page": 148}],
+      "checked": "2026-12-27"
+    },
+    {
+      "element": "policy_training",
+      "subject": {"type": "dji-mavic-2-enterprise"},
+      "outcome": "met",
+      "facts": {"own": "faa_license"},
+      "evidence": [{"page": 148, "quote": "secure an FAA Remote Pilot"}],
+      "checked": "2026-12-27"
+    },
+    {
+      "element": "policy_compliance_mechanisms",
+      "subject": {"id": "p-2022"},
+      "outcome": "met",
+      "facts": {"outside": "body", "penalty": "none"},
+      "evidence": [{"page": 146}],
+      "checked": "2026-12-27"
+    },
+    {
+      "element": "policy_public_complaints",
+      "subject": {"id": "p-2022"},
+      "outcome": "met",
+      "facts": {"submission": "stated", "ways": ["email", "phone", "mail"], "response": "stated"},
+      "evidence": [{"page": 146, "quote": "militaryequipment@sanbruno.ca.gov"}],
+      "checked": "2026-12-27"
+    },
+    {
+      "element": "open_ended_uses",
+      "subject": {"id": "p-2022"},
+      "outcome": "met",
+      "evidence": [
+        {"page": 147, "quote": "Uses may include but are not limited to"},
+        {"page": 148, "quote": "Uses may include but are not limited to"}
+      ],
+      "checked": "2026-12-27"
+    },
+    {
+      "element": "exigent_bypass_clause",
+      "subject": {"id": "p-2022"},
+      "outcome": "not_met",
+      "facts": {"clause": "no"},
+      "evidence": [{"page": 146}],
+      "checked": "2026-12-27"
+    }
+  ]
 }

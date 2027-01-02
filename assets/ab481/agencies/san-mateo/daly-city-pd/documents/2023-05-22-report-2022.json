@@ -14,6 +14,16 @@
     "annual_reports": [
       {
         "id": "report-2022",
+        "seeking": [
+          {"given": "vague", "page": 90, "quote": "We are evaluating options to expand our approved use for UAS deployments, and subsequently expand the quantity and type of UAS equipment we have."}
+        ],
+        "costs": [
+          {"for": "start", "amount": 17830, "about": true, "page": 89, "quote": "The initial costs of equipment, licensing, software, and training was approximately $17,830."},
+          {"for": "upkeep", "amount": 300, "about": true, "page": 89, "quote": "approximately $300 per year"},
+          {"for": "buy", "amount": 0, "page": 90, "quote": "Acquisition: $0 (no new drones were acquired)"},
+          {"for": "training", "amount": 0, "page": 90, "quote": "Training: $0"}
+        ],
+        "funds": [],
         "year": 2022,
         "period": {"from": "2022-05-01", "to": "2023-05-31"},
         "submitted": {"meeting": "2023-05-22-city-council", "item": "11"},
@@ -41,5 +51,45 @@
         ]
       }
     ]
-  }
+  },
+  "readings": [
+    {
+      "element": "report_use_summary",
+      "subject": {"id": "report-2022"},
+      "outcome": "met",
+      "facts": {"uses": 1, "reasons": "given"},
+      "evidence": [
+        {
+          "page": 90,
+          "quote": "The UAS/Drones were used one time to assist in the documentation and reconstruction of a traffic collision."
+        }
+      ],
+      "checked": "2026-12-27"
+    },
+    {
+      "element": "report_complaints",
+      "subject": {"id": "report-2022"},
+      "outcome": "met",
+      "evidence": [{"page": 90, "quote": "The DCPD did not receive any complaints or concerns regarding this military equipment."}],
+      "checked": "2026-12-27"
+    },
+    {
+      "element": "report_audits_violations",
+      "subject": {"id": "report-2022"},
+      "outcome": "met",
+      "evidence": [{"page": 90, "quote": "There were no violations of the military equipment use policy."}],
+      "checked": "2026-12-27"
+    },
+    {
+      "element": "no_complaints_no_channel",
+      "subject": {"id": "report-2022"},
+      "outcome": "not_met",
+      "facts": {"way": "page"},
+      "evidence": [
+        {"page": 90, "quote": "The DCPD did not receive any complaints or concerns regarding this military equipment."},
+        {"source": "2023-11-11-page-1101"}
+      ],
+      "checked": "2026-12-27"
+    }
+  ]
 }

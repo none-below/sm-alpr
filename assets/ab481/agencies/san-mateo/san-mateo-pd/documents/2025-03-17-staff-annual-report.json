@@ -18,7 +18,7 @@
         "date": "2025-03-17",
         "date_basis": "scheduled",
         "counterparty": "San Mateo Police Activities League",
-        "equipment": [{"as_written": "two UAS devices", "type": null, "quantity": 2, "page": 96}],
+        "equipment": [{"as_written": "two UAS devices", "type": null, "owner": "the San Mateo Police Activities League", "quantity": 2, "page": 96}],
         "cites": [
           {
             "page": 96,
@@ -31,6 +31,12 @@
     "annual_reports": [
       {
         "id": "report-cy2024",
+        "public_before": {"days": 30, "page": 96, "quote": "the Military Equipment Annual Report was published on the Police Department’s website at least 30 days prior to this meeting"},
+        "bought": {"n": 17, "page": 96, "quote": "The Police Department acquired seventeen unmanned aerial system (UAS) devices in 2024, largely as part of the effort to stand up the Real Time Information Center."},
+        "seeking": [
+          {"n": 0, "page": 96, "quote": "the Police Department does not have any plans to acquire additional military equipment"},
+          {"n": 2, "owner": "the San Mateo Police Activities League", "page": 96, "quote": "the Police Activities League (PAL) will receive a donation to include two UAS devices"}
+        ],
         "complaints": {"page": 96, "quote": "no complaints related to military equipment were received by the Police Department"},
         "audits_violations": {
           "page": 96,
@@ -40,5 +46,34 @@
         "notes": "The staff report says it was posted at least 30 days before the meeting; no capture of page 4614 between 11/12/2024 and 2/13/2026 exists to show it."
       }
     ]
-  }
+  },
+  "readings": [
+    {
+      "element": "report_complaints",
+      "subject": {"id": "report-cy2024"},
+      "outcome": "met",
+      "evidence": [{"page": 96}],
+      "checked": "2026-12-21"
+    },
+    {
+      "element": "report_audits_violations",
+      "subject": {"id": "report-cy2024"},
+      "outcome": "met",
+      "evidence": [
+        {
+          "page": 96,
+          "quote": "There were no violations of department policy related to the deployment of military equipment by department personnel."
+        }
+      ],
+      "checked": "2026-12-21"
+    },
+    {
+      "element": "no_complaints_no_channel",
+      "subject": {"id": "report-cy2024"},
+      "outcome": "met",
+      "facts": {"page_then": "no_way"},
+      "evidence": [{"page": 96}, {"source": "2024-11-12-page-4614"}],
+      "checked": "2026-12-21"
+    }
+  ]
 }

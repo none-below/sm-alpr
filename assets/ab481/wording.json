@@ -1,0 +1,352 @@
+{
+  "schema": "ab481-wording/1",
+  "about": "The facts a person types on a finding, and the words the page shows for each. A finding's facts may use only these keys and values; scripts/ab481_store.py checks that. Each key is one line of the finding's table, in this order. values: what the fact can be, with the words for it (says), whether that is what the law asks for (ok: true, false, or \"unclear\" when it can be read either way; left out for a line that only helps to read the rest) and, for what's missing, a few words that name it (gap). A list of values is joined. unsettles: the lines this value leaves open, so they are neither right nor wrong. Instead of values: count (a number, with the words for none, one and more), each (a number for each name), day, model, models, or words (the document's own, or a section number). hidden: not a line of its own (days: a list of dates, each with its “on”, “by” or “about”). names: what kind of thing a day is the day of, so the page links it (the kinds are in finder() in scripts/ab481_findings.py). {body} is the governing body, and {another fact} is that fact of the same finding. A fact that fits none of its values is {\"text\": \"the words to show\", \"right\": true, false or \"unclear\", \"gap\": \"...\"}, for the odd case only.",
+  "elements": {
+    "agency_covered": {
+      "kind": {"label": "It is", "values": {
+        "city_pd": {"says": "a city police department", "ok": true},
+        "sheriff": {"says": "a sheriff's office", "ok": true}
+      }}
+    },
+    "approval_findings": {
+      "A": {"label": "There's no reasonable alternative", "values": {
+        "made": {"says": "decided", "ok": true},
+        "not_made": {"says": "not decided", "ok": false, "gap": "no decision on alternatives"},
+        "unknown": {"says": "we can't tell", "ok": "unclear"}
+      }},
+      "B": {"label": "It protects people's safety and civil rights", "values": {
+        "made": {"says": "decided", "ok": true},
+        "not_made": {"says": "not decided", "ok": false, "gap": "no decision on safety and civil rights"},
+        "unknown": {"says": "we can't tell", "ok": "unclear"}
+      }},
+      "C": {"label": "The cost is reasonable", "values": {
+        "made": {"says": "decided", "ok": true},
+        "not_made": {"says": "not decided", "ok": false, "gap": "no decision on cost"},
+        "not_needed": {"says": "not needed, nothing was being bought"},
+        "not_since": {"says": "not decided, as nothing was being bought then. The agency has bought drones since, {bought}.", "ok": false, "gap": "no decision on cost for the drones bought since"},
+        "unknown": {"says": "we can't tell", "ok": "unclear"}
+      }},
+      "D": {"label": "Past use followed the rules, or was corrected", "values": {
+        "made": {"says": "decided", "ok": true},
+        "not_made": {"says": "not decided", "ok": false, "gap": "no decision on past use"},
+        "not_needed": {"says": "not needed, it says there was no earlier policy"},
+        "unknown": {"says": "we can't tell", "ok": "unclear"}
+      }},
+      "drones_since": {"label": "Has used drones since", "words": true},
+      "found_in": {"label": "Where it says so", "values": {
+        "unsigned_resolution": {"says": "the resolution, which we have only as the unsigned copy in the packet"},
+        "title_only": {"says": "we have only the resolution's title, from the minutes"}
+      }},
+      "bought": {"days": true, "names": "order", "hidden": true},
+      "looked_in": {"label": "Where we looked", "values": {
+        "ordinance": {"says": "the ordinance"},
+        "staff_report": {"says": "the staff report"},
+        "minutes": {"says": "the minutes"},
+        "motion": {"says": "the motion"},
+        "unsigned_resolution": {"says": "the unsigned resolution in the packet"}
+      }},
+      "ordinance_requires": {"label": "The ordinance itself", "values": {
+        "yes": {"says": "says the {body} must decide these first"}
+      }},
+      "asked": {"label": "Staff report", "values": {"no": {"says": "doesn't ask the {body} to decide them"}}}
+    },
+    "collaboration_approved": {
+      "listed": {"label": "The policy's list", "values": {
+        "yes": {"says": "has them", "ok": true},
+        "no": {"says": "doesn't have them", "ok": false, "gap": "the policy doesn't list them"},
+        "own_only": {"says": "has only the department's own drones", "ok": false, "gap": "the policy doesn't list them"},
+        "swat_only": {"says": "has the regional SWAT team's drones and no other agency's", "ok": false, "gap": "the policy doesn't list them"},
+        "no_list": {"says": "there wasn't one", "ok": false, "gap": "the policy has no equipment list"}
+      }},
+      "listed_since": {"label": "On the list since", "day": true, "names": "policy"},
+      "after_policy": {"label": "Uses after the policy was approved", "count": ["none", "1", "{n}"]},
+      "after": {"label": "Uses after that vote", "count": ["none", "1", "{n}"]},
+      "before": {"label": "Uses before it", "count": ["none", "1", "{n}"], "ok": false, "gap": "{n} of the uses came before the vote"},
+      "mutual_aid": {"label": "Sentence on mutual aid", "values": {
+        "general": {"says": "a general one, that doesn't mention drones flown with another agency", "ok": true},
+        "removed": {"says": "no longer there", "ok": false, "gap": "the sentence on help from other agencies is gone"}
+      }},
+      "requires": {"label": "The policy itself", "values": {
+        "approved_here": {"says": "says another agency's equipment has to be approved under it"},
+        "approved_except_emergency": {"says": "says other agencies' equipment shouldn't be used here unless it's approved under this policy, except in an emergency"}
+      }},
+      "dates": {"label": "Dates of the uses", "values": {
+        "not_given": {"says": "not given, so we can't tell which came before the vote", "ok": "unclear", "unsettles": ["listed"]}
+      }}
+    },
+    "complaint_channel_published": {
+      "where": {"label": "Where", "ok": true, "values": {
+        "page": {"says": "the military equipment page"},
+        "policy": {"says": "the policy on the website"},
+        "yearly_report": {"says": "the yearly report on the website"},
+        "unvoted_policy": {"says": "a new version of the policy, with no {body} vote that we found"}
+      }},
+      "ways": {"label": "Ways to complain", "ok": true, "values": {
+        "email": {"says": "email"},
+        "phone": {"says": "phone"},
+        "mail": {"says": "mail"},
+        "visit": {"says": "in person"}
+      }},
+      "email_failed": {"label": "Its email address", "day": true, "says": "didn't work on {day}. A complaint came back undelivered.", "ok": false, "gap": "the email address doesn't work"},
+      "approved_policy": {"label": "The approved policy", "values": {
+        "missing": {"says": "doesn't say how", "ok": false, "gap": "not in the approved policy"},
+        "missing_too": {"says": "doesn't say how"}
+      }},
+      "page": {"label": "The web page", "values": {
+        "missing": {"says": "doesn't say how"},
+        "general": {"says": "has the department's general steps, which don't mention military equipment", "ok": false, "gap": "the steps on the web page don't mention military equipment"}
+      }}
+    },
+    "ordinance_exigent_bypass": {
+      "clause": {
+        "before": {"label": "State law", "says": "the {body} has to approve equipment before the agency gets, borrows or uses it. There is no exception for emergencies."},
+        "label": "This ordinance", "values": {
+          "yes": {
+            "says": "in an emergency, police can get, borrow or use equipment without following its rules. It's a local law, so that holds whatever the policy says.",
+            "ok": false, "gap": "skips the {body}'s approval in an emergency"
+          },
+          "no": {"says": "makes no exception for emergencies", "ok": true}
+        }
+      },
+      "where": {"label": "Where it says so", "words": true},
+      "tell_within": {"label": "Telling the {body}", "count": ["at once", "within a day of when the emergency starts", "within {n} days of when the emergency starts"]}
+    },
+    "exigent_bypass_clause": {
+      "clause": {
+        "before": {"label": "State law", "says": "the {body} has to approve equipment before the agency gets, borrows or uses it. There is no exception for emergencies."},
+        "label": "This policy", "values": {
+          "yes": {
+            "says": "in an emergency, the agency can get, borrow or use equipment the policy doesn't list. That's up to the chief, not the {body}.",
+            "ok": false, "gap": "skips the {body}'s approval in an emergency"
+          },
+          "every_rule": {
+            "says": "in an emergency, the agency can get, borrow or use equipment without following the local law or the rest of the policy. That's up to the chief, not the {body}.",
+            "ok": false, "gap": "skips the {body}'s approval in an emergency"
+          },
+          "no": {"says": "makes no exception for emergencies", "ok": true}
+        }
+      },
+      "section": {"label": "Where it says so", "says": "section {words}", "words": true},
+      "tell_within": {"label": "Telling the {body}", "count": ["at once", "within a day of when the emergency starts", "within {n} days of when the emergency starts"]}
+    },
+    "no_complaints_no_channel": {
+      "way": {"label": "How to complain", "ok": true, "values": {
+        "page": {"says": "on the military equipment page"},
+        "policy": {"says": "in the policy"},
+        "policy_online": {"says": "in the policy, which was on the website"},
+        "report": {"says": "in the report"}
+      }},
+      "page_then": {"label": "Web page that year", "values": {
+        "no_way": {"says": "no contact and no way to complain, in the one saved copy we found", "ok": false, "gap": "no way to complain on the website"}
+      }}
+    },
+    "open_ended_uses": {
+      "uses": {"label": "Uses for drones", "values": {
+        "no_drones": {"says": "none stated. The policy lists no drones."},
+        "no_list": {"says": "none stated. The policy has no equipment list."}
+      }},
+      "drones_listed": {"label": "The only drones listed", "values": {"swat": {"says": "the regional SWAT team's"}}}
+    },
+    "policy_capabilities": {
+      "on_page": {"label": "On the page", "values": {
+        "cut_off": {"says": "the page stops before this model", "ok": false, "gap": "the page is cut off before this model"}
+      }},
+      "general": {"label": "Text for all drones", "values": {
+        "yes": {"says": "says what drones can do in general", "ok": true}
+      }}
+    },
+    "policy_compliance_mechanisms": {
+      "outside": {"label": "Outside the agency", "values": {
+        "body": {"says": "the {body} checks, through the yearly report", "ok": true},
+        "gets_report": {"says": "no one named to check. The {body} gets the yearly report.", "ok": false, "gap": "names no one outside the agency to check"}
+      }},
+      "inside": {"label": "Inside the agency", "values": {"coordinator": {"says": "a coordinator", "ok": true}}},
+      "penalty": {"label": "For breaking the policy", "values": {
+        "discipline": {"says": "discipline", "ok": true},
+        "none": {"says": "no penalty stated"}
+      }},
+      "earlier": {"label": "The first policy", "values": {
+        "had_discipline": {"says": "had a section on compliance and discipline"}
+      }},
+      "ordinance": {"label": "The ordinance", "values": {"other_policies": {"says": "says other policies cover this"}}}
+    },
+    "policy_legal_rules": {
+      "written_for": {"label": "Rules written for", "values": {
+        "ground_vehicles": {"says": "ground vehicles, not drones", "ok": false, "gap": "gives rules for ground vehicles instead of drones"}
+      }},
+      "covers": {"label": "They cover", "values": {"privacy": {"says": "privacy"}}},
+      "faa_rules": {"label": "FAA rules", "values": {
+        "missing": {"says": "not mentioned", "ok": false, "gap": "no FAA rules"}
+      }}
+    },
+    "policy_lifespan": {
+      "text": {"label": "Lifespan", "ok": true, "words": true, "says": "“{words}”"},
+      "per_type": {"hidden": true}
+    },
+    "policy_manufacturer_description": {
+      "on_page": {"label": "On the page", "values": {
+        "cut_off": {"says": "the page stops before this model", "ok": false, "gap": "the page is cut off before this model"}
+      }},
+      "hidden_text": {"label": "In the file's hidden text", "values": {"none": {"says": "no description", "ok": false}}},
+      "one_for": {"label": "One description for", "models": true, "ok": false, "gap": "one description for two models"},
+      "describes": {"label": "The description is of", "model": true, "ok": false, "gap": "describes a different model"},
+      "copied_from": {"label": "Text first used for", "model": true, "says": "the {model}, in the 2022 list"},
+      "still_names": {"label": "It still names", "model": true, "ok": false, "gap": "describes a different model"}
+    },
+    "policy_posted": {
+      "approved": {"label": "The approved policy", "values": {
+        "on_page": {"says": "on the page", "ok": true},
+        "in_manual": {"says": "in the online policy manual", "ok": true},
+        "as_report": {"says": "on the page, linked as a yearly report", "ok": true},
+        "not_on_page": {"says": "not on the page", "ok": false, "gap": "the approved policy isn't there"}
+      }},
+      "linked": {"label": "What the page links", "values": {
+        "older": {"says": "the policy approved before it"},
+        "unvoted": {"says": "a newer version, with no {body} vote that we found"}
+      }},
+      "list": {"label": "Its equipment list", "values": {
+        "unvoted": {"says": "has drones we found no vote on", "ok": false, "gap": "the posted list has drones we found no vote on"},
+        "cut_off": {"says": "stops partway through", "ok": false, "gap": "the posted equipment list is cut off partway"}
+      }},
+      "as_of": {"label": "Newest saved copy", "day": true, "names": "copy"},
+      "url": {"hidden": true},
+      "found": {"hidden": true},
+      "complete": {"hidden": true},
+      "lists": {"hidden": true},
+      "only_in_packet": {"hidden": true}
+    },
+    "policy_public_complaints": {
+      "submission": {"label": "How to complain", "values": {
+        "stated": {"says": "it says how", "ok": true},
+        "assigned": {"says": "it leaves that to a coordinator to set up", "ok": false, "gap": "doesn't explain how to complain"}
+      }},
+      "ways": {"label": "Ways it gives", "values": {
+        "email": {"says": "email"},
+        "phone": {"says": "phone"},
+        "mail": {"says": "mail"}
+      }},
+      "response": {"label": "How it answers in time", "values": {
+        "stated": {"says": "it says it will", "ok": true},
+        "assigned": {"says": "it leaves that to a coordinator", "ok": false, "gap": "doesn't say how people get an answer in time"}
+      }},
+      "elsewhere": {"label": "It says how in", "values": {
+        "page": {"says": "the military equipment page"},
+        "yearly_reports": {"says": "the yearly reports"},
+        "first_policy": {"says": "the first policy"},
+        "unvoted_policy": {"says": "a new version on the website, with no {body} vote that we found"}
+      }}
+    },
+    "policy_training": {
+      "own": {"label": "Training required", "values": {
+        "faa_license": {"says": "an FAA drone license", "ok": true},
+        "none_theirs": {"says": "none, because another agency flies it", "ok": true}
+      }},
+      "their_pilots": {"label": "That agency's pilots", "values": {
+        "not_said": {"says": "it doesn't say what training they have", "ok": false, "gap": "doesn't say how the other agency's people are trained"}
+      }}
+    },
+    "policy_type_description": {
+      "on_page": {"label": "On the page", "values": {
+        "cut_off": {"says": "the page stops before this model", "ok": false, "gap": "the page is cut off before this model"}
+      }},
+      "hidden_text": {"label": "In the file's hidden text", "values": {
+        "name_number_price": {"says": "its name, number and price", "ok": "unclear"}
+      }},
+      "listed_as": {"label": "Listed as", "ok": "unclear", "words": true, "says": "“{words}”"},
+      "names": {"label": "What that names", "values": {
+        "series": {"says": "a series, with more than one model", "ok": false, "gap": "names a series, not a model"}
+      }}
+    },
+    "prior_use_finding_unsupported": {
+      "decision": {"label": "What the {body} decided", "values": {
+        "followed": {"says": "past use followed the rules"},
+        "followed_or_fixed": {"says": "past use followed the policy, or was corrected. It doesn't say which."},
+        "none": {"says": "nothing about past use"},
+        "no_policy": {"says": "nothing about past use. It said there had been no policy."}
+      }},
+      "support": {"label": "What the staff report says", "values": {
+        "nothing": {"says": "nothing about how the equipment had been used", "ok": false, "gap": "shows no review of past use"},
+        "what_would_happen": {"says": "what would have happened if a use had broken policy, with no review named", "ok": false, "gap": "shows no review of past use"},
+        "no_use": {"says": "none was used that year", "ok": true},
+        "all_complied": {"says": "every use followed the rules, with no review named"},
+        "each_flight": {"says": "every use followed the rules, and it describes each flight", "ok": true}
+      }},
+      "report": {"label": "The report before it", "values": {
+        "counts": {"says": "counts the uses", "ok": true},
+        "no_count": {"says": "doesn't say how many times drones were used", "ok": false, "gap": "doesn't say how many times they were used"},
+        "nothing": {"says": "says nothing about how drones were used", "ok": false, "gap": "doesn't say how they were used"}
+      }},
+      "count": {"label": "Count of uses", "values": {
+        "none": {"says": "none given", "ok": false, "gap": "doesn't say how many times they were used"}
+      }}
+    },
+    "report_audits_violations": {
+      "report": {"label": "In the report", "values": {
+        "followed": {"says": "it says drone use followed the policy", "ok": true},
+        "not_mentioned": {"says": "not mentioned", "ok": false, "gap": "the report doesn't mention them"}
+      }},
+      "staff_report": {"label": "In the staff report", "values": {
+        "nothing_to_report": {"says": "“Nothing to report”, for all military equipment", "ok": true}
+      }},
+      "slides": {"label": "In the slides that day", "values": {"not_mentioned": {"says": "not mentioned"}}},
+      "policy_list": {"label": "The list in that policy", "values": {
+        "swat_only": {"says": "has the regional SWAT team's drones and no other agency's"},
+        "none_own": {"says": "has no drone of the department's own"}
+      }}
+    },
+    "report_complaints": {
+      "report": {"label": "In the report", "values": {
+        "not_mentioned": {"says": "not mentioned", "ok": false, "gap": "the report doesn't mention them"},
+        "none": {"says": "it says there were none", "ok": true}
+      }},
+      "staff_report": {"label": "In the staff report", "values": {
+        "none": {"says": "none about any military equipment", "ok": true}
+      }},
+      "slides": {"label": "In the slides that day", "values": {
+        "none": {"says": "none about any military equipment", "ok": true}
+      }},
+      "counts": {"label": "What it counts", "values": {"formal_only": {"says": "only “formal” complaints"}}}
+    },
+    "report_use_summary": {
+      "used": {"label": "Used that year", "values": {"not_here": {"says": "not in this city", "ok": true}}},
+      "uses": {"label": "Uses", "count": ["none", "1", "{n}"]},
+      "outside": {"label": "By other agencies", "count": ["none", "1", "{n}"]},
+      "swat": {"label": "By the regional SWAT team", "count": ["none", "1", "{n}"]},
+      "own": {"label": "The department's own drones", "values": {
+        "not_used": {"says": "not used in the field", "ok": true}
+      }},
+      "others": {"label": "Other agencies' drones", "each": "{n} with {name}'s"},
+      "incidents": {"label": "Incidents", "count": ["none", "1", "{n}"]},
+      "training": {"label": "Training and test flights", "count": ["none", "1", "{n}"]},
+      "staff_report": {"label": "Staff report", "values": {
+        "each_flight": {"says": "describes each flight, and doesn't name the models"},
+        "only_followed": {"says": "says only that all uses followed the rules"},
+        "none_used": {"says": "says neither the department nor the regional SWAT team deployed any military equipment", "ok": true}
+      }},
+      "training_counted": {"label": "Training flights", "values": {
+        "left_out": {"says": "left out, it says"},
+        "not_said": {"says": "it doesn't say if they count", "ok": "unclear"}
+      }},
+      "report_before": {"label": "The report before it", "values": {
+        "same_numbers": {"says": "has the same numbers"},
+        "same_number": {"says": "has the same number, in the same words"}
+      }},
+      "counted": {"label": "Number of uses", "values": {
+        "no": {"says": "not given", "ok": false, "gap": "doesn't say how many times they were used"}
+      }},
+      "by_model": {"label": "For each model", "values": {
+        "no": {"says": "no count", "ok": false, "gap": "doesn't say how many times each model was used"}
+      }},
+      "whose": {"label": "Whose drones, and which", "values": {"not_said": {"says": "it doesn't say"}}},
+      "reasons": {"label": "Reasons", "values": {
+        "given": {"says": "given", "ok": true},
+        "together": {"says": "one list for all the drones", "ok": false, "gap": "doesn't say why each model was used"},
+        "none": {"says": "none given", "ok": false, "gap": "doesn't say why they were used"},
+        "as_policy": {"says": "the uses the policy allows, in the same order", "ok": false, "gap": "doesn't say why each model was used"},
+        "as_last_report": {"says": "word for word the ones in the report before it", "ok": false, "gap": "doesn't say why each model was used"},
+        "allowed_only": {"says": "only what the policy allows, not how any were used", "ok": false, "gap": "doesn't say how they were used"},
+        "every_year": {"says": "one list for all the drones and robots, the same words every year", "ok": false, "gap": "doesn't say why each model was used"}
+      }}
+    }
+  }
+}

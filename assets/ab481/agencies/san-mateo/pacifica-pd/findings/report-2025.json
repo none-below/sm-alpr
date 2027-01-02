@@ -2,106 +2,36 @@
   "schema": "ab481-findings/1",
   "results": [
     {
-      "element": "report_use_summary",
-      "subject": {"id": "report-2025"},
-      "outcome": "partial",
-      "facts": {"own": 0, "other_agencies": 16},
-      "evidence": [
-        {"source": "2026-10-12-report-2025", "page": 143, "quote": "The Pacifica PD UAS/Drones were not utilized in the field in 2025."},
-        {"source": "2026-10-12-report-2025", "page": 143, "quote": "These incidents consisted of search and rescue efforts, suspect apprehension, crime documentation and tactical operations."},
-        {"source": "2026-10-12-staff-annual-report", "page": 127}
-      ],
-      "checked": "2026-12-26",
-      "notes": "It says the department's own two X10s weren't used in the field, and that it leaves training flights out. For other agencies' drones it gives one total per department, with the reasons listed together."
-    },
-    {
-      "element": "report_complaints",
-      "subject": {"id": "report-2025"},
-      "outcome": "met",
-      "evidence": [
-        {"source": "2026-10-12-report-2025", "page": 138, "quote": "The City did not receive any complaints regarding the use or acquisition of the equipment"}
-      ],
-      "checked": "2026-12-26"
-    },
-    {
-      "element": "report_audits_violations",
-      "subject": {"id": "report-2025"},
-      "outcome": "met",
-      "evidence": [
-        {"source": "2026-10-12-report-2025", "page": 143, "quote": "There were no violations of policy, no actions taken in response, and all equipment was accounted for during the internal audit."}
-      ],
-      "checked": "2026-12-26"
-    },
-    {
-      "element": "no_complaints_no_channel",
-      "subject": {"id": "report-2025"},
-      "outcome": "not_met",
-      "evidence": [
-        {"source": "2026-10-12-report-2025", "page": 138, "quote": "The City did not receive any complaints regarding the use or acquisition of the equipment"},
+      "element": "report_each_model",
+      "subject": {
+        "id": "report-2025"
+      },
+      "also": [
         {
-          "source": "2026-10-12-report-2025",
-          "page": 164,
-          "quote": "members of the public may register complaints or concerns or submit questions about the use of each specific type of Military Equipment in this policy by any of the following means"
+          "about": "San Bruno's Matrice 210",
+          "text": "may be the “DJI Matrice 300” it lists. The text under that still describes the 210.",
+          "right": "unclear"
         }
       ],
-      "checked": "2026-12-26",
-      "notes": "The report itself gives ways to complain."
-    },
-    {
-      "element": "report_costs",
-      "subject": {"id": "report-2025"},
-      "outcome": "met",
-      "facts": {"per_type": true, "initial_cost": 74934.72, "annual": "no maintenance; $100-200 for licenses"},
       "evidence": [
-        {"source": "2026-10-12-report-2025", "page": 143, "quote": "funded through the Supplemental Law Enforcement Services Fund"},
-        {"source": "2026-10-12-report-2025", "page": 151}
+        {
+          "source": "2026-10-12-report-2025",
+          "page": 152
+        },
+        {
+          "source": "2026-10-12-report-2025",
+          "page": 154
+        },
+        {
+          "source": "2025-10-27-policy-705",
+          "page": 127
+        },
+        {
+          "source": "2025-10-27-policy-705",
+          "page": 126
+        }
       ],
-      "checked": "2026-12-26"
-    },
-    {
-      "element": "report_quantity_sought",
-      "subject": {"id": "report-2025"},
-      "outcome": "met",
-      "evidence": [
-        {"source": "2026-10-12-report-2025", "page": 143, "quote": "There are no plans to seek approval or acquire additional UAS/Drones in the upcoming year."}
-      ],
-      "checked": "2026-12-26"
-    },
-    {
-      "element": "report_posted",
-      "subject": {"id": "report-2025"},
-      "outcome": "met",
-      "facts": {"linked": true},
-      "evidence": [
-        {"source": "2026-12-25-page-transparency"},
-        {"source": "2026-09-02-report-2025-posted", "page": 1}
-      ],
-      "checked": "2026-12-26"
-    },
-    {
-      "element": "community_meeting",
-      "subject": {"id": "report-2025"},
-      "outcome": "met",
-      "facts": {"meeting_date": "2026-09-09", "was_governing_body_hearing": false, "days_after_release": 5},
-      "evidence": [
-        {"source": "2026-10-12-staff-annual-report", "page": 129},
-        {"source": "2026-10-12-staff-annual-report", "page": 132}
-      ],
-      "checked": "2026-12-26",
-      "notes": "At a Starbucks, 5 days after the City says it posted the report. The staff report says the department announced it on its website and social media. We found no copy of the notice."
-    },
-    {
-      "element": "report_count_mismatch",
-      "subject": {"id": "report-2025"},
-      "outcome": "met",
-      "facts": {"report_value": 38, "other_value": 10, "other_source": "2025-10-27-policy-705"},
-      "evidence": [
-        {"source": "2026-10-12-report-2025", "page": 153, "quote": "14 owned by South San Francisco PD"},
-        {"source": "2026-10-12-report-2025", "page": 154, "quote": "21 owned by Daly City PD"},
-        {"source": "2025-10-27-policy-705", "page": 127, "quote": "7 owned by Daly City PD"}
-      ],
-      "checked": "2026-12-26",
-      "notes": "The report counts 38 drones of other agencies that may fly here: 3 of San Bruno's, 14 of South San Francisco's and 21 of Daly City's. The policy renewed with it has 10: 3 of San Bruno's and 7 of Daly City's. Both have the department's own 2."
+      "checked": "2026-12-30"
     }
   ]
 }

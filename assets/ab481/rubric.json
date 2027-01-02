@@ -14,9 +14,12 @@
     "not_assessed": "Nobody has looked yet.",
     "met": "The records show the requirement was met.",
     "partial": "Met for some of what the element covers but not all (for example, 3 of 5 equipment types), or met only under a reading listed in 'decisions' as contested.",
+    "only_planned": "For a model on policy_approved: no approval lists it, and the records only show that the agency wants it (decision only_planned). Not counted with the rest.",
+    "incorrect": "The records show something done toward the requirement, but not what the law says, and no part of it is right (decision incorrectly_followed). It counts as a failure, never as met.",
     "not_met": "The records show the requirement was not met. For an act that must happen at a governing-body meeting, a complete search of that body's agendas and minutes that finds no item is such a record (decisions absence_closed_set, annual_report_absence).",
     "not_found": "We looked for the record that would show the requirement was met and did not find it. The search must reach the sweep defined in negatives.json (decision not_found_minimum); its grade, computed from what it covered, is shown with the result. Kept distinct from not_met: absence of a record is not proof the act never happened.",
     "indeterminate": "Records were found but cannot settle it (for example, a hearing date is known but no record fixes when the policy went online).",
+    "not_due": "It had not been done, and its due date had not come, on the day of the search. Never counted as missing.",
     "not_applicable": "The element does not apply (for example, a purchase-only finding when nothing was purchased)."
   },
   "grains": {
@@ -109,6 +112,27 @@
       "status": "proposed"
     },
     {
+      "id": "incorrectly_followed",
+      "question": "How is it scored when the agency or its governing body did something aimed at a requirement, but not what the law says?",
+      "decision": "As incorrect, shown as 'Done incorrectly'. It takes a record of the act or answer, aimed at this requirement. Examples: approving by resolution where the law says ordinance, one number for all the drones where it says each type, approving the report for continued use where it says a vote to renew, or posting a policy that isn't the approved one. partial is for when some part is right and the rest is missing or wrong. not_met is for when nothing was done toward it, or the answer turned out wrong. The page says what was done and what the law asks. It doesn't say why, since the records rarely do.",
+      "basis": [
+        "gov-7071",
+        "gov-7072"
+      ],
+      "status": "decided",
+      "decided": "2026-12-30"
+    },
+    {
+      "id": "only_planned",
+      "question": "How is a model scored that no approval lists, when the records only show that the agency wants it?",
+      "decision": "It isn't on the approved list, and the page says so, but it isn't counted with the models the agency got without approval. § 7071(a)(1) asks for the approval before the agency gets it, so nothing has gone wrong yet. Its outcome is only_planned, and the policy items aren't scored for it. It becomes not_met once a record shows that the agency has it or ordered it. A step to get it, such as a price quote or a grant application, needs approval first and is scored on acquisition_after_approval.",
+      "basis": [
+        "gov-7071"
+      ],
+      "status": "decided",
+      "decided": "2027-01-02"
+    },
+    {
       "id": "purchase_vote",
       "question": "Does a vote to buy a named model, in an item that told the governing body AB 481 covers the purchase, approve that model when no approved policy lists it?",
       "decision": "Unsettled, so such a model is partial on policy_approved. For approval: the staff report named the model and told the body that this law covers the purchase, and the body voted yes at a public meeting before the purchase. Some staff reports say outright that the law requires that vote. Others say the vote replaces no separate requirement under the policy. The approval’s notes say which. Against: § 7071(a)(1) requires approval 'by an ordinance adopting a military equipment use policy', and § 7070(d) lists what that policy must say about each type, so a vote that leaves the policy unchanged approves a purchase and no rules for using it. The page shows the model as 'can't tell if it's approved'. The vote is recorded as an approval_event of kind 'purchase', scored on approval_by_ordinance like any other (decision approval_instrument), and the policy items for the model are not_met because no approved policy covers it. It doesn't restart the clock for the yearly report or the renewal vote. A vote to buy in an item that never mentions this law is only an acquisition event, and the model stays not_met.",
@@ -119,9 +143,19 @@
       "status": "proposed"
     },
     {
+      "id": "new_model_new_policy",
+      "question": "Does a policy approved earlier count as the approved policy for a model the agency gets later?",
+      "decision": "No. § 7070(d) defines a military equipment use policy as a document that addresses, at a minimum, 'a description of each type of military equipment', and § 7070(f) makes each manufacturer model number a type. A document that doesn't describe a model isn't a policy for it, and once the agency has that model the document no longer describes each type it has. § 7071(a)(1) asks for an ordinance adopting such a policy before the model is acquired. This is our reading of the text, and the page says so. An agency could answer that the earlier approval still stands for the models it does describe, so those stay met on policy_approved.",
+      "basis": [
+        "gov-7070",
+        "gov-7071"
+      ],
+      "status": "decided"
+    },
+    {
       "id": "exigent_clause",
       "question": "How to score a policy clause (common in the Lexipol template) letting the chief acquire, borrow or use military equipment without prior approval in 'exigent circumstances'?",
-      "decision": "As a flag on the policy (exigent_bypass_clause), not a requirement failure by itself: the statute has no exigency exception, but a clause is not an act. Any actual acquisition or use under such a clause is scored on the acquisition and use elements like any other unapproved act.",
+      "decision": "As a flag on the policy (exigent_bypass_clause), or on the ordinance when it is in the ordinance's own text (ordinance_exigent_bypass), not a requirement failure by itself: the statute has no exigency exception, but a clause is not an act. Any actual acquisition or use under such a clause is scored on the acquisition and use elements like any other unapproved act.",
       "basis": [
         "gov-7071",
         "afsc-2022-equipped-for-war"
@@ -158,7 +192,7 @@
     {
       "id": "type_is_model",
       "question": "At what level of detail must policies and annual reports describe equipment?",
-      "decision": "Per manufacturer model number (§ 7070(f)). Elements marked per_type are scored for each model. A policy or report that lists only a category ('UAS', 'drones') with no models scores not_met for each type it hides. A model family without a number that spans several models (for example a product line with several generations) scores partial. The inventory we build is keyed by manufacturer and model number; serials and other details hang off it.",
+      "decision": "Per manufacturer model number (§ 7070(f)). Elements marked per_type are scored for each model. A policy or report that lists only a category ('UAS', 'drones') with no models scores not_met for each type it hides. A model family without a number that spans several models (for example a product line with several generations) scores partial. A listing under another model number doesn't cover a model, even if it may be the same item under a wrong name: the policy has to name the manufacturer and the model. The inventory we build is keyed by manufacturer and model number; serials and other details hang off it.",
       "basis": [
         "gov-7070",
         "cadoj-2024-dle-13"
@@ -191,13 +225,44 @@
     {
       "id": "annual_timing",
       "question": "How strictly is 'annually' read for reports and renewals?",
-      "decision": "The first report is due within one year of approval, then within one year of the previous report. Renewal votes are due within one year of the previous approval or renewal. Results record the number of days late. Any lateness is not_met with the days shown, so readers can weigh a week against a year.",
+      "decision": "As once each calendar year. § 7072(a) sets a day count only for the first report ('within one year of approval'). After that it says 'annually thereafter', and § 7071(e)(1) says 'at least annually', with no number of days. So the first report is not_met when it came more than a year after the approval. A later report, or a renewal vote, is not_met only when a whole calendar year passed without one. One that was not due by the day of the search is not_due, not missing. Results record the days since the last one. A gap of more than a year and a half still counts, and the table says how long it was and that it would be late if 'annually' means every 12 months. Until 2026-12-30 we counted a year from the last report or vote, which marked some late by a few days.",
       "basis": [
         "gov-7071",
         "gov-7072"
       ],
       "status": "decided",
-      "decided": "2026-12-17"
+      "decided": "2026-12-30"
+    },
+    {
+      "id": "community_meeting_clock",
+      "question": "When do the 30 days for the community meeting start?",
+      "decision": "On the later of two days: the day the report was public and the day the governing body had it. § 7072(b) counts from 'submitting and publicly releasing' the report, so both have to have happened. Public means posted on the agency's website, where § 7072(a) says the report has to be. A copy in a council packet or in the papers of a commission isn't enough. The page shows it, and it doesn't start the 30 days. If the body only got the report after the community meeting, the 30 days start on the day it was posted. If no record shows that it was posted, the answer is indeterminate, and report_posted says that it's missing. When the body's own meeting is also the community meeting and it gets the report that day, the meeting is on time, however long the report had been posted. The page shows both days.",
+      "basis": [
+        "gov-7072"
+      ],
+      "status": "decided",
+      "decided": "2027-01-02"
+    },
+    {
+      "id": "own_plans",
+      "question": "Whose plans to get more equipment does a yearly report have to give, and what shows that there was a plan?",
+      "decision": "The agency's own. § 7072(a)(6) asks for the quantity sought 'If the law enforcement agency intends to acquire additional military equipment in the next year'. So a report isn't marked down for another agency's plan, and one that says nothing isn't marked down while no record shows that the agency had a plan. The year starts on the day the governing body had the report, or on the first day it's known to be public if it went to no meeting. It ends early on the day the body has the next report, and only the newest report the body has answers for what comes after that. What comes up on the day of the next report counts for both, unless the newer one says that the agency wants it. What comes up on the day of the report itself counts too, unless it's an order for drones that are new in the report's list since the one before. An order, gift, lease, loan or trial in that time shows a plan, also when it was called off later. So does any other paper for more equipment that went to the body, whatever the body did with it: a plan, a price quote, a grant application, a policy that says the agency wants more, a vote to buy. A paper like that isn't enough if it never went to the body. The agency may say that the plan came up after the report, so the page gives the day of the report and the day of the order or the item.",
+      "basis": [
+        "gov-7072"
+      ],
+      "status": "decided",
+      "decided": "2027-01-02"
+    },
+    {
+      "id": "report_each_approved_model",
+      "question": "Which models does a yearly report have to cover?",
+      "decision": "Every model on the approved list. § 7072(a) asks for a yearly report 'for each type of military equipment approved by the governing body' for as long as it is available for use, and a type is a model (decision type_is_model). A model is left out when it was on the approved list by the end of the time the report covers, was still on the list when the governing body took the report up, and no line of the report names it or might be it. One with a disposal on record isn't. If no newer list confirms the model, the note says we found no record that it was retired. Another agency's equipment counts when the approved list has it. Leaving out some models is partial, and all of them not_met. A report that lists another model of the same line, in the same number as the approved list has of the one it leaves out, may have the name wrong. It still doesn't name the approved model (decision type_is_model), and the note says it may be a mix-up. A report line that names only a kind of equipment, such as 'drones', covers no model: the law asks for the numbers on each type, and the line doesn't say which types it counts.",
+      "basis": [
+        "gov-7070",
+        "gov-7072"
+      ],
+      "status": "decided",
+      "decided": "2026-12-30"
     },
     {
       "id": "use_includes_all_flights",
@@ -223,6 +288,16 @@
       ],
       "status": "decided",
       "decided": "2026-12-17"
+    },
+    {
+      "id": "quote_is_proposal",
+      "question": "Does getting a price quote from a vendor need prior approval?",
+      "decision": "Yes. § 7071(a)(1)(F) requires approval before 'Soliciting or responding to a proposal for ... any other person or entity to ... acquire' military equipment. A vendor's written quote for named models at a price is a proposal to sell them, so a quote is an acquisition_event dated the day it was issued, and it is not_met when no approval then covered those models for the agency itself. A quote that led to an order is one case with it, not a second one: the order is met only if the approval came before both, and partial if it came between them. The law doesn't use the word 'quote', so the notes say that this is our reading, what the quote was for and, when nothing was bought, that nothing was.",
+      "basis": [
+        "gov-7071"
+      ],
+      "status": "decided",
+      "decided": "2026-12-27"
     },
     {
       "id": "contract_cities",
@@ -374,7 +449,7 @@
     },
     {
       "id": "equipment_in_scope",
-      "label": "Does it have equipment the law covers?",
+      "label": "Does the agency have equipment the law covers?",
       "explain": "The law has its own list of what counts as military equipment. Drones are the first item on it.",
       "group": "scope",
       "tier": "gate",
@@ -435,7 +510,7 @@
     {
       "id": "policy_approved",
       "label": "Was each model approved?",
-      "explain": "The {body} has to approve a written policy that covers the model.",
+      "explain": "The {body} has to approve a written policy that covers each model.",
       "statute": "A law enforcement agency shall obtain approval of the governing body, by an ordinance adopting a military equipment use policy at a regular meeting",
       "group": "approval",
       "tier": "requirement",
@@ -481,7 +556,7 @@
         "minutes",
         "agenda"
       ],
-      "test": "Read the adopted instrument. Two readings plus an ordinance number means ordinance. Note an 'emergency' or urgency ordinance in the result.",
+      "test": "Read the adopted instrument. Two readings plus an ordinance number means ordinance. A resolution or a motion is incorrect. Note an 'emergency' or urgency ordinance in the result.",
       "automation": "assisted",
       "decisions": [
         "approval_instrument"
@@ -495,7 +570,7 @@
     },
     {
       "id": "approval_regular_meeting",
-      "label": "Was it on the agenda of a regular public meeting?",
+      "label": "Was the approval voted on at a regular public meeting?",
       "explain": "The {body} has to take it up in public, at a regular meeting, and let people comment.",
       "group": "approval",
       "tier": "requirement",
@@ -520,7 +595,7 @@
     },
     {
       "id": "proposed_policy_posted_30_days",
-      "label": "Could the public read the draft 30 days ahead?",
+      "label": "Was the draft policy public 30 days before the hearing?",
       "explain": "The draft policy has to be on the agency's website at least 30 days before the public hearing.",
       "statute": "a law enforcement agency shall submit a proposed military equipment use policy to the governing body and make those documents available on the law enforcement agency’s internet website at least 30 days prior to any public hearing concerning the military equipment at issue",
       "group": "approval",
@@ -553,7 +628,7 @@
     {
       "id": "approval_findings",
       "label": "Did the vote include the four required decisions?",
-      "explain": "The {body} has to decide that there's no reasonable alternative, that the policy protects people's safety and civil rights, that a purchase is reasonably cost effective, and that past use followed the rules in place at the time.",
+      "explain": "The {body} has to decide that there's no reasonable alternative, that the policy protects people's safety and civil rights, that a purchase is reasonably cost effective, and that past use followed the policy in place at the time, or was corrected if it didn't.",
       "group": "approval",
       "tier": "requirement",
       "cite": "§ 7071(d)(1)(A)–(D)",
@@ -581,8 +656,8 @@
     },
     {
       "id": "acquisition_after_approval",
-      "label": "Was it approved before it was bought?",
-      "explain": "Approval has to come before the agency seeks funding or a donation, asks for bids, signs a contract, or takes the equipment on trial or loan.",
+      "label": "Was equipment approved before any step to get it?",
+      "explain": "Approval has to come before the agency seeks funding or a donation, asks for or answers a proposal, signs a contract, or takes the equipment on trial or loan.",
       "statute": "A law enforcement agency shall obtain approval of the governing body … prior to engaging in any of the following: … Acquiring military equipment",
       "group": "approval",
       "tier": "requirement",
@@ -600,10 +675,11 @@
         "flight_log",
         "pra_response"
       ],
-      "test": "For each acquisition event, compare its date with the date of the approval that covers the type. The event date is the earliest of: grant application, RFP or quote request, quote acceptance, contract signature, delivery, first flight. Each date in the result cites its record.",
+      "test": "For each acquisition event, compare its date with the date of the approval that covers the type. The event date is the earliest of: grant application, RFP or quote request, quote acceptance, contract signature, delivery, first flight. A price quote, the order that came of it and its delivery are one case. Each date in the result cites its record.",
       "automation": "assisted",
       "decisions": [
         "trials_are_acquisition",
+        "quote_is_proposal",
         "renewal_on_report",
         "purchase_vote",
         "approval_instrument"
@@ -617,7 +693,7 @@
     },
     {
       "id": "use_within_approval",
-      "label": "Was it used only in approved ways?",
+      "label": "Was equipment used only in approved ways?",
       "explain": "Each use has to be for a purpose, in a way and by a person that the approved policy allows.",
       "group": "approval",
       "tier": "requirement",
@@ -643,7 +719,7 @@
     },
     {
       "id": "collaboration_approved",
-      "label": "Is other agencies' equipment covered?",
+      "label": "Does the policy cover equipment that other agencies bring in?",
       "explain": "When another police agency brings its own military equipment here to work together, the local policy has to cover that.",
       "group": "approval",
       "tier": "requirement",
@@ -672,7 +748,7 @@
     },
     {
       "id": "legacy_process_started",
-      "label": "Did they ask for approval by May 1, 2022?",
+      "label": "Did the agency ask for approval by May 1, 2022?",
       "explain": "Agencies that already had equipment when the law took effect had until that date to start asking.",
       "group": "approval",
       "tier": "requirement",
@@ -698,7 +774,7 @@
     },
     {
       "id": "legacy_cease_use",
-      "label": "Was it approved within 180 days?",
+      "label": "Was the equipment it already had approved within 180 days?",
       "explain": "If the {body} hadn't approved it within 180 days, the agency had to stop using it until it did.",
       "group": "approval",
       "tier": "requirement",
@@ -726,8 +802,34 @@
       ]
     },
     {
+      "id": "policy_covers_new_models",
+      "label": "Did the approved policy keep up with new equipment?",
+      "explain": "The policy has to describe each model the agency has. As we read the law, a policy approved earlier doesn't count for a model it doesn't describe, so a new model needs a policy that describes it, approved before the agency gets it.",
+      "group": "policy",
+      "tier": "requirement",
+      "cite": "§ 7071(a)(1); § 7070(d)(1), (f)",
+      "owner": "agency",
+      "grain": "approval_event",
+      "requirement": "Until the next approval, the approved policy describes every model the agency has or gets.",
+      "evidence": [
+        "policy",
+        "contract",
+        "annual_report"
+      ],
+      "test": "List the models of the agency's own that each record shows it had or bought while this was the approved policy. Any the policy doesn't list ends its fit with § 7070(d), from the day the agency got it. Models it only asked about or wanted don't count.",
+      "automation": "auto",
+      "decisions": [
+        "type_is_model",
+        "new_model_new_policy"
+      ],
+      "records": [
+        "models listed",
+        "per later model: date, how it was obtained, source"
+      ]
+    },
+    {
       "id": "policy_type_description",
-      "label": "Does it describe each model?",
+      "label": "Does the policy describe each model?",
       "explain": "The policy has to describe each type of equipment. The law defines a type as items that share the same manufacturer model number, so each model needs its own description.",
       "group": "policy",
       "tier": "requirement",
@@ -753,7 +855,7 @@
     },
     {
       "id": "policy_quantity_sought",
-      "label": "Does it say how many the agency wants?",
+      "label": "Does the policy say how many of each model the agency wants?",
       "explain": "The policy has to give a number for each model.",
       "group": "policy",
       "tier": "requirement",
@@ -779,7 +881,7 @@
     },
     {
       "id": "policy_capabilities",
-      "label": "Does it say what each model can do?",
+      "label": "Does the policy say what each model can do?",
       "explain": "The policy has to list each one's capabilities.",
       "group": "policy",
       "tier": "requirement",
@@ -805,7 +907,7 @@
     },
     {
       "id": "policy_lifespan",
-      "label": "Does it say how long each model should last?",
+      "label": "Does the policy say how long each model should last?",
       "explain": "The policy has to give each one's expected lifespan.",
       "group": "policy",
       "tier": "requirement",
@@ -831,7 +933,7 @@
     },
     {
       "id": "policy_manufacturer_description",
-      "label": "Does it include the manufacturer's description?",
+      "label": "Does the policy include the maker's description of each model?",
       "explain": "The policy has to include the maker's own product description for each model.",
       "group": "policy",
       "tier": "requirement",
@@ -844,7 +946,7 @@
       "evidence": [
         "policy"
       ],
-      "test": "Text from the manufacturer, quoted or attached.",
+      "test": "Text from the manufacturer, quoted or attached. Text for another model is incorrect.",
       "automation": "assisted",
       "decisions": [
         "type_is_model"
@@ -857,7 +959,7 @@
     },
     {
       "id": "policy_authorized_uses",
-      "label": "Does it say what each model may be used for?",
+      "label": "Does the policy say what each model may be used for?",
       "explain": "The policy has to list the allowed uses and the reasons for them.",
       "group": "policy",
       "tier": "requirement",
@@ -883,7 +985,7 @@
     },
     {
       "id": "policy_fiscal_impact",
-      "label": "Does it give the costs?",
+      "label": "Does the policy give the costs of each model?",
       "explain": "The policy has to give what each model costs to buy and what it costs to keep each year.",
       "group": "policy",
       "tier": "requirement",
@@ -896,7 +998,7 @@
       "evidence": [
         "policy"
       ],
-      "test": "Both figures per type. One of the two is partial. Record the figures so they can be compared with contracts and reports.",
+      "test": "Both figures per type. One of the two is partial. Only one figure of each for several types together is incorrect. Calculated from the policy's `costs`. The page shows the figures, what each covers, and beside them what a contract on file costs. Don't call one false.",
       "automation": "assisted",
       "decisions": [
         "type_is_model"
@@ -909,7 +1011,7 @@
     },
     {
       "id": "policy_legal_rules",
-      "label": "Does it give the legal rules for each use?",
+      "label": "Does the policy give the legal rules for using each model?",
       "explain": "The policy has to state the laws and procedures that apply.",
       "group": "policy",
       "tier": "requirement",
@@ -922,7 +1024,7 @@
       "evidence": [
         "policy"
       ],
-      "test": "Rules tied to the uses (who authorizes, under what conditions, legal limits), not only a general statement that law will be followed.",
+      "test": "Rules tied to the uses (who authorizes, under what conditions, legal limits), not only a general statement that law will be followed. Rules written for other equipment are incorrect.",
       "automation": "manual",
       "decisions": [],
       "records": [
@@ -933,8 +1035,8 @@
     },
     {
       "id": "policy_training",
-      "label": "Does it say what training is required?",
-      "explain": "The policy has to say what training someone needs before using each model.",
+      "label": "Does the policy say what training each model requires?",
+      "explain": "The policy must say what training someone needs before using each model.",
       "group": "policy",
       "tier": "requirement",
       "cite": "§ 7070(d)(5), (f)",
@@ -957,7 +1059,7 @@
     },
     {
       "id": "policy_compliance_mechanisms",
-      "label": "Does it say who checks that the rules are followed?",
+      "label": "Does the policy say who checks that the rules are followed?",
       "explain": "The policy has to name the independent people or bodies with oversight, and any legal penalties.",
       "group": "policy",
       "tier": "requirement",
@@ -980,8 +1082,8 @@
     },
     {
       "id": "policy_public_complaints",
-      "label": "Does it explain how to complain?",
-      "explain": "The policy has to say how the public can complain or ask questions, and how the agency makes sure everyone gets a timely answer.",
+      "label": "Does the policy explain how to complain?",
+      "explain": "The policy must say how the public can complain or ask questions, and how the agency makes sure everyone gets a timely answer.",
       "group": "policy",
       "tier": "requirement",
       "cite": "§ 7070(d)(7)",
@@ -1008,7 +1110,7 @@
     },
     {
       "id": "policy_posted",
-      "label": "Is the policy on the agency's website?",
+      "label": "Is the approved policy on the agency's website?",
       "explain": "The draft and final policy have to stay on the agency's website for as long as the equipment can be used.",
       "statute": "any proposed or final military equipment use policy shall be made publicly available on the internet website of the relevant law enforcement agency for as long as the military equipment is available for use",
       "group": "policy",
@@ -1021,7 +1123,7 @@
         "web_capture",
         "agency_page"
       ],
-      "test": "At each check, the current adopted policy is reachable from the agency's site. Earlier captures show gaps. A policy on a meeting portal only, or only in a Lexipol manual that does not include the equipment list, is partial.",
+      "test": "At each check, the current adopted policy is reachable from the agency's site. Earlier captures show gaps. A policy on a meeting portal only, or only in a Lexipol manual that does not include the equipment list, is partial. A policy on the site that isn't the one approved is incorrect.",
       "automation": "auto",
       "decisions": [],
       "records": [
@@ -1033,8 +1135,8 @@
     },
     {
       "id": "complaint_channel_published",
-      "label": "Can the public find how to complain?",
-      "explain": "The steps the policy has to describe should be somewhere people can find them.",
+      "label": "Can the public find out how to complain?",
+      "explain": "The steps the policy has to describe should be somewhere people can find them. We don't test whether it works, but a way that we know doesn't work isn't counted.",
       "group": "policy",
       "tier": "requirement",
       "cite": "§ 7070(d)(7)",
@@ -1044,9 +1146,10 @@
       "evidence": [
         "agency_page",
         "web_capture",
-        "policy"
+        "policy",
+        "delivery_failure"
       ],
-      "test": "At each check, the agency's military equipment page or its posted policy names a concrete route for military equipment complaints or concerns (a form, email address, phone number or mailing address). A link only to the general personnel-complaint process, which never mentions military equipment, is partial. So is a route given only in posted policy text that no approval names. No route is not_met.",
+      "test": "At each check, the agency's military equipment page or its posted policy names a concrete route for military equipment complaints or concerns (a form, email address, phone number or mailing address). A link only to the general personnel-complaint process, which never mentions military equipment, is partial. So is a route given only in posted policy text that no approval names. No route is not_met. We don't test routes, but one that a dated record shows to have failed, such as a returned email, doesn't count: partial if the agency publishes another concrete route, not_met if it doesn't.",
       "automation": "assisted",
       "decisions": [
         "complaint_procedure_stated"
@@ -1057,13 +1160,14 @@
         "capture",
         "route: form | email | phone | mail | in_person | none",
         "scope: military_equipment | general_complaints | none",
+        "failed_routes: routes a dated record shows to have failed",
         "route text as written"
       ]
     },
     {
       "id": "report_on_time",
       "label": "Did the yearly report come on time?",
-      "explain": "The first report is due within a year of the approval, then one every year.",
+      "explain": "The first report is due within a year of the approval, then one every calendar year.",
       "statute": "A law enforcement agency … shall submit to the governing body an annual military equipment report … within one year of approval, and annually thereafter",
       "group": "report",
       "tier": "requirement",
@@ -1087,7 +1191,32 @@
         "report_year",
         "submitted_date",
         "due_date",
-        "days_late"
+        "days since the approval or the last report"
+      ]
+    },
+    {
+      "id": "report_each_model",
+      "label": "Does the yearly report cover every approved model?",
+      "explain": "The law asks for a yearly report on each model the {body} approved, for as long as it can be used.",
+      "statute": "shall submit to the governing body an annual military equipment report for each type of military equipment approved by the governing body",
+      "group": "report",
+      "tier": "requirement",
+      "cite": "§ 7072(a); § 7070(f)",
+      "owner": "agency",
+      "grain": "annual_report",
+      "requirement": "Each annual report covers every type on the approved list that is still available for use.",
+      "evidence": [
+        "annual_report",
+        "policy"
+      ],
+      "test": "Compare the models the report names with the approved list for the time it covers. Apply decision report_each_approved_model.",
+      "automation": "auto",
+      "decisions": [
+        "report_each_approved_model",
+        "type_is_model"
+      ],
+      "records": [
+        "models left out"
       ]
     },
     {
@@ -1117,8 +1246,8 @@
     },
     {
       "id": "report_use_summary",
-      "label": "Does it say how each model was used?",
-      "explain": "The report has to say how each one was used that year, and why.",
+      "label": "Does the yearly report say how each model was used?",
+      "explain": "The report must say how each one was used that year, and why.",
       "group": "report",
       "tier": "requirement",
       "cite": "§ 7072(a)(1); § 7070(f)",
@@ -1129,7 +1258,7 @@
       "evidence": [
         "annual_report"
       ],
-      "test": "Per type. Counts by purpose are expected. A single total across all drones is partial.",
+      "test": "Per type. Counts by purpose are expected. One total or one list of reasons for all the drones together is incorrect (decision incorrectly_followed).",
       "automation": "assisted",
       "decisions": [
         "use_includes_all_flights",
@@ -1142,7 +1271,7 @@
     },
     {
       "id": "report_complaints",
-      "label": "Does it cover complaints?",
+      "label": "Does the yearly report cover complaints?",
       "explain": "The report has to sum up the complaints and concerns people sent in.",
       "group": "report",
       "tier": "requirement",
@@ -1165,7 +1294,7 @@
     },
     {
       "id": "known_concern_reported",
-      "label": "Did known complaints make it into the report?",
+      "label": "Did known complaints make it into the yearly report?",
       "explain": "A complaint the agency is known to have received should be in that year's report.",
       "group": "report",
       "tier": "requirement",
@@ -1188,7 +1317,7 @@
     },
     {
       "id": "report_audits_violations",
-      "label": "Does it cover audits and broken rules?",
+      "label": "Does the yearly report cover audits and broken rules?",
       "explain": "The report has to give the results of any audits, any violations of the policy, and what was done about them.",
       "group": "report",
       "tier": "requirement",
@@ -1211,7 +1340,7 @@
     },
     {
       "id": "report_costs",
-      "label": "Does it give the yearly cost?",
+      "label": "Does the yearly report say what each model cost?",
       "explain": "The report has to give each model's full cost for the year, with staff, training and upkeep, and where next year's money comes from.",
       "group": "report",
       "tier": "requirement",
@@ -1223,7 +1352,7 @@
       "evidence": [
         "annual_report"
       ],
-      "test": "A per-type total and the funding source. A total that leaves out personnel, or gives no funding source, is partial. Record the figures for comparison with contracts.",
+      "test": "A per-type total and the funding source. A total that leaves out personnel, or gives no funding source, is partial. One figure for all the drones together is incorrect if the report gives no funding source, training cost or staff cost either. A license fee alone doesn't count as personnel. Calculated from the report's `costs` and `funds`. The page shows the figures, and beside them what a contract on file costs that year.",
       "automation": "assisted",
       "decisions": [
         "type_is_model"
@@ -1234,7 +1363,7 @@
     },
     {
       "id": "report_quantity_possessed",
-      "label": "Does it say how many the agency has?",
+      "label": "Does the yearly report say how many of each model the agency has?",
       "explain": "The report has to give a count for each model.",
       "group": "report",
       "tier": "requirement",
@@ -1257,8 +1386,8 @@
     },
     {
       "id": "report_quantity_sought",
-      "label": "Does it say how many more it plans to get?",
-      "explain": "If the agency plans to buy more in the next year, the report has to say how many.",
+      "label": "Does the yearly report say how many more of each model the agency plans to get?",
+      "explain": "If the agency plans to buy more in the next year, the report must say how many.",
       "group": "report",
       "tier": "requirement",
       "cite": "§ 7072(a)(6); § 7070(f)",
@@ -1273,10 +1402,11 @@
         "contract",
         "council_item"
       ],
-      "test": "If an acquisition of the type happened in the year after the report, the report should have named it. If it did not, not_met; the later acquisition is the evidence.",
+      "test": "§ 7072(a) asks for the quantity sought for each type, so a number for each model, or a statement that it wants none (N/A counts). A number with no model is incorrect (decisions type_is_model, incorrectly_followed). One that says the agency wants more and gives no number is not_met. So is one that says none, says nothing, or gives a number with no model, when the agency then got, ordered or told its governing body it wanted more than that (decision own_plans). Its orders add up. A trial, a loan or another paper can be for the same drones, so of those the largest counts. The next report's number of drones bought shows it too, if all of the time that number is for is in the same year. The order, the agenda item or the next report is the evidence. Naming some models is partial when the report also wants some with no model or no number, or leaves out one that the agency then ordered or told the body about, or that is new in the next report. A report that says nothing, or only lists drones the agency already has, is not_applicable while no record shows a plan, and indeterminate when the only sign of one is a paper that never went to the body, or one from since the last report that no order followed and that wasn't voted down. An answer of met or not_applicable also becomes indeterminate when a record leaves open when or how much: an order that may be from before the report or from after that year, for a model the report doesn't name; an order or an item with no number and no model, for a report that names none; more drones in the next report than in this one; or more bought by the next report's count than the orders on file show, when that count is also for other time. A longer list in the next report is no sign if that report says none were bought in all the time since. Another agency's plan is shown and isn't judged.",
       "automation": "assisted",
       "decisions": [
-        "type_is_model"
+        "type_is_model",
+        "own_plans"
       ],
       "records": [
         "per type: quantity sought",
@@ -1285,8 +1415,8 @@
     },
     {
       "id": "community_meeting",
-      "label": "Was there a community meeting within 30 days?",
-      "explain": "After the report comes out, the agency has 30 days to hold a well-publicized meeting where people can ask about it.",
+      "label": "Was there a community meeting within 30 days of the yearly report?",
+      "explain": "Once the report is on the agency's website and the {body} has it, the agency has 30 days to hold a well-publicized meeting where people can ask about it.",
       "group": "report",
       "tier": "requirement",
       "cite": "§ 7072(b)",
@@ -1300,9 +1430,11 @@
         "minutes",
         "pra_response"
       ],
-      "test": "Record the meeting date, place, and how it was announced. The governing body's own hearing on the report can count if it allowed open discussion of the report; record that it was that hearing. Outside the 30 days is not_met with the days shown. 'Well-publicized' and 'conveniently located' are recorded as facts (notice channels, lead time, venue, time of day), not scored.",
+      "test": "Record the meeting date, place, and how it was announced. The governing body's own hearing on the report can count if it allowed open discussion of the report; record that it was that hearing. The 30 days start as decision community_meeting_clock says. Outside them is not_met with the days shown. 'Well-publicized' and 'conveniently located' are recorded as facts (notice channels, lead time, venue, time of day), not scored.",
       "automation": "manual",
-      "decisions": [],
+      "decisions": [
+        "community_meeting_clock"
+      ],
       "records": [
         "meeting_date",
         "venue",
@@ -1315,8 +1447,8 @@
     },
     {
       "id": "renewal_vote",
-      "label": "Is there a yearly vote on whether to keep them?",
-      "explain": "At least once a year, the {body} has to review its approval and vote on whether to renew it.",
+      "label": "Is there a yearly vote on whether to keep the equipment?",
+      "explain": "At least once each calendar year, the {body} has to review its approval and vote on whether to renew it.",
       "statute": "The governing body shall review any ordinance that it has adopted … at least annually and … vote on whether to renew the ordinance at a regular meeting",
       "group": "renewal",
       "tier": "requirement",
@@ -1330,7 +1462,7 @@
         "resolution",
         "ordinance"
       ],
-      "test": "List each renewal vote with its date and instrument. Apply decision annual_timing. A report 'received and filed' with no renewal vote is not_met. A year with no vote is a result keyed to that year; a closed search of the body's meetings makes it not_met (decision absence_closed_set).",
+      "test": "List each renewal vote with its date and instrument. Apply decision annual_timing. A report 'received and filed' with no renewal vote is not_met. A vote to approve the report so the equipment can stay in use, in place of a vote to renew, is incorrect. A year with no vote is a result keyed to that year; a closed search of the body's meetings makes it not_met (decision absence_closed_set).",
       "automation": "assisted",
       "decisions": [
         "renewal_form",
@@ -1344,12 +1476,12 @@
         "on_consent (yes/no)",
         "result: renewed | not_renewed | modified",
         "due_date",
-        "days_late"
+        "days since the approval or the last renewal"
       ]
     },
     {
       "id": "renewal_per_type_determination",
-      "label": "Was each model reviewed every year?",
+      "label": "Is there a yearly decision on each model?",
       "explain": "Using the report, the {body} has to decide whether each model still meets the standards. If one doesn't, it has to end the approval or change the rules.",
       "group": "renewal",
       "tier": "requirement",
@@ -1363,7 +1495,7 @@
         "minutes",
         "staff_report"
       ],
-      "test": "A determination the body adopted that refers to the annual report. A blanket finding that names no types is partial. A renewal with no annual report before the body is not_met.",
+      "test": "A determination the body adopted that refers to the annual report. One sentence that covers every type and names none is partial. A finding about the equipment as a whole is incorrect. A renewal with no annual report before the body is not_met.",
       "automation": "manual",
       "decisions": [
         "type_is_model",
@@ -1377,7 +1509,7 @@
     },
     {
       "id": "posted_policy_not_approved",
-      "label": "The posted policy isn't the one that was approved",
+      "label": "The policy on the website isn't the one that was approved",
       "explain": "The {body} approves the policy by passing an ordinance. If the agency later posts a different version, the policy the public reads isn't the one that was voted on. The law doesn't say directly whether an edit needs another vote.",
       "group": "flags",
       "tier": "flag",
@@ -1401,9 +1533,32 @@
       ]
     },
     {
+      "id": "ordinance_exigent_bypass",
+      "label": "The local ordinance skips approval in an emergency, which state law doesn't allow",
+      "explain": "State law says the {body} has to approve equipment before the agency gets, borrows or uses it, with no exception for emergencies. Some local ordinances make one anyway. An ordinance is a local law, so it holds whatever the policy says.",
+      "group": "flags",
+      "tier": "flag",
+      "cite": "§ 7071(a)(1)",
+      "owner": "governing_body",
+      "grain": "agency",
+      "requirement": "The local ordinance itself, not a policy it attaches, lets the agency acquire, borrow or use military equipment without prior governing-body approval in an emergency. The statute has no such exception.",
+      "evidence": [
+        "ordinance"
+      ],
+      "test": "Read the ordinance's own text and quote the clause. A clause that is only in the policy the ordinance attaches is scored on exigent_bypass_clause.",
+      "automation": "manual",
+      "decisions": [
+        "exigent_clause"
+      ],
+      "records": [
+        "present: yes | no",
+        "quote and page"
+      ]
+    },
+    {
       "id": "exigent_bypass_clause",
-      "label": "The policy allows equipment without approval",
-      "explain": "It lets the agency get, borrow or use equipment before any approval, for example in an emergency. The law has no such exception.",
+      "label": "The policy skips approval in an emergency, which state law doesn't allow",
+      "explain": "State law says the {body} has to approve equipment before the agency gets, borrows or uses it, with no exception for emergencies. Some policies make one anyway.",
       "group": "flags",
       "tier": "flag",
       "cite": "§ 7071(a)(1)",
@@ -1426,7 +1581,7 @@
     },
     {
       "id": "open_ended_uses",
-      "label": "The list of allowed uses is open-ended",
+      "label": "The policy's list of allowed uses is open-ended",
       "explain": "With wording like “including but not limited to”, almost any use could count as allowed.",
       "group": "flags",
       "tier": "flag",
@@ -1448,7 +1603,7 @@
     },
     {
       "id": "prior_use_finding_unsupported",
-      "label": "Past use was approved without evidence",
+      "label": "Past use was found to follow the rules, with no evidence shown",
       "explain": "The {body} declared that past use followed the rules, but the record shows no review of it.",
       "group": "flags",
       "tier": "flag",
@@ -1472,7 +1627,7 @@
     },
     {
       "id": "report_count_mismatch",
-      "label": "The report's numbers don't match other records",
+      "label": "The yearly report's numbers don't match other records",
       "explain": "Its counts differ from flight logs, purchases or other records.",
       "group": "flags",
       "tier": "flag",
@@ -1499,7 +1654,7 @@
     },
     {
       "id": "posted_only_in_packet",
-      "label": "A document is only in a meeting packet",
+      "label": "A policy or yearly report isn't on the website, only in meeting papers",
       "explain": "The policy or a report is in the papers for a {body} meeting but not on the agency's own website.",
       "group": "flags",
       "tier": "flag",
@@ -1524,7 +1679,7 @@
     },
     {
       "id": "no_complaints_no_channel",
-      "label": "“No complaints”, but no way to complain",
+      "label": "The report says “no complaints”, but there was no published way to complain",
       "explain": "The report says nobody complained, in a year when there was no published way to do it.",
       "group": "flags",
       "tier": "flag",
@@ -1574,6 +1729,7 @@
     "pra_response": "Records or a response produced under the Public Records Act, including a statement that no records exist.",
     "other_agency_record": "A record from a different agency (for example its annual report listing equipment it deployed here).",
     "federal_property_record": "A federal surplus-property record (DLA LESO 1033 holdings or shipments file) naming the agency.",
-    "submission_receipt": "A dated record that a complaint or concern reached the agency: a sent email with its delivery record, a form confirmation, a mail receipt, or the agency's acknowledgment."
+    "submission_receipt": "A dated record that a complaint or concern reached the agency: a sent email with its delivery record, a form confirmation, a mail receipt, or the agency's acknowledgment.",
+    "delivery_failure": "A mail system's notice that a message to an address the agency published couldn't be delivered."
   }
 }

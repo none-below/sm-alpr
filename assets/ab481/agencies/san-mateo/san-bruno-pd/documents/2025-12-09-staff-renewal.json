@@ -15,6 +15,7 @@
     "renewal_events": [
       {
         "id": "renew-2025",
+        "determination": {"says": "as_a_group", "page": 439, "quote": "NOW, THEREFORE, BE IT RESOLVED that the City Council hereby determines"},
         "cites": [
           {"page": 439, "quote": "NOW, THEREFORE, BE IT RESOLVED that the City Council hereby determines"}
         ]
@@ -23,6 +24,9 @@
     "annual_reports": [
       {
         "id": "report-2025",
+        "community_meeting": "2025-12-09-city-council",
+        "community_meeting_said": [{"page": 437, "quote": "including the community engagement meeting on the report"}],
+        "bought": {"n": 0, "page": 437, "quote": "The Police Department did not acquire any new military equipment during the reporting period"},
         "complaints": {"page": 437, "quote": "There were none"},
         "audits_violations": {"page": 437, "quote": "Nothing to report"},
         "cites": [{"page": 437}]
@@ -31,6 +35,17 @@
     "approval_events": [
       {
         "id": "update-2025",
+        "posted": [
+          {
+            "on": "2025-11-07",
+            "how": "agency_says",
+            "source": "2025-12-09-slides",
+            "page": 41,
+            "quote": "This was accomplished via post on 11/7/2025."
+          },
+          {"on": "2025-11-07", "how": "file_made", "source": "2025-11-07-policy-proposed-posted", "page": 1},
+          {"on": "2025-11-10", "how": "saved_copy", "source": "2025-11-10-page-530"}
+        ],
         "kind": "amendment",
         "policy_version": "p-2025",
         "instrument": "resolution",
@@ -42,5 +57,72 @@
         "notes": "The same vote renewed the ordinance. The resolution and the staff report mention two added drones. The policy text also adds six DJI Mini 2 drones, listed as already owned, and neither says so."
       }
     ]
-  }
+  },
+  "readings": [
+    {
+      "element": "report_complaints",
+      "subject": {"id": "report-2025"},
+      "outcome": "partial",
+      "facts": {"report": "not_mentioned", "staff_report": "none"},
+      "evidence": [{"page": 437, "quote": "There were none"}, {"source": "2025-12-09-report-2025", "page": 444}],
+      "checked": "2026-12-27"
+    },
+    {
+      "element": "report_audits_violations",
+      "subject": {"id": "report-2025"},
+      "outcome": "partial",
+      "facts": {"report": "not_mentioned", "staff_report": "nothing_to_report"},
+      "evidence": [{"page": 437, "quote": "Nothing to report"}, {"source": "2025-12-09-report-2025", "page": 444}],
+      "checked": "2026-12-27"
+    },
+    {
+      "element": "no_complaints_no_channel",
+      "subject": {"id": "report-2025"},
+      "outcome": "not_met",
+      "facts": {"way": "report"},
+      "evidence": [{"page": 437, "quote": "There were none"}, {"source": "2025-12-09-report-2025", "page": 442}],
+      "checked": "2026-12-27"
+    },
+    {
+      "element": "approval_findings",
+      "subject": {"id": "update-2025"},
+      "outcome": "met",
+      "facts": {"A": "made", "B": "made", "C": "made", "D": "made", "found_in": "unsigned_resolution"},
+      "evidence": [
+        {
+          "page": 439,
+          "line": "A",
+          "quote": "The military equipment is necessary because there is no reasonable alternative that can achieve the same objective of officer and civilian safety"
+        },
+        {
+          "page": 439,
+          "line": "B",
+          "quote": "The military equipment use policy safeguards the public’s welfare, safety, civil rights, and civil liberties"
+        },
+        {
+          "page": 439,
+          "line": "C",
+          "quote": "If purchasing the equipment, the equipment is reasonably cost effective compared to available alternatives that can achieve the same objective of officer and civilian safety"
+        },
+        {
+          "page": 439,
+          "line": "D",
+          "quote": "Prior military equipment use complied with the military equipment use policy that was in effect at the time, or if prior uses did not comply with the accompanying military equipment use policy, corrective action has been taken to remedy nonconforming uses and ensure future compliance"
+        }
+      ],
+      "checked": "2026-12-27"
+    },
+    {
+      "element": "prior_use_finding_unsupported",
+      "subject": {"id": "update-2025"},
+      "outcome": "met",
+      "facts": {"decision": "followed", "support": "all_complied", "report": "nothing"},
+      "evidence": [
+        {"page": 437, "quote": "All uses were in compliance with this ordinance"},
+        {"page": 439},
+        {"source": "2025-12-09-report-2025", "page": 444}
+      ],
+      "checked": "2026-12-27"
+    }
+  ]
 }

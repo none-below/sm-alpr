@@ -14,15 +14,47 @@
     "annual_reports": [
       {
         "id": "report-2022",
+        "community_meeting": "2023-05-01-city-council",
+        "community_meeting_said": [{"page": 226, "quote": "This agenda item accomplishes that meeting."}],
         "released": "2023-04-19",
-        "cites": [{"page": 234, "quote": "make it publicly available on its website on April 19, 2023"}]
+        "sent": "2023-04-19",
+        "cites": [{"page": 234, "quote": "did submit an annual report to the City Council and make it publicly available on its website on April 19, 2023"}]
       }
     ],
     "renewal_events": [
       {
         "id": "renew-2023",
+        "determination": {"says": "each_type", "page": 235, "quote": "each type of military equipment identified in that report has complied with the standards for approval"},
         "cites": [{"page": 235, "quote": "wishes to renew that ordinance for an additional year"}]
       }
     ]
-  }
+  },
+  "readings": [
+    {
+      "element": "report_audits_violations",
+      "subject": {"id": "report-2022"},
+      "outcome": "met",
+      "evidence": [
+        {
+          "page": 229,
+          "quote": "The Department did not receive any complaints or have any reports of any internal audits regarding this equipment."
+        }
+      ],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "no_complaints_no_channel",
+      "subject": {"id": "report-2022"},
+      "outcome": "not_met",
+      "facts": {"way": "policy_online"},
+      "evidence": [
+        {
+          "page": 229,
+          "quote": "The Department did not receive any complaints or have any reports of any internal audits regarding this equipment."
+        },
+        {"source": "2023-05-14-page-ab481"}
+      ],
+      "checked": "2026-12-25"
+    }
+  ]
 }

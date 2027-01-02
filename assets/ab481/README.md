@@ -35,7 +35,8 @@ The first county is San Mateo; the layout is statewide so other counties can be 
   agency's governing body ("City Council"). `statute` is the law's own words for the rule,
   shown with it; a test checks them against the copy in `law/`, with … for anything cut.
   Outcomes keep "not looked yet" (`not_assessed`) apart from "looked, found nothing"
-  (`not_found`) and from "the record shows it wasn't done" (`not_met`). Readings of
+  (`not_found`), from "the record shows it wasn't done" (`not_met`) and from "it wasn't due
+  yet" (`not_due`). Readings of
   unsettled points (resolution vs ordinance, mutual aid, the 180-day clock, what counts
   as a type, how posting dates are proven) are listed under `decisions` with their sources
   in `library.json`, and each element names the decisions it depends on.
@@ -70,12 +71,18 @@ The first county is San Mateo; the layout is statewide so other counties can be 
   waiver lets one pilot fly four drones; its 2025 waiver doesn't), so a waiver is added only
   after it has been read, and a term found in only some of an agency's waivers says which.
 
+- `policy_text/<key>/<version>.txt`: the words of a policy, so a posted one can be set beside the
+  approved one. See "Comparing a posted policy with the approved one".
+
 The FAA's list of Part 91 drone waivers is archived one file per waiver under
 `assets/faa.gov/part91_waivers/` by `scripts/faa_waivers.py`, which works around the
 list's unstable paging and links each holder to an agency in the registry.
 
 Copies of the documents themselves are kept outside the repo. The sha256 values let
-anyone confirm a fresh download matches what was read.
+anyone confirm a fresh download matches what was read. The exception is `held/<key>/`: a document
+sent to a person and posted nowhere, such as a returned email, has no URL to link. Its copy goes
+there with personal details taken out before it was printed, `dataset` in its document file gives the
+path, and the document's `notes` say what was left out. Only add one the recipient agreed to publish.
 
 ## Per-agency records
 
@@ -89,7 +96,7 @@ claim leads to one file and that file to the original.
 ```
 agencies/<county>/<key>/agency.json                    who the agency is (schema/info.schema.json)
 agencies/<county>/<key>/documents/<date>-<name>.json   one document and what it says (schema/document.schema.json)
-agencies/<county>/<key>/findings/<subject>.json        what takes a person's reading (schema/findings.schema.json)
+agencies/<county>/<key>/findings/<subject>.json        what a person puts over or adds to a calculated finding (schema/findings.schema.json)
 equipment/<id>.json                                    one manufacturer model (schema/equipment.schema.json)
 ```
 
@@ -118,6 +125,9 @@ A file holds one of three things:
   `documents`. Staff reports and attachments are files of their own that name the meeting.
 - `search`: a look for a record, including one that found nothing.
 
+`readings` is what a person read in the document that takes judgment, such as whether a paragraph counts as a
+summary of use. See "Findings" below.
+
 `says` is what the document says, sorted into the record's sections. Several documents can
 speak to one thing by using the same id. For a contract, the quote lists the drones, the
 staff report names the vendor, and the minutes give the vote and the amount. `cites` gives
@@ -143,8 +153,17 @@ page follow on the next build. `tests/test_ab481_findings.py` does exactly that 
 
 - Record only what the document itself says. Its contradiction with another document is what
   the page is for.
-- When two documents give different values for the same field of the same thing, the checker
-  stops and names both. Keep the right one and put the other in that document's `notes`.
+- When two documents give different values for the same field of the same thing, one wins. A record of the
+  thing (a contract, a price quote, a flight log, or for a vote the minutes or the ordinance) beats what the agency
+  says about it elsewhere. Between two alike, the later document wins. The order they were added in makes no
+  difference. The checker prints each one it passed over, so look: it may be a typing mistake. Two days for one
+  event may both be right, such as 2/14/2025 and "about 2025". Then the closer one is kept, whichever document has it.
+- **Paperwork or the agency's word.** Each purchase, drone count and set of flights has a `basis`: `record` if a document made by the
+  thing itself says so, `claim` if only the agency does. It is worked out from the kinds of the documents
+  (`RECORD_KINDS` in `scripts/ab481_findings.py`), and the page tags figures "paperwork" or "agency says". A yearly
+  report, a policy and a staff report are all the agency's word. Type `basis` only when a document has a
+  copy of the record inside, such as a staff report with the vendor's quote attached. A contract is a record of what was
+  ordered, not of what came.
 - A later document can fill in what an earlier one left out, down to a single line's
   quantity. The record keeps which document gave each field (`said_by`).
 - To fix a mistake, edit the file it's in. Git keeps the old version.
@@ -166,13 +185,14 @@ other document that names a model. The findings compare the two.
   answer was records, no records or a withholding.
 - `meetings`: hearings, committee meetings and community meetings, with agenda items,
   whether an item was on consent, and their agendas, minutes and videos. `action` says
-  what happened to an item that never came to a vote (pulled, postponed, tabled).
+  what became of an item that didn't pass (pulled, postponed, tabled, voted down).
 - `policy_versions`, `approval_events`, `renewal_events`, `annual_reports`: one entry
   per policy version, approval, renewal vote and yearly report. These are the rubric's
   grains, so a result can point at exactly one of them. A policy version's `stage` is
   `proposed`, `adopted` (the text attached to an approval) or `posted` (text the agency
   published as its policy, with different wording). A posted version says what it changes
-  in `differs`. Whether anyone voted on it is worked out from the approvals, so it adds to
+  in `differs`, one line for each change (`about`, `text`), and `text` says where its words are, so
+  they can be compared with the approved ones. Whether anyone voted on it is worked out from the approvals, so it adds to
   the approved list only once an approval names it. A policy that gives one count for several
   models puts it in `equipment_total` and leaves the lines without a quantity. A version that
   replaces one approved before, and has an equipment list, names it in `supersedes`: the approved
@@ -186,15 +206,51 @@ other document that names a model. The findings compare the two.
   County's report "2023" covers 5/1/2022 to 4/30/2023, so its `year` is 2022. A line for drones
   the agency only wants has a `quantity_sought` and no `quantity`. It counts as wanted, not held.
   If the agency says it gave the report to its governing body before the meeting, put that day in
-  `sent`: the yearly deadline is counted from it.
+  `sent`: every date that counts from the report then starts there. When the agency says only that the report was public
+  "at least 30 days" before the meeting, that is `public_before`. It is shown as the agency's word. It is enough
+  to say that the report was public by the meeting, unless a saved copy of the page from after the meeting doesn't
+  have it. No date is counted from it.
+- `costs`, on a policy version or an annual report: each figure it gives. `for` is what it pays for
+  (`start` or `buy` for the purchase, `upkeep`, `training`, `staff`, `total`, or `plan` for something not
+  bought yet). `amount` is a number, or `[low, high]`. When there is no figure, `given` says so: `none` (it says
+  there is no cost), `tbd`, or `unpriced` (it names the cost and gives no number). `types` or `about` says which drones,
+  `covers` what the figure includes. A figure for all the drones together has no `types`. An empty list means
+  the document was read and gives no costs. Leave the field out if nobody has read it for costs, and nothing is scored.
+- `funds`, on an annual report: where it says next year's money comes from. Empty means it doesn't say.
+- `bought`, on an annual report: how many drones it says were bought in the time it covers, 0 included.
+- `seeking`, on an annual report: what it says about getting more drones when that isn't on an equipment line. `n` is
+  how many (0 for none), with the `type` if it names the model. `given` says that it was `vague`, `na`, or listed only
+  drones the agency already has (`bought`), which counts as not saying. Drones on order get their number and model.
+  Empty means it doesn't say. `owner` names somebody else whose plan it is: that is shown, and isn't judged. What the
+  staff report with it says goes in that paper's own file, and the two aren't added up.
+- `determination`, on a renewal event: what the vote decided about each type. Also `asks`, what the staff report
+  asked for, and `vote_records`, each record's count when they disagree.
+- `promises`, on an approval event: what the ordinance itself says the body will do each year, and in which section.
+- `payments`, on an equipment event: what a contract costs each year (`first`, `each_year`, `years`), and
+  in `also` what else that price pays for.
 - `equipment_counts`: how many the agency said it had or planned at a date, from records
-  other than its annual reports, with whether the count covers everything.
+  other than its annual reports, with whether the count covers everything. A plan can have no number.
+  Any paper for more drones that is filed under an item of the governing body (the document's `meeting` and `item`)
+  shows that the agency wanted them, whatever became of the item. So does a vote to buy, and a policy that says how many
+  more it wants, if it went to the body. When only the minutes show what an item was for, give the plan, grant or price
+  quote its own `meeting` and `item`. Leave out drones wanted more than a year later until that year.
 - `equipment_units`: single pieces of equipment, with room for serial numbers, FAA
   registrations and call signs as they turn up.
 - `equipment_events`: quotes, grants, donations, purchases, trials, deliveries,
-  1033 transfers, surplus sales. A date taken from a quote's delivery schedule is
-  marked `estimated`. An order that was called off has `canceled: true`: it still counts as an
-  order placed, but later reports aren't expected to list what never came.
+  1033 transfers, surplus sales. Every step to get equipment has `equipment`, a price quote or
+  a grant as much as an order, gift, lease, loan or trial. An empty list means that it brings no
+  drones, as with a service contract or a lease renewed for drones the agency has. One line with
+  `type` null and no quantity means that the record doesn't say. Docks with no model get
+  `could_be` with a dock, or they count as drones. An order that depended on an agenda item that
+  didn't pass is a plan, for `equipment_counts`. When we don't have the day, `date_basis` says how
+  to read the date: `by` is the latest it could be, with the earliest in `not_before` if a record
+  shows it, `about` is roughly then, and `scheduled` was still to come. **One id for each purchase**, from its price quote to its delivery: the quote that led to an order goes in the
+  order's `quoted`, with the day it was issued, so every agency's purchases are counted the same way. A quote nothing came of is an
+  event of its own. A delivery isn't judged again when its order is on file. An order that was called off has `canceled: true`: it still counts as an
+  order placed, but later reports aren't expected to list what never came. A dock sold
+  together with its drone is two lines, one for the dock and one for the drone. When two
+  documents list one order, each line goes with a line of the other for the same model and
+  owner. If one of them has more lines for it, the totals are compared.
 - `deployments`: uses summarized per source (a flight-log dataset, a CAD export,
   another agency's report of a use here). Single flights stay in the dataset. When another
   agency flew its own drones here, name it in `by_agency` (its folder key) or, if it has no
@@ -242,15 +298,25 @@ the documents on every run. Each line of each document that names equipment the 
 used or sought is a sighting. The approved lists say what is allowed. Comparing the two gives:
 
 - which models are in an approved policy, and which policy items a missing model lacks;
-- whether each request, quote or purchase came after its models were approved;
+- whether each purchase came after its models were approved, and its price quote too, and the same for a request, gift or trial;
 - flights by a model nobody had approved;
 - whether each approval was by ordinance, and whether the agency has since posted a
   version of the policy that no approval names (a flag, decision `posted_policy_edits`);
-- the days between reports;
-- the days between votes to renew. Type a `renewal_vote` only for a vote that didn't renew, such
-  as one that only received the report, or for a year with no vote;
+- whether the first report came within a year of the approval, and whether each calendar year after had one
+  (decision `annual_timing`);
+- whether each report covers every model on the approved list (decision `report_each_approved_model`);
+- whether each calendar year had a vote to renew, or only a vote to approve the report, and whether that vote
+  decided if each model met the standards (from `determination`);
+- whether a year has no report or no vote at all, from the search that looked for one. The finding goes away once
+  one is on file;
+- whether a policy or a report says how many more drones the agency wants, beside what it ordered in the year
+  after (`policy_quantity_sought`, `report_quantity_sought`);
 - whether each line of an annual report names one model and a number, and whether the report
-  leaves out equipment other records name.
+  leaves out equipment other records name;
+- whether a report's drone counts agree with the approved list, the report before it, what was bought
+  in between, and what other agencies' own reports say about the drones they lend (`report_count_mismatch`);
+- whether a policy gives a purchase price and a yearly cost for each model, and whether a report gives
+  the year's costs, staff time and funding source (`policy_fiscal_impact`, `report_costs`).
 
 A report that leaves out a model the agency held that year is `partial`. A model bought the
 year before but missing from the report is only noted, since a contract doesn't prove delivery.
@@ -259,7 +325,8 @@ So is a model first named after the latest report, which the next report should 
 Some models are named only in an annual report the governing body then renewed on. That vote may
 have approved them or may not (proposed decision `renewal_on_report`), so they come out
 `partial`, and the page shows them as unsettled. A model named only in a report with no renewal
-vote is not approved. If the records only say the agency wants a model, the note says that too.
+vote is not approved. If the records only say the agency wants a model, the answer is `only_planned` (decision `only_planned`):
+the page says that it isn't on the approved list, leaves it out of the count, and doesn't score the policy on it.
 A model the body voted to buy, in an item that said this law covers it, comes out `partial` too when no
 approved policy lists it (proposed decision `purchase_vote`).
 
@@ -268,30 +335,80 @@ records up to that date (see "Proving a negative"). Without one the finding is `
 A line that could be either of two models is evidence of neither. Records from before 2022,
 when the law took effect, are left out.
 
-**Findings that take reading are typed**, in `findings/`, one file per subject and named for it:
-a policy version, approval, report or renewal by id, a model, `agency`, or `missing-<year>`.
-Whether a paragraph counts as a summary of use is one of these. The page marks them "our
-reading". Each has the date it was `checked`. The checker rejects a typed finding that repeats
-a calculated one. To overrule a calculation, type the finding with `overrides` saying why, and
-the findings that build on it follow. San Mateo's Matrice 300 RTK is an example: no approved
-list names it, but it may be the drone the list calls a Matrice 210.
+**Store facts, not sentences.** A finding holds numbers, dates, model ids, quotes and words from a set list. The
+table the page shows is written from them on every build, so a new document changes the numbers and the table
+follows, and one edit rewords every agency. Nothing in the store has a sentence of its own (`notes` on a finding is an error).
 
-A typed finding can rest on something the documents may change later. One that rests on a
-posted policy having no vote names that version in `assumes_no_vote_on`. The checker rejects
-it once an approval or a newer posted version is added, so someone reads it again.
+- For a finding worked out from the documents, `TABLES` in `scripts/ab481_wording.py` has a function per rubric element. It
+  returns one row for each part the law asks for, and a short name for each gap.
+- For one a person reads, `wording.json` has the facts each element takes, the values each can have, and how each value
+  reads, whether it is right, and what the gap is called. To record something new, add a value there, not a sentence in a finding.
+- **Show the document's own words.** Evidence with a `line` (the fact it is for) is shown in that line of the table, quote and
+  link: `{"page": 1, "line": "A", "quote": "..."}`. Quote the sentence, not a few words of it.
+- **An oddity is still a fact.** When no value fits, the fact's value is the text: `{"text": "six. The contract doesn't say which models.",
+  "right": "unclear"}`. `right` is `true`, `false` or `"unclear"`, and `gap` names what is missing. A line that is about nothing on the list goes in
+  `also`. Text can't follow a new document, so `MOST_TYPED` in `tests/test_ab481_findings.py` counts these.
+- **What a line names is a link.** A policy, vote, report, contract or saved web page in a line opens its document. In
+  `ab481_wording.py`, `link(kind, day, words)` marks the words with what they name, and `finder()` in `ab481_findings.py` looks it
+  up in the record on every build: the policy at the page that lists the model, the minutes at the item (`minutes_page` on the
+  meeting's item, so fill that in). With nothing on file for that day, the words stay plain. In `wording.json`, `names` does the same for a
+  day. A line in `also` or `differs` gives its document itself: `{"about": "Newsletter of 7/25/2024", "text": "...", "source": "...", "page": 1}`.
+- The checker compares each status with its table: a `met` with a wrong row, or a `partial` with nothing right, is an error.
+
+**One agency's record can answer another's.** A report that lists a neighbor's drones is compared with
+that neighbor's own newest report from before it. The match is the `owner` on the line ("the Daly City
+Police Department") against the names in `agency.json`, so write the owner's full name. Adding a city
+checks every report that names it. `--show` and the build load all agencies first for this.
+
+**What takes reading goes in the document it was read in**, under `readings`: the rubric element, the subject (a
+policy version, approval, report or renewal by id, or a model), the outcome, the facts, and the day it was `checked`, which can't be before the day a document it cites was saved. Its evidence is
+that document unless it names another. The page marks these "our reading".
+
+A reading has its document's date, and **the latest document wins** (`latest` in `scripts/ab481_findings.py`). An older document that
+turns up slots in behind the newer ones. What a policy says about a model holds only while that policy is the last approved
+one listing the model. When a newer one is added, the old answer isn't carried over: the page shows "Not checked" until someone
+reads the new policy, and `scripts/ab481_store.py` prints each point left to read. A reading that rests on a posted policy having no vote names
+that version in `assumes_no_vote_on`, and ends the same way once there is a vote or a newer text.
+
+```json
+"readings": [
+  {"element": "policy_training", "subject": {"type": "dji-matrice-210"}, "outcome": "met", "facts": {"own": "faa_license"},
+   "evidence": [{"page": 9}], "checked": "2026-12-21"}
+]
+```
+
+**`findings/` is for a person's answer on a point the documents settle**, one file per subject. With an `outcome` and
+`overrides`, which names the calculated outcome it replaces, it goes in that one's place, and the findings that build on it follow. San Bruno's
+DJI Mini 2 is an example: the approved list names it, but nothing told the Council it was new to the list. It applies only while
+the documents still give the outcome it replaced. Without an `outcome` it adds facts or lines to the calculated finding. San Mateo's
+Matrice 300 RTK is one of those: it isn't on the list, and the line it adds says the department's records also call a drone a Matrice 210,
+which is. A model listed under another number isn't listed (decision type_is_model).
+
+Another agency's document can go in an agency's folder for what it says about that agency. Give it
+`from_agency` with the other agency's name, so its links say whose it is, and leave out `meeting`.
+
+The typed `policy_posted` finding names, in `facts.lists`, the policy versions whose equipment
+lists the text on the agency's website carries. The build compares those lists with the agency's
+newer records, so the page can say which models the posted policy names, and which of those no vote covers.
 
 - No result means `not_assessed`. It is never stored.
 - `not_found` must cite a search that found nothing and reached the sweep (see
   "Proving a negative" below). That is how "we haven't looked" stays apart from "we
   looked and found nothing".
-- `met`, `partial`, `not_met` and `indeterminate` must cite evidence. A `not_met` may
+- `incorrect`, "Done incorrectly" on the page, means the records show something done toward the requirement, but not what the law
+  says (decision `incorrectly_followed`): one total for every drone where the law says each type, or a
+  resolution where it says ordinance. Use `partial` when some part is right and `not_met` when nothing was
+  done. Say what was done and what the law asks, never why.
+- `met`, `partial`, `incorrect`, `not_met`, `only_planned` and `indeterminate` must cite evidence. A `not_met` may
   instead rest on a search that closed the record set (below).
-- A missing annual report or renewal vote has no record to point to, so its result
-  names the year instead: `"subject": {"year": 2023}`. Only `not_found` and `not_met`
-  take a year.
+- A missing annual report or renewal vote has no record to point to, so its result, typed or calculated,
+  names the year instead: `"subject": {"year": 2023}`. Only `not_found`, `not_met` and
+  `not_due` take a year.
+- `not_due` is calculated: a search found no report or vote for the year, but on the day it was run
+  the due date hadn't passed. It never counts as missing. Run the search again after the due date to settle it.
 - `facts` holds only what the file doesn't already record elsewhere: quotes, and
   readings like "the policy assigns the complaint procedure but doesn't state it".
-  Dates and counts stay where they are recorded, and days late are worked out at
+  Dates and counts stay where they are recorded, and the days between reports are worked out at
   build time, so a corrected date fixes every result that uses it.
 - A flag element states a condition ("the policy lets the agency acquire without
   approval"). For a flag, `met` means the condition holds and the flag is raised,
@@ -304,16 +421,34 @@ it once an approval or a newer posted version is added, so someone reads it agai
 ### What's due next
 
 The page lists the next yearly report and vote, with reminders people can add to a calendar.
-`scripts/ab481_calendar.py` works the dates out: each is a year after the last one (decision
-`annual_timing`), so adding a report or a vote moves them. A report the agency posted but never
+`scripts/ab481_calendar.py` works the dates out: the first report is due a year after the approval, and a later
+report or vote by the end of the calendar year after the last one (decision `annual_timing`), so adding a report or a vote moves them. A report the agency posted but never
 sent to its governing body doesn't restart the year. A date already past on the day in `checked`
-shows as overdue and gets no reminder. If a later vote is scored `partial` on `renewal_vote`, the page
+shows as overdue and gets no reminder. If a later vote is scored `incorrect` on `renewal_vote`, the page
 says "may be overdue", what the vote was, and when the next is due if it counts.
 
 The reminders are read months later, so they link to where the next meeting will show up. Put the
 page where the public finds the body's coming agendas in `governing_body.agendas` in `agency.json`,
 and change it when the body changes portals. The build also writes `docs/data/ab481/<key>.ics`, which
 people can subscribe to, so don't rename an agency's folder.
+
+### The law view
+
+`docs/ab481_report.html?agency=<key>&view=law` shows the statute word for word, with the same
+findings as margin notes. `law_view.json` holds the passages: which lines to show, where they are
+cut (…), and which words each rubric element is about (`[[element|words]]`).
+`scripts/ab481_law_view.py` checks every line against `law/gov_7070-7075_*.txt` and stops the
+build if a word differs, if a requirement or flag isn't marked, or if one is marked twice. It finds
+the same words in the uncut text for the whole-law version (`&show=all`). It also works out what
+each … leaves out, so a reader can open the missing words in place. The page puts whole lines it
+skips on a line of their own, with their numbers (“(2) to (4) …”), and that includes the rest of a
+list after the last line shown. The whole-law version has every section but § 7073, on state agencies. The law has a paragraph
+for each way of getting equipment, so `acquisition_after_approval` is split by the kind of
+`equipment_events` record: a quote's note points at (F), a donation's at (B). An order's own price quote shows at (F) too.
+
+A margin note is the finding's gaps, or the quote in its evidence if it has none. For anything but
+a `met`, the gap should say what's missing, so it makes sense beside the law. When a report's
+counts for other agencies' drones don't match, the note shows a table of the numbers instead.
 
 ### Proving a negative
 
@@ -495,6 +630,28 @@ A test fails if one is missing. **Look at each new picture before committing
 it**, since a page may show more than the line it was cited for, such as a person's contact details.
 It may also show words the file's text leaves out: text boxes, stamps, or a flyer in a slide.
 List a page like that in the document's `archive.no_picture`, and its cite links to the original only.
+
+#### Comparing a posted policy with the approved one
+
+When an agency posts a policy no vote covers, the page links the approved one and the posted one, and
+shows every difference side by side (`?agency=<key>&compare=<version>`). Nobody types the differences:
+
+1. Both versions get `text: {"source", "pages"}` in their document files: the first and last page of the
+   policy, then of each equipment list attached to it. `only` says the document has just one of the two,
+   or that the other is a scan. `layout` is for a PDF that stores its words out of order.
+2. `uv run python scripts/ab481_policy_text.py` saves the words from the PDF's own text layer, from the
+   copy that matches `archive.sha256`. **Read the "left out" line it prints for each file.** It should name
+   only page headers and footers. A line of the policy in it would show up as a change nobody made.
+3. The build pairs the posted version with the policy in force when we last saw it, and writes what
+   differs to `docs/data/ab481/compare/`. Spacing, capitals, punctuation, list marks and the policy's own
+   number don't count, and neither does a paragraph that only moved.
+4. `uv run python scripts/ab481_pages.py` draws the pages the comparison points to.
+
+**Look at the pages behind each difference before publishing it.** A PDF can hold words its page doesn't
+show: Foster City's approved list has a line cut off at a page break. Mark a cost like that `hidden`, and
+the comparison says so. The store check fails if a saved text is missing or was made from other pages. A
+version with no `text` still gets the two links: San Bruno's posted Policy 706 is a different document
+altogether, so there is nothing to line up.
 
 `equipment_counts` records those other counts: staff reports, slides and department
 publications that say how many drones the agency had or planned. Docks are listed but not

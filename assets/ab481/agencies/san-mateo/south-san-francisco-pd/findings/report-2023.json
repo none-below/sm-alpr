@@ -2,100 +2,11 @@
   "schema": "ab481-findings/1",
   "results": [
     {
-      "element": "report_use_summary",
-      "subject": {"id": "report-2023"},
-      "outcome": "met",
-      "facts": {"outside": 27, "swat": 2},
-      "evidence": [
-        {"source": "2024-04-10-report-2023", "page": 1, "quote": "agencies were used 27 times to locate individuals associated with violent/armed crimes and search large areas."},
-        {"source": "2024-04-10-report-2023", "page": 8}
-      ],
-      "checked": "2026-12-27",
-      "notes": "It gives a number and reasons. It doesn't say which agencies flew, or what drones they used."
-    },
-    {
-      "element": "report_complaints",
-      "subject": {"id": "report-2023"},
-      "outcome": "met",
-      "evidence": [
-        {"source": "2024-04-10-report-2023", "page": 1, "quote": "Summary of Complaints Received: None"}
-      ],
-      "checked": "2026-12-27"
-    },
-    {
-      "element": "report_audits_violations",
-      "subject": {"id": "report-2023"},
-      "outcome": "met",
-      "evidence": [
-        {"source": "2024-04-10-report-2023", "page": 1, "quote": "The drone use complied with approved South San Francisco Police Department Military Equipment Policy."},
-        {"source": "2022-07-27-policy-709", "page": 12}
-      ],
-      "checked": "2026-12-27",
-      "notes": "It says drone use followed the military equipment policy. The list in that policy has the regional SWAT team's drones and no other agency's."
-    },
-    {
-      "element": "no_complaints_no_channel",
-      "subject": {"id": "report-2023"},
-      "outcome": "not_met",
-      "evidence": [
-        {"source": "2024-04-10-report-2023", "page": 1, "quote": "Summary of Complaints Received: None"},
-        {"source": "2024-07-17-page"}
-      ],
-      "checked": "2026-12-27",
-      "notes": "The military equipment page gives a way to raise concerns."
-    },
-    {
-      "element": "report_costs",
-      "subject": {"id": "report-2023"},
-      "outcome": "met",
-      "evidence": [
-        {"source": "2024-04-10-report-2023", "page": 1},
-        {"source": "2024-04-10-report-2023", "page": 8}
-      ],
-      "checked": "2026-12-27",
-      "notes": "It gives no cost, because the department had no drones of its own."
-    },
-    {
-      "element": "report_quantity_sought",
-      "subject": {"id": "report-2023"},
-      "outcome": "not_met",
-      "evidence": [
-        {
-          "source": "2024-04-10-report-2023",
-          "page": 1,
-          "quote": "The department recognizes the benefits of a drone program and will seek approval to acquire equipment to meet the needs of South San Francisco."
-        },
-        {"source": "2024-04-10-staff-drones"}
-      ],
-      "checked": "2026-12-27",
-      "notes": "It says the department will ask for approval to get drones, with no number or model. Another item on the same agenda was to buy 14."
-    },
-    {
-      "element": "report_posted",
-      "subject": {"id": "report-2023"},
-      "outcome": "met",
-      "facts": {"linked": true},
-      "evidence": [
-        {"source": "2026-12-05-page-archives"},
-        {"source": "2024-04-16-report-2023-posted", "page": 1},
-        {"source": "2024-07-17-page"}
-      ],
-      "checked": "2026-12-27",
-      "notes": "The page had it by 7/17/2024. The file was made on 4/16/2024, six days after the Council's vote."
-    },
-    {
       "element": "community_meeting",
       "subject": {"id": "report-2023"},
-      "outcome": "indeterminate",
-      "facts": {"meeting_date": "2024-03-25", "was_governing_body_hearing": false, "days_before_submission": 16},
-      "evidence": [
-        {"source": "2024-04-10-staff-annual-report", "quote": "hosted a community engagement meeting at the police department"},
-        {"source": "2024-07-17-page"},
-        {"source": "2024-04-10-minutes", "page": 5},
-        {"source": "2024-04-16-report-2023-posted", "page": 1}
-      ],
-      "checked": "2026-12-27",
-      "notes": "The department held it on 3/25/2024, 16 days before the Council had the report. We don't know if the report was public by then. The Council's copy was made on 3/21/2024 and the website's on 4/16/2024. A captain told the Council that the meeting was not well attended."
+      "also": [{"about": "A captain told the Council", "text": "the meeting was not well attended", "source": "2024-04-10-minutes", "page": 5}],
+      "evidence": [{"source": "2024-04-10-minutes", "page": 5}],
+      "checked": "2026-12-27"
     }
   ]
 }

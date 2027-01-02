@@ -12,6 +12,13 @@
     "notes": "It says the 2025 report was on the department's website and went to the Council on 9/4/2026, and lists 16 dates in 2025 when other departments flew here (pp. 127-128). The resolution, pp. 131-132, is unsigned and has no number. The policy, pp. 165-188, is the text approved on 10/27/2025."
   },
   "says": {
+    "renewal_events": [
+      {
+        "id": "renew-2026",
+        "determination": {"says": "each_type", "page": 132, "quote": "has determined that use of each type of military equipment identified in that report has complied with the military equipment use policy that was in effect at the time"},
+        "cites": [{"page": 132}]
+      }
+    ],
     "annual_reports": [
       {
         "id": "report-2025",
@@ -23,5 +30,30 @@
         ]
       }
     ]
-  }
+  },
+  "readings": [
+    {
+      "element": "collaboration_approved",
+      "subject": {"id": "daly-city-2025"},
+      "outcome": "indeterminate",
+      "facts": {"listed": "yes", "listed_since": "2025-10-27", "dates": "not_given"},
+      "evidence": [{"page": 127}, {"source": "2025-10-27-policy-705", "page": 127, "quote": "7 owned by Daly City PD"}],
+      "checked": "2026-12-26"
+    },
+    {
+      "element": "collaboration_approved",
+      "subject": {"id": "south-san-francisco-2025"},
+      "outcome": "not_met",
+      "facts": {"listed": "no"},
+      "also": [{"about": "Policy dated 10/27/2026", "text": "the first to list them, posted after the Council's last vote", "source": "2026-10-27-policy-705-posted", "page": 16}],
+      "evidence": [
+        {"page": 127},
+        {"source": "2024-10-28-policy-705", "page": 216},
+        {"source": "2024-10-28-policy-705", "page": 225},
+        {"source": "2025-10-27-policy-705", "page": 115},
+        {"source": "2025-10-27-policy-705", "page": 126}
+      ],
+      "checked": "2026-12-26"
+    }
+  ]
 }

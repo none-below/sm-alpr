@@ -15,6 +15,7 @@
     "renewal_events": [
       {
         "id": "renew-2023",
+        "determination": {"says": "as_a_group", "page": 327, "quote": "NOW, THEREFORE, BE IT RESOLVED that the City Council hereby determines"},
         "cites": [
           {"page": 327, "quote": "NOW, THEREFORE, BE IT RESOLVED that the City Council hereby determines"},
           {"page": 328, "quote": "the City Council hereby renews the"}
@@ -24,6 +25,9 @@
     "annual_reports": [
       {
         "id": "report-2022",
+        "community_meeting": "2023-05-23-city-council",
+        "community_meeting_said": [{"page": 325, "quote": "including the community engagement meeting on the report"}],
+        "bought": {"n": 0, "page": 325, "quote": "The Police Department did not acquire any new military equipment during the reporting period"},
         "cites": [{"page": 325, "quote": "All uses were in compliance with this ordinance"}]
       }
     ]

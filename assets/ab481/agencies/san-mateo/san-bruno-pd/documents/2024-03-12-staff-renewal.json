@@ -9,12 +9,22 @@
     "meeting": "2024-03-12-city-council",
     "item": "8a",
     "archive": {"sha256": "2c927421d9da6e0042fc237ea3f4dc9029842f0032a5664cfe9559978c8a5a15", "fetched": "2026-12-27"},
-    "notes": "Two pages apart, it says the department has “No intention to acquire additional equipment at this time” and that it plans to get two new drones (both on p. 324). The resolution, p. 366, is an unsigned copy with no number."
+    "notes": "On one page (p. 324), it says the department has “No intention to acquire additional equipment at this time” and that it plans to get two new drones. The resolution, p. 366, is an unsigned copy with no number."
   },
   "says": {
+    "annual_reports": [
+      {
+        "id": "report-2023",
+        "community_meeting": "2024-03-12-city-council",
+        "community_meeting_said": [{"page": 325, "quote": "including the community engagement meeting on the report"}],
+        "bought": {"n": 0, "page": 324, "quote": "The Police Department did not acquire any new military equipment during the reporting period"},
+        "cites": [{"page": 324}]
+      }
+    ],
     "renewal_events": [
       {
         "id": "renew-2024",
+        "determination": {"says": "as_a_group", "page": 366, "quote": "NOW, THEREFORE, BE IT RESOLVED that the City Council hereby determines"},
         "cites": [
           {"page": 366, "quote": "NOW, THEREFORE, BE IT RESOLVED that the City Council hereby determines"}
         ]
@@ -23,6 +33,18 @@
     "approval_events": [
       {
         "id": "update-2024",
+        "posted": [
+          {"on": "2024-03-07", "how": "file_made", "source": "2024-03-07-policy-posted", "page": 1},
+          {
+            "on": "2022-01-26",
+            "how": "agency_says",
+            "older_text": true,
+            "without": "the DJI FPV",
+            "source": "2024-03-12-slides",
+            "page": 53,
+            "quote": "This was accomplished via post on January 26, 2022"
+          }
+        ],
         "kind": "amendment",
         "policy_version": "p-2024",
         "instrument": "resolution",
@@ -34,5 +56,48 @@
         "notes": "The same vote renewed the ordinance. The resolution doesn't name the two drones. The policy text in the packet does, on p. 352."
       }
     ]
-  }
+  },
+  "readings": [
+    {
+      "element": "approval_findings",
+      "subject": {"id": "update-2024"},
+      "outcome": "met",
+      "facts": {"A": "made", "B": "made", "C": "made", "D": "made", "found_in": "unsigned_resolution"},
+      "evidence": [
+        {
+          "page": 366,
+          "line": "A",
+          "quote": "The military equipment is necessary because there is no reasonable alternative that can achieve the same objective of officer and civilian safety"
+        },
+        {
+          "page": 366,
+          "line": "B",
+          "quote": "The military equipment use policy safeguards the public’s welfare, safety, civil rights, and civil liberties"
+        },
+        {
+          "page": 366,
+          "line": "C",
+          "quote": "If purchasing the equipment, the equipment is reasonably cost effective compared to available alternatives that can achieve the same objective of officer and civilian safety"
+        },
+        {
+          "page": 366,
+          "line": "D",
+          "quote": "Prior military equipment use complied with the military equipment use policy that was in effect at the time, or if prior uses did not comply with the accompanying military equipment use policy, corrective action has been taken to remedy nonconforming uses and ensure future compliance"
+        }
+      ],
+      "checked": "2026-12-27"
+    },
+    {
+      "element": "prior_use_finding_unsupported",
+      "subject": {"id": "update-2024"},
+      "outcome": "met",
+      "facts": {"decision": "followed", "support": "all_complied", "report": "no_count"},
+      "evidence": [
+        {"page": 324, "quote": "All uses were in compliance with this ordinance"},
+        {"page": 366},
+        {"source": "2024-03-12-report-2023", "page": 328}
+      ],
+      "checked": "2026-12-27"
+    }
+  ]
 }

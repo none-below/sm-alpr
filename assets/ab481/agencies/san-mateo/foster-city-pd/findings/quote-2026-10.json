@@ -4,14 +4,30 @@
     {
       "element": "acquisition_after_approval",
       "subject": {"id": "quote-2026-10"},
-      "outcome": "not_applicable",
+      "outcome": "not_met",
+      "facts": {
+        "models": {
+          "skydio-x10": {
+            "text": "on the approved list only as the regional SWAT team's (NCR SWAT), which doesn't let the department buy its own",
+            "right": false,
+            "gap": "no approval for a Skydio X10 of its own"
+          }
+        }
+      },
+      "also": [{"about": "What came of it", "text": "nothing has been bought. Staff took it off the Council's agenda before a vote."}],
       "evidence": [
         {"source": "2026-10-28-quote-q862177", "page": 463},
-        {"source": "2026-11-16-staff-policy-amendment", "page": 473},
+        {
+          "source": "2026-11-16-staff-policy-amendment",
+          "page": 473,
+          "quote": "This update to the Military Equipment Policy would authorize the Department to seek funds for and acquire Drones to be stored and used by the Department."
+        },
+        {"source": "2026-05-04-policy-709", "page": 59},
         {"source": "2026-11-16-video", "page": "1:42:30"}
       ],
-      "checked": "2026-12-25",
-      "overrides": "Nothing has been bought. The department got a price quote and put the purchase on the Council's agenda, then staff took it off before a vote. The law also says approval comes before asking for a proposal, but whether a price quote counts as one isn't settled, so we don't score it."
+      "searches": ["2026-12-25-search-approvals"],
+      "overrides": "partial",
+      "checked": "2026-12-27"
     }
   ]
 }

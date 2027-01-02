@@ -7,8 +7,8 @@
     "type": "regular",
     "portal_meeting": "2501",
     "items": [
-      {"item": "7", "title": "Accept Annual Report – Military Equipment Use for the Police Department", "on_consent": true},
-      {"item": "11", "title": "Authorize the City Manager to Execute Agreement with Axon for Unmanned Aerial Systems", "on_consent": false, "public_comment": 0}
+      {"item": "7", "title": "Accept Annual Report – Military Equipment Use for the Police Department", "on_consent": true, "minutes_page": 2},
+      {"item": "11", "title": "Authorize the City Manager to Execute Agreement with Axon for Unmanned Aerial Systems", "on_consent": false, "minutes_page": 3, "public_comment": 0}
     ]
   },
   "documents": [
@@ -29,6 +29,7 @@
     "renewal_events": [
       {
         "id": "review-2026",
+        "determination": {"says": "title_only", "page": 2},
         "meeting": "2026-07-13-city-council",
         "item": "7",
         "instrument": "resolution",

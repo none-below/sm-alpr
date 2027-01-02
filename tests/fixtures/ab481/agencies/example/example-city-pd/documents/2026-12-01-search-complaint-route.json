@@ -22,5 +22,13 @@
         "capture": "2026-12-01-site-search-complaint"
       }
     ]
-  }
+  },
+  "readings": [
+    {
+      "element": "complaint_channel_published",
+      "outcome": "not_found",
+      "searches": ["2026-12-01-search-complaint-route"],
+      "checked": "2026-12-01"
+    }
+  ]
 }

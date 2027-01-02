@@ -25,7 +25,13 @@
           {"page": 479, "quote": "Unmanned, remotely piloted, powered aerial vehicles"},
           {"page": 480, "quote": "by way of an ordinance adopting the military equipment policy"}
         ],
-        "differs": "A different document from the one the Council approved. It lists kinds of equipment, such as “Unmanned, remotely piloted, powered aerial vehicles”, with no models, numbers, uses or costs."
+        "differs": [
+          {"about": "What it is", "text": "a different document from the one the Council approved"},
+          {
+            "about": "What it lists",
+            "text": "kinds of equipment, such as “Unmanned, remotely piloted, powered aerial vehicles”, with no models, numbers, uses or costs"
+          }
+        ]
       }
     ]
   }

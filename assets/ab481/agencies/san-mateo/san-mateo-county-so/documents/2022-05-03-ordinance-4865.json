@@ -20,6 +20,16 @@
     "approval_events": [
       {
         "id": "approve-2022",
+        "posted": [
+          {
+            "on": "2022-03-17",
+            "how": "agency_says",
+            "source": "2022-05-03-ordinance-4865",
+            "page": 2,
+            "quote": "San Mateo County Sheriff’s Office Policy 705 was published on the San Mateo County Sheriff’s Office internet website on March 17, 2022"
+          },
+          {"on": "2022-04-02", "how": "saved_copy", "source": "2022-04-02-policy-705-posted"}
+        ],
         "kind": "initial",
         "policy_version": "p705-2022-adopted",
         "instrument": "ordinance",
@@ -32,5 +42,60 @@
         ]
       }
     ]
-  }
+  },
+  "readings": [
+    {
+      "element": "agency_covered",
+      "outcome": "met",
+      "facts": {"kind": "sheriff"},
+      "evidence": [{"page": 1}],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "ordinance_exigent_bypass",
+      "outcome": "not_met",
+      "facts": {"clause": "no"},
+      "evidence": [{"page": 1}, {"page": 2}, {"page": 3}],
+      "checked": "2026-12-30"
+    },
+    {
+      "element": "approval_findings",
+      "subject": {"id": "approve-2022"},
+      "outcome": "met",
+      "facts": {"A": "made", "B": "made", "C": "made", "D": "made"},
+      "evidence": [
+        {
+          "page": 2,
+          "line": "A",
+          "quote": "is necessary, because there are no reasonable alternatives that can achieve the same objectives of officer and civilian safety"
+        },
+        {"page": 2, "line": "B", "quote": "Policy 705 will safeguard the public’s welfare, safety, civil rights, and civil liberties"},
+        {
+          "page": 2,
+          "line": "C",
+          "quote": "although there is no intent to purchase additional equipment at this time, Policy 705 reflects tools that are reasonably cost effective compared to available alternatives that can achieve the same objective of officer and civilian safety"
+        },
+        {
+          "page": 2,
+          "line": "D",
+          "quote": "the prior “military equipment” use complied with the policies that were in effect at the time as evidenced by the memorandum accompanying this ordinance"
+        }
+      ],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "prior_use_finding_unsupported",
+      "subject": {"id": "approve-2022"},
+      "outcome": "met",
+      "facts": {"decision": "followed", "support": "what_would_happen", "count": "none"},
+      "evidence": [
+        {
+          "source": "2022-04-19-staff-policy",
+          "quote": "Any use of the equipment would have been investigated and, in the event any use was deemed outside of policy, corrective action would have been taken through retraining and/or discipline."
+        },
+        {"page": 2, "quote": "as evidenced by the memorandum accompanying this ordinance"}
+      ],
+      "checked": "2026-12-25"
+    }
+  ]
 }

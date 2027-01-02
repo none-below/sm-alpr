@@ -15,6 +15,8 @@
     "annual_reports": [
       {
         "id": "report-2026",
+        "community_meeting": "2026-12-08-city-council",
+        "community_meeting_said": [{"page": 363, "quote": "including the community engagement meeting on the report"}],
         "released": "2026-11-09",
         "complaints": {"page": 362, "quote": "There were none"},
         "audits_violations": {"page": 362, "quote": "Nothing to report"},
@@ -27,6 +29,16 @@
     "approval_events": [
       {
         "id": "update-2026",
+        "posted": [
+          {
+            "on": "2026-11-09",
+            "how": "agency_says",
+            "source": "2026-12-08-staff-renewal",
+            "page": 363,
+            "quote": "which the Department posted on its website on November 9, 2026"
+          },
+          {"on": "2026-11-08", "how": "file_made", "source": "2026-11-08-report-2026-posted", "page": 1}
+        ],
         "kind": "amendment",
         "policy_version": "p-2026",
         "instrument": "resolution",
@@ -40,6 +52,7 @@
     "renewal_events": [
       {
         "id": "renew-2026",
+        "determination": {"says": "as_a_group", "page": 407, "quote": "NOW, THEREFORE, BE IT RESOLVED that the City Council hereby determines"},
         "meeting": "2026-12-08-city-council",
         "item": "7a",
         "instrument": "resolution",
@@ -58,5 +71,73 @@
         ]
       }
     ]
-  }
+  },
+  "readings": [
+    {
+      "element": "report_complaints",
+      "subject": {"id": "report-2026"},
+      "outcome": "partial",
+      "facts": {"report": "not_mentioned", "staff_report": "none"},
+      "evidence": [{"page": 362, "quote": "There were none"}, {"source": "2026-12-08-report-2026", "page": 368}],
+      "checked": "2026-12-27"
+    },
+    {
+      "element": "report_audits_violations",
+      "subject": {"id": "report-2026"},
+      "outcome": "partial",
+      "facts": {"report": "not_mentioned", "staff_report": "nothing_to_report"},
+      "evidence": [{"page": 362, "quote": "Nothing to report"}, {"source": "2026-12-08-report-2026", "page": 368}],
+      "checked": "2026-12-27"
+    },
+    {
+      "element": "no_complaints_no_channel",
+      "subject": {"id": "report-2026"},
+      "outcome": "not_met",
+      "facts": {"way": "report"},
+      "evidence": [{"page": 362, "quote": "There were none"}, {"source": "2026-12-08-report-2026", "page": 366}],
+      "checked": "2026-12-27"
+    },
+    {
+      "element": "approval_findings",
+      "subject": {"id": "update-2026"},
+      "outcome": "met",
+      "facts": {"A": "made", "B": "made", "C": "made", "D": "made", "found_in": "unsigned_resolution"},
+      "evidence": [
+        {
+          "page": 407,
+          "line": "A",
+          "quote": "The military equipment is necessary because there is no reasonable alternative that can achieve the same objective of officer and civilian safety"
+        },
+        {
+          "page": 407,
+          "line": "B",
+          "quote": "The military equipment use policy safeguards the public’s welfare, safety, civil rights, and civil liberties"
+        },
+        {
+          "page": 407,
+          "line": "C",
+          "quote": "If purchasing the equipment, the equipment is reasonably cost effective compared to available alternatives that can achieve the same objective of officer and civilian safety"
+        },
+        {
+          "page": 407,
+          "line": "D",
+          "quote": "Prior military equipment use complied with the military equipment use policy that was in effect at the time, or if prior uses did not comply with the accompanying military equipment use policy, corrective action has been taken to remedy nonconforming uses and ensure future compliance"
+        },
+        {"source": "2026-12-08-video", "page": "1:47:51"}
+      ],
+      "checked": "2026-12-27"
+    },
+    {
+      "element": "prior_use_finding_unsupported",
+      "subject": {"id": "update-2026"},
+      "outcome": "met",
+      "facts": {"decision": "followed", "support": "all_complied", "report": "nothing"},
+      "evidence": [
+        {"page": 362, "quote": "All uses were in compliance with this ordinance"},
+        {"page": 407},
+        {"source": "2026-12-08-report-2026", "page": 368}
+      ],
+      "checked": "2026-12-27"
+    }
+  ]
 }

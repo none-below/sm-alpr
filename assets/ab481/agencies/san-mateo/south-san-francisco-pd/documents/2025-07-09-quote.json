@@ -9,27 +9,25 @@
     "found_at": "https://ci-ssf-ca.legistar.com/MeetingDetail.aspx?LEGID=2896&GID=642&G=AB0DBA14-2178-44F9-8717-0A485E05DB8B",
     "meeting": "2025-07-09-city-council",
     "item": "23",
-    "archive": {"sha256": "df1ce1ff5eadebd36feac30b437562734cc40be67d499a57318a93cb318abcfe", "fetched": "2026-12-27"}
+    "archive": {"sha256": "df1ce1ff5eadebd36feac30b437562734cc40be67d499a57318a93cb318abcfe", "fetched": "2026-12-27", "no_picture": [34]}
   },
   "says": {
     "equipment_events": [
       {
-        "id": "quote-2025",
-        "kind": "quote",
-        "date": "2025-06-05",
-        "vendor": "Axon Enterprise",
-        "amount": 800000,
+        "id": "axon-2025",
+        "quoted": {"date": "2025-06-05", "page": 34, "quote": "Issued: 06/05/2025"},
+        "payments": {"each_year": 160000, "years": 5, "page": 35},
         "equipment": [
           {"as_written": "SKYDIO - X10 ST KIT", "type": "skydio-x10", "category": "c1", "quantity": 1, "page": 36},
-          {"as_written": "SKYDIO X10 DOCK BUN", "type": "skydio-dock-x10", "category": "c1", "quantity": 3, "page": 36, "notes": "A bundle of a dock and a drone."}
+          {"as_written": "SKYDIO X10 DOCK BUN", "type": "skydio-dock-x10", "category": "c1", "quantity": 3, "page": 36},
+          {"as_written": "SKYDIO X10 DOCK BUN", "type": "skydio-x10", "category": "c1", "quantity": 3, "page": 36, "notes": "The drones in the three bundles. The staff report counts them too."}
         ],
         "cites": [
-          {"page": 34, "quote": "Issued: 06/05/2025"},
+          {"page": 35},
           {"page": 36}
         ],
-        "notes": "It estimates delivery on 11/1/2025."
-      },
-      {"id": "axon-2025", "cites": [{"page": 35}]}
+        "notes": "The quote in it estimates delivery on 11/1/2025."
+      }
     ]
   }
 }

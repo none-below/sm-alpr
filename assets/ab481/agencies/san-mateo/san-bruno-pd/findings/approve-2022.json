@@ -4,66 +4,30 @@
     {
       "element": "approval_by_ordinance",
       "subject": {"id": "approve-2022"},
-      "outcome": "partial",
-      "facts": {"instrument": "motion for the policy, ordinance for the rules"},
+      "facts": {"rules_ordinance": {"number": "1909", "on": "2022-04-26", "says_by": "resolution"}},
       "evidence": [
-        {"source": "2022-03-01-minutes", "page": 1, "quote": "to approve the Military Equipment Use Policy"},
-        {"source": "2022-04-26-ordinance-1909", "page": 334, "quote": "by a resolution adopting a Military Equipment Use Policy (MEUP) at a regular meeting of the City Council"},
-        {"source": "2022-04-26-minutes", "page": 2}
+        {
+          "source": "2022-03-01-staff-policy",
+          "page": 118,
+          "line": "instrument",
+          "quote": "Staff has drafted the attached Military Equipment Use Policy, as required by law, for City Council to consider adopting by motion."
+        },
+        {
+          "source": "2022-04-26-ordinance-1909",
+          "page": 334,
+          "line": "rules_ordinance",
+          "quote": "The San Bruno Police Department shall obtain approval of the City Council, by a resolution adopting a Military Equipment Use Policy (MEUP) at a regular meeting of the City Council"
+        },
+        {"source": "2022-04-26-minutes", "page": 2, "line": "rules_ordinance"}
       ],
-      "overrides": "The ordinance is real, but the policy was approved by a separate motion.",
-      "checked": "2026-12-27",
-      "notes": "The Council approved the policy itself by motion. The ordinance it adopted 56 days later sets the rules for approving a policy, and doesn't name or attach this one."
+      "checked": "2026-12-30"
     },
     {
       "element": "approval_regular_meeting",
       "subject": {"id": "approve-2022"},
-      "outcome": "partial",
-      "facts": {"meeting_type": "special for the policy, regular for the ordinance", "introduction": "2022-03-01", "adoption_on_consent": false},
-      "evidence": [
-        {"source": "2022-03-01-minutes", "page": 1, "quote": "SAN BRUNO CITY COUNCIL SPECIAL MEETING"},
-        {"source": "2022-04-26-minutes", "page": 2},
-        {"source": "2022-04-26-ordinance-1909", "page": 337}
-      ],
-      "checked": "2026-12-27",
-      "notes": "The Council approved the policy at a special meeting and adopted the ordinance at a regular one. The clerk's certificate on the ordinance calls both meetings regular."
-    },
-    {
-      "element": "proposed_policy_posted_30_days",
-      "subject": {"id": "approve-2022"},
-      "outcome": "met",
-      "facts": {"proof_kind": "agency_statement", "agency_stated_posting": "2022-01-26", "capture": "2022-01-29", "hearing_date": "2022-03-01", "days_before_hearing": 34},
-      "evidence": [
-        {"source": "2022-03-01-staff-policy", "page": 114, "quote": "to its public website, on January 26, 2022"},
-        {"source": "2022-01-29-page-530"},
-        {"source": "2022-02-22-draft-policy-posted", "page": 1}
-      ],
-      "checked": "2026-12-27",
-      "notes": "The date is the City's own statement, 34 days before the hearing. A copy of the page saved on 1/29/2022 links the draft. The file we have was made on 2/22/2022, so we can't tell whether the draft changed in between."
-    },
-    {
-      "element": "approval_findings",
-      "subject": {"id": "approve-2022"},
-      "outcome": "not_met",
-      "facts": {"A": "not made", "B": "not made", "C": "not applicable (no purchase)", "D": "not made"},
-      "evidence": [
-        {"source": "2022-03-01-minutes", "page": 1},
-        {"source": "2022-04-26-ordinance-1909", "page": 335},
-        {"source": "2022-03-01-staff-policy", "page": 114}
-      ],
-      "checked": "2026-12-27",
-      "notes": "The ordinance lists what the Council must decide before it approves a policy. Neither the motion nor the ordinance shows the Council deciding any of it for this one. The staff report said the equipment was necessary."
-    },
-    {
-      "element": "prior_use_finding_unsupported",
-      "subject": {"id": "approve-2022"},
-      "outcome": "not_met",
-      "evidence": [
-        {"source": "2022-03-01-minutes", "page": 1},
-        {"source": "2022-04-26-ordinance-1909", "page": 332}
-      ],
-      "checked": "2026-12-27",
-      "notes": "The Council made no finding about earlier use."
+      "also": [{"about": "The clerk's certificate", "text": "calls the 3/1/2022 meeting regular. Its minutes say special.", "source": "2022-04-26-ordinance-1909", "page": 337}],
+      "evidence": [{"source": "2022-04-26-ordinance-1909", "page": 337}],
+      "checked": "2026-12-30"
     }
   ]
 }

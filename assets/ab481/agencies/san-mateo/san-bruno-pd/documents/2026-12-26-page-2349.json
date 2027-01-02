@@ -5,9 +5,39 @@
     "kind": "web_capture",
     "title": "Military equipment page, as saved December 26, 2026",
     "date": "2026-12-26",
+    "reports_linked": ["report-2026"],
+    "old_links": [{"to": "report-2025", "opens": true}],
     "url": "https://www.sanbruno.ca.gov/2349/Use-of-Military-Equipment",
     "found_at": "https://www.sanbruno.ca.gov/530/Police-Transparency",
     "archive": {"sha256": "e3fbbb6cbc1a3474612039e17eca26412d0861f0a920c2177b6a0bfe60a8f873", "fetched": "2026-12-26"},
     "notes": "Links the 2026 report (file 9765) and Policy 706 (file 9761). It doesn't link the ordinance or any earlier report. The page itself gives no way to complain. The 2026 report does, on p. 2."
-  }
+  },
+  "readings": [
+    {
+      "element": "policy_posted",
+      "outcome": "met",
+      "facts": {
+        "url": "https://www.sanbruno.ca.gov/2349/Use-of-Military-Equipment",
+        "found": true,
+        "complete": true,
+        "lists": ["p-2026"],
+        "approved": "as_report"
+      },
+      "also": [{"about": "The file linked as the policy", "text": "is a different one, Policy 706, with no models or numbers", "source": "2026-11-08-policy-706-posted", "page": 2}],
+      "evidence": [
+        {},
+        {"source": "2026-11-08-report-2026-posted", "page": 4},
+        {"source": "2026-11-08-policy-706-posted", "page": 2},
+        {"source": "2025-11-10-page-530"}
+      ],
+      "checked": "2026-12-27"
+    },
+    {
+      "element": "complaint_channel_published",
+      "outcome": "met",
+      "facts": {"where": "yearly_report", "ways": ["email", "phone", "mail"], "page": "missing"},
+      "evidence": [{"source": "2026-11-08-report-2026-posted", "page": 2}, {}],
+      "checked": "2026-12-27"
+    }
+  ]
 }

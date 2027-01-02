@@ -16,6 +16,16 @@
     "annual_reports": [
       {
         "id": "report-2024",
+        "seeking": [
+          {"n": 0, "page": 1, "quote": "Intent to Acquire Equipment: No"}
+        ],
+        "costs": [
+          {"for": "buy", "amount": 136048.11, "page": 1, "quote": "$136,048.11"},
+          {"for": "upkeep", "given": "none", "page": 1, "quote": "Annual Costs: None"}
+        ],
+        "funds": [
+          {"from": "asset forfeiture money", "page": 1, "quote": "Asset Forfeiture Funds"}
+        ],
         "year": 2024,
         "period": {"from": "2024-01-01", "to": "2024-12-31"},
         "submitted": {"meeting": "2025-04-09-city-council", "item": "9"},
@@ -53,5 +63,56 @@
         ]
       }
     ]
-  }
+  },
+  "readings": [
+    {
+      "element": "report_use_summary",
+      "subject": {"id": "report-2024"},
+      "outcome": "incorrect",
+      "facts": {"uses": 20, "whose": "not_said", "by_model": "no", "reasons": "together"},
+      "also": [
+        {
+          "about": "It told the Council on 1/8/2025",
+          "text": "its own drones had flown five times, so about 15 of the 20 were with other agencies' drones",
+          "source": "2025-01-08-video",
+          "page": "0:50:52"
+        }
+      ],
+      "evidence": [
+        {"page": 1, "quote": "Unmanned aircraft systems were used 20 times in 2024."},
+        {"source": "2025-04-09-slides", "page": 6},
+        {"source": "2025-01-08-video", "page": "0:50:52"}
+      ],
+      "checked": "2026-12-27"
+    },
+    {
+      "element": "report_complaints",
+      "subject": {"id": "report-2024"},
+      "outcome": "met",
+      "evidence": [{"page": 1, "quote": "Summary of Complaints Received: None"}],
+      "checked": "2026-12-27"
+    },
+    {
+      "element": "report_audits_violations",
+      "subject": {"id": "report-2024"},
+      "outcome": "met",
+      "facts": {"report": "followed", "policy_list": "none_own"},
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "The drone use complied with approved South San Francisco Police Department Military Equipment Policy."
+        },
+        {"source": "2022-07-27-policy-709", "page": 12}
+      ],
+      "checked": "2026-12-27"
+    },
+    {
+      "element": "no_complaints_no_channel",
+      "subject": {"id": "report-2024"},
+      "outcome": "not_met",
+      "facts": {"way": "page"},
+      "evidence": [{"page": 1, "quote": "Summary of Complaints Received: None"}, {"source": "2025-06-13-page"}],
+      "checked": "2026-12-27"
+    }
+  ]
 }

@@ -14,6 +14,10 @@
     "annual_reports": [
       {
         "id": "report-cy2023",
+        "public_before": {"days": 30, "page": 20, "quote": "the Military Equipment Annual Report was published on the Police Department’s website at least 30 days prior to this meeting"},
+        "seeking": [
+          {"n": 3, "page": 20, "quote": "In the current 2024 calendar year, the Police Department intends to acquire three additional UAS devices"}
+        ],
         "complaints": {"page": 20, "quote": "no complaints related to military equipment were received by the Police Department"},
         "audits_violations": {
           "page": 20,
@@ -22,5 +26,26 @@
         "cites": [{"page": 20}]
       }
     ]
-  }
+  },
+  "readings": [
+    {
+      "element": "report_complaints",
+      "subject": {"id": "report-cy2023"},
+      "outcome": "met",
+      "evidence": [{"page": 20}],
+      "checked": "2026-12-21"
+    },
+    {
+      "element": "report_audits_violations",
+      "subject": {"id": "report-cy2023"},
+      "outcome": "met",
+      "evidence": [
+        {
+          "page": 20,
+          "quote": "There were no violations of department policy related to the deployment of military equipment by department personnel."
+        }
+      ],
+      "checked": "2026-12-21"
+    }
+  ]
 }

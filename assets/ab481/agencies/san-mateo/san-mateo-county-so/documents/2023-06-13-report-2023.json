@@ -20,6 +20,14 @@
     "annual_reports": [
       {
         "id": "report-2023",
+        "costs": [
+          {"for": "start", "amount": 70000, "about": true, "page": 5},
+          {"for": "upkeep", "amount": 15000, "about": true, "page": 5, "quote": "$15,000 per year"},
+          {"for": "plan", "amount": 53000, "page": 5, "quote": "New aircraft purchases for 2023 are expected to be $53,000"}
+        ],
+        "funds": [
+          {"from": "the Sheriff's Office budget", "page": 5, "quote": "These funds will come from the Sheriff’s Office budget"}
+        ],
         "year": 2022,
         "titled": 2023,
         "period": {"from": "2022-05-01", "to": "2023-04-30"},
@@ -76,5 +84,37 @@
         ]
       }
     ]
-  }
+  },
+  "readings": [
+    {
+      "element": "report_use_summary",
+      "subject": {"id": "report-2023"},
+      "outcome": "incorrect",
+      "facts": {"uses": 46, "by_model": "no", "reasons": "together"},
+      "evidence": [{"page": 6, "quote": "Unmanned Aerial Systems were deployed (46) times in the past year"}],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "report_complaints",
+      "subject": {"id": "report-2023"},
+      "outcome": "met",
+      "evidence": [{"page": 6, "quote": "Complaints/Concerns raised: None."}],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "report_audits_violations",
+      "subject": {"id": "report-2023"},
+      "outcome": "met",
+      "evidence": [{"page": 6, "quote": "Internal Audits, Violations and Actions Taken in Response: None."}],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "no_complaints_no_channel",
+      "subject": {"id": "report-2023"},
+      "outcome": "not_met",
+      "facts": {"way": ["report", "policy"]},
+      "evidence": [{"page": 6, "quote": "Complaints/Concerns raised: None."}, {"page": 1}],
+      "checked": "2026-12-25"
+    }
+  ]
 }

@@ -14,6 +14,13 @@
     "annual_reports": [
       {
         "id": "report-2025",
+        "seeking": [
+          {"given": "vague", "page": 22, "quote": "we are evaluating options to expand our UAS technology and subsequently expand the quantity and type of UAS equipment we have."}
+        ],
+        "costs": [
+          {"for": "total", "amount": 305000, "about": true, "covers": "software, contracts, equipment and professional services", "page": 22, "quote": "The total approximate cost of the UAS program in FY 2025/2026 was approximately $305,000."}
+        ],
+        "funds": [],
         "year": 2025,
         "period": {"from": "2025-07-01", "to": "2026-06-30"},
         "submitted": {"meeting": "2026-07-13-city-council", "item": "7"},
@@ -22,6 +29,7 @@
           {"as_written": "Loki MkII", "type": "sky-hero-loki-mk2", "category": "c1", "quantity_together": 21, "page": 21},
           {"as_written": "Skydio X10", "type": "skydio-x10", "category": "c1", "quantity_together": 21, "page": 21}
         ],
+        "bought": {"n": 19, "page": 22, "quote": "This includes the purchase of 19 new systems"},
         "complaints": {"page": 22, "quote": "Daly City PD did not receive any complaints or concerns regarding this item."},
         "audits_violations": {"page": 22, "quote": "Daly City PD conducted an audit of the equipment and accounted for all equipment."},
         "cites": [
@@ -51,5 +59,46 @@
         "notes": "The same three numbers as the year before, including the 235 incidents."
       }
     ]
-  }
+  },
+  "readings": [
+    {
+      "element": "report_use_summary",
+      "subject": {"id": "report-2025"},
+      "outcome": "incorrect",
+      "facts": {"uses": 523, "incidents": 235, "training": 404, "report_before": "same_numbers", "by_model": "no", "reasons": "together"},
+      "evidence": [
+        {
+          "page": 22,
+          "quote": "In total there were 404 training or pre-shift inspection flights, and there were 523 operational flight missions. The 523 operational flights were related to 235 separate incidents."
+        },
+        {"source": "2025-06-23-report-2024", "page": 164}
+      ],
+      "checked": "2026-12-27"
+    },
+    {
+      "element": "report_complaints",
+      "subject": {"id": "report-2025"},
+      "outcome": "met",
+      "evidence": [{"page": 22, "quote": "Daly City PD did not receive any complaints or concerns regarding this item."}],
+      "checked": "2026-12-27"
+    },
+    {
+      "element": "report_audits_violations",
+      "subject": {"id": "report-2025"},
+      "outcome": "met",
+      "evidence": [{"page": 22, "quote": "Daly City PD conducted an audit of the equipment and accounted for all equipment."}],
+      "checked": "2026-12-27"
+    },
+    {
+      "element": "no_complaints_no_channel",
+      "subject": {"id": "report-2025"},
+      "outcome": "not_met",
+      "facts": {"way": "page"},
+      "evidence": [
+        {"page": 22, "quote": "Daly City PD did not receive any complaints or concerns regarding this item."},
+        {"source": "2026-12-26-page-1101"}
+      ],
+      "checked": "2026-12-27"
+    }
+  ]
 }

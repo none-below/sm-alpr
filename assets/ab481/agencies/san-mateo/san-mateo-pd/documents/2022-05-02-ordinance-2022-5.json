@@ -13,6 +13,10 @@
     "policy_versions": [
       {
         "id": "p709-2022-adopted",
+        "text": {"source": "2022-05-02-ordinance-2022-5", "pages": [[3, 7], [8, 17]]},
+        "costs": [
+          {"for": "upkeep", "amount": [1000, 2500], "covers": "replacement parts and software", "page": 9, "quote": "Varies depending on replacement parts and re-occurring costs due to software associated with the drone program $1,000.00 to $2,500.00."}
+        ],
         "stage": "adopted",
         "title": "Policy 709, Military Equipment (Exhibit A to Ordinance No. 2022-5)",
         "number": "Policy 709",
@@ -78,12 +82,25 @@
             ]
           }
         ],
-        "class_wide_text": "Attachment A's text on uses, rules, training and lifespan is written for 'UAS' as a class, which the City may say covers models it doesn't list."
+        "class_wide": {"written_for": "UAS", "parts": ["uses", "rules", "training", "lifespan"]}
       }
     ],
     "approval_events": [
       {
         "id": "approve-2022",
+        "posted": [
+          {
+            "on": "2022-03-15",
+            "how": "agency_says",
+            "source": "2022-04-18-staff-policy",
+            "page": 488,
+            "quote": "The policy was posted on the San Mateo Police Department's page of the City website on March 15, 2022, in accordance with Government Code requiring publication at least 30 days prior to this meeting."
+          },
+          {"on": "2022-03-19", "how": "saved_copy", "source": "2022-03-20-page-4614", "quote": "Draft Policy 709"}
+        ],
+        "promises": [
+          {"what": "yearly_vote", "where": "section 5", "page": 2, "quote": "at least annually, and at that time vote on whether to renew the ordinance at a regular meeting"}
+        ],
         "kind": "initial",
         "policy_version": "p709-2022-adopted",
         "instrument": "ordinance",
@@ -93,5 +110,245 @@
         "cites": [{"page": 2, "quote": "This ordinance was introduced on April 18, 2022, and adopted"}]
       }
     ]
-  }
+  },
+  "readings": [
+    {
+      "element": "agency_covered",
+      "outcome": "met",
+      "facts": {"kind": "city_pd"},
+      "evidence": [{"page": 1}],
+      "checked": "2026-12-21"
+    },
+    {
+      "element": "approval_findings",
+      "subject": {"id": "approve-2022"},
+      "outcome": "partial",
+      "facts": {"A": "made", "B": "made", "C": "not_needed", "D": "not_made", "drones_since": "2020", "looked_in": ["ordinance", "staff_report"]},
+      "evidence": [
+        {
+          "page": 1,
+          "line": "A",
+          "quote": "The military equipment identified in SMPD Policy 709 is necessary because there are no reasonable alternatives that can achieve the same objectives of officer and civilian safety."
+        },
+        {"page": 1, "line": "B", "quote": "SMPD Policy 709 will safeguard the public’s welfare, safety, civil rights, and civil liberties."},
+        {"source": "2022-04-18-staff-policy", "page": 487, "line": "C", "quote": "The Police Department is not requesting to purchase any new equipment."},
+        {
+          "source": "2022-04-18-staff-policy",
+          "page": 487,
+          "line": "C",
+          "quote": "Future acquisition of any military equipment, as defined, will require a further public meeting, policy update and City Council approval."
+        },
+        {"source": "2023-03-20-staff-axon-air", "page": 103, "line": "drones_since", "quote": "The San Mateo Police Department has utilized unmanned aerial system (UAS) technology since 2020."},
+        {"page": 1, "line": "looked_in"},
+        {"source": "2022-04-18-staff-policy", "page": 488, "line": "looked_in"}
+      ],
+      "checked": "2026-12-21"
+    },
+    {
+      "element": "policy_type_description",
+      "subject": {"type": "dji-matrice-210"},
+      "outcome": "met",
+      "evidence": [{"page": 8}],
+      "checked": "2026-12-21"
+    },
+    {
+      "element": "policy_capabilities",
+      "subject": {"type": "dji-matrice-210"},
+      "outcome": "met",
+      "evidence": [{"page": 8}],
+      "checked": "2026-12-21"
+    },
+    {
+      "element": "policy_lifespan",
+      "subject": {"type": "dji-matrice-210"},
+      "outcome": "met",
+      "facts": {"text": "All UAS equipment, 5-7 years", "per_type": false},
+      "evidence": [{"page": 9}],
+      "checked": "2026-12-21"
+    },
+    {
+      "element": "policy_manufacturer_description",
+      "subject": {"type": "dji-matrice-210"},
+      "outcome": "met",
+      "evidence": [{"page": 8}],
+      "checked": "2026-12-21"
+    },
+    {
+      "element": "policy_authorized_uses",
+      "subject": {"type": "dji-matrice-210"},
+      "outcome": "met",
+      "evidence": [{"page": 8}],
+      "checked": "2026-12-21"
+    },
+    {
+      "element": "policy_legal_rules",
+      "subject": {"type": "dji-matrice-210"},
+      "outcome": "met",
+      "evidence": [{"page": 9}],
+      "checked": "2026-12-21"
+    },
+    {
+      "element": "policy_training",
+      "subject": {"type": "dji-matrice-210"},
+      "outcome": "met",
+      "facts": {"own": "faa_license"},
+      "evidence": [{"page": 9}],
+      "checked": "2026-12-21"
+    },
+    {
+      "element": "policy_type_description",
+      "subject": {"type": "dji-mavic-2-enterprise"},
+      "outcome": "met",
+      "evidence": [{"page": 8}],
+      "checked": "2026-12-21"
+    },
+    {
+      "element": "policy_capabilities",
+      "subject": {"type": "dji-mavic-2-enterprise"},
+      "outcome": "met",
+      "evidence": [{"page": 8}],
+      "checked": "2026-12-21"
+    },
+    {
+      "element": "policy_lifespan",
+      "subject": {"type": "dji-mavic-2-enterprise"},
+      "outcome": "met",
+      "facts": {"text": "All UAS equipment, 5-7 years", "per_type": false},
+      "evidence": [{"page": 9}],
+      "checked": "2026-12-21"
+    },
+    {
+      "element": "policy_manufacturer_description",
+      "subject": {"type": "dji-mavic-2-enterprise"},
+      "outcome": "met",
+      "evidence": [{"page": 8}],
+      "checked": "2026-12-21"
+    },
+    {
+      "element": "policy_authorized_uses",
+      "subject": {"type": "dji-mavic-2-enterprise"},
+      "outcome": "met",
+      "evidence": [{"page": 8}],
+      "checked": "2026-12-21"
+    },
+    {
+      "element": "policy_legal_rules",
+      "subject": {"type": "dji-mavic-2-enterprise"},
+      "outcome": "met",
+      "evidence": [{"page": 9}],
+      "checked": "2026-12-21"
+    },
+    {
+      "element": "policy_training",
+      "subject": {"type": "dji-mavic-2-enterprise"},
+      "outcome": "met",
+      "facts": {"own": "faa_license"},
+      "evidence": [{"page": 9}],
+      "checked": "2026-12-21"
+    },
+    {
+      "element": "policy_compliance_mechanisms",
+      "subject": {"id": "p709-2022-adopted"},
+      "outcome": "partial",
+      "facts": {"outside": "gets_report", "inside": "coordinator", "penalty": "none"},
+      "evidence": [
+        {
+          "page": 4,
+          "quote": "The Chief of Police shall designate a member of this Department to act as the military equipment coordinator."
+        }
+      ],
+      "checked": "2026-12-21"
+    },
+    {
+      "element": "policy_public_complaints",
+      "subject": {"id": "p709-2022-adopted"},
+      "outcome": "not_met",
+      "facts": {"submission": "assigned", "response": "assigned", "elsewhere": "unvoted_policy"},
+      "evidence": [
+        {
+          "page": 4,
+          "quote": "(g) Establishing the procedure for a person to register a complaint or concern, or how that person may submit a question about the use of a type of military equipment, and how the Department will respond in a timely manner."
+        }
+      ],
+      "assumes_no_vote_on": "p706-2026-posted",
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "exigent_bypass_clause",
+      "subject": {"id": "p709-2022-adopted"},
+      "outcome": "met",
+      "facts": {"clause": "yes", "section": "709.6", "tell_within": 30},
+      "evidence": [
+        {
+          "page": 5,
+          "line": "clause", "quote": "In exigent circumstances and with the approval of the Chief of Police or his/her designee, the Police Department may acquire, borrow and/or use military equipment that is not included in this policy."
+        },
+        {"page": 5, "line": "section"}
+      ],
+      "checked": "2026-12-21"
+    },
+    {
+      "element": "open_ended_uses",
+      "subject": {"id": "p709-2022-adopted"},
+      "outcome": "met",
+      "evidence": [
+        {
+          "page": 8,
+          "quote": "Uses may include but are not limited to: search and rescue; suspect apprehension; crime scene documentation; tactical operations; scene security;"
+        }
+      ],
+      "checked": "2026-12-21"
+    },
+    {
+      "element": "policy_type_description",
+      "subject": {"type": "sky-hero-loki-mk2"},
+      "outcome": "met",
+      "evidence": [{"page": 8}],
+      "checked": "2026-12-21"
+    },
+    {
+      "element": "policy_capabilities",
+      "subject": {"type": "sky-hero-loki-mk2"},
+      "outcome": "met",
+      "evidence": [{"page": 8}],
+      "checked": "2026-12-21"
+    },
+    {
+      "element": "policy_lifespan",
+      "subject": {"type": "sky-hero-loki-mk2"},
+      "outcome": "met",
+      "facts": {"text": "All UAS equipment, 5-7 years", "per_type": false},
+      "evidence": [{"page": 9}],
+      "checked": "2026-12-21"
+    },
+    {
+      "element": "policy_manufacturer_description",
+      "subject": {"type": "sky-hero-loki-mk2"},
+      "outcome": "met",
+      "evidence": [{"page": 8}],
+      "checked": "2026-12-21"
+    },
+    {
+      "element": "policy_authorized_uses",
+      "subject": {"type": "sky-hero-loki-mk2"},
+      "outcome": "met",
+      "evidence": [{"page": 8}],
+      "checked": "2026-12-21"
+    },
+    {
+      "element": "policy_legal_rules",
+      "subject": {"type": "sky-hero-loki-mk2"},
+      "outcome": "met",
+      "evidence": [{"page": 9}],
+      "checked": "2026-12-21"
+    },
+    {
+      "element": "policy_training",
+      "subject": {"type": "sky-hero-loki-mk2"},
+      "outcome": "met",
+      "facts": {"own": "faa_license"},
+      "evidence": [{"page": 9}],
+      "checked": "2026-12-21"
+    }
+  ]
 }

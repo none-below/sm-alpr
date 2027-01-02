@@ -15,6 +15,12 @@
     "annual_reports": [
       {
         "id": "report-cy2025",
+        "costs": [
+          {"for": "upkeep", "amount": [1000, 2500], "page": 27}
+        ],
+        "funds": [
+          {"from": "the operating budget", "page": 27}
+        ],
         "year": 2025,
         "submitted": {"meeting": "2026-03-16-city-council", "item": "5"},
         "equipment_reported": [
@@ -55,9 +61,25 @@
           {"as_written": "DJI Avata", "type": "dji-avata", "quantity": 5, "cost": 1200, "page": 27},
           {"as_written": "DJI Neo", "type": "dji-neo", "quantity": 1, "cost": 400, "page": 27}
         ],
+        "seeking": [{"n": 4, "page": 27}],
         "cites": [{"page": 27}],
         "notes": "The drone rows and prices repeat the 2024 report's."
       }
     ]
-  }
+  },
+  "readings": [
+    {
+      "element": "report_use_summary",
+      "subject": {"id": "report-cy2025"},
+      "outcome": "incorrect",
+      "facts": {"counted": "no", "reasons": "every_year"},
+      "evidence": [
+        {
+          "page": 27,
+          "quote": "UAS/Drones and robots were utilized to enhance the Department's mission of protecting lives and property when other means and resources are not available or less effective."
+        }
+      ],
+      "checked": "2026-12-21"
+    }
+  ]
 }

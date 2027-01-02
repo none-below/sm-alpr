@@ -69,5 +69,30 @@
         "notes": "It names no agency and gives no dates. We show it as 2022 to the day of the report, the part that falls under the law."
       }
     ]
-  }
+  },
+  "readings": [
+    {
+      "element": "collaboration_approved",
+      "subject": {"id": "allied-before-2023"},
+      "outcome": "indeterminate",
+      "facts": {"listed": "own_only", "dates": "not_given"},
+      "evidence": [
+        {"page": 18},
+        {
+          "source": "2022-05-09-staff-policy",
+          "page": 178,
+          "quote": "Absent exigent circumstances, military equipment should not be used by any other law enforcement agency or member in this jurisdiction unless the military equipment is approved for use in accordance with this policy."
+        }
+      ],
+      "checked": "2026-12-27"
+    },
+    {
+      "element": "approval_findings",
+      "subject": {"id": "buy-2023"},
+      "outcome": "indeterminate",
+      "facts": {"A": "unknown", "B": "unknown", "C": "unknown", "D": "unknown", "found_in": "title_only", "asked": "no"},
+      "evidence": [{"source": "2023-10-23-minutes", "page": 3}, {"page": 18}],
+      "checked": "2026-12-27"
+    }
+  ]
 }

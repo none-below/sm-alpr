@@ -79,6 +79,21 @@
       "type": "array",
       "items": {"$ref": "#/$defs/result"}
     },
+    "readings": {
+      "description": "Every reading of every document, in force or not. results has the ones in force (ab481_findings.latest).",
+      "type": "array",
+      "items": {"$ref": "#/$defs/result"}
+    },
+    "differ": {
+      "description": "Set by ab481_store.py: facts two documents give differently, with the one kept. A record beats a claim, then the later document wins.",
+      "type": "array",
+      "items": {"type": "object"}
+    },
+    "additions": {
+      "description": "What a person added to findings the documents settle: extra lines, and facts of their own. Merged into the finding on every run.",
+      "type": "array",
+      "items": {"$ref": "#/$defs/addition"}
+    },
     "checked": {"$ref": "#/$defs/day", "description": "When someone last looked for new documents."},
     "notes": {"type": "string"}
   },
@@ -114,7 +129,8 @@
       "properties": {
         "source": {"$ref": "#/$defs/id"},
         "page": {"type": ["string", "integer"], "description": "Page number, or a section, timestamp or field name."},
-        "quote": {"type": "string", "description": "Exact text, as written."}
+        "quote": {"type": "string", "description": "Exact text, as written."},
+        "line": {"type": "string", "description": "On a finding's evidence: the fact (a key of its facts) these words or this page are for. The page shows them in that line of the table."}
       }
     },
     "cites": {"type": "array", "items": {"$ref": "#/$defs/cite"}},
@@ -143,9 +159,9 @@
           "type": "string",
           "pattern": "^c[0-9]{1,2}$"
         },
-        "quantity": {"type": ["integer", "string", "null"], "description": "A number, or the record's words when it gives none ('several')."},
+        "quantity": {"type": ["integer", "string", "null"], "description": "A number, 0 when the record says none, or its words when it gives no number ('several')."},
         "quantity_together": {"type": "integer", "minimum": 1, "description": "The one number the record gives for several models of the same owner. Every line it covers has the same number here and no quantity."},
-        "quantity_sought": {"type": ["integer", "string", "null"]},
+        "quantity_sought": {"type": ["integer", "string", "null"], "description": "How many more the agency wants: a number (5 for 'up to 5', 0 for 'none' or 'N/A'), or the record's words when it wants more and gives no number ('several')."},
         "owner": {"type": "string", "description": "Who owns it, when the record says it isn't this agency's, as the page should call them: 'the North Central Regional SWAT team (NCR SWAT)'. Leave out for the agency's own."},
         "cost": {"type": ["number", "string", "null"]},
         "uses": {
@@ -210,10 +226,24 @@
         "title": {"type": "string"},
         "date": {"$ref": "#/$defs/date", "description": "The date on the document itself."},
         "url": {"$ref": "#/$defs/url", "description": "Where the document itself is served."},
+        "from_agency": {"type": "string", "description": "For another agency's document, kept for what it says about this one: whose it is, as the page names it (\"South San Francisco\")."},
         "found_at": {"$ref": "#/$defs/url", "description": "The page or portal it was found through, when that differs (agency page, packet, PRA portal)."},
         "published_by": {"$ref": "#/$defs/agency_key", "description": "When another agency produced it (kind other_agency_record)."},
         "meeting": {"$ref": "#/$defs/id", "description": "The meeting whose agenda or packet it belongs to."},
         "item": {"type": "string", "description": "Agenda item number in that meeting."},
+        "reports_linked": {"$ref": "#/$defs/refs", "description": "For a saved copy of the agency's page: every yearly report it links. An empty list means it links none."},
+        "reports_not_linked": {"$ref": "#/$defs/refs", "description": "For a saved copy we only checked for some reports: the ones it doesn't link."},
+        "old_links": {
+          "type": "array",
+          "minItems": 1,
+          "description": "Reports the page used to link: whether the old address still opened that day.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["to", "opens"],
+            "properties": {"to": {"$ref": "#/$defs/id"}, "opens": {"type": "boolean"}}
+          }
+        },
         "dataset": {
           "description": "For a source that is a dataset already in this repo: its path, so the data is joined rather than copied.",
           "type": "string"
@@ -272,6 +302,16 @@
         "type": {"enum": ["regular", "special", "adjourned", "study_session", "committee", "community"]},
         "portal_meeting": {"type": "string", "description": "The meeting's id on the body's meeting portal."},
         "venue": {"type": "string"},
+        "event": {"type": "string", "description": "For a community meeting held at an event: its name, as it reads after 'at'."},
+        "announced": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {"enum": ["agency_page", "website", "social_media", "city_calendar"]},
+          "description": "Where a community meeting was announced. agency_page: the military equipment page. An empty list means we looked and found no notice."
+        },
+        "announced_proof": {"const": "agency_says", "description": "We have only the agency's word for the notice, and no copy of it."},
+        "announced_by": {"$ref": "#/$defs/day", "description": "The day of our first copy of the notice."},
+        "languages": {"type": "array", "minItems": 2, "items": {"type": "string"}, "description": "The languages the notice was in, when there was more than one."},
         "time": {"type": "string"},
         "items": {
           "type": "array",
@@ -283,7 +323,8 @@
               "item": {"type": "string"},
               "title": {"type": "string", "description": "As written on the agenda."},
               "on_consent": {"type": "boolean"},
-              "action": {"enum": ["pulled", "postponed", "continued", "tabled", "withdrawn"], "description": "What became of the item when the body didn't act on it. Leave out when it did."},
+              "minutes_page": {"type": ["string", "integer"], "description": "Where it is in the minutes, or in the video when there are no minutes yet."},
+              "action": {"enum": ["pulled", "postponed", "continued", "tabled", "withdrawn", "voted_down"], "description": "What became of the item when it didn't pass. Leave out when it did."},
               "public_comment": {"type": ["integer", "null"], "description": "Speakers or written comments on the item, if counted."},
               "sources": {"$ref": "#/$defs/refs"}
             }
@@ -308,10 +349,7 @@
           "enum": ["proposed", "adopted", "posted"],
           "description": "What the document is. adopted: the text attached to an approval. posted: text the agency published as its policy, with different wording. Whether a posted version was ever voted on is worked out from the approvals, never from this."
         },
-        "differs": {
-          "type": "string",
-          "description": "For a posted version: what it changes from the approved one, in plain sentences for the page."
-        },
+        "differs": {"$ref": "#/$defs/also", "description": "For a posted version: what it changes from the approved one, a line for each point."},
         "title": {"type": "string"},
         "number": {"type": "string", "description": "The agency's policy number, e.g. 'Policy 709'."},
         "date": {"$ref": "#/$defs/date", "description": "Date on the document."},
@@ -319,11 +357,32 @@
         "approved_by": {"$ref": "#/$defs/id", "description": "approval_events id, for an adopted version."},
         "supersedes": {"$ref": "#/$defs/id"},
         "lexipol_release": {"type": "string", "description": "Lexipol release stamp, if the manual carries one."},
+        "text": {
+          "type": "object", "additionalProperties": false, "required": ["source", "pages"],
+          "description": "Where its words are, so scripts/ab481_policy_text.py can save them and a posted version can be compared with the approved one.",
+          "properties": {
+            "source": {"$ref": "#/$defs/id"},
+            "pages": {"type": "array", "minItems": 1, "items": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "integer", "minimum": 1}},
+                      "description": "First and last page of the policy, then of each equipment list attached to it. Leave out cover sheets."},
+            "only": {"enum": ["policy", "equipment_list"], "description": "The document has just this part, or the other part is a scan with no text."},
+            "layout": {"const": true, "description": "The PDF stores its words out of order, so read them by where they sit on the page."}
+          }
+        },
         "sources": {"$ref": "#/$defs/cites"},
         "said_by": {"$ref": "#/$defs/said_by"},
         "equipment_listed": {"$ref": "#/$defs/listings", "description": "Every equipment line, as written."},
         "equipment_total": {"type": "integer", "minimum": 1, "description": "The policy's own total, when it gives one number for several models together. The lines then have no quantity."},
-        "class_wide_text": {"type": "string", "description": "One sentence for the page, when parts of the policy are written for a whole class rather than per model: which parts, and what the agency may say they cover. Shown with every finding that a model is missing from the policy."},
+        "costs": {"type": "array", "items": {"$ref": "#/$defs/cost"}, "description": "Every cost it gives for its drones, besides a price on an equipment line. An empty list means it was read and gives none."},
+        "class_wide": {
+          "description": "When parts of the policy are written for all the drones at once rather than per model. Shown with the finding that a model is missing from that part.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["written_for", "parts"],
+          "properties": {
+            "written_for": {"type": "string", "description": "The policy's own word for them, as in 'UAS/Drones'."},
+            "parts": {"type": "array", "minItems": 1, "items": {"enum": ["uses", "costs", "rules", "training", "lifespan"]}}
+          }
+        },
         "authorized_uses": {
           "description": "What the policy says equipment may be used for (§ 7070(d)(2)), one entry per passage. Every phrase is the policy's own words, and must be in text.",
           "type": "array",
@@ -354,8 +413,48 @@
         "instrument": {"enum": ["ordinance", "urgency_ordinance", "resolution", "motion", "minute_order", "board_action", "unknown"]},
         "number": {"type": "string", "description": "Ordinance or resolution number."},
         "adopted": {"$ref": "#/$defs/day"},
+        "posted": {
+          "type": "array",
+          "minItems": 1,
+          "description": "Every date that says when the draft was on the agency's website before the hearing.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["on", "how"],
+            "properties": {
+              "on": {"$ref": "#/$defs/day"},
+              "how": {"enum": ["agency_says", "saved_copy", "link_date", "file_made"], "description": "saved_copy: a copy of the page saved that day links it. link_date: the date in the file's own web address. file_made: when the file was made, so it wasn't up before then."},
+              "older_text": {"const": true, "description": "What was posted then isn't the text that was approved."},
+              "without": {"type": "string", "description": "What the approved text has that this one didn't."},
+              "file": {"$ref": "#/$defs/id", "description": "The draft itself, when we have the file the saved copy links."},
+              "source": {"$ref": "#/$defs/id"}, "page": {"type": ["string", "integer"]}, "quote": {"type": "string"}
+            }
+          }
+        },
+        "first_sent": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["meeting"],
+          "description": "The meeting where the body first took the draft up, when it was before the first hearing, such as a vote to set the hearing.",
+          "properties": {"meeting": {"$ref": "#/$defs/id"}, "source": {"$ref": "#/$defs/id"}, "page": {"type": ["string", "integer"]}, "quote": {"type": "string"}}
+        },
         "vote": {"type": "string", "description": "As recorded, e.g. '5-0' or '4-1 (Smith no)'."},
         "delegates_amendments_to_resolution": {"type": "boolean"},
+        "promises": {
+          "type": "array",
+          "minItems": 1,
+          "description": "What the ordinance itself says the body will do later, in its own text.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["what", "where"],
+            "properties": {
+              "what": {"enum": ["yearly_vote", "each_type"], "description": "yearly_vote: vote each year on whether to renew it. each_type: decide whether each type of equipment met the standards."},
+              "where": {"type": "string", "description": "The section, as the page should print it."},
+              "source": {"$ref": "#/$defs/id"}, "page": {"type": ["string", "integer"]}, "quote": {"type": "string"}
+            }
+          }
+        },
         "hearings": {
           "type": "array",
           "minItems": 1,
@@ -389,10 +488,85 @@
         "result": {"enum": ["renewed", "not_renewed", "modified"]},
         "vote": {"type": "string"},
         "annual_report": {"$ref": "#/$defs/id", "description": "The report it acted on, if it names one."},
+        "determination": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["says"],
+          "description": "What the vote decided about whether each type met the law's standards. types_named has the types, if it names any.",
+          "properties": {
+            "says": {"enum": ["each_type", "as_a_group", "nothing", "title_only"], "description": "each_type: one sentence that covers every type in the report. as_a_group: the equipment as a whole. nothing: we read the action and it decides nothing about this. title_only: we have only its title."},
+            "source": {"$ref": "#/$defs/id"}, "page": {"type": ["string", "integer"]}, "quote": {"type": "string"}
+          }
+        },
+        "asks": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["for"],
+          "description": "What the staff report asked the body to do.",
+          "properties": {
+            "for": {"enum": ["renew", "continued_use", "approve_report"], "description": "continued_use: approve the report so the equipment can stay in use."},
+            "source": {"$ref": "#/$defs/id"}, "page": {"type": ["string", "integer"]}, "quote": {"type": "string"}
+          }
+        },
+        "vote_records": {
+          "type": "array",
+          "minItems": 2,
+          "description": "Each record's count, when the records of the vote disagree.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["for"],
+            "properties": {"for": {"type": "integer"}, "against": {"type": "integer"}, "source": {"$ref": "#/$defs/id"}, "page": {"type": ["string", "integer"]}, "quote": {"type": "string"}}
+          }
+        },
         "types_named": {"$ref": "#/$defs/listings", "description": "Each type the action names, with action per type in notes."},
         "sources": {"$ref": "#/$defs/cites"},
         "said_by": {"$ref": "#/$defs/said_by"},
         "notes": {"type": "string"}
+      }
+    },
+    "cost": {
+      "description": "One cost figure a policy or a yearly report gives for its drones, as a fact. The page's sentences are written from these (scripts/ab481_wording.py). Give amount or given, not both.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["for"],
+      "oneOf": [{"required": ["amount"]}, {"required": ["given"]}],
+      "properties": {
+        "for": {
+          "enum": ["start", "buy", "plan", "upkeep", "training", "staff", "total"],
+          "description": "start: what it first cost to get going, however long ago. buy: a purchase, in the year a report covers. plan: a purchase still to come. upkeep: what it costs to run each year. training, staff: for the year. total: everything for the year."
+        },
+        "amount": {
+          "oneOf": [
+            {"type": "number", "minimum": 0},
+            {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2}
+          ],
+          "description": "Dollars, or the two ends of a range."
+        },
+        "given": {"enum": ["none", "tbd", "unpriced"], "description": "none: it says there is no cost. tbd: it says the figure is still to come. unpriced: it says this happens (training every month) and gives no cost."},
+        "about": {"const": true, "description": "The document says approximately."},
+        "types": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/type_id"}, "description": "The models it is for. Leave out when it is one figure for all the drones."},
+        "count": {"type": "integer", "minimum": 1, "description": "How many drones it is for, when the document says."},
+        "years": {"type": "integer", "minimum": 1, "description": "How many years it pays for, when the document says."},
+        "owner": {"type": "string", "description": "Whose drones it is about, when they aren't the agency's: the same words as on the equipment line."},
+        "covers": {"type": "string", "description": "What it pays for, when the document says, as it reads after 'for'."},
+        "only": {"type": "string", "description": "For staff or training: the one small thing the figure pays for ('FAA licensing fees'), so it doesn't count as the cost of staff or training."},
+        "hidden": {"const": true, "description": "Only in the file's hidden text, not on the page."},
+        "source": {"$ref": "#/$defs/id"},
+        "page": {"type": ["string", "integer"]},
+        "quote": {"type": "string"}
+      }
+    },
+    "fund": {
+      "description": "Where a document says the money comes from.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["from"],
+      "properties": {
+        "from": {"type": "string", "description": "As it reads after 'the money comes from'."},
+        "source": {"$ref": "#/$defs/id"},
+        "page": {"type": ["string", "integer"]},
+        "quote": {"type": "string"}
       }
     },
     "annual_report": {
@@ -405,6 +579,13 @@
         "titled": {"type": "integer", "description": "The year in its title, when that isn't the year it covers."},
         "period": {"description": "The dates it covers, when it says so and they aren't a calendar year.", "type": "object", "additionalProperties": false, "required": ["from", "to"], "properties": {"from": {"$ref": "#/$defs/day"}, "to": {"$ref": "#/$defs/day"}}},
         "released": {"$ref": "#/$defs/day", "description": "First proven public release."},
+        "public_before": {
+          "description": "The agency says the report was public at least this many days before the meeting, and gives no day.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["days", "quote"],
+          "properties": {"days": {"type": "integer", "minimum": 1}, "source": {"$ref": "#/$defs/id"}, "page": {"type": ["string", "integer"]}, "quote": {"type": "string"}}
+        },
         "submitted": {
           "description": "Where it reached the governing body.",
           "type": "object",
@@ -416,8 +597,40 @@
           }
         },
         "sent": {"$ref": "#/$defs/day", "description": "The day the agency says it gave the report to the governing body, when that was before the meeting."},
-        "community_meeting": {"$ref": "#/$defs/id"},
+        "community_meeting": {"$ref": "#/$defs/id", "description": "The meeting held for it. The governing body's own, when the agency says it used that one."},
+        "community_meeting_said": {"$ref": "#/$defs/cites", "description": "Where the agency says it used the governing body's meeting."},
         "equipment_reported": {"$ref": "#/$defs/listings"},
+        "costs": {"type": "array", "items": {"$ref": "#/$defs/cost"}, "description": "Every cost it gives for its drones. An empty list means it was read and gives none. Another document about the same costs adds its own, so the two can be compared."},
+        "seeking": {
+          "type": "array",
+          "description": "What it says about getting more drones, when that isn't on an equipment line with a quantity_sought. An empty list means it was read and doesn't say.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "oneOf": [{"required": ["n"]}, {"required": ["given"]}],
+            "dependentRequired": {"type": ["n"]},
+            "properties": {
+              "n": {"type": "integer", "minimum": 0, "description": "How many. 0 when it says none."},
+              "type": {"$ref": "#/$defs/type_id", "description": "The model, when it names one. One entry for each model."},
+              "given": {"enum": ["vague", "na", "bought"], "description": "vague: it says there may be more, with no number. na: it says N/A. bought: where the plans belong, it lists drones the agency already has, which doesn't say what it wants. For drones on order, give n and type."},
+              "owner": {"type": "string", "description": "Who wants them, when it isn't the agency."},
+              "source": {"$ref": "#/$defs/id"}, "page": {"type": ["string", "integer"]}, "quote": {"type": "string"}
+            }
+          }
+        },
+        "funds": {"type": "array", "items": {"$ref": "#/$defs/fund"}, "description": "Where it says the money for the next year comes from. An empty list means it was read and doesn't say."},
+        "bought": {
+          "description": "How many drones the report, or the staff report with it, says were bought in the time it covers. 0 when it says none were. Leave out when it doesn't say.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["n", "quote"],
+          "properties": {
+            "n": {"type": "integer", "minimum": 0},
+            "source": {"$ref": "#/$defs/id"},
+            "page": {"type": ["string", "integer"]},
+            "quote": {"type": "string"}
+          }
+        },
         "complaints": {"$ref": "#/$defs/cite", "description": "What the report says about complaints or concerns, quoted."},
         "audits_violations": {"$ref": "#/$defs/cite"},
         "sources": {"$ref": "#/$defs/cites"},
@@ -445,6 +658,7 @@
         "notes": {"type": "string"}
       }
     },
+    "basis": {"enum": ["record", "claim"], "description": "Whether this rests on a record of the thing itself, such as a contract, price quote or flight log, or only on what the agency says. Worked out from the kinds of the documents that say it. Type it only when a document has a copy of the record inside, such as a contract attached to a staff report."},
     "equipment_count": {
       "type": "object",
       "additionalProperties": false,
@@ -456,6 +670,9 @@
         "covers": {"enum": ["all", "part", "unstated"], "description": "Whether the record says it counts every drone the agency had, only some (one program), or doesn't say."},
         "total": {"type": "integer", "description": "The record's own total, when it gives one without a list."},
         "equipment": {"$ref": "#/$defs/listings"},
+        "meeting": {"$ref": "#/$defs/id", "description": "For a plan: the meeting that had it, when only the minutes say so. A paper filed under an item says it by itself."},
+        "item": {"type": "string", "description": "Its item on that agenda."},
+        "basis": {"$ref": "#/$defs/basis"},
         "sources": {"$ref": "#/$defs/cites"},
         "said_by": {"$ref": "#/$defs/said_by"},
         "notes": {"type": "string"}
@@ -469,14 +686,39 @@
         "id": {"$ref": "#/$defs/id"},
         "kind": {"enum": ["2576a_request", "grant", "donation", "rfp", "quote", "proposal_response", "contract", "purchase", "lease", "loan", "trial", "demo", "delivery", "disposal", "transfer_out", "other"]},
         "date": {"$ref": "#/$defs/date"},
-        "date_basis": {"enum": ["actual", "estimated", "scheduled"], "description": "estimated for a quote's projected delivery, for example."},
-        "equipment": {"$ref": "#/$defs/listings"},
+        "date_basis": {"enum": ["actual", "by", "about", "scheduled"], "description": "How to read the date. by: the latest it could be, because a record from then says it had happened. about: roughly then, worked out from what somebody said; give the month or the year, so that the real day is inside it. scheduled: a record says it was still to come."},
+        "not_before": {"$ref": "#/$defs/date", "description": "With by: the earliest it could be, if a record shows that. Without it, no rule counts it as coming after anything."},
+        "equipment": {"$ref": "#/$defs/listings", "description": "Always there for a step to get equipment, from a price quote or a grant to an order, gift, lease, loan or trial. An empty list means that it brings no drones. One line with type null and no quantity means that the record doesn't say."},
         "vendor": {"type": "string"},
         "amount": {"type": ["number", "null"]},
+        "payments": {
+          "description": "What a contract costs each year, for the drones. For one that also buys other things, only the part for drones if the document gives it, with `also`.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["each_year"],
+          "properties": {
+            "first": {"type": "number", "description": "The first year, when it differs."},
+            "each_year": {"type": "number"},
+            "years": {"type": "integer"},
+            "also": {"type": "string", "description": "What else the yearly figure pays for: 'other software'."},
+            "source": {"$ref": "#/$defs/id"},
+            "page": {"type": ["string", "integer"]},
+            "quote": {"type": "string"}
+          }
+        },
+        "quoted": {
+          "description": "The price quote an order came from: the day it was issued, and where that is. The order and its quote are one case, and a quote nothing came of is an event of its own (kind quote).",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["date", "page"],
+          "properties": {"date": {"$ref": "#/$defs/day"}, "source": {"$ref": "#/$defs/id"}, "page": {"type": ["string", "integer"]}, "quote": {"type": "string"}}
+        },
         "funding": {"type": "string"},
         "counterparty": {"type": "string", "description": "Donor, grantor, buyer or lender."},
         "canceled": {"type": "boolean", "description": "True for an order called off before anything arrived, so later reports aren't expected to list it."},
-        "meeting": {"$ref": "#/$defs/id", "description": "When a governing body acted on it."},
+        "meeting": {"$ref": "#/$defs/id", "description": "The governing body's meeting that had it, whatever became of the item. A paper filed under an item says it by itself."},
+        "item": {"type": "string", "description": "Its item on that agenda."},
+        "basis": {"$ref": "#/$defs/basis"},
         "sources": {"$ref": "#/$defs/cites"},
         "said_by": {"$ref": "#/$defs/said_by"},
         "notes": {"type": "string"}
@@ -504,6 +746,7 @@
             "properties": {"purpose": {"type": "string"}, "count": {"type": "integer"}}
           }
         },
+        "basis": {"$ref": "#/$defs/basis"},
         "sources": {"$ref": "#/$defs/cites"},
         "said_by": {"$ref": "#/$defs/said_by"},
         "notes": {"type": "string"}
@@ -595,6 +838,39 @@
         "notes": {"type": "string"}
       }
     },
+    "also": {
+      "description": "Lines for a finding's table that no fact covers. For the odd case: a point that keeps coming up should be a fact.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["about", "text"],
+        "properties": {
+          "about": {"type": "string", "maxLength": 40},
+          "text": {"type": "string", "maxLength": 160},
+          "right": {"enum": [true, false, "unclear"], "description": "Whether this is what the law asks for. Leave out for a point that only helps to read the rest."},
+          "gap": {"type": "string", "maxLength": 60, "description": "With right: false, a few words that name what's missing."},
+          "source": {"$ref": "#/$defs/id", "description": "The document the line is about. Its label opens it."},
+          "page": {"type": ["string", "integer"]}
+        }
+      }
+    },
+    "addition": {
+      "description": "What a person adds to a finding the documents settle. It has no outcome of its own.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["element", "checked"],
+      "anyOf": [{"required": ["also"]}, {"required": ["facts"]}],
+      "properties": {
+        "element": {"type": "string"},
+        "subject": {"type": "object"},
+        "facts": {"type": "object"},
+        "also": {"$ref": "#/$defs/also"},
+        "evidence": {"$ref": "#/$defs/cites"},
+        "checked": {"$ref": "#/$defs/day"}
+      }
+    },
     "result": {
       "type": "object",
       "additionalProperties": false,
@@ -613,14 +889,15 @@
           }
         },
         "outcome": {"type": "string", "description": "A key of rubric.json outcomes other than not_assessed."},
-        "facts": {"type": "object", "description": "The element's records that are not already elsewhere in the file (quotes, judgments). Dates and counts stay where they are recorded; days late are computed at build."},
+        "facts": {"type": "object", "description": "What was found, as facts: the keys and values wording.json sets out for the element. Dates and counts stay where they are recorded; days late are computed at build."},
         "evidence": {"$ref": "#/$defs/cites"},
         "searches": {"$ref": "#/$defs/refs"},
         "checked": {"$ref": "#/$defs/day"},
         "calculated": {"const": true, "description": "Set by ab481_findings.py on findings worked out from the documents. Never typed."},
-        "overrides": {"type": "string", "description": "On a typed finding for a point the documents settle: why the calculated answer is wrong here."},
-        "assumes_no_vote_on": {"$ref": "#/$defs/id", "description": "On a typed finding that rests on a posted policy version having no vote: that version's id. The check fails once an approval or a newer posted version changes that, so the finding gets read again."},
-        "notes": {"type": "string"}
+        "overrides": {"type": "string", "description": "In findings/, on a point the documents settle: the calculated outcome this answer replaces. Its facts go on top of the calculated ones. Say why there or in also. It applies only while the documents still give that outcome."},
+        "also": {"$ref": "#/$defs/also"},
+        "read_in": {"$ref": "#/$defs/id", "description": "Set by ab481_store.py: the document this was read in. Its date is the finding's date."},
+        "assumes_no_vote_on": {"$ref": "#/$defs/id", "description": "On a reading that rests on a posted policy version having no vote: that version's id. The reading stops holding once an approval or a newer posted version changes that."}
       }
     }
   }

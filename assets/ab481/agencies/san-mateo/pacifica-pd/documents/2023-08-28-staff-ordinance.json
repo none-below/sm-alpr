@@ -15,6 +15,9 @@
     "annual_reports": [
       {
         "id": "report-2022",
+        "seeking": [
+          {"n": 0, "page": 260, "quote": "No intention to acquire additional equipment currently."}
+        ],
         "released": "2023-06-02",
         "sent": "2023-06-04",
         "community_meeting": "2023-06-14-community-meeting",
@@ -24,5 +27,15 @@
         ]
       }
     ]
-  }
+  },
+  "readings": [
+    {
+      "element": "prior_use_finding_unsupported",
+      "subject": {"id": "approve-2023"},
+      "outcome": "not_met",
+      "facts": {"decision": "followed", "support": "all_complied", "report": "counts"},
+      "evidence": [{"page": 260, "quote": "All uses complied with this ordinance."}, {"source": "2023-08-28-report-2022", "page": 276}],
+      "checked": "2026-12-26"
+    }
+  ]
 }

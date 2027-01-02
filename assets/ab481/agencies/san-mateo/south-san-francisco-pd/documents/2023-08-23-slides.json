@@ -27,5 +27,39 @@
         "notes": "The slides list the SWAT team at two addresses that day, and don't say at which one it flew."
       }
     ]
-  }
+  },
+  "readings": [
+    {
+      "element": "collaboration_approved",
+      "subject": {"id": "outside-2022"},
+      "outcome": "not_met",
+      "facts": {"listed": "swat_only", "after_policy": 7, "requires": "approved_except_emergency"},
+      "evidence": [
+        {"page": 6},
+        {
+          "source": "2022-07-27-policy-709",
+          "page": 3,
+          "quote": "Absent exigent circumstances, military equipment should not be used by any other law enforcement agency or member in this jurisdiction unless the military equipment is approved for use in accordance with this policy."
+        },
+        {"source": "2022-07-27-policy-709", "page": 12}
+      ],
+      "checked": "2026-12-27"
+    },
+    {
+      "element": "collaboration_approved",
+      "subject": {"id": "swat-2022"},
+      "outcome": "indeterminate",
+      "facts": {"listed": "yes", "listed_since": "2022-07-27"},
+      "also": [
+        {"about": "Day of the use", "text": "6/24/2022, before the first policy was approved", "right": "unclear"},
+        {"about": "Draft with the same list", "text": "with the Council since 6/22/2022"},
+        {
+          "about": "The law",
+          "text": "let agencies keep using equipment they had until the first vote. It isn't clear that covers another agency's."
+        }
+      ],
+      "evidence": [{"page": 6}, {"source": "2022-07-27-policy-709", "page": 12}],
+      "checked": "2026-12-27"
+    }
+  ]
 }

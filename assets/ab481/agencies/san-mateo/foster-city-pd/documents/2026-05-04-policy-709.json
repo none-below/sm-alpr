@@ -14,6 +14,11 @@
     "policy_versions": [
       {
         "id": "p709-2026",
+        "text": {"source": "2026-05-04-policy-709", "pages": [[50, 53], [54, 66]]},
+        "costs": [
+          {"for": "start", "amount": 400, "types": ["dji-neo"], "owner": "the North Central Regional SWAT team (NCR SWAT)", "hidden": true, "page": 59},
+          {"for": "total", "given": "none", "owner": "the North Central Regional SWAT team (NCR SWAT)", "page": 60, "quote": "None. Equipment owned, maintained, and operated by another agency."}
+        ],
         "stage": "adopted",
         "title": "Policy 709, Military Equipment, with its 2026 equipment list",
         "number": "Policy 709",
@@ -116,7 +121,7 @@
             ]
           }
         ],
-        "class_wide_text": "The list's text on uses, legal rules, training and lifespan is written for “UAS/Drones” as a group, which the City may say covers models it doesn't name.",
+        "class_wide": {"written_for": "UAS/Drones", "parts": ["uses", "rules", "training", "lifespan"]},
         "cites": [
           {"page": 50},
           {"page": 59, "quote": "24 (not owned by FCPD)"},
@@ -128,5 +133,415 @@
         "notes": "The policy now points to lists on the City's website, and gives a new email address for complaints. The drone list is the same as in 2025."
       }
     ]
-  }
+  },
+  "readings": [
+    {
+      "element": "policy_type_description",
+      "subject": {"type": "dji-avata"},
+      "outcome": "met",
+      "evidence": [{"page": 59}],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "policy_capabilities",
+      "subject": {"type": "dji-avata"},
+      "outcome": "met",
+      "evidence": [{"page": 59}],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "policy_lifespan",
+      "subject": {"type": "dji-avata"},
+      "outcome": "met",
+      "facts": {"text": "All UAS equipment, 5-7 years", "per_type": false},
+      "evidence": [{"page": 59}],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "policy_manufacturer_description",
+      "subject": {"type": "dji-avata"},
+      "outcome": "incorrect",
+      "facts": {"describes": "dji-avata-2"},
+      "evidence": [{"page": 59}],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "policy_authorized_uses",
+      "subject": {"type": "dji-avata"},
+      "outcome": "met",
+      "evidence": [{"page": 60}],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "policy_legal_rules",
+      "subject": {"type": "dji-avata"},
+      "outcome": "met",
+      "evidence": [{"page": 60}],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "policy_training",
+      "subject": {"type": "dji-avata"},
+      "outcome": "met",
+      "facts": {"own": "faa_license"},
+      "evidence": [{"page": 60}],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "policy_type_description",
+      "subject": {"type": "dji-matrice-30"},
+      "outcome": "met",
+      "evidence": [{"page": 59}],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "policy_capabilities",
+      "subject": {"type": "dji-matrice-30"},
+      "outcome": "met",
+      "evidence": [{"page": 59}],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "policy_lifespan",
+      "subject": {"type": "dji-matrice-30"},
+      "outcome": "met",
+      "facts": {"text": "All UAS equipment, 5-7 years", "per_type": false},
+      "evidence": [{"page": 59}],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "policy_manufacturer_description",
+      "subject": {"type": "dji-matrice-30"},
+      "outcome": "incorrect",
+      "facts": {"copied_from": "dji-matrice-210", "still_names": "dji-matrice-210"},
+      "evidence": [{"page": 59}, {"source": "2022-04-18-staff-policy", "page": 202}],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "policy_authorized_uses",
+      "subject": {"type": "dji-matrice-30"},
+      "outcome": "met",
+      "evidence": [{"page": 60}],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "policy_legal_rules",
+      "subject": {"type": "dji-matrice-30"},
+      "outcome": "met",
+      "evidence": [{"page": 60}],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "policy_training",
+      "subject": {"type": "dji-matrice-30"},
+      "outcome": "met",
+      "facts": {"own": "faa_license"},
+      "evidence": [{"page": 60}],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "policy_type_description",
+      "subject": {"type": "dji-mavic-2-enterprise"},
+      "outcome": "met",
+      "evidence": [{"page": 59}],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "policy_capabilities",
+      "subject": {"type": "dji-mavic-2-enterprise"},
+      "outcome": "met",
+      "evidence": [{"page": 59}],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "policy_lifespan",
+      "subject": {"type": "dji-mavic-2-enterprise"},
+      "outcome": "met",
+      "facts": {"text": "All UAS equipment, 5-7 years", "per_type": false},
+      "evidence": [{"page": 59}],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "policy_manufacturer_description",
+      "subject": {"type": "dji-mavic-2-enterprise"},
+      "outcome": "met",
+      "evidence": [{"page": 59}],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "policy_authorized_uses",
+      "subject": {"type": "dji-mavic-2-enterprise"},
+      "outcome": "met",
+      "evidence": [{"page": 60}],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "policy_legal_rules",
+      "subject": {"type": "dji-mavic-2-enterprise"},
+      "outcome": "met",
+      "evidence": [{"page": 60}],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "policy_training",
+      "subject": {"type": "dji-mavic-2-enterprise"},
+      "outcome": "met",
+      "facts": {"own": "faa_license"},
+      "evidence": [{"page": 60}],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "policy_type_description",
+      "subject": {"type": "dji-mavic-mini"},
+      "outcome": "met",
+      "evidence": [{"page": 59}],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "policy_capabilities",
+      "subject": {"type": "dji-mavic-mini"},
+      "outcome": "met",
+      "evidence": [{"page": 59}],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "policy_lifespan",
+      "subject": {"type": "dji-mavic-mini"},
+      "outcome": "met",
+      "facts": {"text": "All UAS equipment, 5-7 years", "per_type": false},
+      "evidence": [{"page": 59}],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "policy_manufacturer_description",
+      "subject": {"type": "dji-mavic-mini"},
+      "outcome": "met",
+      "evidence": [{"page": 59}],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "policy_authorized_uses",
+      "subject": {"type": "dji-mavic-mini"},
+      "outcome": "met",
+      "evidence": [{"page": 60}],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "policy_legal_rules",
+      "subject": {"type": "dji-mavic-mini"},
+      "outcome": "met",
+      "evidence": [{"page": 60}],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "policy_training",
+      "subject": {"type": "dji-mavic-mini"},
+      "outcome": "met",
+      "facts": {"own": "faa_license"},
+      "evidence": [{"page": 60}],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "policy_type_description",
+      "subject": {"type": "dji-neo"},
+      "outcome": "partial",
+      "facts": {"on_page": "cut_off", "hidden_text": "name_number_price"},
+      "evidence": [{"page": 59}],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "policy_capabilities",
+      "subject": {"type": "dji-neo"},
+      "outcome": "partial",
+      "facts": {"on_page": "cut_off", "general": "yes"},
+      "evidence": [{"page": 59}],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "policy_lifespan",
+      "subject": {"type": "dji-neo"},
+      "outcome": "met",
+      "facts": {"text": "All UAS equipment, 5-7 years", "per_type": false},
+      "evidence": [{"page": 59}],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "policy_manufacturer_description",
+      "subject": {"type": "dji-neo"},
+      "outcome": "not_met",
+      "facts": {"on_page": "cut_off", "hidden_text": "none"},
+      "evidence": [{"page": 59}],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "policy_authorized_uses",
+      "subject": {"type": "dji-neo"},
+      "outcome": "met",
+      "evidence": [{"page": 60}],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "policy_legal_rules",
+      "subject": {"type": "dji-neo"},
+      "outcome": "met",
+      "evidence": [{"page": 60}],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "policy_training",
+      "subject": {"type": "dji-neo"},
+      "outcome": "met",
+      "facts": {"own": "faa_license"},
+      "evidence": [{"page": 60}],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "policy_compliance_mechanisms",
+      "subject": {"id": "p709-2026"},
+      "outcome": "partial",
+      "facts": {"outside": "gets_report", "inside": "coordinator", "penalty": "discipline"},
+      "evidence": [
+        {
+          "page": 52,
+          "quote": "Complaints regarding violations of this policy are subject to investigation and discipline in accordance with Policy 1020"
+        },
+        {"page": 52, "quote": "The Chief will designate a Military Equipment Coordinator"}
+      ],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "policy_public_complaints",
+      "subject": {"id": "p709-2026"},
+      "outcome": "met",
+      "facts": {"submission": "stated", "response": "stated"},
+      "evidence": [
+        {
+          "page": 52,
+          "quote": "members of the public may register complaints or concerns or submit questions about the use of each specific type of Military Equipment in this policy by any of the following means"
+        },
+        {
+          "page": 52,
+          "quote": "is committed to responding to complaints, concerns and/or questions received through any of the above methods in a timely manner"
+        }
+      ],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "exigent_bypass_clause",
+      "subject": {"id": "p709-2026"},
+      "outcome": "not_met",
+      "facts": {"clause": "no"},
+      "evidence": [{"page": 50}],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "open_ended_uses",
+      "subject": {"id": "p709-2026"},
+      "outcome": "met",
+      "evidence": [{"page": 60, "quote": "Uses may include but are not limited to"}],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "policy_type_description",
+      "subject": {"type": "sky-hero-loki-mk2"},
+      "outcome": "met",
+      "evidence": [{"page": 59}],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "policy_capabilities",
+      "subject": {"type": "sky-hero-loki-mk2"},
+      "outcome": "met",
+      "evidence": [{"page": 59}],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "policy_lifespan",
+      "subject": {"type": "sky-hero-loki-mk2"},
+      "outcome": "met",
+      "facts": {"text": "All UAS equipment, 5-7 years", "per_type": false},
+      "evidence": [{"page": 59}],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "policy_manufacturer_description",
+      "subject": {"type": "sky-hero-loki-mk2"},
+      "outcome": "met",
+      "evidence": [{"page": 59}],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "policy_authorized_uses",
+      "subject": {"type": "sky-hero-loki-mk2"},
+      "outcome": "met",
+      "evidence": [{"page": 60}],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "policy_legal_rules",
+      "subject": {"type": "sky-hero-loki-mk2"},
+      "outcome": "met",
+      "evidence": [{"page": 60}],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "policy_training",
+      "subject": {"type": "sky-hero-loki-mk2"},
+      "outcome": "met",
+      "facts": {"own": "faa_license"},
+      "evidence": [{"page": 60}],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "policy_type_description",
+      "subject": {"type": "skydio-x10"},
+      "outcome": "met",
+      "evidence": [{"page": 59}],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "policy_capabilities",
+      "subject": {"type": "skydio-x10"},
+      "outcome": "met",
+      "evidence": [{"page": 59}],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "policy_lifespan",
+      "subject": {"type": "skydio-x10"},
+      "outcome": "met",
+      "facts": {"text": "All UAS equipment, 5-7 years", "per_type": false},
+      "evidence": [{"page": 59}],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "policy_manufacturer_description",
+      "subject": {"type": "skydio-x10"},
+      "outcome": "met",
+      "evidence": [{"page": 59}],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "policy_authorized_uses",
+      "subject": {"type": "skydio-x10"},
+      "outcome": "met",
+      "evidence": [{"page": 60}],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "policy_legal_rules",
+      "subject": {"type": "skydio-x10"},
+      "outcome": "met",
+      "evidence": [{"page": 60}],
+      "checked": "2026-12-25"
+    },
+    {
+      "element": "policy_training",
+      "subject": {"type": "skydio-x10"},
+      "outcome": "met",
+      "facts": {"own": "faa_license"},
+      "evidence": [{"page": 60}],
+      "checked": "2026-12-25"
+    }
+  ]
 }

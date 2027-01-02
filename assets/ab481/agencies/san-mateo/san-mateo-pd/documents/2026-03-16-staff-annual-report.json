@@ -14,6 +14,11 @@
     "annual_reports": [
       {
         "id": "report-cy2025",
+        "public_before": {"days": 30, "page": 25, "quote": "the Military Equipment Annual Report was published on the Police Department’s website at least 30 days prior to this meeting"},
+        "bought": {"n": 0, "page": 25, "quote": "No new items of military equipment were acquired in 2025."},
+        "seeking": [
+          {"n": 4, "page": 25, "quote": "the Police Department plans to retire three (3) unmanned aerial system (UAS) devices, and acquire four (4) new devices"}
+        ],
         "complaints": {
           "page": 25,
           "quote": "no formal complaints related to military equipment were filed with the Police Department"
@@ -25,5 +30,27 @@
         "cites": [{"page": 25}]
       }
     ]
-  }
+  },
+  "readings": [
+    {
+      "element": "report_complaints",
+      "subject": {"id": "report-cy2025"},
+      "outcome": "met",
+      "facts": {"report": "none", "counts": "formal_only"},
+      "evidence": [{"page": 25}],
+      "checked": "2026-12-21"
+    },
+    {
+      "element": "report_audits_violations",
+      "subject": {"id": "report-cy2025"},
+      "outcome": "met",
+      "evidence": [
+        {
+          "page": 25,
+          "quote": "There were no violations of department policy related to the deployment of military equipment by department personnel."
+        }
+      ],
+      "checked": "2026-12-21"
+    }
+  ]
 }

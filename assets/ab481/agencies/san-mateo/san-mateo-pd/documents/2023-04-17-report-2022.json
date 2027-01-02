@@ -14,6 +14,12 @@
     "annual_reports": [
       {
         "id": "report-cy2022",
+        "costs": [
+          {"for": "upkeep", "amount": [1000, 2500], "page": 82}
+        ],
+        "funds": [
+          {"from": "the operating budget", "page": 82}
+        ],
         "year": 2022,
         "submitted": {"meeting": "2023-04-17-city-council", "item": "14"},
         "equipment_reported": [
@@ -33,8 +39,24 @@
             "page": 82
           }
         ],
+        "seeking": [{"n": 3, "page": 82}],
         "cites": [{"page": 82}]
       }
     ]
-  }
+  },
+  "readings": [
+    {
+      "element": "report_use_summary",
+      "subject": {"id": "report-cy2022"},
+      "outcome": "incorrect",
+      "facts": {"counted": "no", "reasons": "every_year"},
+      "evidence": [
+        {
+          "page": 82,
+          "quote": "UAS/Drones and robots were utilized to enhance the Department's mission of protecting lives and property when other means and resources are not available or less effective."
+        }
+      ],
+      "checked": "2026-12-21"
+    }
+  ]
 }

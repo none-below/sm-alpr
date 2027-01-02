@@ -18,6 +18,7 @@ import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
+import ab481_findings as fnd  # noqa: E402
 import ab481_store as store  # noqa: E402
 
 FIXTURE = ROOT / "tests" / "fixtures" / "ab481"
@@ -53,7 +54,7 @@ def edit(root, rel, fn):
 
 
 def result(f, element, **subject):
-    for r in f["results"]:
+    for r in f["readings"]:
         if r["element"] == element and (r.get("subject") or {}) == subject:
             return r
     raise KeyError(element)
@@ -113,13 +114,13 @@ def says(f, section, i=0):
 
 BREAKS = [
     # (what, file under the city's folder, edit to it, text the error must contain)
-    ("not_found without searches", "findings/agency.json",
+    ("not_found without searches", SEARCH.format("complaint-route"),
      lambda f: result(f, "complaint_channel_published").pop("searches"),
      "not_found must cite the searches"),
-    ("met without evidence", "findings/agency.json",
-     lambda f: result(f, "policy_posted").pop("evidence"),
+    ("met without evidence", SEARCH.format("complaint-route"),
+     lambda f: result(f, "complaint_channel_published").update(outcome="met", searches=[]),
      "met must cite evidence"),
-    ("not_assessed stored", "findings/agency.json",
+    ("not_assessed stored", "documents/2026-12-01-ab481-page.json",
      lambda f: result(f, "policy_posted").update(outcome="not_assessed"),
      "leave not_assessed out"),
     ("dangling source", ORDINANCE,
@@ -128,14 +129,14 @@ BREAKS = [
     ("id in the wrong section", REPORT,
      lambda f: says(f, "annual_reports")["submitted"].update(meeting="2025-04-01-report-2024"),
      "is in sources, expected meetings"),
-    ("subject outside its grain", "findings/renew-2025.json",
-     lambda f: f["results"][0].update(element="approval_findings"),
+    ("subject outside its grain", RENEWAL_MEETING,
+     lambda f: f["readings"][0].update(element="approval_findings"),
      "is in renewal_events, expected approval_events"),
-    ("agency-grain result with a subject", "findings/p706-2022-adopted.json",
-     lambda f: f["results"][0].update(element="policy_posted"),
+    ("agency-grain result with a subject", ORDINANCE,
+     lambda f: next(r for r in f["readings"] if "subject" in r).update(element="policy_posted"),
      "grain agency takes no subject"),
-    ("type subject on a non-per-type element", "findings/renew-2025.json",
-     lambda f: f["results"][0]["subject"].update(type="acme-hawk-2"),
+    ("type subject on a non-per-type element", RENEWAL_MEETING,
+     lambda f: f["readings"][0]["subject"].update(type="acme-hawk-2"),
      "not per_type"),
     ("type not in the catalog", FLIGHTS,
      lambda f: says(f, "equipment_units").update(type="acme-falcon"),
@@ -149,12 +150,12 @@ BREAKS = [
     ("a count with neither total nor list", FLIGHTS,
      lambda f: [says(f, "equipment_counts").pop(k) for k in ("total", "equipment")],
      "give the record's total"),
-    ("unknown element", "findings/agency.json",
-     lambda f: f["results"].append({"element": "made_up", "outcome": "met", "checked": "2026-12-01"}),
+    ("unknown element", "documents/2026-12-01-ab481-page.json",
+     lambda f: f["readings"].append({"element": "made_up", "outcome": "met", "checked": "2026-12-01"}),
      "element is not in the rubric"),
-    ("same result twice", "findings/agency.json",
-     lambda f: f["results"].append(dict(result(f, "policy_posted"))),
-     "a second result for the same element"),
+    ("same question read twice in one document", "documents/2026-12-01-ab481-page.json",
+     lambda f: f["readings"].append(dict(result(f, "policy_posted"))),
+     "a second reading of policy_posted"),
     ("id reused across sections", ORDINANCE,
      lambda f: says(f, "policy_versions").update(id="2025-04-01-report-2024"),
      "used twice"),
@@ -207,16 +208,13 @@ BREAKS = [
     ("typed sources in place of cites", REPORT,
      lambda f: says(f, "annual_reports").update(sources=[]),
      "should not be valid under"),
-    ("two documents that disagree", "documents/2022-04-18-city-council.json",
-     lambda f: says(f, "approval_events").update(adopted="2022-04-19"),
-     "adopted differs from 2022-04-18-city-council.json"),
-    ("a finding in another subject's file", "findings/agency.json",
-     lambda f: f["results"].append({"element": "renewal_vote", "subject": {"id": "renew-2025"}, "outcome": "met",
-                                    "evidence": [{"source": "2025-04-21-minutes"}], "checked": "2026-12-01"}),
-     "belongs in findings/renew-2025.json"),
-    ("a finding typed as calculated", "findings/agency.json",
+    ("a finding typed as calculated", "documents/2026-12-01-ab481-page.json",
      lambda f: result(f, "policy_posted").update(calculated=True),
-     "should not be valid under"),
+     "'calculated' was unexpected"),
+    ("a reading in a file of several documents that doesn't say which", RENEWAL_MEETING,
+     lambda f: (f["documents"].append({"id": "2025-04-21-video", "kind": "meeting_video", "title": "Video", "date": "2025-04-21"}),
+                f["says"]["renewal_events"][0].update(source="2025-04-21-minutes"), f["readings"][0].pop("source", None)),
+     "name one in source"),
     # Negatives: how a search earns not_found, and absence proving not_met.
     ("search of an unknown kind", SEARCH.format("complaint-route"),
      lambda f: f["search"].update(kind="hunch"),
@@ -239,19 +237,7 @@ BREAKS = [
     ("not_found on a short window", SEARCH.format("report-2023"),
      lambda f: f["search"]["window"].update(to="2025-06"),
      "window ends before"),
-    ("not_met by absence with a gap in the meeting list", SEARCH.format("renewal-2023"),
-     lambda f: f["search"]["places"][0]["coverage"].update(missing=["2024-03-04"]),
-     "needs a search whose kind lets absence prove it"),
-    ("not_met by absence with an unchecked meeting list", SEARCH.format("renewal-2023"),
-     lambda f: f["search"]["places"][0]["coverage"].pop("checked_against"),
-     "needs a search whose kind lets absence prove it"),
-    ("missing report as not_met with the meeting list unchecked for gaps", SEARCH.format("report-2023"),
-     lambda f: f["search"]["places"][2]["coverage"].pop("checked_against"),
-     "needs a search whose kind lets absence prove it"),
-    ("missing report as not_met with meetings left unsearched", SEARCH.format("report-2023"),
-     lambda f: f["search"]["places"][2]["coverage"].update(searched=90),
-     "needs a search whose kind lets absence prove it"),
-    ("not_met by absence for an element absence can't prove", "findings/missing-2023.json",
+    ("not_met by absence for an element absence can't prove", SEARCH.format("report-2023"),
      lambda f: result(f, "report_posted", year=2023).update(outcome="not_met"),
      "needs a search whose kind lets absence prove it"),
     ("pra place disagreeing with the answer", ANSWER,
@@ -266,14 +252,17 @@ BREAKS = [
     ("year subject for a report on file", REPORT,
      lambda f: says(f, "annual_reports").update(year=2023),
      "a report for 2023 is on file"),
-    ("year subject with met", "findings/missing-2023.json",
+    ("year subject with met", SEARCH.format("report-2023"),
      lambda f: result(f, "report_posted", year=2023).update(outcome="met", evidence=[{"source": "2025-04-01-report-2024"}]),
-     "only not_found or not_met"),
-    ("year subject on another grain", "findings/missing-2023.json",
+     "only not_found, not_met or not_due"),
+    ("a finding checked before a document it cites was saved", "documents/2022-04-18-ordinance-2022-05.json",
+     lambda f: f["readings"][0].update(checked="2026-11-30", evidence=[{"source": "2022-03-01-proposed-policy"}]),
+     "checked 2026-11-30, but it cites a document saved 2026-12-01"),
+    ("year subject on another grain", SEARCH.format("report-2023"),
      lambda f: result(f, "report_posted", year=2023).update(element="policy_posted"),
      "subject.year is only for grains"),
-    ("year and id together", "findings/report-cy2024.json",
-     lambda f: f["results"][0].update(subject={"id": "report-cy2024", "year": 2023}),
+    ("year and id together", REPORT,
+     lambda f: f["readings"][0].update(subject={"id": "report-cy2024", "year": 2023}),
      "not both"),
     ("coverage list that is not a source", SEARCH.format("renewal-2023"),
      lambda f: f["search"]["places"][0]["coverage"].update(listed_from="2022-04-04-city-council"),
@@ -289,6 +278,34 @@ BREAKS = [
     ("a shared count beside a count", REPORT,
      lambda f: says(f, "annual_reports")["equipment_reported"][0].update(quantity=2, quantity_together=3),
      "has both quantity and quantity_together"),
+    ("a rough date with a day", "documents/2022-06-01-invoice-77.json",
+     lambda f: says(f, "equipment_events").update(date_basis="about"), "is a month or a year"),
+    ("the earliest day with no latest one", "documents/2022-06-01-invoice-77.json",
+     lambda f: says(f, "equipment_events").update(not_before="2022-05"), "goes with a date marked `by`"),
+    ("a price quote from after the order", "documents/2022-06-01-invoice-77.json",
+     lambda f: says(f, "equipment_events").update(quoted={"date": "2022-06-02", "page": 1}), "goes with an order and comes before it"),
+    ("a price quote on a price quote", "documents/2022-06-01-invoice-77.json",
+     lambda f: says(f, "equipment_events").update(kind="quote", quoted={"date": "2022-05-01", "page": 1}), "goes with an order and comes before it"),
+    *[(f"{entry} at another body's meeting", f"documents/{meeting}.json", lambda f: f["meeting"].update(body="Council of Example City"),
+       f"{entry}: {meeting} is a meeting of the Council of Example City, and the agency's governing body is the City Council")
+      for entry, meeting in (("approval_event approve-2022", "2022-04-18-city-council"), ("renewal_event renew-2025", "2025-04-21-city-council"),
+                             ("annual_report report-cy2024", "2025-04-21-city-council"))],
+    *[(f"a {kind} that doesn't say what it is for", "documents/2022-06-01-invoice-77.json",
+       lambda f, kind=kind: says(f, "equipment_events").update(kind=kind) or says(f, "equipment_events").pop("equipment"), "give its equipment")
+      for kind in ("purchase", "grant", "quote", "rfp")],
+    *[(f"{text!r} for a number", REPORT, lambda f, text=text: says(f, "annual_reports")["equipment_reported"][0].update(quantity_sought=text), f"has quantity_sought {text!r}. Type a number")
+      for text in ("N/A", "none", "2", "three (3)", "-", "")],
+    ("the body under another name", f"documents/{'2025-04-21-city-council'}.json", lambda f: f["meeting"].update(body="Example City Council"),
+     "'Example City Council' looks like the governing body under another name. Write it 'City Council'"),
+    *[("an item that isn't on the agenda", rel, lambda f, kind=kind: says(f, kind).update(meeting="2025-04-21-city-council", item="99"), "lists no item '99'")
+      for rel, kind in (("documents/2022-06-01-invoice-77.json", "equipment_events"), (FLIGHTS, "equipment_counts"))],
+    ("a model it wants that isn't in the catalog", REPORT,
+     lambda f: says(f, "annual_reports").update(seeking=[{"n": 2, "type": "no-such-model"}]), "'no-such-model' is not in the equipment catalog"),
+    ("a model it wants with no number", REPORT,
+     lambda f: says(f, "annual_reports").update(seeking=[{"given": "vague", "type": "dji-avata"}]), "'n' is a dependency of 'type'"),
+    ("an order counted twice", "documents/2022-06-01-invoice-77.json",
+     lambda f: says(f, "equipment_events")["equipment"].append({"as_written": "two drones", "type": None, "quantity": 2, "source": "2022-04-18-ordinance-2022-05"}),
+     "'two drones' (2022-04-18-ordinance-2022-05) names no model, and another document lists this order's models"),
     ("an outside agency named twice", "documents/2026-12-01-flights-2025.json",
      lambda f: says(f, "deployments").update(by="Bay PD", by_agency="example-county-so"),
      "has both by and by_agency"),
@@ -306,13 +323,89 @@ def test_break_is_caught(tree, what, rel, fn, expect):
     assert any(expect in e for e in errors), errors
 
 
+def test_what_the_body_check_lets_through(tree):
+    """A committee's hearing on the policy, another city's council, and a number in words."""
+    edit(tree, f"{CITY}/documents/2022-04-04-city-council.json", lambda f: f["meeting"].update(type="committee", body="Public Safety Committee"))
+    edit(tree, f"{CITY}/{REPORT}", lambda f: says(f, "annual_reports")["equipment_reported"][0].update(quantity_sought="several"))
+    other = json.loads((tree / CITY / RENEWAL_MEETING).read_text())
+    other = {"schema": other["schema"], "meeting": {**other["meeting"], "id": "2025-05-05-city-council", "date": "2025-05-05", "body": "Half Moon Bay City Council"}}
+    (tree / CITY / "documents" / "2025-05-05-city-council.json").write_text(json.dumps(other))
+    assert run(tree) == []
+    # A yearly report or a renewal vote that only went to a committee is still stopped.
+    edit(tree, f"{CITY}/{RENEWAL_MEETING}", lambda f: f["meeting"].update(type="committee", body="Public Safety Committee"))
+    assert any("renewal_event renew-2025: 2025-04-21-city-council is a meeting of the Public Safety Committee" in e for e in run(tree))
+
+
+def test_an_order_whose_agenda_item_did_not_pass(tree):
+    """A staff report "to buy" shows a plan, not an order, when the item was pulled."""
+    pulled = lambda f: f["meeting"]["items"][0].update(action="pulled")
+    meeting, invoice = f"{CITY}/{RENEWAL_MEETING}", f"{CITY}/documents/2022-06-01-invoice-77.json"
+    says_so = lambda: any("its agenda item didn't pass" in e for e in run(tree))
+    edit(tree, meeting, pulled)
+    edit(tree, invoice, lambda f: f["document"].update(meeting="2025-04-21-city-council", item="5"))
+    assert not says_so()  # the paper reports on a purchase of 2022
+    edit(tree, invoice, lambda f: says(f, "equipment_events").update(date="2025-04-21"))
+    assert says_so()
+    # The minutes of that meeting don't show that it was bought all the same. Those of a later one can.
+    minutes = json.loads((tree / invoice).read_text())["says"]["equipment_events"][0]["cites"]
+    edit(tree, invoice, lambda f: says(f, "equipment_events").update(cites=[*minutes, {"source": "2025-04-21-minutes"}], meeting="2025-04-21-city-council"))
+    assert says_so()
+    edit(tree, invoice, lambda f: says(f, "equipment_events").update(cites=[*minutes, {"source": "2025-04-21-minutes"}, {"source": "2022-04-18-minutes"}]))
+    assert not says_so()
+    edit(tree, invoice, lambda f: says(f, "equipment_events").update(cites=minutes) or says(f, "equipment_events").pop("meeting"))
+    edit(tree, invoice, lambda f: says(f, "equipment_events").update(kind="quote"))
+    assert not says_so()  # a price quote only shows a plan
+    edit(tree, invoice, lambda f: says(f, "equipment_events").update(kind="purchase"))
+    receipt = json.loads((tree / invoice).read_text())
+    receipt["document"] = {k: v for k, v in receipt["document"].items() if k not in ("meeting", "item")} | {"id": "2025-04-22-receipt", "date": "2025-04-22"}
+    (tree / invoice).with_name("2025-04-22-receipt.json").write_text(json.dumps(receipt))
+    assert not run(tree)  # another paper shows that it was bought all the same
+    (tree / invoice).with_name("2025-04-22-receipt.json").unlink()
+    edit(tree, invoice, lambda f: says(f, "equipment_events").update(date_basis="scheduled"))
+    assert not says_so()  # still to come, so it only shows a plan
+    edit(tree, invoice, lambda f: (says(f, "equipment_events").pop("date_basis"), says(f, "equipment_events").update(meeting="2022-04-18-city-council", item="4c")))
+    assert not says_so()  # another meeting passed it
+    edit(tree, invoice, lambda f: says(f, "equipment_events").update(meeting="2025-04-21-city-council", item="5"))
+    assert says_so()
+
+
 def test_not_found_needs_a_search_of_that_year(tree):
-    for r in ("report_on_time", "renewal_vote"):  # leave only the finding under test
-        edit(tree, f"{CITY}/findings/missing-2023.json", lambda f: f["results"].remove(result(f, r, year=2023)))
-    edit(tree, f"{CITY}/findings/missing-2023.json", lambda f: result(f, "report_posted", year=2023)["subject"].update(year=2022))
-    p = tree / CITY / "findings"
-    (p / "missing-2023.json").rename(p / "missing-2022.json")
+    edit(tree, f"{CITY}/{SEARCH.format('report-2023')}", lambda f: result(f, "report_posted", year=2023)["subject"].update(year=2022))
     assert any("not_found needs a search of this element" in e for e in run(tree)), run(tree)
+
+
+def missed(root):
+    """What the city's record says about the years with no report or vote on file."""
+    rec = store.with_findings(store.load_agency(root / CITY), store.load_rubric(root), store.load_equipment(root), store.load_negatives(root))
+    return {(r["element"], r["subject"]["year"]): r for r in rec["results"] if r.get("calculated") and "year" in (r.get("subject") or {})}
+
+
+def test_a_missed_year_comes_from_its_search(tree):
+    got = missed(tree)
+    assert {k: r["outcome"] for k, r in got.items()} == {("report_on_time", 2023): "not_met", ("renewal_vote", 2023): "not_met"}
+    assert {x["label"]: x["says"] for x in got["renewal_vote", 2023]["rows"]}["In 2024"] == "none that we found, as of 12/1/2026"
+
+
+@pytest.mark.parametrize("sid,element,place,fn", [
+    ("renewal-2023", "renewal_vote", 0, lambda c: c.update(missing=["2024-03-04"])),  # a gap in the meeting list
+    ("renewal-2023", "renewal_vote", 0, lambda c: c.pop("checked_against")),          # or nobody looked for one
+    ("report-2023", "report_on_time", 2, lambda c: c.pop("checked_against")),
+    ("report-2023", "report_on_time", 2, lambda c: c.update(searched=90)),
+])
+def test_a_search_with_a_hole_proves_no_missed_year(tree, sid, element, place, fn):
+    edit(tree, f"{CITY}/{SEARCH.format(sid)}", lambda f: fn(f["search"]["places"][place]["coverage"]))
+    assert run(tree) == []
+    assert missed(tree)[element, 2023]["outcome"] == "not_found"
+
+
+def test_a_vote_that_turns_up_ends_the_missed_year(tree):
+    old = json.loads((tree / CITY / RENEWAL_MEETING).read_text())
+    text = json.dumps(old).replace("2025-04-21", "2024-04-22").replace("renew-2025", "renew-2024").replace("report-cy2024", "report-cy2023")
+    doc = json.loads(text)
+    doc["says"] = {"renewal_events": [{"id": "renew-2024", "meeting": "2024-04-22-city-council", "instrument": "resolution", "result": "renewed",
+                                       **({"source": doc["documents"][0]["id"]} if len(doc.get("documents", [])) > 1 else {}), "cites": [{"page": 1}]}]}
+    (tree / CITY / "documents/2024-04-22-city-council.json").write_text(json.dumps(doc))
+    assert ("renewal_vote", 2023) not in missed(tree)
 
 
 def test_contract_city_needs_its_agency(tree):
@@ -356,10 +449,10 @@ def test_meeting_documents_are_worked_out():
     assert m["items"][0]["sources"] == ["2022-04-04-staff-report"]
 
 
-def doc(name, **event):
+def doc(name, of="contract", **event):
     """A document that says something about one contract."""
     return f"{name}.json", {"schema": "ab481-document/1",
-                            "document": {"id": name, "kind": "contract", "title": name, "date": name[:10]},
+                            "document": {"id": name, "kind": of, "title": name, "date": name[:10]},
                             "says": {"equipment_events": [{"id": "buy", **event}]}}
 
 
@@ -379,12 +472,162 @@ def test_a_later_document_fills_in_a_contract_line():
     assert [c["source"] for c in e["sources"]] == ["2024-03-04-staff", "2024-04-01-quote"]
 
 
-def test_documents_that_disagree_are_an_error():
-    a = doc("2024-03-04-staff", amount=100, equipment=[{"as_written": "Hawk II", "type": "acme-hawk-2", "quantity": 1}])
-    b = doc("2024-04-01-quote", amount=120, equipment=[{"as_written": "Hawk II", "type": "acme-hawk-2", "quantity": 2}])
-    errors = store.assemble({"agency": {}}, [a, b], [])[1]
-    assert any("amount differs from 2024-03-04-staff" in e for e in errors), errors
-    assert any("acme-hawk-2 quantity differs from 2024-03-04-staff" in e for e in errors), errors
+@pytest.mark.parametrize("staff,contract,want,differ", [
+    # Docks' drones and the rest are two lines, in the order they are in or not.
+    ([(3, None), (1, None)], [(1, None), (3, None)], [3, 1], 0),
+    # One line for all of them in one document. If the totals agree, the document that says more is kept.
+    ([(4, None)], [(3, None), (1, None)], [3, 1], 0),
+    ([(3, None), (1, None)], [(4, None)], [3, 1], 0),
+    ([(None, None)], [(3, None), (1, None)], [3, 1], 0),
+    ([(4, None)], [(3, None), (None, None)], [4], 0),
+    # If they don't, the contract is right, and the check says so.
+    ([(5, None)], [(3, None), (1, None)], [3, 1], 1),
+    ([(3, None), (2, None)], [(4, None)], [4], 1),
+    ([(3, None), (2, None)], [(3, None), (1, None)], [3, 1], 1),
+    # Another agency's drones of the same model stay that agency's.
+    ([(3, None), (2, "the county")], [(3, None), (2, "the county")], [3], 0),
+    ([(3, None)], [(3, None), (2, "the county")], [3], 0),
+])
+def test_two_documents_that_list_one_contract_in_different_lines(staff, contract, want, differ):
+    """The same number of drones whatever the files are called, so whichever is read first."""
+    lines = lambda says: [{"as_written": "Hawk II", "type": "acme-hawk-2", **({"quantity": n} if n else {}), **({"owner": o} if o else {})} for n, o in says]
+    for first, second in (("2024-03-04", "2024-04-01"), ("2024-04-01", "2024-03-04")):
+        rec, errors = store.assemble({"agency": {}}, [doc(f"{first}-staff", "staff_report", equipment=lines(staff)),
+                                                      doc(f"{second}-contract", equipment=lines(contract))], [])
+        have = rec["equipment_events"][0]["equipment"]
+        assert errors == [] and sorted((ln["quantity"] for ln in have if not ln.get("owner")), reverse=True) == want
+        assert sum(ln["quantity"] for ln in have if ln.get("owner")) == sum(n for n, o in contract if o)
+        assert len(rec.get("differ", [])) == differ
+
+
+def costs(name, amount, n, of="staff_report"):
+    return doc(name, of, amount=amount, equipment=[{"as_written": "Hawk II", "type": "acme-hawk-2", "quantity": n}])
+
+
+@pytest.mark.parametrize("docs,want", [
+    # Two staff reports: the later one is right.
+    ([costs("2024-03-04-staff", 100, 1), costs("2024-04-01-staff", 120, 2)], "2024-04-01-staff"),
+    # The contract beats what the agency says about it, before or after.
+    ([costs("2024-03-04-contract", 100, 1, "contract"), costs("2024-04-01-staff", 120, 2)], "2024-03-04-contract"),
+    ([costs("2024-03-04-staff", 120, 2), costs("2024-04-01-contract", 100, 1, "contract")], "2024-04-01-contract"),
+    # A later contract beats an earlier one, with staff reports on both sides.
+    ([costs("2024-03-04-contract", 100, 1, "contract"), costs("2024-04-01-contract", 90, 3, "contract"), costs("2024-05-01-staff", 120, 2)],
+     "2024-04-01-contract"),
+])
+def test_which_document_wins_when_two_differ(docs, want):
+    """The same whatever order they were added in, and the other's word is kept too."""
+    right = next(d for _, d in docs if d["document"]["id"] == want)["says"]["equipment_events"][0]
+    for order in (docs, docs[::-1]):
+        rec, errors = store.assemble({"agency": {}}, order, [])
+        e = rec["equipment_events"][0]
+        assert errors == []
+        assert (e["amount"], e["said_by"]["amount"]["source"]) == (right["amount"], want)
+        assert e["equipment"][0]["quantity"] == right["equipment"][0]["quantity"]
+        assert {d["field"] for d in rec["differ"]} == {"amount", "acme-hawk-2 quantity"}
+        assert all(d["kept"]["source"] == want for d in rec["differ"][-2:])
+
+
+BY = {"date": "2025-08-29", "date_basis": "by", "not_before": "2024-10-28"}
+
+
+@pytest.mark.parametrize("staff,kind,other,want,differ", [
+    # The contract has the day itself, so nothing is left of "by".
+    (BY, "contract", {"date": "2025-02-14"}, {"date": "2025-02-14"}, 0),
+    (BY, "contract", {"date": "2025-02-14", "date_basis": "actual"}, {"date": "2025-02-14", "date_basis": "actual"}, 0),
+    # A later report that gives only the year doesn't undo the day we had.
+    ({"date": "2025-02-14"}, "staff_report", {"date": "2025", "date_basis": "about"}, {"date": "2025-02-14"}, 0),
+    # Both can't be right: the later one wins, and the check says so.
+    ({"date": "2025-02-14"}, "staff_report", {"date": "2025-03-14"}, {"date": "2025-03-14"}, 1),
+    # An earlier "by" still can't be before what the first one showed.
+    (BY, "staff_report", {"date": "2025-06", "date_basis": "by"}, {**BY, "date": "2025-06"}, 1),
+])
+def test_two_documents_on_the_day_of_one_event(staff, kind, other, want, differ):
+    """The day and how exact it is go together, whatever order the documents were added in."""
+    docs = [doc("2025-09-15-staff", "staff_report", **staff), doc("2026-03-01-other", kind, **other)]
+    for order in (docs, docs[::-1]):
+        rec, errors = store.assemble({"agency": {}}, order, [])
+        e = rec["equipment_events"][0]
+        assert errors == [] and {k: e[k] for k in BY if k in e} == want and BY.keys() & e["said_by"].keys() == want.keys()
+        assert len(rec.get("differ", [])) == differ
+
+
+def test_a_record_and_a_claim():
+    """A contract or a flight log is a record of what it says. What the agency says about it is a claim."""
+    basis = lambda *docs: store.assemble({"agency": {}}, list(docs), [])[0]["equipment_events"][0]["basis"]
+    staff, contract = costs("2024-03-04-staff", 100, 1), costs("2024-04-01-contract", 100, 1, "contract")
+    assert (basis(staff), basis(contract), basis(staff, contract)) == ("claim", "record", "record")
+    # A staff report with the contract attached, which a person has to say.
+    assert basis(doc("2024-03-04-staff", "staff_report", basis="record")) == "record"
+    assert fnd.RECORD_KINDS | fnd.VOTE_RECORDS <= set(store.load_rubric()["evidence_kinds"])
+    # A total is only as good as its weakest part.
+    assert fnd.resting([{"basis": "record"}, {"basis": "claim"}]) == {"basis": "claim"}
+    # For a vote, the minutes are the record.
+    assert (fnd.basis_of(["minutes"], "approval_events"), fnd.basis_of(["minutes"])) == ("record", "claim")
+
+
+def page(day, outcome, **more):
+    """A capture of the agency's page, and what someone read on it."""
+    name = f"{day}-page"
+    return f"{name}.json", {"schema": "ab481-document/1", "document": {"id": name, "kind": "web_capture", "title": name, "date": day},
+                            "readings": [{"element": "complaint_channel_published", "outcome": outcome, "checked": "2026-12-01", **more}]}
+
+
+def test_the_latest_document_wins_whatever_order_they_come_in():
+    """An older document that turns up slots in behind the newer ones."""
+    def now(*docs):
+        rec, errors = store.assemble({"agency": {}}, list(docs), [])
+        assert errors == []
+        return [(r["outcome"], r["read_in"]) for r in rec["results"]]
+    a, b, c = page("2023-05-01", "met"), page("2025-01-10", "partial"), page("2026-02-01", "not_met")
+    assert now(a) == [("met", "2023-05-01-page")]
+    assert now(c, a) == now(a, b, c) == now(c, b, a) == [("not_met", "2026-02-01-page")]
+    assert now(b, a) == [("partial", "2025-01-10-page")]
+
+
+def test_words_for_a_line_need_that_fact(tree):
+    """Evidence that names a line is shown there, so the finding has to have that fact."""
+    edit(tree, f"{CITY}/{ORDINANCE}", lambda f: f["readings"][0].setdefault("evidence", []).append({"page": 1, "line": "Z"}))
+    assert any("evidence for Z" in e for e in run(tree))
+
+
+def test_a_reading_cites_its_own_document():
+    rec, _ = store.assemble({"agency": {}}, [page("2023-05-01", "met"), page("2025-01-10", "met", evidence=[
+        {"quote": "Call us"}, {"source": "2023-05-01-page", "page": 2}])], [])
+    assert rec["results"][0]["evidence"] == [{"source": "2025-01-10-page", "quote": "Call us"}, {"source": "2023-05-01-page", "page": 2}]
+    assert rec["readings"][0]["evidence"] == [{"source": "2023-05-01-page"}]
+
+
+def policy(day, version, *models, says=None, **more):
+    """A policy the Council approved that day, listing models, with what someone read in it on each."""
+    name = f"{day}-policy"
+    return f"{name}.json", {
+        "schema": "ab481-document/1", "document": {"id": name, "kind": "policy", "title": name, "date": day},
+        "readings": [{"element": "policy_training", "subject": {"type": m}, "outcome": o, "checked": "2026-12-01"} for m, o in (says or {}).items()],
+        "says": {"policy_versions": [{"id": version, "stage": "adopted", "equipment_listed": [{"as_written": m, "type": m} for m in models], **more}],
+                 "approval_events": [{"id": f"ok-{version}", "adopted": day, "policy_version": version, "instrument": "ordinance"}]}}
+
+
+def test_a_new_policy_ends_what_was_read_in_the_last_one():
+    """What the 2022 policy said on training isn't shown as what the 2024 one says. It's unchecked until someone reads that."""
+    old = policy("2022-05-02", "p1", "hawk", "nest", says={"hawk": "met", "nest": "met"})
+    unread = policy("2024-05-06", "p2", "hawk", supersedes="p1")
+    read = policy("2024-05-06", "p2", "hawk", supersedes="p1", says={"hawk": "not_met"})
+
+    def now(*docs):
+        rec, errors = store.assemble({"agency": {}}, list(docs), [])
+        assert errors == []
+        return {r["subject"]["type"]: (r["outcome"], r["read_in"][:4]) for r in rec["results"]}, fnd.latest(rec, rec["readings"])[1]
+    assert now(old) == ({"hawk": ("met", "2022"), "nest": ("met", "2022")}, [])
+    # The nest isn't on the new list, so the old policy is the last word on it.
+    got, left = now(old, unread)
+    assert got == {"nest": ("met", "2022")}
+    assert left == ["policy_training hawk: the policy approved 5/6/2024 lists the hawk, and was last read for this in 2022-05-02-policy"]
+    assert now(read, old) == ({"hawk": ("not_met", "2024"), "nest": ("met", "2022")}, [])
+
+
+def test_nothing_in_the_store_is_waiting_to_be_read_again():
+    """A newer document has passed something a person read. Read the newer one for the same points."""
+    assert store.to_read() == []
 
 
 def test_every_document_leads_to_its_file():
