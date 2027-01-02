@@ -1003,8 +1003,11 @@
       const met = rs.find((r) => r.outcome === "met" || (el.tier === "flag" && r.outcome === "not_met")) || rs[0];
       lines.push(`<p>${chip(unlisted ? ["yellow", "~", "Only for the models it lists"] : lawWord(el, met && met.outcome))}</p>${met && met.outcome === "not_applicable" ? rowsTable(met) : ""}`);
     }
-    const planned = rs.filter((r) => r.outcome === "only_planned").map((r) => A.model_names[r.subject.type]);
-    if (planned.length && lines.length) lines.push(`<p>${chip(OUTCOME.only_planned)} <strong>${esc(list(planned))}.</strong> Not on the approved list either, but our records only show that ${esc(who())} wants ${planned.length === 1 ? "it" : "them"}.</p>`);
+    const planned = rs.filter((r) => r.outcome === "only_planned"), off = planned.filter((r) => r.facts.only_wanted === "canceled");
+    for (const some of lines.length ? [planned.filter((r) => !off.includes(r)), off] : []) {
+      const it = some.length === 1 ? "it" : "them", why = some === off ? `${who()} ordered ${it} and the order was canceled, and our records don't show that it has any` : `our records only show that ${who()} wants ${it}`;
+      if (some.length) lines.push(`<p>${chip(OUTCOME.only_planned)} <strong>${esc(list(some.map((r) => A.model_names[r.subject.type])))}.</strong> Not on the approved list either, but ${esc(why)}.</p>`);
+    }
     if (out.length) lines.push(`<p>${last === lawWord(el, "not_met")[2] ? "" : `${chip(lawWord(el, "not_met"))} `}<strong>${esc(list(out))}.</strong> Not in the approved policy at all.</p>`);
     const extra = bad.length ? lawExtra(id) : "";
     const answer = tallyText(el, A.checks[id] || NONE), law = bad.some((r) => (r.rows || []).some((x) => SAYS_LAW.includes(x.label)));

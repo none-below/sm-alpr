@@ -155,7 +155,7 @@ def approved_model(f: dict, names: Names) -> tuple[list[dict], list[str]]:
         rows.append(_row(label, f"none on file, and the {names.body}'s records haven't been fully searched", "unclear"))
     elif f["listed"] == "no":
         rows.append(_row(label, "no", None if f.get("only_wanted") else False))
-        gaps += [] if f.get("only_wanted") else ["not on an approved list"]
+        gaps += [] if f.get("only_wanted") else ["there was a vote to buy, but the policy wasn't changed" if (f.get("vote") or {}).get("to") == "buy" else "not on an approved list"]
     else:
         rows.append(_row(label, f"since {link('policy', f['on'])}", True))
     if f.get("owner"):

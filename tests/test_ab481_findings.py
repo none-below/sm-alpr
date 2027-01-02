@@ -913,6 +913,7 @@ def test_a_model_only_a_vote_to_buy_names_is_approved_the_wrong_way():
     b = c["policy_approved", "b"]
     assert b["outcome"] == "incorrect" and "Vote to buy, 5/2/2023: by resolution." in shown(b) and "didn't add this model to the policy" in shown(b)
     assert all(c[el, "b"]["outcome"] == "not_met" for el in PER_MODEL) and not disagrees(b)
+    assert b["gaps"] == ["there was a vote to buy, but the policy wasn't changed"]
     assert {"source": "contract", "page": 3} in b["evidence"]
     # The vote isn't a policy, so it isn't on the approved list and isn't scored as one.
     assert list(fnd.approvals(bought())) == ["a"]
