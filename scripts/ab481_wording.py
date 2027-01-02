@@ -154,8 +154,8 @@ def approved_model(f: dict, names: Names) -> tuple[list[dict], list[str]]:
     elif f["listed"] == "unsearched":
         rows.append(_row(label, f"none on file, and the {names.body}'s records haven't been fully searched", "unclear"))
     elif f["listed"] == "no":
-        rows.append(_row(label, "no", False))
-        gaps.append("not on an approved list")
+        rows.append(_row(label, "no", None if f.get("only_wanted") else False))
+        gaps += [] if f.get("only_wanted") else ["not on an approved list"]
     else:
         rows.append(_row(label, f"since {link('policy', f['on'])}", True))
     if f.get("owner"):
@@ -167,17 +167,16 @@ def approved_model(f: dict, names: Names) -> tuple[list[dict], list[str]]:
             rows.append(_row(link("vote", v["on"], f"Vote to buy, {us_date(v['on'])}", "buy"), f"by {v['instrument'].replace('_', ' ')}. The staff report said this law covers the "
                              "purchase. The vote didn't change the policy.", "unclear"))
         elif v["to"] == "keep_using":
-            rows.append(_row(link("vote", v["on"], f"Vote on the yearly report, {us_date(v['on'])}", "report"), "that report lists this equipment, and the vote let the agency keep using its equipment", "unclear"))
+            rows.append(_row(link("vote", v["on"], f"Vote on the yearly report, {us_date(v['on'])}", "report"), f"the {names.body} had a yearly report that lists this equipment, and voted to let the agency keep using its equipment", "unclear"))
         else:
-            rows.append(_row(link("vote", v["on"], f"Vote to renew, {us_date(v['on'])}", "renewal"), "the yearly report before it lists this equipment. We found no vote to add it.", "unclear"))
+            rows.append(_row(link("vote", v["on"], f"Vote to renew, {us_date(v['on'])}", "renewal"), f"the {names.body} had a yearly report that lists this equipment when it voted. We found no vote to add it.", "unclear"))
         if "had" in v:
             rows.append(_row("Listed there as", f"equipment {v.get('owner', 'the agency')} {'already had' if v['had'] else 'wanted to buy'}"))
     if "list" in f:
         rows.append(_row("The approved lists have" if f.get("lists_changed") else "The approved list has", all_of(f["list"], names) if f["list"] else
                          f"no model named, only {series(f['unnamed'])}" if f.get("unnamed") else "no equipment that we found"))
     if f.get("only_wanted"):
-        rows.append(_row("Our records", "only show plans to buy"))
-        gaps.append("our records only show plans to buy")
+        rows.append(_row("Our records", "only show that the agency wants it, not that it has it or ordered it. Approval has to come first."))
     if f.get("as_written"):
         rows.append(_row("Named only as", f"“{f['as_written']}”, with no model number"))
     return rows, gaps
@@ -253,6 +252,15 @@ def bought_after(f: dict, names: Names) -> tuple[list[dict], list[str]]:
         gaps.append("not on the approved list by then")
     if "policy" in f:
         rows.insert(0, policy_then(f["policy"], names))
+    if q := f.get("quoted"):
+        said = {x: [m for m, s in q["models"].items() if s == x] for x in ("none", "unsure")}
+        which = "" if len(said["none"]) == len(q["models"]) > 1 else f" for the {all_of(said['none'], names, 'or the')}"
+        rows.append({**_row(f"Its price quote, {us_date(q['on'])}", f"no approval then{which or ' for any model in it'}" if said["none"] else
+                            f"we can't tell if the {all_of(said['unsure'], names, 'or the')} had been approved" if said["unsure"] else "came after the approval",
+                            False if said["none"] else "unclear" if said["unsure"] else True), "cites": [q["cite"]], "step": "quote"})
+        if said["none"]:
+            rows.append({**_row("The rule covers", COUNTS_AS["quote"]), "step": "why"})
+            gaps += [] if any(g.startswith("no approval") for g in gaps) else [f"no approval of the {all_of(said['none'], names, 'or the')} yet when it got a price quote"]
     if "priced" in f:
         rows.insert(0, _row("What the quote was for", series(f"{f'{n} ' if n else ''}{names.model(m)}" for m, n in f["priced"].items())))
     if any(x.get("ok") is not True for x in rows) and f["kind"] in COUNTS_AS:
@@ -359,7 +367,7 @@ def counts(f: dict, names: Names) -> tuple[list[dict], list[str]]:
         for c in group:
             rows += _beside(c, names)
             if c["differs"]:
-                gaps.append(f"{of + ' ' if of else ''}count differs from {A_DOCUMENT.get(c.get('kind'), 'another record') if c['against'] == 'record' else AGAINST[c['against']]}")
+                gaps.append(f"{'how many times it used ' + of if of else 'count'} differs from {A_DOCUMENT.get(c.get('kind'), 'another record') if c['against'] == 'record' else AGAINST[c['against']]}")
     others, several = f.get("owners", []), len(f.get("owners", [])) > 1
     if several:  # the page has a table of its own for these
         off = [o for o in others if any(o["differs"].values())]
@@ -763,6 +771,8 @@ def community_meeting(f: dict, names: Names) -> tuple[list[dict], list[str]]:
     elif f.get("not_by"):
         rows.append(_row("Report public", f"not yet on {link('copy', f['not_by'])}", False))
         gaps.append("held before the public could read the report")
+    elif not public and (said := f.get("said_public")):
+        rows.append({**_row("Report public", f"at least {said['days']} days before the meeting, the agency says. We have no saved copy from then.", "unclear"), "cites": [said["cite"]]})
     elif not public:
         rows.append(_row("Report public", "we don't know when", None if f["kind"] == "council" and not f["consent"] else "unclear"))
     elif public["days"] < 0:
@@ -774,6 +784,8 @@ def community_meeting(f: dict, names: Names) -> tuple[list[dict], list[str]]:
     if sent:
         rows.append(_row(f"Went to the {names.body}", f"{link('vote', sent['on'], of='report')}, {off(sent['days']) + ' the meeting' if sent['days'] else 'the same day'}",
                          "unclear" if sent["days"] > 30 and not gaps and public and public.get("days", 0) >= 0 else None))
+    if (said := f.get("said_public")) and public:
+        rows.append({**_row("Public before that, it says", f"at least {said['days']} days before the meeting"), "cites": [said["cite"]]})
     if "announced" in f:
         if f["announced"]:
             on = f"on {series(CHANNEL[x] for x in f['announced'])}{', in ' + series(f['languages']) if f.get('languages') else ''}"
@@ -1009,7 +1021,7 @@ def fact_errors(element: str, facts: dict) -> list[str]:
 
 def disagrees(r: dict) -> str:
     """Why a finding's status doesn't fit its table, or "". Yes has no gap, partly has some of each, no and
-    incorrectly have only gaps, and unclear has something unsettled. A flag that is raised has the gap."""
+    done incorrectly have only gaps, and unclear has something unsettled. A flag that is raised has the gap."""
     has = {ok: any(x.get("ok") == ok and "ok" in x for x in r.get("rows", [])) for ok in (True, False, "unclear")}
     right, wrong, unclear, gaps = has[True], has[False], has["unclear"], bool(r.get("gaps"))
     o = {"met": "raised", "not_met": "clear"}.get(r["outcome"], r["outcome"]) if r["element"] in FLAGS else r["outcome"]

@@ -119,6 +119,10 @@
             "says": "in an emergency, the agency can get, borrow or use equipment the policy doesn't list. That's up to the chief, not the {body}.",
             "ok": false, "gap": "skips the {body}'s approval in an emergency"
           },
+          "every_rule": {
+            "says": "in an emergency, the agency can get, borrow or use equipment without following the local law or the rest of the policy. That's up to the chief, not the {body}.",
+            "ok": false, "gap": "skips the {body}'s approval in an emergency"
+          },
           "no": {"says": "makes no exception for emergencies", "ok": true}
         }
       },
@@ -261,11 +265,10 @@
         "no_policy": {"says": "nothing about past use. It said there had been no policy."}
       }},
       "support": {"label": "What the staff report says", "values": {
-        "one_sentence": {"says": "one sentence that it followed the rules, with no review named", "ok": false, "gap": "shows no review of past use"},
         "nothing": {"says": "nothing about how the equipment had been used", "ok": false, "gap": "shows no review of past use"},
         "what_would_happen": {"says": "what would have happened if a use had broken policy, with no review named", "ok": false, "gap": "shows no review of past use"},
         "no_use": {"says": "none was used that year", "ok": true},
-        "all_complied": {"says": "every use followed the rules", "ok": true},
+        "all_complied": {"says": "every use followed the rules, with no review named"},
         "each_flight": {"says": "every use followed the rules, and it describes each flight", "ok": true}
       }},
       "report": {"label": "The report before it", "values": {

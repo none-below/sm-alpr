@@ -108,11 +108,11 @@ def test_a_found_quote_updates_the_whole_page(tmp_path):
     new = {fnd.result_key(r): r for r in after["results"]}
     old = {fnd.result_key(r): r for r in before["results"]}
     assert set(old) <= set(new)
-    assert {k[0] for k in set(new) - set(old)} == {"policy_approved", "acquisition_after_approval", *PER_MODEL}
-    for key in (("policy_approved", None, None, "acme-nest"), ("acquisition_after_approval", "quote-q9", None, None)):
-        assert new[key]["outcome"] == "not_met"
+    assert {k[0] for k in set(new) - set(old)} == {"policy_approved", "acquisition_after_approval"}
+    for key, want in ((("policy_approved", None, None, "acme-nest"), "only_planned"), (("acquisition_after_approval", "quote-q9", None, None), "not_met")):
+        assert new[key]["outcome"] == want
         assert qid in [c["source"] for c in new[key]["evidence"]]
-    assert after["checks"]["policy_approved"]["tally"] == {"met": 1, "not_met": 2}
+    assert after["checks"]["policy_approved"]["tally"] == {"met": 1, "not_met": 1, "only_planned": 1}
     # The sections that used it say so, and the ones that didn't are untouched.
     assert {k for k, ids in after["sections"].items() if qid in ids} == {"checks", "models", "all"}
     for k in ("drones", "years", "policy", "meetings", "flights", "searches"):
@@ -590,6 +590,37 @@ def test_a_quote_says_what_it_was_for_and_that_calling_it_a_proposal_is_our_read
     assert "quot" not in law and "Soliciting or responding to a proposal" in law
 
 
+@pytest.mark.parametrize("quoted,ordered,model,want,says", [
+    ("2022-06-01", "2022-07-01", "a", "met", "came after the approval"),
+    ("2022-03-01", "2022-07-01", "a", "partial", "no approval then for the Acme A"),   # approved 5/2/2022, between the two
+    ("2022-03-01", "2022-04-01", "a", "not_met", "no approval then for the Acme A"),
+    ("2022-06-01", "2022-07-01", "b", "not_met", "no approval then for the Acme B"),
+    ("2021-12-01", "2022-07-01", "a", "met", None),                                    # the law wasn't in force yet
+])
+def test_an_order_and_its_price_quote_are_one_case(quoted, ordered, model, want, says):
+    order = {**event(ordered, line(model)), "quoted": {"date": quoted, "source": "invoice", "page": 3}}
+    c = calc(record([order]))
+    assert len([k for k in c if k[0] == "acquisition_after_approval"]) == 1
+    r = c["acquisition_after_approval", "buy"]
+    row = next((x for x in r["rows"] if x["label"].startswith("Its price quote")), None)
+    assert (r["outcome"], row and row["says"]) == (want, says)
+    if want == "partial":
+        assert r["gaps"] == ["no approval of the Acme A yet when it got a price quote"]
+    if says:
+        assert row["cites"] == [{"source": "invoice", "page": 3}]
+
+
+def test_a_delivery_is_one_case_with_its_order():
+    came = event("2023-06-01", line("b"), kind="delivery", eid="came")
+    judged = lambda *events: {k[1] for k in calc(record(events)) if k[0] == "acquisition_after_approval"}
+    assert judged(came) == {"came"}
+    assert judged(event("2023-02-01", line("b")), came) == {"buy"}
+    assert judged(event("2023-02-01", line("b")), {**came, "equipment": [line(None)]}) == {"buy"}  # it doesn't say what came
+    # Another model, an order placed later, one that was called off and one from before the law don't explain it.
+    for other in (event("2023-02-01", line("c")), event("2023-08-01", line("b")), {**event("2023-02-01", line("b")), "canceled": True}, event("2021-02-01", line("b"))):
+        assert "came" in judged(other, came), other
+
+
 SWAT_ROW = line(None, owner=SWAT)
 
 
@@ -637,6 +668,34 @@ def test_report_sent_before_the_meeting():
                                   "said_by": {"sent": said}, "sources": [{"source": "invoice"}]}])
     got = calc(rec)["report_on_time", "r"]
     assert (got["facts"]["days"], got["outcome"], got["evidence"]) == (353, "met", [said])
+
+
+def test_a_report_sent_early_answers_for_plans_from_that_day():
+    """The day it was sent counts everywhere, so two tables on one page can't give two days. What the report has to list is still
+    what was approved when the body took it up: it can drop a model at that meeting."""
+    early = {"submitted": {"meeting": "m"}, "sent": "2023-04-20", "said_by": {"sent": {"source": "invoice", "page": 3}}}
+    at = {"meetings": [{"id": "m", "date": "2023-08-28", "body": "City Council", "type": "regular"}]}
+    r = {**count_report(2022, line("a", 1), seeking=[{"n": 0, "source": "report-2022"}]), **early}
+    rec = record([event("2024-06-01", line("c", 2))], annual_reports=[r], **at)
+    assert outcome(rec, "report_quantity_sought", "r2022") == "met"  # bought more than a year after it was sent, and less than one after the meeting
+    assert "Went to the City Council: 4/20/2023" in shown(calc({**rec, "equipment_events": [event("2023-10-01", line("c", 2))]})["report_quantity_sought", "r2022"])
+    dropped = {**lists([line("a"), line("b")], [line("a")]), **at, "annual_reports": [{**r, "sent": "2023-04-20"}]}
+    dropped["meetings"] = [*at["meetings"], *dropped.get("meetings", [])]
+    assert outcome(dropped, "report_each_model", "r2022") == "met"
+
+
+def test_public_before_the_meeting_by_the_agency_s_word():
+    """A report the agency says was public "at least 30 days" before, with no day: shown as its word, and it settles nothing."""
+    said = {"days": 30, "source": "staff", "page": 20, "quote": "at least 30 days prior to this meeting"}
+    def rows(**more):
+        m = {"id": "m", "date": "2024-03-04", "body": "City Council", "type": "regular", "items": [{"item": "3", "title": "x", "sources": []}], "sources": []}
+        r = {"id": "r", "year": 2023, "submitted": {"meeting": "m", "item": "3"}, "community_meeting": "m", "public_before": said, "sources": [{"source": "invoice"}], **more}
+        got = calc(record(meetings=[m], annual_reports=[r]))["community_meeting", "r"]
+        return got["outcome"], {x["label"]: (x["says"], x.get("cites", [{}])[0].get("page")) for x in got["rows"]}
+    outcome_, table_ = rows()
+    assert outcome_ == "met" and table_["Report public"] == ("at least 30 days before the meeting, the agency says. We have no saved copy from then.", 20)
+    _, table_ = rows(released="2024-02-20", said_by={"released": {"source": "invoice"}})
+    assert table_["Report public"][0] == "2/20/2024, 13 days before the meeting" and table_["Public before that, it says"] == ("at least 30 days before the meeting", 20)
 
 
 @pytest.mark.parametrize("instrument,want", [("ordinance", "met"), ("urgency_ordinance", "met"), ("resolution", "incorrect"), ("unknown", "indeterminate")])
@@ -774,10 +833,29 @@ def test_buying_a_model_only_a_renewal_names(on, want):
 def test_a_model_the_agency_only_wants_says_so():
     count = {"id": "plan", "date": "2023-02-01", "says": "plans", "covers": "part", "equipment": [line("b")],
              "sources": [{"source": "invoice"}]}
-    says = "Our records: only show plans to buy"
-    assert says in shown(calc(record(equipment_counts=[count]))["policy_approved", "b"])
-    both = record([event("2023-03-01", line("b"))], equipment_counts=[count])
-    assert says not in shown(calc(both)["policy_approved", "b"])
+    says = "Our records: only show that the agency wants it"
+    c = calc(record(equipment_counts=[count]))
+    assert c["policy_approved", "b"]["outcome"] == "only_planned" and says in shown(c["policy_approved", "b"])
+    # It isn't scored on what the policy leaves out about it, and it doesn't count with the rest.
+    assert not [el for el in PER_MODEL if (el, "b") in c]
+    assert rep.color({"met": 2, "only_planned": 3}) == "green" and rep.color({"only_planned": 3}) == "grey"
+    # A price quote is a step that needs approval, and still not a drone in hand.
+    c = calc(record([event("2023-03-01", line("b"), kind="quote")]))
+    assert (c["policy_approved", "b"]["outcome"], c["acquisition_after_approval", "buy"]["outcome"]) == ("only_planned", "not_met")
+    c = calc(record([event("2023-03-01", line("b"))], equipment_counts=[count]))
+    assert c["policy_approved", "b"]["outcome"] == "not_met" and says not in shown(c["policy_approved", "b"])
+    assert all(c[el, "b"]["outcome"] == "not_met" for el in PER_MODEL)
+
+
+def test_the_list_of_models_says_which_are_only_planned():
+    def planned(*lines, **more):
+        rec = record(equipment_counts=[{"id": "plan", "date": "2023-02-01", "says": "plans", "covers": "part", "equipment": list(lines), "sources": [{"source": "invoice"}]}], **more)
+        rec["results"] = fnd.calculate(rec, rubric=RUBRIC, catalog=CATALOG, grades={"look": {"level": "medium"}})
+        return {m["id"]: m.get("planned", False) for m in rep.models(rec, CATALOG)}
+    assert planned(line("b")) == {"a": False, "b": True}
+    # A line that could be either of two models gives neither an answer of its own, and still says it's only wanted.
+    assert planned(line(None, could_be=["b", "c"])) == {"a": False, "b": True, "c": True}
+    assert planned(line(None, could_be=["b", "c"]), events=[event("2023-03-01", line("c"))]) == {"a": False, "b": True, "c": False}
 
 
 def test_a_line_for_drones_it_wants_is_not_a_count_of_what_it_has():

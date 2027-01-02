@@ -105,6 +105,7 @@ WANTING = {"sought", "plans", "quote", "rfp", "2576a_request", "grant", "proposa
 # What a yearly search can show was missed (negatives.json, absence_elements).
 YEARLY_DUTY = {"renewal_vote", "renewal_per_type_determination", "report_on_time"}
 UNSETTLED = "unsettled"  # standing(): only a vote that may or may not have approved it (unsettled_votes)
+SETTLED = ("met", "not_met", "only_planned")  # answers on a model that say for sure whether it was approved
 THEIRS = "theirs"    # standing(): on the approved list, but as another agency's equipment
 
 
@@ -536,9 +537,10 @@ def calculate(rec: dict, *, rubric: dict, catalog: dict, grades: dict, peers: di
                 {"to": "keep_using" if v["keeps"] else "renew", "on": v["date"], "had": v["had"], **({"owner": v["owner"]} if v["owner"] else {})}
             add("policy_approved", {"type": m}, "partial", [*lists, v["cite"], v["vote"]], searches=looks, facts={**facts, "vote": vote})
         elif looks:
-            if ruled.get(m, "not_met") == "not_met":
+            if m in held and ruled.get(m, "not_met") == "not_met":
                 unlisted.append(m)
-            add("policy_approved", {"type": m}, "not_met", [*lists, first[m]["cite"]], searches=looks,
+            # One it only wants isn't approved either, but nothing has been bought without approval yet (decision only_planned).
+            add("policy_approved", {"type": m}, "not_met" if m in held else "only_planned", [*lists, first[m]["cite"]], searches=looks,
                 facts={**facts, **on_lists, **({} if m in held else {"only_wanted": True})})
         else:
             add("policy_approved", {"type": m}, "indeterminate", [*lists, first[m]["cite"]], facts=facts)
@@ -555,7 +557,7 @@ def calculate(rec: dict, *, rubric: dict, catalog: dict, grades: dict, peers: di
     # A policy describes each type (§ 7070(d)(1)), so it stops being the policy for what the agency has on the
     # day the agency gets a model it leaves out.
     votes, texts = adopted_events(rec), {p["id"]: p for p in rec.get("policy_versions", [])}
-    had = [s for s in seen if s["what"] in HELD and not s.get("owner") and len(s["models"]) == 1 and ruled.get(s["models"][0], "met") in ("met", "not_met")]
+    had = [s for s in seen if s["what"] in HELD and not s.get("owner") and len(s["models"]) == 1 and ruled.get(s["models"][0], "met") in SETTLED]
     for a, after in zip(votes, [*votes[1:], None]):
         until, text = after["adopted"] if after else date.max.isoformat(), texts.get(a.get("policy_version"))
         describes = {m for m, _ in policy_list(rec, a["adopted"])}
@@ -588,7 +590,7 @@ def calculate(rec: dict, *, rubric: dict, catalog: dict, grades: dict, peers: di
         """True: approved by `start`. False: not approved by `end`. UNSETTLED: only on one
         reading of a vote held by `start`. THEIRS: approved by `start` only as someone else's.
         None: can't tell. owner: whose it was, when the record says it wasn't the agency's."""
-        if m in ruled and ruled[m] not in ("met", "not_met"):
+        if m in ruled and ruled[m] not in SETTLED:
             return None
         a = by_owner.get((m, owner))
         if a and a["date"] <= first_day(start):
@@ -606,9 +608,11 @@ def calculate(rec: dict, *, rubric: dict, catalog: dict, grades: dict, peers: di
             return False
         return UNSETTLED if v["date"] <= first_day(start) else None
 
-    for e in rec.get("equipment_events", []):
-        if e["kind"] not in SEEKING or last_day(e["date"]) < LAW_IN_FORCE or e.get("equipment") == []:
-            continue  # an empty list: it brings no drones
+    # Each purchase is one case, from its price quote to its delivery. An empty list: it brings no drones.
+    steps = [e for e in rec.get("equipment_events", []) if e["kind"] in SEEKING and last_day(e["date"]) >= LAW_IN_FORCE and e.get("equipment") != []]
+    for e in steps:
+        if e["kind"] == "delivery" and any(may_bring(x, e) for x in steps):
+            continue  # its order is judged
         # A quote is only a proposal (decision quote_is_proposal), so a reader needs to see what it was for.
         numbers = {}  # one list for each model: it can be on two lines, and a number can be in words ("several")
         for ln in e.get("equipment", []) if e["kind"] == "quote" else []:
@@ -629,6 +633,11 @@ def calculate(rec: dict, *, rubric: dict, catalog: dict, grades: dict, peers: di
         ok = {m: standing(m, earliest(e), e["date"], "acquisition_after_approval", o) for m, o in mine.items()}
         old = {m: ok[m] for m in ok if ok[m] in (False, THEIRS)} if before_law else {}
         ok |= dict.fromkeys(old)
+        # A price quote is a step of its own (decision quote_is_proposal), so an order can come after the approval and its quote before.
+        offer, first_step = e.get("quoted"), {}
+        if offer and offer["date"] >= LAW_IN_FORCE:
+            first_step = {m: standing(m, offer["date"], offer["date"], "acquisition_after_approval", o) for m, o in mine.items()}
+            offer = {"on": offer["date"], "outcome": combine(first_step.values()), "models": {m: "approved" if s is True else "none" if s is False else "unsure" for m, s in first_step.items()}, "cite": plain(offer)}
 
         def approval(m):
             """How the approval of a model stood when this happened."""
@@ -651,11 +660,11 @@ def calculate(rec: dict, *, rubric: dict, catalog: dict, grades: dict, peers: di
             return {"approval": "approved" if ok[m] else "unsure", "on": a["date"]}
 
         never = [m for m in mine if m not in approved]
-        add("acquisition_after_approval", {"id": e["id"]}, combine(ok.values()),
-            [*e["sources"], *[approved[m]["cite"] for m in mine if m in approved], *(lists if never else []),
+        add("acquisition_after_approval", {"id": e["id"]}, combine([*ok.values(), *first_step.values()]),
+            [*e["sources"], *([offer["cite"]] if first_step else []), *[approved[m]["cite"] for m in mine if m in approved], *(lists if never else []),
              *[unsettled[m]["vote"] for m in mine if ok[m] == UNSETTLED]],
             searches=looks if never or THEIRS in ok.values() else [], facts={"kind": e["kind"], **resting([e]), **rough(e), "policy": policy_on(rec, earliest(e), e["date"]), "models": {m: approval(m) for m in mine},
-                                                                                        **({"priced": priced} if priced else {})})
+                                                                                        **({"priced": priced} if priced else {}), **({"quoted": offer} if first_step else {})})
 
     # Flights by a model nobody had approved. Whether an approved model's flights kept
     # to the approved uses takes reading, so those get no finding here.
@@ -946,6 +955,8 @@ def held_meeting(r: dict, rec: dict, looks: list[str]) -> tuple[str, dict, list[
     # A commission took up nothing else; the governing body's item is the report's own.
     heard = at["item"] if kind == "council" else m["items"][0]["item"] if m.get("items") else None
     cites = [*r.get("community_meeting_said", []), *m.get("notice", []), *(minutes_of(rec, m, heard) if kind != "own" else [])]
+    if said := r.get("public_before"):  # the agency's word, with no day
+        facts["said_public"] = {"days": said["days"], "cite": plain(said)}
     if public:
         facts["public"] = {**public[0], "days": days(public[0]["on"], on)}
         cites.append(public[1])
@@ -1109,6 +1120,12 @@ def own_report_of(owner: str, on: str, peers: dict) -> dict | None:
     peer = peers.get(owner)
     last = next((x for x in reversed(peer["reports"]) if x["date"] <= on), None) if peer else None
     return last and {**last, "cite": {**last["cite"], "source": peer_source(peer, last["cite"]["source"])}}
+
+
+def may_bring(order: dict, delivery: dict) -> bool:
+    """Whether a delivery can be of what an order on file was for."""
+    models = [{m for ln in e.get("equipment", []) for m in candidates(ln)} for e in (order, delivery)]
+    return order["kind"] in ORDERING | {"lease"} and not order.get("canceled") and earliest(order) <= last_day(delivery["date"]) and (not all(models) or bool(models[0] & models[1]))
 
 
 def orders(rec: dict, start: str, end: str) -> list[dict]:
@@ -1603,10 +1620,11 @@ def report_wants(r: dict, rec: dict, catalog: dict) -> tuple[str, dict, list[dic
     beyond: what shows that it wanted more, when the report names no model and that is more than it says: how many it then
       got, or the next report says it bought (next), or it told the body it wanted (asked), or it ordered.
     unsure: something here leaves the answer open."""
-    lines, on = [ln for ln in r.get("equipment_reported", []) if ln.get("quantity_sought") is not None], report_date(r, rec)
+    had_on = lambda x: received(x, rec) or x.get("released")  # the day the body had it, which can be before the meeting
+    lines, on = [ln for ln in r.get("equipment_reported", []) if ln.get("quantity_sought") is not None], had_on(r)
     if not on or not (lines or "seeking" in r):
         return None
-    newer = [(d, x) for x in rec["annual_reports"] if x["year"] > r["year"] and (d := report_date(x, rec))]
+    newer = [(d, x) for x in rec["annual_reports"] if x["year"] > r["year"] and (d := had_on(x))]
     late, by = any(d <= on for d, _ in newer), year_after(on).isoformat()
     until = min([by, *(d for d, _ in newer if d > on)])
     told = [(says_it_wants(x, catalog), x) for d, x in newer if d == until]  # what it says about plans by then
@@ -1631,7 +1649,7 @@ def report_wants(r: dict, rec: dict, catalog: dict) -> tuple[str, dict, list[dic
 
     def in_list(s):
         """Whether the report's list can have a step's drones in it. They have to be new there since the last report from before that step."""
-        older = [x for x in rec["annual_reports"] if x["year"] < r["year"] and "equipment_reported" in x and (report_date(x, rec) or "9999") < s["start"]]
+        older = [x for x in rec["annual_reports"] if x["year"] < r["year"] and "equipment_reported" in x and (had_on(x) or "9999") < s["start"]]
         had = listed(max(older, key=lambda x: x["year"])) if older else Counter()
         return within(s, {m: n if had[m] == no_number else n - had[m] for m, n in has.items()})
 
@@ -1689,7 +1707,7 @@ def report_wants(r: dict, rec: dict, catalog: dict) -> tuple[str, dict, list[dic
             proof.append(("next", plain(later["bought"])))
         # A model there isn't new if this report or an older record has it, or a paper on file is for it. A trial that was over by then explains nothing.
         explained = known | set(has) | {m for a in after if a.get("counts") == "asked" for m in a["models"]} | \
-            {m for s in steps if s.get("counts") == "got" and s["start"] <= (report_date(later, rec) or end) and (s["kind"] not in TRIED or s["end"] >= on) for m in s["models"]} | \
+            {m for s in steps if s.get("counts") == "got" and s["start"] <= (had_on(later) or end) and (s["kind"] not in TRIED or s["end"] >= on) for m in s["models"]} | \
             {s["models"][0] for s in sightings(rec) if s["what"] in HELD - TRIED and s["matched"] and not s.get("owner") and last_day(s["date"]) < on}
         # If it says that none were bought in all the time since, a longer list is no sign of new drones. One of the two lists is wrong.
         grew = not (said == 0 and start <= on)
@@ -1703,7 +1721,7 @@ def report_wants(r: dict, rec: dict, catalog: dict) -> tuple[str, dict, list[dic
             proof.append(("next_more", cite_of(holds(later)[0], later["sources"])))
 
     # --- and since the report before it
-    last = max((d for x in rec["annual_reports"] if x["year"] < r["year"] and (d := report_date(x, rec)) and d < on), default=LAW_IN_FORCE)
+    last = max((d for x in rec["annual_reports"] if x["year"] < r["year"] and (d := had_on(x)) and d < on), default=LAW_IN_FORCE)
     since = [s for s in steps if last <= s["start"] and s["end"] < on] if none else []
     over = lambda s: any((bought(x) or x.get("action") == "voted_down") and s["start"] <= x["end"] and (not s["models"] or set(s["models"]) & set(x["models"])) for x in since)
     for key, found in (("earlier", [s for s in since if s.get("counts") in ("asked", None) and not over(s) and not in_list(s)]),
@@ -1755,9 +1773,10 @@ def timing(g: dict) -> dict:
 def owed_models(r: dict, rec: dict) -> dict[str, dict]:
     """Model -> its line on the approved list, for the models a report has to cover (decision
     report_each_approved_model): approved by the end of the time it covers, still on the list
-    when it reached the governing body, and not gotten rid of by then."""
+    when the governing body took it up, and not gotten rid of by then. (The body can have had the report
+    before that day, and drop a model from the list at the same meeting.)"""
     end = covers(r)[1]
-    on = max(end, received(r, rec) or r.get("released") or end)
+    on = max(end, report_date(r, rec) or end)
     now = {m for m, _ in policy_list(rec, on)}
     gone = {m for e in rec.get("equipment_events", []) if e["kind"] in ("disposal", "transfer_out") and earliest(e) <= on
             for ln in e.get("equipment", []) for m in candidates(ln)}

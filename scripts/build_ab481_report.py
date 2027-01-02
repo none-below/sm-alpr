@@ -61,7 +61,7 @@ LAW_IN_FORCE = fnd.LAW_IN_FORCE
 PAGE_CITES = ("§ 7071(a)(1)(C)",)  # cites the page makes that no rubric element has
 
 # policy_approved outcome -> how a unit of that model is drawn
-STATE = {"met": "approved", "not_met": "not_approved"}
+STATE = {"met": "approved", "not_met": "not_approved", "only_planned": "not_approved"}
 
 
 def approval_dates(rec: dict) -> dict[str, str]:
@@ -348,6 +348,7 @@ def models(rec: dict, catalog: dict) -> list[dict]:
 
     policy = [r for r in rec.get("results", []) if r["element"].startswith("policy_")
               and r["element"] != "policy_approved" and set(r.get("subject") or {}) == {"type"}]
+    planned = {r["subject"]["type"] for r in rec.get("results", []) if r["element"] == "policy_approved" and r["outcome"] == "only_planned"}
     out = []
     for m, rows in seen.items():
         rows.sort(key=lambda r: r["date"])
@@ -365,6 +366,8 @@ def models(rec: dict, catalog: dict) -> list[dict]:
             # Whose the approved list says it is, when it isn't the agency's own.
             **({"owner": listed[m]["owner"]} if m in listed and m not in own else {}),
             "assessed": m in states,
+            # It only wants it, as far as the records show. One from a line that could be either of two models has no answer of its own.
+            **({"planned": True} if m in planned or (state == "not_approved" and m not in states and all(r["what"] in fnd.WANTING for r in rows)) else {}),
             "first": rows[0], "last": last, "matched": any(r["matched"] for r in rows),
             "policy_met": sum(r["outcome"] == "met" for r in mine), "policy_checked": len(mine),
         })
@@ -385,13 +388,17 @@ def checks(rec: dict) -> dict[str, dict]:
         out[el] = {"tally": dict(tally), "color": color(tally)}
         if due := [r["facts"]["due"] for r in rec["results"] if r["element"] == el and r["outcome"] == "not_due"]:
             out[el]["due"] = min(due)
+    # One step that was only a price quote: the page says so, since nothing may have been bought.
+    steps = [r.get("facts", {}).get("kind") for r in rec.get("results", []) if r["element"] == "acquisition_after_approval"]
+    if steps == ["quote"]:
+        out["acquisition_after_approval"]["only"] = "quote"
     return out
 
 
 def color(tally: Counter) -> str:
     """One dot for a set of outcomes. Green: all met. Yellow: some met. With none met, grey if at
     least half are unsettled, a ring if at least half were done incorrectly, and red otherwise."""
-    n = sum(v for k, v in tally.items() if k not in ("not_applicable", "not_due"))
+    n = sum(v for k, v in tally.items() if k not in ("not_applicable", "not_due", "only_planned"))
     unsettled = tally.get("indeterminate", 0)
     some = tally.get("met", 0) + tally.get("partial", 0)
     if not some:
@@ -653,6 +660,8 @@ def tally(point: dict) -> dict:
     """The counts the list of agencies shows: the agency's own drones, and any other agencies' beside them."""
     pick = lambda p: {k: p[k] for k in ("total", "uncounted")}
     others = point.get("others") or []
+    if (rows := point.get("units")) and all(u.get("owner") for u in rows):  # none of them is its own
+        return {**dict.fromkeys(pick(point), 0), "others": [pick(point)]}
     return {**pick(point.get("own") or point), **({"others": [pick(o) for o in others]} if others else {})}
 
 

@@ -282,6 +282,10 @@ BREAKS = [
      lambda f: says(f, "equipment_events").update(date_basis="about"), "is a month or a year"),
     ("the earliest day with no latest one", "documents/2022-06-01-invoice-77.json",
      lambda f: says(f, "equipment_events").update(not_before="2022-05"), "goes with a date marked `by`"),
+    ("a price quote from after the order", "documents/2022-06-01-invoice-77.json",
+     lambda f: says(f, "equipment_events").update(quoted={"date": "2022-06-02", "page": 1}), "goes with an order and comes before it"),
+    ("a price quote on a price quote", "documents/2022-06-01-invoice-77.json",
+     lambda f: says(f, "equipment_events").update(kind="quote", quoted={"date": "2022-05-01", "page": 1}), "goes with an order and comes before it"),
     *[(f"{entry} at another body's meeting", f"documents/{meeting}.json", lambda f: f["meeting"].update(body="Council of Example City"),
        f"{entry}: {meeting} is a meeting of the Council of Example City, and the agency's governing body is the City Council")
       for entry, meeting in (("approval_event approve-2022", "2022-04-18-city-council"), ("renewal_event renew-2025", "2025-04-21-city-council"),

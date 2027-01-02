@@ -34,7 +34,7 @@ LAW = "AB 481, the California law on police drones and other military equipment,
 def next_due(rec: dict) -> list[dict]:
     """The next report, vote and public meeting, soonest first. Nothing before the first approval.
 
-    last and since are what the time is counted from, and likely is the day a year is up. posted: a newer report the agency put
+    last and since are what the time is counted from, and likely is the day a year after the last one came up at a meeting. posted: a newer report the agency put
     out that has no record of reaching the governing body, so it doesn't restart the year.
     partly: a later vote taken in place of the yearly one, and the next due date if it counts."""
     adopted = fnd.adopted_events(rec)
@@ -49,17 +49,17 @@ def next_due(rec: dict) -> list[dict]:
         out.append({"duty": duty, "due": due.isoformat(), "overdue": due.isoformat() < checked, **more})
 
     sent = [r for r in reports if fnd.received(r, rec)]
-    row = first
+    row, met = first, first["last"]
     if sent:
         r = sent[-1]
         said = (r.get("submitted") or {})
         row = {"last": fnd.received(r, rec), "since": "report", "cite": fnd.report_cite(r),
                "item": item_title(rec, said.get("meeting"), said.get("item"))}
+        met = fnd.report_date(r, rec)  # the agency can have sent it weeks before the meeting people can go to
     newer = [r for r in reports if r.get("released") and not fnd.received(r, rec) and (not sent or r["year"] > sent[-1]["year"])]
     if newer:
         row = {**row, "posted": {"date": newer[-1]["released"], "cite": fnd.report_cite(newer[-1])}}
-    year_up = fnd.year_after(row["last"])
-    add("report", year_up if row["since"] == "approval" else fnd.yearly_due(row["last"]), likely=year_up.isoformat(), **row)
+    add("report", fnd.year_after(row["last"]) if row["since"] == "approval" else fnd.yearly_due(row["last"]), likely=fnd.year_after(met).isoformat(), **row)
 
     votes = [{"last": a["adopted"], "since": "approval", "cite": approval_cite(a, rec)} for a in adopted]
     votes += [{"last": v["date"], "since": "renewal", "cite": fnd.plain(v["sources"][0]),

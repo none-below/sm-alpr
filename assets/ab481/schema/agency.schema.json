@@ -579,6 +579,13 @@
         "titled": {"type": "integer", "description": "The year in its title, when that isn't the year it covers."},
         "period": {"description": "The dates it covers, when it says so and they aren't a calendar year.", "type": "object", "additionalProperties": false, "required": ["from", "to"], "properties": {"from": {"$ref": "#/$defs/day"}, "to": {"$ref": "#/$defs/day"}}},
         "released": {"$ref": "#/$defs/day", "description": "First proven public release."},
+        "public_before": {
+          "description": "The agency says the report was public at least this many days before the meeting, and gives no day.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["days", "quote"],
+          "properties": {"days": {"type": "integer", "minimum": 1}, "source": {"$ref": "#/$defs/id"}, "page": {"type": ["string", "integer"]}, "quote": {"type": "string"}}
+        },
         "submitted": {
           "description": "Where it reached the governing body.",
           "type": "object",
@@ -698,6 +705,13 @@
             "page": {"type": ["string", "integer"]},
             "quote": {"type": "string"}
           }
+        },
+        "quoted": {
+          "description": "The price quote an order came from: the day it was issued, and where that is. The order and its quote are one case, and a quote nothing came of is an event of its own (kind quote).",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["date", "page"],
+          "properties": {"date": {"$ref": "#/$defs/day"}, "source": {"$ref": "#/$defs/id"}, "page": {"type": ["string", "integer"]}, "quote": {"type": "string"}}
         },
         "funding": {"type": "string"},
         "counterparty": {"type": "string", "description": "Donor, grantor, buyer or lender."},

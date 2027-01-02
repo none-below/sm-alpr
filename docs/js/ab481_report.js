@@ -42,6 +42,7 @@
     not_found: ["red", "–", "Not found"],
     indeterminate: ["grey", "?", "Unclear"],
     not_due: ["grey", "·", "Not due yet"],
+    only_planned: ["grey", "·", "Only planned"],
     not_applicable: ["grey", "·", "Doesn't apply"],
     not_assessed: ["grey", "·", "Not checked"],
   };
@@ -51,11 +52,11 @@
     not_met: ["green", "✓", "Not found"],
   };
   const NONE = { tally: {}, color: "grey" };
-  // Neither passed nor failed: the question doesn't apply, or the thing isn't due yet.
-  const ASIDE = ["not_applicable", "not_due"];
+  // Neither passed nor failed: the question doesn't apply, or the thing isn't due yet or hasn't been bought.
+  const ASIDE = ["not_applicable", "not_due", "only_planned"];
   const MARK = { green: "✓", yellow: "~", ring: "≠", red: "✕", grey: "?" };
   const NOUN = {
-    equipment_type: "models", acquisition_event: "purchases", approval_event: "approvals", policy_version: "versions",
+    equipment_type: "models", acquisition_event: "times", approval_event: "approvals", policy_version: "versions",
     annual_report: "reports", renewal_event: "years", deployment: "uses", agency: "",
   };
   const SRC_WORD = {
@@ -347,7 +348,8 @@
   // "Not due yet" is as of our last search. After the due date it only means nobody has looked since.
   const passed = (due) => due && due < iso(new Date());
   const stale = (o, r) => (r.outcome === "not_due" && passed((r.facts || {}).due) ? ["grey", "?", "Not checked since it came due"] : o);
-  function tallyText(el, tally, due) {
+  // check: one of A.checks. only: the kind of step, when there was just one and it wasn't a purchase.
+  function tallyText(el, { tally, due, only }) {
     const all = Object.values(tally).reduce((a, b) => a + b, 0);
     if (!all) return OUTCOME.not_assessed[2];
     if (tally.not_applicable === all) return OUTCOME.not_applicable[2];
@@ -357,13 +359,13 @@
       const votes = A && el.grain === "approval_event" ? A.approval_events.filter((a) => a.adopted) : [];
       const answer = Object.keys(tally).find((k) => !ASIDE.includes(k)), late = tally.not_due && passed(due);
       if (!answer && late) return "Not checked since it came due";
-      return outcomeOf(el, answer || Object.keys(tally)[0])[2] + (votes.length === 1 ? ` (${fmt(votes[0].adopted)} vote)` : "") + (late ? ` (${tally.not_due} not checked since it came due)` : "");
+      return outcomeOf(el, answer || Object.keys(tally)[0])[2] + (answer && tally.only_planned ? ` (${tally.only_planned} only planned)` : "") + (only === "quote" && answer !== "met" ? " (a price quote)" : "") + (votes.length === 1 ? ` (${fmt(votes[0].adopted)} vote)` : "") + (late ? ` (${tally.not_due} not checked since it came due)` : "");
     }
-    const extra = [["partial", "partly"], ["incorrect", "done incorrectly"], ["indeterminate", "unclear"], ["not_found", "not found"], ["not_due", passed(due) ? "not checked since it came due" : "not due yet"]]
+    const extra = [["partial", "partly"], ["incorrect", "done incorrectly"], ["indeterminate", "unclear"], ["not_found", "not found"], ["not_due", passed(due) ? "not checked since it came due" : "not due yet"], ["only_planned", "only planned"]]
       .filter(([k]) => tally[k]).map(([k, w]) => `${tally[k]} ${w}`);
+    if (extra.length && tally.not_met && el.tier !== "flag") extra.unshift(`${tally.not_met} no`);
     const word = el.tier === "flag" ? "found in " : "";
-    const trial = el.grain === "acquisition_event" && A && A.equipment_events.some((e) => e.kind === "trial");
-    return `${word}${tally.met || 0} of ${total} ${NOUN[el.grain] || "checks"}${trial ? " and trials" : ""}${extra.length ? ` (${extra.join(", ")})` : ""}`;
+    return `${word}${tally.met || 0} of ${total} ${NOUN[el.grain] || "checks"}${extra.length ? ` (${extra.join(", ")})` : ""}`;
   }
 
   function headlineSection() {
@@ -371,7 +373,7 @@
       const el = EL[id], h = A.checks[id] || NONE;
       const rule = `${explain(el)}\nThe law says: ${quoteLaw(el)} (Gov. Code ${el.cite})`;
       return `<tr data-tip="${esc(rule)}"><td style="width:24px">${dot([h.color, MARK[h.color]])}</td><td><a href="#el-${esc(el.id)}" aria-description="${esc(rule)}">${esc(el.label)}</a></td>
-        <td>${esc(tallyText(el, h.tally, h.due))}</td><td class="sub law">${lawLink(el.cite)}</td></tr>`;
+        <td>${esc(tallyText(el, h))}</td><td class="sub law">${lawLink(el.cite)}</td></tr>`;
     }).join("");
     return `<h2 id="checks">Did they follow the law's steps?</h2>
       <table><thead><tr><th></th><th>Question</th><th>What the records show</th><th class="law">Law</th></tr></thead><tbody>${rows}</tbody></table>
@@ -463,7 +465,7 @@
       const count = l.together ? `${l.together} <span class="sub">counted together with other models${l.owner ? `, all ${esc(l.owner)}'s` : ""}</span>`
         : `${esc(l.n == null ? "" : l.n)}${l.matched ? "" : ` <span class="sub">${m.matched ? "counted together with another model" : "exact version not given"}</span>`}`;
       return `<tr><td class="pic">${pic}</td><td><strong>${esc(m.name)}</strong>${m.kind === "dock" && !/dock/i.test(m.name) ? ' <span class="tag">dock</span>' : ""}</td>
-        <td>${res(word[m.state])}${m.owner ? `<div class="sub">belongs to ${esc(m.owner)}</div>` : ""}</td>
+        <td>${m.planned ? `${res(["grey", "·", "No"])}<div class="sub">only planned, as far as we know</div>` : res(word[m.state])}${m.owner ? `<div class="sub">belongs to ${esc(m.owner)}</div>` : ""}</td>
         <td>${cap(dated(m.first))}<div class="sub">${from(m.first)}</div></td>
         <td>${count}<div class="sub">${dated(l)}, ${from(l)}</div></td>
         <td class="num">${m.policy_checked ? `${m.policy_met} of ${m.policy_checked}` : ""}</td></tr>`;
@@ -628,11 +630,11 @@
   // Findings on yearly reports whose tables differ in one line that gives its year: one table, with
   // that line for each of them. null if they differ in any other way.
   function asOne(rs) {
-    const of = rs.map((r) => r.rows || []), first = of[0], key = (x) => JSON.stringify([x.says, x.links, x.cites]);
+    const of = rs.map((r) => r.rows || []), first = of[0], key = (x) => JSON.stringify([x.label, x.says, x.links, x.cites]);
     const years = rs.map((r) => (A.annual_reports.find((a) => a.id === (r.subject || {}).id) || {}).year);
-    if (rs.length < 2 || !years.every(Boolean) || of.some((t) => t.length !== first.length || t.some((x, i) => x.label !== first[i].label || x.ok !== first[i].ok))) return null;
+    if (rs.length < 2 || !years.every(Boolean) || of.some((t) => t.length !== first.length || t.some((x, i) => x.ok !== first[i].ok))) return null;
     const own = first.map((x, i) => i).filter((i) => of.some((t) => key(t[i]) !== key(first[i])));
-    if (own.length !== 1 || !of.every((t, n) => t[own[0]].says.includes(years[n]))) return null;
+    if (own.length !== 1 || !of.every((t, n) => `${t[own[0]].label} ${t[own[0]].says}`.includes(years[n]))) return null;
     return { ...rs[0], rows: first.flatMap((x, i) => (i === own[0] ? of.map((t) => t[i]) : [x])) };
   }
   // The document's own words for a line, each with its link, then the links that have none.
@@ -643,8 +645,8 @@
   }
   // Evidence for the finding as a whole. The rest is in the lines it's for.
   const general = (r) => (r.evidence || []).filter((c) => !(c.line && r.rows));
-  // Not on an approved list, but there was a vote that may have covered it: partly, on one reading.
-  const twoWays = (r) => ["policy_approved", "acquisition_after_approval"].includes(r.element) && r.outcome === "partial" && !(r.rows || []).some((x) => x.ok === true);
+  // Not on an approved list, but there was a vote that may have covered it: partly, on one reading. On neither if its price quote came before the vote.
+  const twoWays = (r) => ["policy_approved", "acquisition_after_approval"].includes(r.element) && r.outcome === "partial" && !(r.rows || []).some((x) => x.ok === true || (x.step && x.ok === false));
   // "Partly" says how many gaps there are, when they can be counted.
   const counted = (o, r) => (r.outcome === "partial" && r.gaps && !twoWays(r) ? [o[0], o[1], `${o[2]}, ${plural(r.gaps.length, "gap")}`] : o);
 
@@ -682,7 +684,7 @@
   }
 
   function elementBlock(el, rs) {
-    const { tally, color, due } = A.checks[el.id];
+    const { tally, color } = A.checks[el.id];
     // Subjects with the same outcome and reasoning read as one finding.
     const order = ["not_met", "not_found", "incorrect", "partial", "indeterminate", "met", ...ASIDE];
     const groups = new Map();
@@ -699,7 +701,7 @@
     const asked = Object.keys(tally).filter((k) => !ASIDE.includes(k));
     const outs = asked.length ? asked : Object.keys(tally);
     const mark = outs.length === 1 ? outcomeOf(el, outs[0]) : [color, MARK[color]];
-    return `<details class="el" id="el-${esc(el.id)}"><summary><span class="lbl">${esc(el.label)}</span><span class="sum">${esc(tallyText(el, tally, due))}</span>${dot(mark)}</summary>
+    return `<details class="el" id="el-${esc(el.id)}"><summary><span class="lbl">${esc(el.label)}</span><span class="sum">${esc(tallyText(el, A.checks[el.id]))}</span>${dot(mark)}</summary>
       <div class="in"><p>${esc(explain(el))} <span class="small">${lawLink(el.cite)}</span></p>${el.statute ? `<p class="statute">${esc(quoteLaw(el))}</p>` : ""}${found.map((g) => finding(el, g)).join("")}</div></details>`;
   }
 
@@ -863,8 +865,8 @@
   // The statute's words, and which of them each check is about, come from IDX.law_view
   // (scripts/ab481_law_view.py). The margin notes are the report's own findings.
   const LAW_WORD = {
-    met: ["green", "✓", "Followed"], partial: ["yellow", "~", "Partly followed"], incorrect: ["ring", "≠", "Incorrectly followed"], not_met: ["red", "✕", "Not followed"],
-    not_found: ["red", "–", "No record found"], indeterminate: ["grey", "?", "Can't tell"], not_due: OUTCOME.not_due, not_applicable: OUTCOME.not_applicable,
+    met: ["green", "✓", "Followed"], partial: ["yellow", "~", "Partly followed"], incorrect: OUTCOME.incorrect, not_met: ["red", "✕", "Not followed"],
+    not_found: ["red", "–", "No record found"], indeterminate: ["grey", "?", "Can't tell"], not_due: OUTCOME.not_due, not_applicable: OUTCOME.not_applicable, only_planned: OUTCOME.only_planned,
   };
   const LAW_FLAG = { met: ["yellow", "!", "Warning sign"], not_met: ["green", "✓", "No warning sign"], not_applicable: LAW_WORD.not_applicable };
   // On whether a model was approved, "partial" means a vote that can be read either way.
@@ -882,6 +884,9 @@
   function lawResults(id, kinds) {
     const event = (r) => A.equipment_events.find((e) => e.id === (r.subject || {}).id) || {};
     const rs = A.results.filter((r) => r.element === id && (!kinds || kinds.includes(event(r).kind)));
+    // An order's price quote is a step of its own, so the words about proposals get that part of the finding.
+    if (kinds && kinds.includes("quote")) rs.push(...A.results.filter((r) => r.element === id && (r.facts || {}).quoted).map((r) =>
+      ({ ...r, outcome: r.facts.quoted.outcome, rows: r.rows.filter((x) => x.step), evidence: [r.facts.quoted.cite] })));
     if (id === "policy_type_description" || !id.startsWith("policy_")) return rs;
     return rs.filter((r) => !(r.facts || {}).unlisted);
   }
@@ -975,9 +980,10 @@
       if (each) {
         const head = g.chip[2] === last ? "" : `<p>${chip(g.chip)}</p>`;
         last = g.chip[2];
-        // The links beside its name show it when that's paperwork.
-        const paper = (r) => ({ ...r, rows: r.rows.filter((x) => !(x.label === "How we know of it" && r.facts.basis === "record")) });
-        return head + g.rs.map((r) => rowsTable(paper(r), subjectName(r), ` <span class="src">(${sources([r], true).join("; ")})</span>`)).join("");
+        // The links beside its name show it when that's paperwork. Why a price quote counts goes beside the law's words on proposals, once.
+        const why = (n) => kinds && kinds.includes("quote") && !n;
+        const paper = (r, n) => ({ ...r, rows: r.rows.filter((x) => !(x.label === "How we know of it" && r.facts.basis === "record") && (x.step !== "why" || why(n))) });
+        return head + g.rs.map((r, n) => rowsTable(paper(r, n), subjectName(r), ` <span class="src">(${sources([r], true).join("; ")})</span>`)).join("");
       }
       const nums = figures(g.rs), cites = sources(g.rs, nums), inLines = nums && g.rs.some((r) => (r.evidence || []).some((c) => c.line));
       if (!cites.length && !inLines) cites.push(...[...new Set(g.rs.flatMap((r) => r.searches || []))].map((s) => `<a href="${esc(viewUrl())}#s-${esc(s)}">where we looked</a>`));
@@ -996,10 +1002,11 @@
       const met = rs.find((r) => r.outcome === "met" || (el.tier === "flag" && r.outcome === "not_met")) || rs[0];
       lines.push(`<p>${chip(unlisted ? ["yellow", "~", "Only for the models it lists"] : lawWord(el, met && met.outcome))}</p>${met && met.outcome === "not_applicable" ? rowsTable(met) : ""}`);
     }
+    const planned = rs.filter((r) => r.outcome === "only_planned").map((r) => A.model_names[r.subject.type]);
+    if (planned.length && lines.length) lines.push(`<p>${chip(OUTCOME.only_planned)} <strong>${esc(list(planned))}.</strong> Not on the approved list either, but our records only show that ${esc(who())} wants ${planned.length === 1 ? "it" : "them"}.</p>`);
     if (out.length) lines.push(`<p>${last === lawWord(el, "not_met")[2] ? "" : `${chip(lawWord(el, "not_met"))} `}<strong>${esc(list(out))}.</strong> Not in the approved policy at all.</p>`);
     const extra = bad.length ? lawExtra(id) : "";
-    const tally = (A.checks[id] || NONE).tally;
-    const answer = tallyText(el, tally, (A.checks[id] || NONE).due), law = bad.some((r) => (r.rows || []).some((x) => SAYS_LAW.includes(x.label)));
+    const answer = tallyText(el, A.checks[id] || NONE), law = bad.some((r) => (r.rows || []).some((x) => SAYS_LAW.includes(x.label)));
     return `<div class="bub" data-hit="${hit}"><div class="on">On “${esc(words)}”</div>
       <p class="hd"><strong>${esc(el.label)}</strong>${el.tier === "flag" && bad.length && answer === outcomeOf(el, "met")[2] ? "" : ` <span class="ans">${esc(el.tier === "flag" ? cap(answer) : answer)}</span>`}</p>${law ? "" : `<p class="asks">${esc(explain(el))}</p>`}
       ${lines.join("")}${extra ? `<p>${esc(extra)}</p>` : ""}
@@ -1216,7 +1223,7 @@
       county = a.county;
       return `${group}<tr><td><a href="?agency=${encodeURIComponent(a.key)}">${esc(a.name)}</a><div class="sub">${a.checked ? `checked ${fmt(a.checked)}` : "not checked yet"}</div></td>
         <td class="num">${a.checked ? counts(a.approved) : ""}</td><td class="num">${a.reported ? counts(a.reported) : ""}</td>
-        ${IDX.headline.map((id) => { const h = a.headline[id] || NONE; return `<td>${dot([h.color, MARK[h.color]])}<div class="sub">${esc(tallyText(EL[id], h.tally, h.due))}</div></td>`; }).join("")}</tr>`;
+        ${IDX.headline.map((id) => { const h = a.headline[id] || NONE; return `<td>${dot([h.color, MARK[h.color]])}<div class="sub">${esc(tallyText(EL[id], h))}</div></td>`; }).join("")}</tr>`;
     }).join("");
     root.innerHTML = `<h1>Police drones: approved and reported</h1>
       <p class="subtitle">A California law called AB 481 says police need approval, in public, from their city council or county board before they buy or use drones and other military equipment. Each page compares what was approved with what the agency's own records show it has.</p>

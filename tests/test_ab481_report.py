@@ -325,6 +325,16 @@ def test_the_list_of_agencies_counts_other_agencies_drones_apart():
     assert rep.tally({"total": 2, "uncounted": 0, "date": "2025-01-01"}) == own
     mixed = {"total": 9, "uncounted": 1, "own": own | {"tally": {"approved": 2}}, "others": [theirs]}
     assert rep.tally(mixed) == own | {"others": [{"total": 7, "uncounted": 1}]}
+    # When none of them is its own, the page doesn't count them as if they were.
+    borrowed = {"total": 4, "uncounted": 0, "units": [{"n": 4, "owner": "a SWAT team"}]}
+    assert rep.tally(borrowed) == {"total": 0, "uncounted": 0, "others": [{"total": 4, "uncounted": 0}]}
+    assert rep.tally({**borrowed, "units": [{"n": 2, "owner": "a SWAT team"}, {"n": 2}]}) == {"total": 4, "uncounted": 0}
+
+
+def test_an_answer_that_rests_on_one_price_quote_says_so():
+    found = lambda *kinds: rep.checks({"results": [{"element": "acquisition_after_approval", "subject": {"id": str(n)}, "outcome": "not_met", "facts": {"kind": k}} for n, k in enumerate(kinds)]})
+    assert found("quote")["acquisition_after_approval"]["only"] == "quote"
+    assert "only" not in found("contract")["acquisition_after_approval"] and "only" not in found("quote", "contract")["acquisition_after_approval"]
 
 
 def test_sections_list_exactly_the_documents_they_use(built):
@@ -556,7 +566,7 @@ def test_every_margin_note_has_something_to_say(built):
     tier = {e["id"]: e["tier"] for e in ELEMENTS}
     for key, a in built[1].items():
         for r in a["results"]:
-            if tier[r["element"]] not in ("requirement", "flag") or r["outcome"] in ("not_applicable", "not_due"):
+            if tier[r["element"]] not in ("requirement", "flag") or r["outcome"] in ("not_applicable", "not_due", "only_planned"):
                 continue
             if (r["outcome"] == "met") != (tier[r["element"]] == "flag"):
                 continue

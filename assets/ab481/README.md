@@ -206,7 +206,8 @@ other document that names a model. The findings compare the two.
   County's report "2023" covers 5/1/2022 to 4/30/2023, so its `year` is 2022. A line for drones
   the agency only wants has a `quantity_sought` and no `quantity`. It counts as wanted, not held.
   If the agency says it gave the report to its governing body before the meeting, put that day in
-  `sent`: the yearly deadline is counted from it.
+  `sent`: every date that counts from the report then starts there. When the agency says only that the report was public
+  "at least 30 days" before the meeting, that is `public_before`. It is shown as the agency's word and settles nothing.
 - `costs`, on a policy version or an annual report: each figure it gives. `for` is what it pays for
   (`start` or `buy` for the purchase, `upkeep`, `training`, `staff`, `total`, or `plan` for something not
   bought yet). `amount` is a number, or `[low, high]`. When there is no figure, `given` says so: `none` (it says
@@ -241,7 +242,9 @@ other document that names a model. The findings compare the two.
   `could_be` with a dock, or they count as drones. An order that depended on an agenda item that
   didn't pass is a plan, for `equipment_counts`. When we don't have the day, `date_basis` says how
   to read the date: `by` is the latest it could be, with the earliest in `not_before` if a record
-  shows it, `about` is roughly then, and `scheduled` was still to come. An order that was called off has `canceled: true`: it still counts as an
+  shows it, `about` is roughly then, and `scheduled` was still to come. **One id for each purchase**, from its price quote to its delivery: the quote that led to an order goes in the
+  order's `quoted`, with the day it was issued, so every agency's purchases are counted the same way. A quote nothing came of is an
+  event of its own. A delivery isn't judged again when its order is on file. An order that was called off has `canceled: true`: it still counts as an
   order placed, but later reports aren't expected to list what never came. A dock sold
   together with its drone is two lines, one for the dock and one for the drone. When two
   documents list one order, each line goes with a line of the other for the same model and
@@ -293,7 +296,7 @@ the documents on every run. Each line of each document that names equipment the 
 used or sought is a sighting. The approved lists say what is allowed. Comparing the two gives:
 
 - which models are in an approved policy, and which policy items a missing model lacks;
-- whether each request, quote or purchase came after its models were approved;
+- whether each purchase came after its models were approved, and its price quote too, and the same for a request, gift or trial;
 - flights by a model nobody had approved;
 - whether each approval was by ordinance, and whether the agency has since posted a
   version of the policy that no approval names (a flag, decision `posted_policy_edits`);
@@ -320,7 +323,8 @@ So is a model first named after the latest report, which the next report should 
 Some models are named only in an annual report the governing body then renewed on. That vote may
 have approved them or may not (proposed decision `renewal_on_report`), so they come out
 `partial`, and the page shows them as unsettled. A model named only in a report with no renewal
-vote is not approved. If the records only say the agency wants a model, the table says that too.
+vote is not approved. If the records only say the agency wants a model, the answer is `only_planned` (decision `only_planned`):
+the page says that it isn't on the approved list, leaves it out of the count, and doesn't score the policy on it.
 A model the body voted to buy, in an item that said this law covers it, comes out `partial` too when no
 approved policy lists it (proposed decision `purchase_vote`).
 
@@ -389,11 +393,11 @@ newer records, so the page can say which models the posted policy names, and whi
 - `not_found` must cite a search that found nothing and reached the sweep (see
   "Proving a negative" below). That is how "we haven't looked" stays apart from "we
   looked and found nothing".
-- `incorrect` means the records show something done toward the requirement, but not what the law
+- `incorrect`, "Done incorrectly" on the page, means the records show something done toward the requirement, but not what the law
   says (decision `incorrectly_followed`): one total for every drone where the law says each type, or a
   resolution where it says ordinance. Use `partial` when some part is right and `not_met` when nothing was
   done. Say what was done and what the law asks, never why.
-- `met`, `partial`, `incorrect`, `not_met` and `indeterminate` must cite evidence. A `not_met` may
+- `met`, `partial`, `incorrect`, `not_met`, `only_planned` and `indeterminate` must cite evidence. A `not_met` may
   instead rest on a search that closed the record set (below).
 - A missing annual report or renewal vote has no record to point to, so its result, typed or calculated,
   names the year instead: `"subject": {"year": 2023}`. Only `not_found`, `not_met` and
@@ -438,7 +442,7 @@ each … leaves out, so a reader can open the missing words in place. The page p
 skips on a line of their own, with their numbers (“(2) to (4) …”), and that includes the rest of a
 list after the last line shown. The whole-law version has every section but § 7073, on state agencies. The law has a paragraph
 for each way of getting equipment, so `acquisition_after_approval` is split by the kind of
-`equipment_events` record: a quote's note points at (F), a donation's at (B).
+`equipment_events` record: a quote's note points at (F), a donation's at (B). An order's own price quote shows at (F) too.
 
 A margin note is the finding's gaps, or the quote in its evidence if it has none. For anything but
 a `met`, the gap should say what's missing, so it makes sense beside the law. When a report's

@@ -88,7 +88,7 @@ SECTIONS = (
     "searches",
 )
 # Outcomes that claim something about the record need a record to point to.
-NEEDS_EVIDENCE = {"met", "partial", "incorrect", "not_met", "indeterminate"}
+NEEDS_EVIDENCE = {"met", "partial", "incorrect", "not_met", "only_planned", "indeterminate"}
 # Grains whose record can be missing: a result names the year instead of an id.
 YEAR_GRAINS = {"annual_report", "renewal_event"}
 
@@ -98,7 +98,7 @@ SAYS = tuple(x for x in SECTIONS if x not in ("sources", "meetings", "searches")
 # Lists of equipment lines, and single cites, that name the document they come from.
 LINE_LISTS = {"equipment", "equipment_listed", "equipment_reported", "equipment_approved", "types_named", "about"}
 CITE_FIELDS = {"complaints", "audits_violations", "response", "bought", "payments", "determination", "asks",
-               "first_sent"}
+               "first_sent", "quoted", "public_before"}
 # Sections that say what there was or what happened to it, so the page shows what each entry rests on.
 RESTS_ON = ("equipment_events", "equipment_counts", "deployments")
 # Facts each document about a thing adds to, so the page can compare what they say.
@@ -613,7 +613,7 @@ def check_agency(
         ref(r.get("community_meeting"), "meetings", w)
         listings(r.get("equipment_reported"), w)
         costs(r, r.get("equipment_reported"), w)
-        cites([x for x in (r.get("complaints"), r.get("audits_violations"), r.get("bought")) if x], w)
+        cites([x for x in (r.get("complaints"), r.get("audits_violations"), r.get("bought"), r.get("public_before")) if x], w)
         cites(r.get("community_meeting_said"), w)
         for x in r.get("seeking", []):
             if x.get("type") and x["type"] not in catalog:
@@ -674,6 +674,10 @@ def check_agency(
             if named and not ln["type"] and ln["source"] not in named:
                 c.err(f"{w}: {ln['as_written']!r} ({ln['source']}) names no model, and another document lists this order's models, so its drones would count twice. Leave that line out, or give what it adds an event of its own")
         cites([e["payments"]] if e.get("payments") else [], w)
+        if q := e.get("quoted"):
+            cites([q], w)
+            if e["kind"] not in fnd.ORDERING | {"lease"} or q["date"] > fnd.last_day(e["date"]):
+                c.err(f"{w}: quoted is the price quote an order came from, so it goes with an order and comes before it. A quote nothing came of is an event of its own")
         item_of(e, w)
         cites(e["sources"], w)
 
