@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# SPDX-FileCopyrightText: 2026 zero-below
 """Tests for scripts/ab481_policy_text.py: a policy's words, and what differs between two of them."""
 
 import json
