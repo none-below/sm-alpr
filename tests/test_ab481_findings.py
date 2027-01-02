@@ -1830,6 +1830,29 @@ def test_the_policy_of_that_night_is_a_paper_like_any_other():
     assert says(2)[0] == "not_met"  # the policy wants more than the report says
 
 
+def test_what_the_papers_of_that_night_say_about_buying():
+    """A report lists no drones it wants, and the papers for that vote say that it isn't proposing to buy any equipment.
+    The page shows both. The answer is about the report, so it stays what it was."""
+    words = {"source": "staff", "page": 42, "line": "C", "quote": "not proposing to purchase any military equipment"}
+    plan = {"id": "ask", "date": "2025-11-16", "says": "plans", "covers": "part", "equipment": [line("c", 3)], "sources": [{"source": "invoice", "page": 2}]}
+    def says(voted="2025-05-04", read="again", c="not_needed", evidence=(words,)):
+        rec = record(annual_reports=[count_report(2024, line("a", 1), submitted={"meeting": "may"}, seeking=[])], equipment_counts=[plan],
+                     meetings=[{"id": d, "date": on, "body": "City Council", "type": "regular", "items": [{"item": "8", "title": "x", "sources": [s], **more}]}
+                               for d, on, s, more in (("may", "2025-05-04", "staff", {}), ("nov", "2025-11-16", "invoice", {"action": "pulled"}))],
+                     results=[{"element": "approval_findings", "subject": {"id": read}, "outcome": "met", "facts": {"C": c}, "evidence": list(evidence), "checked": "2026-12-01"}])
+        rec["approval_events"].append({"id": "again", "adopted": voted, "instrument": "resolution", "sources": [{"source": "staff", "page": 42}]})
+        return calc(rec)["report_quantity_sought", "r2024"]
+    row = {"label": "What it told the City Council on 5/4/2025", "says": "it wasn't proposing to buy any equipment", "cites": [{k: v for k, v in words.items() if k != "line"}]}
+    r, other = says(), says(c="made")
+    labels = [x["label"] for x in r["rows"]]
+    assert row in r["rows"] and labels.index(row["label"]) < labels.index("Plan of 11/16/2025"), "in the order it happened"
+    assert r["outcome"] == other["outcome"] == "not_met" and r["gaps"] == other["gaps"] and [x for x in r["rows"] if x != row] == other["rows"]
+    assert {"source": "staff", "page": 42} in r["evidence"]
+    # Not from another night's vote, and not without the agency's own words.
+    for x in (says(voted="2025-06-01"), says(read="ok"), says(evidence=[{"source": "staff", "page": 42, "line": "C"}]), says(evidence=[{**words, "line": "A"}])):
+        assert x["rows"] == other["rows"]
+
+
 def test_launch_docks_are_counted_apart():
     docks = {**SOUGHT, "as_written": "Dock", "type": "dock", "quantity_sought": 3}
     assert fnd.says_it_wants(count_report(2024, line("a", 1), SOUGHT, docks), {**CATALOG, "dock": {"kind": "dock"}}) == {"n": 2, "models": {"b": 2}, "docks": 3}

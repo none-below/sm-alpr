@@ -1032,7 +1032,7 @@
     return vote ? `Here, ${(v && v.number) || "the policy"}, as the ${body()} approved it on ${fmt(vote.adopted)}.` : "";
   }
 
-  // The statute's text with its defined words underlined: every "type", and the first use of
+  // The statute's text with its defined words in yellow: every "type", and the first use of
   // each other word in a passage.
   function lawText(text, at, seen) {
     const terms = IDX.law_view.terms;
@@ -1137,7 +1137,7 @@
     root.innerHTML = `<h1>${esc(A.agency.name)}</h1>
       <p class="subtitle">${esc(A.agency.county)} County. ${A.checked ? `Public records checked through ${fmt(A.checked)}.` : "Not checked yet."} This page covers drones only, not the other equipment the law covers.</p>
       ${viewNav(true)}<h2 id="law">The law. Annotated.</h2>
-      <p>This is ${link(`${LAW}7070.`, "AB 481")}, Gov. Code §§ 7070 to 7075, word for word. Select a … to read the words cut there. The highlighting and the notes in boxes are ours. “Warning signs” don't break the law by themselves. ${WARNING}</p>
+      <p>This is ${link(`${LAW}7070.`, "AB 481")}, Gov. Code §§ 7070 to 7075, word for word. Select a … to read the words cut there. Words in yellow are ones the law defines: point to one, or tap it, for what it means. The highlighting and the notes in boxes are ours. “Warning signs” don't break the law by themselves. ${WARNING}</p>
       <div class="which"><button type="button" role="switch" aria-checked="false" id="whole"><span class="track"></span>Show the whole law</button> <span class="small" id="shows"></span></div>
       <div class="law-view"></div>
       <div class="defs"><h3>Words the law defines</h3><dl>${words}</dl></div>${footer(false)}`;
