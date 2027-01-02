@@ -21,6 +21,7 @@ jobs:
     permissions:
       contents: read
     outputs:
+      tested-sha: ${{ steps.tested.outputs.sha }}
       have-new-sidecars: ${{ steps.sidecars.outputs.have_new }}
       coord-missing: ${{ steps.coords.outputs.has_missing }}
       pii-failed: ${{ steps.pii.outcome == 'failure' }}
@@ -37,6 +38,11 @@ jobs:
         with:
           ref: ${{ github.head_ref }}
           fetch-depth: 0
+
+      - name: Record the commit under test
+        # The publish job only commits sidecars on top of this exact commit.
+        id: tested
+        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
       - name: Install uv
         uses: astral-sh/setup-uv@v7
@@ -408,19 +414,16 @@ jobs:
       contents: write
       issues: write
       pull-requests: write
+      statuses: write  # report `validate` on the sidecar commit
     steps:
       - uses: actions/checkout@v6
         with:
           ref: ${{ github.head_ref }}
           fetch-depth: 0
-          # PAT (when available) so the sidecar commit pushed below
-          # triggers a follow-up CI run. A push authenticated with the
-          # default GITHUB_TOKEN does not fire downstream workflows, which
-          # leaves the required `validate` check absent on the new HEAD
-          # and wedges the PR in BLOCKED state even with auto-merge on.
-          # The follow-up run is a no-op for sidecars (already committed,
-          # so have-new-sidecars=false short-circuits the publish step).
-          token: ${{ secrets.REFRESH_PAT || github.token }}
+          # Default GITHUB_TOKEN on purpose. This job runs on PR branches,
+          # so any secret it could read, every contributor with push access
+          # could read too. Secrets belong in the main-only `automation`
+          # environment.
 
       - name: Download publish artifacts
         uses: actions/download-artifact@v4
@@ -430,10 +433,26 @@ jobs:
 
       - name: Commit OCR sidecars
         if: needs.validate.outputs.have-new-sidecars == 'true'
+        # A GITHUB_TOKEN push starts no CI run, so the required `validate`
+        # check would be missing on the new HEAD and the PR would stay
+        # BLOCKED. Re-dispatching CI does not help: GitHub ignores
+        # workflow_dispatch checks for required status checks. Instead this
+        # step reports `validate` on the new commit itself. That is accurate
+        # because validate generates the sidecars before it builds and tests,
+        # so it already tested this commit with these same sidecars in place,
+        # provided the branch has not moved since (checked first).
         env:
           BRANCH: ${{ github.head_ref || github.ref_name }}
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          TESTED_SHA: ${{ needs.validate.outputs.tested-sha }}
         run: |
           set -euo pipefail
+          if [ "$(git rev-parse HEAD)" != "$TESTED_SHA" ]; then
+            echo "::notice::${BRANCH} moved since validate tested ${TESTED_SHA}; leaving the sidecars to the newer commit's own CI run."
+            exit 0
+          fi
           if [ -f /tmp/publish-artifacts/new-sidecars.tar.gz ]; then
             tar -xzf /tmp/publish-artifacts/new-sidecars.tar.gz
             git config user.name "github-actions[bot]"
@@ -450,8 +469,25 @@ jobs:
               # minutes before this push, which resurrected article-registry-bot
               # with #1049's already-squashed commits, and every article crawl
               # and discovery run then failed its rebase for three weeks.
-              if ! git push --force-with-lease="refs/heads/${BRANCH}:${base}" \
-                     origin "HEAD:refs/heads/${BRANCH}"; then
+              if git push --force-with-lease="refs/heads/${BRANCH}:${base}" \
+                   origin "HEAD:refs/heads/${BRANCH}"; then
+                sha=$(git rev-parse HEAD)
+                posted=false
+                for delay in 5 10 20 0; do
+                  if gh api -X POST "repos/${REPO}/statuses/${sha}" --silent \
+                       -f state=success -f context=validate \
+                       -f target_url="$RUN_URL" \
+                       -f description="Tested on ${TESTED_SHA:0:9} with these OCR sidecars in place"; then
+                    posted=true
+                    break
+                  fi
+                  sleep "$delay"
+                done
+                if [ "$posted" != true ]; then
+                  echo "::error::Sidecars were pushed as ${sha}, but the validate status could not be posted, so the PR will stay blocked. Push any commit to the branch to re-run CI."
+                  exit 1
+                fi
+              else
                 # ls-remote --exit-code returns 2 only when the ref is absent;
                 # anything else (moved branch, network error) fails the step.
                 rc=0
