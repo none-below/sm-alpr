@@ -303,10 +303,8 @@
       else if (over) s += ` ${least}${over} of those ${over === 1 ? "is" : "are"} over the number approved.`;
       // One number for several models, some of them approved: how many of those it has isn't known.
       else if (latest.tally.unclear === latest.total && latest.units.every((u) => u.together) && latest.units.some((u) => u.state === "approved"))
-        s += ` That is one number for ${plural(latest.units.length, "model")}, and the records don't settle whether the ${body()} approved all of them.`;
+        s += ` That is one number for ${plural(latest.units.length, "model")}, and ${latest.units.some((u) => u.state === "unclear") ? `the records don't settle whether the ${body()} approved all of them` : `the ${body()} approved only ${latest.units.filter((u) => u.state === "approved").length} of them`}.`;
       else if (latest.tally.unclear) s += ` For ${latest.tally.unclear} of those, the records don't settle whether the ${body()} approved the model.`;
-      const early = A.models.filter((m) => m.had_before_vote && m.state === "unclear").map((m) => m.name);
-      if (early.length) s += ` ${cap(who())} already had the ${list(early)} before the ${body()} first voted on a report that names ${early.length === 1 ? "it" : "them"}.`;
       const old = latest.tally.dropped || 0;
       if (old) s += ` ${old} of those ${old === 1 ? "is a model" : "are models"} the list approved by then no longer had.`;
       const wanted = f.points.find((p) => p.what === "plans" && p.report === latest.id);
@@ -321,14 +319,14 @@
     const heard = owner() ? f.points.filter((p) => p.what === "plans" && !p.report && p.agenda && count(own(p))).sort((a, b) => a.agenda.localeCompare(b.agenda)) : [];
     const plan = heard.length && heard[heard.length - 1].action && !heard[heard.length - 1].since && heard.pop(), asked = plan && own(plan);
     if (plan) s += ` ${cap(who())} asked for ${asked.total ? (asked.uncounted ? "at least " : "") + asked.total : "drones"} of its own in ${fmt(plan.agenda.slice(0, 7))}, but the item was ${IDX.fates[plan.action]}${plan.action === "voted_down" ? "" : " before a vote"}.`;
-    // Purchases the body voted for, of models its approval doesn't cover.
+    // Votes to buy that changed no policy (rubric decision purchase_vote).
     const states = Object.fromEntries(A.models.map((m) => [m.id, m.state]));
-    const bought = A.timeline.flatMap((t) => t.purchases || [])
-      .filter((p) => p.equipment.some((e) => states[e.type] === "not_approved")).length;
-    if (bought) s += ` The ${body()} also voted for ${plural(bought, "contract")} that ${bought === 1 ? "pays" : "pay"} for some of those models, but we found no vote adding them to the approval.`;
-    // Votes to buy that may be read as an approval (rubric decision purchase_vote).
     const buys = A.approval_events.filter((e) => e.kind === "purchase").map((e) => (e.equipment_approved || []).map((x) => x.type).filter((t) => ["not_approved", "unclear"].includes(states[t]))).filter((ts) => ts.length);
     const ones = [...new Set(buys.flat())];
+    // Other contracts the body voted for, of models its approval doesn't cover.
+    const bought = A.timeline.flatMap((t) => t.purchases || [])
+      .filter((p) => p.equipment.some((e) => states[e.type] === "not_approved" && !ones.includes(e.type))).length;
+    if (bought) s += ` The ${body()} also voted for ${plural(bought, "contract")} that ${bought === 1 ? "pays" : "pay"} for some of those models, but we found no vote adding them to the approval.`;
     if (buys.length) s += ` The ${body()} voted ${buys.length === 1 ? "once" : `${buys.length} times`} to buy ${ones.length === 1 ? `the ${A.model_names[ones[0]]}` : "other models"}, but didn't add ${ones.length === 1 ? "it" : "them"} to its approved list.`;
     return `<p class="lede">${esc(s)}</p>`;
   }
@@ -944,7 +942,7 @@
   }
 
   // Tables with a row that says what the law asks. The line under the question would repeat it.
-  const SAYS_LAW = ["State law", "The law's definition"];
+  const SAYS_LAW = ["State law"];
 
   // A note: the question and its answer, what the law asks, then what we found.
   function lawBubble(spec, hit, words, all) {
@@ -1005,8 +1003,11 @@
       const met = rs.find((r) => r.outcome === "met" || (el.tier === "flag" && r.outcome === "not_met")) || rs[0];
       lines.push(`<p>${chip(unlisted ? ["yellow", "~", "Only for the models it lists"] : lawWord(el, met && met.outcome))}</p>${met && met.outcome === "not_applicable" ? rowsTable(met) : ""}`);
     }
-    const planned = rs.filter((r) => r.outcome === "only_planned").map((r) => A.model_names[r.subject.type]);
-    if (planned.length && lines.length) lines.push(`<p>${chip(OUTCOME.only_planned)} <strong>${esc(list(planned))}.</strong> Not on the approved list either, but our records only show that ${esc(who())} wants ${planned.length === 1 ? "it" : "them"}.</p>`);
+    const planned = rs.filter((r) => r.outcome === "only_planned"), off = planned.filter((r) => r.facts.only_wanted === "canceled");
+    for (const some of lines.length ? [planned.filter((r) => !off.includes(r)), off] : []) {
+      const it = some.length === 1 ? "it" : "them", why = some === off ? `${who()} ordered ${it} and the order was canceled, and our records don't show that it has any` : `our records only show that ${who()} wants ${it}`;
+      if (some.length) lines.push(`<p>${chip(OUTCOME.only_planned)} <strong>${esc(list(some.map((r) => A.model_names[r.subject.type])))}.</strong> Not on the approved list either, but ${esc(why)}.</p>`);
+    }
     if (out.length) lines.push(`<p>${last === lawWord(el, "not_met")[2] ? "" : `${chip(lawWord(el, "not_met"))} `}<strong>${esc(list(out))}.</strong> Not in the approved policy at all.</p>`);
     const extra = bad.length ? lawExtra(id) : "";
     const answer = tallyText(el, A.checks[id] || NONE), law = bad.some((r) => (r.rows || []).some((x) => SAYS_LAW.includes(x.label)));

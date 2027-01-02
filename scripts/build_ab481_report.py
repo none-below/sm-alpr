@@ -51,7 +51,7 @@ import ab481_law_view as law_view  # noqa: E402
 import ab481_pages as pages  # noqa: E402
 import ab481_policy_text as policy_text  # noqa: E402
 import ab481_store as store  # noqa: E402
-from ab481_wording import FATES  # noqa: E402
+from ab481_wording import CHANGED, FATES  # noqa: E402
 
 OUT = ROOT / "docs" / "data" / "ab481"
 WAIVERS = ROOT / "assets" / "faa.gov" / "part91_waivers"
@@ -61,7 +61,7 @@ LAW_IN_FORCE = fnd.LAW_IN_FORCE
 PAGE_CITES = ("§ 7071(a)(1)(C)",)  # cites the page makes that no rubric element has
 
 # policy_approved outcome -> how a unit of that model is drawn
-STATE = {"met": "approved", "not_met": "not_approved", "only_planned": "not_approved"}
+STATE = {"met": "approved", "not_met": "not_approved", "incorrect": "not_approved", "only_planned": "not_approved"}
 
 
 def approval_dates(rec: dict) -> dict[str, str]:
@@ -78,9 +78,8 @@ def model_states(rec: dict) -> dict[str, str]:
     }
 
 
-def line_state(line: dict, on: str, states: dict, approved_on: dict, unsettled=(), by_owner=None, gone=()) -> str:
-    """How to mark the units on one equipment line of a record dated `on`. unsettled: models
-    only a vote that can be read either way covers (ab481_findings.unsettled_votes). by_owner: approved_on
+def line_state(line: dict, on: str, states: dict, approved_on: dict, by_owner=None, gone=()) -> str:
+    """How to mark the units on one equipment line of a record dated `on`. by_owner: approved_on
     by (model, owner), with owner None for the agency's own. gone: models the list in force
     then had dropped."""
     if on < LAW_IN_FORCE:
@@ -90,7 +89,7 @@ def line_state(line: dict, on: str, states: dict, approved_on: dict, unsettled=(
     for m in models:
         # A model matched only through could_be may have no result of its own; it is
         # not approved if no approval names it.
-        st = states.get(m) or default_state(m, approved_on, unsettled)
+        st = states.get(m) or default_state(m, approved_on)
         if st == "approved" and on < approved_on.get(m, on):
             st = "before"
         elif st == "approved" and by_owner is not None and on < by_owner.get((m, line.get("owner")), "9999"):
@@ -101,12 +100,12 @@ def line_state(line: dict, on: str, states: dict, approved_on: dict, unsettled=(
     return found.pop() if len(found) == 1 else "unclear"
 
 
-def default_state(m: str, approved_on: dict, unsettled) -> str:
+def default_state(m: str, approved_on: dict) -> str:
     """The state of a model with no policy_approved result."""
-    return "approved" if m in approved_on else "unclear" if m in unsettled else "not_approved"
+    return "approved" if m in approved_on else "not_approved"
 
 
-def units(lines: list[dict], on: str, states: dict, approved_on: dict, catalog: dict, unsettled=(), **more) -> tuple[list, list]:
+def units(lines: list[dict], on: str, states: dict, approved_on: dict, catalog: dict, **more) -> tuple[list, list]:
     """(aircraft lines, dock lines). Docks launch drones and aren't counted as drones.
     A line for equipment the agency only wants counts the number it wants."""
     air, docks = [], []
@@ -119,7 +118,7 @@ def units(lines: list[dict], on: str, states: dict, approved_on: dict, catalog: 
             "models": models,
             "names": [fnd.model_name(m, catalog) for m in models],
             "matched": ln["type"] is not None,
-            "state": line_state(ln, on, states, approved_on, unsettled, **more),
+            "state": line_state(ln, on, states, approved_on, **more),
             "cite": fnd.cite_of(ln),
             **({"owner": ln["owner"]} if ln.get("owner") else {}),
             **({"together": ln["quantity_together"]} if ln.get("quantity_together") else {}),
@@ -252,11 +251,11 @@ def split_owners(air: list[dict]) -> dict:
 
 
 def fleet(rec: dict, catalog: dict) -> dict:
-    states, approved_on, unsettled = model_states(rec), approval_dates(rec), fnd.unsettled_votes(rec)
+    states, approved_on = model_states(rec), approval_dates(rec)
     listed_on = {k: a["date"] for k, a in fnd.approvals_by_owner(rec).items()}
 
     def split(lines, on):
-        return units(lines, on, states, approved_on, catalog, unsettled, by_owner=listed_on, gone=fnd.dropped(rec, on))
+        return units(lines, on, states, approved_on, catalog, by_owner=listed_on, gone=fnd.dropped(rec, on))
 
     def point(on, what, lines, cite, **extra):
         air, docks = split(lines, on)
@@ -335,7 +334,7 @@ def named(r: dict) -> dict:
 
 def models(rec: dict, catalog: dict) -> list[dict]:
     """One row per model named anywhere in the record: when it first appears, and its policy status."""
-    states, approved_on, unsettled = model_states(rec), approval_dates(rec), fnd.unsettled_votes(rec)
+    states, approved_on = model_states(rec), approval_dates(rec)
     gone, listed, own = fnd.dropped(rec, date.max.isoformat()), fnd.approvals(rec), fnd.approvals(rec, own=True)
     rows = [{"models": fnd.candidates(ln), "matched": bool(ln["type"]), "date": a["adopted"], "what": "approval",
              "n": ln.get("quantity"), "as_written": ln["as_written"], "cite": fnd.cite_of(ln, a.get("sources")),
@@ -357,12 +356,10 @@ def models(rec: dict, catalog: dict) -> list[dict]:
         # A report that has it as the agency's own and as others' shows the agency's own.
         last = max(reversed([r for r in rows if r["what"] == "report"] or rows[-1:]),
                    key=lambda r: (r["date"], not r.get("owner")))
-        state = states.get(m) or default_state(m, approved_on, unsettled)
+        state = states.get(m) or default_state(m, approved_on)
         out.append({
             "id": m, "name": fnd.model_name(m, catalog), "kind": catalog[m]["kind"], "photo": catalog[m].get("photo"),
             "state": "dropped" if state == "approved" and m in gone else state,
-            # The agency had it before the first vote on a report naming it.
-            **({"had_before_vote": True} if (v := unsettled.get(m)) and v["had"] and not v["owner"] else {}),
             # Whose the approved list says it is, when it isn't the agency's own.
             **({"owner": listed[m]["owner"]} if m in listed and m not in own else {}),
             "assessed": m in states,
@@ -574,7 +571,7 @@ def build_agency(folder: Path, *, rubric: dict, negatives: dict, catalog: dict, 
                                    title=f"FAA Certificate of Waiver {w['waiver_number']}")} for w in held]
     # Each posted policy no vote covers, beside the one that was approved. Their words go in a file of their own.
     against = policy_text.comparisons(folder.name, rec, folder.parents[2])
-    rec["policy_versions"] = [{**{k: x for k, x in v.items() if k != "text"}, **({"against": {k: x for k, x in against[v["id"]].items() if k != "text"}} if v["id"] in against else {})}
+    rec["policy_versions"] = [{**{k: [{**d, "about": CHANGED.get(d["about"], d["about"])} for d in x] if k == "differs" else x for k, x in v.items() if k != "text"}, **({"against": {k: x for k, x in against[v["id"]].items() if k != "text"}} if v["id"] in against else {})}
                               for v in rec.get("policy_versions", [])]
     with_pictures(sources, {**rec, "compare": against})
     searches = [{**s, "grade": g, "file": f"{base}/{files[s['id']]}"} for s, g in
