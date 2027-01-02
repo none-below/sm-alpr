@@ -323,8 +323,8 @@ year before but missing from the report is only noted, since a contract doesn't 
 So is a model first named after the latest report, which the next report should count.
 
 A model has to be in the policy the governing body approved. Some are named only in an annual report the body
-then renewed on. That vote didn't put them in the policy, so they are not approved (decision `renewal_on_report`),
-and the page shows the vote. If the records only say the agency wants a model, the answer is `only_planned` (decision `only_planned`):
+then renewed on. That vote didn't put them in the policy, so they come out `incorrect` (decision `renewal_on_report`).
+A model named only in a report with no such vote is not approved. If the records only say the agency wants a model, the answer is `only_planned` (decision `only_planned`):
 the page says that it isn't on the approved list, leaves it out of the count, and doesn't score the policy on it.
 A model the body voted to buy, in an item that said this law covers it, comes out `incorrect` when no
 approved policy lists it (decision `purchase_vote`).
