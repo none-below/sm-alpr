@@ -745,6 +745,11 @@ def report_posted(f: dict, names: Names) -> tuple[list[dict], list[str]]:
 
 def community_meeting(f: dict, names: Names) -> tuple[list[dict], list[str]]:
     rows, gaps, council, public, sent = [], [], f.get("council"), f.get("public"), f.get("sent")
+
+    def said_it():
+        said = f["said_public"]
+        return {**_row("Report public", f"at least {said['days']} days before the meeting, the agency says. We have no saved copy from then.", "unclear"), "cites": [said["cite"]]}
+
     if odd(f.get("held")):
         rows.append(told("Meeting", f["held"]))
     elif f.get("none"):
@@ -753,7 +758,7 @@ def community_meeting(f: dict, names: Names) -> tuple[list[dict], list[str]]:
         rows.append(_row(f"At the {names.body}", f"{link('vote', council['on'], of='report')}, {IN_ONE_VOTE if council['consent'] else OWN_ITEM}",
                          None if f.get("none") else "unclear" if council["consent"] else True))
         if not f.get("none"):
-            rows.append(_row("Report public", "we don't know when", "unclear"))
+            rows.append(said_it() if f.get("said_public") else _row("Report public", "we don't know when it was posted", "unclear"))
     if "on" not in f:
         return rows, gaps
     if f["kind"] == "council":
@@ -768,22 +773,27 @@ def community_meeting(f: dict, names: Names) -> tuple[list[dict], list[str]]:
         rows.append(_row("Meeting", f"{link('held', f['on'])}, {where}", True))
     if odd(public):
         rows.append(told("Report public", public))
-    elif f.get("not_by"):
-        rows.append(_row("Report public", f"not yet on {link('copy', f['not_by'])}", False))
-        gaps.append("held before the public could read the report")
-    elif not public and (said := f.get("said_public")):
-        rows.append({**_row("Report public", f"at least {said['days']} days before the meeting, the agency says. We have no saved copy from then.", "unclear"), "cites": [said["cite"]]})
+    elif f.get("later"):
+        rows.append(_row("Report public", f"not yet on the website on {link('copy', f['not_by'])}", False))
+        gaps.append("held before the report was on the website")
+    elif not public and f.get("said_public"):
+        rows.append(said_it())
     elif not public:
-        rows.append(_row("Report public", "we don't know when", None if f["kind"] == "council" and not f["consent"] else "unclear"))
+        missing = f". It wasn't on the website on {link('copy', f['not_by'])}." if f.get("not_by") else ""
+        rows.append(_row("Report public", f"we don't know when it was posted{missing}", "unclear"))
     elif public["days"] < 0:
         rows.append(_row("Report public", f"by {link('public', public['on'])}, {off(-public['days'])} the meeting, and we don't know if it was sooner", "unclear"))
     else:
-        by = {"file_made": "file made ", "commission_copy": "commission's copy made ", "saved_copy": "on the page by ", "packet": "in the packet posted "}.get(public["how"], "")
-        rows.append(_row("Report public", f"{by}{link('public', public['on'])}, {off(-public['days'])} the meeting", public["days"] <= 30))
-        gaps += [f"held {public['days']} days after the report came out, not within 30"] if public["days"] > 30 else []
+        by = {"file_made": "file made ", "saved_copy": "on the page by "}.get(public["how"], "")
+        rows.append(_row("Report public", f"{by}{link('public', public['on'])}, {off(-public['days'])} the meeting", None if f.get("started") else public["days"] <= 30))
+        if start := f.get("started"):
+            rows.append(_row("The 30 days", f"start when it's public and the {names.body} has it: {us_date(start['on'])}, {off(-start['days']) + ' the meeting' if start['days'] else 'the day of the meeting'}", True))
+        gaps += [f"held {public['days']} days after the report came out, not within 30"] if public["days"] > 30 and not f.get("started") else []
     if sent:
         rows.append(_row(f"Went to the {names.body}", f"{link('vote', sent['on'], of='report')}, {off(sent['days']) + ' the meeting' if sent['days'] else 'the same day'}",
-                         "unclear" if sent["days"] > 30 and not gaps and public and public.get("days", 0) >= 0 else None))
+                         "unclear" if sent["days"] > 30 and not gaps and (not public or public.get("days", 0) >= 0) else None))
+    if had := f.get("had_copy"):
+        rows.append({**_row("The commission had it", "in the papers for its meeting"), "cites": [had]})
     if (said := f.get("said_public")) and public:
         rows.append({**_row("Public before that, it says", f"at least {said['days']} days before the meeting"), "cites": [said["cite"]]})
     if "announced" in f:

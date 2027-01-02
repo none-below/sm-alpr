@@ -1905,7 +1905,7 @@ def test_whether_a_vote_decided_on_each_model(says, named, want):
 
 # Words a person typed on a finding: odd cases ({"text": ...}) and extra lines (`also`). They can't
 # follow a new document, so a fact the map knows is better. Raise this only for a real oddity.
-MOST_TYPED = {"odd": 7, "also": 59}
+MOST_TYPED = {"odd": 6, "also": 59}
 
 
 def test_findings_are_facts_not_sentences():
@@ -1961,6 +1961,53 @@ def test_a_vote_opens_the_minutes_at_its_own_item():
     assert find("order", "2023-05-01", "b") == {"source": "quote", "page": 4}
     assert find("vote", "2023-05-02", "renewal") is None, "nothing on file for that day, so no link"
     assert find("report", "2023-05-01", "") is None
+
+
+@pytest.mark.parametrize("public,council,held,want", [
+    ("2026-02-12", "2026-03-16", "2026-03-16", "met"),      # public 32 days before, and the council got it that night
+    ("2026-02-12", "2026-02-13", "2026-03-16", "not_met"),  # everybody had it for more than 30 days
+    ("2026-02-23", "2026-05-04", "2026-04-01", "not_met"),  # the council got it after the meeting, so the day it was public counts
+    ("2024-07-31", "2024-06-24", "2024-08-06", "met"),      # the council had it first
+])
+def test_the_30_days_for_a_community_meeting_start_when_everybody_has_the_report(public, council, held, want):
+    at = {"id": "c", "type": "regular", "date": council, "items": [{"item": "1"}], "sources": []}
+    own = [] if held == council else [{"id": "m", "type": "community", "date": held, "sources": []}]
+    r = {"id": "r", "year": 2025, "released": public, "said_by": {"released": {"source": "web"}}, "submitted": {"meeting": "c", "item": "1"},
+         "community_meeting": "m" if own else "c", "sources": [{"source": "report"}]}
+    rec = record(annual_reports=[r], meetings=[at, *own])
+    rec["sources"] += [{"id": "web", "kind": "web_capture"}, {"id": "report", "kind": "annual_report"}]
+    assert outcome(rec, "community_meeting", "r") == want
+
+
+@pytest.mark.parametrize("kind,pages,want,says", [
+    ("committee", {}, "indeterminate", "we don't know when it was posted"),
+    ("committee", {"2025-06-13": False}, "indeterminate", "we don't know when it was posted. It wasn't on the website on 6/13/2025."),
+    ("committee", {"2025-06-13": False, "2025-11-04": True}, "not_met", "not yet on the website on 6/13/2025"),
+    ("committee", {"2025-11-04": True, "2026-02-01": False}, "indeterminate", "we don't know when it was posted"),  # up, then taken down
+    ("regular", {"2025-06-13": False}, "indeterminate", "we don't know when it was posted. It wasn't on the website on 6/13/2025."),
+])
+def test_a_report_in_a_meeting_s_papers_isn_t_posted(kind, pages, want, says):
+    """The 30 days need the report on the agency's website. The copy a commission or council had is shown and starts nothing."""
+    m = {"id": "m", "type": kind, "date": "2025-03-17", "body": "Safety Commission", "items": [{"item": "1"}], "sources": ["copy"]}
+    council = {"id": "c", "type": "regular", "date": "2025-04-09", "items": [{"item": "2"}], "sources": []}
+    at = {"meeting": "m", "item": "1"} if kind == "regular" else {"meeting": "c", "item": "2"}
+    r = {"id": "r", "year": 2024, "submitted": at, "community_meeting": "m", "sources": [{"source": "copy"}]}
+    rec = record(annual_reports=[r], meetings=[m, council])
+    rec["sources"] += [{"id": "copy", "kind": "annual_report", "meeting": "m", "file_dates": {"created": "2025-03-13"}},
+                       *({"id": f"page-{d}", "kind": "web_capture", "date": d, **({"reports_linked": ["r"]} if up else {"reports_not_linked": ["r"]})} for d, up in pages.items())]
+    got = calc(rec)["community_meeting", "r"]
+    table_ = {x["label"]: x["says"] for x in got["rows"]}
+    assert (got["outcome"], table_["Report public"]) == (want, says)
+    assert ("The commission had it" in table_) == (kind == "committee")
+
+
+def test_the_agency_s_word_on_posting_shows_without_a_community_meeting_on_file():
+    m = {"id": "c", "type": "regular", "date": "2024-03-04", "items": [{"item": "1", "on_consent": True}], "sources": []}
+    r = {"id": "r", "year": 2023, "submitted": {"meeting": "c", "item": "1"}, "sources": [{"source": "invoice"}],
+         "public_before": {"days": 30, "source": "staff", "page": 20, "quote": "at least 30 days prior to this meeting"}}
+    got = calc(record(annual_reports=[r], meetings=[m]))["community_meeting", "r"]
+    row = next(x for x in got["rows"] if x["label"] == "Report public")
+    assert got["outcome"] == "indeterminate" and row["says"].startswith("at least 30 days before the meeting, the agency says") and row["cites"][0]["page"] == 20
 
 
 def test_a_typed_line_can_name_its_document():

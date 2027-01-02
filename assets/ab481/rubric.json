@@ -233,6 +233,16 @@
       "decided": "2026-12-30"
     },
     {
+      "id": "community_meeting_clock",
+      "question": "When do the 30 days for the community meeting start?",
+      "decision": "On the later of two days: the day the report was public and the day the governing body had it. § 7072(b) counts from 'submitting and publicly releasing' the report, so both have to have happened. Public means posted on the agency's website, where § 7072(a) says the report has to be. A copy in a council packet or in the papers of a commission isn't enough. The page shows it, and it doesn't start the 30 days. If the body only got the report after the community meeting, the 30 days start on the day it was posted. If no record shows that it was posted, the answer is indeterminate, and report_posted says that it's missing. When the body's own meeting is also the community meeting and it gets the report that day, the meeting is on time, however long the report had been posted. The page shows both days.",
+      "basis": [
+        "gov-7072"
+      ],
+      "status": "decided",
+      "decided": "2027-01-02"
+    },
+    {
       "id": "own_plans",
       "question": "Whose plans to get more equipment does a yearly report have to give, and what shows that there was a plan?",
       "decision": "The agency's own. § 7072(a)(6) asks for the quantity sought 'If the law enforcement agency intends to acquire additional military equipment in the next year'. So a report isn't marked down for another agency's plan, and one that says nothing isn't marked down while no record shows that the agency had a plan. The year starts on the day the governing body had the report, or on the first day it's known to be public if it went to no meeting. It ends early on the day the body has the next report, and only the newest report the body has answers for what comes after that. What comes up on the day of the next report counts for both, unless the newer one says that the agency wants it. What comes up on the day of the report itself counts too, unless it's an order for drones that are new in the report's list since the one before. An order, gift, lease, loan or trial in that time shows a plan, also when it was called off later. So does any other paper for more equipment that went to the body, whatever the body did with it: a plan, a price quote, a grant application, a policy that says the agency wants more, a vote to buy. A paper like that isn't enough if it never went to the body. The agency may say that the plan came up after the report, so the page gives the day of the report and the day of the order or the item.",
@@ -1404,7 +1414,7 @@
     {
       "id": "community_meeting",
       "label": "Was there a community meeting within 30 days of the yearly report?",
-      "explain": "After the report comes out, the agency has 30 days to hold a well-publicized meeting where people can ask about it.",
+      "explain": "Once the report is on the agency's website and the {body} has it, the agency has 30 days to hold a well-publicized meeting where people can ask about it.",
       "group": "report",
       "tier": "requirement",
       "cite": "§ 7072(b)",
@@ -1418,9 +1428,11 @@
         "minutes",
         "pra_response"
       ],
-      "test": "Record the meeting date, place, and how it was announced. The governing body's own hearing on the report can count if it allowed open discussion of the report; record that it was that hearing. Outside the 30 days is not_met with the days shown. 'Well-publicized' and 'conveniently located' are recorded as facts (notice channels, lead time, venue, time of day), not scored.",
+      "test": "Record the meeting date, place, and how it was announced. The governing body's own hearing on the report can count if it allowed open discussion of the report; record that it was that hearing. The 30 days start as decision community_meeting_clock says. Outside them is not_met with the days shown. 'Well-publicized' and 'conveniently located' are recorded as facts (notice channels, lead time, venue, time of day), not scored.",
       "automation": "manual",
-      "decisions": [],
+      "decisions": [
+        "community_meeting_clock"
+      ],
       "records": [
         "meeting_date",
         "venue",

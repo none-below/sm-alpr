@@ -867,23 +867,26 @@ def web_copy(r: dict, rec: dict) -> tuple[dict, str | None] | None:
                  if (s := src[c["source"]])["kind"] == "annual_report" and not s.get("meeting")), None)
 
 
-def made_public(r: dict, rec: dict, m: dict | None = None) -> tuple[dict, dict] | None:
-    """The first day a report was public, as far as the records show: ({on, how}, cite). how:
-    agency_says, saved_copy or posted (dated by its web address or server) for a date on record,
-    else file_made, or commission_copy for the one a commission had at its meeting m."""
+def made_public(r: dict, rec: dict) -> tuple[dict, dict] | None:
+    """The first day a report was on the agency's website, as far as the records show: ({on, how}, cite).
+    how: agency_says, saved_copy or posted (dated by its web address or server) for a date on record,
+    else file_made. A copy in the papers of a council or commission meeting doesn't count
+    (decision community_meeting_clock)."""
     src = {s["id"]: s for s in rec.get("sources", [])}
     if on := r.get("released"):
         by = r["said_by"]["released"]
         s = src[by["source"]]
         how = "saved_copy" if s["kind"] == "web_capture" else "posted" if s["kind"] == "annual_report" and s.get("date") == on else "agency_says"
         return {"on": on, "how": how}, by
-    if m and m["type"] == "committee":
-        for s in map(src.get, m.get("sources", [])):
-            if s["kind"] == "annual_report" and (made := s.get("file_dates", {}).get("created")):
-                return {"on": made, "how": "commission_copy"}, {"source": s["id"], "page": 1}
     if (found := web_copy(r, rec)) and found[1]:
         return {"on": found[1], "how": "file_made"}, found[0]
     return None
+
+
+def copy_at(m: dict, rec: dict) -> dict | None:
+    """The cite of the report in a meeting's own papers."""
+    kinds = {s["id"]: s["kind"] for s in rec.get("sources", [])}
+    return next(({"source": s, "page": 1} for s in m.get("sources", []) if kinds.get(s) == "annual_report"), None)
 
 
 def posted_report(r: dict, rec: dict) -> tuple[str, dict, list[dict]] | None:
@@ -930,51 +933,65 @@ def minutes_of(rec: dict, m: dict, item: str | None = None) -> list[dict]:
     return [{"source": s, **at} for k in ("minutes", "meeting_video") for s in m.get("sources", []) if kinds.get(s) == k][:1]
 
 
+def said_public(r: dict) -> dict:
+    """The agency's word that a report was on its website so many days before the meeting, with no day."""
+    said = r.get("public_before")
+    return {"said_public": {"days": said["days"], "cite": plain(said)}} if said else {}
+
+
 def held_meeting(r: dict, rec: dict, looks: list[str]) -> tuple[str, dict, list[dict]] | None:
     """Whether there was a community meeting within 30 days of a report coming out:
     (outcome, facts, cites). looks: full searches for one. None if nothing on file speaks to it.
 
-    The time runs from when the report was public and with the governing body. A meeting held before
-    the body had it counts if that came within 30 days too; further apart than that, the law can be read
-    either way. The body's own meeting counts when the report was an item of its own; on the consent
-    calendar, where many items pass in one vote, it can be read either way."""
+    The 30 days start once the report is on the agency's website and with the governing body, or on the
+    day it's posted if the body only got it after the meeting. A meeting held before the body had it counts
+    if that came within 30 days too; further apart than that, the law can be read either way. With no sign
+    that the report was ever posted, the answer is open, and report_posted says that it's missing. The
+    body's own meeting counts when the report was an item of its own; on the consent calendar, where many
+    items pass in one vote, it can be read either way."""
     sent, m = received(r, rec), next((m for m in rec.get("meetings", []) if m["id"] == r.get("community_meeting")), None)
     at = r.get("submitted")
     item = council_item(rec, at)
     if not m:
         if not item:
             return ("not_found", {"none": True}, []) if looks else None
-        facts = {"council": {"on": sent, "consent": bool(item.get("on_consent"))}}
+        facts = {"council": {"on": sent, "consent": bool(item.get("on_consent"))}, **said_public(r)}
         if looks:
             return "not_found", {"none": True, **facts}, []
         held = next(x for x in rec["meetings"] if x["id"] == at["meeting"])
         return ("indeterminate", facts, minutes_of(rec, held, item["item"])) if item.get("on_consent") else None
     kind = {"community": "own", "committee": "commission"}.get(m["type"], "council")
-    on, public = m["date"], made_public(r, rec, m)
-    facts = {"on": on, "kind": kind, **{k: m[k] for k in ("event", "venue", "announced", "announced_proof", "languages") if k in m}}
+    on, public = m["date"], made_public(r, rec)
+    facts = {"on": on, "kind": kind, **{k: m[k] for k in ("event", "venue", "announced", "announced_proof", "languages") if k in m}, **said_public(r)}
     # A commission took up nothing else; the governing body's item is the report's own.
     heard = at["item"] if kind == "council" else m["items"][0]["item"] if m.get("items") else None
     cites = [*r.get("community_meeting_said", []), *m.get("notice", []), *(minutes_of(rec, m, heard) if kind != "own" else [])]
-    if said := r.get("public_before"):  # the agency's word, with no day
-        facts["said_public"] = {"days": said["days"], "cite": plain(said)}
     if public:
         facts["public"] = {**public[0], "days": days(public[0]["on"], on)}
         cites.append(public[1])
+    late = bool(public) and days(max(public[0]["on"], sent if sent and sent <= on else ""), on) > AHEAD
+    if public and facts["public"]["days"] > AHEAD and not late:
+        facts["started"] = {"on": sent, "days": days(sent, on)}
     if kind == "council":
         facts["consent"] = bool(item and item.get("on_consent"))
-        late = public and facts["public"]["days"] > AHEAD
-        return "not_met" if late else "indeterminate" if facts["consent"] else "met", facts, cites
+    elif sent:
+        facts["sent"] = {"on": sent, "days": days(on, sent)}
     if kind == "commission":
         facts["body"] = m["body"]
-    if sent:
-        facts["sent"] = {"on": sent, "days": days(on, sent)}
-    if gone := next((s for s, x in page_copies(rec, r["id"]) if not x and s["date"] >= on and not (public and public[0]["on"] <= on)), None):
-        facts["not_by"] = gone["date"]
-        return "not_met", facts, [*cites, {"source": gone["id"]}]
-    if not public or public[0]["on"] > on:
-        return "indeterminate", facts, cites
-    if days(max(public[0]["on"], sent if sent and sent <= on else ""), on) > AHEAD:
+        if had := copy_at(m, rec):
+            facts["had_copy"] = had
+            cites.append(had)
+    before = bool(public) and public[0]["on"] <= on
+    copies = [(s, x) for s, x in page_copies(rec, r["id"]) if s["date"] >= on]
+    if copies and not copies[0][1] and not before:
+        facts["not_by"] = copies[0][0]["date"]
+        cites.append({"source": copies[0][0]["id"]})
+        if public or any(x for _, x in copies):  # it did go up, later
+            return "not_met", {**facts, "later": True}, cites
+    if late:
         return "not_met", facts, cites
+    if facts.get("consent") or not before and "said_public" not in facts:
+        return "indeterminate", facts, cites
     return "indeterminate" if sent and days(on, sent) > AHEAD else "met", facts, cites
 
 
@@ -1988,7 +2005,7 @@ def finder(rec: dict) -> Callable[[str, str, str], dict | None]:
         return next((p for a in rec.get("approval_events", []) for p in a.get("posted", []) if p["on"] == on and how in ("", p["how"])), None)
 
     def public(on, _):
-        found = [f for r in reports for m in (None, *meetings) if (f := made_public(r, rec, m))]
+        found = [f for r in reports if (f := made_public(r, rec))]
         return next((c for f, c in found if f["on"] == on), None)
 
     def file(on, _):
