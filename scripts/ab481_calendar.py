@@ -113,7 +113,7 @@ def _why(d: dict, body: str) -> str:
         return (f"{LAW} requires the {body} to vote every year on whether to keep allowing the equipment. "
                 f"The last vote was on {last}. We count “every year” as once each calendar year, so the next is due by {due}. (Gov. Code § 7071(e)(1))")
     return (f"{LAW} gives an agency {MEETING_DAYS} days after its yearly report comes out to hold a public meeting about it. "
-            f"This report came out on {last}, so the meeting is due by {due}. (Gov. Code § 7072(b))")
+            f"This report was public by {last}, so the meeting is due by {due} at the latest. (Gov. Code § 7072(b))")
 
 
 def details(d: dict, rec: dict, others: list[dict]) -> str:

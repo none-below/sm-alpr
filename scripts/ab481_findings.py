@@ -52,6 +52,7 @@ Each finding is facts. ab481_wording.py turns them into the table the page shows
 """
 
 import sys
+from collections import Counter
 from collections.abc import Callable
 from datetime import date, timedelta
 from pathlib import Path
@@ -84,6 +85,20 @@ def resting(entries) -> dict:
     """{"basis": ...} for facts drawn from several entries: a record only if every one of them is."""
     known = {e["basis"] for e in entries if e.get("basis")}
     return {"basis": CLAIM if CLAIM in known else RECORD} if known else {}
+
+
+def rough(e: dict) -> dict:
+    """{"when": "by" or "about"} for something whose day isn't known: the latest it could be, or roughly when."""
+    when = e.get("when") or e.get("date_basis")
+    return {"when": when} if when in ("by", "about") else {}
+
+
+def earliest(e: dict) -> str:
+    """The first day something can have happened. A date that is only the latest possible says nothing about that,
+    so it takes a record that does (not_before)."""
+    return first_day(e.get("not_before", "0001-01-01") if e.get("date_basis") == "by" else e["date"])
+
+
 # What says only that the agency wants it: a report's or a plan's wish, or asking for a price.
 HELD = HOLDING | ORDERING | {"report"}
 WANTING = {"sought", "plans", "quote", "rfp", "2576a_request", "grant", "proposal_response", "canceled_order"}
@@ -337,6 +352,7 @@ def sightings(rec: dict) -> list[dict]:
     models is what the line may stand for; matched, whether it names exactly one; together,
     the count it shares with other lines. A report line for equipment the agency only wants
     is "sought".
+    since, for an event: the first day it can have happened, when its day isn't known.
     An approval's own list is not a sighting: it says what is allowed, not what is there.
     """
     out = []
@@ -354,7 +370,7 @@ def sightings(rec: dict) -> list[dict]:
     dates = {s["id"]: s.get("date") for s in rec.get("sources", [])}
     for e in rec.get("equipment_events", []):
         if e["kind"] in SEEKING:
-            add(e.get("equipment"), e["date"], "canceled_order" if e.get("canceled") else e["kind"], e["sources"], resting([e]))
+            add(e.get("equipment"), e["date"], "canceled_order" if e.get("canceled") else e["kind"], e["sources"], {**resting([e]), **rough(e), "since": earliest(e)})
     for q in rec.get("equipment_counts", []):
         add(q.get("equipment"), q["date"], q["says"], q["sources"])
     for r in rec.get("annual_reports", []):
@@ -428,13 +444,13 @@ def full_searches(rec: dict, grades: dict, element: str, on: str) -> list[str]:
             and last_day((s.get("window") or {}).get("to") or "0000") >= last_day(on)[:10]]
 
 
-def policy_on(rec: dict, on: str) -> dict:
-    """The approved policy in force on a day: the last one approved by then. Two if the record gives
-    only the month or the year and another was approved in it."""
+def policy_on(rec: dict, on: str, end: str | None = None) -> dict:
+    """The approved policy in force on a day: the last one approved by then. If the record gives only
+    a time from `on` to `end`, also each one approved in it. none_yet: that time starts before the first one."""
     votes, texts = adopted_events(rec), {p["id"]: p for p in rec.get("policy_versions", [])}
-    then = [a for a in votes if a["adopted"] <= first_day(on)][-1:] + [a for a in votes if first_day(on) < a["adopted"] <= last_day(on)]
+    then = [a for a in votes if a["adopted"] <= first_day(on)][-1:] + [a for a in votes if first_day(on) < a["adopted"] <= last_day(end or on)]
     return {"approved": [{"on": a["adopted"], **({"name": n} if (n := texts.get(a.get("policy_version"), {}).get("number")) else {})} for a in then],
-            **({"first": votes[0]["adopted"]} if votes and not then else {})}
+            **({"first": votes[0]["adopted"]} if votes and not then else {}), **({"none_yet": True} if then and then[0]["adopted"] > first_day(on) else {})}
 
 
 def bought_since(r: dict, rec: dict, grades: dict) -> dict:
@@ -446,14 +462,14 @@ def bought_since(r: dict, rec: dict, grades: dict) -> dict:
         return r
     until = next((a["adopted"] for a in adopted_events(rec) if a["adopted"] > vote["adopted"]), date.max.isoformat())
     own_vote = {a["adopted"] for a in purchase_votes(rec)}
-    buys = sorted((e for e in rec.get("equipment_events", []) if e["kind"] in ("contract", "purchase") and not e.get("canceled")
-                   and vote["adopted"] < first_day(e["date"]) and last_day(e["date"]) < until and e["date"] not in own_vote
+    buys = sorted((e for e in rec.get("equipment_events", []) if e["kind"] in ("contract", "purchase") and not e.get("canceled") and e.get("equipment") != []
+                   and vote["adopted"] < earliest(e) and last_day(e["date"]) < until and not any(earliest(e) <= day <= last_day(e["date"]) for day in own_vote)
                    and full_searches(rec, grades, "acquisition_after_approval", e["date"])), key=lambda e: e["date"])
     if not buys:
         return r
     cites = [{**plain((e.get("said_by") or {}).get("date") or e["sources"][0]), "line": "C"} for e in buys]
     return {**r, "outcome": "partial" if r["outcome"] == "met" else r["outcome"], "evidence": [*r.get("evidence", []), *cites],
-            "facts": {**r["facts"], "C": "not_since", "bought": [e["date"] for e in buys]}}
+            "facts": {**r["facts"], "C": "not_since", "bought": [{"date": e["date"], **rough(e)} if rough(e) else e["date"] for e in buys]}}
 
 
 def calculate(rec: dict, *, rubric: dict, catalog: dict, grades: dict, peers: dict | None = None) -> list[dict]:
@@ -543,25 +559,30 @@ def calculate(rec: dict, *, rubric: dict, catalog: dict, grades: dict, peers: di
     for a, after in zip(votes, [*votes[1:], None]):
         until, text = after["adopted"] if after else date.max.isoformat(), texts.get(a.get("policy_version"))
         describes = {m for m, _ in policy_list(rec, a["adopted"])}
-        mine = {}  # model -> the first record of it from this policy's time
+        mine = {}  # model -> the first record of it from this policy's time. An event has to be from that time whatever its day was.
+        unsearched = set()  # models it got after the last day somebody looked for a newer policy
         for s in had:
             # What it bought before the vote is still its own, though no later record may name it.
-            if (last_day(s["date"]) >= a["adopted"] or s["what"] in ORDERING) and first_day(s["date"]) < until and (after or searched("policy_approved", s["date"])):
-                mine.setdefault(s["models"][0], s)
+            start, end = (s["since"], last_day(s["date"])) if "since" in s else (last_day(s["date"]), first_day(s["date"]))
+            if (start >= a["adopted"] or s["what"] in ORDERING) and end < until:
+                if after or searched("policy_approved", s["date"]):
+                    mine.setdefault(s["models"][0], s)
+                else:
+                    unsearched.add(s["models"][0])
         out_of_it = {m: s for m, s in mine.items() if m not in describes}
-        if not mine or not text:
+        if not mine or not text or (not out_of_it and unsearched - describes):
             continue
         before = [m for m in out_of_it if any(s["models"] == [m] and last_day(s["date"]) < a["adopted"] for s in had)]
         new: dict[tuple, list] = {}
         for m, s in out_of_it.items():
             if m not in before:
-                new.setdefault((s["date"], s["what"], s["cite"]["source"]), []).append(m)
+                new.setdefault((s["date"], s["what"], s.get("when", ""), s["cite"]["source"]), []).append(m)
         add("policy_covers_new_models", {"id": a["id"]}, "not_met" if out_of_it else "met",
             [cite_of(text["equipment_listed"][0], text["sources"]) if text.get("equipment_listed") else text["sources"][0]],
             searches=[] if after or not out_of_it else searched("policy_approved", max(s["date"] for s in out_of_it.values())),
             facts={"listed": [m for m in catalog if m in describes], **({"until": until} if after else {}),
                    **({"had": before, "had_in": plain_cites(out_of_it[m]["cite"] for m in before)} if before else {}),
-                   "later": [{"on": on, "how": how, "models": ms, "cite": plain(out_of_it[ms[0]]["cite"])} for (on, how, _), ms in sorted(new.items())]})
+                   "later": [{"on": on, "how": how, "models": ms, "cite": plain(out_of_it[ms[0]]["cite"]), **rough(out_of_it[ms[0]])} for (on, how, *_), ms in sorted(new.items())]})
 
     def standing(m: str, start: str, end: str, element: str, owner: str | None = None):
         """True: approved by `start`. False: not approved by `end`. UNSETTLED: only on one
@@ -572,10 +593,12 @@ def calculate(rec: dict, *, rubric: dict, catalog: dict, grades: dict, peers: di
         a = by_owner.get((m, owner))
         if a and a["date"] <= first_day(start):
             return True
-        if m in approved and approved[m]["date"] <= first_day(start):
+        if a and a["date"] <= last_day(end):
+            return None  # approved in the time the record leaves open
+        if m in approved and approved[m]["date"] <= last_day(end):
             return THEIRS if a or searched(element, end) else None
         if a or m in approved:
-            return False if (a or approved[m])["date"] > last_day(end) else None
+            return False
         if not searched(element, end):
             return None
         v = unsettled.get(m)
@@ -584,34 +607,46 @@ def calculate(rec: dict, *, rubric: dict, catalog: dict, grades: dict, peers: di
         return UNSETTLED if v["date"] <= first_day(start) else None
 
     for e in rec.get("equipment_events", []):
-        if e["kind"] not in SEEKING or last_day(e["date"]) < LAW_IN_FORCE:
-            continue
+        if e["kind"] not in SEEKING or last_day(e["date"]) < LAW_IN_FORCE or e.get("equipment") == []:
+            continue  # an empty list: it brings no drones
         # A quote is only a proposal (decision quote_is_proposal), so a reader needs to see what it was for.
-        priced = {ln["type"]: ln.get("quantity") for ln in e.get("equipment", []) if ln.get("type")} if e["kind"] == "quote" else {}
+        numbers = {}  # one list for each model: it can be on two lines, and a number can be in words ("several")
+        for ln in e.get("equipment", []) if e["kind"] == "quote" else []:
+            if ln.get("type"):
+                numbers.setdefault(ln["type"], []).append(ln.get("quantity"))
+        priced = {m: sum(n) if all(isinstance(q, int) for q in n) else n[0] if len(n) == 1 else None for m, n in numbers.items()}
         mine = {c[0]: ln.get("owner") for ln in e.get("equipment", []) if len(c := candidates(ln)) == 1}
         looks = searched("acquisition_after_approval", e["date"])
+        before_law = earliest(e) < LAW_IN_FORCE  # only the latest day is known, so it may be older than the law
         if not mine:
             # Nothing says which models. If no list had any of the agency's own by then, that settles it.
             if all(ln.get("owner") for ln in e.get("equipment", [])) and e.get("equipment") or any(candidates(ln) for ln in e.get("equipment", [])):
                 continue  # another agency's, or one of two models
-            none = looks and not lists_own(rec, last_day(e["date"]))
+            none = looks and not before_law and not lists_own(rec, last_day(e["date"]))
             add("acquisition_after_approval", {"id": e["id"]}, "not_met" if none else "indeterminate", [*e["sources"], *(lists if none else [])],
-                searches=looks if none else [], facts={"kind": e["kind"], **resting([e]), "policy": policy_on(rec, e["date"]), **({"none_own": True} if none else {})})
+                searches=looks if none else [], facts={"kind": e["kind"], **resting([e]), **rough(e), "policy": policy_on(rec, earliest(e), e["date"]), **({"none_own": True} if none else {})})
             continue
-        ok = {m: standing(m, e["date"], e["date"], "acquisition_after_approval", o) for m, o in mine.items()}
+        ok = {m: standing(m, earliest(e), e["date"], "acquisition_after_approval", o) for m, o in mine.items()}
+        old = {m: ok[m] for m in ok if ok[m] in (False, THEIRS)} if before_law else {}
+        ok |= dict.fromkeys(old)
 
         def approval(m):
             """How the approval of a model stood when this happened."""
+            if m in old:
+                return {"approval": "before_law", **({"owner": approved[m].get("owner", "the agency")} if old[m] == THEIRS else {"on": approved[m]["date"]} if m in approved else {})}
             if ok[m] == UNSETTLED:
                 v = unsettled[m]
                 return {"approval": "buy" if v.get("purchase") else "keep_using" if v["keeps"] else "renew", "on": v["date"]}
             if m not in approved:
-                return {"approval": "none" if ok[m] is False else "unsure"}
+                v = ok[m] is None and looks and unsettled.get(m)
+                return {"approval": "none" if ok[m] is False else "unsure", **({"vote": v["date"], "of": "buy" if v.get("purchase") else "report"} if v else {})}
             a = own.get(m) or approved[m]
             if ok[m] == THEIRS:
                 return {"approval": "theirs", "owner": approved[m].get("owner", "the agency")}
+            if ok[m] is None and a.get("owner") and not mine[m]:
+                return {"approval": "theirs_so_far", "owner": a["owner"]}  # and nobody has searched for one of its own
             if ok[m] is False:
-                return {"approval": "later", "on": a["date"], **({"days": days(e["date"], a["date"])} if len(e["date"]) == 10 else {}),
+                return {"approval": "later", "on": a["date"], **({"days": days(e["date"], a["date"])} if len(e["date"]) == 10 and not rough(e) else {}),
                         **({"owner": a["owner"]} if a.get("owner") and not mine[m] else {})}
             return {"approval": "approved" if ok[m] else "unsure", "on": a["date"]}
 
@@ -619,7 +654,7 @@ def calculate(rec: dict, *, rubric: dict, catalog: dict, grades: dict, peers: di
         add("acquisition_after_approval", {"id": e["id"]}, combine(ok.values()),
             [*e["sources"], *[approved[m]["cite"] for m in mine if m in approved], *(lists if never else []),
              *[unsettled[m]["vote"] for m in mine if ok[m] == UNSETTLED]],
-            searches=looks if never or THEIRS in ok.values() else [], facts={"kind": e["kind"], **resting([e]), "policy": policy_on(rec, e["date"]), "models": {m: approval(m) for m in mine},
+            searches=looks if never or THEIRS in ok.values() else [], facts={"kind": e["kind"], **resting([e]), **rough(e), "policy": policy_on(rec, earliest(e), e["date"]), "models": {m: approval(m) for m in mine},
                                                                                         **({"priced": priced} if priced else {})})
 
     # Flights by a model nobody had approved. Whether an approved model's flights kept
@@ -772,7 +807,7 @@ def calculate(rec: dict, *, rubric: dict, catalog: dict, grades: dict, peers: di
             add("report_quantity_sought", {"id": r["id"]}, found[0], found[2], facts=found[1])
         if found := count_checks(r, rec, catalog, peers or {}):
             facts, proof = found
-            add("report_count_mismatch", {"id": r["id"]}, "met" if mismatched(facts) else "not_met", proof, facts=facts)
+            add("report_count_mismatch", {"id": r["id"]}, "met" if mismatched(facts) else "indeterminate" if any(c.get("unsure") for c in facts.get("counts", [])) else "not_met", proof, facts=facts)
 
     for r in rec.get("annual_reports", []):
         lines = [ln for ln in r.get("equipment_reported", []) if not sought_only(ln)]
@@ -789,7 +824,7 @@ def calculate(rec: dict, *, rubric: dict, catalog: dict, grades: dict, peers: di
             "met" if not bad and not gone else "not_met" if bad == len(lines) else "partial",
             [*(cite_of(ln, r["sources"]) for ln in lines), *(s["cite"] for x in (gone, ordered, newer) for s in x.values())],
             facts={"lines": len(lines), **{k: [ln["as_written"] for ln in v] for k, v in named.items() if v}, **({"gone": list(gone)} if gone else {}),
-                   **({"ordered": {m: {"what": s["what"], "date": s["date"], **resting([s])} for m, s in ordered.items()}} if ordered else {}),
+                   **({"ordered": {m: {"what": s["what"], "date": s["date"], **resting([s]), **rough(s)} for m, s in ordered.items()}} if ordered else {}),
                    **({"newer": {m: s["n"] for m, s in newer.items()}} if newer else {})})
     return out
 
@@ -1059,7 +1094,7 @@ def peer_counts(recs: dict[str, dict], catalog: dict) -> dict[str, dict]:
         # Lines with two models' names, to tell one name from another in a report on the same drones (other_name).
         either = [{"year": r["year"], "types": ln["could_be"], "n": ln.get("quantity"), "as_written": ln["as_written"], "cite": cite_of(ln, r["sources"])}
                   for r in rec.get("annual_reports", []) for ln in r.get("equipment_reported", []) if len(ln.get("could_be") or []) > 1]
-        out[f"the {rec['agency']['name']}"] = {"key": key, "name": rec["agency"]["name"], "sources": sources,
+        out[f"the {rec['agency']['name']}"] = {"key": key, "name": rec["agency"]["name"], "county": rec["agency"].get("county"), "sources": sources,
                                                "reports": sorted(rows, key=lambda x: x["date"]), "either": either}
     return out
 
@@ -1079,7 +1114,17 @@ def own_report_of(owner: str, on: str, peers: dict) -> dict | None:
 def orders(rec: dict, start: str, end: str) -> list[dict]:
     """Orders and donations from start up to, and not on, end."""
     return [e for e in rec.get("equipment_events", []) if e["kind"] in ORDERING and not e.get("canceled")
-            and start <= first_day(e["date"]) and last_day(e["date"]) < end]
+            and start <= earliest(e) and last_day(e["date"]) < end]
+
+
+def orders_say(rec: dict, start: str, end: str, catalog: dict) -> dict:
+    """The agency's own orders from start to end. n: how many drones they are for. blank: how many of them give no
+    number. maybe: the days of the ones that may be from then or not, because their exact day isn't known."""
+    count = lambda e: tallies(e["equipment"], catalog).get(None) if "equipment" in e else {"n": 0, "vague": 1}  # an empty list brings none
+    sure = orders(rec, start, end)
+    own, maybe = [count(e) for e in sure], [e for e in orders(rec, "", "9999") if e not in sure and earliest(e) < end and last_day(e["date"]) >= start and count(e)]
+    return {"n": sum(t["n"] for t in own if t), "blank": sum(bool(t and t["vague"]) for t in own),
+            **({"maybe": [{"date": e["date"], **rough(e)} for e in maybe]} if maybe else {})}
 
 
 def bought_between(rec: dict, start: str, end: str, known, wanted, catalog: dict) -> tuple[int, list[dict], dict]:
@@ -1100,7 +1145,7 @@ def bought_between(rec: dict, start: str, end: str, known, wanted, catalog: dict
 
 
 def got_rid_of_any(rec: dict, end: str) -> bool:
-    return any(e["kind"] in ("disposal", "transfer_out") and first_day(e["date"]) <= end for e in rec.get("equipment_events", []))
+    return any(e["kind"] in ("disposal", "transfer_out") and earliest(e) <= end for e in rec.get("equipment_events", []))
 
 
 def said_counts(rec: dict, catalog: dict) -> list[dict]:
@@ -1144,7 +1189,7 @@ def count_checks(r: dict, rec: dict, catalog: dict, peers: dict) -> tuple[dict, 
 
     def compare(against, other, differs, cites, value=n, **more):
         counts.append({"against": against, "report": value, "other": other, "differs": differs,
-                       **{k: v for k, v in more.items() if v not in (None, [], 0) or k == "said_bought"}})
+                       **{k: v for k, v in more.items() if v not in (None, [], 0) or k in ("said_bought", "on_file")}})
         proof.extend((not differs, c) for c in cites)
 
     before = [x for x in sorted(rec.get("annual_reports", []), key=lambda x: x["year"]) if x["year"] < r["year"] and x.get("equipment_reported")]
@@ -1158,7 +1203,7 @@ def count_checks(r: dict, rec: dict, catalog: dict, peers: dict) -> tuple[dict, 
             ordered = next((e for e in rec.get("equipment_events", []) if q["n"] != n and e["kind"] in ORDERING
                             and tallies([ln for ln in e.get("equipment", [])], catalog).get(None, {}).get("n") == n), None)
             compare("record", q["n"], q["n"] != n, [q["cite"]], date=q["date"], kind=q["kind"], covers=q["covers"], basis=q.get("basis"),
-                    ordered={"date": ordered["date"], **resting([ordered])} if ordered else None)
+                    ordered={"date": ordered["date"], **resting([ordered]), **rough(ordered)} if ordered else None)
         if own and not got_rid_of_any(rec, end):
             last = before[-1] if before else None
             then = last and reported(last, catalog).get(None)
@@ -1174,13 +1219,15 @@ def count_checks(r: dict, rec: dict, catalog: dict, peers: dict) -> tuple[dict, 
                 elif n <= then["n"] + k or said:
                     off = n != then["n"] + k if n <= then["n"] + k else n != then["n"] + said["n"]
                     told = bool(said) and n > then["n"] + k  # its own number explains what our records don't
-                    compare("last_report", then["n"], off, [then["cites"][0], *cites, *([plain(said)] if said and (off or told) else [])],
-                            bought=said["n"] if told and not off else k, bought_basis=CLAIM if told and not off else rests.get("basis") if k else None, **({"said_bought": said["n"]} if said and off else {}),
+                    ours = orders_say(rec, start, until, catalog)
+                    unsure = off and n > then["n"] + k and "maybe" in ours  # an order we have may be from then, and explain it
+                    compare("last_report", then["n"], off and not unsure, [then["cites"][0], *cites, *([plain(said)] if said and (off or told) else [])],
+                            bought=said["n"] if told and not off else k, bought_basis=CLAIM if told and not off else rests.get("basis") if k else None, **({"said_bought": said["n"]} if said and off else {}), **({"on_file": ours} if told and not off or unsure else {}), unsure=unsure,
                             gone=[m for m in then["models"] if m in catalog and m not in own["models"]] if off and k else [])
         for e in orders(rec, before and report_date(before[-1], rec) or covers(r)[0], on) if want else []:
             got = tallies(e.get("equipment", []), catalog).get(None)
             if got and set(got["models"]) & set(want):
-                compare("order", got["models"], got["models"] != want, got["cites"], want, date=e["date"], kind=e["kind"], **resting([e]))
+                compare("order", got["models"], got["models"] != want, got["cites"], want, date=e["date"], kind=e["kind"], **resting([e]), **rough(e))
 
     listed, owners = tallies(policy_list(rec, on).values(), catalog), []
     for o, t in mine.items():
@@ -1254,7 +1301,7 @@ def newest_contract(rec: dict, start: str, end: str, m: str | None = None) -> tu
             continue
         if pay.get("years") and f"{int(e['date'][:4]) + pay['years']}{first_day(e['date'])[4:]}" < start:
             continue
-        return {"date": e["date"], "kind": e["kind"], **resting([e]), **{k: pay[k] for k in ("first", "each_year", "years", "also") if k in pay}}, plain(pay)
+        return {"date": e["date"], "kind": e["kind"], **resting([e]), **rough(e), **{k: pay[k] for k in ("first", "each_year", "years", "also") if k in pay}}, plain(pay)
     return None
 
 
@@ -1398,121 +1445,295 @@ def policy_wants(m: str, rec: dict) -> tuple[str, dict, list[dict]]:
     return "not_met", facts, [cite_of(ln, a["sources"])]
 
 
-def drones_in(lines, catalog: dict) -> tuple[int, dict]:
-    """How many of the agency's own drones some lines are for, and how many of each model."""
-    n, models = 0, {}
-    for ln in lines or []:
-        c = candidates(ln)
-        if ln.get("owner") or not isinstance(ln.get("quantity"), int) or not {catalog[m]["kind"] for m in c} <= {"aircraft"}:
+# Getting it for a while counts too: § 7071(a)(1)(C) has "including by borrowing or leasing" (decision trials_are_acquisition).
+TRIED = {"trial", "demo"}
+FOR_A_WHILE = TRIED | {"lease", "loan"}
+GETTING = ORDERING | FOR_A_WHILE
+
+
+def aircraft(ln: dict, catalog: dict) -> bool:
+    """Whether a line is about drones, and not only their launch docks."""
+    return {catalog[m]["kind"] for m in candidates(ln)} <= {"aircraft"}
+
+
+def drones_in(e: dict, catalog: dict) -> dict:
+    """How many of the agency's own drones an order or a plan is for. n: the number, or the smallest it can be if `least`,
+    because a line gives none. models: how many of each, None where it doesn't say. blank: it gives no number and no model at all."""
+    lines = e.get("equipment") or []
+    own, n, models, least, blank, pools = [ln for ln in lines if not ln.get("owner") and aircraft(ln, catalog)], 0, {}, False, True, set()
+    for ln in own:
+        c, q, pool = candidates(ln), ln.get("quantity"), ln.get("quantity_together")
+        if q == 0:
             continue
-        n += ln["quantity"]
+        if pool:
+            n, q = n + (pool if pool not in pools else 0), None
+            pools.add(pool)
+        elif isinstance(q, int):
+            n += q
+        else:
+            n, least = n + 1, True
+        blank &= not (pool or c or isinstance(q, int))
         if len(c) == 1:
-            models[c[0]] = models.get(c[0], 0) + ln["quantity"]
-    return n, models
+            models[c[0]] = models.get(c[0], 0) + q if isinstance(q, int) and models.get(c[0], 0) is not None else None
+    if e.get("says") == "plans" and len(own) == len(lines) and e.get("total", 0 if lines else 1) > n:
+        n, least, blank = e.get("total", 1), "total" not in e, "total" not in e  # its own total, or only that there is a plan
+    return {"n": n, "models": models, **({"least": True} if least else {}), **({"blank": True} if blank and n else {})}
 
 
-def no_vote(rec: dict) -> dict[str, str]:
-    """Document -> what became of the agenda item it was filed under, when that never came to a vote."""
-    return {s: it["action"] for m in rec.get("meetings", []) for it in m.get("items", []) if "action" in it
-            for s in it.get("sources", [])}
+def own_meetings(rec: dict) -> list[dict]:
+    """The meetings of the governing body itself: no committee, community meeting or other city's council."""
+    body = rec["agency"]["governing_body"]["name"]
+    return [m for m in rec.get("meetings", []) if m.get("type") not in ("committee", "community") and m.get("body", body) == body]
+
+
+def on_agenda(rec: dict) -> dict:
+    """Document -> the item it was filed under at a meeting of the governing body: the day, and what became of it if it
+    didn't pass. (meeting, item) leads there too, for what only the minutes have."""
+    out = {}
+    for m in own_meetings(rec):
+        for it in m.get("items", []):
+            found = {"agenda": m["date"], **({"action": it["action"]} if "action" in it else {})}
+            out |= {(m["id"], it["item"]): found, **{s: found for s in it.get("sources", [])}}
+    return out
+
+
+def steps_to_get(rec: dict, catalog: dict) -> list[dict]:
+    """What shows that the agency got more drones of its own, or meant to, the surest first and then the newest. counts:
+    got      an order, gift, lease, loan or trial, or a delivery with no order on file
+    ordered  one that was called off later
+    asked    any other paper that went to the governing body, whatever it decided: a plan, a price quote, a grant, an order
+             still to come, a policy that says the agency wants more, a vote to buy. One step for each meeting that had it
+    None     a paper like that which didn't
+    start, end: the days it can have been. passed: the body voted for it. told: the body had it at a meeting. source, page:
+    where to read it. The rest is in drones_in() and on_agenda()."""
+    agenda, days = on_agenda(rec), {m["id"]: m["date"] for m in own_meetings(rec)}
+    heard = {s["id"] for s in rec.get("sources", []) if s.get("meeting") in days} | set(agenda)
+    voted = {a["policy_version"]: a["adopted"] for a in reversed(adopted_events(rec)) if a.get("policy_version")}
+    wants = lambda p: [{**ln, "quantity": ln["quantity_sought"], "quantity_together": None} for ln in p.get("equipment_listed", []) if ln.get("quantity_sought")]
+    papers = [*((e["kind"], e) for e in rec.get("equipment_events", []) if e["kind"] in SEEKING),
+              *(("plan", q) for q in rec.get("equipment_counts", []) if q["says"] == "plans"),
+              *(("vote", {**a, "equipment": a.get("equipment_approved"), "passed": a["adopted"]}) for a in purchase_votes(rec)),
+              *(("policy", {**p, "equipment": wants(p), "passed": voted.get(p["id"])}) for p in rec.get("policy_versions", []))]
+    out, order = [], ("got", "ordered", "asked", None)
+    for kind, e in papers:
+        what, due, sources, items = drones_in(e, catalog), e.get("date_basis") == "scheduled", e.get("sources") or [], {}
+        if not what["n"] or not sources:
+            continue  # nothing for itself
+        wish = due or kind not in GETTING | {"delivery"}
+        if wish and kind != "delivery":
+            # The day of each meeting that had it -> the item, and the paper.
+            items, at = {agenda[s]["agenda"]: (agenda[s], c) for c in sources if (s := c["source"]) in agenda}, (e.get("meeting"), e.get("item"))
+            if day := e.get("passed"):
+                items[day] = {"agenda": day, "passed": True}, sources[0]
+            elif at[0] in days:
+                items.setdefault(days[at[0]], (agenda.get(at, {"agenda": days[at[0]]}), sources[0]))
+            if kind == "policy" and items:  # up to its first approval: when the same policy comes back a year later, its number is an old one
+                items = {d: x for d, x in items.items() if d <= (e["passed"] or min(items))}
+        for item, cite in items.values() or [({}, sources[0])]:
+            on = item["agenda"] if item and kind not in SEEKING else e.get("date")
+            if not on:
+                continue
+            counts = "asked" if item else None if wish else "ordered" if e.get("canceled") else "got"
+            # A delivery had been ordered by then, and nobody knows when.
+            start, end = (item["agenda"], item["agenda"]) if item else ("0001-01-01" if kind == "delivery" else earliest(e), last_day(on))
+            out.append({"kind": kind, "date": on, **what, **({"counts": counts} if counts else {}), **resting([e]), **({"when": "due"} if due else rough(e)), **item,
+                        **({"canceled": True} if e.get("canceled") else {}), **({"amount": e["amount"]} if what.get("blank") and e.get("amount") else {}),
+                        **({"told": True} if any(c["source"] in heard for c in sources) else {}), **plain(cite), "start": start, "end": end})
+    out.sort(key=lambda s: (s["end"], s["date"], s["kind"], s["source"]), reverse=True)
+    out.sort(key=lambda s: order.index(s.get("counts")))
+    # A delivery says something new only if no order on file can be the one it brought. A trial brings none to keep.
+    brought = lambda s: any(x["start"] <= s["end"] and (not s["models"] or not x["models"] or set(s["models"]) & set(x["models"])) for x in out if x.get("counts") == "got" and x["kind"] in ORDERING | {"lease"})
+    return [s for s in out if s["kind"] != "delivery" or not brought(s)]
+
+
+def says_it_wants(r: dict, catalog: dict) -> dict:
+    """What a yearly report says about getting more drones of the agency's own. n: how many. models: how many of each it names.
+    others: more, with no model. no_number: models it wants and gives no number for. given: vague or na. silent: nothing of
+    that. bought: it lists drones already bought. docks: launch docks it wants. theirs: the same about other agencies' plans,
+    by owner."""
+    name = lambda x: x["type"] or x["as_written"]  # a line that may be either of two models keeps its own words
+
+    def most(rows):
+        """Another paper on the same report, such as its staff report, says the same again. So numbers add up only inside one paper."""
+        return max((sum(x["n"] for x in rows if x.get("source") == d) for d in {x.get("source") for x in rows}), default=0)
+
+    def plan(rows):
+        counted, given = [x for x in rows if isinstance(x.get("n"), int)], {x.get("given") for x in rows}
+        named = [x for x in counted if x["n"] and candidates(x)]  # a 0 on each line says the same as "none"
+        models = {k: most([x for x in named if name(x) == k]) for k in dict.fromkeys(map(name, named))}
+        n = max(most(counted), sum(models.values()))
+        out = {"n": n, "models": models, "others": n - sum(models.values()), "no_number": list(dict.fromkeys(name(x) for x in rows if isinstance(x.get("n"), str))),
+               "given": next((g for g in ("vague", "na") if g in given), None), "bought": "bought" in given}
+        return {k: v for k, v in out.items() if v or (k == "n" and counted)}
+
+    lines = [{**ln, "n": ln["quantity_sought"], **(cite_of(ln, r["sources"]) or {})} for ln in r.get("equipment_reported", []) if ln.get("quantity_sought") is not None]
+    rows = [*lines, *r.get("seeking", [])]
+    facts = plan([x for x in rows if not x.get("owner") and aircraft(x, catalog)])
+    if not {"n", "no_number", "given"} & set(facts):
+        facts["silent"] = True
+    if docks := plan([x for x in rows if not x.get("owner") and not aircraft(x, catalog)]).get("n"):
+        facts["docks"] = docks
+    # The law asks what the agency itself means to get (decision own_plans). Another agency's plan is shown, and isn't judged.
+    if theirs := [{"owner": o, **plan([x for x in rows if x.get("owner") == o])} for o in dict.fromkeys(x["owner"] for x in rows if x.get("owner"))]:
+        facts["theirs"] = theirs
+    return facts
+
+
+def within(s: dict, base: dict) -> bool:
+    """Whether the drones a step is for can all be among those in base: model -> how many."""
+    return bool(s["models"]) and all((k or 1) <= base.get(m, 0) for m, k in s["models"].items()) and s["n"] <= sum(base[m] for m in s["models"])
 
 
 def report_wants(r: dict, rec: dict, catalog: dict) -> tuple[str, dict, list[dict]] | None:
-    """What a yearly report says about getting more drones, beside what the agency then ordered:
-    (outcome, facts, cites). None if nobody has read it for that.
+    """What a yearly report says about getting more drones, beside what the agency then ordered, or told its governing body
+    it wanted: (outcome, facts, cites). None if nobody has read it for that.
 
-    n: how many it wants, or given: vague, na or bought. models: the ones it names. others: more
-      it wants, with no model. owner: whose plan it is, if not the agency's.
-    after: orders in the year after it, and price quotes and plans no order followed. unnamed:
-      the models in one that the report doesn't name. before: an order for the same number,
-      placed between the time it covers and the day it was presented.
-    next_bought: how many the next report says were bought. next_has: models in it that this one doesn't name.
-    told: for a report that says none, the day since the last report the agency said it had plans.
-    open: an order or donation since the last report with no number, which this one doesn't mention."""
-    lines, said = [ln for ln in r.get("equipment_reported", []) if isinstance(ln.get("quantity_sought"), int)], r.get("seeking", [])
-    on = report_date(r, rec)
-    if not on or not (lines or said):
+    It answers for the year after the body had it (on; released: after it came out, if it never went there), or up to the
+    day the body had the next one (next_on). If the body had a newer one by then, it's judged only by what it says (newer).
+    says_it_wants() has the facts about the report itself.
+    after: steps_to_get() in that time. unnamed: the models in one that the report doesn't name. maybe: it may have been
+      before the report, or after that time (later, next). open: so it leaves the answer open.
+    said_since: the next report says it wants what one of that same day was for, so it isn't in `after`.
+    before: an order for the same number, placed between the time it covers and the day it was presented.
+    earlier, blank: for one that says none or nothing, the newest paper since the last report that no order followed and that
+      wasn't voted down, and an order since then with no number and no model.
+    next_bought: how many the next report says were bought, if none or more than the orders on file. next_when: when some of
+      them may have been, if that report covers more than the year after this one.
+    next_has: models in it that this one doesn't name. next_more: only more drones (of) than this one lists (from).
+    beyond: what shows that it wanted more, when the report names no model and that is more than it says: how many it then
+      got, or the next report says it bought (next), or it told the body it wanted (asked), or it ordered.
+    unsure: something here leaves the answer open."""
+    lines, on = [ln for ln in r.get("equipment_reported", []) if ln.get("quantity_sought") is not None], report_date(r, rec)
+    if not on or not (lines or "seeking" in r):
         return None
-    cites = [cite_of(ln, r["sources"]) for ln in lines] + plain_cites(said)
-    facts: dict = {}
-    if given := next((x["given"] for x in said if x.get("given")), None):
-        facts["given"] = given
-    else:
-        facts["n"] = sum(ln["quantity_sought"] for ln in lines) + sum(x["n"] for x in said)
-    if owner := next((x["owner"] for x in [*said, *lines] if x.get("owner")), None):
-        facts["owner"] = owner
-    named = [ln for ln in lines if candidates(ln)]
-    known = {m for ln in named for m in candidates(ln)}
-    if named:
-        facts["models"] = {(ln["type"] or ln["as_written"]): ln["quantity_sought"] for ln in named}
-    if others := facts.get("n", 0) - sum(ln["quantity_sought"] for ln in named):
-        facts["others"] = others
-        # The policy before the body the same day can name what the report doesn't.
-        for a in adopted_events(rec):
-            if a["adopted"] == on and (inside := [ln for ln in approved_lines(a, rec) if ln.get("quantity_sought") and ln["type"]]):
-                facts["policy_names"] = [ln["type"] for ln in inside]
-                cites += [cite_of(ln, a["sources"]) for ln in inside]
+    newer = [(d, x) for x in rec["annual_reports"] if x["year"] > r["year"] and (d := report_date(x, rec))]
+    late, by = any(d <= on for d, _ in newer), year_after(on).isoformat()
+    until = min([by, *(d for d, _ in newer if d > on)])
+    told = [(says_it_wants(x, catalog), x) for d, x in newer if d == until]  # what it says about plans by then
+    facts, steps = says_it_wants(r, catalog), [] if late else steps_to_get(rec, catalog)
+    facts |= {"on": on, **({} if (r.get("submitted") or {}).get("meeting") else {"released": True}), **({"newer": True} if late else {"next_on": until} if told else {})}
+    # Where to read it: the report itself, then what the answer can rest on (with what that shows), then the rest.
+    cites, proof, aside = [cite_of(ln, r["sources"]) for ln in lines] + plain_cites(r.get("seeking", [])) or r["sources"][:1], [], []
+    shown = lambda s: {k: v for k, v in s.items() if k not in ("start", "end")}
+    bought = lambda s: s.get("counts") == "got" and s["kind"] not in FOR_A_WHILE
+    own = lambda x: [ln for ln in x.get("equipment_reported", []) if not ln.get("owner") and aircraft(ln, catalog)]
+    named_in = lambda x: {m for ln in [*own(x), *x.get("seeking", [])] if (ln.get("quantity_sought") or ln.get("n")) and not ln.get("owner") for m in candidates(ln)}
+    holds = lambda x: [ln for ln in own(x) if not sought_only(ln)]
+    known, no_number = named_in(r), float("inf")
 
-    by, ordered, after, dropped_at = year_after(on).isoformat(), set(), [], no_vote(rec)
-    rows = [(e["kind"], e) for e in rec.get("equipment_events", []) if e["kind"] in ORDERING | {"quote"} and not e.get("canceled")]
-    rows += [("plan", q) for q in rec.get("equipment_counts", []) if q["says"] == "plans"]
-    rank = {k: i for i, k in enumerate((*ORDERING, "quote", "plan"))}
-    for kind, e in sorted(rows, key=lambda x: (x[0] not in ORDERING, rank[x[0]], x[1]["date"])):
-        n, models = drones_in(e.get("equipment"), catalog)
-        if not n or first_day(e["date"]) < on or last_day(e["date"]) > by or (kind not in ORDERING and set(models) & ordered):
+    def listed(x):
+        out = Counter()
+        for ln in holds(x):
+            out.update({m: ln["quantity"] if isinstance(ln.get("quantity"), int) else no_number for m in candidates(ln)})
+        return out
+
+    has = listed(r)
+
+    def in_list(s):
+        """Whether the report's list can have a step's drones in it. They have to be new there since the last report from before that step."""
+        older = [x for x in rec["annual_reports"] if x["year"] < r["year"] and "equipment_reported" in x and (report_date(x, rec) or "9999") < s["start"]]
+        had = listed(max(older, key=lambda x: x["year"])) if older else Counter()
+        return within(s, {m: n if had[m] == no_number else n - had[m] for m, n in has.items()})
+
+    # --- up to the next one
+    first = lambda s: s["end"] if s["kind"] == "delivery" else s["start"]  # nobody knows when a delivery was ordered
+    said_since = lambda s: first(s) == until and any((s["models"] and set(s["models"]) <= named_in(x)) or s["n"] <= w.get("others", 0) for w, x in told)
+    after, came, papers = [], Counter(), Counter()  # model -> how many it then got, and the most that one other paper is for
+    for s in steps:
+        if s["end"] < on or first(s) > until:
             continue
-        ordered |= set(models)
-        unnamed = {m: k for m, k in models.items() if m not in known} if known else {}
-        more = {m: k for m, k in models.items() if m in known and kind == "plan" and k > facts.get("models", {}).get(m, k)}
-        if kind in ORDERING or not known or unnamed or more:
-            after.append({"kind": kind, "date": e["date"], "n": n, "models": models, **resting([e]), **({"unnamed": unnamed} if unnamed else {}),
-                          **({"same_day": True} if e["date"] == on else {}), **({"action": dropped_at[src]} if (src := e["sources"][0]["source"]) in dropped_at else {})})
-            cites += plain_cites(e["sources"][:1])
+        if said_since(s):
+            facts |= {"said_since": True} if s.get("counts") else {}
+            continue
+        got, sure = s.get("counts") == "got", on <= s["start"] and s["end"] <= until
+        if (s["start"] < on or (got and s["date"] == on)) and in_list(s):
+            continue  # the report lists them, so the agency had them by then
+        if not got and within(s, came | papers):
+            continue  # an order or a newer paper is for the same drones
+        if sure:
+            each = Counter({m: k or 1 for m, k in s["models"].items()})
+            came, papers = (came + each, papers) if got else (came, papers | each)
+        unnamed = {m: k for m, k in s["models"].items() if m not in known} if known else {}
+        more = any(k and k > facts.get("models", {}).get(m, k) for m, k in s["models"].items() if m in known)
+        if (s.get("counts") in ("got", "ordered") and not s.get("blank")) or not known or unnamed or more:
+            step = {**shown(s), **({"unnamed": unnamed} if unnamed else {}), **({"same_day": True} if s["date"] == on and "when" not in s else {}),
+                    **({} if sure else {"maybe": "before" if s["start"] < on else "next" if told else "later"})}
+            if s.get("counts") and (unnamed or not known):
+                if {"maybe", "blank"} & set(step):
+                    step["open"] = True  # it may show more, with no telling when or what
+                proof.append((None if "open" in step else s["counts"], plain(s)))
+            else:
+                aside.append(plain(s))
+            after.append(step)
     if after:
-        facts["after"] = sorted(after, key=lambda x: x["date"])
-    elif facts.get("others") and not owner:
+        facts["after"] = sorted(after, key=lambda x: (x["date"], "canceled" not in x))  # an order that was called off comes before the one in its place
+    elif facts.get("others"):
         # An order placed after the time it covers, and before it was presented, can say which models.
-        for e in orders(rec, covers(r)[1], on):
-            n, models = drones_in(e.get("equipment"), catalog)
-            if n == facts["others"] and models:
-                facts["before"] = {"kind": e["kind"], "date": e["date"], "n": n, "models": models, **resting([e])}
-                cites += plain_cites(e["sources"][:1])
-    mine = [ln for ln in r.get("equipment_reported", []) if not sought_only(ln) and not ln.get("owner")]
-    later = next((x for x in sorted(rec["annual_reports"], key=lambda x: x["year"]) if x["year"] > r["year"] and x.get("equipment_reported")), None)
-    if later:
-        said_bought = (later.get("bought") or {}).get("n")
-        if isinstance(said_bought, int) and (said_bought == 0 or said_bought > sum(a["n"] for a in after)):
-            facts["next_bought"] = said_bought
-            cites.insert(1, plain(later["bought"]))
-        before = {m for e in rec.get("equipment_events", []) if first_day(e["date"]) < on for ln in e.get("equipment", []) for m in candidates(ln)}
-        if known and all(candidates(ln) for ln in mine):
-            have = before | known | ordered | {m for ln in mine for m in candidates(ln)}
-            new = [ln for ln in later["equipment_reported"] if not sought_only(ln) and not ln.get("owner") and ln["type"]
-                   and ln["type"] not in have and isinstance(ln.get("quantity"), int) and catalog[ln["type"]]["kind"] == "aircraft"]
-            if new:
-                facts["next_has"] = {ln["type"]: ln["quantity"] for ln in new}
-                cites += [cite_of(ln, later["sources"]) for ln in new]
-    last = max((d for x in rec["annual_reports"] if x["year"] < r["year"] and (d := report_date(x, rec))), default=LAW_IN_FORCE)
-    if facts.get("n") == 0 and (told := [q for q in rec.get("equipment_counts", []) if q["says"] == "plans" and last <= first_day(q["date"]) < on]):
-        facts["told"] = told[-1]["date"]
-        cites[1:1] = plain_cites(told[-1]["sources"][:1])
-    for e in orders(rec, last, on):
-        if not lines and any(not candidates(ln) and ln.get("quantity") is None and not ln.get("owner") for ln in e.get("equipment", [])):
-            facts["open"] = {"kind": e["kind"], "date": e["date"], **resting([e]), **({"amount": e["amount"]} if e.get("amount") else {})}
-            cites += plain_cites(e["sources"][:1])
+        for s in steps:
+            if s.get("counts") == "got" and covers(r)[1] <= s["start"] and s["end"] < on and s["n"] == facts["others"] and s["models"]:
+                facts["before"] = shown(s)
+                aside.append(plain(s))
 
-    got = max(sum(a["n"] for a in after if a["kind"] in ORDERING), facts.get("next_bought", 0))
-    # The law asks for the number of each type, so one with no model doesn't answer it (decision type_is_model).
-    if facts.get("given") == "vague" or (not known and got > facts.get("n", 0)):
+    # --- the next report, if it covers any of that year
+    vague = facts.get("given") == "vague" or "no_number" in facts  # it wants more, and doesn't say how many
+    none = not (known or vague or facts.get("n"))  # it says none, or nothing
+    later = None if late else next((x for x in sorted(rec["annual_reports"], key=lambda x: x["year"]) if x["year"] > r["year"] and covers(x)[0] <= by and covers(x)[1] >= on), None)
+    if later:
+        (start, end), said = covers(later), (later.get("bought") or {}).get("n")
+        # The orders on file that can be what came by then. One from before this report counts too, unless the report lists its drones.
+        ours = sum(s["n"] for s in steps if bought(s) and covers(r)[0] <= s["start"] and s["end"] <= end and not (s["end"] < on and in_list(s)))
+        # Its number is for all of the time it covers. It proves something about that year only if all of that time is in it.
+        when = [w for w, outside in (("before", start < on), ("later", end > by)) if outside]
+        if isinstance(said, int) and (not said or said > ours):
+            facts |= {"next_bought": said, **({"next_when": when} if said and when else {})}
+            proof.append(("next", plain(later["bought"])))
+        # A model there isn't new if this report or an older record has it, or a paper on file is for it. A trial that was over by then explains nothing.
+        explained = known | set(has) | {m for a in after if a.get("counts") == "asked" for m in a["models"]} | \
+            {m for s in steps if s.get("counts") == "got" and s["start"] <= (report_date(later, rec) or end) and (s["kind"] not in TRIED or s["end"] >= on) for m in s["models"]} | \
+            {s["models"][0] for s in sightings(rec) if s["what"] in HELD - TRIED and s["matched"] and not s.get("owner") and last_day(s["date"]) < on}
+        # If it says that none were bought in all the time since, a longer list is no sign of new drones. One of the two lists is wrong.
+        grew = not (said == 0 and start <= on)
+        new = [ln for ln in holds(later) if grew and ln["type"] and ln["type"] not in explained and isinstance(ln.get("quantity"), int)]
+        count = lambda x: sum(ln["quantity"] if isinstance(ln.get("quantity"), int) else float("nan") for ln in holds(x))
+        if new and all(candidates(ln) for ln in holds(r)):
+            facts["next_has"] = {m: sum(ln["quantity"] for ln in new if ln["type"] == m) for m in dict.fromkeys(ln["type"] for ln in new)}
+            proof += [("next_has", cite_of(ln, later["sources"])) for ln in new]
+        elif none and grew and later.get("equipment_reported") and count(later) - count(r) > max(ours, said or 0):
+            facts["next_more"] = {"of": count(later), "from": count(r)}
+            proof.append(("next_more", cite_of(holds(later)[0], later["sources"])))
+
+    # --- and since the report before it
+    last = max((d for x in rec["annual_reports"] if x["year"] < r["year"] and (d := report_date(x, rec)) and d < on), default=LAW_IN_FORCE)
+    since = [s for s in steps if last <= s["start"] and s["end"] < on] if none else []
+    over = lambda s: any((bought(x) or x.get("action") == "voted_down") and s["start"] <= x["end"] and (not s["models"] or set(s["models"]) & set(x["models"])) for x in since)
+    for key, found in (("earlier", [s for s in since if s.get("counts") in ("asked", None) and not over(s) and not in_list(s)]),
+                       ("blank", [s for s in since if s.get("counts") == "got" and s.get("blank")])):
+        if found:
+            newest = max(found, key=lambda s: s["end"])
+            facts[key] = shown(newest)
+            aside.append(plain(newest))
+
+    # --- the answer. The law asks for the number of each type, so one with no model doesn't answer it (decision type_is_model).
+    wants, models, sure = facts.get("n", 0), facts.get("models"), [a for a in after if a.get("counts") and not {"maybe", "blank"} & set(a)]
+    if not known and not vague:
+        # Two papers can be for the same drones, and so can a paper and an order, or a trial and the order after it. So only orders add up.
+        those = lambda how: [a["n"] for a in sure if a["counts"] == how] or [0]
+        shows = {"next": 0 if "next_when" in facts else facts.get("next_bought", 0), "got": max(sum(a["n"] for a in sure if bought(a)), *those("got")), "asked": max(those("asked")), "ordered": max(those("ordered"))}
+        if how := next((k for k in shows if shows[k] > wants), None):
+            facts["beyond"] = {how: shows[how], **({"least": True} if any(a.get("least") for a in sure if a["counts"] == how) else {})}
+            proof.sort(key=lambda p: p[0] != how)
+    if "beyond" in facts or (vague and not wants):
         outcome = "not_met"
-    elif not known and facts.get("n"):
+    elif wants and not models:
         outcome = "incorrect"
-    elif not known and not facts.get("n"):
-        outcome = "indeterminate" if "open" in facts else "met"
-    else:
-        extra = any(a.get("unnamed") for a in after if a["kind"] in ORDERING)
-        outcome = "partial" if facts.get("others") or extra or facts.get("next_has") else "met"
-    return outcome, facts, plain_cites(cites)
+    elif models:
+        outcome = "partial" if vague or {"others", "next_has"} & set(facts) or any(a.get("unnamed") for a in sure) else "met"
+    else:  # one that says nothing only had to say so if the agency had a plan
+        outcome = "not_applicable" if "silent" in facts else "met"
+    doubt = any(a.get("open") for a in after) or (none and {"blank", "next_has", "next_more", "next_when"} & set(facts))
+    if outcome in ("met", "not_applicable") and (doubt or ("silent" in facts and {"after", "earlier"} & set(facts))):
+        outcome, facts["unsure"] = "indeterminate", True
+    return outcome, facts, plain_cites([*cites, *(c for _, c in proof), *aside])
 
 
 # --- what a report covers and leaves out ---------------------------------------
@@ -1538,7 +1759,7 @@ def owed_models(r: dict, rec: dict) -> dict[str, dict]:
     end = covers(r)[1]
     on = max(end, received(r, rec) or r.get("released") or end)
     now = {m for m, _ in policy_list(rec, on)}
-    gone = {m for e in rec.get("equipment_events", []) if e["kind"] in ("disposal", "transfer_out") and last_day(e["date"]) <= on
+    gone = {m for e in rec.get("equipment_events", []) if e["kind"] in ("disposal", "transfer_out") and earliest(e) <= on
             for ln in e.get("equipment", []) for m in candidates(ln)}
     return {m: ln for (m, _), ln in policy_list(rec, end).items() if ln["type"] and m in now and m not in gone}
 
@@ -1557,7 +1778,7 @@ def other_name(r: dict, rec: dict, gone: dict, catalog: dict, peers: dict) -> di
     """The models a report leaves out that it may list under a wrong name: a model of the same line (a DJI
     Mavic for a DJI Mavic) that isn't approved, in the same number as the approved list has of the one left
     out. Two or more, since one drone matches any other one. {model: {as_written, n, list, peer, cites}};
-    peer: another agency's report for the year that puts both names on one line, in that number."""
+    peer: the report of another agency in the same county for the year that puts both names on one line, in that number."""
     on, line_of, out = received(r, rec) or covers(r)[1], lambda m: (catalog[m]["manufacturer"], catalog[m]["model"].split()[0]), {}
     listed = policy_list(rec, on)
     day = max((a["adopted"] for a in adopted_events(rec) if a["adopted"] <= on), default=None)
@@ -1570,7 +1791,7 @@ def other_name(r: dict, rec: dict, gone: dict, catalog: dict, peers: dict) -> di
             continue
         ln = same[0]
         both = next(({"name": p["name"], "as_written": x["as_written"], **x["cite"], "source": peer_source(p, x["cite"]["source"])}
-                     for p in peers.values() for x in p.get("either", []) if x["year"] == r["year"] and x["n"] == n and {m, ln["type"]} <= set(x["types"])), None)
+                     for p in peers.values() if p.get("county") == rec.get("agency", {}).get("county") for x in p.get("either", []) if x["year"] == r["year"] and x["n"] == n and {m, ln["type"]} <= set(x["types"])), None)
         out[m] = {"as_written": ln["as_written"], "n": n, "list": day, **({"peer": both} if both else {}),
                   "cites": [cite_of(want), *([{k: both[k] for k in ("source", "page") if k in both}] if both else [])]}
     return out
@@ -1607,12 +1828,12 @@ def unreported(r: dict, rec: dict, seen: list[dict]) -> tuple[dict, dict, dict]:
             got.setdefault(s["models"][0], s)
         return got
 
-    gone = pick(s for s in out if s["what"] in HOLDING and first_day(s["date"]) >= start and last_day(s["date"]) <= end)
+    gone = pick(s for s in out if s["what"] in HOLDING and s.get("since", first_day(s["date"])) >= start and last_day(s["date"]) <= end)
     ordered = pick(s for s in out if s["what"] in ORDERING and s["models"][0] not in gone
                    and before <= first_day(s["date"]) < start)
     on = report_date(r, rec)
     latest = on and r["year"] == max(x["year"] for x in rec["annual_reports"])
-    newer = pick(s for s in out if latest and s["what"] in HOLDING and first_day(s["date"]) > on)
+    newer = pick(s for s in out if latest and s["what"] in HOLDING and s.get("since", first_day(s["date"])) > on)
     return gone, ordered, newer
 
 
@@ -1621,8 +1842,10 @@ def combine(oks) -> str:
     oks = list(oks)
     if all(x is True for x in oks):
         return "met"
-    if any(oks):
-        return "partial"
+    if set(oks) == {True, None}:
+        return "indeterminate"  # nothing shows a problem with the others
+    if any(oks) or {False, None} <= set(oks):
+        return "partial"  # not "No" while one of them may have been approved
     return "not_met" if False in oks else "indeterminate"
 
 

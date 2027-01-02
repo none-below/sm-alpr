@@ -222,6 +222,15 @@
       "decided": "2026-12-30"
     },
     {
+      "id": "own_plans",
+      "question": "Whose plans to get more equipment does a yearly report have to give, and what shows that there was a plan?",
+      "decision": "The agency's own. § 7072(a)(6) asks for the quantity sought 'If the law enforcement agency intends to acquire additional military equipment in the next year'. So a report isn't marked down for another agency's plan, and one that says nothing isn't marked down while no record shows that the agency had a plan. The year starts on the day the governing body had the report, or on the first day it's known to be public if it went to no meeting. It ends early on the day the body has the next report, and only the newest report the body has answers for what comes after that. What comes up on the day of the next report counts for both, unless the newer one says that the agency wants it. What comes up on the day of the report itself counts too, unless it's an order for drones that are new in the report's list since the one before. An order, gift, lease, loan or trial in that time shows a plan, also when it was called off later. So does any other paper for more equipment that went to the body, whatever the body did with it: a plan, a price quote, a grant application, a policy that says the agency wants more, a vote to buy. A paper like that isn't enough if it never went to the body. The agency may say that the plan came up after the report, so the page gives the day of the report and the day of the order or the item.",
+      "basis": [
+        "gov-7072"
+      ],
+      "status": "proposed"
+    },
+    {
       "id": "report_each_approved_model",
       "question": "Which models does a yearly report have to cover?",
       "decision": "Every model on the approved list. § 7072(a) asks for a yearly report 'for each type of military equipment approved by the governing body' for as long as it is available for use, and a type is a model (decision type_is_model). A model is left out when it was on the approved list by the end of the time the report covers, was still on the list when the report reached the governing body, and no line of the report names it or might be it. One with a disposal on record isn't. If no newer list confirms the model, the note says we found no record that it was retired. Another agency's equipment counts when the approved list has it. Leaving out some models is partial, and all of them not_met. A report that lists another model of the same line, in the same number as the approved list has of the one it leaves out, may have the name wrong. It still doesn't name the approved model (decision type_is_model), and the note says it may be a mix-up. A report line that names only a kind of equipment, such as 'drones', covers no model: the law asks for the numbers on each type, and the line doesn't say which types it counts.",
@@ -596,7 +605,7 @@
     {
       "id": "approval_findings",
       "label": "Did the vote include the four required decisions?",
-      "explain": "The {body} has to decide that there's no reasonable alternative, that the policy protects people's safety and civil rights, that a purchase is reasonably cost effective, and that past use followed the rules in place at the time.",
+      "explain": "The {body} has to decide that there's no reasonable alternative, that the policy protects people's safety and civil rights, that a purchase is reasonably cost effective, and that past use followed the policy in place at the time, or was corrected if it didn't.",
       "group": "approval",
       "tier": "requirement",
       "cite": "§ 7071(d)(1)(A)–(D)",
@@ -1370,10 +1379,11 @@
         "contract",
         "council_item"
       ],
-      "test": "§ 7072(a) asks for the quantity sought for each type, so a number for each model, or a statement that it wants none. A number with no model is incorrect (decisions type_is_model, incorrectly_followed). No number is not_met. So is a report that says none, or a number with no model, when the agency ordered more than that in the year after; the order is the evidence. Naming some models and leaving out one it then ordered is partial. A price quote or a plan is shown and doesn't change the result.",
+      "test": "§ 7072(a) asks for the quantity sought for each type, so a number for each model, or a statement that it wants none (N/A counts). A number with no model is incorrect (decisions type_is_model, incorrectly_followed). One that says the agency wants more and gives no number is not_met. So is one that says none, says nothing, or gives a number with no model, when the agency then got, ordered or told its governing body it wanted more than that (decision own_plans). Its orders add up. A trial, a loan or another paper can be for the same drones, so of those the largest counts. The next report's number of drones bought shows it too, if all of the time that number is for is in the same year. The order, the agenda item or the next report is the evidence. Naming some models is partial when the report also wants some with no model or no number, or leaves out one that the agency then ordered or told the body about, or that is new in the next report. A report that says nothing, or only lists drones the agency already has, is not_applicable while no record shows a plan, and indeterminate when the only sign of one is a paper that never went to the body, or one from since the last report that no order followed and that wasn't voted down. An answer of met or not_applicable also becomes indeterminate when a record leaves open when or how much: an order that may be from before the report or from after that year, for a model the report doesn't name; an order or an item with no number and no model, for a report that names none; more drones in the next report than in this one; or more bought by the next report's count than the orders on file show, when that count is also for other time. A longer list in the next report is no sign if that report says none were bought in all the time since. Another agency's plan is shown and isn't judged.",
       "automation": "assisted",
       "decisions": [
-        "type_is_model"
+        "type_is_model",
+        "own_plans"
       ],
       "records": [
         "per type: quantity sought",

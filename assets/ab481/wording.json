@@ -1,6 +1,6 @@
 {
   "schema": "ab481-wording/1",
-  "about": "The facts a person types on a finding, and the words the page shows for each. A finding's facts may use only these keys and values; scripts/ab481_store.py checks that. Each key is one line of the finding's table, in this order. values: what the fact can be, with the words for it (says), whether that is what the law asks for (ok: true, false, or \"unclear\" when it can be read either way; left out for a line that only helps to read the rest) and, for what's missing, a few words that name it (gap). A list of values is joined. unsettles: the lines this value leaves open, so they are neither right nor wrong. Instead of values: count (a number, with the words for none, one and more), each (a number for each name), day, model, models, or words (the document's own, or a section number). hidden: not a line of its own (days: a list of dates). names: what kind of thing a day is the day of, so the page links it (the kinds are in finder() in scripts/ab481_findings.py). {body} is the governing body, and {another fact} is that fact of the same finding. A fact that fits none of its values is {\"text\": \"the words to show\", \"right\": true, false or \"unclear\", \"gap\": \"...\"}, for the odd case only.",
+  "about": "The facts a person types on a finding, and the words the page shows for each. A finding's facts may use only these keys and values; scripts/ab481_store.py checks that. Each key is one line of the finding's table, in this order. values: what the fact can be, with the words for it (says), whether that is what the law asks for (ok: true, false, or \"unclear\" when it can be read either way; left out for a line that only helps to read the rest) and, for what's missing, a few words that name it (gap). A list of values is joined. unsettles: the lines this value leaves open, so they are neither right nor wrong. Instead of values: count (a number, with the words for none, one and more), each (a number for each name), day, model, models, or words (the document's own, or a section number). hidden: not a line of its own (days: a list of dates, each with its “on”, “by” or “about”). names: what kind of thing a day is the day of, so the page links it (the kinds are in finder() in scripts/ab481_findings.py). {body} is the governing body, and {another fact} is that fact of the same finding. A fact that fits none of its values is {\"text\": \"the words to show\", \"right\": true, false or \"unclear\", \"gap\": \"...\"}, for the odd case only.",
   "elements": {
     "agency_covered": {
       "kind": {"label": "It is", "values": {
@@ -23,10 +23,10 @@
         "made": {"says": "decided", "ok": true},
         "not_made": {"says": "not decided", "ok": false, "gap": "no decision on cost"},
         "not_needed": {"says": "not needed, nothing was being bought"},
-        "not_since": {"says": "not decided, as nothing was being bought then. The agency has bought drones since, on {bought}.", "ok": false, "gap": "no decision on cost for the drones bought since"},
+        "not_since": {"says": "not decided, as nothing was being bought then. The agency has bought drones since, {bought}.", "ok": false, "gap": "no decision on cost for the drones bought since"},
         "unknown": {"says": "we can't tell", "ok": "unclear"}
       }},
-      "D": {"label": "Past use followed the rules", "values": {
+      "D": {"label": "Past use followed the rules, or was corrected", "values": {
         "made": {"says": "decided", "ok": true},
         "not_made": {"says": "not decided", "ok": false, "gap": "no decision on past use"},
         "not_needed": {"says": "not needed, it says there was no earlier policy"},
@@ -64,10 +64,11 @@
       "before": {"label": "Uses before it", "count": ["none", "1", "{n}"], "ok": false, "gap": "{n} of the uses came before the vote"},
       "mutual_aid": {"label": "Sentence on mutual aid", "values": {
         "general": {"says": "a general one, that doesn't mention drones flown with another agency", "ok": true},
-        "removed": {"says": "no longer there", "ok": false, "gap": "it no longer says anything about other agencies helping"}
+        "removed": {"says": "no longer there", "ok": false, "gap": "the sentence on help from other agencies is gone"}
       }},
       "requires": {"label": "The policy itself", "values": {
-        "approved_here": {"says": "says another agency's equipment has to be approved under it"}
+        "approved_here": {"says": "says another agency's equipment has to be approved under it"},
+        "approved_except_emergency": {"says": "says other agencies' equipment shouldn't be used here unless it's approved under this policy, except in an emergency"}
       }},
       "dates": {"label": "Dates of the uses", "values": {
         "not_given": {"says": "not given, so we can't tell which came before the vote", "ok": "unclear", "unsettles": ["listed"]}
@@ -93,7 +94,7 @@
       }},
       "page": {"label": "The web page", "values": {
         "missing": {"says": "doesn't say how"},
-        "general": {"says": "has the department's general steps, and doesn't mention military equipment", "ok": false, "gap": "the page doesn't mention military equipment"}
+        "general": {"says": "has the department's general steps, which don't mention military equipment", "ok": false, "gap": "the steps on the web page don't mention military equipment"}
       }}
     },
     "ordinance_exigent_bypass": {

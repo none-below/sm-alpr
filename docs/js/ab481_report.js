@@ -65,8 +65,6 @@
     faa_waiver: "FAA waiver", meeting_video: "meeting video", pra_response: "released record", contract: "contract", meeting_notice: "meeting notice",
     delivery_failure: "returned email",
   };
-  // An agenda item that never came to a vote.
-  const FATE = { pulled: "taken off the agenda" };
   const GRADE = {
     high: "Complete search", medium: "Full search", low: "Partial search",
   };
@@ -76,6 +74,9 @@
     if (p.length === 3) return `${p[1]}/${p[2]}/${p[0]}`;
     return p.length === 2 ? `${p[1]}/${p[0]}` : String(d || "");
   }
+  // An order's day: "by 9/2025" if that's the latest it could be, "about 11/2024" if it's rough.
+  const near = (x) => x.when || (["by", "about"].includes(x.date_basis) ? x.date_basis : "");
+  const dated = (x) => `${near(x)} ${fmt(x.date)}`.trim();
   const money = (n) => "$" + Math.round(n).toLocaleString("en-US");
   // Notes name the rubric decision or search behind them, for whoever edits the records.
   const note = (s) => esc(String(s).replace(/\s*\((?:decisions?\s[a-z_, ]+|search-[a-z0-9-]+)\)/g, ""));
@@ -113,9 +114,13 @@
   // A video's url is its captions, which its quotes are checked against. Readers get the player.
   const at = (s, page) => (s.kind === "meeting_video" && /^\d+:\d\d:\d\d$/.test(page || "") ? page : "");
   function sourceUrl(s, page) {
-    if (s.kind === "meeting_video" && s.found_at) {
-      const t = at(s, page);
-      return t ? `${s.found_at}&entrytime=${t.split(":").reduce((a, n) => a * 60 + Number(n), 0)}` : s.found_at;
+    if (s.kind === "meeting_video" && (s.found_at || s.url)) {
+      const t = at(s, page), player = s.found_at || s.url, tube = /youtu\.?be/.test(player);
+      if (!t || !(tube || (s.found_at && /granicus\.com/.test(player)))) return player;
+      const to = new URL(player);  // each kind of player has its own way to start at a time, and the address may already have one
+      to.hash = ""; to.searchParams.delete("start");
+      to.searchParams.set(tube ? "t" : "entrytime", t.split(":").reduce((a, n) => a * 60 + Number(n), 0) + (tube ? "s" : ""));
+      return to.href;
     }
     if (s.url) {
       const pdf = /CompiledDocument|\.pdf($|\?)|DocumentCenter\/View/i.test(s.url);
@@ -262,7 +267,7 @@
       if (p.what === "report") return `Yearly report ${reportFor(p)}<div class="sub">${[c, covers(p)].filter(Boolean).join(", ")}</div>`;
       if (p.report) return `More it wanted to buy, same report<div class="sub">${c}</div>`;
       const scope = { part: "Counts one program only", unstated: "Doesn't say if this is every drone" }[p.covers];
-      const fate = p.action ? `The item was ${FATE[p.action] || p.action}` : "";
+      const fate = p.action ? `The item was ${IDX.fates[p.action]}` : "";
       return `${p.what === "plans" ? "Planned to buy" : "Said it had"}<div class="sub">${[c, scope, fate].filter(Boolean).join(". ")}${scope || fate ? "." : ""}</div>`;
     };
     const rows = f.points.map((p) => {
@@ -311,17 +316,19 @@
         if (extra.length) s += ` The approved list doesn't have ${list(extra.map((o) => `${o}'s`))}.`;
       }
     }
-    // Drones of its own, for an agency whose approved list has only another agency's.
-    const plan = owner() && f.points.filter((p) => p.what === "plans" && !p.report && p.action).pop();
-    if (plan) s += ` ${cap(who())} asked for ${plan.total} of its own in ${fmt(plan.date.slice(0, 7))}, but the item was ${FATE[plan.action] || plan.action} before a vote.`;
+    // Drones of its own, for an agency whose approved list has only another agency's: what became of the last time it asked, unless it got drones since.
+    const heard = owner() ? f.points.filter((p) => p.what === "plans" && !p.report && p.agenda && count(own(p))).sort((a, b) => a.agenda.localeCompare(b.agenda)) : [];
+    const plan = heard.length && heard[heard.length - 1].action && !heard[heard.length - 1].since && heard.pop(), asked = plan && own(plan);
+    if (plan) s += ` ${cap(who())} asked for ${asked.total ? (asked.uncounted ? "at least " : "") + asked.total : "drones"} of its own in ${fmt(plan.agenda.slice(0, 7))}, but the item was ${IDX.fates[plan.action]}${plan.action === "voted_down" ? "" : " before a vote"}.`;
     // Purchases the body voted for, of models its approval doesn't cover.
     const states = Object.fromEntries(A.models.map((m) => [m.id, m.state]));
     const bought = A.timeline.flatMap((t) => t.purchases || [])
       .filter((p) => p.equipment.some((e) => states[e.type] === "not_approved")).length;
     if (bought) s += ` The ${body()} also voted for ${plural(bought, "contract")} that ${bought === 1 ? "pays" : "pay"} for some of those models, but we found no vote adding them to the approval.`;
     // Votes to buy that may be read as an approval (rubric decision purchase_vote).
-    const buys = A.approval_events.filter((e) => e.kind === "purchase").length;
-    if (buys) s += ` The ${body()} voted ${buys === 1 ? "once" : `${buys} times`} to buy other models, but didn't add them to its approved list.`;
+    const buys = A.approval_events.filter((e) => e.kind === "purchase").map((e) => (e.equipment_approved || []).map((x) => x.type).filter((t) => ["not_approved", "unclear"].includes(states[t]))).filter((ts) => ts.length);
+    const ones = [...new Set(buys.flat())];
+    if (buys.length) s += ` The ${body()} voted ${buys.length === 1 ? "once" : `${buys.length} times`} to buy ${ones.length === 1 ? `the ${A.model_names[ones[0]]}` : "other models"}, but didn't add ${ones.length === 1 ? "it" : "them"} to its approved list.`;
     return `<p class="lede">${esc(s)}</p>`;
   }
 
@@ -337,16 +344,22 @@
   // --- checks --------------------------------------------------------------
   const outcomeOf = (el, o) => (el.tier === "flag" && FLAG[o]) || OUTCOME[o] || OUTCOME.not_assessed;
 
-  function tallyText(el, tally) {
+  // "Not due yet" is as of our last search. After the due date it only means nobody has looked since.
+  const passed = (due) => due && due < iso(new Date());
+  const stale = (o, r) => (r.outcome === "not_due" && passed((r.facts || {}).due) ? ["grey", "?", "Not checked since it came due"] : o);
+  function tallyText(el, tally, due) {
     const all = Object.values(tally).reduce((a, b) => a + b, 0);
     if (!all) return OUTCOME.not_assessed[2];
+    if (tally.not_applicable === all) return OUTCOME.not_applicable[2];
     const total = all - ASIDE.reduce((n, k) => n + (tally[k] || 0), 0) || all;
     if (total === 1) {
       // Say which vote, since the policy may have been edited after it.
       const votes = A && el.grain === "approval_event" ? A.approval_events.filter((a) => a.adopted) : [];
-      return outcomeOf(el, Object.keys(tally).find((k) => !ASIDE.includes(k)) || Object.keys(tally)[0])[2] + (votes.length === 1 ? ` (${fmt(votes[0].adopted)} vote)` : "");
+      const answer = Object.keys(tally).find((k) => !ASIDE.includes(k)), late = tally.not_due && passed(due);
+      if (!answer && late) return "Not checked since it came due";
+      return outcomeOf(el, answer || Object.keys(tally)[0])[2] + (votes.length === 1 ? ` (${fmt(votes[0].adopted)} vote)` : "") + (late ? ` (${tally.not_due} not checked since it came due)` : "");
     }
-    const extra = [["partial", "partly"], ["incorrect", "done incorrectly"], ["indeterminate", "unclear"], ["not_found", "not found"], ["not_due", "not due yet"]]
+    const extra = [["partial", "partly"], ["incorrect", "done incorrectly"], ["indeterminate", "unclear"], ["not_found", "not found"], ["not_due", passed(due) ? "not checked since it came due" : "not due yet"]]
       .filter(([k]) => tally[k]).map(([k, w]) => `${tally[k]} ${w}`);
     const word = el.tier === "flag" ? "found in " : "";
     const trial = el.grain === "acquisition_event" && A && A.equipment_events.some((e) => e.kind === "trial");
@@ -358,7 +371,7 @@
       const el = EL[id], h = A.checks[id] || NONE;
       const rule = `${explain(el)}\nThe law says: ${quoteLaw(el)} (Gov. Code ${el.cite})`;
       return `<tr data-tip="${esc(rule)}"><td style="width:24px">${dot([h.color, MARK[h.color]])}</td><td><a href="#el-${esc(el.id)}" aria-description="${esc(rule)}">${esc(el.label)}</a></td>
-        <td>${esc(tallyText(el, h.tally))}</td><td class="sub law">${lawLink(el.cite)}</td></tr>`;
+        <td>${esc(tallyText(el, h.tally, h.due))}</td><td class="sub law">${lawLink(el.cite)}</td></tr>`;
     }).join("");
     return `<h2 id="checks">Did they follow the law's steps?</h2>
       <table><thead><tr><th></th><th>Question</th><th>What the records show</th><th class="law">Law</th></tr></thead><tbody>${rows}</tbody></table>
@@ -384,7 +397,7 @@
       vote: `${esc(body())} vote on whether to keep the equipment`,
       meeting: "Public meeting about the yearly report",
     };
-    const since = { report: "last report", renewal: "last vote", approval: "approved", release: "report came out" };
+    const since = { report: "last report", renewal: "last vote", approval: "approved", release: "report public by" };
     const places = [A.agency.governing_body.agendas && link(A.agency.governing_body.agendas, `${body()} agendas`), A.agency.website && link(A.agency.website, `${who().replace(/^the /, "")} page`)].filter(Boolean);
     const look = places.length ? ` Look for one: ${places.join(", ")}.` : "";
     let ahead = 0;
@@ -392,7 +405,7 @@
       const from = `<div class="sub">${since[d.since]} ${cite(d.cite, fmt(d.last), true)}</div>`;
       const gone = d.due < today;
       let act;
-      const posted = d.posted ? ` ${cap(who())} released a newer report on ${cite(d.posted.cite, fmt(d.posted.date), true)}, but we found no record that it went to the ${esc(body())}.` : "";
+      const posted = d.posted ? ` A newer report was public by ${cite(d.posted.cite, fmt(d.posted.date), true)}, but we found no record that it went to the ${esc(body())}.` : "";
       if (d.overdue) {
         const partly = d.partly ? ` The ${esc(body())} approved the yearly report on ${cite(d.partly.cite, fmt(d.partly.date), true)}, but didn't vote on renewing the approval itself. If that counts as the yearly vote, the next is due by ${fmt(d.partly.due)}.` : "";
         act = `${posted || partly || ` We found none through ${fmt(A.checked)}.`}${look}`;
@@ -423,7 +436,7 @@
         : y.cite ? `${cite(y.cite, "Report", true)}<div class="sub">We found no record that it went to the ${esc(body())}.</div>` : "No report found";
       const vote = y.vote && y.vote.result === "renewed" ? y.vote : null;
       const cell = (c) => {
-        if (c !== "renewal_vote" || !vote) return res(OUTCOME[y.checks[c]]);
+        if (c !== "renewal_vote" || !vote) return res(y.checks[c] === "not_due" ? stale(OUTCOME.not_due, A.results.find((r) => r.element === c && r.outcome === "not_due")) : OUTCOME[y.checks[c]]);
         const o = OUTCOME[y.checks[c]];
         const how = [cite(vote.cite, fmt(vote.date), true), esc(`${vote.instrument.replace(/_/g, " ")} ${vote.number || ""}`.trim())].join(", ");
         return `${res(vote.late ? [o[0], o[1], "Late"] : o)}<div class="sub">${how}</div>`;
@@ -451,8 +464,8 @@
         : `${esc(l.n == null ? "" : l.n)}${l.matched ? "" : ` <span class="sub">${m.matched ? "counted together with another model" : "exact version not given"}</span>`}`;
       return `<tr><td class="pic">${pic}</td><td><strong>${esc(m.name)}</strong>${m.kind === "dock" && !/dock/i.test(m.name) ? ' <span class="tag">dock</span>' : ""}</td>
         <td>${res(word[m.state])}${m.owner ? `<div class="sub">belongs to ${esc(m.owner)}</div>` : ""}</td>
-        <td>${fmt(m.first.date)}<div class="sub">${from(m.first)}</div></td>
-        <td>${count}<div class="sub">${fmt(l.date)}, ${from(l)}</div></td>
+        <td>${cap(dated(m.first))}<div class="sub">${from(m.first)}</div></td>
+        <td>${count}<div class="sub">${dated(l)}, ${from(l)}</div></td>
         <td class="num">${m.policy_checked ? `${m.policy_met} of ${m.policy_checked}` : ""}</td></tr>`;
     }).join("");
     return `<h2 id="models">Each model</h2>
@@ -496,13 +509,13 @@
       const buys = (t.purchases || []).map((p) => {
         // Two lines for one model, such as drones for docks and for patrol, are one number here.
         const n = new Map();
-        for (const e of p.equipment) if (e.type) n.set(e.type, (n.get(e.type) || 0) + (e.quantity || 0));
+        for (const e of p.equipment) if (e.type) n.set(e.type, Number.isInteger(e.quantity) && n.get(e.type) !== null ? (n.get(e.type) || 0) + e.quantity : null);
         const eq = [...n].map(([m, q]) => `${q || ""} ${A.model_names[m]}`.trim());
         return `<div class="sub">${p.amount ? `${p.cite ? cite(p.cite, money(p.amount), true) : money(p.amount)} ` : ""}${esc(p.kind)}${p.vendor ? ` with ${esc(p.vendor)}` : ""}${eq.length ? `, including ${esc(list(eq))}` : ""}${restsOn(p.basis)}</div>`;
       }).join("");
       const seen = new Set();
       const docs = [...t.sources, ...t.minutes].map((s) => cite({ source: s })).filter((h) => h && !seen.has(h) && seen.add(h)).join("<br>");
-      const tags = [t.type === "study_session" ? "study session" : "", t.on_consent ? "consent calendar" : "", FATE[t.action] || t.action || ""].filter(Boolean)
+      const tags = [t.type === "study_session" ? "study session" : "", t.on_consent ? "consent calendar" : "", t.action ? IDX.fates[t.action] : ""].filter(Boolean)
         .map((x) => `<span class="tag">${x}</span>`).join(" ");
       const pub = t.public_comment === 0 ? `<div class="sub">No public speakers.</div>` : "";
       return `<tr><td class="date">${fmt(t.date)}</td><td>${esc(t.title)} ${tags}${buys}${pub}</td><td class="small">${docs}</td></tr>`;
@@ -568,7 +581,7 @@
       if ((x = by("annual_reports"))) parts.push(`Report ${reportFor(x)}`);
       else if ((x = by("approval_events"))) parts.push(`${`${x.instrument} ${x.number || ""}`.trim()}, ${fmt(x.adopted)}`);
       else if ((x = by("policy_versions"))) parts.push(`${x.number || x.title}, ${fmt(x.date)}`);
-      else if ((x = by("equipment_events"))) parts.push(`${fmt(x.date)} ${x.canceled ? "order, canceled" : x.kind}`);
+      else if ((x = by("equipment_events"))) parts.push(near(x) ? `${cap(x.canceled ? "order" : x.kind)} ${dated(x)}${x.canceled ? " (canceled)" : ""}` : `${fmt(x.date)} ${x.canceled ? "order (canceled)" : x.kind}`);
       else if (A.flight_feed && A.flight_feed.deployments.includes(s.id)) parts.push(`Flight log, ${fmt(A.flight_feed.from)} to ${fmt(A.flight_feed.to)}`);
       else if ((x = by("deployments"))) parts.push(`${outside(x) ? `${whose(outside(x))} drones, ` : ""}${x.from === x.to ? fmt(x.from) : x.from.slice(0, 4) === x.to.slice(0, 4) ? x.from.slice(0, 4) : `${fmt(x.from)} to ${fmt(x.to)}`}`);
       else if ((x = by("renewal_events"))) parts.push(`Vote of ${fmt(x.date)}`);
@@ -610,7 +623,7 @@
   function rowsTable(r, caption, from = "") {
     if (!r || !r.rows) return "";
     return `<table class="nums asked">${caption ? `<caption>${esc(caption)}${from}</caption>` : ""}<tbody>${r.rows.map((x) =>
-      `<tr><td>${x.ok == null ? "" : dot(x.ok === "unclear" ? ["grey", "?"] : x.ok ? ["green", "✓"] : ["red", "✕"])}</td><td>${linked(x, "label")}</td><td>${linked(x, "says")}${restsOn(x.basis)}${wordsOf(x.cites)}</td></tr>`).join("")}</tbody></table>`;
+      `<tr><td>${x.ok == null ? "" : dot(x.ok === "unclear" ? ["grey", "?"] : x.ok ? ["green", "✓"] : ["red", "✕"])}${x.ok == null ? "" : `<span class="sr-only">${x.ok === "unclear" ? "unclear" : x.ok ? "yes" : "no"}</span>`}</td><td>${linked(x, "label")}</td><td>${linked(x, "says")}${restsOn(x.basis)}${wordsOf(x.cites)}</td></tr>`).join("")}</tbody></table>`;
   }
   // Findings on yearly reports whose tables differ in one line that gives its year: one table, with
   // that line for each of them. null if they differ in any other way.
@@ -647,7 +660,7 @@
   }
 
   function finding(el, rs) {
-    const r = rs[0], o = counted(outcomeOf(el, r.outcome), r);
+    const r = rs[0], o = stale(counted(outcomeOf(el, r.outcome), r), r);
     const who = el.grain === "policy_version" ? rs.map(subjectName).filter(Boolean).join("; ") : subjects(rs);
     // Evidence every subject shares is listed once; the rest names its subject.
     const cites = new Map();
@@ -665,11 +678,11 @@
       return `<div class="sub">See the search <a href="#s-${esc(id)}">${esc(s.looking_for)}</a>.${cav}</div>`;
     }).join("");
     const read = r.calculated ? "" : ' <span class="tag">our reading</span>';
-    return `<div class="finding">${res(o)}${who ? ` <span class="who">${esc(who)}</span>` : ""}${read}${rowsTable(asOne(rs) || r)}${rs.map((x) => ownersTable(x, rs.length > 1 ? subjectName(x) : "")).join("")}${rs.map((x) => beside((x.subject || {}).id)).join("")}${ev ? `<ul>${ev}</ul>` : ""}${looked}</div>`;
+    return `<div class="finding">${who ? `${dot(o)} <span class="who">${esc(who)}:</span> ${esc(o[2])}` : res(o)}${read}${rowsTable(asOne(rs) || r)}${rs.map((x) => ownersTable(x, rs.length > 1 ? subjectName(x) : "")).join("")}${rs.map((x) => beside((x.subject || {}).id)).join("")}${ev ? `<ul>${ev}</ul>` : ""}${looked}</div>`;
   }
 
   function elementBlock(el, rs) {
-    const { tally, color } = A.checks[el.id];
+    const { tally, color, due } = A.checks[el.id];
     // Subjects with the same outcome and reasoning read as one finding.
     const order = ["not_met", "not_found", "incorrect", "partial", "indeterminate", "met", ...ASIDE];
     const groups = new Map();
@@ -686,7 +699,7 @@
     const asked = Object.keys(tally).filter((k) => !ASIDE.includes(k));
     const outs = asked.length ? asked : Object.keys(tally);
     const mark = outs.length === 1 ? outcomeOf(el, outs[0]) : [color, MARK[color]];
-    return `<details class="el" id="el-${esc(el.id)}"><summary><span class="lbl">${esc(el.label)}</span><span class="sum">${esc(tallyText(el, tally))}</span>${dot(mark)}</summary>
+    return `<details class="el" id="el-${esc(el.id)}"><summary><span class="lbl">${esc(el.label)}</span><span class="sum">${esc(tallyText(el, tally, due))}</span>${dot(mark)}</summary>
       <div class="in"><p>${esc(explain(el))} <span class="small">${lawLink(el.cite)}</span></p>${el.statute ? `<p class="statute">${esc(quoteLaw(el))}</p>` : ""}${found.map((g) => finding(el, g)).join("")}</div></details>`;
   }
 
@@ -807,7 +820,7 @@
       if (o.cite && o.cite.source === id && o.cite.page === page && o.as_written) lines.add(o.as_written);
       Object.values(o).forEach(walk);
     };
-    [A.results, A.fleet, A.timeline, A.deployments, A.policy_versions, A.approval_events].forEach(walk);
+    [A.results, A.fleet, A.timeline, A.deployments, A.policy_versions, A.approval_events, A.annual_reports, A.renewal_events, A.equipment_events].forEach(walk);
     const q = (s) => `<q>${esc(s)}</q>`;
     return [...[...quotes].map(q), ...(lines.size ? [[...lines].map(q).join(", ")] : [])];
   }
@@ -912,10 +925,13 @@
   function gapsText(gaps, el, n) {
     if (el.grain === "equipment_type") {
       if (VERB.test(gaps[0])) return `The policy ${gapsText(gaps, {}, 1).replace(/^./, (c) => c.toLowerCase())}`;
-    } else if (n > 1) return gapsText(gaps.map((g) => g.replace(VERB, (w) => MANY[w])), {}, 1);
+    } else if (n > 1) {
+      const text = gapsText(gaps.map((g) => g.replace(VERB, (w) => MANY[w])), {}, 1);
+      return VERB.test(gaps[0]) ? `They ${text[0].toLowerCase()}${text.slice(1)}` : text;
+    }
     const heads = gaps.map((g) => (g.match(/^.*? the (?=[A-Z])/) || [""])[0]);
     const once = gaps.length > 1 && heads[0] && heads.every((h) => h === heads[0]), not = (gaps[0].match(/^do(esn|n)'t say /) || ["doesn't say "])[0];
-    if (gaps.length === 2 && gaps.every((g) => g.startsWith(not))) return `${cap(gaps[0])} or ${gaps[1].slice(not.length)}.`;
+    if (gaps.length === 2 && gaps.every((g) => g.startsWith(not) && !g.startsWith(`${not}the agency wants`))) return `${cap(gaps[0])} or ${gaps[1].slice(not.length)}.`;
     return `${cap(once ? heads[0] + list(gaps.map((g) => g.slice(heads[0].length))) : list(gaps))}.`;
   }
 
@@ -927,7 +943,7 @@
     const [id, only] = spec.split("@"), kinds = only && only.split("+");
     const el = EL[id], rs = lawResults(id, kinds), bad = rs.filter((r) => raised(el, r.outcome));
     const unlisted = !kinds && rs.length < A.results.filter((r) => r.element === id).length;
-    if (!bad.length && (!all || (kinds && !rs.length))) return "";
+    if (!bad.length && (!all || (kinds && !rs.length) || el.tier === "flag")) return "";
     const chip = (o) => `<span class="chip">${dot(o)}${esc(o[2])}</span>`;
     const order = ["not_met", "not_found", "met", "incorrect", "partial", "indeterminate"];
     // Purchases and flights are each checked against the policy of their day, so each gets its own table.
@@ -983,11 +999,11 @@
     if (out.length) lines.push(`<p>${last === lawWord(el, "not_met")[2] ? "" : `${chip(lawWord(el, "not_met"))} `}<strong>${esc(list(out))}.</strong> Not in the approved policy at all.</p>`);
     const extra = bad.length ? lawExtra(id) : "";
     const tally = (A.checks[id] || NONE).tally;
-    const answer = tallyText(el, tally), law = bad.some((r) => (r.rows || []).some((x) => SAYS_LAW.includes(x.label)));
+    const answer = tallyText(el, tally, (A.checks[id] || NONE).due), law = bad.some((r) => (r.rows || []).some((x) => SAYS_LAW.includes(x.label)));
     return `<div class="bub" data-hit="${hit}"><div class="on">On “${esc(words)}”</div>
       <p class="hd"><strong>${esc(el.label)}</strong>${el.tier === "flag" && bad.length && answer === outcomeOf(el, "met")[2] ? "" : ` <span class="ans">${esc(el.tier === "flag" ? cap(answer) : answer)}</span>`}</p>${law ? "" : `<p class="asks">${esc(explain(el))}</p>`}
       ${lines.join("")}${extra ? `<p>${esc(extra)}</p>` : ""}
-      <div class="more"><a href="${esc(viewUrl())}#el-${esc(id)}" aria-label="${esc(el.label)} In the full report">In the full report</a></div></div>`;
+      ${A.checks[id] ? `<div class="more"><a href="${esc(viewUrl())}#el-${esc(id)}" aria-label="${esc(el.label)} In the full report">In the full report</a></div>` : ""}</div>`;
   }
 
   // What each defined word means here.
@@ -1119,7 +1135,7 @@
     wireViewer();
     const draw = (on) => {
       all = on;
-      view.innerHTML = (on ? lawFull() : lawShort()) || "<p>We found no part that wasn't followed, and no warning signs, in the records we checked.</p>";
+      view.innerHTML = (on ? lawFull() : lawShort()) || (!A.checked ? "<p>Nobody has read this agency's records for this page yet.</p>" : A.results.length ? "<p>We found no part that wasn't followed, and no warning signs, in the records we checked.</p>" : `<p>We looked through ${fmt(A.checked)} and found no drones, policy or yearly report to check.</p>`);
       whole.setAttribute("aria-checked", on);
       document.getElementById("shows").textContent = on ? "This is the whole law, except § 7073, which is about state agencies. A part with no note is covered by a note on another part, or is one this page doesn't check."
         : "This shows only the parts that weren't followed, that the records don't show were followed, or that have a warning sign.";
@@ -1160,7 +1176,7 @@
   }
   // Words only one of them has. A long stretch opens on request, after a whole sentence or line.
   function marked(text, tag) {
-    const ws = text.trim().split(/(?<=\s)/), mark = (a) => `<${tag}>${esc(a.join("").trim())}</${tag}>`;
+    const ws = text.trim().match(/\S+\s*/g) || [], mark = (a) => `<${tag}>${esc(a.join("").trim())}</${tag}>`;
     const end = ws.findIndex((w, n) => n >= 50 && /[.?!] $|\n$/.test(w)) + 1;
     return ws.length < 120 || !end || ws.length - end < 40 ? mark(ws) : `${mark(ws.slice(0, end))}<details class="rest"><summary>Show the other ${(ws.length - end).toLocaleString("en-US")} words</summary>${mark(ws.slice(end))}</details>`;
   }
@@ -1199,8 +1215,8 @@
       const group = a.county === county ? "" : `<tr><th colspan="${IDX.headline.length + 3}">${esc(a.county)} County</th></tr>`;
       county = a.county;
       return `${group}<tr><td><a href="?agency=${encodeURIComponent(a.key)}">${esc(a.name)}</a><div class="sub">${a.checked ? `checked ${fmt(a.checked)}` : "not checked yet"}</div></td>
-        <td class="num">${counts(a.approved)}</td><td class="num">${a.reported ? counts(a.reported) : ""}</td>
-        ${IDX.headline.map((id) => { const h = a.headline[id] || NONE; return `<td>${dot([h.color, MARK[h.color]])}<div class="sub">${esc(tallyText(EL[id], h.tally))}</div></td>`; }).join("")}</tr>`;
+        <td class="num">${a.checked ? counts(a.approved) : ""}</td><td class="num">${a.reported ? counts(a.reported) : ""}</td>
+        ${IDX.headline.map((id) => { const h = a.headline[id] || NONE; return `<td>${dot([h.color, MARK[h.color]])}<div class="sub">${esc(tallyText(EL[id], h.tally, h.due))}</div></td>`; }).join("")}</tr>`;
     }).join("");
     root.innerHTML = `<h1>Police drones: approved and reported</h1>
       <p class="subtitle">A California law called AB 481 says police need approval, in public, from their city council or county board before they buy or use drones and other military equipment. Each page compares what was approved with what the agency's own records show it has.</p>

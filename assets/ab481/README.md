@@ -156,7 +156,8 @@ page follow on the next build. `tests/test_ab481_findings.py` does exactly that 
 - When two documents give different values for the same field of the same thing, one wins. A record of the
   thing (a contract, a price quote, a flight log, or for a vote the minutes or the ordinance) beats what the agency
   says about it elsewhere. Between two alike, the later document wins. The order they were added in makes no
-  difference. The checker prints each one it passed over, so look: it may be a typing mistake.
+  difference. The checker prints each one it passed over, so look: it may be a typing mistake. Two days for one
+  event may both be right, such as 2/14/2025 and "about 2025". Then the closer one is kept, whichever document has it.
 - **Paperwork or the agency's word.** Each purchase, drone count and set of flights has a `basis`: `record` if a document made by the
   thing itself says so, `claim` if only the agency does. It is worked out from the kinds of the documents
   (`RECORD_KINDS` in `scripts/ab481_findings.py`), and the page tags figures "paperwork" or "agency says". A yearly
@@ -184,7 +185,7 @@ other document that names a model. The findings compare the two.
   answer was records, no records or a withholding.
 - `meetings`: hearings, committee meetings and community meetings, with agenda items,
   whether an item was on consent, and their agendas, minutes and videos. `action` says
-  what happened to an item that never came to a vote (pulled, postponed, tabled).
+  what became of an item that didn't pass (pulled, postponed, tabled, voted down).
 - `policy_versions`, `approval_events`, `renewal_events`, `annual_reports`: one entry
   per policy version, approval, renewal vote and yearly report. These are the rubric's
   grains, so a result can point at exactly one of them. A policy version's `stage` is
@@ -213,9 +214,12 @@ other document that names a model. The findings compare the two.
   `covers` what the figure includes. A figure for all the drones together has no `types`. An empty list means
   the document was read and gives no costs. Leave the field out if nobody has read it for costs, and nothing is scored.
 - `funds`, on an annual report: where it says next year's money comes from. Empty means it doesn't say.
-- `bought`, on an annual report: how many drones it says were bought since the last report, 0 included.
+- `bought`, on an annual report: how many drones it says were bought in the time it covers, 0 included.
 - `seeking`, on an annual report: what it says about getting more drones when that isn't on an equipment line. `n` is
-  how many (0 for none), or `given` says it was `vague`, `na`, or listed only drones already `bought`.
+  how many (0 for none), with the `type` if it names the model. `given` says that it was `vague`, `na`, or listed only
+  drones the agency already has (`bought`), which counts as not saying. Drones on order get their number and model.
+  Empty means it doesn't say. `owner` names somebody else whose plan it is: that is shown, and isn't judged. What the
+  staff report with it says goes in that paper's own file, and the two aren't added up.
 - `determination`, on a renewal event: what the vote decided about each type. Also `asks`, what the staff report
   asked for, and `vote_records`, each record's count when they disagree.
 - `promises`, on an approval event: what the ordinance itself says the body will do each year, and in which section.
@@ -223,12 +227,25 @@ other document that names a model. The findings compare the two.
   in `also` what else that price pays for.
 - `equipment_counts`: how many the agency said it had or planned at a date, from records
   other than its annual reports, with whether the count covers everything. A plan can have no number.
+  Any paper for more drones that is filed under an item of the governing body (the document's `meeting` and `item`)
+  shows that the agency wanted them, whatever became of the item. So does a vote to buy, and a policy that says how many
+  more it wants, if it went to the body. When only the minutes show what an item was for, give the plan, grant or price
+  quote its own `meeting` and `item`. Leave out drones wanted more than a year later until that year.
 - `equipment_units`: single pieces of equipment, with room for serial numbers, FAA
   registrations and call signs as they turn up.
 - `equipment_events`: quotes, grants, donations, purchases, trials, deliveries,
-  1033 transfers, surplus sales. A date taken from a quote's delivery schedule is
-  marked `estimated`. An order that was called off has `canceled: true`: it still counts as an
-  order placed, but later reports aren't expected to list what never came.
+  1033 transfers, surplus sales. Every step to get equipment has `equipment`, a price quote or
+  a grant as much as an order, gift, lease, loan or trial. An empty list means that it brings no
+  drones, as with a service contract or a lease renewed for drones the agency has. One line with
+  `type` null and no quantity means that the record doesn't say. Docks with no model get
+  `could_be` with a dock, or they count as drones. An order that depended on an agenda item that
+  didn't pass is a plan, for `equipment_counts`. When we don't have the day, `date_basis` says how
+  to read the date: `by` is the latest it could be, with the earliest in `not_before` if a record
+  shows it, `about` is roughly then, and `scheduled` was still to come. An order that was called off has `canceled: true`: it still counts as an
+  order placed, but later reports aren't expected to list what never came. A dock sold
+  together with its drone is two lines, one for the dock and one for the drone. When two
+  documents list one order, each line goes with a line of the other for the same model and
+  owner. If one of them has more lines for it, the totals are compared.
 - `deployments`: uses summarized per source (a flight-log dataset, a CAD export,
   another agency's report of a use here). Single flights stay in the dataset. When another
   agency flew its own drones here, name it in `by_agency` (its folder key) or, if it has no

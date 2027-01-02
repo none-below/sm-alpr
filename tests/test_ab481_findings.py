@@ -4,6 +4,7 @@
 """Checks for the findings worked out from the documents (scripts/ab481_findings.py)."""
 
 import json
+import re
 import shutil
 import sys
 from pathlib import Path
@@ -15,7 +16,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import ab481_findings as fnd  # noqa: E402
 import ab481_store as store  # noqa: E402
 import build_ab481_report as rep  # noqa: E402
-from ab481_wording import FLAGS, TABLES, TYPED, Names, disagrees, fact_errors, typed_lines, worded  # noqa: E402
+from ab481_wording import FATES, FLAGS, TABLES, TYPED, Names, disagrees, fact_errors, link, typed_lines, unmarked, worded  # noqa: E402
 
 FIXTURE = ROOT / "tests" / "fixtures" / "ab481"
 CATALOG = {k: {"manufacturer": "Acme", "model": k.upper(), "kind": "aircraft"} for k in "abc"}
@@ -203,6 +204,9 @@ def test_approval_of_another_agencys_equipment_is_not_for_buying_your_own():
     assert f"Listed as belonging to: {SWAT}" in shown(found["policy_approved", "a"])
     buy = found["acquisition_after_approval", "buy"]
     assert buy["outcome"] != "met" and f"Acme A: listed only as {SWAT}'s" in shown(buy)
+    # The same when nobody has looked through everything since then.
+    far = calc(lists([line("a", owner=SWAT)], events=[event("2023-01-01", line("a"))], searched_to="2022-12"))["acquisition_after_approval", "buy"]
+    assert far["outcome"] == "indeterminate" and f"Acme A: listed only as {SWAT}'s, and the City Council's records haven't been fully searched" in shown(far)
     # Listed for both, or bought for the team: the approval covers it.
     assert outcome(lists([line("a", owner=SWAT), line("a")], events=[event("2023-01-01", line("a"))]),
                    "acquisition_after_approval", "buy") == "met"
@@ -281,6 +285,117 @@ def test_a_purchase_is_held_to_the_policy_of_its_day():
     assert table(rec, "acquisition_after_approval", "buy")[1]["Policy in force"] == "Policy 9, approved 5/2/2022 or Policy 9, approved 6/10/2024"
 
 
+def test_a_purchase_with_only_its_latest_day_may_have_come_first():
+    buy = lambda **more: table(record([{**event("2024-06", line("a")), **more}]), "acquisition_after_approval", "buy")
+    outcome_, rows, _ = buy(date_basis="by")
+    assert outcome_ == "indeterminate" and rows["Acme A"] == "approved 5/2/2022, and we can't tell which came first"
+    assert rows["The date"] == "the latest it could be. We don't have the exact day."
+    assert buy(date_basis="by", not_before="2023")[0] == buy(date_basis="about")[0] == buy()[0] == "met"
+    assert "The date" not in buy()[1]
+    assert rows["Policy in force"] == "none yet, or the one approved 5/2/2022"
+
+
+def test_an_approval_inside_the_time_a_record_leaves_open_settles_nothing():
+    """Model a was approved in 2022 and c on 5/2/2023. An order for both is known only to be from between the fall of 2022 and that summer."""
+    order = {**event("2023-08-29", line("a"), line("c")), "date_basis": "by", "not_before": "2022-10-28"}
+    for first in ([line("a")], [line("a"), line("c", owner=SWAT)]):  # not listed until then, or only as another agency's
+        got, rows, gaps = table(lists(first, [line("a"), line("c")], events=[order]), "acquisition_after_approval", "buy")
+        assert (got, gaps) == ("indeterminate", []) and "On the approved list by then" not in rows
+        assert rows["Acme C"] == "approved 5/2/2023, and we can't tell which came first"
+    # Beside a model that no policy lists, it's never a full "No".
+    got, rows, _ = table(lists([line("a")], [line("a"), line("c")], events=[{**order, "equipment": [line("b"), line("c")]}]), "acquisition_after_approval", "buy")
+    assert got == "partial" and rows["Acme B"] == "not listed, then or since" and rows["Acme C"].endswith("we can't tell which came first")
+
+
+def test_a_policy_answers_only_for_drones_that_are_surely_from_its_time():
+    fits = lambda rec, vote: outcome(rec, "policy_covers_new_models", vote)
+    tried = lambda **more: record([{**event("2024-06", line("b"), kind="trial"), **more}])
+    assert fits(tried(), "ok") == "not_met" and fits(tried(date_basis="by"), "ok") is None  # it may be older than the policy
+    # Bought after the last day somebody looked for a newer policy: the old one doesn't get a "Yes" for the rest.
+    later = lambda *days: record([event("2023-01-01", line("a"), eid="first"), *(event(on, line(m), eid=m) for m, on in zip("bc", days))])
+    assert fits(later("2026-10"), "ok") == fits(later("2026-10", "2026-12"), "ok") == "not_met" and fits(later("2026-12"), "ok") is None
+    assert fits(record([event("2023-01-01", line("a"), eid="first"), event("2026-12", line("a"))]), "ok") == "met"
+    # The next one lists it, and the order may have come after that.
+    orders = lambda on, **more: lists([line("a")], [line("a"), line("b")], events=[{**event(on, line("b"), kind="contract"), **more}])
+    assert fits(orders("2023-03"), "ok0") == "not_met" and fits(orders("2023", date_basis="about"), "ok0") is None
+    # One document with an exact day and a rough one that end alike: each keeps its own.
+    two = record([event("2023-06-30", line("b"), eid="one"), {**event("2023-06-30", line("c"), eid="two"), "date_basis": "by", "not_before": "2023"}])
+    text = shown(calc(two)["policy_covers_new_models", "ok"])
+    assert "\n6/30/2023: bought the Acme B. " in f"\n{text}" and "By 6/30/2023: bought the Acme C. " in text
+
+
+def test_drones_that_may_be_older_than_the_law_needed_no_approval():
+    """A staff report of spring 2022 says that the agency has bought some. Before 1/1/2022 nothing had to be approved first."""
+    def bought(model, **more):
+        r = calc(record([{**event("2022-04", line(model)), "date_basis": "by", **more}]))["acquisition_after_approval", "buy"]
+        return r["outcome"], shown(r), r
+    outcome_, text, r = bought("a")
+    assert outcome_ == "indeterminate" and "Acme A: not listed until 5/2/2022, but it may have been bought before 2022, when no approval was needed" in text
+    assert "Acme B: not listed, then or since, but it may" in bought("b")[1] and not disagrees(r)
+    assert bought(None)[0] == "indeterminate"
+    # A record that shows it was in 2022 settles it.
+    assert bought("a", not_before="2022-01")[0] == bought(None, not_before="2022-01")[0] == "not_met"
+
+
+@pytest.mark.parametrize("how", ["by", "about"])
+def test_no_line_gives_a_rough_day_as_if_it_were_exact(how):
+    """Whatever a table or a note says about an order, "by 6/2024" and "about 6/2024" keep their word."""
+    def order(*lines, **more):
+        return {**event("2024-06", *lines, kind="contract"), "date_basis": how, **({"not_before": "2024-06"} if how == "by" else {}), **more}
+    a, b, blank = line("a", 2), line("b", 2), line(None, None)
+    none, two = ({"seeking": [{"n": n, "source": "report-2024"}]} for n in (0, 2))
+    count = {"id": "q", "date": "2025-02-10", "says": "has", "covers": "all", "total": 16, "sources": [{"source": "invoice"}]}
+    recs = [record([order(b)]), record([order(blank)]),
+            costed([upkeep(300)], events=[order(a, payments={"each_year": 900, "source": "invoice"})]),
+            record([order(b)], annual_reports=[count_report(2025, line("a"))]),  # due by then, and not in the report
+            record([order(b)], annual_reports=[count_report(2024, line("a"), wants("b", 3))]),
+            record([order(a)], annual_reports=[count_report(2024, a)], equipment_counts=[count]),
+            record([order(b)], annual_reports=[count_report(2023, line("a"), **none)]),
+            record([order(b)], annual_reports=[count_report(2023, line("a"), on="2024-09-01", period={"from": "2023-06-01", "to": "2024-05-31"}, **two)]),
+            record([order(blank)], annual_reports=[count_report(2024, line("a"), **none)])]
+    found = [r for rec in recs for r in calc(rec).values()] + [decided(record([order(b)]))]
+    said = [t for r in found for t in shown(r).split("\n") if "6/2024" in t]
+    assert len(said) >= 11
+    for text in said:
+        for word, after in re.findall(r"(\S+) 6/2024( or earlier)?", f" {text}"):
+            assert word.lower() == how or after, text
+
+
+def test_what_may_be_from_another_time_is_not_counted_either_way():
+    by = {"date_basis": "by"}
+    said = {"n": 17, "source": "report-2024", "page": 2, "quote": "x"}
+    reports = [count_report(2023, line("a", 3)), count_report(2024, line("a", 20), bought=said)]
+    text = mismatch(record([{**event("2024-12", line("a", 5)), **by}], annual_reports=reports), "r2024")[2]
+    assert "Orders we have for that time: none. One by 12/2024 may be from then too." in text
+    # One that was gone by the fall of 2025 may have been gone for the report on 2024.
+    fewer = [count_report(2023, line("a", 3)), count_report(2024, line("a", 2))]
+    lost = lambda **more: mismatch(record([{**event("2025-09", line("a"), kind="disposal"), **more}], annual_reports=fewer), "r2024")
+    assert lost()[0] == "met" and lost(**by) is None
+    # Drones it had by June may be ones it had before the report of March.
+    r = lambda **more: shown(reported(line("a"), events=[{**event("2025-06", line("b"), kind="delivery"), **more}]))
+    assert "Since then" in r() and "Since then" not in r(**by)
+    # An order that may explain why there are more drones than it says it had and bought.
+    reports[1]["bought"] = {**said, "n": 0}
+    more = lambda *orders: mismatch(record(orders, annual_reports=reports), "r2024")
+    assert more()[0] == "met" and more({**event("2025-06", line("a", 17)), **by})[0] == "indeterminate"
+    assert "Orders we have for that time: none. One by 6/2025 may be from then too." in more({**event("2025-06", line("a", 17)), **by})[2]
+    # A service contract brings none, whatever its day.
+    for day in ({}, by):
+        assert more({**event("2024-06", kind="contract"), **day}) == more()
+
+
+def test_what_may_be_from_another_year_is_no_mark_against_a_report():
+    by = {"date_basis": "by"}
+    # Gone by the fall of 2025, so maybe before the report on 2024 was handed in.
+    owed = lambda **more: outcome({**lists([line("a"), line("b")]), **_handed_in(line("a"), year=2024, on="2025-03-01"),
+                                   "equipment_events": [{**event("2025-09", line("b"), kind="disposal"), **more}]}, "report_each_model", "r")
+    assert owed() == "partial" and owed(**by) == owed(**by, not_before="2024-02") == owed(date="2025", date_basis="about") == "met"
+    # Tried out or on loan by the summer of 2024, so maybe years before.
+    for kind in ("trial", "demo", "loan", "lease", "delivery"):
+        had = lambda **more: reported(line("a"), events=[{**event("2024-06", line("b"), kind=kind), **more}])["outcome"]
+        assert had() == had(**by, not_before="2024-01") == "partial" and had(**by) == "met", kind
+
+
 def test_an_old_policy_is_not_a_policy_for_a_new_drone():
     """§ 7070(d)(1): a policy describes each type. So the approved one stops fitting on the day the agency gets a
     model it leaves out."""
@@ -292,7 +407,7 @@ def test_an_old_policy_is_not_a_policy_for_a_new_drone():
     late = [event("2024-10-21", line("b"), eid="two"), event("2023-03-20", line("a"), line("b"), line("c"), eid="one")]
     assert fits(late) == ("not_met", [("2023-03-20", ["b", "c"])], [])
     r = calc(record(late))["policy_covers_new_models", "ok"]
-    assert r["gaps"] == ["hasn't described every model the agency has since 3/20/2023"]
+    assert r["gaps"] == ["hasn't described every model the agency got or ordered since 3/20/2023"]
     assert "3/20/2023: bought the Acme B and Acme C. Not described." in shown(r) and "a policy approved earlier isn't a policy for it" in shown(r)
     # A quote or a canceled order isn't getting it, and another agency's drone isn't its own.
     for e in (event("2023-01-01", line("b"), kind="quote"), {**event("2023-01-01", line("b")), "canceled": "2023-02-01"}, event("2023-01-01", line("b", owner="Bay PD"))):
@@ -343,7 +458,7 @@ def test_no_decision_on_cost_is_fine_only_until_something_is_bought():
     # The words it rests on, then where each purchase is.
     assert cost(after)["cites"] == [{"source": "ordinance", "page": 2, "quote": "nothing to buy"}] + [{"source": "invoice", "page": 1}] * 2
     # It doesn't count a quote, a canceled order, one from before the vote, or one no search reaches.
-    for e in (event("2023-01-01", line("b"), kind="quote"), {**event("2023-01-01", line("b")), "canceled": "2023-02-01"}, event("2022-03-01", line("b")), event("2026-12-20", line("b"))):
+    for e in (event("2023-01-01", line("b"), kind="quote"), {**event("2023-01-01", line("b")), "canceled": "2023-02-01"}, event("2022-03-01", line("b")), event("2026-12-20", line("b")), event("2023-01-01", kind="contract")):
         assert decided(record([e]))["outcome"] == "met", e
     # The next vote on a policy, or a vote of its own on the purchase, has its own decisions.
     rec = record([event("2024-10", line("b"))])
@@ -351,6 +466,9 @@ def test_no_decision_on_cost_is_fine_only_until_something_is_bought():
         rec["equipment_events"] = [event("2024-10" if "policy_version" in vote else "2023-03-20", line("b"))]
         rec["approval_events"][1:] = [{"id": "ok2", "instrument": "resolution", "sources": [], **vote}]
         assert decided(rec)["outcome"] == "met", vote
+    # The day of that vote is inside the time the record of the purchase leaves open.
+    for day in ({"date": "2023-03"}, {"date": "2023-03", "date_basis": "about"}, {"date": "2023-06", "date_basis": "by", "not_before": "2023-02"}):
+        assert decided({**rec, "equipment_events": [{**event("2023-03-20", line("b")), **day}]})["outcome"] == "met", day
     assert decided(record(buys), C="made")["outcome"] == "met"
 
 
@@ -462,6 +580,10 @@ def test_a_quote_says_what_it_was_for_and_that_calling_it_a_proposal_is_our_read
     r = calc(record([event("2023-02-01", line("b", 2), line("c"), kind="quote")]))["acquisition_after_approval", "buy"]
     assert r["outcome"] == "not_met"
     assert shown(r).startswith("What the quote was for: 2 Acme B and 1 Acme C\n") and "We read a price quote as a proposal." in shown(r)
+    # Drones for docks and for patrol can be on two lines, and a number can be in words.
+    quote = lambda *ns: shown(calc(record([event("2023-02-01", *(line("b", n) for n in ns), kind="quote")]))["acquisition_after_approval", "buy"]).split("\n")[0]
+    for ns, words in (((2, 3), "5 Acme B"), ((2, None), "Acme B"), ((2, "several"), "Acme B"), (("several",), "several Acme B")):
+        assert quote(*ns) == f"What the quote was for: {words}"
     assert "quote" not in shown(calc(record([event("2023-02-01", line("b", 2))]))["acquisition_after_approval", "buy"]).replace("price quote", "")
     # The law's own words, so the note stays true if they change.
     law = max((ROOT / "assets/ab481/law").glob("gov_7070-7075_*.txt")).read_text()
@@ -695,7 +817,23 @@ def test_a_model_only_a_vote_to_buy_names_is_partly_approved():
 def test_buying_a_model_only_a_vote_to_buy_names(on, want):
     r = calc(bought(events=[event(on, line("b"))]))["acquisition_after_approval", "buy"]
     assert r["outcome"] == want
-    assert ("voted to buy it on 5/2/2023, without changing the policy" in shown(r)) == (want == "partial")
+    assert ("not listed. The City Council voted to buy it on 5/2/2023, without changing the policy." in shown(r)) == (want != "not_met")
+    assert ("We can't tell if that vote came first." in shown(r)) == (want == "indeterminate")
+
+
+@pytest.mark.parametrize("more,want", [
+    ({"date": "2023-04-01"}, "not_met"),
+    ({"date": "2023-06-01"}, "partial"),
+    ({"date": "2023-09-01", "date_basis": "by", "not_before": "2023-03-01"}, "indeterminate"),
+])
+def test_an_order_of_a_model_only_the_yearly_report_names(more, want):
+    """That vote was on the report or the renewal. Nobody voted on the drone itself, and the page doesn't say so."""
+    rec = renewed("2023-05-02", lines=[wants("b")], events=[{**event("2023-06-01", line("b")), **more}])
+    r = calc(rec)["acquisition_after_approval", "buy"]
+    assert r["outcome"] == want
+    assert ("B: not listed, but in the yearly report behind the City Council vote of 5/2/2023." in shown(r)) == (want != "not_met")
+    assert ("We can't tell if that vote came first." in shown(r)) == (want == "indeterminate")
+    assert "voted to buy" not in shown(r) and "voted on it" not in shown(r)
 
 
 def test_the_first_vote_that_may_cover_a_model_counts():
@@ -867,6 +1005,17 @@ def test_a_report_beside_the_last_one_and_what_was_bought(last, now, bought, sai
     rec["policy_versions"][0]["equipment_listed"] = [line("a", None, source="ordinance")]
     got = mismatch(rec, "r2024")
     assert (got and got[0]) == want
+
+
+@pytest.mark.parametrize("ordered,ours", [
+    ([], "none"), ([3], "for 3 drones"), ([1, 16], "for 17 drones"), ([None], "1 that doesn't say how many"), ([3, "several"], "for 3 drones and 1 more that doesn't say how many")])
+def test_the_agencys_own_number_stands_beside_the_orders_on_file(ordered, ours):
+    """The orders are all of that time, also those for a model the last report already lists, and those that give no number."""
+    said = {"n": 17, "source": "report-2024", "page": 2, "quote": "x"}
+    rec = record([{**event("2024-06-01", line("a", n)), "id": f"e{i}"} for i, n in enumerate(ordered)],
+                 annual_reports=[count_report(2023, line("a", 3)), count_report(2024, line("a", 20), bought=said)])
+    text = mismatch(rec, "r2024")[2]
+    assert "Bought since then, it says: 17" in text and f"Orders we have for that time: {ours}" in text
 
 
 def test_a_purchase_on_the_day_of_the_report_is_not_in_it():
@@ -1049,13 +1198,20 @@ def test_two_copies_of_a_report_that_differ():
     assert (outcome_, gaps) == ("partial", ["no yearly cost", "no staff cost"])
 
 
+def test_an_order_that_brings_no_drones_needs_no_approval():
+    """A service contract is typed with an empty list. One line with no model and no number means that the record doesn't say."""
+    key = ("acquisition_after_approval", "buy")
+    assert key not in calc(record([event("2023-01-01", kind="contract")]))
+    assert calc(record([event("2023-01-01", line(None, None), kind="contract")]))[key]["outcome"] == "indeterminate"
+
+
 # --- how many more -------------------------------------------------------------
 
 def plans(report_lines, seeking, events=(), later=None, **more):
-    """What the report for 2024, presented 3/1/2025, says about getting more."""
-    reports = [count_report(2024, *report_lines, **({"seeking": [{"source": "report-2024", **x} for x in seeking]} if seeking else {}))]
+    """What the report for 2024, released 3/1/2025, says about getting more. Its own day, the first row, is left out."""
+    reports = [count_report(2024, *report_lines, **({"seeking": [{"source": "report-2024", **x} for x in seeking]} if seeking is not None else {}))]
     r = calc(record(events, annual_reports=reports + ([later] if later else []), **more)).get(("report_quantity_sought", "r2024"))
-    return r and (r["outcome"], shown(r))
+    return r and (r["outcome"], shown(r).removeprefix("Public by: 3/1/2025\n"))
 
 
 SOUGHT = {"as_written": "Model B", "type": "b", "quantity_sought": 2, "source": "report-2024"}
@@ -1067,41 +1223,555 @@ BUY_C = event("2025-06-01", line("c", 2, source="invoice"))
     ([], [{"n": 0}], [BUY_C], "not_met"),                                  # said none, then bought
     ([], [{"n": 0}], [event("2027-06-01", line("c", 2))], "met"),          # more than a year later
     ([], [{"n": 0}], [event("2025-06-01", line("c", 2, owner=THEIRS))], "met"),  # someone else's
+    ([], [], [{**BUY_C, "date_basis": "scheduled"}], "indeterminate"),     # due, so nobody knows yet
     ([], [{"n": 2}], [], "incorrect"),                                     # no model, and the law asks for each type
-    ([], [{"n": 3, "owner": THEIRS}], [], "incorrect"),
+    ([], [{"n": 3, "owner": THEIRS}], [], "not_applicable"),               # nothing about its own plans
+    ([], [{"n": 3, "owner": THEIRS}], [BUY_C], "not_met"),                 # and then it bought its own
+    ([], [], [], "not_applicable"),                                        # read, and it says nothing
+    ([], [], [BUY_C], "not_met"),
+    # Getting it for a while counts too, and so does an order that was called off. The rest only shows that it was looking.
+    *[([], [], [event("2025-06-01", line("c", 2), kind=k)], "not_met") for k in ("contract", "donation", "lease", "loan", "trial", "demo")],
+    ([], [], [{**BUY_C, "canceled": True}], "not_met"),
+    *[([], [], [event("2025-06-01", line("c", 2), kind=k)], "indeterminate") for k in ("quote", "rfp", "proposal_response", "grant", "2576a_request")],
     ([], [{"n": 1}], [BUY_C], "not_met"),                                  # and then bought more than that
     ([], [{"given": "vague"}], [], "not_met"),
+    ([{**SOUGHT, "quantity_sought": 0}], [], [], "met"),                   # a 0 on its line says the same as "none"
+    ([{**SOUGHT, "quantity_sought": 0}], [], [BUY_C], "not_met"),
+    ([{**SOUGHT, "quantity_sought": "several"}], [], [], "not_met"),       # a model with no number
+    ([{**SOUGHT, "quantity_sought": "several"}, {**SOUGHT, "as_written": "Model C", "type": "c"}], [], [], "partial"),
+    ([{"as_written": "Drones", "type": None, "quantity_sought": "several"}], [], [BUY_C], "not_met"),
     ([SOUGHT], [], [], "met"),
     ([SOUGHT], [], [event("2025-06-01", line("b", 2))], "met"),
     ([SOUGHT], [], [BUY_C], "partial"),                                    # bought a model it didn't name
-    ([], [{"given": "bought"}], [], "met"),
+    ([SOUGHT], [], [{**BUY_C, "date_basis": "by"}], "indeterminate"),      # but maybe before the report
+    ([SOUGHT], [], [{**BUY_C, "date_basis": "by", "equipment": [line("b", 2)]}], "met"),
+    ([SOUGHT], [{"n": 3}], [], "partial"),                                 # names a model for two of five
+    ([SOUGHT], [], [event("2025-01-05", {"as_written": "more drones", "type": None}, kind="donation")], "met"),
+    ([], [{"given": "bought"}], [], "not_applicable"),                     # what it has bought doesn't say what it wants
+    ([SOUGHT], [{"given": "vague"}], [], "partial"),                       # and maybe more
     ([], [{"given": "bought"}], [event("2025-01-05", {"as_written": "more drones", "type": None}, kind="donation")], "indeterminate"),
 ])
 def test_what_a_report_says_it_wants_beside_what_came_next(lines, seeking, events, want):
     assert plans([line("a", 1), *lines], seeking, events)[0] == want
 
 
+NOTHING = "Drones it then ordered or asked for, within a year: none in our records"
+
+
+def test_another_agencys_plan_is_shown_and_not_judged():
+    says = lambda lines, seeking=(), events=(): plans([line("a", 1), *lines], list(seeking), events)
+    either = {**SOUGHT, "as_written": "Model B or C", "type": None, "could_be": ["b", "c"], "owner": THEIRS}
+    assert says([either]) == ("not_applicable", f"Drones it wants for itself: none listed\nPlans it mentions for {THEIRS}: 2 Model B or C\n{NOTHING}")
+    outcome_, text = says([{**SOUGHT, "owner": THEIRS}], [{"given": "vague", "owner": THEIRS}])
+    assert f"Plans it mentions for {THEIRS}: 2 Acme B and more, with no number or model\n" in text
+    assert f"for {THEIRS}: 2 Acme B\n" in says([{**SOUGHT, "owner": THEIRS}, {**SOUGHT, "as_written": "Model A", "type": "a", "quantity_sought": 0, "owner": THEIRS}])[1]
+    assert f"for {THEIRS}: the Acme B, with no number and 3 drones with no model\n" in says([{**SOUGHT, "quantity_sought": "several", "owner": THEIRS}], [{"n": 3, "owner": THEIRS}])[1]
+    # It then bought the model it wants, one the report lists because the agency has it, and one it names for the other agency.
+    bought = [event("2025-06-01", line("b", 1), line("a", 1), line("c", 1))]
+    outcome_, text = says([SOUGHT, {**SOUGHT, "as_written": "Model C", "type": "c", "owner": THEIRS}], events=bought)
+    assert outcome_ == "partial" and "the Acme A or the Acme C." in text
+
+
+@pytest.mark.parametrize("entry,want", [
+    ({"equipment": [line("a", 2), line("b", 1), line("a", 1), line("c", 4, owner=THEIRS), line("dock", 3)]}, {"n": 4, "models": {"a": 3, "b": 1}}),
+    ({"equipment": [line("a", None, quantity_together=7), line("b", None, quantity_together=7)]}, {"n": 7, "models": {"a": None, "b": None}}),
+    ({"equipment": [line("a", 2), {"as_written": "a drone", "type": None}]}, {"n": 3, "models": {"a": 2}, "least": True}),
+    ({"equipment": [line("a", None)]}, {"n": 1, "models": {"a": None}, "least": True}),
+    *[({"equipment": lines}, {"n": 3, "models": {"a": None}, "least": True}) for lines in ([line("a", None), line("a", 2)], [line("a", 2), line("a", None)])],
+    ({"equipment": [{"as_written": "drones", "type": None}]}, {"n": 1, "models": {}, "least": True, "blank": True}),
+    ({"equipment": [line("dock", 3)]}, {"n": 0, "models": {}}),
+    ({"equipment": [line("a", 2), line("b", 0)]}, {"n": 2, "models": {"a": 2}}),
+    ({"says": "plans", "total": 3}, {"n": 3, "models": {}}),
+    ({"says": "plans", "total": 8, "equipment": [line("c", 3)]}, {"n": 8, "models": {"c": 3}}),
+    ({"says": "plans", "total": 8, "equipment": [line("c", 3), line("b", 5, owner=THEIRS)]}, {"n": 3, "models": {"c": 3}}),
+    ({"says": "plans"}, {"n": 1, "models": {}, "least": True, "blank": True}),
+    ({"kind": "contract"}, {"n": 0, "models": {}}),
+])
+def test_how_many_drones_a_paper_is_for(entry, want):
+    assert fnd.drones_in(entry, {**CATALOG, "dock": {"kind": "dock"}}) == want
+
+
+def test_whether_one_paper_can_be_for_the_drones_of_another():
+    step = {"n": 4, "models": {"c": 3, "b": 1}}
+    assert fnd.within(step, {"c": 3, "b": 1}) and not fnd.within(step, {"c": 1, "b": 5}) and not fnd.within({**step, "n": 5}, {"c": 3, "b": 1})
+    assert fnd.within({"n": 1, "models": {"c": None}}, {"c": 2}) and not fnd.within({"n": 3, "models": {}}, {"c": 3})
+
+
 def test_a_report_nobody_read_for_its_plans_has_no_finding():
-    assert plans([line("a", 1)], []) is None
+    assert plans([line("a", 1)], None) is None
+    assert plans([line("a", 1)], []) == ("not_applicable", f"What it says the agency wants: it doesn't say\n{NOTHING}")
+
+
+def asks(day, *lines, action="pulled", papers="staff", at="regular"):
+    """An item before the City Council that would let the agency get drones. action: what became of it, if it didn't pass."""
+    return {"equipment_counts": [{"id": "ask", "date": day, "says": "plans", "covers": "part", "equipment": list(lines), "sources": [{"source": "staff", "page": 1}]}] if lines else [],
+            "meetings": [{"id": "m", "date": day, "body": "City Council", "type": at, "items": [{"item": "8", "title": "x", "sources": [papers], **({"action": action} if action else {})}]}]}
+
+
+def test_an_item_before_the_council_shows_a_plan_as_an_order_does():
+    """The report's answer can't depend on what the governing body did with the item."""
+    three = line("c", 3)
+    says = lambda lines=(), seeking=({"n": 0},), events=(), **kw: plans([line("a", 1), *lines], seeking, events, **kw)
+    assert says(**asks("2025-08-04", three)) == ("not_met", "What it says the agency wants: none\nPlan of 8/4/2025: 3 Acme C. The agenda item for the City Council "
+                                                 "meeting of 8/4/2025 was taken off the agenda before a vote.\nnames none, but the agency then told the City Council it wanted 3 drones")
+    for action, words in (("voted_down", "was voted down.\n"), ("continued", "was put off to a later meeting before a vote.\n"), (None, "It was on the agenda of the City Council meeting of 8/4/2025.\n")):
+        outcome_, text = says(**asks("2025-08-04", three, action=action))
+        assert outcome_ == "not_met" and words in text
+    assert says(**asks("2025-08-04", three, at="committee"))[0] == "met"
+    only_total = asks("2025-08-04")  # the paper gives a number and no models
+    only_total["equipment_counts"] = [{"id": "ask", "date": "2025-08-04", "says": "plans", "covers": "part", "total": 3, "sources": [{"source": "staff"}]}]
+    assert says(**only_total)[1].endswith("the agency then told the City Council it wanted 3 drones")
+    assert says(**asks("2026-03-02", three))[0] == "met"               # more than a year later
+    assert says(seeking=[], **asks("2025-08-04", three))[0] == "not_met"
+    outcome_, text = says([SOUGHT], [], **asks("2025-08-04", three, line("b", 2)))
+    assert outcome_ == "partial" and text.endswith("doesn't say the agency wants the Acme C it then told the City Council about")
+    # A price quote from before the report counts from the day it was on the agenda.
+    quote = event("2025-02-20", three, kind="quote")
+    assert says(events=[quote])[0] == "met"
+    assert says(events=[quote], **asks("2025-03-17", papers="invoice"))[0] == "not_met"
+    # An order is from its own day, wherever its contract was filed.
+    assert says(events=[BUY_C], **asks("2025-08-04", papers="invoice", action=None))[1].endswith("Purchase of 6/1/2025: 2 Acme C\nnames none, but the agency then got or ordered 2 drones")
+    # An order that may be from another year doesn't take its place either.
+    assert says(events=[{**BUY_C, "date": "2025", "equipment": [three]}], **asks("2025-08-04", three))[1].endswith("the agency then told the City Council it wanted 3 drones")
+    # One that isn't filed under the item doesn't take its place, whatever the number.
+    for n in (1, 3):
+        assert says(events=[event("2025-06-10", line("c", n), kind="quote")], **asks("2025-08-04", three))[1].endswith("the agency then told the City Council it wanted 3 drones")
+    # In one item with the next yearly report it counts all the same, unless that report says so too.
+    later = lambda *seeking: count_report(2025, line("a", 1), on="2025-08-04", submitted={"meeting": "m", "item": "8"}, seeking=list(seeking))
+    assert says(later=later(), **asks("2025-08-04", three, action=None))[0] == "not_met"
+    assert says(later=later({"n": 3, "type": "c", "source": "staff"}), **asks("2025-08-04", three, action=None))[0] == "met"
+    # An order still to come was only asked for. The council of another city isn't this agency's.
+    due = {**event("2026-01-15", three), "date_basis": "scheduled", "meeting": "m", "item": "8"}
+    assert says(events=[due], **asks("2025-08-04", action=None))[1].endswith("Purchase due 1/15/2026: 3 Acme C. It was on the agenda of the City Council meeting of 8/4/2025.\n"
+                                                                              "names none, but the agency then told the City Council it wanted 3 drones")
+    elsewhere = asks("2025-08-04", three)
+    elsewhere["meetings"][0]["body"] = "Half Moon Bay City Council"
+    assert says(**elsewhere)[0] == "met"
+
+
+def test_what_became_of_an_item_has_words_for_each():
+    """The schema's list and the words for it. The page prints them too."""
+    schema = json.loads((store.AB481 / "schema" / "agency.schema.json").read_text())
+    assert set(schema["$defs"]["meeting"]["properties"]["items"]["items"]["properties"]["action"]["enum"]) == set(FATES)
+
+
+def test_one_purchase_is_not_counted_twice():
+    """Postponed in August and bought in October: that can be one purchase, also when it's another model that it bought."""
+    says = lambda bought, asked, n=3: plans([line("a", 1)], [{"n": n}], [event("2025-10-06", bought)], **asks("2025-08-04", asked, action="postponed"))
+    some = {"as_written": "drones", "type": None, "quantity": 3}
+    assert says(some, line("c", 3))[0] == says(line("c", 3), some)[0] == says(line("c", 3), line("c", 3))[0] == "incorrect"  # the three it said
+    assert says(line("b", 3), line("c", 3))[0] == "incorrect"
+    assert says(line("b", 4), line("c", 3))[1].endswith("the agency then got or ordered 4 drones")
+    assert "Plan of" not in says(line("c", 3), line("c", 3))[1]
+    # Bought in June, and the council was asked to approve it in August.
+    assert "Plan of" not in plans([line("a", 1)], [{"n": 3}], [event("2025-06-02", line("c", 3))], **asks("2025-08-04", line("c", 3)))[1]
+    # Two orders are two purchases.
+    assert plans([line("a", 1)], [{"n": 3}], [BUY_C, event("2025-09-01", line("c", 2), eid="again")])[1].endswith("the agency then got or ordered 4 drones")
+    # A trial and the order after it can be for the same ones.
+    for tried, n in ((2, 2), (5, 5)):
+        assert plans([line("a", 1)], [{"n": 1}], [event("2025-04-01", line("c", tried), kind="trial", eid="trial"), BUY_C])[1].endswith(f"the agency then got or ordered {n} drones")
+    # Two items can be about the same three, if one doesn't name the model.
+    twice = asks("2025-08-04", line("c", 3))
+    twice["equipment_counts"].append({**twice["equipment_counts"][0], "id": "again", "equipment": [some]})
+    assert plans([line("a", 1)], [{"n": 0}], **twice)[1].endswith("the agency then told the City Council it wanted 3 drones")
+    twice["equipment_counts"][0]["equipment"] = [some]
+    assert plans([line("a", 1)], [{"n": 0}], **twice)[1].endswith("the agency then told the City Council it wanted 3 drones")
+    # It asked for more than it then bought, of the same model or another.
+    for asked in ([line("c", 3), line("b", 2)], [line("b", 5)], [line("b", 2), {"as_written": "drones", "type": None, "quantity": 3}]):
+        outcome_, text = plans([line("a", 1)], [{"n": 2}], [event("2025-10-06", line("b", 2))], **asks("2025-08-04", *asked))
+        assert "Plan of 8/4/2025: " in text and text.endswith("the agency then told the City Council it wanted 5 drones")
+    # The page links the first two places: the report, and what the note is about.
+    r = calc(record([event("2025-10-06", line("b", 2))], annual_reports=[count_report(2024, seeking=[{"n": 2, "source": "report-2024"}])], **asks("2025-08-04", line("b", 5))))
+    assert [c["source"] for c in r["report_quantity_sought", "r2024"]["evidence"]] == ["report-2024", "staff", "invoice"]
+    # A delivery is the order's, if there's one on file.
+    came = {**event("2025-11-01", line("c", 2), kind="delivery"), "id": "came"}
+    for bought in ("2025-02-03", "2025-06-01"):
+        assert "Delivery" not in plans([line("a", 1)], [], [event(bought, line("c", 2)), came])[1]
+    assert plans([line("a", 1)], [], [event("2025-02-03", line("c", 2)), came])[0] == "not_applicable"
+    assert plans([line("a", 1)], [], [event("2026-06-01", line("c", 2)), came])[0] == "indeterminate"  # that order came later
+    assert "Delivery" not in plans([line("a", 1)], [], [event("2025-02-03", line("c", 2)), {**came, "equipment": [{"as_written": "the drones", "type": None}]}])[1]
+
+
+def test_a_report_that_only_says_maybe_gets_one_note():
+    outcome_, text = plans([line("a", 1)], [{"given": "vague"}], [event("2025-03-01", line("c", 2))])
+    assert outcome_ == "not_met" and text.endswith("Purchase of 3/1/2025, the same day: 2 Acme C\ndoesn't say how many or which model")
 
 
 def test_an_order_that_turns_up_changes_the_table():
     before, after = plans([line("a", 1)], [{"n": 0}]), plans([line("a", 1)], [{"n": 0}], [BUY_C])
     assert before == ("met", "What it says the agency wants: none")
-    assert after == ("not_met", "What it says the agency wants: none\nPurchase of 6/1/2025: 2 Acme C\nnames none, but the agency then got 2")
+    assert after == ("not_met", "What it says the agency wants: none\nPurchase of 6/1/2025: 2 Acme C\nnames none, but the agency then got or ordered 2 drones")
 
 
-def test_a_plan_it_spoke_of_before_a_report_that_says_none():
+def test_the_table_of_a_report_starts_with_its_day_and_links_what_the_answer_rests_on():
+    """Everything else in it is before that day or after it. One that has nothing beside it needs no day."""
+    def says(*events, n=0, **more):
+        seeking = [] if n is None else [{"n": n, "source": "report-2024"}]
+        rec = record(events, annual_reports=[count_report(2024, line("a", 1), seeking=seeking, **more)], meetings=[{"id": "m", "date": "2025-03-17", "body": "City Council", "type": "regular"}])
+        r = calc(rec)["report_quantity_sought", "r2024"]
+        return shown(r), [c["source"] for c in r["evidence"]]
+    assert says()[0] == "What it says the agency wants: none"
+    assert says(BUY_C)[0].startswith("Public by: 3/1/2025\nWhat it says") and says(BUY_C, submitted={"meeting": "m"})[0].startswith("Went to the City Council: 3/17/2025\nWhat it says")
+    # Also when it has no words to cite. Of two orders, the one that settles it comes before a newer one that leaves something open.
+    gift = {**event("2026-02-04", {"as_written": "drones", "type": None}, kind="donation", eid="gift"), "sources": [{"source": "ordinance"}]}
+    assert says(n=None)[1] == ["report-2024"] and says(gift, BUY_C, n=None)[1] == ["report-2024", "invoice", "ordinance"]
+    assert says({**gift, "kind": "quote"}, n=None)[1] == ["report-2024", "ordinance"]  # a paper that counts for nothing is linked too
+    # The order in the place of one that was called off, known by the same day.
+    first = {**event("2025-06-01", line("b", 2), eid="first"), "canceled": True}
+    assert says(BUY_C, first)[0].index("canceled: 2 Acme B") < says(BUY_C, first)[0].index(": 2 Acme C")
+    # A trial counts, as we read the law, and the table says so.
+    for kind, more, words in (("trial", {}, "a trial"), ("demo", {}, "a demonstration"), ("trial", {"canceled": True}, "a trial")):
+        assert f"The rule covers: {words} too, as we read it" in says({**BUY_C, "kind": kind, **more})[0]
+
+
+def test_a_model_the_report_lists_is_not_left_out_of_it():
+    """It lists model A as one the agency has, and doesn't say that the agency wants more. Two orders make one note."""
+    orders = [event("2025-06-01", line("a", 1)), {**event("2025-09-01", line("c", 2)), "id": "second"}]
+    outcome_, text = plans([line("a", 1), SOUGHT], [], orders)
+    assert outcome_ == "partial" and "leaves out" not in text and "doesn't name" not in text
+    assert text.endswith("doesn't say the agency wants the Acme A or the Acme C it then got or ordered")
+    # An order that was called off later was still an order.
+    called_off = {**BUY_C, "canceled": True}
+    outcome_, text = plans([line("a", 1), SOUGHT], [], [called_off])
+    assert outcome_ == "partial" and text.endswith("doesn't say the agency wants the Acme C it then got or ordered")
+    assert plans([line("a", 1)], [{"n": 0}], [called_off])[1].endswith("Purchase of 6/1/2025, canceled: 2 Acme C\nnames none, but the agency then ordered 2 drones")
+    # The next report says it bought more than the orders on file. The order that makes it a "partly" stays in the table.
+    outcome_, text = plans([line("a", 1), SOUGHT], [], [orders[1]], later=count_report(2025, line("a", 1), line("c", 2), bought={"n": 17, "source": "report-2025", "quote": "x"}))
+    assert outcome_ == "partial" and "The next report says it bought: 17. Some may be from before this report.\nPurchase of 9/1/2025: 2 Acme C" in text
+    # One it got and one it asked for.
+    text = plans([line("a", 1), SOUGHT], [], [orders[0]], **asks("2025-08-04", line("c", 3)))[1]
+    assert text.endswith("doesn't say the agency wants the Acme A, which it then got or ordered, or the Acme C, which it then told the City Council about")
+    text = plans([line("a", 1), SOUGHT], [], [BUY_C], **asks("2025-08-04", line("c", 5)))[1]
+    assert "Plan of 8/4/2025: 5 Acme C." in text and text.endswith("doesn't say the agency wants the Acme C it then got or ordered")
+
+
+def test_an_order_the_reports_list_can_have_in_it():
+    """The council buys more on the night it has the report, or nobody knows if that was earlier. The report can only
+    list those drones if it lists more than the one before it did."""
+    def says(order, then, now, seeking=({"n": 0},), **more):
+        reports = [count_report(2023, line("a", 1), *([line("c", then)] if then else []), on="2024-03-01"),
+                   count_report(2024, line("a", 1), line("c", now), on="2025-03-01", seeking=[{"source": "report-2024", **x} for x in seeking], **more)]
+        r = calc(record([order], annual_reports=reports))["report_quantity_sought", "r2024"]
+        return r["outcome"], shown(r)
+    that_night = event("2025-03-01", line("c", 3))
+    for then, now, want in ((0, 3, "met"), (2, 5, "met"), ("several", 5, "met"), (5, 5, "not_met"), (4, 5, "not_met")):
+        outcome_, text = says(that_night, then, now)
+        assert outcome_ == want and ("Purchase of 3/1/2025, the same day: 3 Acme C" in text) == (want == "not_met"), (then, now)
+    assert says(that_night, 5, 5, seeking=())[0] == "not_met" and says(that_night, 2, 5, seeking=())[0] == "not_applicable"
+    # From before the older report or after it, as far as anybody knows.
+    by = {**event("2025-06-01", line("c", 3)), "date_basis": "by"}
+    assert says(by, 5, 5)[0] == says({**by, "not_before": "2024-02-01"}, 5, 5)[0] == "met"  # it may be what both of them list
+    outcome_, text = says({**by, "not_before": "2024-04-01"}, 5, 5)
+    assert outcome_ == "indeterminate" and "Purchase by 6/1/2025: 3 Acme C. That may have been before this report." in text
+    assert says({**by, "not_before": "2024-04-01"}, 2, 5)[0] == "met"
+
+
+def test_a_model_an_older_record_shows_is_not_new_in_the_next_report():
+    """One report forgets a model the agency has had for years. That doesn't make it one the report should have asked for."""
+    def says(seeking, older, *events):
+        reports = [count_report(2024, line("a", 1), seeking=[{"source": "report-2024", **x} for x in seeking]), count_report(2025, line("a", 1), line("b", 2), line("c", 5))]
+        r = calc(record(events, annual_reports=[*older, *reports]))["report_quantity_sought", "r2024"]
+        return r["outcome"], shown(r)
+    names_b, buys_b, had_c = [{"n": 2, "type": "b"}], event("2025-06-01", line("b", 2)), count_report(2023, line("a", 1), line("c", 5))
+    assert says(names_b, [], buys_b)[0] == "partial" and "leaves out the Acme C" in says(names_b, [], buys_b)[1]
+    assert says(names_b, [had_c], buys_b)[0] == says(names_b, [], event("2024-01-10", line("c", 5), eid="old"), buys_b)[0] == "met"
+    assert "Drones in the next report: 8, up from 1 in this one" in says([{"n": 0}], [had_c], buys_b)[1]
+    # It tried one out before. That doesn't say how it came to have five.
+    for kind, want in (("trial", "partial"), ("demo", "partial"), ("lease", "met"), ("loan", "met")):
+        assert says(names_b, [], event("2024-01-10", line("c", 1), kind=kind, eid="old"), buys_b)[0] == want, kind
+    assert "New in the next report" not in says(names_b, [], event("2025-04-10", line("c", 1), kind="trial", eid="old"), buys_b)[1]  # it has a line of its own
+
+
+BEFORE, LATER, ORDERED = ". That may have been before this report.", ". That may have been more than a year after this report.", ". It may have been ordered before this report."
+
+
+@pytest.mark.parametrize("about_it,row,sure", [
+    ({"date": "2025-06", "date_basis": "by"}, "Purchase by 6/2025: 2 Acme C" + BEFORE, False),
+    ({"date": "2025-06", "date_basis": "by", "not_before": "2025-04"}, "Purchase by 6/2025: 2 Acme C", True),
+    ({"date": "2025-06", "date_basis": "about"}, "Purchase about 6/2025: 2 Acme C", True),
+    ({"date": "2025"}, "Purchase of 2025: 2 Acme C" + BEFORE, False),
+    ({"date": "2026"}, "Purchase of 2026: 2 Acme C" + LATER, False),
+    ({"kind": "delivery"}, "Delivery of 6/1/2025: 2 Acme C" + ORDERED, False),  # nobody knows when
+    ({"equipment": [line("b", None, quantity_together=3), line("c", None, quantity_together=3)]}, "Purchase of 6/1/2025: 3 drones (Acme B and Acme C)", True),
+    ({"equipment": [line("c", 1), {"as_written": "drones", "type": None, "quantity": 2}]}, "Purchase of 6/1/2025: 1 Acme C, and 2 more with no model", True),
+    ({"equipment": [line("c", None)]}, "Purchase of 6/1/2025: the Acme C, with no number", True),
+    ({"equipment": [{"as_written": "more drones", "type": None}], "amount": 5000}, "Purchase of 6/1/2025: $5,000 for drones. The record doesn't say how many or which.", False),
+])
+def test_an_order_that_leaves_something_open(about_it, row, sure):
+    """One that may be from another time, or gives no number and no model, can't show that the report was wrong. It has to be seen, though."""
+    for seeking in ([{"n": 0}], []):
+        outcome_, text = plans([line("a", 1)], seeking, [{**BUY_C, **about_it}])
+        assert (outcome_, row in text) == ("not_met" if sure else "indeterminate", True), text
+    if row.endswith((BEFORE, ORDERED)):  # the report lists them, so they had been bought by then
+        assert plans([line("a", 1), line("c", 2)], [{"n": 0}], [{**BUY_C, **about_it}])[0] == "met"
+
+
+def test_a_price_quote_for_what_the_report_lists_leaves_nothing_open():
+    quote = lambda day, *lines, eid="q": event(day, *lines, kind="quote", eid=eid)
+    assert plans([line("a", 1)], [], [quote("2025-01-08", line("a", 1))])[0] == "not_applicable"
+    assert plans([line("a", 1)], [], [quote("2025-01-08", line("c", 1))])[0] == "indeterminate"
+    assert plans([line("a", 1)], [], [quote("2021-01-08", line("c", 1))])[0] == "not_applicable", "from before the law"
+    assert plans([line("a", 1)], [], [quote("2025-05-01", line("c", 1)), quote("2025-06-01", line("c", 2), eid="again")])[1].count("Price quote") == 1
+
+
+def test_a_table_shows_only_what_adds_to_the_report():
+    """It names 2 of model B. Another paper about those two says nothing new, and one about more of them does."""
+    says = lambda *lines, **more: plans([line("a", 1), {**SOUGHT, "as_written": "Model A", "type": "a", "quantity_sought": 0}, SOUGHT], [], *lines, **more)
+    assert says([event("2025-06-01", line("b", 2), kind="quote")]) == ("met", "What it says the agency wants: 2 Acme B")
+    assert "Plan of 8/4/2025: 5 Acme B." in says(**asks("2025-08-04", line("b", 5)))[1]
+    # An order with no number and no model can't be compared with it.
+    assert says([event("2025-06-01", {"as_written": "drones", "type": None}, kind="trial")]) == ("met", "What it says the agency wants: 2 Acme B")
+
+
+def test_a_plan_from_before_the_report():
     told = {"id": "q", "date": "2025-01-08", "says": "plans", "covers": "unstated", "sources": [{"source": "video", "page": "0:53:09"}]}
-    outcome_, text = plans([line("a", 1)], [{"n": 0}], equipment_counts=[told])
-    assert outcome_ == "met"  # it bought none
-    assert text.endswith("What it told the City Council on 1/8/2025: it was looking at more")
+    def says(q, seeking, events=(), at=None):
+        rec = record(events, equipment_counts=[q], annual_reports=[count_report(2024, line("a", 1), seeking=[{"source": "report-2024", **x} for x in seeking])],
+                     meetings=[{"id": "m", "date": "2025-01-08", "type": "regular"}])
+        rec["sources"].append({"id": "video", "kind": "meeting_video", **({"meeting": "m"} if at else {})})
+        r = calc(rec)["report_quantity_sought", "r2024"]
+        return r["outcome"], shown(r).removeprefix("Public by: 3/1/2025\n")
+    # The report that says none answers it. One that says nothing leaves it open.
+    assert says(told, [{"n": 0}], at="m") == ("met", "What it says the agency wants: none\nWhat it told the City Council on 1/8/2025: it had plans for drones, with no number")
+    assert says(told, []) == ("indeterminate", "What it says the agency wants: it doesn't say\nWhat it said on 1/8/2025: it had plans for drones, with no number. We found no sign that it went to the City Council.")
+    assert says(told, [{"n": 3}])[1] == "What it says the agency wants: 3 drones, with no model\ndoesn't name a model"
+    # Another agency's plan, and one that an order followed, leave nothing open.
+    assert says({**told, "equipment": [line("c", 3, owner=THEIRS)]}, [])[0] == "not_applicable"
+    assert says({**told, "equipment": [line("c", 3)]}, [])[0] == "indeterminate"
+    assert says({**told, "equipment": [line("c", 3)]}, [], [event("2025-02-03", line("c", 3))])[0] == "not_applicable"
+    assert says({**told, "equipment": [line("c", 3)]}, [], [event("2025-02-03", line("c", 1), kind="trial")])[0] == "indeterminate"  # a trial doesn't end a plan
+    # One that the council voted down is over, and so is the price quote for it. One that was put off isn't.
+    silent = [count_report(2024, line("a", 1), seeking=[])]
+    for action, want in (("voted_down", "not_applicable"), ("postponed", "indeterminate"), (None, "indeterminate")):
+        for more in ([], [event("2024-12-20", line("c", 3), kind="quote")]):
+            assert outcome(record(more, annual_reports=silent, **asks("2025-01-08", line("c", 3), action=action)), "report_quantity_sought", "r2024") == want
+    assert outcome(record([event("2025-02-20", line("c", 3), kind="quote")], annual_reports=silent, **asks("2025-01-08", line("c", 3), action="voted_down")), "report_quantity_sought", "r2024") == "indeterminate"
+
+
+def test_only_the_newest_report_the_council_had_answers_for_what_came_next():
+    """One order isn't held against every older report. None of them says that the agency wants any, unless a line says otherwise."""
+    wants_c = {**SOUGHT, "as_written": "Model C", "type": "c"}
+    def said(old, new, *lines, order=BUY_C):
+        r = calc(record([order] if order else [], annual_reports=[count_report(y, line("a", 1), *(lines if y == 2024 else ()), on=on, seeking=[] if lines and y == 2024 else [{"n": 0, "source": f"report-{y}"}])
+                                                                  for y, on in ((2023, old), (2024, new))]))
+        return [r["report_quantity_sought", y]["outcome"] for y in ("r2023", "r2024")], shown(r["report_quantity_sought", "r2023"])
+    # Both on one night, or the older one after the newer: it's judged by what it says.
+    for old in ("2025-03-01", "2025-04-01"):
+        outcomes, text = said(old, "2025-03-01")
+        assert outcomes == ["met", "not_met"] and text.endswith("Drones it then ordered or asked for: not compared. A newer report was out by then.")
+    assert said("2025-03-01", "2025-05-01")[0] == ["met", "not_met"]   # the newer one came before the order
+    assert said("2025-03-01", "2025-09-01")[0] == ["not_met", "met"]   # and after it
+    # On the day of the order: the older one answers too, unless the newer one says it.
+    assert said("2025-03-01", "2025-06-01")[0] == ["not_met", "not_met"] and said("2025-03-01", "2025-06-01", wants_c)[0] == ["met", "met"]
+    # Nobody knows when a delivery was ordered. The last report before it answers.
+    came = {**BUY_C, "kind": "delivery"}
+    assert said("2025-03-01", "2025-05-01", order=came)[0] == ["met", "indeterminate"] and said("2025-03-01", "2025-05-01", wants_c, order=came)[0] == ["met", "met"]
+    assert said("2023-03-01", "2024-03-01", order={**came, "date": "2029-06-01"})[0] == ["met", "met"]  # years later
+    # A trial doesn't explain it, so it stays in the table.
+    trial = {**event("2024-10-01", line("c", 1), kind="trial"), "id": "try"}
+    r = calc(record([trial, {**came, "equipment": [line("c", 4)]}], annual_reports=[count_report(2024, line("a", 1), seeking=[])]))["report_quantity_sought", "r2024"]
+    assert r["outcome"] == "indeterminate" and "Delivery of 6/1/2025: 4 Acme C" in shown(r)
+    # Some time that month, and the newer report came on the 15th.
+    outcomes, text = said("2025-03-01", "2025-06-15", order={**BUY_C, "date": "2025-06"})
+    assert outcomes == ["indeterminate"] * 2 and "Purchase of 6/2025: 2 Acme C. That may have been after the next report." in text
 
 
 def test_the_next_reports_own_number_counts():
-    later = count_report(2025, line("a", 1), bought={"n": 17, "source": "report-2025", "quote": "seventeen"})
-    assert plans([line("a", 1)], [{"n": 3}], later=later) == \
-        ("not_met", "What it says the agency wants: 3 drones, with no model\nBought by the next report, it says: 17\ndoesn't name a model\nthe agency then got 17")
+    """It's for all of the time that report covers, so it proves something only if all of that time is in the year after this one."""
+    says = lambda seeking, events=(), n=17, year=2025, **more: plans([line("a", 1)], seeking, events, later=count_report(year, line("a", 1), bought={"n": n, "source": f"report-{year}", "quote": "x"}, **more))
+    first, period = "What it says the agency wants: 3 drones, with no model\nThe next report says it bought: 17", lambda a, b: {"period": {"from": a, "to": b}}
+    assert says([{"n": 3}], **period("2025-03-02", "2025-12-31")) == ("not_met", f"{first}\ngives the number 3 and no model, but the next report says the agency bought 17 drones")
+    assert says([{"n": 3}]) == ("incorrect", f"{first}. Some may be from before this report.\ndoesn't name a model")
+    assert says([{"n": 3}], [BUY_C])[0] == "incorrect"  # two came after, and nothing shows when the other 15 did
+    for seeking in ([{"n": 0}], []):
+        assert says(seeking)[0] == "indeterminate"
+        assert says(seeking, **period("2024-03-01", "2025-02-28"))[0] == ("met" if seeking else "not_applicable")  # none of it is for that year
+        assert "from more than a year after this report." in says(seeking, **period("2025-07-01", "2026-06-30"))[1]
+        assert "from before this report or more than a year after it." in says(seeking, **period("2025-01-01", "2026-06-30"))[1]
+    assert says([{"n": 0}], year=2026)[0] == "indeterminate" and says([{"n": 0}], year=2027)[0] == "met"  # no report for the year between
+    assert "next report" not in says([{"n": 1}], [BUY_C], n=2)[1]  # the orders on file are all of them
+    # An order from before this report, for drones it doesn't list yet, explains them too. One for drones it lists doesn't.
+    early = event("2024-11-15", line("c", 4))
+    for more in ({}, period("2025-03-02", "2026-02-28")):
+        assert says([{"n": 0}], [early], n=4, **more)[0] == "met"
+        assert plans([line("a", 1), line("c", 4)], [{"n": 0}], [early], later=count_report(2025, line("a", 1), bought={"n": 4, "source": "report-2025", "quote": "x"}, **more))[0] == ("not_met" if more else "indeterminate")
+    # One from before the time this report covers doesn't explain them, and neither does one from after the time of the next.
+    assert says([{"n": 0}], [event("2023-11-15", line("c", 4))], n=4)[0] == "indeterminate"
+    assert "The next report says it bought: 4" in says([{"n": 0}], [event("2026-01-20", line("c", 4))], n=4)[1]
+    # A trial or a loan isn't a purchase.
+    assert "The next report says it bought: 4" in says([{"n": 0}], [event("2024-11-15", line("c", 4), kind="trial")], n=4)[1]
+    # A price quote for more than that doesn't hide it.
+    assert says([{"n": 0}], [event("2025-05-01", line("c", 5), kind="quote")], n=3)[1].count("The next report says it bought: 3") == 1
+
+
+def test_new_drones_in_the_next_report_leave_it_open():
+    """They may have come between the time this report covers and the day it was presented."""
+    says = lambda lines, seeking, *new: plans([line("a", 1), *lines], seeking, later=count_report(2025, line("a", 1), *new))
+    for seeking in ([{"n": 0}], []):
+        outcome_, text = says([], seeking, line("c", 5))
+        assert outcome_ == "indeterminate" and "New in the next report: 5 Acme C, not in this one" in text
+        assert says([], seeking, line("c", 5, owner=THEIRS))[0] == ("met" if seeking else "not_applicable")
+        assert says([{"as_written": "drones", "type": None, "quantity": 5}], seeking, line("c", 5))[0] == ("met" if seeking else "not_applicable")  # they can be the same five
+    assert says([SOUGHT], [], line("c", 5))[1].endswith("leaves out the Acme C")
+    # A model with an order on file isn't news. A price quote or somebody else's order doesn't say where it came from.
+    after = lambda bought, *new, n=None, lines=(): plans([line("a", 1), *lines], [{"n": 0}], [bought] if bought else [], later=count_report(2025, *new, **({"bought": {"n": n, "source": "report-2025", "quote": "x"}} if n is not None else {})))
+    for day in ("2025-02-03", "2025-06-01"):
+        assert "New in" not in after(event(day, line("c", 5)), line("a", 1), line("c", 5))[1]
+        for other in (event(day, line("c", 5), kind="quote"), event(day, line("c", 5, owner=THEIRS)), {**event(day, line("c", 5)), "canceled": True, "date": "2025-02-03"}):
+            outcome_, text = after(other, line("a", 1), line("c", 5))
+            assert outcome_ == "indeterminate" and "New in the next report: 5 Acme C, not in this one" in text
+    # Only more of them. If the next report says that it bought none in all the time since, one of the two lists is wrong, and nothing shows new drones.
+    assert after(None, line("a", 4)) == ("indeterminate", "What it says the agency wants: none\nDrones in the next report: 4, up from 1 in this one")
+    for new in ([line("a", 4)], [line("a", 1), line("c", 5)]):
+        assert after(None, *new, n=0) == ("met", "What it says the agency wants: none\nThe next report says it bought: none")
+    part = count_report(2025, line("a", 4), bought={"n": 0, "source": "report-2025", "quote": "x"}, period={"from": "2025-06-01", "to": "2026-05-31"})
+    assert plans([line("a", 1)], [{"n": 0}], later=part)[0] == "indeterminate"  # it says nothing about March to May
+    assert after(event("2025-02-03", line("a", 3)), line("a", 4))[0] == after(None, line("a", 1), n=0)[0] == "met"
+    assert "Drones in" not in after(None, line("a", 5), n=4)[1]  # the four it says it bought
+    assert "Drones in" not in plans([line("a", 1)], [{"n": 1}], later=count_report(2025, line("a", 4)))[1]
+    assert "New in" not in plans([line("a", 1)], [{"n": 0}], later=count_report(2025, line("a", 1), line("c", 3)), **asks("2025-08-04", line("c", 3)))[1]
+    assert after(None, line("a", "several"))[0] == after(None, line("a", 4), lines=[line("b", None)])[0] == "met", "no number to compare"
+
+
+def test_a_report_that_came_in_late_says_nothing_about_an_older_year():
+    """The report for 2023 comes in after the one for 2024. What the newer one lists was no news by then, and the older one isn't the one before it."""
+    late = lambda on="2025-09-01": count_report(2023, line("a", 1), on=on, seeking=[{"n": 0, "source": "report-2023"}])
+    after = count_report(2024, line("a", 1), line("c", 5), seeking=[{"n": 0, "source": "report-2024"}])
+    newest = count_report(2025, line("a", 1), bought={"n": 17, "source": "report-2025", "quote": "x"})
+    for newer in ([after], [after, newest]):
+        assert outcome(record(annual_reports=[late(), *newer]), "report_quantity_sought", "r2023") == "met"
+    unknown = event("2024-11-01", {"as_written": "more drones", "type": None}, kind="donation")
+    for more in ([], [late()], [late("2025-03-01")]):  # one of the same day isn't the one before it either
+        assert outcome(record([unknown], annual_reports=[*more, after]), "report_quantity_sought", "r2024") == "indeterminate"
+
+
+def test_any_paper_before_the_council_asks():
+    """Not only a plan or a price quote: a grant, a policy that says the agency wants more, a vote to buy."""
+    says = lambda lines=(), seeking=({"n": 0},), events=(), **kw: plans([line("a", 1), *lines], seeking, events, **kw)
+    wants = lambda n, **more: {"id": "later", "stage": "proposed", "sources": [{"source": "staff", "page": 1}], "equipment_listed": [{"as_written": "Model C", "type": "c", "quantity_together": 7, "quantity_sought": n}], **more}
+    item = asks("2025-08-04", action="voted_down")
+    for kind, called in (("grant", "Grant"), ("rfp", "Request for proposals"), ("quote", "Price quote")):
+        paper = {**event("2025-07-01", line("c", 3), kind=kind), "sources": [{"source": "staff", "page": 1}]}
+        assert says(events=[paper], **item) == ("not_met", f"What it says the agency wants: none\n{called} of 7/1/2025: 3 Acme C. The agenda item for the City Council meeting of 8/4/2025 was voted down."
+                                                "\nnames none, but the agency then told the City Council it wanted 3 drones")
+        in_minutes = {**paper, "meeting": "m", "item": "8", "sources": [{"source": "invoice"}]}
+        assert says(events=[in_minutes], **item) == says(events=[paper], **item)
+        assert says(events=[paper])[0] == "met"
+    policies = record()["policy_versions"]
+    assert "Policy of 8/4/2025: says the agency wants 3 Acme C. The agenda item for the City Council meeting of 8/4/2025 was voted down.\nnames none" in says(policy_versions=[*policies, wants(3)], **item)[1]
+    assert says(policy_versions=[*policies, wants(3, date="2025-08-04")])[0] == "met", "it never went to the council"
+    assert says(policy_versions=[*policies, wants("several")], **item)[1].endswith("the agency then told the City Council it wanted at least 1 drone")
+    vote = {"id": "vote", "kind": "purchase", "adopted": "2025-08-04", "instrument": "resolution", "equipment_approved": [line("c", 3)], "sources": [{"source": "staff"}]}
+    approvals = record()["approval_events"]
+    assert says(approval_events=[*approvals, vote])[1].endswith("Purchase vote of 8/4/2025: 3 Acme C. The City Council approved it.\nnames none, but the agency then told the City Council it wanted 3 drones")
+    assert "vote" not in says(events=[event("2025-08-05", line("c", 3))], approval_events=[*approvals, vote])[1]
+    # Heard before the report and approved after it.
+    approved = {"approval_events": [*approvals, {"id": "new", "adopted": "2025-03-17", "instrument": "ordinance", "policy_version": "later", "sources": [{"source": "staff"}]}]}
+    assert says(policy_versions=[*policies, wants(3)], **asks("2025-02-18", action=None), **approved)[0] == "not_met"
+    # The number in a policy is an old one when the same policy comes back a year later.
+    twice = {"meetings": [{"id": doc, "date": day, "body": "City Council", "type": "regular", "items": [{"item": "8", "title": "x", "sources": [doc]}]} for doc, day in (("staff", "2024-08-04"), ("invoice", "2025-08-04"))]}
+    assert says(policy_versions=[*policies, wants(3, sources=[{"source": "invoice"}])], **twice)[0] == "not_met"
+    old = wants(3, sources=[{"source": "staff"}, {"source": "invoice"}])
+    assert says(policy_versions=[*policies, old], **twice)[0] == "met"
+    votes = [{"id": day, "adopted": day, "instrument": "ordinance", "policy_version": "later", "sources": [{"source": "staff"}]} for day in ("2024-08-04", "2025-08-04")]
+    assert says(policy_versions=[*policies, old], approval_events=[*approvals, *votes], **twice)[0] == "met"
+
+
+def test_a_paper_that_comes_back_counts_at_each_meeting():
+    """Put off two weeks before the report and voted down after it."""
+    plan = {"id": "ask", "date": "2025-02-10", "says": "plans", "covers": "part", "equipment": [line("c", 3)], "sources": [{"source": "staff", "page": 1}, {"source": "invoice", "page": 2}]}
+    at = lambda *days: {"meetings": [{"id": d, "date": d, "body": "City Council", "type": "regular", "items": [{"item": "8", "title": "x", "sources": [s], "action": a}]} for d, s, a in days]}
+    outcome_, text = plans([line("a", 1)], [{"n": 0}], equipment_counts=[plan], **at(("2025-02-10", "staff", "postponed"), ("2025-04-14", "invoice", "voted_down")))
+    assert outcome_ == "not_met" and "Plan of 2/10/2025, before this report: 3 Acme C. The agenda item for the City Council meeting of 2/10/2025 was put off" in text
+    assert "Plan of 4/14/2025: 3 Acme C. The agenda item for the City Council meeting of 4/14/2025 was voted down." in text
+    # After the report, the last one is enough.
+    text = plans([line("a", 1)], [{"n": 0}], equipment_counts=[plan], **at(("2025-04-14", "staff", "postponed"), ("2025-12-14", "invoice", "voted_down")))[1]
+    assert text.count("Plan of") == 1 and "Plan of 12/14/2025" in text
+    # Only the minutes say so.
+    assert plans([line("a", 1)], [{"n": 0}], equipment_counts=[{**plan, "meeting": "2025-04-14", "item": "8", "sources": [{"source": "ordinance"}]}], **at(("2025-04-14", "staff", "voted_down")))[1] == \
+        "What it says the agency wants: none\nPlan of 4/14/2025: 3 Acme C. The agenda item for the City Council meeting of 4/14/2025 was voted down.\nnames none, but the agency then told the City Council it wanted 3 drones"
+    # An item that gives no number and no model shows that it wanted more, and not how many.
+    outcome_, text = plans([line("a", 1)], [{"n": 0}], equipment_counts=[{"id": "ask", "date": "2025-08-04", "says": "plans", "covers": "part", "sources": [{"source": "staff"}]}], **at(("2025-08-04", "staff", "voted_down")))
+    assert outcome_ == "indeterminate" and "Plan of 8/4/2025: drones. The record doesn't say how many or which. The agenda item for the City Council meeting of 8/4/2025 was voted down." in text
+
+
+def test_two_papers_on_one_report_are_not_added_up():
+    paper = lambda doc, **x: {"source": doc, **x}
+    says = lambda lines, *seeking: plans([line("a", 1), *lines], list(seeking))
+    wants = "What it says the agency wants: "
+    assert says([SOUGHT], paper("staff", n=2)) == says([SOUGHT], paper("staff", n=2, type="b")) == ("met", wants + "2 Acme B")
+    assert says([], paper("report-2024", n=4), paper("staff", n=6))[1].startswith(wants + "6 drones, with no model\n")
+    assert says([], paper("staff", n=3), paper("report-2024", given="na"))[1].startswith(wants + "3 drones, with no model\n")
+    assert says([SOUGHT], paper("report-2024", given="bought")) == ("met", wants + "2 Acme B")
+    assert says([SOUGHT], paper("staff", given="vague")) == ("partial", wants + "2 Acme B\nAnd more: with no number or model\ndoesn't say how many more or which model")
+    assert says([], paper("report-2024", given="bought"), paper("staff", given="vague"))[0] == says([], paper("staff", given="vague"), paper("report-2024", given="bought"))[0] == "not_met"
+    # The staff report can name the model.
+    assert says([], paper("report-2024", n=3), paper("staff", n=3, type="c")) == ("met", wants + "3 Acme C")
+    assert says([SOUGHT], paper("staff", n=1, type="c")) == ("met", wants + "2 Acme B and 1 Acme C")
+    assert plans([line("a", 1)], [{"n": 1, "type": "c"}], [BUY_C])[0] == "met", "it names the model, so the answer doesn't rest on the number"
+    assert says([], paper("report-2024", given="na"), paper("staff", given="vague"))[0] == "not_met"
+    assert says([], paper("report-2024", given="na")) == ("met", wants + "“N/A”")
+    assert says([{**SOUGHT, "quantity_sought": "several"}]) == ("not_met", wants + "the Acme B, with no number\ndoesn't say how many of the Acme B it wants")
+    assert says([], paper("report-2024", given="bought"))[1].startswith(wants + "it doesn't say. It lists drones already bought.\n")
+
+
+def test_the_policy_of_that_night_is_a_paper_like_any_other():
+    wants = lambda model, n, **more: {"as_written": f"Model {model}", "type": model, "quantity_sought": n, **more}
+    def says(n):
+        rec = record(annual_reports=[count_report(2024, line("a", 1), seeking=[{"n": n, "source": "report-2024"}])])
+        rec["policy_versions"].append({"id": "new", "stage": "posted", "date": "2025-03-01", "sources": [{"source": "staff", "page": 1}],
+                                       "equipment_listed": [wants("c", 3), wants("b", 2, owner=THEIRS), wants("dock", 4), wants("a", None)]})
+        rec["approval_events"].append({"id": "that-day", "adopted": "2025-03-01", "instrument": "ordinance", "policy_version": "new", "sources": [{"source": "staff", "page": 1}]})
+        outcome_, facts, _ = fnd.report_wants(rec["annual_reports"][0], rec, {**CATALOG, "dock": {"kind": "dock"}})
+        return outcome_, "\n".join(f"{x['label']}: {x['says']}" for x in TABLES["report_quantity_sought"](facts, NAMES)[0])
+    row = "Policy of 3/1/2025, the same day: says the agency wants 3 Acme C. The City Council approved it."
+    assert says(5)[0] == says(3)[0] == "incorrect" and row in unmarked(says(3)[1])
+    assert says(2)[0] == "not_met"  # the policy wants more than the report says
+
+
+def test_launch_docks_are_counted_apart():
+    docks = {**SOUGHT, "as_written": "Dock", "type": "dock", "quantity_sought": 3}
+    assert fnd.says_it_wants(count_report(2024, line("a", 1), SOUGHT, docks), {**CATALOG, "dock": {"kind": "dock"}}) == {"n": 2, "models": {"b": 2}, "docks": 3}
+    rows = TABLES["report_quantity_sought"]({"on": "2025-03-01", "n": 2, "models": {"b": 2}, "docks": 3}, NAMES)[0]
+    assert {"label": "Launch docks it wants", "says": "3"} in rows and rows[0] == {"label": "Went to the City Council", "says": link("vote", "2025-03-01", of="report")}
+
+
+def test_an_order_from_just_before_the_report_can_say_which_models():
+    """It says in March that it wants two, with no model. The order of January was for two."""
+    row = "Purchase of 1/20/2025, before this report: 2 Acme C"
+    says = lambda *lines, on="2025-01-20": plans([line("a", 1)], [{"n": 2}], [event(on, *lines)])
+    assert says(line("c", 2)) == ("incorrect", f"What it says the agency wants: 2 drones, with no model\n{row}\ndoesn't name a model")
+    for other in (says(line("c", 3)), says({"as_written": "drones", "type": None, "quantity": 2}), says(line("c", 2), on="2024-11-20"), says(line("c", 2), on="2027-01-20")):
+        assert other == ("incorrect", "What it says the agency wants: 2 drones, with no model\ndoesn't name a model")
+
+
+def test_what_else_a_report_that_says_nothing_has_beside_it():
+    says = lambda events=(), lines=(), seeking=(), **more: plans([line("a", 1), *lines], list(seeking), events, **more)
+    unknown = event("2024-11-01", {"as_written": "more drones", "type": None}, kind="donation")
+    # A 0 on its line, or another agency's plan, doesn't hide an order that nobody can count.
+    for lines in ([{**SOUGHT, "quantity_sought": 0}], [{**SOUGHT, "owner": THEIRS}]):
+        outcome_, text = says([unknown], lines)
+        assert outcome_ == "indeterminate" and "before this report: drones. The record doesn't say how many or which, so we can't tell if this report counts them." in text
+    assert says([BUY_C])[1].endswith("doesn't say it wants any, but the agency then got or ordered 2 drones")
+    # An order called off before the report isn't a plan for the year after it.
+    assert says([{**event("2024-11-01", line("c", 2)), "canceled": True}]) == ("not_applicable", f"What it says the agency wants: it doesn't say\n{NOTHING}")
+    # Of two papers from before it, the newer one.
+    old = [event("2024-10-01", line("c", 2), kind="quote", eid="old"), event("2025-02-10", line("b", 5), kind="quote")]
+    assert "Price quote of 2/10/2025, before this report: 5 Acme B" in says(old)[1] and "10/1/2024" not in says(old)[1]
+    # The council votes that night to buy what the report lists.
+    assert says([event("2025-03-01", line("c", 2))], [line("c", 2)])[0] == says([event("2025-03-01", line("c", 2))], [line("c", None)])[0] == "not_applicable"
+    assert says([event("2025-03-01", line("c", 3))], [line("c", 2)])[0] == "not_met"
+    # The next report, of the day of the order or from before it, says it wants them.
+    later = lambda on: {**count_report(2025, line("a", 1), {**SOUGHT, "as_written": "Model C", "type": "c", "source": "report-2025"}), "released": on}
+    beside = lambda day, e=BUY_C: says([e], later=later(day))[1].split("\n")[-1]
+    assert says([BUY_C], later=later("2025-06-01"))[0] == says([BUY_C], later=later("2025-05-01"))[0] == "not_applicable"
+    assert says([BUY_C], later=later("2025-07-01"))[0] == "not_met"  # it got them while this one was the newest
+    no_model = {**count_report(2025, line("a", 1), seeking=[{"n": 2, "source": "report-2025"}]), "released": "2025-06-01"}
+    assert says([BUY_C], later=no_model)[0] == "not_applicable" and says([event("2025-06-01", line("c", 3))], later=no_model)[0] == "not_met"
+    assert says([event("2025-06-01", {"as_written": "drones", "type": None, "quantity": 5})], later=later("2025-06-01"))[0] == "not_met"  # five, and it says two
+    until = "Drones it then ordered or asked for, before the next report: "
+    assert beside("2025-06-01") == f"{until}only what the next report says it wants"
+    assert beside("2025-05-01") == beside("2025-06-01", {**BUY_C, "kind": "quote"}) == f"{until}none in our records"
 
 
 def test_a_policy_line_says_how_many_it_wants_or_only_how_many_there_are():
@@ -1130,7 +1800,7 @@ def review(**more):
 
 def test_approving_the_report_is_not_a_vote_to_renew():
     rec = review()
-    rows, gaps = {"What was voted on": "the yearly report", "Vote to renew the ordinance": "none"}, ["no vote to renew the ordinance"]
+    rows, gaps = {"What was voted on": "the yearly report", "Vote to renew the ordinance": "none"}, ["not on renewing the ordinance"]
     assert table(rec, "renewal_vote", "v") == ("not_met", rows, gaps)
     rec["approval_events"][0]["promises"] = [{"what": "yearly_vote", "where": "section 5", "source": "ordinance"}]
     assert table(rec, "renewal_vote", "v")[1] == {**rows, "The ordinance itself, section 5": "calls for a yearly vote on renewing it"}

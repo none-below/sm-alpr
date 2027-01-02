@@ -230,11 +230,19 @@ def test_what_a_report_wants_is_counted_apart():
 
 def test_a_plan_says_what_became_of_its_agenda_item():
     plan = {"id": "q", "date": "2023-05-02", "says": "plans", "covers": "part", "sources": [{"source": "memo"}],
-            "equipment": [{"as_written": "B", "type": "b", "quantity": 4}]}
+            "equipment": [{"as_written": "B", "type": "b", "quantity": 4}, {"as_written": "A", "type": "a", "quantity": 2, "owner": "Bay PD"}]}
     items = [{"item": "5", "title": "Contract", "action": "tabled", "sources": ["memo"]}]
-    f = _fleet(equipment_counts=[plan], meetings=[{"id": "m", "date": "2023-05-02", "items": items}])
-    assert f["points"][-1]["action"] == "tabled"
+    f = _fleet(equipment_counts=[plan], meetings=[{"id": "m", "date": "2023-05-16", "items": items}])
+    p = f["points"][-1]
+    assert (p["action"], p["agenda"], p["own"]["total"]) == ("tabled", "2023-05-16", 4)  # the page says how many of its own it asked for, and when
     assert "action" not in _fleet(equipment_counts=[plan])["points"][-1]
+    # It came back and was voted down, which only the minutes say. The last meeting counts, and so do drones it got after that.
+    back = {"id": "later", "date": "2023-06-06", "items": [{"item": "7", "title": "Contract", "action": "voted_down"}]}
+    again = {"equipment_counts": [{**plan, "meeting": "later", "item": "7"}], "meetings": [{"id": "m", "date": "2023-05-16", "items": items}, back]}
+    p = _fleet(**again)["points"][-1]
+    assert (p["action"], p["agenda"], "since" in p) == ("voted_down", "2023-06-06", False)
+    order = lambda on: {"id": "buy", "kind": "purchase", "date": on, "equipment": [{"as_written": "B", "type": "b", "quantity": 4}], "sources": [{"source": "invoice"}]}
+    assert ["since" in _fleet(**again, equipment_events=[order(on)])["points"][-1] for on in ("2023-06-05", "2023-06-06")] == [False, True]
 
 
 def test_sheriff_page(built):
@@ -248,8 +256,8 @@ def test_sheriff_page(built):
     assert [(y["titled"], (y.get("vote") or {}).get("late")) for y in a["years"]] == [(2023, 0), (2024, 0), (2025, 0), (2026, None)]
     assert [y["checks"]["report_on_time"] for y in a["years"]] == ["not_met", "met", "met", "not_due"]
     # Not due until 12/31/2026, so it is neither missing nor a pass.
-    assert a["checks"]["report_on_time"] == {"tally": {"not_met": 1, "met": 2, "not_due": 1}, "color": "yellow"}
-    assert a["checks"]["renewal_vote"] == {"tally": {"met": 3, "not_due": 1}, "color": "green"}
+    assert a["checks"]["report_on_time"] == {"tally": {"not_met": 1, "met": 2, "not_due": 1}, "color": "yellow", "due": "2026-12-31"}
+    assert a["checks"]["renewal_vote"] == {"tally": {"met": 3, "not_due": 1}, "color": "green", "due": "2026-12-31"}
     state = {m["id"]: m["state"] for m in a["models"]}
     assert (state["dji-matrice-300-rtk"], state["dji-avata"], state["skydio-f10"]) == ("approved", "unclear", "not_approved")
     assert [m["id"] for m in a["models"] if m.get("had_before_vote")] == ["dji-avata"]
@@ -281,6 +289,20 @@ def test_daly_city_page(built):
     assert [a["adopted"] for a in page["approval_events"] if a.get("kind") == "purchase"] == ["2023-10-23", "2025-06-23", "2026-07-13"]
     # On the timeline those votes are purchases, not approvals of the rules.
     assert {t["date"] for t in page["timeline"] if t["kind"] == "approval"}.isdisjoint({"2023-10-23", "2025-06-23", "2026-07-13"})
+
+
+def test_the_list_of_meetings_has_what_was_bought_at_each():
+    """A price quote or a grant isn't a purchase, an item that didn't pass bought nothing, and an order belongs to its own item."""
+    def bought(*events, **item):
+        meeting = {"id": "m", "date": "2025-08-04", "body": "City Council", "type": "regular", "items": [{"item": "7", "title": "Drones", "sources": ["staff"], **item}, {"item": "8", "title": "Tasers"}]}
+        order = lambda e: {"id": "buy", "kind": "contract", "meeting": "m", "sources": [{"source": "contract"}], **e}
+        return {t["item"]: [p["kind"] for p in t.get("purchases", [])] for t in rep.timeline({"meetings": [meeting], "equipment_events": [order(e) for e in events]})}
+    assert bought({"item": "7"}) == bought({"sources": [{"source": "contract"}, {"source": "staff"}]}) == {"7": ["contract"], "8": []}
+    assert bought({"kind": "donation", "item": "8"}) == {"7": [], "8": ["donation"]}
+    assert bought({}) == {"7": ["contract"], "8": ["contract"]}  # nothing says which
+    for kind in ("quote", "grant", "rfp"):
+        assert bought({"kind": kind, "item": "7"}) == {"7": [], "8": []}
+    assert bought({"item": "7"}, action="voted_down") == {"7": [], "8": []}
 
 
 def test_every_cited_source_is_shipped(built):
@@ -372,7 +394,7 @@ def test_missing_quantity_is_not_zero():
     """An approval that lists a model with no number approves it; it doesn't approve none."""
     line = {"as_written": "A", "type": "a"}
     ev = {"id": "x", "adopted": "2022-05-02", "policy_version": "p", "equipment_approved": [line]}
-    rec = {"approval_events": [ev], "policy_versions": [{"id": "p", "equipment_listed": [line]}],
+    rec = {"agency": {"governing_body": {"name": "Council"}}, "approval_events": [ev], "policy_versions": [{"id": "p", "equipment_listed": [line]}],
            "results": [{"element": "policy_approved", "subject": {"type": "a"}, "outcome": "met"}]}
     f = rep.fleet(rec, CATALOG)
     assert (len(f["approved"]["units"]), f["approved"]["total"], f["approved"]["uncounted"]) == (1, 0, 1)

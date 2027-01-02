@@ -39,8 +39,9 @@
       {
         "id": "dji-order-2024",
         "kind": "purchase",
-        "date": "2024-11",
-        "date_basis": "estimated",
+        "date": "2025-08-29",
+        "date_basis": "by",
+        "not_before": "2024-10-09",
         "canceled": true,
         "vendor": "Axon Enterprise",
         "equipment": [
@@ -49,6 +50,7 @@
             "type": null,
             "could_be": ["dji-matrice-30t"],
             "category": "c1",
+            "quantity_together": 2,
             "page": 78,
             "notes": "The report from October 2024 names the two models."
           },
@@ -57,18 +59,20 @@
             "type": null,
             "could_be": ["dji-mavic-3-thermal"],
             "category": "c1",
+            "quantity_together": 2,
             "page": 78,
             "notes": "The report from October 2024 names the two models."
           }
         ],
         "cites": [{"page": 78, "quote": "the prior order for the DJI drones was canceled"}],
-        "notes": "We don't have the order or its date. The City says it followed the Council's October 2024 vote, so it is dated to the month after. U.S. Customs held up the drones and the City canceled."
+        "notes": "We don't have the order or its date. The staff report for the meeting of 10/14/2024 says that the department “intends to procure” the two drones and that the City Manager “will be executing” the contract (p. 165). Its packet was made on 10/9/2024, so the order came after that day. The staff report for 10/28/2024 repeats the paragraph word for word. By 8/29/2025 a draft policy lists the two drones that replaced them. U.S. Customs held up the DJI drones and the City canceled the order."
       },
       {
         "id": "x10-purchase-2025",
         "kind": "purchase",
-        "date": "2025-09",
-        "date_basis": "estimated",
+        "date": "2025-08-29",
+        "date_basis": "by",
+        "not_before": "2024-10-28",
         "vendor": "Axon Enterprise",
         "amount": 74934.72,
         "funding": "The policy and the reports say S.L.E.S. (fund 7), a state law enforcement fund. The staff report says a federal COPS grant, and about $71,000.",
@@ -86,7 +90,7 @@
         "cites": [
           {"page": 78, "quote": "The Department subsequently purchased two (2) replacement drones from Skydio"}
         ],
-        "notes": "We don't have the contract. The date is the latest it could be: the City's file with the 2024 report, dated 9/5/2025, says the purchase had been made. The policy says “2 purchased in 2024”, and the report says it came after months of delay to an order placed after October 2024."
+        "notes": "We don't have the contract. The date is the latest it could be: the draft policy of 8/29/2025 already lists the two drones. The policy says “2 purchased in 2024”. The report says that they were bought “After several months of delay” to the DJI order, so after the vote of 10/28/2024."
       }
     ],
     "deployments": [

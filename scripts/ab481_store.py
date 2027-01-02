@@ -23,7 +23,8 @@ and the minutes for one contract), each adds what it says, and the record keeps
 which said what (`sources`, `said_by`). When two disagree on a field, a record of the
 thing (a contract, a flight log) beats what the agency says about it, and after that the
 later document wins. The order the files were added in makes no difference. The one passed
-over is kept in `differ`, and the check prints it.
+over is kept in `differ`, and the check prints it. Two days for one event may both be right
+("2/14/2025" and "about 2025"), and then the closer one is kept.
 
 Findings that follow from the documents are not stored. ab481_findings.py works
 them out on every run.
@@ -102,6 +103,8 @@ CITE_FIELDS = {"complaints", "audits_violations", "response", "bought", "payment
 RESTS_ON = ("equipment_events", "equipment_counts", "deployments")
 # Facts each document about a thing adds to, so the page can compare what they say.
 ADDED_UP = {"costs", "funds", "seeking", "promises", "vote_records", "posted", "community_meeting_said"}
+# Text in place of a number that is one all the same, or a way to say none. It isn't a number in words, such as "several".
+NUMBER_OR_NONE = re.compile(r"\W*((\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|no|none|zero|nil|n\W?a|not applicable)\b\W*)*")
 
 
 def county_dir(county: str) -> str:
@@ -155,6 +158,8 @@ class _Assembly:
         entry = self.entries.setdefault(sec, {}).setdefault(item["id"], {"id": item["id"]})
         if sec != "concerns":
             entry.setdefault("sources", []).extend(c for c in cites if c not in entry.get("sources", []))
+        if sec == "equipment_events" and "date" in item and "date" in entry and any(item.get(k) != entry.get(k) for k in ("date", "date_basis")):
+            item = self.one_day(sec, entry, item, src)
         for field, value in copy.deepcopy(item).items():
             if field in ("id", "source", "cites"):
                 continue
@@ -198,6 +203,22 @@ class _Assembly:
                 else:
                     self.log(sec, item["id"], field, entry[field], held["source"], value, src)
 
+    def one_day(self, sec: str, entry: dict, item: dict, src: str) -> dict:
+        """Two documents give another day for one event. The day and how exact it is are one fact, so one of them replaces
+        the other whole: the closer one, if it fits inside the other's time, or else the one that outranks it.
+        Returns what is left of the item to add."""
+        time, by = lambda x: (fnd.earliest(x), fnd.last_day(x["date"])), entry["said_by"]["date"]["source"]
+        closer = lambda a, b: time(b)[0] <= time(a)[0] and time(a)[1] <= time(b)[1] and time(a) != time(b) and "scheduled" not in (a.get("date_basis"), b.get("date_basis"))
+        fits, item = [closer(item, entry), closer(entry, item)], dict(item)
+        new = fits[0] or not fits[1] and self.outranks(sec, src, by)
+        keep, drop = (item, entry) if new else (entry, item)
+        if keep["date"] != drop["date"] and not any(fits):
+            self.log(sec, entry["id"], "date", keep["date"], src if new else by, drop["date"], by if new else src)
+        for k in ("date", "date_basis", *(() if keep.get("date_basis") == "by" else ("not_before",))):
+            drop.pop(k, None)
+            drop.get("said_by", {}).pop(k, None)
+        return item
+
     def outranks(self, sec: str, new: str, old: str) -> bool:
         """Whether one document's word on a fact replaces another's. A record, such as a contract, beats a
         claim about it, such as a staff report, whichever came first. Between two alike, the later one does."""
@@ -209,27 +230,46 @@ class _Assembly:
 
     def merge_lines(self, have: list, new: list, slot: tuple):
         """Two documents list one contract's equipment: a later one fills in what the
-        first left out, such as the quantity a staff report doesn't give."""
-        for ln in new:
-            old = next((o for o in have if (ln["type"] and o["type"] == ln["type"])
-                        or (not ln["type"] and o["as_written"] == ln["as_written"])), None)
-            if old is None:
-                have.append(ln)
+        first left out, such as the quantity a staff report doesn't give. A model can be on
+        several lines, such as drones with docks and without. Each line goes with one line of
+        the other document. If one has more lines for it than the other, their totals are compared."""
+        about = lambda ln: (ln["type"] or ln["as_written"], ln.get("owner"))
+        total = lambda lines: None if any(not isinstance(ln.get("quantity"), int) for ln in lines) else sum(ln["quantity"] for ln in lines)
+        for key in dict.fromkeys(map(about, new)):
+            old, add = [ln for ln in have if about(ln) == key], [ln for ln in new if about(ln) == key]
+            if not old:
+                have += add
+            elif len(old) == len(add):
+                same = lambda ln: next((o for o in old if o.get("quantity") == ln.get("quantity")), None)
+                for ln in sorted(add, key=lambda ln: same(ln) is None):  # the ones that agree first
+                    o = same(ln) or old[0]
+                    old = [x for x in old if x is not o]
+                    self.merge_line(o, ln, slot)
+            else:
+                was, now, by, src = total(old), total(add), old[0]["source"], add[0]["source"]
+                differ = None not in (was, now) and was != now
+                better = self.outranks(slot[0], src, by) if differ else (now is not None, len(add)) > (was is not None, len(old))
+                if differ:
+                    self.log(slot[0], slot[1], f"{key[0]} quantity", *((now, src, was, by) if better else (was, by, now, src)))
+                if better:
+                    have[:] = [x for ln in have for x in (add if ln is old[0] else [] if about(ln) == key else [ln])]
+
+    def merge_line(self, old: dict, ln: dict, slot: tuple):
+        """What a second document's line adds to the one it goes with."""
+        for k, v in ln.items():
+            if k in ("as_written", "type", "source", "page", "notes"):
                 continue
-            for k, v in ln.items():
-                if k in ("as_written", "type", "source", "page", "notes"):
-                    continue
-                if k not in old:
+            if k not in old:
+                old[k] = v
+                old.setdefault("said_by", {})[k] = fnd.cite_of(ln)
+            elif old[k] != v:
+                by, what = old.get("said_by", {}).get(k, old)["source"], f"{ln['type'] or ln['as_written']} {k}"
+                if self.outranks(slot[0], ln["source"], by):
+                    self.log(slot[0], slot[1], what, v, ln["source"], old[k], by)
                     old[k] = v
                     old.setdefault("said_by", {})[k] = fnd.cite_of(ln)
-                elif old[k] != v:
-                    by, what = old.get("said_by", {}).get(k, old)["source"], f"{ln['type'] or ln['as_written']} {k}"
-                    if self.outranks(slot[0], ln["source"], by):
-                        self.log(slot[0], slot[1], what, v, ln["source"], old[k], by)
-                        old[k] = v
-                        old.setdefault("said_by", {})[k] = fnd.cite_of(ln)
-                    else:
-                        self.log(slot[0], slot[1], what, old[k], by, v, ln["source"])
+                else:
+                    self.log(slot[0], slot[1], what, old[k], by, v, ln["source"])
 
 
 def subject_name(r: dict) -> str:
@@ -463,6 +503,13 @@ def check_agency(
         for ct in items or []:
             ref(ct["source"], "sources", what)
 
+    def item_of(x, what):
+        """The meeting an entry names, and the item on its agenda."""
+        ref(x.get("meeting"), "meetings", what)
+        items = next((m.get("items", []) for m in rec.get("meetings", []) if m["id"] == x.get("meeting")), [])
+        if x.get("item") and x["item"] not in {it["item"] for it in items}:
+            c.err(f"{what}: meeting {x.get('meeting')} lists no item {x['item']!r}")
+
     def listings(items, what):
         for ln in items or []:
             if ln["type"] is not None and ln["type"] not in catalog:
@@ -472,6 +519,9 @@ def check_agency(
                     c.err(f"{what}: could_be {t!r} is not in the equipment catalog")
             if ln.get("could_be") and ln["type"] is not None:
                 c.err(f"{what}: {ln['as_written']!r} has both type and could_be; could_be is for unmatched lines")
+            for k in ("quantity", "quantity_sought"):
+                if isinstance(ln.get(k), str) and NUMBER_OR_NONE.fullmatch(ln[k].lower()):
+                    c.err(f"{what}: {ln['as_written']!r} has {k} {ln[k]!r}. Type a number, 0 if the record says none")
             ref(ln.get("source"), "sources", what)
             cites((ln.get("said_by") or {}).values(), what)
         shared = Counter((ln.get("owner"), ln["quantity_together"]) for ln in items or [] if ln.get("quantity_together"))
@@ -565,6 +615,9 @@ def check_agency(
         costs(r, r.get("equipment_reported"), w)
         cites([x for x in (r.get("complaints"), r.get("audits_violations"), r.get("bought")) if x], w)
         cites(r.get("community_meeting_said"), w)
+        for x in r.get("seeking", []):
+            if x.get("type") and x["type"] not in catalog:
+                c.err(f"{w}: type {x['type']!r} is not in the equipment catalog")
 
     for u in rec.get("equipment_units", []):
         w = f"equipment_unit {u['id']}"
@@ -581,13 +634,47 @@ def check_agency(
         if "total" not in q and not q.get("equipment") and q["says"] != "plans":
             c.err(f"{w}: give the record's total, its equipment list, or both")
         listings(q.get("equipment"), w)
+        item_of(q, w)
         cites(q["sources"], w)
 
+    # Votes and yearly reports are at meetings of the governing body. Only a meeting under its own name counts as one (fnd.own_meetings).
+    name, held_by = ag["governing_body"]["name"], {m["id"]: m["body"] for m in rec.get("meetings", [])}
+    place = set(f"{ag['name']} {ag['county']} the of city town county".lower().split())
+    plain_name = lambda body: [x for x in body.lower().split() if x not in place]
+    committees = {m["id"] for m in rec.get("meetings", []) if m["type"] == "committee"}
+    for m in rec.get("meetings", []):
+        if m["type"] not in ("committee", "community") and m["body"] != name and plain_name(m["body"]) == plain_name(name):
+            c.err(f"meeting {m['id']}: {m['body']!r} looks like the governing body under another name. Write it {name!r}, or nothing at this meeting counts")
+    for w, at in [*((f"approval_event {a['id']}", h["meeting"]) for a in rec.get("approval_events", []) for h in a["hearings"] if h["meeting"] not in committees),
+                  *((f"renewal_event {v['id']}", v["meeting"]) for v in rec.get("renewal_events", [])),
+                  *((f"annual_report {r['id']}", (r.get("submitted") or {}).get("meeting")) for r in rec.get("annual_reports", []))]:
+        if held_by.get(at, name) != name:
+            c.err(f"{w}: {at} is a meeting of the {held_by[at]}, and the agency's governing body is the {name}")
+
+    agenda, minutes = fnd.on_agenda(rec), {s: m["date"] for m in rec.get("meetings", []) for s in m.get("sources", [])}
     for e in rec.get("equipment_events", []):
         w = f"equipment_event {e['id']}"
+        if "not_before" in e and (e.get("date_basis") != "by" or fnd.first_day(e["not_before"]) > fnd.last_day(e["date"])):
+            c.err(f"{w}: not_before goes with a date marked `by`, and comes before it")
+        if e.get("date_basis") == "about" and len(e["date"]) == 10:
+            c.err(f"{w}: a date marked `about` is a month or a year, so that the real day is inside it")
+        if e["kind"] in fnd.SEEKING and "equipment" not in e:
+            c.err(f"{w}: give its equipment: an empty list if it brings none, or a line with type null and no quantity if the record doesn't name or count it")
+        if e["kind"] in fnd.GETTING and e.get("date_basis") != "scheduled":
+            # The item it names itself, else the ones its papers were filed under. Those can also report on an order from before that day.
+            # The minutes of a meeting where it didn't pass say nothing else about it.
+            own = agenda.get((e.get("meeting"), e.get("item")))
+            papers = [own] if own else [agenda.get(ct["source"]) or {"minutes": minutes.get(ct["source"])} for ct in e["sources"]]
+            failed = {x["agenda"] for x in papers if "action" in x and fnd.earliest(e) >= x["agenda"]}
+            if failed and all((x["agenda"] if "action" in x else x.get("minutes")) in failed for x in papers):
+                c.err(f"{w}: its agenda item didn't pass. If it was ordered all the same, give the meeting and item that passed it, or cite the record that shows it. If not, type it as a plan in equipment_counts")
         listings(e.get("equipment"), w)
+        named = {ln["source"] for ln in e.get("equipment", []) if ln["type"]}
+        for ln in e.get("equipment", []):
+            if named and not ln["type"] and ln["source"] not in named:
+                c.err(f"{w}: {ln['as_written']!r} ({ln['source']}) names no model, and another document lists this order's models, so its drones would count twice. Leave that line out, or give what it adds an event of its own")
         cites([e["payments"]] if e.get("payments") else [], w)
-        ref(e.get("meeting"), "meetings", w)
+        item_of(e, w)
         cites(e["sources"], w)
 
     for d in rec.get("deployments", []):

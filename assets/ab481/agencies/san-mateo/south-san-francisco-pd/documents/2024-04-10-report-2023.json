@@ -71,7 +71,7 @@
       "element": "collaboration_approved",
       "subject": {"id": "outside-2023"},
       "outcome": "not_met",
-      "facts": {"listed": "swat_only", "requires": "approved_here"},
+      "facts": {"listed": "swat_only", "requires": "approved_except_emergency"},
       "evidence": [
         {
           "page": 1,
@@ -80,7 +80,7 @@
         {
           "source": "2022-07-27-policy-709",
           "page": 3,
-          "quote": "enforcement agency or member in this jurisdiction unless the military equipment is approved for use in accordance with this policy."
+          "quote": "Absent exigent circumstances, military equipment should not be used by any other law enforcement agency or member in this jurisdiction unless the military equipment is approved for use in accordance with this policy."
         },
         {"source": "2022-07-27-policy-709", "page": 12}
       ],
@@ -90,7 +90,7 @@
       "element": "report_use_summary",
       "subject": {"id": "report-2023"},
       "outcome": "met",
-      "facts": {"uses": 29, "outside": 27, "swat": 2, "whose": "not_said", "reasons": "given"},
+      "facts": {"uses": 27, "outside": 27, "swat": 2, "whose": "not_said", "reasons": "given"},
       "evidence": [
         {
           "page": 1,

@@ -51,6 +51,7 @@ import ab481_law_view as law_view  # noqa: E402
 import ab481_pages as pages  # noqa: E402
 import ab481_policy_text as policy_text  # noqa: E402
 import ab481_store as store  # noqa: E402
+from ab481_wording import FATES  # noqa: E402
 
 OUT = ROOT / "docs" / "data" / "ab481"
 WAIVERS = ROOT / "assets" / "faa.gov" / "part91_waivers"
@@ -287,14 +288,18 @@ def fleet(rec: dict, catalog: dict) -> dict:
         for what, eid, mine in (("report", r["id"], lines[False]), ("plans", f"{r['id']}-sought", lines[True])):
             if on and mine:
                 points.append(point(on, what, mine, fnd.cite_of(mine[0], r["sources"]), id=eid, report=r["id"], **named(r)))
-    action = fnd.no_vote(rec)
+    agenda, got = fnd.on_agenda(rec), [s["end"] for s in fnd.steps_to_get(rec, catalog) if s.get("counts") == "got"]
     for q in rec.get("equipment_counts", []):
         if "total" not in q and not q.get("equipment"):
             continue  # a plan with no number has nothing to count
         cite = q["sources"][0]
-        fate = {"action": action[cite["source"]]} if q["says"] == "plans" and cite["source"] in action else {}
+        # The last meeting that had the plan, what became of it there, and whether the agency may have got drones since.
+        heard = sorted((agenda[k] for k in [*(c["source"] for c in q["sources"]), (q.get("meeting"), q.get("item"))] if k in agenda), key=lambda x: x["agenda"]) if q["says"] == "plans" else []
+        fate = {**heard[-1], **({"since": True} if any(d >= heard[-1]["agenda"] for d in got) else {})} if heard else {}
         points.append(point(q["date"], q["says"], q.get("equipment", []), cite, id=q["id"],
                             covers=q["covers"], notes=q.get("notes"), total=q.get("total"), **fate))
+        if fate:  # the page says how many of its own it asked for
+            points[-1].update(split_owners(points[-1]["units"]))
     points.sort(key=lambda p: (p["date"], p["what"] != "approval", p["what"] == "plans"))
 
     # The policy's list as it stands, and the newest report's.
@@ -339,7 +344,7 @@ def models(rec: dict, catalog: dict) -> list[dict]:
     seen: dict[str, list] = {}
     for row in rows + fnd.sightings(rec):
         for m in row["models"]:
-            seen.setdefault(m, []).append({k: v for k, v in row.items() if k != "models"})
+            seen.setdefault(m, []).append({k: v for k, v in row.items() if k not in ("models", "since")})
 
     policy = [r for r in rec.get("results", []) if r["element"].startswith("policy_")
               and r["element"] != "policy_approved" and set(r.get("subject") or {}) == {"type"}]
@@ -378,6 +383,8 @@ def checks(rec: dict) -> dict[str, dict]:
         whole = {k[:3] for k in found if k[3] is None}
         tally = Counter(o for k, o in found.items() if k[3] is None or k[:3] not in whole)
         out[el] = {"tally": dict(tally), "color": color(tally)}
+        if due := [r["facts"]["due"] for r in rec["results"] if r["element"] == el and r["outcome"] == "not_due"]:
+            out[el]["due"] = min(due)
     return out
 
 
@@ -440,17 +447,20 @@ def timeline(rec: dict) -> list[dict]:
         kinds[s.get("meeting"), s.get("item")] = "report"
     bought = {}
     for e in rec.get("equipment_events", []):
-        if e.get("meeting"):
+        if e.get("meeting") and e["kind"] in fnd.GETTING:
             bought.setdefault(e["meeting"], []).append(e)
     out = []
     for m in rec.get("meetings", []):
+        # An order's item: the one it names, else the one its papers are filed under. If nothing says, it goes with any of them.
+        filed = {e["id"]: {e["item"]} if "item" in e else {it["item"] for it in m.get("items", []) if set(it.get("sources", [])) & {c["source"] for c in e["sources"]}}
+                 for e in bought.get(m["id"], [])}
         for it in m.get("items", []):
             row = {"date": m["date"], "body": m["body"], "type": m["type"], "item": it["item"], "title": it["title"],
                    "on_consent": it.get("on_consent"), "public_comment": it.get("public_comment"),
                    **({"action": it["action"]} if "action" in it else {}),
                    "sources": it.get("sources", []), "minutes": m.get("sources", []),
                    "kind": kinds.get((m["id"], it["item"]), "other")}
-            events = [e for e in bought.get(m["id"], []) if e["kind"] != "other"]
+            events = [e for e in bought.get(m["id"], []) if "action" not in it and it["item"] in (filed[e["id"]] or {it["item"]})]
             if events and row["kind"] == "other":
                 row["kind"] = "purchase"
                 row["purchases"] = [{"id": e["id"], "kind": e["kind"], "vendor": e.get("vendor"),
@@ -531,12 +541,13 @@ def build_agency(folder: Path, *, rubric: dict, negatives: dict, catalog: dict, 
     files = store.document_files(folder)
     base = str(folder.relative_to(ROOT)) if folder.is_relative_to(ROOT) else folder.name
     # Another agency's document is recorded in that agency's folder, under its own id there.
-    theirs = {s["from_key"]: store.document_files(folder.parent / s["from_key"]) for s in rec["sources"] if "from_key" in s}
+    homes = {p.name: p for p in store.agency_paths(folder.parents[2])}
+    theirs = {s["from_key"]: store.document_files(homes[s["from_key"]]) for s in rec["sources"] if "from_key" in s}
 
     def file_of(s):
         if "from_key" not in s:
             return f"{base}/{files[s['id']]}"
-        return f"{base.rsplit('/', 1)[0]}/{s['from_key']}/{theirs[s['from_key']][s['id'].split('/', 1)[1]]}"
+        return f"{base.rsplit('/', 2)[0]}/{homes[s['from_key']].parent.name}/{s['from_key']}/{theirs[s['from_key']][s['id'].split('/', 1)[1]]}"
     sources = {s["id"]: {**s, "file": file_of(s)} for s in rec["sources"]}
 
     def joined(dataset, **new):
@@ -672,6 +683,7 @@ def build(root: Path = store.AB481, out: Path = OUT) -> dict:
                      for e in rubric["elements"]],
         "law": {c: law_text(c, law) for c in sorted({e["cite"] for e in rubric["elements"]} | set(PAGE_CITES))},
         "law_view": law_view.load(root, rubric["elements"]),
+        "fates": FATES,
         "caveats": {d["id"]: d["caveat"] for d in rubric["decisions"] if d.get("caveat")},
     }
     _write(out / "index.json", index)

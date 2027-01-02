@@ -159,9 +159,9 @@
           "type": "string",
           "pattern": "^c[0-9]{1,2}$"
         },
-        "quantity": {"type": ["integer", "string", "null"], "description": "A number, or the record's words when it gives none ('several')."},
+        "quantity": {"type": ["integer", "string", "null"], "description": "A number, 0 when the record says none, or its words when it gives no number ('several')."},
         "quantity_together": {"type": "integer", "minimum": 1, "description": "The one number the record gives for several models of the same owner. Every line it covers has the same number here and no quantity."},
-        "quantity_sought": {"type": ["integer", "string", "null"]},
+        "quantity_sought": {"type": ["integer", "string", "null"], "description": "How many more the agency wants: a number (5 for 'up to 5', 0 for 'none' or 'N/A'), or the record's words when it wants more and gives no number ('several')."},
         "owner": {"type": "string", "description": "Who owns it, when the record says it isn't this agency's, as the page should call them: 'the North Central Regional SWAT team (NCR SWAT)'. Leave out for the agency's own."},
         "cost": {"type": ["number", "string", "null"]},
         "uses": {
@@ -324,7 +324,7 @@
               "title": {"type": "string", "description": "As written on the agenda."},
               "on_consent": {"type": "boolean"},
               "minutes_page": {"type": ["string", "integer"], "description": "Where it is in the minutes, or in the video when there are no minutes yet."},
-              "action": {"enum": ["pulled", "postponed", "continued", "tabled", "withdrawn"], "description": "What became of the item when the body didn't act on it. Leave out when it did."},
+              "action": {"enum": ["pulled", "postponed", "continued", "tabled", "withdrawn", "voted_down"], "description": "What became of the item when it didn't pass. Leave out when it did."},
               "public_comment": {"type": ["integer", "null"], "description": "Speakers or written comments on the item, if counted."},
               "sources": {"$ref": "#/$defs/refs"}
             }
@@ -596,15 +596,16 @@
         "costs": {"type": "array", "items": {"$ref": "#/$defs/cost"}, "description": "Every cost it gives for its drones. An empty list means it was read and gives none. Another document about the same costs adds its own, so the two can be compared."},
         "seeking": {
           "type": "array",
-          "minItems": 1,
-          "description": "What it says about getting more drones, when that isn't on an equipment line with a quantity_sought.",
+          "description": "What it says about getting more drones, when that isn't on an equipment line with a quantity_sought. An empty list means it was read and doesn't say.",
           "items": {
             "type": "object",
             "additionalProperties": false,
             "oneOf": [{"required": ["n"]}, {"required": ["given"]}],
+            "dependentRequired": {"type": ["n"]},
             "properties": {
               "n": {"type": "integer", "minimum": 0, "description": "How many. 0 when it says none."},
-              "given": {"enum": ["vague", "na", "bought"], "description": "vague: it says there may be more, with no number. na: it says N/A. bought: where the plans belong, it lists drones already bought."},
+              "type": {"$ref": "#/$defs/type_id", "description": "The model, when it names one. One entry for each model."},
+              "given": {"enum": ["vague", "na", "bought"], "description": "vague: it says there may be more, with no number. na: it says N/A. bought: where the plans belong, it lists drones the agency already has, which doesn't say what it wants. For drones on order, give n and type."},
               "owner": {"type": "string", "description": "Who wants them, when it isn't the agency."},
               "source": {"$ref": "#/$defs/id"}, "page": {"type": ["string", "integer"]}, "quote": {"type": "string"}
             }
@@ -612,7 +613,7 @@
         },
         "funds": {"type": "array", "items": {"$ref": "#/$defs/fund"}, "description": "Where it says the money for the next year comes from. An empty list means it was read and doesn't say."},
         "bought": {
-          "description": "How many drones the report, or the staff report with it, says were bought since the last report. 0 when it says none were. Leave out when it doesn't say.",
+          "description": "How many drones the report, or the staff report with it, says were bought in the time it covers. 0 when it says none were. Leave out when it doesn't say.",
           "type": "object",
           "additionalProperties": false,
           "required": ["n", "quote"],
@@ -662,6 +663,8 @@
         "covers": {"enum": ["all", "part", "unstated"], "description": "Whether the record says it counts every drone the agency had, only some (one program), or doesn't say."},
         "total": {"type": "integer", "description": "The record's own total, when it gives one without a list."},
         "equipment": {"$ref": "#/$defs/listings"},
+        "meeting": {"$ref": "#/$defs/id", "description": "For a plan: the meeting that had it, when only the minutes say so. A paper filed under an item says it by itself."},
+        "item": {"type": "string", "description": "Its item on that agenda."},
         "basis": {"$ref": "#/$defs/basis"},
         "sources": {"$ref": "#/$defs/cites"},
         "said_by": {"$ref": "#/$defs/said_by"},
@@ -676,8 +679,9 @@
         "id": {"$ref": "#/$defs/id"},
         "kind": {"enum": ["2576a_request", "grant", "donation", "rfp", "quote", "proposal_response", "contract", "purchase", "lease", "loan", "trial", "demo", "delivery", "disposal", "transfer_out", "other"]},
         "date": {"$ref": "#/$defs/date"},
-        "date_basis": {"enum": ["actual", "estimated", "scheduled"], "description": "estimated for a quote's projected delivery, for example."},
-        "equipment": {"$ref": "#/$defs/listings"},
+        "date_basis": {"enum": ["actual", "by", "about", "scheduled"], "description": "How to read the date. by: the latest it could be, because a record from then says it had happened. about: roughly then, worked out from what somebody said; give the month or the year, so that the real day is inside it. scheduled: a record says it was still to come."},
+        "not_before": {"$ref": "#/$defs/date", "description": "With by: the earliest it could be, if a record shows that. Without it, no rule counts it as coming after anything."},
+        "equipment": {"$ref": "#/$defs/listings", "description": "Always there for a step to get equipment, from a price quote or a grant to an order, gift, lease, loan or trial. An empty list means that it brings no drones. One line with type null and no quantity means that the record doesn't say."},
         "vendor": {"type": "string"},
         "amount": {"type": ["number", "null"]},
         "payments": {
@@ -698,7 +702,8 @@
         "funding": {"type": "string"},
         "counterparty": {"type": "string", "description": "Donor, grantor, buyer or lender."},
         "canceled": {"type": "boolean", "description": "True for an order called off before anything arrived, so later reports aren't expected to list it."},
-        "meeting": {"$ref": "#/$defs/id", "description": "When a governing body acted on it."},
+        "meeting": {"$ref": "#/$defs/id", "description": "The governing body's meeting that had it, whatever became of the item. A paper filed under an item says it by itself."},
+        "item": {"type": "string", "description": "Its item on that agenda."},
         "basis": {"$ref": "#/$defs/basis"},
         "sources": {"$ref": "#/$defs/cites"},
         "said_by": {"$ref": "#/$defs/said_by"},

@@ -58,6 +58,11 @@ def us_date(d: str) -> str:
     return "/".join([str(int(x)) for x in rest] + [y])
 
 
+def of_day(x: dict) -> str:
+    """The day of an order, after its kind: "of 7/9/2025", "by 9/2025" for the latest it could be, "about 11/2024" for a rough one."""
+    return f"{x.get('when', 'of')} {us_date(x['date'])}"
+
+
 # A thing a line names that has a document of its own (a policy, a vote, a contract) carries its kind
 # and day between these marks. worded() takes them off and has the page link the words to the document.
 MARKED = re.compile("\ue000([^\ue001]*)\ue001([^\ue002]*)\ue002")
@@ -117,7 +122,9 @@ def cap(s: str) -> str:
 
 
 def by_model(models: dict, names: Names) -> str:
-    return series(f"{n} {names.model(m)}" for m, n in models.items())
+    """ "3 Acme A, and the Acme B, with no number" for {a: 3, b: None}."""
+    some, rest = [f"{n} {names.model(m)}" for m, n in models.items() if n is not None], [m for m, n in models.items() if n is None]
+    return ", and ".join([*([series(some)] if some else []), *([f"the {all_of(rest, names)}, with no number"] if rest else [])])
 
 
 def all_of(ms, names: Names, joiner="and") -> str:
@@ -170,6 +177,7 @@ def approved_model(f: dict, names: Names) -> tuple[list[dict], list[str]]:
                          f"no model named, only {series(f['unnamed'])}" if f.get("unnamed") else "no equipment that we found"))
     if f.get("only_wanted"):
         rows.append(_row("Our records", "only show plans to buy"))
+        gaps.append("our records only show plans to buy")
     if f.get("as_written"):
         rows.append(_row("Named only as", f"“{f['as_written']}”, with no model number"))
     return rows, gaps
@@ -188,7 +196,14 @@ def policy_then(p: dict, names: Names) -> dict:
     what counts is the one approved by then, not today's."""
     if not p["approved"]:
         return _row("Policy in force", "none approved yet" + (f". The first was {link('policy', p['first'], 'approved ' + us_date(p['first']))}" if p.get("first") else ""))
-    return _row("Policy in force", series((link("policy", x["on"], f"{x.get('name', 'the one')}{',' if 'name' in x else ''} approved {us_date(x['on'])}") for x in p["approved"]), "or"))
+    return _row("Policy in force", ("none yet, or " if p.get("none_yet") else "") + series((link("policy", x["on"], f"{x.get('name', 'the one')}{',' if 'name' in x else ''} approved {us_date(x['on'])}") for x in p["approved"]), "or"))
+
+
+def may_cover(of: str, on: str, names: Names) -> str:
+    """The vote that may have approved a model no policy lists: one to buy it, or the yearly vote with a report that names it."""
+    if of == "buy":
+        return f"not listed. The {names.body} {link('vote', on, 'voted to buy it on ' + us_date(on), 'buy')}, without changing the policy."
+    return f"not listed, but in the yearly report behind the {names.body} {link('vote', on, 'vote of ' + us_date(on), 'report')}."
 
 
 def bought_after(f: dict, names: Names) -> tuple[list[dict], list[str]]:
@@ -210,12 +225,17 @@ def bought_after(f: dict, names: Names) -> tuple[list[dict], list[str]]:
         elif how == "none":
             rows.append(_row(label, "not listed, then or since", False))
             gaps.append(f"no approval for the {label}")
+        elif how == "before_law":
+            listed = f"listed only as {a['owner']}'s" if a.get("owner") else f"not listed until {link('policy', a['on'], of=m)}" if a.get("on") else "not listed, then or since"
+            rows.append(_row(label, f"{listed}, but it may have been bought before 2022, when no approval was needed", "unclear"))
         elif how == "theirs":
             rows.append(_row(label, f"listed only as {a['owner']}'s", "unclear"))
-        elif how == "buy":
-            rows.append(_row(label, f"not listed. The {names.body} {link('vote', a['on'], 'voted to buy it on ' + us_date(a['on']), 'buy')}, without changing the policy.", "unclear"))
-        elif how in ("renew", "keep_using"):
-            rows.append(_row(label, f"not listed, but in the yearly report the {names.body} {link('vote', a['on'], 'voted on ' + us_date(a['on']), 'report')}", "unclear"))
+        elif how == "theirs_so_far":
+            rows.append(_row(label, f"listed only as {a['owner']}'s, and the {names.body}'s records haven't been fully searched", "unclear"))
+        elif how in ("buy", "renew", "keep_using"):
+            rows.append(_row(label, may_cover(how, a["on"], names), "unclear"))
+        elif "vote" in a:
+            rows.append(_row(label, f"{may_cover(a['of'], a['vote'], names)} We can't tell if that vote came first.", "unclear"))
         else:
             rows.append(_row(label, f"approved {link('policy', a['on'], of=m)}, and we can't tell which came first" if a.get("on") else
                              f"no approval on file, and the {names.body}'s records haven't been fully searched", "unclear"))
@@ -227,7 +247,7 @@ def bought_after(f: dict, names: Names) -> tuple[list[dict], list[str]]:
             rows.append(told("Which drones", f["which"]))
         else:
             rows.append(_row("Which drones", "the record doesn't say", "unclear"))
-    elif states and not gaps and set(states) != {"approved"} and set(states) & {"approved", "theirs", "buy", "renew", "keep_using"}:
+    elif not gaps and set(states) & {"theirs", "buy", "renew", "keep_using"}:
         ok = states.count("approved")
         rows.insert(0, _row("On the approved list by then", f"{ok} of {len(states)} models" if ok else "no", False))
         gaps.append("not on the approved list by then")
@@ -237,6 +257,8 @@ def bought_after(f: dict, names: Names) -> tuple[list[dict], list[str]]:
         rows.insert(0, _row("What the quote was for", series(f"{f'{n} ' if n else ''}{names.model(m)}" for m, n in f["priced"].items())))
     if any(x.get("ok") is not True for x in rows) and f["kind"] in COUNTS_AS:
         rows.append(_row("The rule covers", COUNTS_AS[f["kind"]]))
+    if f.get("when"):
+        rows.append(_row("The date", f"{'the latest it could be' if f['when'] == 'by' else 'approximate'}. We don't have the exact day."))
     if f.get("basis"):
         rows.append(_row("How we know of it", "from the contract, order or price quote" if f["basis"] == "record" else
                          "only from what the agency says. We don't have the paperwork."))
@@ -281,6 +303,8 @@ def instrument(f: dict, names: Names) -> tuple[list[dict], list[str]]:
                             + (" The staff report said it would adopt the policy." if rules.get("staff_says_adopts") else ""),
                             None if how in ORDINANCES else False), "key": "rules_ordinance"})
         rows.append(_row("What it asks for", f"approval by a {rules['says_by']}. State law says by an ordinance."))
+        if how in ORDINANCES:
+            rows.append(_row("How we count it", f"as approval of the policy the {names.body} was given with it"))
     rows[0]["key"] = "instrument"
     if f.get("now_posted"):
         rows.append(_row("On the website now", "a different version, with no vote that we found"))
@@ -294,18 +318,20 @@ HOW_GOT = {"contract": "bought", "purchase": "bought", "donation": "was given", 
 def still_describes(f: dict, names: Names) -> tuple[list[dict], list[str]]:
     """An approved policy beside each model the agency got while it was in force."""
     rows = [_row("The law's definition", "a policy describes each type of equipment, and each model is its own type"),
-            _row("So for a new drone", "a policy approved earlier isn't a policy for it. It takes one that describes the new model, approved before the agency gets it."),
+            _row("As we read it, for a new drone", "a policy approved earlier isn't a policy for it. It takes one that describes the new model, approved before the agency gets it."),
             _row("This policy describes", all_of(f["listed"], names) if f["listed"] else "no model by name")]
     gaps = []
     if f.get("had"):
         rows.append({**_row("Already had or had bought", f"the {all_of(f['had'], names)}. Not described.", False), "cites": f["had_in"]})
-        gaps.append("never described every model the agency had")
+        gaps.append("never described every model the agency had or had ordered")
     for x in f.get("later", []):
         what = f"the {all_of(x['models'], names)}"
-        rows.append({**_row(us_date(x["on"]), f"{HOW_GOT[x['how']]} {what}. Not described." if x["how"] in HOW_GOT else
+        rows.append({**_row(cap(f"{x.get('when', '')} {us_date(x['on'])}".strip()), f"{HOW_GOT[x['how']]} {what}. Not described." if x["how"] in HOW_GOT else
                             f"{'its yearly report first lists ' if x['how'] == 'report' else 'its records first show '}{what}. Not described.", False), "cites": [x["cite"]]})
     if f.get("later") and not gaps:
-        gaps.append(f"hasn't described every model the agency has since {us_date(f['later'][0]['on'])}")
+        x = f["later"][0]
+        since = {"by": "{} or earlier", "about": "about {}"}.get(x.get("when"), "{}").format(us_date(x["on"]))
+        gaps.append(f"hasn't described every model the agency got or ordered since {since}")
     if not gaps:
         rows.append(_row("Models it had by the next vote" if f.get("until") else "Models it has", "all described", True))
     return rows, gaps
@@ -356,18 +382,24 @@ def _beside(c: dict, names: Names) -> list[dict]:
         return [_row("The approved list", str(n) if ok else f"{n}, and no record shows one lost or retired", ok, "claim")]
     if c["against"] == "order":
         return [_row("It says it wants", by_model(c["report"], names), None, "claim"),
-                _row(link("order", c["date"], f"{cap(c['kind'].replace('_', ' '))} of {us_date(c['date'])}"), by_model(n, names), ok, c.get("basis"))]
+                _row(link("order", c["date"], f"{cap(c['kind'].replace('_', ' '))} {of_day(c)}"), by_model(n, names), ok, c.get("basis"))]
     if c["against"] == "record":
         kind = cap(A_DOCUMENT.get(c["kind"], "another record").removeprefix("a "))
         rows = [_row(link_to(c, f"{kind}, {us_date(c['date'])}") if "source" in c else link("count", c["date"], f"{kind}, {us_date(c['date'])}"), str(n) + (", and it doesn't say if that's all of them" if c.get("covers") == "unstated" and not ok else ""),
                      ok if ok and not c.get("bought") else None if ok else False, c.get("basis"))]
         if c.get("ordered"):
-            rows.append(_row(link("order", c["ordered"]["date"], f"Purchase of {us_date(c['ordered']['date'])}"), f"{c['report']}, the report's number", None, c["ordered"].get("basis")))
+            rows.append(_row(link("order", c["ordered"]["date"], f"Purchase {of_day(c['ordered'])}"), f"{c['report']}, the report's number", None, c["ordered"].get("basis")))
         return rows + ([_row("Bought since then", str(c["bought"]), None, c.get("bought_basis")), _row("Together", str(n + c["bought"]), True)] if c.get("bought") else [])
     more = c.get("bought", 0)
+    ok = "unclear" if c.get("unsure") else ok
     rows = [_row("The report before it", str(n), None if more else ok, "claim")]
     if more:
-        rows += [_row("Bought since then, by our count", str(more), None, c.get("bought_basis")), _row("Together", str(n + more), ok)]
+        rows += [_row("Bought since then, it says" if "on_file" in c and not c.get("unsure") else "Bought since then, by our count", str(more), None, c.get("bought_basis")), _row("Together", str(n + more), ok)]
+    if "on_file" in c:
+        n, blank = c["on_file"]["n"], c["on_file"]["blank"]
+        ours = [*([f"for {drones(n)}"] if n else []), *([f"{blank}{' more' if n else ''} that {'does' if blank == 1 else 'do'}n't say how many"] if blank else [])]
+        maybe = [f"one {of_day(x)}" for x in c["on_file"].get("maybe", [])]
+        rows.append(_row("Orders we have for that time", (series(ours) or "none") + (f". {cap(series(maybe))} may be from then too." if maybe else "")))
     if "said_bought" in c:
         rows.append(_row("Bought since then, it says", str(c["said_bought"] or "none"), None, "claim"))
     if c.get("gone"):
@@ -430,7 +462,7 @@ def quantities(f: dict, names: Names) -> tuple[list[dict], list[str]]:
         rows.append(_row("Not in it, though other records show the agency had it that year", all_of(f["gone"], names), False))
         gaps.append("leaves out drones it had")
     for m, o in f.get("ordered", {}).items():
-        rows.append(_row(link("order", o["date"], f"{cap(o['what'].replace('_', ' '))} of {us_date(o['date'])}", m), f"the {names.model(m)}, which isn't in the report", None, o.get("basis")))
+        rows.append(_row(link("order", o["date"], f"{cap(o['what'].replace('_', ' '))} {of_day(o)}", m), f"the {names.model(m)}, which isn't in the report", None, o.get("basis")))
     if f.get("newer"):
         rows.append(_row("Since then, for the next report", series(f"{str(n) + ' ' if n else ''}{names.model(m)}" for m, n in f["newer"].items())))
     return rows, gaps
@@ -455,7 +487,7 @@ def _for_drones(c: dict) -> str:
 
 def _contract(c: dict) -> dict:
     paid = f"{money(c['first'])} the first year, then {money(c['each_year'])} a year" if c.get("first") else f"{money(c['each_year'])} a year"
-    return _row(link("order", c["date"], f"Contract of {us_date(c['date'])}", "cost"), paid + (f", for drones and {c['also']}" if c.get("also") else ""), None, c.get("basis"))
+    return _row(link("order", c["date"], f"Contract {of_day(c)}", "cost"), paid + (f", for drones and {c['also']}" if c.get("also") else ""), None, c.get("basis"))
 
 
 NOT_GIVEN, TO_COME, OTHERS_OWN = "not given", "still to be worked out", "none, another agency owns it"
@@ -512,7 +544,7 @@ def report_cost(f: dict, names: Names) -> tuple[list[dict], list[str]]:
                 (f", when it had {same['then']} and not {same['now']}" if same.get("then") else "")
         rows.append(_row("Cost for the year" if y["for"] == "total" else "To run them", text, not together))
         gaps += ["no cost for each model"] if together else []
-        gaps += ["doesn't say what the total covers"] if whole else []
+        gaps += ["no word on what the total covers"] if whole else []
     else:
         none = bool(y and y["given"] == "none")
         rows.append(_row("To run them", "none" if none else TO_COME if y else NOT_GIVEN, None if none else False))
@@ -548,65 +580,124 @@ def policy_wants(f: dict, names: Names) -> tuple[list[dict], list[str]]:
     return [*rows, _row("How many more it wants", "not given", False)], ["doesn't say how many more the agency wants"]
 
 
-GOT = {"contract", "purchase", "donation"}
+# What becomes of an agenda item that doesn't pass. The page uses these words too (index.json, fates).
+FATES = {"pulled": "taken off the agenda", "postponed": "put off to a later meeting", "continued": "put off to a later meeting",
+         "tabled": "set aside", "withdrawn": "withdrawn", "voted_down": "voted down"}
+STEP = {"vote": "Purchase vote", "quote": "Price quote", "rfp": "Request for proposals", "proposal_response": "Proposal", "2576a_request": "Request for federal surplus"}
+MAY_BE = {"before": "before this report", "later": "more than a year after this report", "next": "after the next report"}
+MENTIONS = "it mentions more, with no number or model"
 
 
 def report_wants(f: dict, names: Names) -> tuple[list[dict], list[str]]:
-    rows, gaps, n, models, given = [], [], f.get("n"), f.get("models", {}), f.get("given")
-    got = max(sum(a["n"] for a in f.get("after", []) if a["kind"] in GOT), f.get("next_bought", 0))
-    label = f"What it says {f['owner']} wants" if f.get("owner") else "What it says the agency wants"
-    late = not models and got > (n or 0)  # more came than it said
-    if given == "vague":
-        rows.append(_row(label, "maybe more, with no number or model", False))
-        gaps.append("doesn't say how many or which model")
-    elif models:
-        rows.append(_row(label, f"{drones(n)}, of {len(models)} models" if len(models) > 3 else by_model(models, names), True))
+    rows, gaps, n, models, vague = [], [], f.get("n"), f.get("models", {}), f.get("given") == "vague"
+    label = "Drones it wants for itself" if f.get("theirs") and not n and not models else "What it says the agency wants"
+    beyond, unsure, silent = f.get("beyond", {}), f.get("unsure"), "silent" in f
+    if models:
+        rows.append(_row(label, f"{drones(sum(models.values()))}, of {len(models)} models" if len(models) > 3 else by_model(models, names), True))
         if f.get("others"):
-            rows.append(_row("And more with no model", str(f["others"]), False))
+            rows.append(_row("And more, with no model named", str(f["others"]), False))
             gaps.append("doesn't name a model for some")
     elif n:
         rows.append(_row(label, f"{drones(n)}, with no model", False))
-        gaps.append("doesn't name a model")
-    else:
-        says = {"bought": "nothing. It lists drones already bought.", "na": "“N/A”"}.get(given, "none")
-        rows.append(_row(label, says, False if late else None if f.get("open") else True))
-    if late and given != "vague":
-        gaps.append(f"the agency then got {got}" if n else f"names none, but the agency then got {got}")
-    if f.get("policy_names"):
-        rows.append(_row("The policy approved that day names", f"the {all_of(f['policy_names'], names)}"))
-    if b := f.get("before"):
-        rows.append(_row(f"{link('order', b['date'], cap(b['kind']) + ' of ' + us_date(b['date']))}, before this report", by_model(b["models"], names), None, b.get("basis")))
-    if f.get("told"):
-        rows.append(_row(link("plan", f["told"], f"What it told the {names.body} on {us_date(f['told'])}"), "it was looking at more", None, "claim"))
-    if f.get("next_bought", 0) > sum(a["n"] for a in f.get("after", [])):
-        rows.append(_row("Bought by the next report, it says", str(f["next_bought"]), None, "claim"))
-    else:
-        for a in f.get("after", []):
-            row, new = _order(a, names, bool(models))
-            rows.append(row)
-            gaps += [f"leaves out the {all_of(new, names)} the agency then got"] if new else []
+        gaps += [] if beyond else ["doesn't name a model"]
+    elif vague:
+        rows.append(_row(label, MENTIONS, False))
+        gaps.append("doesn't say how many or which model")
+    elif "no_number" not in f:
+        rows.append(_row(label, _no_plan(f, "none listed" if f.get("theirs") else "it doesn't say"), False if beyond else ("unclear" if silent else None) if unsure else None if silent else True))
+    if vague and n:
+        rows.append(_row("And more", "with no number or model", False))
+        gaps.append("doesn't say how many more or which model")
+    if some := f.get("no_number"):
+        rows.append(_row("And more, with no number given" if n else label, f"the {all_of(some, names)}{'' if n else ', with no number'}", False))
+        gaps.append(f"doesn't say how many of the {all_of(some, names, 'or the')} it wants")
+    if f.get("docks"):
+        rows.append(_row("Launch docks it wants", str(f["docks"])))
+    for t in f.get("theirs", []):
+        parts = [*([by_model({**t.get("models", {}), **dict.fromkeys(t.get("no_number", []))}, names)] if {"models", "no_number"} & set(t) else []),
+                 *([f"{drones(t['others'])} with no model"] if t.get("others") else [])]
+        if t.get("given") == "vague":
+            parts.append("more, with no number or model")
+        rows.append(_row(f"Plans it mentions for {t['owner']}", series(parts) or _no_plan(t)))
+    but = f"gives the number {n} and no model, but " if n else "doesn't say it wants any, but " if silent else "names none, but "
+    for how, then in (("next", "the next report says the agency bought"), ("got", "the agency then got or ordered"), ("asked", f"the agency then told the {names.body} it wanted"), ("ordered", "the agency then ordered")):
+        if how in beyond:
+            gaps.append(f"{but}{then} {'at least ' if beyond.get('least') else ''}{drones(beyond[how])}")
+    for a in (f.get("before"), f.get("earlier")):
+        if a:
+            rows.append(_step(a, names, before=True, unclear=unsure and silent))
+    if o := f.get("blank"):
+        rows.append(_row(link_to(o, f"{cap(o['kind'])} {of_day(o)}") + ", before this report", _amount(o, names) + ", so we can't tell if this report counts them.", "unclear", o.get("basis")))
+    if "next_bought" in f:
+        when = f.get("next_when", [])
+        may = "before this report or more than a year after it" if len(when) > 1 else MAY_BE[when[0]] if when else ""
+        rows.append(_row("The next report says it bought", (str(f["next_bought"]) if f["next_bought"] else "none") + (f". Some may be from {may}." if may else ""), "unclear" if unsure and may else None, "claim"))
+    left = {"got": {}, "ordered": {}, "asked": {}}
+    for a in f.get("after", []):
+        new = {} if "maybe" in a or not a.get("counts") else a.get("unnamed", {})
+        rows.append(_step(a, names, new, unclear=unsure and (a.get("open") or silent)))
+        if new:
+            left[a["counts"]] |= new
+    bought = {**left["ordered"], **left["got"]}
+    asked = {m: k for m, k in left["asked"].items() if m not in bought}
+    if bought and asked:
+        gaps.append(f"doesn't say the agency wants the {all_of(bought, names, 'or the')}, which it then got or ordered, or the {all_of(asked, names, 'or the')}, which it then told the {names.body} about")
+    elif bought or asked:
+        gaps.append(f"doesn't say the agency wants the {all_of(bought or asked, names, 'or the')} it then {'got or ordered' if bought else f'told the {names.body} about'}")
     if f.get("next_has"):
-        rows.append(_row("New in the next report", f"{by_model(f['next_has'], names)}, not in this one", False))
-        gaps.append(f"leaves out the {all_of(f['next_has'], names)}")
-    if o := f.get("open"):
-        rows.append(_row(link("order", o["date"], f"{cap(o['kind'])} of {us_date(o['date'])}"), f"{money(o['amount']) + ' ' if o.get('amount') else ''}for more drones. It isn't in the report, "
-                         "and we don't know what was bought.", "unclear", o.get("basis")))
+        named = models or f.get("no_number")
+        rows.append(_row("New in the next report", f"{by_model(f['next_has'], names)}, not in this one", False if named else "unclear" if unsure else None))
+        gaps += [f"leaves out the {all_of(f['next_has'], names)}"] if named else []
+    if more := f.get("next_more"):
+        rows.append(_row("Drones in the next report", f"{more['of']}, up from {more['from'] or 'none'} in this one", "unclear" if unsure else None))
+    if tried := next((a["kind"] for a in f.get("after", []) if a["kind"] in ("trial", "demo")), None):
+        rows.append(_row("The rule covers", COUNTS_AS[tried]))
+    if f.get("newer"):
+        rows.append(_row("Drones it then ordered or asked for", "not compared. A newer report was out by then."))
+    elif silent and not beyond and not unsure:
+        rows.append(_row(f"Drones it then ordered or asked for, {'before the next report' if 'next_on' in f else 'within a year'}", "only what the next report says it wants" if f.get("said_since") else "none in our records"))
+    if len(rows) > 1:  # it's compared with something, so the day counts
+        rows.insert(0, _row("Public by", link("report", f["on"])) if f.get("released") else _row(f"Went to the {names.body}", link("vote", f["on"], of="report")))
     return rows, gaps
 
 
-def _order(a: dict, names: Names, named: bool) -> tuple[dict, dict]:
-    """The line for an order, price quote or plan from after a report, and the models in an order that
-    the report left out."""
-    new = a.get("unnamed", {}) if named and a["kind"] in GOT else {}
-    whole = a["models"] and sum(a["models"].values()) == a["n"]
-    text = by_model(a["models"], names) if whole else drones(a["n"])
+def _no_plan(f: dict, silent: str = "it doesn't say") -> str:
+    """What a report with no plan for more says instead."""
+    return "none" if "n" in f else "“N/A”" if f.get("given") == "na" else f"{silent}. It lists drones already bought." if f.get("bought") else silent
+
+
+def _amount(a: dict, names: Names) -> str:
+    """How many drones a paper is for, and which."""
+    models, least = a["models"], "at least " if a.get("least") else ""
+    rest = a["n"] - sum(k or 1 for k in models.values())
+    if a.get("blank"):
+        return f"{money(a['amount']) + ' for ' if a.get('amount') else ''}drones. The record doesn't say how many or which"
+    if not models or (None in models.values() and not least):  # one number for several models
+        return least + drones(a["n"]) + (f" ({all_of(models, names)})" if models else "")
+    return by_model(models, names) + (f", and {least}{rest} more with no model" if rest else "")
+
+
+def _step(a: dict, names: Names, new: dict | None = None, before: bool = False, unclear: bool | None = False) -> dict:
+    """The line for an order, a price quote or a plan: what it was for, what became of it, and the models in it that the
+    report doesn't say the agency wants (new)."""
+    talk = a["kind"] == "plan" and a.get("blank") and not a.get("agenda")
+    text = ["it had plans for drones, with no number" if talk else ("says the agency wants " if a["kind"] == "policy" else "") + _amount(a, names)]
     if new:
-        text += f". The report doesn't name the {all_of(new, names, 'or the')}."
+        # The report can still list the model, as one the agency has or as one another agency wants.
+        text.append(f"The report doesn't say the agency wants the {all_of(new, names, 'or the')}")
     if a.get("action"):
-        text += f"{'' if new else '.'} The item was {a['action']}, with no vote."
-    kind = "Price quote" if a["kind"] == "quote" else cap(a["kind"])
-    what = link("plan" if a["kind"] == "plan" else "order", a["date"], f"{kind} of {us_date(a['date'])}")
-    return _row(f"{what}{', the same day' if a.get('same_day') else ''}", text, False if new else None, a.get("basis")), new
+        text.append(f"The agenda item for the {names.body} meeting of {us_date(a['agenda'])} was {FATES[a['action']]}{'' if a['action'] == 'voted_down' else ' before a vote'}")
+    elif a.get("agenda"):
+        text.append(f"The {names.body} approved it" if a.get("passed") else f"It was on the agenda of the {names.body} meeting of {us_date(a['agenda'])}")
+    elif unclear and "counts" not in a and not a.get("told"):
+        text.append(f"We found no sign that it went to the {names.body}")
+    if a.get("maybe"):
+        text.append(f"{'It may have been ordered' if a['kind'] == 'delivery' else 'That may have been'} {MAY_BE[a['maybe']]}")
+    told = f"What it {'told the ' + names.body if a.get('told') else 'said'} {'on' if len(a['date']) == 10 else 'in'} {us_date(a['date'])}"
+    label = link_to(a, told if talk else f"{STEP.get(a['kind'], cap(a['kind']))} {of_day(a)}") + (", canceled" if a.get("canceled") else "")
+    if not talk:
+        label += ", before this report" if before else ", the same day" if a.get("same_day") else ""
+    return _row(label, ". ".join(text) + ("." if len(text) > 1 or (a.get("blank") and not talk) else ""), False if new else "unclear" if unclear else None, a.get("basis"))
 
 
 # --- on the website, and when ------------------------------------------------------
@@ -815,7 +906,7 @@ def renewal(f: dict, names: Names) -> tuple[list[dict], list[str]]:
         for v in votes:
             rows.append(_row("The minutes" if v["by"] == "minutes" else "The meeting site's own record", f"{v['for']} for{', ' + str(v['against']) + ' against' if v.get('against') else ''}"))
         rows.append(_row(f"The {f['instrument']}", "has a number, so we count it as passed"))
-    return rows, [f"no vote to renew the {f['law']}"]
+    return rows, [f"not on renewing the {f['law']}"]
 
 
 def each_type(f: dict, names: Names) -> tuple[list[dict], list[str]]:
@@ -857,8 +948,11 @@ def _as_words(spec: dict, v, names: Names) -> str:
 
 def _fill(element: str, f: dict, names: Names) -> dict:
     """What a line's words can use besides its own fact: {body}, and any other fact of the finding."""
-    day = lambda k: (lambda d: link(TYPED[element][k]["names"], d)) if "names" in TYPED[element][k] else us_date
-    return {**{k: series(map(day(k), v)) if TYPED[element].get(k, {}).get("days") else v for k, v in f.items()}, "body": names.body}
+    def days(k, v):
+        say = (lambda d: link(TYPED[element][k]["names"], d)) if "names" in TYPED[element][k] else us_date
+        exact, others = [d for d in v if isinstance(d, str)], [d for d in v if not isinstance(d, str)]
+        return " and ".join([*(["on " + series(map(say, exact))] if exact else []), *(f"{d['when']} {say(d['date'])}" for d in others)])
+    return {**{k: days(k, v) if TYPED[element].get(k, {}).get("days") else v for k, v in f.items()}, "body": names.body}
 
 
 def typed_lines(element: str, f: dict, names: Names, cites: list[dict] = ()) -> tuple[list[dict], list[str]]:
