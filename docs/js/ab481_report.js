@@ -353,19 +353,22 @@
     const all = Object.values(tally).reduce((a, b) => a + b, 0);
     if (!all) return OUTCOME.not_assessed[2];
     if (tally.not_applicable === all) return OUTCOME.not_applicable[2];
-    const total = all - ASIDE.reduce((n, k) => n + (tally[k] || 0), 0) || all;
+    const asked = all - ASIDE.reduce((n, k) => n + (tally[k] || 0), 0), total = asked || all;
     if (total === 1) {
       // Say which vote, since the policy may have been edited after it.
       const votes = A && el.grain === "approval_event" ? A.approval_events.filter((a) => a.adopted) : [];
       const answer = Object.keys(tally).find((k) => !ASIDE.includes(k)), late = tally.not_due && passed(due);
       if (!answer && late) return "Not checked since it came due";
-      return outcomeOf(el, answer || Object.keys(tally)[0])[2] + (answer && tally.only_planned ? ` (${tally.only_planned} only planned)` : "") + (only === "quote" && answer !== "met" ? " (a price quote)" : "") + (votes.length === 1 ? ` (${fmt(votes[0].adopted)} vote)` : "") + (late ? ` (${tally.not_due} not checked since it came due)` : "");
+      return outcomeOf(el, answer || Object.keys(tally)[0])[2] + (answer && tally.only_planned ? `, ${tally.only_planned} more only planned` : "") + (only === "quote" && answer !== "met" ? " (a price quote)" : "") + (votes.length === 1 ? ` (${fmt(votes[0].adopted)} vote)` : "") + (late ? `, ${tally.not_due} more not checked since it came due` : "");
     }
-    const extra = [["partial", "partly"], ["incorrect", "done incorrectly"], ["indeterminate", "unclear"], ["not_found", "not found"], ["not_due", passed(due) ? "not checked since it came due" : "not due yet"], ["only_planned", "only planned"]]
-      .filter(([k]) => tally[k]).map(([k, w]) => `${tally[k]} ${w}`);
+    const extra = [["partial", "partly"], ["incorrect", "done incorrectly"], ["indeterminate", "unclear"], ["not_found", "not found"]].filter(([k]) => tally[k]).map(([k, w]) => `${tally[k]} ${w}`);
+    // These aren't part of the total, so they come after it.
+    const beside = [["not_due", passed(due) ? "not checked since it came due" : "not due yet"], ["only_planned", "only planned"]]
+      .filter(([k]) => tally[k]).map(([k, w]) => `${tally[k]}${asked ? " more" : ""} ${w}`);
+    if (!asked) return beside.join(", ");
     if (extra.length && tally.not_met && el.tier !== "flag") extra.unshift(`${tally.not_met} no`);
     const word = el.tier === "flag" ? "found in " : "";
-    return `${word}${tally.met || 0} of ${total} ${NOUN[el.grain] || "checks"}${extra.length ? ` (${extra.join(", ")})` : ""}`;
+    return `${word}${tally.met || 0} of ${total} ${NOUN[el.grain] || "checks"}${extra.length ? ` (${extra.join(", ")})` : ""}${beside.length ? `, ${beside.join(", ")}` : ""}`;
   }
 
   function headlineSection() {

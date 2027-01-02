@@ -748,7 +748,8 @@ def community_meeting(f: dict, names: Names) -> tuple[list[dict], list[str]]:
 
     def said_it():
         said = f["said_public"]
-        return {**_row("Report public", f"at least {said['days']} days before the meeting, the agency says. We have no saved copy from then.", "unclear"), "cites": [said["cite"]]}
+        missing = f" It wasn't on the website on {link('copy', f['not_by'])}." if f.get("not_by") else ""
+        return {**_row("Report public", f"at least {said['days']} days before the meeting, the agency says. We have no saved copy from then.{missing}", "unclear"), "cites": [said["cite"]]}
 
     if odd(f.get("held")):
         rows.append(told("Meeting", f["held"]))

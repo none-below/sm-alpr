@@ -207,7 +207,9 @@ other document that names a model. The findings compare the two.
   the agency only wants has a `quantity_sought` and no `quantity`. It counts as wanted, not held.
   If the agency says it gave the report to its governing body before the meeting, put that day in
   `sent`: every date that counts from the report then starts there. When the agency says only that the report was public
-  "at least 30 days" before the meeting, that is `public_before`. It is shown as the agency's word and settles nothing.
+  "at least 30 days" before the meeting, that is `public_before`. It is shown as the agency's word. It is enough
+  to say that the report was public by the meeting, unless a saved copy of the page from after the meeting doesn't
+  have it. No date is counted from it.
 - `costs`, on a policy version or an annual report: each figure it gives. `for` is what it pays for
   (`start` or `buy` for the purchase, `upkeep`, `training`, `staff`, `total`, or `plan` for something not
   bought yet). `amount` is a number, or `[low, high]`. When there is no figure, `given` says so: `none` (it says

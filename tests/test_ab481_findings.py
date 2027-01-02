@@ -569,6 +569,14 @@ def test_a_report_that_may_have_a_models_name_wrong(n, lines, maybe):
         return
     assert r["gaps"] == ["doesn't name the Acme Mavic 2"]
     assert "A possible mix-up: the report's “Model M3” may be the Acme Mavic 2. The report and the list approved 5/2/2022 both have 6." in shown(r)
+    # The body can have had it before the meeting. The list is still the one from the day it took the report up.
+    rec["policy_versions"][0]["equipment_listed"][1]["quantity"] = 2
+    later = {"id": "ok2", "item": "4", "meeting": "m", "adopted": "2023-04-03", "instrument": "ordinance", "policy_version": "p2", "sources": [{"source": "ordinance", "page": 2}]}
+    sent = {**rec, "approval_events": [*rec["approval_events"], later], "annual_reports": [{**rec["annual_reports"][0], "sent": "2023-03-01"}],
+            "policy_versions": [*rec["policy_versions"], {**rec["policy_versions"][0], "id": "p2", "equipment_listed": [line("a", source="ordinance", page=8), line("m2", n, source="ordinance", page=9)]}]}
+    gone = {"m2": line("m2", n)}
+    assert fnd.other_name(sent["annual_reports"][0], sent, gone, {**CATALOG, **catalog}, {})["m2"]["list"] == fnd.relisted(sent["annual_reports"][0], sent, gone) == "2023-04-03"
+    rec["policy_versions"][0]["equipment_listed"][1]["quantity"] = n
     # Another agency's report on the same drones, with both names on one line.
     both = {"year": 2022, "types": ["m2", "m3"], "n": 6, "as_written": "Mavic 2/3", "cite": {"source": "rep", "page": 3}}
     r = report(peers={"the Bay PD": {"key": "bay-pd", "name": "Bay PD", "sources": {}, "reports": [], "either": [both]}})
@@ -616,6 +624,7 @@ def test_a_delivery_is_one_case_with_its_order():
     assert judged(came) == {"came"}
     assert judged(event("2023-02-01", line("b")), came) == {"buy"}
     assert judged(event("2023-02-01", line("b")), {**came, "equipment": [line(None)]}) == {"buy"}  # it doesn't say what came
+    assert judged(event("2023-02-01", line("b")), {**came, "equipment": [line("b"), line("c")]}) == {"buy", "came"}  # it also brought a model nobody ordered
     # Another model, an order placed later, one that was called off and one from before the law don't explain it.
     for other in (event("2023-02-01", line("c")), event("2023-08-01", line("b")), {**event("2023-02-01", line("b")), "canceled": True}, event("2021-02-01", line("b"))):
         assert "came" in judged(other, came), other
@@ -684,18 +693,32 @@ def test_a_report_sent_early_answers_for_plans_from_that_day():
     assert outcome(dropped, "report_each_model", "r2022") == "met"
 
 
+def test_a_report_sent_early_is_in_the_papers_of_the_meeting():
+    """There was no meeting on the day it was sent."""
+    rec = record(meetings=[{"id": "m", "date": "2023-08-28"}], annual_reports=[{"id": "r", "year": 2022, "submitted": {"meeting": "m"}, "sent": "2023-04-20", "sources": [{"source": "invoice"}]}])
+    found = fnd.only_in_packet(rec, {"r": ("not_met", {"as_of": "2026-12-01"}, [])})
+    assert found[1]["documents"] == [{"report": 2022, "packet": "2023-08-28", "as_of": "2026-12-01"}]
+    rec["meetings"][0] |= {"type": "regular", "items": [{"item": "3", "on_consent": True}], "sources": []}
+    rec["annual_reports"][0]["submitted"]["item"] = "3"
+    assert "At the City Council: 8/28/2023, in one vote with other items" in shown(calc(rec)["community_meeting", "r"])
+
+
 def test_public_before_the_meeting_by_the_agency_s_word():
-    """A report the agency says was public "at least 30 days" before, with no day: shown as its word, and it settles nothing."""
+    """A report the agency says was public "at least 30 days" before, with no day: shown as its word, and no date is counted from it."""
     said = {"days": 30, "source": "staff", "page": 20, "quote": "at least 30 days prior to this meeting"}
-    def rows(**more):
+    def rows(saved=None, **more):
         m = {"id": "m", "date": "2024-03-04", "body": "City Council", "type": "regular", "items": [{"item": "3", "title": "x", "sources": []}], "sources": []}
         r = {"id": "r", "year": 2023, "submitted": {"meeting": "m", "item": "3"}, "community_meeting": "m", "public_before": said, "sources": [{"source": "invoice"}], **more}
-        got = calc(record(meetings=[m], annual_reports=[r]))["community_meeting", "r"]
+        rec = record(meetings=[m], annual_reports=[r])
+        rec["sources"] = [*rec["sources"], *([saved] if saved else [])]
+        got = calc(rec)["community_meeting", "r"]
         return got["outcome"], {x["label"]: (x["says"], x.get("cites", [{}])[0].get("page")) for x in got["rows"]}
     outcome_, table_ = rows()
     assert outcome_ == "met" and table_["Report public"] == ("at least 30 days before the meeting, the agency says. We have no saved copy from then.", 20)
     _, table_ = rows(released="2024-02-20", said_by={"released": {"source": "invoice"}})
     assert table_["Report public"][0] == "2/20/2024, 13 days before the meeting" and table_["Public before that, it says"] == ("at least 30 days before the meeting", 20)
+    outcome_, table_ = rows(saved={"id": "page", "kind": "web_capture", "date": "2024-03-14", "reports_not_linked": ["r"]})
+    assert outcome_ == "indeterminate" and "It wasn't on the website on 3/14/2024." in table_["Report public"][0], "a saved copy of the page speaks against it"
 
 
 @pytest.mark.parametrize("instrument,want", [("ordinance", "met"), ("urgency_ordinance", "met"), ("resolution", "incorrect"), ("unknown", "indeterminate")])

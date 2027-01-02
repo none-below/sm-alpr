@@ -611,8 +611,10 @@ def calculate(rec: dict, *, rubric: dict, catalog: dict, grades: dict, peers: di
     # Each purchase is one case, from its price quote to its delivery. An empty list: it brings no drones.
     steps = [e for e in rec.get("equipment_events", []) if e["kind"] in SEEKING and last_day(e["date"]) >= LAW_IN_FORCE and e.get("equipment") != []]
     for e in steps:
-        if e["kind"] == "delivery" and any(may_bring(x, e) for x in steps):
-            continue  # its order is judged
+        if e["kind"] == "delivery" and (mine := [x for x in steps if may_bring(x, e)]):
+            ordered = [set(candidates(ln)) for x in mine for ln in x["equipment"]]  # one that also brings a model nobody ordered is judged itself
+            if not all(ordered) or all(not candidates(ln) or any(set(candidates(ln)) & o for o in ordered) for ln in e["equipment"]):
+                continue  # its order is judged
         # A quote is only a proposal (decision quote_is_proposal), so a reader needs to see what it was for.
         numbers = {}  # one list for each model: it can be on two lines, and a number can be in words ("several")
         for ln in e.get("equipment", []) if e["kind"] == "quote" else []:
@@ -955,7 +957,7 @@ def held_meeting(r: dict, rec: dict, looks: list[str]) -> tuple[str, dict, list[
     if not m:
         if not item:
             return ("not_found", {"none": True}, []) if looks else None
-        facts = {"council": {"on": sent, "consent": bool(item.get("on_consent"))}, **said_public(r)}
+        facts = {"council": {"on": report_date(r, rec), "consent": bool(item.get("on_consent"))}, **said_public(r)}
         if looks:
             return "not_found", {"none": True, **facts}, []
         held = next(x for x in rec["meetings"] if x["id"] == at["meeting"])
@@ -990,7 +992,7 @@ def held_meeting(r: dict, rec: dict, looks: list[str]) -> tuple[str, dict, list[
             return "not_met", {**facts, "later": True}, cites
     if late:
         return "not_met", facts, cites
-    if facts.get("consent") or not before and "said_public" not in facts:
+    if facts.get("consent") or not before and ("said_public" not in facts or "not_by" in facts):
         return "indeterminate", facts, cites
     return "indeterminate" if sent and days(on, sent) > AHEAD else "met", facts, cites
 
@@ -1062,7 +1064,7 @@ def only_in_packet(rec: dict, posted: dict[str, tuple]) -> tuple[str, dict, list
     docs, cites, policies = [], [], {p["id"]: p for p in rec.get("policy_versions", [])}
     for r in rec["annual_reports"]:
         if r["id"] in posted and posted[r["id"]][0] == "not_met":
-            docs.append({"report": r["year"], **({"titled": r["titled"]} if r.get("titled") else {}), "packet": received(r, rec),
+            docs.append({"report": r["year"], **({"titled": r["titled"]} if r.get("titled") else {}), "packet": report_date(r, rec),
                          "as_of": posted[r["id"]][1]["as_of"]})
             cites += [report_cite(r), *posted[r["id"]][2][:1]]
     for pid in next((x["facts"].get("only_in_packet", []) for x in rec.get("results", []) if x["element"] == "policy_posted"), []):
@@ -1815,7 +1817,7 @@ def other_name(r: dict, rec: dict, gone: dict, catalog: dict, peers: dict) -> di
     Mavic for a DJI Mavic) that isn't approved, in the same number as the approved list has of the one left
     out. Two or more, since one drone matches any other one. {model: {as_written, n, list, peer, cites}};
     peer: the report of another agency in the same county for the year that puts both names on one line, in that number."""
-    on, line_of, out = received(r, rec) or covers(r)[1], lambda m: (catalog[m]["manufacturer"], catalog[m]["model"].split()[0]), {}
+    on, line_of, out = report_date(r, rec) or covers(r)[1], lambda m: (catalog[m]["manufacturer"], catalog[m]["model"].split()[0]), {}
     listed = policy_list(rec, on)
     day = max((a["adopted"] for a in adopted_events(rec) if a["adopted"] <= on), default=None)
     for m, gap in gone.items():
@@ -1844,7 +1846,7 @@ def off_list(r: dict, rec: dict) -> list[str]:
 def relisted(r: dict, rec: dict, gone: dict) -> str | None:
     """The day a list adopted after the time a report covers, and by the day it reached the
     governing body, still had every model it leaves out."""
-    end, on = covers(r)[1], received(r, rec) or ""
+    end, on = covers(r)[1], report_date(r, rec) or ""
     return next((a["adopted"] for a in reversed(adopted_events(rec)) if end < a["adopted"] <= on
                  and set(gone) <= {ln["type"] for ln in approved_lines(a, rec)}), None)
 
