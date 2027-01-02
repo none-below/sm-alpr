@@ -10,10 +10,12 @@
     "submitted": "2026-12-21",
     "due": "2026-12-31"
   },
-  "overdue": [],
-  "captured_at_utc": "2026-12-25T07:51:21Z",
-  "api_sha256": "b342d7fc5de02c5a95b3bfa04453d8f27da13ec87a0d8ac4a10883f7e343344e",
-  "thread_sha256": "7dc2709ffbf753802376c248f0d77ec1e460a1c48c8eb9103e18b3856f34a300",
+  "overdue": [
+    "due"
+  ],
+  "captured_at_utc": "2027-01-02T05:44:50Z",
+  "api_sha256": "fc087679bce6c5590cc6f5beca6e91c8a2730d57f5a2fd7fe314eb8ffc0cbe1c",
+  "thread_sha256": "d5ecaaad1e9982708d18a630bd985a63cee963cb7ceaedcf160870ad989c168d",
   "redactions": [
     "requester surname (first sender's full name reduced to first name)",
     "MuckRock upload links",
@@ -33,6 +35,14 @@
       "from": "Concord Police Department",
       "datetime": "2026-12-23T10:52:37.305776-05:00",
       "subject": "Your City of Concord public records request #26-1660 has been submitted.",
+      "channel": null,
+      "attachments": []
+    },
+    {
+      "id": "comm-2509005",
+      "from": "Concord Police Department",
+      "datetime": "2026-12-31T18:44:44.274338-05:00",
+      "subject": "[External Message Added] City of Concord public records request #26-1660",
       "channel": null,
       "attachments": []
     }

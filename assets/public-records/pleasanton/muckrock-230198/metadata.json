@@ -10,10 +10,12 @@
     "submitted": "2026-12-21",
     "due": "2026-12-31"
   },
-  "overdue": [],
-  "captured_at_utc": "2026-12-25T07:52:29Z",
-  "api_sha256": "5cc98c88e44c96ec58440e6baf2286edf4343d2a57e5e66ad114cdf0deda4609",
-  "thread_sha256": "9e947e9ae81b3e8855d626c27deb31d23b18008a465405721ee8f3df9fcedd87",
+  "overdue": [
+    "due"
+  ],
+  "captured_at_utc": "2027-01-02T05:45:28Z",
+  "api_sha256": "f11bb4a33158f9ae976586bbf6c392f4bd644fcab3da3963839948b0421712e2",
+  "thread_sha256": "c1c271c6945f321473cef79289d309873eaa52a4b7ff16b046e80c890ab28bc4",
   "redactions": [
     "requester surname (first sender's full name reduced to first name)",
     "MuckRock upload links",
@@ -33,6 +35,14 @@
       "from": "Pleasanton Police Department",
       "datetime": "2026-12-23T21:43:06.054189-05:00",
       "subject": "Public Records Request - Pleasanton, CA :: W003608-122326",
+      "channel": null,
+      "attachments": []
+    },
+    {
+      "id": "comm-2507439",
+      "from": "Pleasanton Police Department",
+      "datetime": "2026-12-30T16:39:06.570833-05:00",
+      "subject": "Public Records Request :: W003608-122326",
       "channel": null,
       "attachments": []
     }

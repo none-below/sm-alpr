@@ -10,10 +10,12 @@
     "submitted": "2026-12-21",
     "due": "2026-12-31"
   },
-  "overdue": [],
-  "captured_at_utc": "2026-12-25T07:52:59Z",
-  "api_sha256": "456edd890757ca9628f0bee1491b6913ea47c64af0c7d74c85e9a868b72801d2",
-  "thread_sha256": "7f657740264f82dd2463ba8a3f723931250b7ccd1212c2f95d8c17ed866acb3e",
+  "overdue": [
+    "due"
+  ],
+  "captured_at_utc": "2027-01-02T05:45:45Z",
+  "api_sha256": "d789e02d679fee6a321a77b38e946f82526881a92e2fd1c65bab92e8b707bb21",
+  "thread_sha256": "6f09ea711b213071bd9dba1c1e1b05b9adee98c4a64f93eafaf4da3bc41bd7a0",
   "redactions": [
     "requester surname (first sender's full name reduced to first name)",
     "MuckRock upload links",
@@ -35,6 +37,23 @@
       "subject": "RE: California Public Records Act Request: Flock ALPR audit logs (time-sensitive: Flock deletes pre-2025 logs on January 1, 2027) (Albany Police Department)",
       "channel": null,
       "attachments": []
+    },
+    {
+      "id": "comm-2508973",
+      "from": "Albany Police Department",
+      "datetime": "2026-12-31T15:34:00.705314-05:00",
+      "subject": "RE: California Public Records Act Request: Flock ALPR audit logs (time-sensitive: Flock deletes pre-2025 logs on January 1, 2027) (Albany Police Department)",
+      "channel": null,
+      "attachments": [
+        {
+          "title": "image001",
+          "url": "https://cdn.muckrock.com/foia_files/2026/12/31/image001_629Nofy.png"
+        },
+        {
+          "title": "Albany PD - PRA muckrock 12-23-26",
+          "url": "https://cdn.muckrock.com/foia_files/2026/12/31/Albany_PD_-_PRA_muckrock_12-23-26.pdf"
+        }
+      ]
     }
   ]
 }

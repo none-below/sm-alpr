@@ -10,10 +10,12 @@
     "submitted": "2026-12-21",
     "due": "2026-12-31"
   },
-  "overdue": [],
-  "captured_at_utc": "2026-12-25T07:52:43Z",
-  "api_sha256": "a2fb02ab2723ae12cfc6b99df809ccf52298445dba797f988b1e4a705d839080",
-  "thread_sha256": "8ecbc448156ba6d11d3fb8108885146581d367efe2fdb080c1236f19fbce11a1",
+  "overdue": [
+    "due"
+  ],
+  "captured_at_utc": "2027-01-02T05:45:36Z",
+  "api_sha256": "bc497aef3eaddabee7ff5b2c5cf05307e9149aa0608351299e5e69ebbbf3a6a7",
+  "thread_sha256": "c540af5f1ba182bfe35c3f0748f7ef30a5cccf0291d80878711ec593f20a091e",
   "redactions": [
     "requester surname (first sender's full name reduced to first name)",
     "MuckRock upload links",
@@ -33,6 +35,14 @@
       "from": "Mountain View Police Department",
       "datetime": "2026-12-23T19:39:00.609451-05:00",
       "subject": "Your City of Mountain View public records request #26-3987 has been submitted.",
+      "channel": null,
+      "attachments": []
+    },
+    {
+      "id": "comm-2506866",
+      "from": "Mountain View Police Department",
+      "datetime": "2026-12-30T12:00:43.527424-05:00",
+      "subject": "[External Message Added] City of Mountain View public records request #26-3987",
       "channel": null,
       "attachments": []
     }

@@ -10,10 +10,12 @@
     "submitted": "2026-12-21",
     "due": "2026-12-31"
   },
-  "overdue": [],
-  "captured_at_utc": "2026-12-25T07:51:52Z",
-  "api_sha256": "5ef57ba3732156cfbcd8237e191b7ff5fc01225414f3665b08a55bcc2922fdb9",
-  "thread_sha256": "315a551da62ae21195d4380949205d682166f167475e70f0be880d61d4ceb5ad",
+  "overdue": [
+    "due"
+  ],
+  "captured_at_utc": "2027-01-02T05:45:09Z",
+  "api_sha256": "a67fb413e74366571c4fe4423e865d3693d177db0f5545cb226ad1b612990aa3",
+  "thread_sha256": "fd1c216b965f04f71e4a427183669b66b13c6bf43ca1638ab8c422d471208ca5",
   "redactions": [
     "requester surname (first sender's full name reduced to first name)",
     "MuckRock upload links",
@@ -32,6 +34,14 @@
       "id": "comm-2500671",
       "from": "South San Francisco Police Department",
       "datetime": "2026-12-23T21:58:06.093979-05:00",
+      "subject": "Public Records Request :: R022934-122326",
+      "channel": null,
+      "attachments": []
+    },
+    {
+      "id": "comm-2508888",
+      "from": "South San Francisco Police Department",
+      "datetime": "2026-12-31T12:39:07.620576-05:00",
       "subject": "Public Records Request :: R022934-122326",
       "channel": null,
       "attachments": []

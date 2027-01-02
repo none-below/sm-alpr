@@ -10,10 +10,12 @@
     "submitted": "2026-12-21",
     "due": "2026-12-31"
   },
-  "overdue": [],
-  "captured_at_utc": "2026-12-28T18:27:38Z",
-  "api_sha256": "57a6d4a5d1bc608d833d14613216807516acc9672c6a2e70af98d5e43f27a9c0",
-  "thread_sha256": "7d2424f7213b08c4cb9fa6700fd9850edd911cac7d7cfd428743b557301c1b3a",
+  "overdue": [
+    "due"
+  ],
+  "captured_at_utc": "2027-01-02T05:44:53Z",
+  "api_sha256": "5d254ddf7529cf41a6b8c075b6985e7fd1c48b1b0d646eb20158d312df69f7e5",
+  "thread_sha256": "0fd0ed582cbf22411b4cdc3a8ef28a6c6da0afd819f9cc1d5ea857b268fb28d9",
   "redactions": [
     "requester surname (first sender's full name reduced to first name)",
     "MuckRock upload links",
@@ -49,6 +51,14 @@
       "from": "Vallejo Police Department",
       "datetime": "2026-12-26T15:31:38.037086-05:00",
       "subject": "Your City of Vallejo public records request #26-4032 has been published.",
+      "channel": null,
+      "attachments": []
+    },
+    {
+      "id": "comm-2507610",
+      "from": "Vallejo Police Department",
+      "datetime": "2026-12-30T18:33:33.074406-05:00",
+      "subject": "[External Message Added] City of Vallejo public records request #26-4032",
       "channel": null,
       "attachments": []
     }

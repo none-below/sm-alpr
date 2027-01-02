@@ -10,10 +10,12 @@
     "submitted": "2026-12-21",
     "due": "2026-12-31"
   },
-  "overdue": [],
-  "captured_at_utc": "2026-12-30T19:09:52Z",
-  "api_sha256": "7a84cef26d7ccbffc5f687bf01711bd347cd69198c56bc2abf4e2d1b93c06f75",
-  "thread_sha256": "afcc82f0e084e0e21fd40f05bd7b6a9851706cf2351bffe80d5af6934e32eff6",
+  "overdue": [
+    "due"
+  ],
+  "captured_at_utc": "2027-01-02T05:45:13Z",
+  "api_sha256": "d01f663e7550eb3548df948819d321937a4a7d7d88d632bee2f716c7b58d9ef5",
+  "thread_sha256": "c39364078164ffd798a3ed4efd0f0073880dd0acd43c92e3aa2e3cbf791df844",
   "redactions": [
     "requester surname (first sender's full name reduced to first name)",
     "MuckRock upload links",
@@ -25,6 +27,14 @@
       "from": "Brian",
       "datetime": "2026-12-21T04:24:35.422002-05:00",
       "subject": "California Public Records Act Request: Flock ALPR audit logs (time-sensitive: Flock deletes pre-2025 logs on January 1, 2027) (Kensington Police Protection and Community Services District)",
+      "channel": null,
+      "attachments": []
+    },
+    {
+      "id": "comm-2508003",
+      "from": "Muckrock Staff",
+      "datetime": "2026-12-31T01:36:08.747381-05:00",
+      "subject": "RE: California Public Records Act Request: Flock ALPR audit logs (time-sensitive: Flock deletes pre-2025 logs on January 1, 2027) (Kensington Police Protection and Community Services District)",
       "channel": null,
       "attachments": []
     }

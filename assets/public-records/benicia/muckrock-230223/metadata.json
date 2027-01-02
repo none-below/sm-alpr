@@ -10,10 +10,12 @@
     "submitted": "2026-12-21",
     "due": "2026-12-31"
   },
-  "overdue": [],
-  "captured_at_utc": "2026-12-25T07:53:17Z",
-  "api_sha256": "08b5a810b2020e573caa5f99e079ef65c6097f2ba25f51d9aec09fd7e02d9650",
-  "thread_sha256": "0d8690c6bff5630be2485d0fa22448354decdd65a6ce19d96afc228b120177be",
+  "overdue": [
+    "due"
+  ],
+  "captured_at_utc": "2027-01-02T05:46:00Z",
+  "api_sha256": "3c17d19017f541c068c4198bf6176a6cab8c654ad7254dbf6c9ded594fd7dc20",
+  "thread_sha256": "177ce9fc2554d41516ef77fa60913e5759c9e11ff73930b9497146f96fa64500",
   "redactions": [
     "requester surname (first sender's full name reduced to first name)",
     "MuckRock upload links",
@@ -25,6 +27,14 @@
       "from": "Brian",
       "datetime": "2026-12-21T04:24:37.644541-05:00",
       "subject": "California Public Records Act Request: Flock ALPR audit logs (time-sensitive: Flock deletes pre-2025 logs on January 1, 2027) (Benicia Police Department)",
+      "channel": null,
+      "attachments": []
+    },
+    {
+      "id": "comm-2507992",
+      "from": "Muckrock Staff",
+      "datetime": "2026-12-31T01:33:57.735280-05:00",
+      "subject": "RE: California Public Records Act Request: Flock ALPR audit logs (time-sensitive: Flock deletes pre-2025 logs on January 1, 2027) (Benicia Police Department)",
       "channel": null,
       "attachments": []
     }

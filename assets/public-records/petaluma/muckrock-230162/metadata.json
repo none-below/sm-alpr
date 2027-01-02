@@ -5,15 +5,16 @@
   "title": "Flock ALPR audit logs (time-sensitive: Flock deletes pre-2025 logs on January 1, 2027) (Petaluma Police Department)",
   "agency": "Petaluma Police Department",
   "agency_tracking_number": "26-1356",
-  "status": "Awaiting Response",
+  "status": "Processing",
   "dates": {
     "submitted": "2026-12-21",
-    "due": "2026-12-31"
+    "due": "2026-12-31",
+    "completed": "2026-12-30"
   },
   "overdue": [],
-  "captured_at_utc": "2026-12-25T07:51:16Z",
-  "api_sha256": "ca2a4d0b5f770106492eee3c29b2f5951df8f928cf35c346a88db73537e08751",
-  "thread_sha256": "2fe38fe07446d48c1e31694b98b0c27f508631bbb9d2206d0582ba83883a3e00",
+  "captured_at_utc": "2027-01-02T05:44:48Z",
+  "api_sha256": "ab1b8ed53d89dc5a291c23c6e4c023921a671ce4762263f5638763ba50139122",
+  "thread_sha256": "8fba503694bf7bb4f7db66537f058cb02c1c3c5a8c5da203af1187d27055f4d4",
   "redactions": [
     "requester surname (first sender's full name reduced to first name)",
     "MuckRock upload links",
@@ -33,6 +34,27 @@
       "from": "Petaluma Police Department",
       "datetime": "2026-12-23T19:46:00.670774-05:00",
       "subject": "Your City of Petaluma, CA public records request #26-1356 has been submitted.",
+      "channel": null,
+      "attachments": []
+    },
+    {
+      "id": "comm-2507402",
+      "from": "Petaluma Police Department",
+      "datetime": "2026-12-30T15:48:24.090374-05:00",
+      "subject": "[Document Released] City of Petaluma, CA public records request #26-1356",
+      "channel": null,
+      "attachments": [
+        {
+          "title": "26-1356_2026-12-30_21_54_51_-0800",
+          "url": "https://cdn.muckrock.com/foia_files/2026/12/31/26-1356_2026-12-30_21_54_51_-0800.zip"
+        }
+      ]
+    },
+    {
+      "id": "comm-2509989",
+      "from": "Brian",
+      "datetime": "2027-01-02T00:43:53.576996-05:00",
+      "subject": "RE: California Public Records Act Request #26-1356",
       "channel": null,
       "attachments": []
     }

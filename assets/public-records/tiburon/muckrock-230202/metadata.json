@@ -10,10 +10,12 @@
     "submitted": "2026-12-21",
     "due": "2026-12-31"
   },
-  "overdue": [],
-  "captured_at_utc": "2026-12-25T07:52:37Z",
-  "api_sha256": "75c25477b01e0e223b6db0ee519a27f6600c39eb143e5c5453d6e8c8a949e1ee",
-  "thread_sha256": "50e3d6c2e5cc37c854faf080fbdffb478458ca7e7a55a36106b2cf6dfecd8a39",
+  "overdue": [
+    "due"
+  ],
+  "captured_at_utc": "2027-01-02T05:45:32Z",
+  "api_sha256": "7289f228a8afe08f663093680f527f21e2230081a5af07c88588bd8e553c4d90",
+  "thread_sha256": "fd09a215c05b9458d626f9f7b57a1b25c48558be3be5ced9cd8648bc33f92ba2",
   "redactions": [
     "requester surname (first sender's full name reduced to first name)",
     "MuckRock upload links",
@@ -25,6 +27,14 @@
       "from": "Brian",
       "datetime": "2026-12-21T04:24:36.482391-05:00",
       "subject": "California Public Records Act Request: Flock ALPR audit logs (time-sensitive: Flock deletes pre-2025 logs on January 1, 2027) (Tiburon Police Department)",
+      "channel": null,
+      "attachments": []
+    },
+    {
+      "id": "comm-2508014",
+      "from": "Muckrock Staff",
+      "datetime": "2026-12-31T01:38:18.782686-05:00",
+      "subject": "RE: California Public Records Act Request: Flock ALPR audit logs (time-sensitive: Flock deletes pre-2025 logs on January 1, 2027) (Tiburon Police Department)",
       "channel": null,
       "attachments": []
     }

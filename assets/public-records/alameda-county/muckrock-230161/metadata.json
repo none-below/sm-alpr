@@ -10,10 +10,12 @@
     "submitted": "2026-12-21",
     "due": "2026-12-31"
   },
-  "overdue": [],
-  "captured_at_utc": "2026-12-25T07:51:14Z",
-  "api_sha256": "a9c306cf4c4b83e44c6e57aacb3e07e055a60cdc4c6ff34409842e04c49426fd",
-  "thread_sha256": "912bdf598e88b3de69b71454fb4e4280a3d0c178083c562e2c474acf5efca377",
+  "overdue": [
+    "due"
+  ],
+  "captured_at_utc": "2027-01-02T05:44:47Z",
+  "api_sha256": "a1496cd16e12e45f3605b8853e918347ed2bf33194db13f2440b16c3215cd33d",
+  "thread_sha256": "12cdeb5f603efbfa626e1545b2f3d034e50caefdb8d759563eff90cc06b79af8",
   "redactions": [
     "requester surname (first sender's full name reduced to first name)",
     "MuckRock upload links",
@@ -33,6 +35,14 @@
       "from": "Alameda County Sheriff's Office",
       "datetime": "2026-12-23T10:44:47.583067-05:00",
       "subject": "Your Alameda County - Sheriff, CA public records request #26-1337 has been submitted.",
+      "channel": null,
+      "attachments": []
+    },
+    {
+      "id": "comm-2508947",
+      "from": "Alameda County Sheriff's Office",
+      "datetime": "2026-12-31T14:11:47.779257-05:00",
+      "subject": "[External Message Added] Alameda County - Sheriff, CA public records request #26-1337",
       "channel": null,
       "attachments": []
     }

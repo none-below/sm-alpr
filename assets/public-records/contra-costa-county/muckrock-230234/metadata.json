@@ -10,10 +10,12 @@
     "submitted": "2026-12-21",
     "due": "2026-12-31"
   },
-  "overdue": [],
-  "captured_at_utc": "2026-12-25T07:53:39Z",
-  "api_sha256": "ae960ffba97c262e416b1aa90d0364ccb65571459328746ab2f3b4ee363bc4c8",
-  "thread_sha256": "8fc760b824c7458ea5ef59d34a9b293d3bd2840dfbe54bf94d8186a6d49059f0",
+  "overdue": [
+    "due"
+  ],
+  "captured_at_utc": "2027-01-02T05:46:12Z",
+  "api_sha256": "ebb02100bc5b92a330b61e18847ff7c5929f87b3a0686f9dac3bf9639298fa02",
+  "thread_sha256": "334be1fc809dfc3bfd05f23329493c03757d48e21ab8a43e744607f15ee6fe9b",
   "redactions": [
     "requester surname (first sender's full name reduced to first name)",
     "MuckRock upload links",
@@ -25,6 +27,14 @@
       "from": "Brian",
       "datetime": "2026-12-21T04:24:38.253911-05:00",
       "subject": "California Public Records Act Request: Flock ALPR audit logs (time-sensitive: Flock deletes pre-2025 logs on January 1, 2027) (Contra Costa County Sheriff)",
+      "channel": null,
+      "attachments": []
+    },
+    {
+      "id": "comm-2507996",
+      "from": "Muckrock Staff",
+      "datetime": "2026-12-31T01:34:45.738078-05:00",
+      "subject": "RE: California Public Records Act Request: Flock ALPR audit logs (time-sensitive: Flock deletes pre-2025 logs on January 1, 2027) (Contra Costa County Sheriff)",
       "channel": null,
       "attachments": []
     }

@@ -164,6 +164,9 @@ ALLOWED_EMAIL_DOMAINS = {
     # Records-staff and clerk office addresses in the agencies' own replies to the
     # 12/2026 Flock audit-log MuckRock batch (assets/public-records/<city>/muckrock-230*/).
     "antiochca.gov",  # antioch, Police records tech signature
+    "cityofbelvedere.gov",  # belvedere, City staff reply
+    "ci.cloverdale.ca.us",  # cloverdale, PD records inbox
+    "emeryville.org",  # emeryville, PD dispatcher signature
     "pacifica.gov",  # pacifica, City Clerk office
     "riovistapd.com",  # rio-vista, PD records inbox
     "sausalito.gov",  # sausalito, City Clerk inbox

@@ -10,10 +10,12 @@
     "submitted": "2026-12-21",
     "due": "2026-12-31"
   },
-  "overdue": [],
-  "captured_at_utc": "2026-12-25T07:52:27Z",
-  "api_sha256": "580eae25514e42ca18a716c1e6403b0fee5ea7f5365e681a4993340d6229e42a",
-  "thread_sha256": "f2d5f62db000499c833ce5ab37ccbbdc53805351d294b4918f8d4d4c2250ae2e",
+  "overdue": [
+    "due"
+  ],
+  "captured_at_utc": "2027-01-02T05:45:27Z",
+  "api_sha256": "a606d30bf24674cdbe2af5e0d1aa3eecffe21415442a9fdb3c66059e2ec3ca54",
+  "thread_sha256": "c3639cade223c50963eb4a74fa3f41d1c3ceeb1d2b1670ea8ab31cb1208ef86a",
   "redactions": [
     "requester surname (first sender's full name reduced to first name)",
     "MuckRock upload links",
@@ -25,6 +27,14 @@
       "from": "Brian",
       "datetime": "2026-12-21T04:24:36.220762-05:00",
       "subject": "California Public Records Act Request: Flock ALPR audit logs (time-sensitive: Flock deletes pre-2025 logs on January 1, 2027) (Pleasant Hill Police Department)",
+      "channel": null,
+      "attachments": []
+    },
+    {
+      "id": "comm-2508009",
+      "from": "Muckrock Staff",
+      "datetime": "2026-12-31T01:37:19.783322-05:00",
+      "subject": "RE: California Public Records Act Request: Flock ALPR audit logs (time-sensitive: Flock deletes pre-2025 logs on January 1, 2027) (Pleasant Hill Police Department)",
       "channel": null,
       "attachments": []
     }

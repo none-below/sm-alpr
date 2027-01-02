@@ -5,15 +5,17 @@
   "title": "Flock ALPR audit logs (time-sensitive: Flock deletes pre-2025 logs on January 1, 2027) (Suisun City Police Department)",
   "agency": "Suisun City Police Department",
   "agency_tracking_number": null,
-  "status": "Awaiting Acknowledgement",
+  "status": "Awaiting Response",
   "dates": {
     "submitted": "2026-12-21",
     "due": "2026-12-31"
   },
-  "overdue": [],
-  "captured_at_utc": "2026-12-25T07:51:32Z",
-  "api_sha256": "e987d99b7be8e1ff67c9a16617396ae62d98c7105df09acfc637a9c171fbc3ec",
-  "thread_sha256": "984cf7424a90719636749e9ac69bf27e115c751cea1edae94acf4c05f0388273",
+  "overdue": [
+    "due"
+  ],
+  "captured_at_utc": "2027-01-02T05:44:57Z",
+  "api_sha256": "c6a29d83efc5bb629446138f331a7c6d074eccc61b393582d3341290c49e87e7",
+  "thread_sha256": "dc89a7e6b53ecd237a1275975b96f3398def09950daf2397c6d09ff0956c578f",
   "redactions": [
     "requester surname (first sender's full name reduced to first name)",
     "MuckRock upload links",
@@ -27,6 +29,27 @@
       "subject": "California Public Records Act Request: Flock ALPR audit logs (time-sensitive: Flock deletes pre-2025 logs on January 1, 2027) (Suisun City Police Department)",
       "channel": null,
       "attachments": []
+    },
+    {
+      "id": "comm-2508013",
+      "from": "Muckrock Staff",
+      "datetime": "2026-12-31T01:38:06.777541-05:00",
+      "subject": "RE: California Public Records Act Request: Flock ALPR audit logs (time-sensitive: Flock deletes pre-2025 logs on January 1, 2027) (Suisun City Police Department)",
+      "channel": null,
+      "attachments": []
+    },
+    {
+      "id": "comm-2508731",
+      "from": "Suisun City Police Department",
+      "datetime": "2026-12-31T11:32:56.102755-05:00",
+      "subject": "Re: California Public Records Act Request: Flock ALPR audit logs (time-sensitive: Flock deletes pre-2025 logs on January 1, 2027) (Suisun City Police Department)",
+      "channel": null,
+      "attachments": [
+        {
+          "title": "Outlook-vc4p0djm",
+          "url": "https://cdn.muckrock.com/foia_files/2026/12/31/Outlook-vc4p0djm.png"
+        }
+      ]
     }
   ]
 }
